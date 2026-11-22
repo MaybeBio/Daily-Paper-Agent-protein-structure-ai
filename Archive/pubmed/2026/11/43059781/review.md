@@ -1,0 +1,80 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present CHAMPION70, a computational kinetic model of the E. coli Hsp70 chaperone system, and use it to simulate client protein folding and aggregation. They claim that Hsp70 delays but does not eliminate aggregation, that weakly aggregation-prone clients are protected over timescales approaching the human lifespan, that strongly aggregation-prone clients aggregate within minutes even at elevated Hsp70 concentrations, that Hsp70 most effectively retards aggregation of slow-folding thermodynamically stable clients, and that disordered-region condensates may reduce unnecessary Hsp70 engagement.
+- **Visible evidence base** Abstract text only; no quantitative results, model equations, parameter values, validation data, or experimental comparisons are visible
+- **Missing materials affecting confidence** Full manuscript, methods description, model equations, parameter sources, simulation protocols, validation against experimental data, figures, tables, and any sensitivity or uncertainty analyses
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting computational framework for understanding Hsp70 chaperone kinetics, and the central claim that Hsp70 delays rather than eliminates aggregation is conceptually valuable. However, the abstract alone provides insufficient evidence to evaluate the model's construction, parameterization, or predictive reliability. The claim that aggregation is "unavoidable" is strong and would require robust validation across parameter space and against experimental observations. The connection to condensate formation appears speculative and is not supported by any visible evidence. The manuscript may merit consideration after full review, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in protein folding, molecular chaperone biology, biophysics, and computational biology would be interested. The work addresses a fundamental question about the limits of chaperone function and could inform studies on protein aggregation diseases, aging, and cellular proteostasis. The quantitative framework may also appeal to modelers interested in kinetic simulations of molecular systems.
+- **Major strengths** The central question is important and timely. The use of experimentally determined rate constants is a positive feature if properly implemented. The distinction between weakly and strongly aggregation-prone clients provides a useful conceptual framework. The claim that Hsp70 merely retards rather than eliminates aggregation challenges a common assumption and could stimulate further work.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The model CHAMPION70 performs kinetic simulations of the E. coli Hsp70 system and predicts aggregation outcomes over time.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No details of the model are provided. The abstract does not describe the model architecture, the differential equations, the number of states, the treatment of chaperone-client interactions, or the simulation methodology. Without this information, the technical soundness of the model cannot be assessed.
+  - **Why it matters** A computational model's predictions are only as reliable as its construction. If the model omits key biochemical steps, uses inappropriate timescales, or makes unjustified simplifying assumptions, the central conclusions could be artifacts of the model design rather than genuine biological insights.
+  - **Resolution test** The full manuscript must provide a complete model description, including equations, state definitions, parameter values, and simulation protocols, sufficient for independent reproduction.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** Experimentally determined folding, unfolding, and aggregation rate constants are taken into account.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states that experimental rate constants are used, but no information is given about which rate constants, from which systems, under which conditions, or how they were incorporated. The parameterization of the model is central to its predictive value, and this is entirely unassessable from the abstract.
+  - **Why it matters** If the rate constants are not appropriate for the simulated conditions, or if they are applied outside their valid range, the predictions could be quantitatively wrong. The claim that aggregation occurs within minutes for strongly aggregation-prone clients depends critically on the specific rate constants used.
+  - **Resolution test** The full manuscript must list all rate constants, their sources, the experimental conditions under which they were measured, and a justification for their use in the model.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** Hsp70 merely delays, yet does not eliminate, the onset of aggregation.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** This is the central claim of the work, but the abstract provides no quantitative results, no figures, and no comparison to experimental data. The claim that aggregation is "unavoidable" over a finite timescale is presented as a general conclusion, but it is unclear whether this is a robust model prediction or a consequence of the specific parameter choices.
+  - **Why it matters** The claim has broad implications for understanding chaperone function and protein aggregation diseases. If the prediction is not robust to parameter variation or does not match experimental observations, the conclusion would be overstated. The abstract does not provide any evidence that the model has been validated against experimental aggregation data.
+  - **Resolution test** The full manuscript must show quantitative model outputs, sensitivity analyses, and validation against experimental data on Hsp70-mediated aggregation prevention.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Interdisciplinary readership
+  - **Claim pointer** Condensate formation by proteins containing disordered regions may serve to mitigate unnecessary Hsp70 engagement.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** This claim appears speculative and is not connected to any visible model output or experimental evidence. The abstract does not describe how condensate formation was modeled, what assumptions were made, or what data support this conclusion.
+  - **Why it matters** This claim extends the work beyond the core modeling results into a broader biological hypothesis. If presented without adequate support, it could undermine the credibility of the manuscript and distract from the main findings.
+  - **Resolution test** The full manuscript must provide either model-based evidence for this claim or clearly frame it as a speculative hypothesis with appropriate caveats.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract uses the term "CHAMPION70" without explaining the acronym or the model's scope. Nonspecialist readers may not understand what the model represents or how it relates to existing chaperone models.
+  - **Required correction** Provide a brief explanation of the model name and a one-sentence description of its scope and approach.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that weakly aggregation-prone clients are protected over timescales approaching the human lifespan, but it does not explain why this specific comparison is meaningful or how it was derived.
+  - **Required correction** Clarify the basis for the 79-year timescale and explain its biological relevance.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions "higher-than-physiological Hsp70 concentrations" but does not specify the concentration range tested or how it relates to physiological levels.
+  - **Required correction** Provide the concentration range used in the simulations and the physiological reference values.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The model construction, parameterization, and validation are all unassessable from the abstract. Without these, the central claims cannot be evaluated.
+- **Assessment against Nature-style criteria** Originality: The idea that Hsp70 delays rather than eliminates aggregation is potentially original and could challenge existing assumptions, but the abstract does not provide enough context to establish novelty relative to prior modeling work. Scientific importance: The question is important for understanding chaperone function and protein aggregation, but the significance of the specific predictions cannot be evaluated without quantitative results. Interdisciplinary readership: The work could appeal to biophysicists, cell biologists, and computational biologists, but the abstract is written in a way that assumes familiarity with chaperone kinetics and may not be accessible to a broader audience. Technical soundness: Not assessable from the abstract; the model and its parameterization are not described. Readability for nonspecialists: The abstract is generally clear but uses specialized terminology without sufficient explanation.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting hypothesis and a potentially valuable modeling framework, but the absence of model details, quantitative results, and validation means the central claims cannot be assessed. A full review of the complete manuscript would be required to determine whether the technical concerns can be resolved.
+
+## Risk / unsupported claims
+- The claim that Hsp70 "merely retards" rather than eliminates aggregation is unsupported without quantitative model outputs and validation.
+- The claim that aggregation is "unavoidable" for strongly aggregation-prone clients within minutes is unsupported without details of the parameterization and sensitivity analysis.
+- The claim that condensate formation may mitigate unnecessary Hsp70 engagement is speculative and unsupported by any visible evidence.
+- The comparison to the human lifespan (79 years) is presented without justification or context.
+- The statement that Hsp70 most effectively retards aggregation of slow-folding, thermodynamically stable clients is unsupported without quantitative results.

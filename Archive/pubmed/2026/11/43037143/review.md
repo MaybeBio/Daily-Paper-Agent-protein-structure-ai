@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to figures, tables, methods, or supplementary material
+- **Shared manuscript claim summary** The authors report that missense variants in human COQ4, including those in the conserved HDxxH(x)11E motif, largely preserve secondary structure but impair zinc binding, yeast respiratory growth, and substrate channel architecture, leading to the conclusion that COQ4 function depends on overall structural integrity rather than metal binding alone.
+- **Visible evidence base** Far-UV circular dichroism, atomic absorption spectroscopy, yeast functional complementation, homology modeling, molecular docking
+- **Missing materials affecting confidence** Full methods, all numerical data, structural models, docking scores, statistical analyses, variant list, yeast strain details, and any validation of the homology model
+
+## Reviewer
+- **Overall assessment** The abstract presents a coherent and potentially valuable study linking COQ4 missense variants to functional impairment through structural disruption. The combination of biophysical, functional, and computational approaches is appropriate. However, the abstract alone does not provide sufficient quantitative detail to assess the robustness of the conclusions. The central claim that zinc binding is not required for secondary structure but is sensitive to global structural changes is interesting but requires stronger evidence, particularly regarding the specificity of the zinc measurements and the quality of the homology model. The conclusion that overall architecture matters more than metal binding is plausible but not fully established from the provided material.
+- **Who would be interested in the results, and why** Researchers studying coenzyme Q biosynthesis, mitochondrial disorders, and structural enzymology. The work may also interest clinicians involved in primary coenzyme Q deficiency and geneticists interpreting COQ4 variants of uncertain significance. The mechanistic insight into how distant mutations affect metal coordination and substrate channel integrity could inform variant classification and therapeutic strategies.
+- **Major strengths** The study integrates multiple orthogonal approaches, which strengthens the likelihood that the findings are robust. The focus on patient-relevant missense variants adds translational value. The observation that zinc binding is impaired by variants outside the metal-binding site is a novel and mechanistically informative result. The use of yeast complementation provides a functional readout that is directly relevant to respiratory competence.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract states that "zinc-binding capacity is impaired by variants located both within and outside the metal-binding site, demonstrating that zinc coordination is sensitive to structural changes throughout the COQ4 protein."
+  - **Evidence pointer** Atomic absorption spectroscopy, location not provided
+  - **Concern** The abstract does not report the magnitude of the zinc-binding impairment, the number of variants tested, or the controls used. Without quantitative data, it is unclear whether the observed reductions are biologically meaningful or within experimental noise. The claim that zinc coordination is "sensitive to structural changes throughout the protein" requires demonstration that the effect is specific to zinc binding and not due to protein instability or aggregation.
+  - **Why it matters** This claim is central to the paper's conclusion that structural integrity, rather than metal binding per se, governs COQ4 function. If the zinc measurements are not robust, the interpretation could be overstated.
+  - **Resolution test** Provide quantitative zinc-binding data for all variants, including wild-type controls, with statistical analysis. Show that protein stability and folding are comparable across variants, for example using thermal denaturation or size-exclusion chromatography.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Model validity
+  - **Claim pointer** The abstract states that "homology modeling and molecular docking with the polyprenyl-4-hydroxybenzoic acid substrate identified that most pathogenic mutations affect residues essential for shaping the catalytic channel or for the correct positioning of alpha helices."
+  - **Evidence pointer** Homology modeling and molecular docking, location not provided
+  - **Concern** The abstract does not describe the template used for homology modeling, the sequence identity, or the validation of the model. Docking results are mentioned without scores, poses, or comparison to experimental data. The claim that specific residues "shape the catalytic channel" is a structural interpretation that requires a reliable model and ideally experimental validation, such as cross-linking or mutagenesis of predicted channel-lining residues.
+  - **Why it matters** The structural interpretation is a key part of the mechanistic conclusion. If the model is inaccurate or the docking is not well-validated, the assignment of pathogenic effects to channel architecture may be speculative.
+  - **Resolution test** Provide details of the modeling template and quality metrics, such as Ramachandran statistics or QMEAN scores. Show docking scores and poses for representative variants. If possible, validate the model with site-directed mutagenesis of predicted channel residues.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Functional relevance
+  - **Claim pointer** The abstract states that "functional complementation in yeast showed that most COQ4 variants impaired respiratory growth."
+  - **Evidence pointer** Yeast functional complementation, location not provided
+  - **Concern** The abstract does not specify which variants were tested, the degree of impairment, or whether the yeast system is a faithful model for human COQ4 function. The phrase "most variants" implies some variants did not impair growth, but the distinction is not discussed.
+  - **Why it matters** The correlation between yeast growth impairment and structural predictions is central to the conclusion. Without a clear list of variants and their phenotypes, the reader cannot evaluate the consistency of the data.
+  - **Resolution test** Provide a table listing all variants, their yeast growth phenotypes, and the corresponding structural predictions. Discuss any discrepancies.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The phrase "structural framework of the catalytic channel" in the title is not defined in the abstract. It is unclear whether this refers to a pre-existing channel or a channel formed upon substrate binding.
+  - **Required correction** Define the term in the abstract or adjust the title to be more descriptive.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Variant description
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract does not state how many variants were studied or their clinical significance. This information is important for readers to gauge the scope of the study.
+  - **Required correction** Include the number of variants and note whether they are known pathogenic or of uncertain significance.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Conclusion
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The conclusion that "COQ4 function depends on the integrity of its overall structural architecture rather than on metal binding alone" is presented as a dichotomy. The data may also support a model where metal binding is necessary but not sufficient.
+  - **Required correction** Soften the wording to acknowledge that metal binding may still be required for function, even if not sufficient.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the central mechanistic claims rely on quantitative zinc data and a validated structural model, neither of which is assessable from the abstract. R1-M3 is important but not blocking, as the yeast data are supportive rather than definitive.
+- **Assessment against Nature-style criteria** 
+  - Originality: The study addresses a specific gap in understanding COQ4 variant effects, but the concept that missense variants disrupt protein architecture is not novel. The originality lies in the specific application to COQ4 and the combination of methods.
+  - Scientific importance: The work has clear relevance to coenzyme Q deficiency and variant interpretation, which is clinically important. However, the abstract does not demonstrate broad mechanistic insight beyond COQ4.
+  - Interdisciplinary readership: The topic will appeal to biochemists, structural biologists, and mitochondrial geneticists, but the abstract is unlikely to attract a wider audience without clearer translational framing.
+  - Technical soundness: The methods are appropriate, but the abstract lacks the quantitative detail needed to judge technical rigor.
+  - Readability for nonspecialists: The abstract is reasonably clear but uses specialized terms without definition, such as "HDxxH(x)11E motif" and "polyprenyl-4-hydroxybenzoic acid."
+- **Recommendation posture** Supportive if technical concerns are resolved. The study has potential, but the abstract does not provide sufficient evidence to establish the central claims. The authors should provide quantitative data and model validation in the full manuscript.
+
+## Risk / unsupported claims
+- The claim that zinc binding is not required for maintaining secondary structure is supported only by far-UV CD, which is a low-resolution technique; this claim is weakly supported.
+- The claim that zinc coordination is sensitive to structural changes throughout the protein is not quantitatively supported in the abstract.
+- The structural interpretation of the catalytic channel is not assessable without model details and docking scores.
+- The conclusion that overall architecture matters more than metal binding is an interpretation that may overstate the data, as the abstract does not rule out a necessary role for metal binding.

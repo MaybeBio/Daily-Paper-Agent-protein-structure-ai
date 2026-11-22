@@ -1,0 +1,68 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report that LmNaTx1, a beta-scorpion toxin from *Lychas mucronatus*, exerts state-dependent bimodal modulation on Na(v)1.4, including facilitation of activation, suppression of conductance, acceleration of slow-inactivation onset, and delayed recovery from slow inactivation. They present a 2.68 A cryo-EM structure of the LmNaTx1-hNa(v)1.4 complex, showing toxin insertion into a cleft formed by VSD(II) and ECL(III), with structural rearrangements that trap VSD(II) in a pre-activated state. MD simulations and mutagenesis-electrophysiology experiments are used to support mechanistic conclusions, and sequence variations in ECL(III) are proposed to underlie species- and isoform-dependent activity.
+- **Visible evidence base** Abstract text only; no structural coordinates, electrophysiology traces, simulation details, or sequence alignments are available for inspection
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, cryo-EM validation metrics, MD simulation parameters and convergence criteria, mutagenesis construct details, electrophysiology protocols and statistical analyses, and any supplementary information
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially significant advance in understanding beta-scorpion toxin modulation of voltage-gated sodium channels, with the first high-resolution structural evidence of a toxin trapping a voltage sensor domain in a pre-activated state. The proposed dual-action mechanism, involving cooperative binding to both VSD(II) and ECL(III), is conceptually novel and mechanistically plausible. However, the abstract alone provides insufficient detail to evaluate the rigor of the structural, computational, and functional evidence. Several claims, particularly regarding the mechanistic link between VSD(II) trapping and pore gate tightening, and the role of ECL(III) in species selectivity, require careful scrutiny of the underlying data. The work is likely to be of broad interest to ion channel biophysicists, structural biologists, and toxinology researchers.
+- **Who would be interested in the results, and why** Researchers studying voltage-gated ion channel structure and gating mechanisms, particularly those focused on voltage sensor domain dynamics and state-dependent modulation. Structural biologists interested in membrane protein complexes and toxin-channel interactions. Investigators in toxinology and drug discovery, as beta-scorpion toxins are established probes and lead molecules. Evolutionary biologists studying predator-prey coevolution and species-specific toxin selectivity.
+- **Major strengths** The study addresses a long-standing gap in the field by providing high-resolution structural evidence for beta-scorpion toxin action on a mammalian sodium channel. The proposed bimodal mechanism, with distinct roles for VSD(II) trapping and ECL(III) engagement, offers a unified framework for understanding the diverse functional effects of these toxins. The combination of cryo-EM, MD simulations, and functional mutagenesis represents a comprehensive multi-technical approach. The identification of ECL(III) as a determinant of species selectivity has potential translational relevance.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness of structural interpretation
+  - **Claim pointer** The cryo-EM structure reveals that LmNaTx1 inserts into the extracellular cleft jointly formed by VSD(II) and ECL(III), and that toxin binding remodels the S3-S4(II) loop and displaces S0/S3(II) helices to trap VSD(II) within a pre-activated intermediate state.
+  - **Evidence pointer** Abstract; structural data not provided
+  - **Concern** The abstract reports a 2.68 A cryo-EM structure but provides no information on map quality, local resolution, model validation, or the confidence of the assignment of the pre-activated state. The claim that VSD(II) is trapped in a pre-activated intermediate state requires comparison with known VSD conformations, and the displacement of S0/S3(II) helices is an unusual finding that needs robust density support.
+  - **Why it matters** The central novelty of the paper rests on the structural interpretation. If the assignment of the VSD(II) state or the toxin-induced rearrangements is not rigorously supported by the density, the mechanistic conclusions are undermined.
+  - **Resolution test** Provide cryo-EM validation metrics, local resolution maps, and a clear comparison of the observed VSD(II) conformation with previously characterized resting, activated, and inactivated states. Show density for the S3-S4(II) loop and S0/S3(II) helices to support the claimed remodeling.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Mechanistic link between structural and functional data
+  - **Claim pointer** MD simulations demonstrate that toxin-driven rearrangements tighten the intracellular pore gate, and mutagenesis combined with electrophysiology confirm that VSD(II) trapping remodels activation and inactivation gating.
+  - **Evidence pointer** Abstract; simulation and functional data not provided
+  - **Concern** The abstract asserts a causal chain from toxin binding to VSD(II) trapping to pore gate tightening, but no details are given on how the MD simulations were performed, whether they were equilibrium or enhanced sampling, or how the pore gate tightening was quantified. The functional data are described only in summary terms, with no indication of the number of replicates, the statistical tests used, or the magnitude of the observed effects.
+  - **Why it matters** The claim that VSD(II) trapping directly remodels the pore gate is a strong mechanistic statement that requires both computational and functional support. Without details, it is impossible to assess whether the simulations are converged or whether the mutagenesis results are statistically robust.
+  - **Resolution test** Provide simulation parameters, convergence criteria, and a clear metric for pore gate radius. Present electrophysiology data with effect sizes, error bars, and statistical significance for each mutant tested.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability of species selectivity claim
+  - **Claim pointer** Subtype-specific sequence variations in the ECL(III) region underlie the prominent species- and isoform-dependent activities of the toxin toward insect and mammalian Na(v) channels.
+  - **Evidence pointer** Abstract; sequence and functional data not provided
+  - **Concern** The abstract states that ECL(III) sequence variations underlie species- and isoform-dependent activity, but no specific residues, sequence comparisons, or functional data on insect channels are presented. The claim appears to extend beyond the Na(v)1.4 data described, and it is unclear how many channel isoforms were tested.
+  - **Why it matters** This claim has evolutionary and translational implications, but it requires direct evidence that specific ECL(III) residues are responsible for differential toxin sensitivity across species and isoforms.
+  - **Resolution test** Provide a sequence alignment of ECL(III) across the tested channels, identify the specific residues that differ, and show functional data demonstrating that swapping these residues transfers toxin sensitivity.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of terminology
+  - **Affected element** "Bimodal modulation"
+  - **Evidence pointer** Abstract
+  - **Issue** The term "bimodal modulation" is used to describe the dual effects of facilitation of activation and suppression of conductance, but it is not defined. It is unclear whether this refers to two independent mechanisms or a single mechanism with two consequences.
+  - **Required correction** Define "bimodal modulation" explicitly and clarify whether the two effects are mechanistically coupled or independent.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness of functional characterization
+  - **Affected element** Slow inactivation kinetics
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract states that the toxin accelerates slow-inactivation onset and delays recovery, but no quantitative data are provided. It is unclear whether these effects are large or subtle, and whether they are consistent with the proposed mechanism.
+  - **Required correction** Provide quantitative values for the changes in slow-inactivation kinetics, with appropriate statistical comparisons.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Structural terminology
+  - **Evidence pointer** Abstract
+  - **Issue** Terms such as "S0/S3(II) helices" and "pre-activated intermediate state" are used without brief explanation. While specialists will understand these, the abstract could benefit from a short contextual phrase.
+  - **Required correction** Add a brief explanatory phrase for the S0/S3(II) helices and the pre-activated state to improve accessibility for a broader readership.
+
+## Risk / unsupported claims
+- The claim that LmNaTx1 traps VSD(II) in a pre-activated intermediate state is not assessable without structural validation metrics and comparison to known VSD conformations.
+- The claim that toxin-driven rearrangements tighten the intracellular pore gate is not assessable without MD simulation details and convergence criteria.
+- The claim that ECL(III) sequence variations underlie species- and isoform-dependent activity is not assessable without sequence alignments and functional data on multiple channel isoforms.
+- The quantitative magnitude of the functional effects (facilitation, suppression, slow-inactivation changes) is not reported in the abstract and cannot be evaluated.
+- The statement that the study provides a "structural framework for understanding toxin binding, channel gating modulation, ecological adaptation, and rational drug design" is an extrapolation that extends beyond the data described in the abstract.

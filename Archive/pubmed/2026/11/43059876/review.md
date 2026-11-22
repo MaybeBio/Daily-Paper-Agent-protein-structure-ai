@@ -1,0 +1,93 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; full text not available for verification
+- **Shared manuscript claim summary** The authors present an unsupervised deep learning framework for classifying cryo-EM/ET particle images, jointly optimizing pose and structure via an autoencoder-based multi-stage pipeline. They report performance on single-particle cryo-EM datasets, in silico mixtures of multiple protein types, and a real cryo-ET dataset of algal chloroplast, claiming successful detection of four main photosynthetic protein complexes on native thylakoid membranes.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or quantitative results provided
+- **Missing materials affecting confidence** Full text, methods details, architecture specifications, quantitative performance metrics, dataset descriptions, validation procedures, and comparison baselines
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially valuable unsupervised approach to a well-recognized challenge in cryo-EM/ET analysis. The claimed outcomes span multiple application domains and suggest broad utility. However, the abstract alone provides insufficient technical detail to evaluate the novelty, rigor, or validity of the proposed framework. Key methodological choices, quantitative results, and validation strategies are not described, preventing an informed assessment of whether the claims are supported.
+- **Who would be interested in the results, and why** Structural biologists using cryo-EM/ET, computational biologists developing image analysis tools, and researchers in unsupervised deep learning applied to biological imaging. The promise of annotation-free particle classification and structural discovery in native cellular contexts would appeal to those seeking scalable solutions for heterogeneous datasets.
+- **Major strengths** The problem addressed is timely and important, as manual particle classification remains a bottleneck in cryo-ET workflows. The proposed framework appears to target a general solution applicable to both single-particle and tomographic data. The inclusion of a real biological application on photosynthetic complexes suggests practical relevance beyond synthetic benchmarks.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The framework "jointly optimizes for pose and structure through an autoencoder-based multi-stage pipeline" and "can capture the continuous variation in particle views and separate images of real particles from contamination."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract provides no description of the autoencoder architecture, the multi-stage pipeline design, the optimization objective, or how pose and structure are jointly learned. Without these details, the technical approach cannot be evaluated for correctness, novelty, or reproducibility.
+  - **Why it matters** The core methodological contribution is the proposed framework itself. If the architecture and training procedure are not described, readers cannot assess whether the method is sound, how it differs from existing approaches, or whether the reported results are attributable to the claimed design.
+  - **Resolution test** Provide a detailed methods section including network architecture, loss functions, training procedures, hyperparameters, and a clear explanation of how pose and structure are jointly optimized. Include a diagram or pseudocode of the pipeline.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality
+  - **Claim pointer** "On single-particle cryo-EM datasets, our framework can capture the continuous variation in particle views and separate images of real particles from contamination."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No quantitative results are reported for the single-particle experiments. Terms such as "capture" and "separate" are qualitative and do not convey the degree of success, the datasets used, or the comparison to existing methods.
+  - **Why it matters** Without quantitative metrics such as classification accuracy, precision, recall, or comparison to supervised or other unsupervised baselines, the claimed capability cannot be verified. The absence of dataset identifiers also prevents reproducibility.
+  - **Resolution test** Report quantitative performance metrics on publicly available datasets, include confusion matrices or equivalent visualizations, and compare against at least one established baseline method.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality
+  - **Claim pointer** "Using in silico mixtures of multiple types of proteins, we demonstrated our method’s capability of separating the protein classes without supervision."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not specify how the in silico mixtures were generated, how many protein types were included, what the separation accuracy was, or how "separation" was defined and measured.
+  - **Why it matters** In silico experiments are only meaningful if the simulation conditions are realistic and the evaluation criteria are clearly defined. Without these details, the claim of unsupervised class separation is not substantiated.
+  - **Resolution test** Describe the simulation protocol, report quantitative separation metrics, and show representative examples of the separated classes.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality
+  - **Claim pointer** "In a real cryo-ET dataset of algal chloroplast, our deep learning model successfully detected the four main protein complexes of photosynthesis on native thylakoid membranes."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not state how detection was validated, what the ground truth was, how the four complexes were identified, or what the detection accuracy was. The term "successfully detected" is not quantified.
+  - **Why it matters** Real-world validation is the strongest evidence for practical utility, but only if the validation is rigorous. Without ground truth or independent verification, the detection claim could reflect false positives or circular reasoning.
+  - **Resolution test** Provide validation details including ground truth generation, detection metrics, and ideally independent confirmation of the identified complexes.
+  - **Concern ID** R1-M5
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Originality
+  - **Claim pointer** The framework is presented as novel, but no comparison to existing unsupervised cryo-EM/ET classification methods is mentioned.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not situate the work within the existing literature on unsupervised particle classification, cryo-EM image analysis, or deep learning for structural biology. Without this context, the novelty claim cannot be assessed.
+  - **Why it matters** Originality is a core criterion for significance. If similar methods already exist, the contribution may be incremental. The authors must clearly state what is new relative to prior work.
+  - **Resolution test** Include a literature review in the full text and explicitly state the novel contributions relative to prior unsupervised classification methods.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract structure
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract moves from single-particle to in silico mixtures to real cryo-ET without clear transitions or a summary of how these experiments build on each other.
+  - **Required correction** Restructure the abstract to present the method, then each experiment in a logical sequence, and conclude with a synthesis of what the results collectively demonstrate.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "continuous variation in particle views"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** This phrase is vague and could refer to pose variation, conformational heterogeneity, or both.
+  - **Required correction** Clarify what type of variation is captured and how it is represented in the latent space.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Dataset descriptions
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** No dataset names, accession numbers, or preprocessing details are provided.
+  - **Required correction** Specify the datasets used and provide access information in the full text.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4, R1-M5. The abstract does not provide sufficient technical or quantitative detail to establish any of the central claims.
+- **Assessment against Nature-style criteria** 
+  - Originality: Not assessable from the abstract alone. The authors do not describe how the method differs from existing unsupervised approaches.
+  - Scientific importance: Potentially high, as unsupervised classification of heterogeneous cryo-ET data is a recognized bottleneck. However, importance depends on demonstrated performance, which is not quantified.
+  - Interdisciplinary readership: The topic bridges structural biology and machine learning, which could attract a broad audience. The abstract is written accessibly but lacks technical depth.
+  - Technical soundness: Not assessable. No architecture, training details, or evaluation metrics are provided.
+  - Readability for nonspecialists: The abstract is generally clear but uses terms such as "autoencoder-based multi-stage pipeline" without explanation, which may hinder nonspecialist comprehension.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes promising directions but does not provide the technical or quantitative information needed to evaluate the claims. A full manuscript with detailed methods, results, and comparisons is required before the case can be assessed.
+
+## Risk / unsupported claims
+- The claim that the framework "offers a scalable, annotation-free solution for robust structural discovery" is unsupported without scalability analysis or robustness metrics.
+- The claim of "successfully detected" the four photosynthetic complexes is unsupported without validation details.
+- The claim of capturing "continuous variation in particle views" is unsupported without a description of the representation or evaluation.
+- The general applicability to "diverse cryo-EM and cryo-ET applications" is an extrapolation beyond the presented experiments.

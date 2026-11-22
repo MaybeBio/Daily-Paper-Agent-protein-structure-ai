@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIREN: Predicting RNA-Small Molecule Interaction using Language Models without Requiring Structure · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>SIREN: Predicting RNA-Small Molecule Interaction using Language Models without Requiring Structure</h1>
+      <div class="meta">Jang W; Kim Y; Heo J; Lee Y; Shin W</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-20
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.19.768003">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于序列的RNA-小分子相互作用预测框架SIREN，无需RNA三级结构，虽对象为RNA而非蛋白质，但其序列语言模型与分子嵌入结合的方法框架可迁移至蛋白质-配体对接或虚拟筛选，对蛋白质结构计算课题有借鉴意义。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">RNA-targeted drug discovery is constrained by the scarcity of resolved RNA tertiary structures and the conformational flexibility of RNA, which limit the applicability of structure-based virtual screening. Here, SIREN (Small molecule Interaction with RNA via sEquence-based predictioN) is presented, a sequence-based framework that ranks small molecules for a given RNA target directly from its primary sequence without requiring tertiary structure. SIREN integrates a pretrained RNA language model with molecular language model embeddings and physicochemical descriptors through an interaction network that outputs a target-specific compound-ranking score. On four held-out ROBIN riboswitch targets, SIREN outperforms the structure-based methods RNAmigos2, RNAmigos++, and rDock in both enrichment and overall discrimination, and a cross-target derangement analysis confirms that its rankings depend on RNA identity rather than general ligand propensity alone. On an independent HIV-1 TAR benchmark, SIREN achieves strong discrimination without an experimentally derived RNA conformational ensemble. Prospective screening against IRES-derived RNA hairpins from cMyc and XIAP mRNAs further identifies multiple experimentally validated, micromolar-affinity binders from a diverse chemical library. These results demonstrate that SIREN generalizes to unseen RNA targets, transfers across independent benchmarks, and provides a scalable, structure-free framework for RNA-targeted compound prioritization that complements existing structure-based screening approaches.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">RNA靶向药物发现受到已解析RNA三级结构稀缺及RNA构象灵活性的制约，这限制了基于结构的虚拟筛选的适用性。本文提出SIREN（基于序列预测的小分子与RNA相互作用），这是一种基于序列的框架，可直接从RNA靶标的一级序列对其小分子进行排序，无需三级结构。SIREN通过一个交互网络整合预训练的RNA语言模型、分子语言模型嵌入及物理化学描述符，输出靶标特异性化合物排序分数。在四个保留的ROBIN核糖开关靶标上，SIREN在富集性和整体区分度方面均优于基于结构的方法RNAmigos2、RNAmigos++和rDock，且跨靶标去相关分析确认其排序依赖于RNA身份，而非仅依赖通用配体倾向性。在独立的HIV-1 TAR基准测试中，SIREN无需实验衍生的RNA构象集合即可实现强区分度。针对来自cMyc和XIAP mRNA的IRES衍生RNA发夹结构的前瞻性筛选，进一步从多样化化学库中识别出多个经实验验证的微摩尔亲和力结合剂。这些结果表明，SIREN可泛化至未见过的RNA靶标，跨独立基准迁移，并提供一种可扩展、无结构的RNA靶向化合物优先级排序框架，补充现有基于结构的筛选方法。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：SIREN: Predicting RNA-Small Molecule Interaction using Language Models without Requiring Structure</li>
+<li><strong>作者与单位</strong>：Jang W; Kim Y; Heo J; Lee Y; Shin W（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：bioRxiv</li>
+<li><strong>年份</strong>：2026（预印本日期 2026-11-20）</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 实验验证）</li>
+<li><strong>领域</strong>：RNA-小分子相互作用预测；RNA 靶向药物发现；语言模型应用</li>
+<li><strong>关键词</strong>：RNA-small molecule interaction; language model; sequence-based prediction; virtual screening; riboswitch; HIV-1 TAR</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.19.768003</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：ROBIN 数据集（riboswitch 靶标）、HIV-1 TAR benchmark、IRES-derived RNA hairpins（cMyc/XIAP）化学库筛选数据（具体来源未提供）</li>
+<li><strong>阅读日期</strong>：2026-11-21</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「RNA-小分子相互作用预测 × 语言模型」方向，与蛋白质-配体相互作用预测（如结构-based 虚拟筛选）形成对照，提出无需三级结构的序列-based 方法，可迁移至蛋白质-小分子/肽相互作用预测任务。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>SIREN 通过整合预训练 RNA 语言模型嵌入、分子语言模型嵌入和理化描述符，构建交互网络直接由 RNA 一级序列输出靶标特异性化合物排序分数，在多个基准上超越结构-based 方法，且不依赖 RNA 三级结构或构象系综。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在不依赖 RNA 三级结构（因实验解析结构稀缺且 RNA 构象灵活）的前提下，准确预测 RNA 靶标与候选小分子的相互作用并排序化合物？</li>
+<li><strong>为什么重要</strong>：RNA 是重要药物靶标，但结构-based 虚拟筛选受限于结构稀缺和构象动态性，阻碍 RNA 靶向药物发现。</li>
+<li><strong>现有方法为何不足</strong>：结构-based 方法（如 RNAmigos2、RNAmigos++、rDock）需要实验或预测的 RNA 三级结构或构象系综，而这些数据对多数 RNA 靶标不可得或不可靠。</li>
+<li><strong>精确研究问题</strong>：Can a sequence-based framework using language model embeddings rank small molecules for unseen RNA targets as effectively as structure-based methods, without requiring tertiary structure?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络为「仅本文框架」，基于摘要推断，未经外部核验）
+- <strong>阶段 1：结构-based 虚拟筛选</strong>（如 rDock）：利用 RNA 三维结构进行分子对接，优点为物理化学原理明确，缺点为依赖高质量结构，对构象灵活 RNA 失效。
+- <strong>阶段 2：结构-aware 深度学习</strong>（如 RNAmigos2、RNAmigos++）：结合结构信息与深度学习提升筛选精度，但仍需结构输入，泛化受限。
+- <strong>阶段 3：序列-based 方法</strong>（本文 SIREN）：完全绕开结构，利用预训练语言模型捕捉 RNA 序列语义和分子语义，通过交互网络学习靶标-配体亲和模式，优点为可扩展、无需结构，缺点为可能丢失空间互补性信息。
+- <strong>本文主张的位置</strong>：SIREN 作为结构-free 的补充方案，在无结构场景下达到或超过结构-based 方法，且可迁移至新靶标。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA 三级结构稀缺</td>
+<td>多数 RNA 靶标无实验解析结构</td>
+<td>实验解析 RNA 结构困难且耗时</td>
+<td>摘要首句「scarcity of resolved RNA tertiary structures」</td>
+</tr>
+<tr>
+<td>RNA 构象灵活性</td>
+<td>单一结构无法代表功能构象</td>
+<td>RNA 动态性强，结构-based 方法需构象系综</td>
+<td>摘要首句「conformational flexibility of RNA」</td>
+</tr>
+<tr>
+<td>结构-based 方法适用性受限</td>
+<td>在无结构或构象系综时性能下降</td>
+<td>依赖结构输入，无法处理结构缺失场景</td>
+<td>摘要中「limit the applicability of structure-based virtual screening」</td>
+</tr>
+<tr>
+<td>跨靶标泛化困难</td>
+<td>模型可能学习配体偏好而非靶标特异性</td>
+<td>缺乏靶标特异性信号</td>
+<td>摘要中「cross-target derangement analysis」验证靶标依赖性</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：SIREN 是一个序列-based 框架，输入 RNA 一级序列和候选小分子 SMILES，分别通过预训练 RNA 语言模型和分子语言模型获得嵌入，再结合理化描述符，经交互网络输出靶标特异性排序分数。</li>
+<li><strong>核心洞察</strong>：RNA 的序列信息本身包含足够的靶标特异性信号，语言模型嵌入可捕捉序列中的功能相关模式，无需显式三维结构即可学习相互作用倾向；分子语言模型嵌入则编码配体化学特征，交互网络学习两者间的匹配关系。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：对于结构数据稀缺或构象动态的生物分子（如 RNA、 intrinsically disordered proteins），序列-based 表示结合语言模型可能比结构-based 方法更具可扩展性和鲁棒性；靶标特异性验证（如 derangement 分析）是确保模型学到真实相互作用而非配体偏置的关键。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：RNA 一级序列（靶标）、小分子 SMILES 表示（候选配体）</li>
+<li><strong>输出</strong>：靶标特异性化合物排序分数（ranking score）</li>
+<li><strong>模块</strong>：
+  1. RNA 语言模型（预训练）→ RNA 序列嵌入
+  2. 分子语言模型（预训练）→ 分子嵌入
+  3. 理化描述符计算 → 分子理化特征
+  4. 交互网络（interaction network）→ 融合嵌入与描述符，输出排序分数</li>
+<li><strong>训练</strong>：在 ROBIN 数据集上训练（具体训练策略未提供）</li>
+<li><strong>工具</strong>：预训练 RNA 语言模型、分子语言模型（具体模型名称未提供）</li>
+<li><strong>反馈回路</strong>：未提及显式反馈回路</li>
+<li><strong>假设</strong>：RNA 序列嵌入与分子嵌入的交互可捕捉靶标-配体结合倾向；理化描述符补充分子性质信息</li>
+<li><strong>流程</strong>：RNA 序列 → RNA 语言模型嵌入；小分子 SMILES → 分子语言模型嵌入 + 理化描述符；三者拼接/融合 → 交互网络 → 排序分数 → 对候选化合物排序</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA 语言模型</td>
+<td>从序列提取靶标语义表示</td>
+<td>捕捉 RNA 序列中的功能相关模式，替代结构信息</td>
+<td>输入：RNA 序列；输出：序列嵌入</td>
+<td>摘要「integrates a pretrained RNA language model」</td>
+<td>预期影响：失去靶标特异性表示，模型退化为配体偏置（[Analysis] 基于 derangement 分析推断）</td>
+</tr>
+<tr>
+<td>分子语言模型</td>
+<td>从 SMILES 提取配体化学表示</td>
+<td>编码分子结构特征，用于与 RNA 嵌入交互</td>
+<td>输入：SMILES；输出：分子嵌入</td>
+<td>摘要「molecular language model embeddings」</td>
+<td>预期影响：无法捕捉配体化学多样性，排序能力下降</td>
+</tr>
+<tr>
+<td>理化描述符</td>
+<td>补充分子物理化学性质</td>
+<td>提供语言模型未覆盖的分子性质（如 logP、电荷）</td>
+<td>输入：SMILES；输出：描述符向量</td>
+<td>摘要「physicochemical descriptors」</td>
+<td>预期影响：可能降低对分子性质敏感度（[Analysis] 未提供消融证据）</td>
+</tr>
+<tr>
+<td>交互网络</td>
+<td>融合 RNA 与分子表示，输出排序分数</td>
+<td>学习靶标-配体匹配关系</td>
+<td>输入：RNA 嵌入 + 分子嵌入 + 描述符；输出：排序分数</td>
+<td>摘要「interaction network that outputs a target-specific compound-ranking score」</td>
+<td>预期影响：无法学习跨模态交互，模型失效</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（摘要中未提供具体公式或符号定义）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：ROBIN 数据集（riboswitch 靶标，具体规模未提供）；HIV-1 TAR benchmark（独立数据集）；IRES-derived RNA hairpins（cMyc/XIAP mRNA）</li>
+<li><strong>规模</strong>：未提供具体数量</li>
+<li><strong>指标</strong>：enrichment（富集因子）、overall discrimination（整体区分度，如 AUC 或类似指标，具体未提供）</li>
+<li><strong>基线</strong>：RNAmigos2、RNAmigos++、rDock（结构-based 方法）</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>oracle 输入</strong>：无（SIREN 不依赖结构 oracle）</li>
+<li><strong>评测协议</strong>：held-out ROBIN riboswitch targets（4 个）；cross-target derangement analysis；独立 HIV-1 TAR benchmark；前瞻性筛选（prospective screening）验证</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROBIN held-out 靶标评估</td>
+<td>SIREN 在无结构下优于结构-based 方法</td>
+<td>4 个 held-out riboswitch 靶标，对比 RNAmigos2、RNAmigos++、rDock</td>
+<td>SIREN 在 enrichment 和 overall discrimination 上均优于基线</td>
+<td>序列-based 方法可超越结构-based 方法</td>
+<td>未证明在所有 RNA 靶标类型上均优</td>
+<td>摘要「On four held-out ROBIN riboswitch targets... outperforms」</td>
+</tr>
+<tr>
+<td>Cross-target derangement 分析</td>
+<td>排序依赖 RNA 靶标身份而非配体偏置</td>
+<td>打乱靶标-配体配对</td>
+<td>排序显著变化，确认靶标依赖性</td>
+<td>模型学到靶标特异性信号</td>
+<td>未量化靶标特异性程度</td>
+<td>摘要「cross-target derangement analysis confirms...」</td>
+</tr>
+<tr>
+<td>HIV-1 TAR benchmark</td>
+<td>跨数据集迁移能力</td>
+<td>独立 benchmark，无实验构象系综</td>
+<td>实现强区分度</td>
+<td>模型可迁移至新靶标</td>
+<td>未与结构-based 方法在此基准上对比</td>
+<td>摘要「On an independent HIV-1 TAR benchmark... strong discrimination」</td>
+</tr>
+<tr>
+<td>前瞻性筛选（IRES hairpins）</td>
+<td>实际发现新结合剂</td>
+<td>cMyc/XIAP IRES RNA hairpins，多样化学库</td>
+<td>多个实验验证的微摩尔亲和力结合剂</td>
+<td>模型具有实际筛选价值</td>
+<td>未提供命中率或富集倍数</td>
+<td>摘要「Prospective screening... identifies multiple experimentally validated... binders」</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：RNA-小分子相互作用预测与化合物排序，限定于 RNA 靶标，未涉及蛋白质或其他生物分子。</li>
+<li><strong>oracle/真值输入</strong>：无结构 oracle；真值为实验验证的结合数据（ROBIN、HIV-1 TAR、IRES 筛选）。</li>
+<li><strong>端到端状态</strong>：SIREN 是端到端序列-based 框架，从序列和 SMILES 直接输出排序分数。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖 ROBIN 训练数据，可能受数据分布偏差影响。</li>
+<li><strong>模型依赖</strong>：依赖预训练 RNA 和分子语言模型的质量，具体模型未披露。</li>
+<li><strong>最难情形</strong>：未明确讨论，但可推断高度动态 RNA 或缺乏序列同源性的靶标可能更具挑战（[Analysis]）。</li>
+<li><strong>群体/领域边界</strong>：结果限于 riboswitch、HIV-1 TAR、IRES hairpins，未覆盖所有 RNA 类型。</li>
+<li><strong>不确定性</strong>：未提供置信区间或统计显著性细节。</li>
+<li><strong>有边界复述</strong>：SIREN 在测试的 RNA 靶标上，无需三级结构即可实现优于结构-based 方法的排序性能，并在前瞻筛选中发现微摩尔级结合剂，但其泛化范围限于所测 RNA 类型，且依赖语言模型嵌入质量。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。
+- <strong>作者提及的相关约束</strong>（非正式局限）：摘要中提及「complements existing structure-based screening approaches」，暗示 SIREN 并非替代结构-based 方法，而是补充；这可能隐含对结构信息价值的承认（[Analysis] 推断）。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未披露具体语言模型和训练细节</td>
+<td>结果可能依赖特定模型选择，可复现性存疑</td>
+<td>影响方法可移植性和公平对比</td>
+<td>要求作者提供模型名称、超参数和训练代码</td>
+<td>摘要仅提及「pretrained RNA language model」和「molecular language model」</td>
+</tr>
+<tr>
+<td>ROBIN 数据集规模未提供</td>
+<td>小规模训练可能限制泛化结论</td>
+<td>影响对「超越结构-based 方法」的置信度</td>
+<td>检查 ROBIN 数据集大小和靶标多样性</td>
+<td>摘要未提供数据规模</td>
+</tr>
+<tr>
+<td>前瞻性筛选未提供命中率</td>
+<td>微摩尔亲和力结合剂可能来自大规模筛选，效率未知</td>
+<td>影响实际应用价值评估</td>
+<td>要求提供筛选库大小、命中数和富集因子</td>
+<td>摘要仅提及「multiple... binders」</td>
+</tr>
+<tr>
+<td>与结构-based 方法对比仅在 ROBIN 上</td>
+<td>HIV-1 TAR 和 IRES 基准未与基线对比</td>
+<td>无法判断跨基准的普遍优势</td>
+<td>在 HIV-1 TAR 上运行 RNAmigos2 等基线</td>
+<td>摘要未提供这些基准的对比数据</td>
+</tr>
+<tr>
+<td>Derangement 分析未量化</td>
+<td>仅确认靶标依赖，未评估靶标特异性强度</td>
+<td>影响对模型机制的深入理解</td>
+<td>计算靶标特异性分数分布或互信息</td>
+<td>摘要仅提及「confirms」</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>序列-based 替代结构-based 的范式</strong>：对于结构稀缺或构象动态的靶标（如 RNA、 intrinsically disordered proteins），可借鉴 SIREN 的思路，用预训练语言模型（如 RNA-FM、DNABERT 类比）替代结构输入，直接学习序列-配体相互作用。
+2. <strong>多模态嵌入融合</strong>：将生物序列语言模型嵌入与分子语言模型嵌入（如 ChemBERTa、MolFormer）结合，再辅以理化描述符，通过交互网络学习跨模态匹配，可迁移至蛋白质-配体、蛋白质-肽相互作用预测。
+3. <strong>靶标特异性验证方法</strong>：cross-target derangement 分析是验证模型学到靶标特异性而非配体偏置的有效实验设计，适用于任何相互作用预测模型的评估。
+4. <strong>前瞻性筛选作为验证手段</strong>：在基准测试之外，用前瞻性实验验证（如本文 IRES 筛选）增强方法可信度，可迁移至蛋白质靶标的虚拟筛选验证。
+5. <strong>与结构-based 方法互补的定位</strong>：SIREN 明确作为结构-based 方法的补充，提示在蛋白质结构预测（如 AlphaFold）可用时，可探索序列-based 与结构-based 方法的集成策略。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与蛋白质-配体相互作用预测中的 sequence-based 方法（如 DeepDTA、MolTrans）类似，但 SIREN 聚焦 RNA 靶标，且强调无需结构；可类比于蛋白质语言模型（如 ESM）在功能预测中的应用。</li>
+<li><strong>组合方向</strong>：SIREN 的 RNA 语言模型嵌入可与 AlphaFold 3 等结构预测工具结合，探索序列+结构混合表示对 RNA-配体预测的提升（[Analysis] 候选方向）。</li>
+<li><strong>冲突/对比</strong>：与结构-based 方法（rDock、RNAmigos2）形成对比，提示在结构不可得时序列-based 方法的优势；但未证明在结构高质量时序列-based 方法仍占优。</li>
+<li><strong>可迁移领域</strong>：方法框架可直接迁移至蛋白质-小分子、蛋白质-核酸相互作用预测；语言模型嵌入融合策略适用于任何生物分子-配体配对任务。</li>
+<li><strong>候选方向</strong>：SIREN 的交互网络设计可借鉴用于蛋白质-肽相互作用预测，或扩展至 RNA-蛋白质相互作用预测（结合 RNA 和蛋白质语言模型）。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：
+1. <strong>名称</strong>：ProteinSIREN——将 SIREN 框架迁移至蛋白质-小分子相互作用预测
+   - <strong>来源局限/观察</strong>：SIREN 在 RNA 上成功，但蛋白质结构数据相对丰富，需验证序列-based 方法在蛋白质上的竞争力
+   - <strong>核心假设</strong>：蛋白质语言模型嵌入 + 分子语言模型嵌入可达到与结构-based 方法（如 DiffDock）相当的排序性能
+   - <strong>初步方法</strong>：用 ESM-2 替代 RNA 语言模型，保持分子嵌入和交互网络结构，在 DUD-E 或 LIT-PCBA 基准上评估
+   - <strong>验证方式</strong>：对比 Glide、DiffDock 等基线，使用 enrichment 和 AUC 指标
+   - <strong>可能的失败模式</strong>：蛋白质序列多样性高，语言模型嵌入可能无法捕捉结合口袋特征，性能低于结构-based 方法
+   - <strong>创新状态</strong>：unverified</p>
+<ol start="2">
+<li>
+<p><strong>名称</strong>：RNA-结构混合表示预测（SIREN+AlphaFold3）
+   - <strong>来源局限/观察</strong>：SIREN 完全忽略结构，但结构信息可能补充序列嵌入的不足
+   - <strong>核心假设</strong>：将 SIREN 的序列嵌入与 AlphaFold 3 预测的 RNA 结构特征（如距离矩阵）融合，可提升预测精度
+   - <strong>初步方法</strong>：在 SIREN 交互网络中加入结构编码器，输入 AlphaFold 3 的 RNA 结构嵌入，对比纯序列版
+   - <strong>验证方式</strong>：在 ROBIN 和 HIV-1 TAR 基准上对比 SIREN 与混合版
+   - <strong>可能的失败模式</strong>：AlphaFold 3 对 RNA 结构预测精度有限，结构噪声可能损害性能
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：靶标特异性评估协议标准化
+   - <strong>来源局限/观察</strong>：SIREN 的 derangement 分析是亮点，但缺乏量化指标
+   - <strong>核心假设</strong>：可设计一个「靶标特异性指数」（Target Specificity Index, TSI），量化模型对靶标身份的依赖程度
+   - <strong>初步方法</strong>：定义 TSI = 1 - (打乱后 AUC / 原始 AUC)，在多个模型上测试
+   - <strong>验证方式</strong>：在 SIREN、RNAmigos2 等模型上计算 TSI，验证其区分靶标特异性和配体偏置的能力
+   - <strong>可能的失败模式</strong>：TSI 可能对数据分布敏感，需校准
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：RNA 构象系综的序列-based 模拟增强
+   - <strong>来源局限/观察</strong>：SIREN 避免构象系综，但构象多样性可能影响结合
+   - <strong>核心假设</strong>：用 MD 模拟生成 RNA 构象系综，提取系综级序列特征（如保守性、柔性），可增强 SIREN 的预测
+   - <strong>初步方法</strong>：对训练 RNA 靶标运行短 MD 模拟，计算每个残基的柔性分数，作为额外特征输入 SIREN
+   - <strong>验证方式</strong>：对比有无柔性特征的 SIREN 在 ROBIN 上的性能
+   - <strong>可能的失败模式</strong>：MD 模拟计算成本高，且柔性特征可能引入噪声
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：跨分子类型泛化测试（RNA→蛋白质→DNA）
+   - <strong>来源局限/观察</strong>：SIREN 仅验证于 RNA，但框架应适用于任何核酸或蛋白质
+   - <strong>核心假设</strong>：SIREN 框架可零样本迁移至 DNA-小分子或蛋白质-小分子预测
+   - <strong>初步方法</strong>：用 DNA 语言模型（如 DNABERT）替换 RNA 模型，在 DNA 配体数据集上测试
+   - <strong>验证方式</strong>：对比原 SIREN 和替换后的性能
+   - <strong>可能的失败模式</strong>：不同核酸的序列语义差异大，预训练模型可能不匹配
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present SIREN, a sequence-based framework that ranks small molecules against RNA targets using a pretrained RNA language model, molecular language model embeddings, and physicochemical descriptors. They report that SIREN outperforms structure-based methods on four held-out ROBIN riboswitch targets, achieves strong discrimination on an HIV-1 TAR benchmark without an experimental RNA ensemble, and identifies micromolar-affinity binders in prospective screening against IRES-derived RNA hairpins.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods, or supplementary data were supplied</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, model architecture details, training and evaluation protocols, benchmark statistics, prospective screening data, chemical library composition, experimental validation procedures, and all quantitative results</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially valuable approach to RNA-small molecule interaction prediction that avoids the need for tertiary structure. The conceptual framing is clear and the reported results are promising. However, the absence of any quantitative data, methodological detail, or supporting figures means that the core claims cannot be evaluated from the supplied material. The claim of outperforming structure-based methods, the cross-target analysis, and the prospective validation results all require substantial supporting evidence that is not visible here.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in RNA-targeted drug discovery, computational chemists working on virtual screening, and developers of language model-based approaches for biomolecular interaction prediction would be interested. The work addresses a recognized bottleneck in RNA drug discovery and offers a structure-free alternative that could be broadly applicable.</li>
+<li><strong>Major strengths</strong> The conceptual advance is clear and well motivated. The integration of RNA and molecular language models with physicochemical descriptors is a sensible design choice. The inclusion of prospective experimental validation is a strong feature that goes beyond purely computational benchmarking. The claim of cross-target generalization is important and, if substantiated, would strengthen the case for practical utility.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> SIREN outperforms structure-based methods RNAmigos2, RNAmigos++, and rDock on four held-out ROBIN riboswitch targets in both enrichment and overall discrimination  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> No quantitative results are provided. There are no enrichment scores, discrimination metrics, error bars, or statistical significance values. The comparison to three structure-based methods is stated without any supporting numbers.  </li>
+<li><strong>Why it matters</strong> The central claim of the work is that SIREN outperforms existing structure-based approaches. Without quantitative evidence, this claim cannot be assessed, and the reader cannot determine whether the reported advantage is meaningful or marginal.  </li>
+<li><strong>Resolution test</strong> Provide the relevant metrics for all methods on all four targets, including confidence intervals and statistical tests where appropriate.  </li>
+<li><strong>Concern ID</strong> R1-M2  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> A cross-target derangement analysis confirms that SIREN rankings depend on RNA identity rather than general ligand propensity alone  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> The derangement analysis is described but no results are shown. It is unclear what the analysis entails, how it was performed, and what the outcome was.  </li>
+<li><strong>Why it matters</strong> This analysis is presented as evidence that the model is not simply learning a ligand-based bias. Without seeing the analysis and its results, the claim of target-specific learning is unsupported.  </li>
+<li><strong>Resolution test</strong> Describe the derangement procedure and report the quantitative outcome that supports the conclusion.  </li>
+<li><strong>Concern ID</strong> R1-M3  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> On an independent HIV-1 TAR benchmark, SIREN achieves strong discrimination without an experimentally derived RNA conformational ensemble  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> No discrimination metric is reported. The benchmark composition and the comparison baseline are not described.  </li>
+<li><strong>Why it matters</strong> This is a key transferability claim. Without a quantitative result and a clear description of the benchmark, the claim of strong discrimination cannot be verified.  </li>
+<li><strong>Resolution test</strong> Report the discrimination metric, the benchmark details, and the comparison to relevant baselines.  </li>
+<li><strong>Concern ID</strong> R1-M4  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> Prospective screening against IRES-derived RNA hairpins from cMyc and XIAP mRNAs identifies multiple experimentally validated, micromolar-affinity binders from a diverse chemical library  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> No details are given on the chemical library, the number of compounds screened, the hit rate, the affinity values, or the experimental validation method.  </li>
+<li><strong>Why it matters</strong> Prospective experimental validation is a major strength of the work, but without the underlying data the claim is not assessable. The reader cannot judge the significance of the findings or the rigor of the validation.  </li>
+<li><strong>Resolution test</strong> Provide the screening details, hit rates, affinity measurements, and validation protocols.  </li>
+<li><strong>Concern ID</strong> R1-M5  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Claim pointer</strong> SIREN integrates a pretrained RNA language model with molecular language model embeddings and physicochemical descriptors through an interaction network  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> No details are given on the specific language models, the interaction network architecture, the training data, or the training procedure.  </li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for computational methods. Without these details, the method cannot be reimplemented or independently evaluated.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide full methodological details in the main text or supplementary materials.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong>  </p>
+</li>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Terminology  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The term "derangement analysis" is used without definition.  </li>
+<li><strong>Required correction</strong> Define the term and explain the procedure in the main text.  </li>
+<li><strong>Concern ID</strong> R1-m2  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Benchmark description  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The ROBIN riboswitch targets are described as "held-out" but the relationship between the training set and these targets is not specified.  </li>
+<li><strong>Required correction</strong> Clarify the sequence or structural similarity between training and held-out targets.  </li>
+<li><strong>Concern ID</strong> R1-m3  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Comparison framing  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The comparison to structure-based methods is framed as a general advantage, but the abstract does not acknowledge potential trade-offs such as computational cost or applicability limits.  </li>
+<li>
+<p><strong>Required correction</strong> Add a brief statement on the complementary nature of the approach and any known limitations.</p>
+</li>
+<li>
+<p><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4, R1-M5. The absence of quantitative results and methodological detail means that none of the central claims can be verified from the supplied material.</p>
+</li>
+<li>
+<p><strong>Assessment against Nature-style criteria</strong>  </p>
+</li>
+<li><strong>Originality</strong> The approach is conceptually original in combining RNA and molecular language models for structure-free interaction prediction. This is a plausible advance over existing methods.  </li>
+<li><strong>Scientific importance</strong> The problem addressed is important for RNA-targeted drug discovery. If the claims are substantiated, the work would have clear practical value.  </li>
+<li><strong>Interdisciplinary readership</strong> The work would appeal to computational biologists, medicinal chemists, and RNA biologists. The abstract is written in a way that is broadly accessible.  </li>
+<li><strong>Technical soundness</strong> Cannot be assessed from the abstract alone. The lack of quantitative results and methodological detail prevents evaluation.  </li>
+<li>
+<p><strong>Readability for nonspecialists</strong> The abstract is clear and well structured. The terminology is mostly accessible, though "derangement analysis" would benefit from definition.</p>
+</li>
+<li>
+<p><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual framing is promising and the reported results are potentially significant, but the absence of quantitative data and methodological detail means that the core claims cannot be evaluated. The manuscript would need to be reviewed in full before a supportive recommendation could be considered.</p>
+</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that SIREN outperforms structure-based methods on four ROBIN riboswitch targets is unsupported due to the absence of quantitative results.</li>
+<li>The claim that cross-target derangement analysis confirms target-specific ranking is unsupported because the analysis and its results are not shown.</li>
+<li>The claim of strong discrimination on the HIV-1 TAR benchmark is unsupported because no metric is reported.</li>
+<li>The claim of identifying multiple experimentally validated micromolar-affinity binders in prospective screening is unsupported because no screening or validation data are provided.</li>
+<li>The general claim that SIREN generalizes to unseen RNA targets and transfers across independent benchmarks is not assessable from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

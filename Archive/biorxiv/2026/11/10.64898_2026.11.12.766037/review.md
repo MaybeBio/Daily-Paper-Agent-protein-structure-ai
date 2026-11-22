@@ -1,0 +1,87 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the supplied abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors introduce RFD4-Proteina, a deep learning model for biomolecular design operating in a shared chemical and conformational latent space that covers proteins, modified amino acids, sugars, DNA, and RNA. The model combines intrinsic reasoning (recurrent refinement) and extrinsic reasoning (constraint-guided search) with force-field supervision. The authors claim superior in silico design success rates and throughput relative to prior methods, equivalence or superiority to specialist methods across four design tasks, and experimental validation across binders, phosphorylation recognition, glycosylation control, and enzyme catalysis including a de novo enzyme for active pharmaceutical ingredient synthesis.
+- **Visible evidence base** Abstract text only. No quantitative results, benchmark definitions, baseline specifications, experimental protocols, or statistical analyses are visible.
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods section, benchmark details, baseline method versions and hyperparameters, experimental validation protocols, statistical significance measures, and any code or data availability statements.
+
+## Reviewer
+- **Overall assessment** The abstract describes an ambitious and potentially significant advance in biomolecular design, unifying multiple molecular modalities and reasoning strategies within a single latent space. The scope of claimed capabilities is broad, and the experimental demonstrations are extensive. However, the abstract alone provides no quantitative evidence, no methodological detail, and no basis for assessing the validity of the comparative claims. The central claims of superiority over prior methods and equivalence to specialist methods cannot be evaluated from the supplied material. The work is likely to be of high interest to the protein design and computational biology communities if the underlying evidence is robust, but the case is not established from the abstract alone.
+- **Who would be interested in the results, and why** Computational protein designers, structural biologists, enzyme engineers, and researchers in deep learning for molecular science would be interested. The claim of a unified model spanning multiple chemistries with experimental validation across diverse functions addresses a long-standing goal in the field. The potential for de novo enzyme design for pharmaceutical synthesis would also attract industrial and translational researchers.
+- **Major strengths** The conceptual framing of intrinsic and extrinsic reasoning within a shared latent space is clear and compelling. The breadth of molecular modalities covered is notable. The inclusion of force-field supervision is a sensible design choice for physical plausibility. The experimental scope, including binders, post-translational modification recognition, glycosylation control, and enzyme catalysis, is impressive if substantiated.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim higher design success rates and greater generation throughput than all previous methods evaluated across in silico benchmarks.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No quantitative results are provided. Success rates, throughput numbers, benchmark names, baseline identities, and statistical comparisons are entirely absent.
+  - **Why it matters** The central comparative claim of the paper cannot be assessed without these data. The claim of superiority over "all previous methods evaluated" is unverifiable from the abstract.
+  - **Resolution test** Provide benchmark definitions, baseline versions, success rate and throughput values with confidence intervals, and statistical tests in the full manuscript.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim the same model performs equivalently to or better than state-of-the-art specialist methods for side-chain packing, sequence design, conformational sampling, and design refinement.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No metrics, datasets, or baseline specifications are given for any of the four tasks. The phrase "equivalently to or better than" is not operationalized.
+  - **Why it matters** Equivalence claims require statistical testing and predefined thresholds. Without these, the claim is not falsifiable.
+  - **Resolution test** Report task-specific metrics, baseline versions, and statistical equivalence or superiority tests with defined margins.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim experimental validation of binders, phosphorylation recognition, glycosylation control, and enzyme catalysis, including a first proof-of-concept de novo designed enzyme for active pharmaceutical ingredient synthesis.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No experimental details are provided. Binding affinities, specificity measurements, glycosylation outcomes, enzyme kinetic parameters, and the identity of the pharmaceutical ingredient are all absent.
+  - **Why it matters** Experimental claims of this magnitude require detailed protocols, controls, and quantitative readouts. The "first proof-of-concept" claim is particularly strong and needs explicit support.
+  - **Resolution test** Provide experimental methods, control experiments, quantitative measurements, and reproducibility statements in the full manuscript.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Conceptual clarity
+  - **Claim pointer** The authors describe "intrinsic and extrinsic reasoning within a shared chemical and conformational latent space" and "recurrent refinement to adaptively allocate computation."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The terms "intrinsic reasoning," "extrinsic reasoning," and "adaptive computation allocation" are not defined with sufficient precision to understand the architectural innovations.
+  - **Why it matters** The conceptual novelty of the approach depends on these mechanisms being clearly specified and distinguished from existing methods.
+  - **Resolution test** Provide a formal description of the architecture, the reasoning mechanisms, and how they differ from prior approaches in the methods section.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Latent space composition
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The abstract states the latent space encompasses "standard and modified amino acids, sugars, DNA, and RNA" but does not clarify whether all modalities are jointly trained or whether the space is modular.
+  - **Required correction** Clarify the training regime and whether the latent space is shared across all modalities or composed of modality-specific subspaces.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Force-field supervision
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The force-field supervision is mentioned but not specified. The choice of force field and the weighting scheme could materially affect results.
+  - **Required correction** Specify the force field used, the supervision scheme, and the relative weighting of force-field and learned losses.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Benchmark scope
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The abstract does not state how many benchmarks were used or whether they are standard community benchmarks or newly introduced.
+  - **Required correction** List benchmark names and indicate whether they are established or novel.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** "First proof-of-concept" claim
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The claim of a "first proof-of-concept demonstration of a de novo designed enzyme for active pharmaceutical ingredient synthesis" is strong and would benefit from a citation or explicit comparison to prior art.
+  - **Required correction** Provide a literature context or explicit statement of why this constitutes a first demonstration.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, and R1-M3 are blocking. The absence of quantitative results, baseline specifications, and experimental details means the core claims of the paper are not assessable from the supplied material.
+- **Assessment against Nature-style criteria** Originality: The conceptual combination of a shared multimodal latent space with intrinsic and extrinsic reasoning appears novel, but the abstract does not provide enough detail to distinguish it from prior work. Scientific importance: If substantiated, the claims would represent a significant advance in biomolecular design with broad applicability. Interdisciplinary readership: The work spans machine learning, structural biology, and enzyme engineering, which would appeal to a broad audience. Technical soundness: Cannot be assessed from the abstract. Readability for nonspecialists: The abstract is well written and accessible, though some terms such as "intrinsic reasoning" and "extrinsic reasoning" would benefit from brief definitions.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framing is promising and the scope is impressive, but the absence of quantitative and experimental detail in the abstract prevents any assessment of validity. A full manuscript with detailed methods, benchmarks, and experimental results would be required to evaluate the claims.
+
+## Risk / unsupported claims
+- The claim of higher design success rates and greater throughput than all previous methods evaluated is unsupported by any quantitative data in the abstract.
+- The claim of equivalence or superiority to specialist methods across four tasks is unsupported by any metrics or statistical tests.
+- The claim of experimental validation across binders, phosphorylation recognition, glycosylation control, and enzyme catalysis is unsupported by any experimental details or quantitative outcomes.
+- The claim of a "first proof-of-concept demonstration of a de novo designed enzyme for active pharmaceutical ingredient synthesis" is unsupported and would require explicit comparison to prior art.
+- The architectural claims regarding intrinsic and extrinsic reasoning and adaptive computation allocation are not defined with sufficient precision to be evaluated.

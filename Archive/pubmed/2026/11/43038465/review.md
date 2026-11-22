@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary material were provided
+- **Shared manuscript claim summary** The authors use Multi-Conformation Continuum Electrostatics (MCCE) calculations on 41 experimental Complex I structures spanning bacteria, cyanobacteria, insects, and mammals to identify conserved proton-loading clusters in the E channel. They report that closed E-channel conformations bind approximately one additional proton relative to open conformations, that proton affinity is governed by both titrating residues and the surrounding electrostatic environment, and that evolutionary conservation of proton-loading function is achieved through preservation of a local electrostatic architecture rather than through conservation of specific residues.
+- **Visible evidence base** Abstract text only; no quantitative results, methodological details, or structural analyses are visible
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, computational methods description, validation of MCCE parameters, structural alignment details, protonation state distributions, and statistical analyses
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting hypothesis that functional conservation of proton loading in Complex I arises from electrostatic architecture rather than residue identity. The computational approach is appropriate in principle, and the breadth of species sampled is commendable. However, the abstract provides insufficient quantitative detail to evaluate the robustness of the central claims. Key assertions about proton occupancy differences, cluster composition, and electrostatic compensation are stated without supporting numbers or statistical measures. The manuscript may ultimately be valuable, but the case as presented in the abstract is not fully established.
+- **Who would be interested in the results, and why** Researchers in bioenergetics, membrane protein biophysics, and computational biochemistry would find these results relevant. The work addresses a fundamental question about how proton pumping function is preserved across divergent evolutionary lineages, which is of interest to those studying respiratory Complex I mechanisms, proton-coupled transport, and the evolutionary constraints on membrane protein function. The methodological approach using continuum electrostatics on a large structural dataset may also appeal to computational biologists developing tools for predicting protonation behavior in homologous protein families.
+- **Major strengths** The study addresses a significant and unresolved question about functional conservation in a key bioenergetic enzyme. The use of 41 experimental structures spanning diverse species is a substantial dataset that lends potential weight to evolutionary conclusions. The conceptual framing that electrostatic environment, rather than residue identity, drives functional conservation is a testable and mechanistically meaningful hypothesis. The distinction between ensemble-averaged protonation and integer microstates reflects appropriate physical rigor.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The abstract claims that closed E-channel conformations have approximately one more proton in the cluster than open conformations.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The abstract states a difference of approximately one proton between conformational states but provides no quantitative values, error estimates, or statistical significance. It is unclear whether this difference is consistent across all 41 structures, whether it varies by species, or whether it reflects a robust physical signal or an artifact of the computational method.  
+  - **Why it matters** This claim is central to the functional interpretation that conformational state modulates proton loading. Without supporting numbers and variability measures, the reader cannot assess whether the observed difference is meaningful or within the noise of the MCCE calculations.  
+  - **Resolution test** Provide the mean proton occupancy for open and closed conformations across all structures, with standard deviations, per-species breakdowns, and a statistical test demonstrating the significance of the difference.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Methodological transparency  
+  - **Claim pointer** The abstract claims that MCCE calculations identified five to seven residues per species that function as a proton-loading cluster.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The criteria for defining a proton-loading cluster are not described. It is unclear how residues were assigned to the cluster, what occupancy threshold or interaction criterion was used, and whether the cluster definition was applied consistently across all species. Without this information, the claim of five to seven residues cannot be evaluated.  
+  - **Why it matters** The cluster composition is the foundation for the evolutionary comparison. If cluster assignment is arbitrary or method-dependent, the conclusion that divergent proteins use alternative residues while preserving electrostatic architecture may be an artifact of the clustering procedure.  
+  - **Resolution test** Describe the operational definition of a proton-loading cluster, including any occupancy or interaction thresholds, and demonstrate that the cluster assignment is robust to reasonable variations in these parameters.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The abstract claims that closely related proteins use nearly the same cluster of residues, whereas more divergent proteins substitute alternative proton-handling residues and modify fixed-charge groups to preserve cluster proton affinity.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** This evolutionary claim is presented as a central finding, but the abstract provides no comparative data. No examples of specific substitutions, no quantification of electrostatic compensation, and no phylogenetic analysis are shown. The claim that electrostatic architecture is conserved while residues diverge requires direct comparison of calculated proton affinities across species with identified compensatory changes.  
+  - **Why it matters** The central thesis of the paper rests on this evolutionary analysis. Without visible evidence of the specific residue substitutions and electrostatic modifications, the conclusion that electrostatic environment rather than residue identity drives conservation is not supported by the material provided.  
+  - **Resolution test** Present a comparative analysis showing at least one example of divergent species pairs, the specific residues that differ, the calculated electrostatic contributions of those residues, and how fixed-charge modifications compensate to maintain proton affinity.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Validation  
+  - **Claim pointer** The abstract implies that MCCE calculations reliably predict protonation states in Complex I E-channel residues.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** No validation of the MCCE method against experimental data is mentioned. Given that continuum electrostatics calculations are sensitive to parameter choices such as dielectric constants, protonation reference values, and conformational sampling, the absence of any benchmark against known pKa values or mutational data weakens confidence in the quantitative claims.  
+  - **Why it matters** The proton occupancy differences and affinity calculations are only as reliable as the underlying method. Without validation, the reader cannot distinguish genuine physical predictions from parameter-dependent artifacts.  
+  - **Resolution test** Provide validation of MCCE predictions against experimentally determined pKa values or functional data for Complex I residues, or justify the parameter choices with sensitivity analyses.  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Definition of E channel  
+  - **Evidence pointer** Abstract text  
+  - **Issue** The abstract refers to the E channel without defining its structural boundaries or the specific residues included in the five E-channel subunits. Readers unfamiliar with Complex I nomenclature may not know which proton pathway is being discussed.  
+  - **Required correction** Briefly define the E channel and its subunits in the introduction or methods, or provide a structural reference.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Terminology  
+  - **Affected element** Use of "electrostatic architecture"  
+  - **Evidence pointer** Abstract text  
+  - **Issue** The term "electrostatic architecture" is introduced without a precise definition. It is unclear whether this refers to the spatial arrangement of charged residues, the calculated electrostatic potential field, or some other metric.  
+  - **Required correction** Define the term operationally, specifying how electrostatic architecture is quantified in the analysis.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Species coverage  
+  - **Evidence pointer** Abstract text  
+  - **Issue** The abstract lists bacteria, cyanobacteria, insects, and mammals but does not indicate how many structures represent each group or whether the evolutionary conclusions are driven by any particular lineage.  
+  - **Required correction** Provide a breakdown of structures by species or taxonomic group in the results.  
+  - **Concern ID** R1-m4  
+  - **Severity** Minor  
+  - **Axis** Interpretation  
+  - **Affected element** Functional significance of proton occupancy difference  
+  - **Evidence pointer** Abstract text  
+  - **Issue** The abstract states that closed conformations have approximately one more proton in the cluster but does not explain the functional consequence of this difference for proton pumping.  
+  - **Required correction** Clarify how the occupancy difference relates to the pumping mechanism, for example by linking it to proton release or gating.  
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The central quantitative claims about proton occupancy differences, cluster composition, and evolutionary compensation are not supported by the visible evidence. The methodological validation is absent. These issues must be resolved before the core hypothesis can be considered established.
+- **Assessment against Nature-style criteria**  
+  - Originality: The hypothesis that electrostatic environment rather than residue identity drives functional conservation is a novel framing for Complex I evolution. This is a potentially original contribution.  
+  - Scientific importance: The question of how proton pumping function is preserved across divergent species is important for understanding bioenergetic mechanisms and evolutionary constraints. The topic is of broad significance.  
+  - Interdisciplinary readership: The work bridges structural biology, computational biophysics, and evolutionary biology. The abstract is written in a way that is largely accessible to nonspecialists, though some terminology assumes familiarity with Complex I.  
+  - Technical soundness: Cannot be fully assessed from the abstract. The MCCE approach is established, but the absence of validation and quantitative detail prevents evaluation of technical rigor.  
+  - Readability for nonspecialists: The abstract is generally clear, but the term "electrostatic architecture" and the E channel concept could benefit from brief definition. The writing is otherwise accessible.
+- **Recommendation posture** Supportive if technical concerns are resolved. The hypothesis is interesting and the dataset is substantial, but the abstract alone does not provide sufficient evidence to establish the central claims. The manuscript should be evaluated after the full methods, quantitative results, and validation are made available.
+
+## Risk / unsupported claims
+- The claim that closed E-channel conformations have approximately one more proton than open conformations is unsupported by visible quantitative data.
+- The claim that five to seven residues form a proton-loading cluster in each species is unsupported without a defined clustering criterion.
+- The claim that divergent proteins substitute alternative residues and modify fixed-charge groups to preserve proton affinity is unsupported without comparative examples.
+- The claim that conservation depends more strongly on electrostatic environment than on residue identity is a reasonable hypothesis but is not established from the abstract alone.
+- The general applicability of MCCE predictions to Complex I protonation states is unvalidated in the visible material.

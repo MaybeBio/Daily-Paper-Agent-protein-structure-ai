@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors present FoldMapper, a protein inverse folding model that uses structure-derived evolutionary profiles (SPSF) and a multiscale graph encoder to achieve state-of-the-art sequence recovery and structure self-consistency across multiple benchmarks, while avoiding the circular dependency on sequence-based multiple sequence alignments
+- **Visible evidence base** Abstract text only; no quantitative results beyond headline numbers, no methodological details, no benchmark descriptions, no statistical analyses
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, benchmark definitions, baseline descriptions, ablation details, profile-quality analysis methodology, and code or data availability statements
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting approach to a known limitation in inverse folding, namely the circular dependency on sequence-derived evolutionary information. The reported performance numbers are competitive with or better than existing methods. However, the abstract alone provides insufficient detail to evaluate the validity of the core claims. Key methodological aspects, such as how structural homologues are retrieved by shape alone, how the SPSF profile is constructed, and how the multiscale graph encoder operates, are not described. The benchmark results are presented without context regarding baseline comparability, statistical significance, or experimental setup. The claim that structure itself encodes recoverable evolutionary information is intriguing but cannot be assessed from the supplied material. The manuscript may represent a meaningful contribution, but the evidence base provided is too thin to establish the case.
+- **Who would be interested in the results, and why** Computational biologists and machine learning researchers working on protein design, particularly those focused on inverse folding, structure-based sequence design, and the integration of evolutionary information into deep learning models. The potential to bypass sequence-homology search in favor of structure-only evolutionary profiles could be of interest to researchers developing de novo protein design pipelines and those working on proteins with few known homologues.
+- **Major strengths** The conceptual framing addresses a real limitation in existing inverse folding methods. The reported performance across multiple benchmarks, including de novo and binder backbones, suggests broad applicability. The Pareto front claim for recovery and diversity indicates attention to a trade-off that is often neglected in the field.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "It retrieves structural homologues by shape alone, then aggregates their amino-acid identities into a per-residue structural position-specific frequency (SPSF) profile"
+  - **Evidence pointer** Methods section, location not provided
+  - **Concern** The abstract states that structural homologues are retrieved by shape alone, but provides no description of the retrieval method, the database used, the similarity threshold, or how the retrieved set is filtered. Without this information, it is impossible to assess whether the retrieved homologues are truly independent of sequence information or whether the method introduces hidden sequence bias.
+  - **Why it matters** The central claim of the paper is that FoldMapper breaks the circular dependency on sequence-based alignments. If the structural retrieval method implicitly uses sequence information, or if the retrieved set is contaminated by sequence-similar proteins, the core premise of the paper would be undermined.
+  - **Resolution test** Provide a detailed description of the structural retrieval method, including the database, the shape similarity metric, any filtering steps, and an analysis demonstrating that the retrieved homologues are not enriched for sequence similarity beyond what would be expected by chance.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "FoldMapper reaches 60.0% best-of-100 sequence recovery on TED domains, 64.9% on PDB, and 51.3%/53.1% on PPIBindBench non-peptide and peptide binders"
+  - **Evidence pointer** Results section, location not provided
+  - **Concern** The reported recovery numbers are presented without any indication of the variance across test sets, the number of test proteins, or the statistical significance of the differences compared to baselines. The abstract does not state which baselines were compared, how they were configured, or whether the same train and test splits were used.
+  - **Why it matters** Without measures of variance and significance, the reported improvements could be within noise. The absence of baseline descriptions makes it impossible to determine whether the comparison is fair or whether the baselines were optimally configured.
+  - **Resolution test** Provide per-protein results, confidence intervals, and statistical tests comparing FoldMapper to each baseline. Describe the baseline configurations and confirm that identical train and test splits were used across all methods.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Structure self-consistency surpasses all baselines on RFdiffusion de novo monomer and binder backbones, and matches the strongest baselines on natural proteins"
+  - **Evidence pointer** Results section, location not provided
+  - **Concern** The abstract reports self-consistency results but does not define the metric, describe the protocol for generating and evaluating designs, or specify the number of designs evaluated. The distinction between de novo and natural backbones is mentioned but not elaborated.
+  - **Why it matters** Self-consistency is a critical metric for practical utility in design. Without a clear definition and protocol, the results cannot be reproduced or compared to other work. The claim of matching the strongest baselines on natural proteins is vague and does not indicate whether this is a positive or negative result.
+  - **Resolution test** Define the self-consistency metric, describe the design and evaluation protocol, report the number of designs and backbones tested, and provide per-backbone results for all methods.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Originality
+  - **Claim pointer** "Ablations and profile-quality analyses show that structure itself encodes recoverable evolutionary information, accessible without a sequence-homology search"
+  - **Evidence pointer** Ablations and profile-quality analyses, location not provided
+  - **Concern** The abstract claims that ablations demonstrate the recoverability of evolutionary information from structure alone, but provides no details on what was ablated, what the control conditions were, or what the profile-quality analyses measured. The claim is presented as a conclusion without any visible supporting evidence.
+  - **Why it matters** This is the most conceptually significant claim in the paper. If true, it would have implications beyond inverse folding. However, the abstract provides no basis for evaluating whether the ablations were designed to rule out alternative explanations, such as the model learning sequence patterns from the training set rather than from the retrieved profiles.
+  - **Resolution test** Describe the ablation design, including what components were removed and what the expected outcomes would be under alternative hypotheses. Provide the profile-quality metrics and explain how they demonstrate that the profiles carry evolutionary signal independent of sequence homology.
+
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract terminology
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The term "best-of-100 sequence recovery" is used without definition. Nonspecialist readers may not know what this metric means or why it is reported.
+  - **Required correction** Define the metric in the abstract or provide a brief explanation of why best-of-100 is reported rather than a single-shot recovery rate.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Interdisciplinary readership
+  - **Affected element** Benchmark descriptions
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The benchmarks TED, PDB, and PPIBindBench are named without any description of what they contain or why they are appropriate for evaluating inverse folding.
+  - **Required correction** Add a brief description of each benchmark, including the number of proteins and the type of structures included.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Baseline comparisons
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract states that FoldMapper "lies on the recovery-diversity Pareto front" but does not name the baselines that were used to construct the Pareto front or how diversity was measured.
+  - **Required correction** Name the baselines and define the diversity metric in the abstract or refer to a figure that presents this information.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Model architecture description
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The phrase "sparse profile-conditioned encoding into a dense structure-conditioned message-passing network" is dense and may be difficult for nonspecialists to parse.
+  - **Required correction** Simplify the architecture description or add a brief explanation of what each component does in plain language.
+
+## Risk / unsupported claims
+- The claim that FoldMapper "breaks the circularity" of sequence-derived evolutionary information cannot be verified from the abstract alone, as the structural retrieval method is not described.
+- The claim that FoldMapper "lies on the recovery-diversity Pareto front" is unsupported without naming baselines or defining the diversity metric.
+- The claim that "structure itself encodes recoverable evolutionary information" is presented as a conclusion but the supporting ablations and analyses are not visible in the supplied material.
+- All quantitative performance claims (60.0%, 64.9%, 51.3%/53.1%) are unverifiable without information on variance, test set composition, and baseline configurations.
+- The self-consistency results are not assessable without a definition of the metric and the evaluation protocol.

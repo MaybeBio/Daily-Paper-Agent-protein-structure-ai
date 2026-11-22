@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43056392",
+  "title": "AlphaInterp: Revealing how AlphaFold 3 processes structure, confidence, and evolutionary information.",
+  "authors": "Feldman, Jonathan; Skolnick, Jeffrey",
+  "journal": "PLoS computational biology",
+  "published_date": "2026-11-19",
+  "window": {
+    "start": "2026-11-15",
+    "end": "2026-11-21"
+  },
+  "score": 9,
+  "one_liner_zh": "该文通过机制可解释性方法揭示AlphaFold 3如何将进化信息转化为蛋白质结构知识，核心聚焦蛋白质结构预测模型内部计算原理，与课题高度相关。",
+  "abstract": "How does evolutionary information become structural knowledge? AlphaFold 3 predicts protein structures and biomolecular assemblies with remarkable accuracy, yet how it transforms comparative sequence information into three-dimensional structure remains poorly understood. Here, we use mechanistic interpretability to follow this transformation through AlphaFold 3 and identify a computational principle underlying its structural inference. By extracting single- and pair-representations across the model's forward pass and combining representational-geometry analysis, linear probing, activation patching, and perturbation of the multiple-sequence alignment (MSA) and its phylogenetic diversity, we show that AlphaFold 3 does not simply infer structure from raw sequence nor from MSA depth. Instead, a small number of sufficiently divergent homologues provides enough comparative information to largely recover the structure predicted using the full MSA. The pairformer transforms this evolutionary signal into a compact latent space in which residue-pair distances, contacts, fold similarity, and structural confidence become progressively decodable. Removing the MSA disrupts these latent geometries. Replacing it with evolutionarily similar homologues provides substantially less information, while evolutionarily unrelated sequences fail to rescue prediction despite preserving the formal alignment input. In contrast, phylogenetically diverse MSA subsampling largely restores both prediction accuracy and representational coherence. These results suggest that AlphaFold 3 has learned to infer structure by constraining its geometric priors and structural hypotheses by the sequence variation of the MSA. This framework helps explain both the model's remarkable predictive power and its characteristic failure modes, with direct implications for protein design, conformational diversity, out-of-distribution generalization, and the interpretation of model confidence.",
+  "abstract_zh": "进化信息如何转化为结构知识？AlphaFold 3 以显著准确性预测蛋白质结构和生物分子组装体，但其如何将比较序列信息转化为三维结构仍知之甚少。在此，我们使用机制可解释性（mechanistic interpretability）追踪这一转化过程贯穿 AlphaFold 3，并识别其结构推断所依据的计算原理。通过提取模型前向传递中的单表示和双表示，并结合表征几何分析、线性探针、激活修补以及对多序列比对（MSA）及其系统发育多样性的扰动，我们表明 AlphaFold 3 并非简单地从原始序列或 MSA 深度推断结构。相反，少数足够分化的同源物提供了足够的比较信息，能在很大程度上恢复使用完整 MSA 所预测的结构。Pairformer 将这一进化信号转化为紧凑的潜在空间，在其中残基对距离、接触、折叠相似性和结构置信度逐渐变得可解码。移除 MSA 会破坏这些潜在几何结构。用进化上相似的同源物替换它提供的信息显著减少，而进化上无关的序列尽管保留了形式上的比对输入，却无法挽救预测。相比之下，系统发育多样化的 MSA 子采样在很大程度上恢复了预测准确性和表征连贯性。这些结果表明，AlphaFold 3 已学会通过利用 MSA 的序列变异来约束其几何先验和结构假设，从而推断结构。这一框架有助于解释模型显著的预测能力及其特有的失败模式，对蛋白质设计、构象多样性、分布外泛化以及模型置信度的解释具有直接影响。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43056392/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43056392/",
+  "paper_page_path": "papers/pubmed/43056392/index.html"
+}

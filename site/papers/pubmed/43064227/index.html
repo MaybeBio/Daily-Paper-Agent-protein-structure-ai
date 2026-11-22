@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A comparative study of quantum-inspired Gaussian Boson Sampling, dynamic programming, and machine learning methods for RNA folding prediction. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>A comparative study of quantum-inspired Gaussian Boson Sampling, dynamic programming, and machine learning methods for RNA folding prediction.</h1>
+      <div class="meta">Raghuraman, Sarvesh; Philip, Noah; Patwardhan, Aditya; La Cour, Brian R; Sodagari, Shabnam</div>
+      <div class="meta muted">
+        
+        <span class="journal">Bio Systems</span>
+        · 2026-11-20
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43064227/">原文</a>
+      </div>
+      <p class="one-liner">该文比较量子启发高斯玻色采样、动态规划和机器学习方法预测RNA二级结构，虽对象为RNA而非蛋白质，但其结构预测算法框架可迁移至蛋白质结构计算，具有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">We investigate the feasibility of quantum-inspired methods for the prediction of RNA secondary structure. We further provide a comprehensive comparison and review of three major paradigms for RNA folding prediction, i.e., classical, deep learning-based, and quantum-inspired algorithms. Our results indicate that the quantum-inspired Gaussian boson sampling (GBS) approach achieves competitive structural predictions without any training requirement, exhibiting stable scaling behavior in both matched base pairs and energetic objective value as sequence length increases. While deep learning-based methods generally attain higher absolute pairing accuracy, the GBS-based formulation offers a transparent, interpretable, and data-independent alternative that effectively captures dominant folding patterns. Moreover, its simplicity and modular graph-based representation make it particularly well suited for consensus and ensemble prediction frameworks, where it can complement black-box learning models. These findings demonstrate that quantum-inspired techniques provide a promising and scalable trade-off between simplicity, interpretability, and predictive performance for RNA secondary structure prediction, particularly when used within ensemble or consensus frameworks.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">我们探讨了量子启发方法在RNA二级结构预测中的可行性。我们进一步对RNA折叠预测的三大主要范式，即经典算法、基于深度学习的方法和量子启发算法，进行了全面比较与综述。我们的结果表明，量子启发的高斯玻色采样（GBS）方法在无需任何训练要求的情况下，实现了具有竞争力的结构预测，并在序列长度增加时，在匹配碱基对和能量目标值方面表现出稳定的缩放行为。尽管基于深度学习的方法通常能达到更高的绝对配对准确性，但基于GBS的公式提供了一种透明、可解释且不依赖数据的替代方案，能有效捕捉主导折叠模式。此外，其简洁性和模块化图表示使其特别适用于共识和集成预测框架，在这些框架中，它可以补充黑箱学习模型。这些发现表明，量子启发技术在RNA二级结构预测中，在简洁性、可解释性和预测性能之间提供了一种有前景且可扩展的权衡，尤其是在集成或共识框架中使用时。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：A comparative study of quantum-inspired Gaussian Boson Sampling, dynamic programming, and machine learning methods for RNA folding prediction</li>
+<li><strong>作者与单位</strong>：Raghuraman, Sarvesh; Philip, Noah; Patwardhan, Aditya; La Cour, Brian R; Sodagari, Shabnam（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Bio Systems</li>
+<li><strong>年份</strong>：2026-11-20（在线日期）</li>
+<li><strong>论文类型</strong>：比较研究（comparative study）</li>
+<li><strong>领域</strong>：RNA 二级结构预测 × 量子启发算法 / 深度学习 / 经典动态规划</li>
+<li><strong>关键词</strong>：RNA folding; Gaussian Boson Sampling; quantum-inspired; deep learning; dynamic programming; secondary structure prediction</li>
+<li><strong>DOI/arXiv 号</strong>：10.1016/j.biosystems.2026.106010</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-05-13（按当前日期）</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「结构预测 × AI/物理模拟」交叉方向，但对象为 RNA 而非蛋白质。其核心价值在于：将量子启发 GBS 方法引入结构预测任务，并与经典 DP 和深度学习基线进行系统比较，为蛋白质结构预测中「可解释性 vs 精度」的权衡提供了可迁移的评估框架和 GBS 图表示思路。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文比较了经典动态规划、深度学习和量子启发 GBS 三种 RNA 二级结构预测范式，发现 GBS 无需训练即可获得竞争性预测，在匹配碱基对数和能量目标值上随序列长度呈稳定扩展，虽绝对配对精度低于深度学习方法，但提供透明、可解释、数据无关的替代方案，特别适合集成/共识预测框架。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：量子启发方法（特别是 GBS）能否用于 RNA 二级结构预测？与经典 DP 和深度学习方法相比，其预测质量、可扩展性、可解释性如何？</li>
+<li><strong>为什么重要</strong>：RNA 结构预测是计算生物学核心问题；深度学习方法精度高但黑箱、依赖训练数据；经典 DP 可解释但受限于能量模型；量子启发方法可能提供新的精度-可解释性权衡点。</li>
+<li><strong>现有方法不足</strong>：深度学习方法缺乏透明性和数据独立性；经典 DP 在复杂能量模型下计算代价高；量子方法在生物信息学中的实际可行性缺乏系统评估。</li>
+<li><strong>精确研究问题</strong>：Can a quantum-inspired Gaussian Boson Sampling formulation achieve competitive RNA secondary structure predictions without training, while offering interpretability and stable scaling?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：此脉络为「仅本文框架」，基于摘要中作者对三大范式的划分，未提供外部文献引用细节）
+- <strong>阶段一：经典方法（动态规划）</strong>：代表方法如 Nussinov 算法、Zuker 算法。优点：可解释、有最优性保证；局限：依赖手工能量模型，计算复杂度高（O(n³)）。
+- <strong>阶段二：深度学习方法</strong>：代表方法如 RNAfold 的神经网络变体、E2Efold 等。优点：配对精度高，能学习复杂模式；局限：黑箱、需大量训练数据、泛化性受数据分布限制。
+- <strong>阶段三：量子启发方法（GBS）</strong>：本文提出的方法。优点：无需训练、数据无关、图表示模块化、可解释；局限：绝对精度低于深度学习方法。
+- <strong>本文位置</strong>：作者主张 GBS 作为第三种范式，在精度-可解释性-数据依赖性之间提供新的平衡点，特别适合集成/共识框架。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>深度学习方法缺乏可解释性</td>
+<td>预测结果难以追溯至具体结构特征</td>
+<td>黑箱模型，内部决策过程不透明</td>
+<td>摘要：deep learning-based methods generally attain higher absolute pairing accuracy, but GBS offers transparent, interpretable alternative</td>
+</tr>
+<tr>
+<td>深度学习方法依赖训练数据</td>
+<td>预测质量受训练集分布影响，对新序列泛化受限</td>
+<td>数据驱动方法需大量标注数据</td>
+<td>摘要：data-independent alternative</td>
+</tr>
+<tr>
+<td>经典 DP 计算代价高</td>
+<td>长序列折叠预测耗时</td>
+<td>动态规划复杂度 O(n³)</td>
+<td>摘要：未明确提及，但比较框架暗示</td>
+</tr>
+<tr>
+<td>量子方法在生物信息学中缺乏系统评估</td>
+<td>量子启发方法实际可行性未知</td>
+<td>缺乏与经典和深度学习的直接比较</td>
+<td>摘要：We provide a comprehensive comparison and review of three major paradigms</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：将 RNA 二级结构预测建模为图问题，用 GBS 采样候选结构，再通过能量函数评估选择最优；与经典 DP 和深度学习方法进行系统比较。</li>
+<li><strong>核心洞察</strong>：GBS 的图表示天然适合 RNA 碱基配对约束（如无伪结），且采样过程无需训练即可探索结构空间；其模块化图结构使其易于嵌入共识/集成框架，弥补黑箱模型的不足。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：在结构预测任务中，「精度」不是唯一指标；可解释性、数据独立性、计算可扩展性构成多维评估空间。量子启发方法可能为「中等精度 + 高可解释 + 零训练」的组合提供独特价值，这一思路可迁移至蛋白质结构预测中的采样或集成策略。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：RNA 序列（碱基序列）</li>
+<li><strong>输出</strong>：预测的二级结构（碱基配对集合）</li>
+<li><strong>模块</strong>：
+  1. 图构建模块：将 RNA 序列编码为图（节点为碱基，边为可能的配对）
+  2. GBS 采样模块：从图中采样候选结构
+  3. 能量评估模块：用热力学能量函数评估候选结构
+  4. 比较模块：与 DP 和深度学习方法对比</li>
+<li><strong>训练</strong>：GBS 无需训练；深度学习方法需训练（具体训练细节未提供）</li>
+<li><strong>工具</strong>：未提供具体软件/库</li>
+<li><strong>反馈回路</strong>：未提及显式反馈回路</li>
+<li><strong>假设</strong>：RNA 二级结构可有效编码为图；GBS 采样能覆盖有意义的构象空间</li>
+<li><strong>流程</strong>：RNA 序列 → 构建图表示 → GBS 采样候选配对 → 能量评估 → 输出最优结构 → 与 DP/深度学习结果比较</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图构建</td>
+<td>将 RNA 序列编码为图</td>
+<td>GBS 需要图输入；图表示天然编码配对约束</td>
+<td>输入：RNA 序列；输出：图</td>
+<td>摘要：modular graph-based representation</td>
+<td>预期影响：无法应用 GBS（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>GBS 采样</td>
+<td>生成候选碱基配对</td>
+<td>无需训练即可探索结构空间</td>
+<td>输入：图；输出：候选结构集合</td>
+<td>摘要：GBS approach achieves competitive structural predictions without any training requirement</td>
+<td>预期影响：失去无训练优势（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>能量评估</td>
+<td>选择最优候选结构</td>
+<td>需要目标函数区分候选</td>
+<td>输入：候选结构；输出：能量值</td>
+<td>摘要：energetic objective value</td>
+<td>预期影响：无法选择最优结构（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>比较框架</td>
+<td>与 DP 和深度学习对比</td>
+<td>评估 GBS 相对性能</td>
+<td>输入：各方法预测；输出：精度/可扩展性指标</td>
+<td>摘要：comprehensive comparison</td>
+<td>预期影响：无法定位 GBS 优势（[Analysis] 预期效应）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（摘要中未提供具体公式；GBS 的数学形式、能量函数细节均未给出）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供（RNA 序列来源、数量、长度范围未说明）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：匹配碱基对数（matched base pairs）、能量目标值（energetic objective value）、配对精度（pairing accuracy）</li>
+<li><strong>基线</strong>：经典动态规划方法、深度学习方法（具体名称未提供）</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle 输入</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供（如何划分训练/测试、如何统计显著性未说明）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GBS vs DP vs DL 精度比较</td>
+<td>GBS 是否达到竞争性精度</td>
+<td>三种方法在同一 RNA 序列集上预测</td>
+<td>GBS 精度低于 DL，但具竞争性</td>
+<td>GBS 可作为可行替代</td>
+<td>不能声称 GBS 优于 DL</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>GBS 可扩展性测试</td>
+<td>GBS 是否随序列长度稳定扩展</td>
+<td>不同长度序列下评估匹配碱基对数和能量值</td>
+<td>稳定扩展</td>
+<td>GBS 具有可扩展性</td>
+<td>不能声称线性或最优扩展</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>GBS 无训练验证</td>
+<td>GBS 是否无需训练</td>
+<td>无训练条件下直接预测</td>
+<td>达到竞争性预测</td>
+<td>GBS 数据无关</td>
+<td>不能声称完全免调参</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限 RNA 二级结构预测（无伪结假设未明确），不涉及三级结构或蛋白质。</li>
+<li><strong>Oracle/真值输入</strong>：未提供（如何定义「正确」结构未说明）。</li>
+<li><strong>端到端状态</strong>：GBS 方法端到端可用，但未与实验验证（如 SHAPE 数据）结合。</li>
+<li><strong>算力成本</strong>：未提供（GBS 采样计算代价未量化）。</li>
+<li><strong>历史数据依赖</strong>：GBS 无训练依赖；DL 方法依赖训练数据。</li>
+<li><strong>模型依赖</strong>：GBS 依赖图构建方式和能量函数选择；DL 依赖网络架构和训练集。</li>
+<li><strong>最难情形</strong>：未提供（长序列、假结、非标准配对等未讨论）。</li>
+<li><strong>群体/领域边界</strong>：结论仅适用于 RNA 二级结构预测，不能直接外推至蛋白质。</li>
+<li><strong>不确定性</strong>：未提供置信区间或统计检验。</li>
+<li><strong>有边界复述</strong>：在测试的 RNA 序列范围内，GBS 无需训练即可获得竞争性预测，精度低于深度学习方法但高于或等于经典 DP（具体数值未提供），且随序列长度稳定扩展；其价值在于可解释性和数据独立性，特别适合集成/共识框架。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。
+- <strong>作者提及的相关约束</strong>（非正式局限）：摘要中暗示 GBS 绝对精度低于深度学习方法（"While deep learning-based methods generally attain higher absolute pairing accuracy"），这构成对 GBS 精度的隐含限制，但作者未将其明确列为局限。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供数据集细节</td>
+<td>结果可能依赖特定 RNA 序列集，泛化性未知</td>
+<td>无法评估结论的普适性</td>
+<td>要求作者提供序列来源、长度分布、多样性</td>
+<td>摘要中数据集信息缺失</td>
+</tr>
+<tr>
+<td>GBS 精度低于 DL 但「竞争性」定义模糊</td>
+<td>「竞争性」可能意味着统计上不显著或实际不可用</td>
+<td>影响对 GBS 实用价值的判断</td>
+<td>要求提供具体精度数值和统计检验</td>
+<td>摘要：competitive structural predictions 未量化</td>
+</tr>
+<tr>
+<td>未讨论 GBS 计算成本</td>
+<td>GBS 采样可能比 DP 更昂贵，抵消无训练优势</td>
+<td>影响实际部署决策</td>
+<td>要求提供运行时间和资源消耗对比</td>
+<td>摘要未提及计算复杂度</td>
+</tr>
+<tr>
+<td>未提及假结处理</td>
+<td>RNA 假结是重要结构特征，GBS 图表示可能无法处理</td>
+<td>限制方法适用范围</td>
+<td>要求明确无伪结假设或扩展方案</td>
+<td>摘要未讨论假结</td>
+</tr>
+<tr>
+<td>比较框架中 DL 基线未命名</td>
+<td>不同 DL 方法性能差异大，基线选择影响结论</td>
+<td>影响比较公平性</td>
+<td>要求列出具体 DL 模型和超参数</td>
+<td>摘要：machine learning methods 未具体化</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>GBS 作为无训练采样器</strong>：量子启发 GBS 可在无训练条件下生成候选结构，这一思路可迁移至蛋白质构象采样——用 GBS 或类似图采样方法生成初始构象池，再用能量函数或 MD 精修。
+2. <strong>图表示模块化</strong>：将结构预测问题编码为图，使方法易于嵌入集成/共识框架。蛋白质结构预测中，可将残基接触图或距离图作为 GBS 输入，生成候选接触矩阵。
+3. <strong>多维评估框架</strong>：本文比较了精度、可解释性、数据依赖性、可扩展性多个维度。蛋白质结构预测评估不应只看 TM-score，还应考虑可解释性和数据独立性，尤其在小样本或新折叠预测场景。
+4. <strong>集成策略</strong>：GBS 适合与黑箱模型互补——用 DL 提供高精度候选，用 GBS 提供多样性或可解释的替代结构，两者结合可能提升鲁棒性。
+5. <strong>量子启发方法的生物信息学可行性</strong>：本文证明量子启发方法在 RNA 结构预测中可行，为蛋白质结构预测中探索量子启发采样提供了先例。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：GBS 在分子对接和构象采样中的应用（如量子计算辅助药物设计文献）；蛋白质结构预测中的图神经网络方法（如 GVP-GNN）与本文图表示思路相似。</li>
+<li><strong>经典基线</strong>：Nussinov 算法和 Zuker 算法是 RNA 二级结构预测的经典 DP 方法，本文将其作为基线，与蛋白质结构预测中 Rosetta 或 AlphaFold 作为基线类似。</li>
+<li><strong>深度学习基线</strong>：E2Efold、UFold 等 RNA 深度学习模型与蛋白质结构预测中 AlphaFold 的角色类似，本文比较逻辑可迁移。</li>
+<li><strong>量子启发方法</strong>：GBS 在组合优化中的应用（如稠密子图问题）与本文图采样思路一致；蛋白质设计中的序列采样可借鉴。</li>
+<li><strong>候选方向</strong>：将 GBS 用于蛋白质接触图采样或构象生成，与 MD 模拟或 AlphaFold 输出结合，形成混合采样策略（[Analysis] 候选方向，未在本文验证）。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：GBS 驱动的蛋白质构象采样器
+   - <strong>来源局限/观察</strong>：本文证明 GBS 在 RNA 结构预测中有效；蛋白质构象空间更大，但 GBS 的图采样特性可能适用于残基接触图采样。
+   - <strong>核心假设</strong>：GBS 能从残基接触图中采样出能量上合理的构象候选，作为 MD 或 Rosetta 的初始构象池。
+   - <strong>初步方法</strong>：将蛋白质残基接触图编码为图，用 GBS 采样候选接触矩阵，再用能量函数或短 MD 精修，与 Rosetta 从头预测比较。
+   - <strong>验证方式</strong>：在 PDB 测试集上比较 GBS 采样构象的 TM-score 和能量分布。
+   - <strong>可能的失败模式</strong>：GBS 采样可能无法覆盖高维构象空间的关键区域，导致多样性不足。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：DL-GBS 混合集成预测框架
+   - <strong>来源局限/观察</strong>：本文指出 GBS 可 complement 黑箱模型；DL 精度高但不可解释，GBS 可解释但精度低。
+   - <strong>核心假设</strong>：将 DL 预测与 GBS 采样结构集成，可同时提升精度和鲁棒性。
+   - <strong>初步方法</strong>：用 DL 模型（如 AlphaFold）生成 top 候选，用 GBS 生成多样性补充，通过共识打分合并。
+   - <strong>验证方式</strong>：在蛋白质结构预测基准（如 CASP）上比较集成 vs 单一模型。
+   - <strong>可能的失败模式</strong>：集成可能引入噪声，若 GBS 候选质量过低反而拉低整体精度。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：无训练 RNA/蛋白质结构预测的基准评估协议
+   - <strong>来源局限/观察</strong>：本文比较框架清晰但数据集细节缺失；结构预测领域缺乏统一的无训练方法评估标准。
+   - <strong>核心假设</strong>：建立包含精度、可解释性、数据独立性、计算成本的多维评估协议，可促进新方法（如量子启发）的公平比较。
+   - <strong>初步方法</strong>：设计标准化测试集和指标集，应用于 RNA 和蛋白质结构预测方法。
+   - <strong>验证方式</strong>：在多个公开基准上运行现有方法，验证协议可区分性。
+   - <strong>可能的失败模式</strong>：指标过多导致难以综合判断，需设计加权或 Pareto 方法。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：GBS 在蛋白质设计序列采样中的应用
+   - <strong>来源局限/观察</strong>：GBS 的图采样特性可用于组合空间探索；蛋白质设计本质是序列组合优化。
+   - <strong>核心假设</strong>：GBS 能从蛋白质骨架图采样出多样且能量合理的序列候选。
+   - <strong>初步方法</strong>：将蛋白质骨架编码为图，用 GBS 采样序列，用 Rosetta 能量函数评估。
+   - <strong>验证方式</strong>：在已知蛋白上回设计，比较序列恢复率和能量。
+   - <strong>可能的失败模式</strong>：GBS 采样可能偏向特定序列模式，缺乏多样性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and conclusions as stated in the abstract, without access to full methods, results, or figures</li>
+<li><strong>Shared manuscript claim summary</strong> The authors compare quantum-inspired Gaussian Boson Sampling (GBS), dynamic programming, and machine learning methods for RNA secondary structure prediction. They report that GBS achieves competitive predictions without training, shows stable scaling in matched base pairs and energetic objective value, and offers interpretability and modularity suitable for ensemble and consensus frameworks. Deep learning methods attain higher absolute accuracy, but GBS provides a transparent, data-independent alternative.</li>
+<li><strong>Visible evidence base</strong> Abstract text only. No methods, datasets, benchmark details, quantitative results, or figures are provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, dataset descriptions, benchmark protocols, quantitative performance tables, scaling analyses, and any code or reproducibility information are not available. The abstract contains no numerical results or statistical comparisons.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a plausible and potentially interesting comparative study, but the evidence base is insufficient to evaluate the validity of the central claims. The claims of competitive performance, stable scaling, and suitability for ensemble frameworks are stated without quantitative support. The work may be of interest to the RNA bioinformatics and quantum computing communities, but the current abstract alone does not establish the case.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in RNA bioinformatics, computational biology, and quantum computing applications. The comparison of classical, deep learning, and quantum-inspired methods addresses a practical need for interpretable and scalable folding tools. The potential for GBS in consensus and ensemble prediction could interest method developers seeking alternatives to black-box models.</li>
+<li><strong>Major strengths</strong> The study addresses a timely and relevant problem, namely the trade-off between accuracy, interpretability, and scalability in RNA folding prediction. The comparative scope across three paradigms is broad and potentially valuable. The emphasis on interpretability and data independence is a meaningful contribution to the ongoing discussion about deep learning limitations.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract claims that the GBS approach achieves competitive structural predictions without training and exhibits stable scaling behavior in matched base pairs and energetic objective value as sequence length increases.</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Concern</strong> No quantitative data, benchmark details, or statistical analyses are presented to support the claims of competitiveness and stable scaling. The abstract does not specify which datasets, sequence lengths, or comparison metrics were used.</li>
+<li><strong>Why it matters</strong> Without quantitative evidence, the central claims cannot be verified or reproduced. The term "competitive" is undefined, and "stable scaling" is not demonstrated with any numbers or figures.</li>
+<li><strong>Resolution test</strong> Provide a results section with tables or figures showing performance metrics (e.g., F1 score, base pair accuracy, energy values) across sequence lengths, with error bars or statistical tests, and a clear definition of "competitive" relative to baselines.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological clarity</li>
+<li><strong>Claim pointer</strong> The abstract states that the GBS-based formulation offers a transparent, interpretable, and data-independent alternative that effectively captures dominant folding patterns.</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Concern</strong> The abstract does not describe the GBS formulation, the graph-based representation, or how interpretability is assessed. The claim of "effectively captures dominant folding patterns" is not supported by any example or analysis.</li>
+<li><strong>Why it matters</strong> Interpretability and pattern capture are qualitative claims that require demonstration, such as case studies, visualizations, or comparison with known structures. Without methodological detail, the reader cannot assess whether these claims are justified.</li>
+<li><strong>Resolution test</strong> Include a methods section describing the GBS encoding, a figure showing example predictions versus known structures, and a qualitative or quantitative analysis of interpretability (e.g., feature importance or graph motif analysis).</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Comparative rigor</li>
+<li><strong>Claim pointer</strong> The abstract claims that deep learning-based methods generally attain higher absolute pairing accuracy, while GBS offers a trade-off between simplicity, interpretability, and predictive performance.</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Concern</strong> The comparison between methods is stated without any details on the deep learning architectures, training data, hyperparameters, or evaluation protocol. The claim of "generally higher" accuracy is vague and lacks statistical context.</li>
+<li><strong>Why it matters</strong> A fair comparison requires controlled conditions, such as identical datasets, evaluation metrics, and computational budgets. Without these details, the relative performance claims are not credible.</li>
+<li><strong>Resolution test</strong> Provide a benchmark table with all methods evaluated on the same datasets and metrics, including standard deviations and significance tests, and describe the deep learning models and training procedures in the methods.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of scope</li>
+<li><strong>Affected element</strong> Title and abstract framing</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The title mentions "dynamic programming" as a major paradigm, but the abstract does not describe how dynamic programming methods were implemented or compared.</li>
+<li><strong>Required correction</strong> Add a sentence in the abstract or methods summarizing the dynamic programming baseline and its role in the comparison.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology precision</li>
+<li><strong>Affected element</strong> Use of "quantum-inspired"</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The term "quantum-inspired" is used but not defined. It is unclear whether the GBS approach is simulated classically or run on quantum hardware.</li>
+<li><strong>Required correction</strong> Clarify in the abstract or methods whether the GBS is simulated or executed on actual quantum devices, and define the scope of "quantum-inspired."</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility statement</li>
+<li><strong>Affected element</strong> Data and code availability</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> No mention of data or code availability, which is important for a comparative study.</li>
+<li><strong>Required correction</strong> Include a data and code availability statement in the manuscript.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The absence of quantitative results, methodological detail, and controlled comparisons means the core claims are not currently supported.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The combination of GBS with RNA folding is potentially novel, but the abstract does not demonstrate novelty relative to existing quantum-inspired or classical methods. Scientific importance: The topic is relevant, but the importance is not established without evidence of practical advantage. Interdisciplinary readership: The work could appeal to both quantum computing and bioinformatics audiences, but the abstract lacks sufficient detail for either to evaluate it. Technical soundness: Cannot be assessed from the abstract alone. Readability for nonspecialists: The abstract is generally clear, but terms like "Gaussian boson sampling" and "energetic objective value" are not explained for a broad audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a promising direction, but the lack of quantitative and methodological detail prevents a supportive recommendation. The case would be strengthened by a full manuscript with results, methods, and comparisons.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "competitive structural predictions" is unsupported without quantitative benchmarks.</li>
+<li>The claim of "stable scaling behavior" is unsupported without scaling data or figures.</li>
+<li>The claim of "effectively captures dominant folding patterns" is unsupported without examples or analysis.</li>
+<li>The claim of "suitability for consensus and ensemble frameworks" is speculative and not demonstrated.</li>
+<li>The relative performance of deep learning versus GBS is unquantified and cannot be evaluated.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

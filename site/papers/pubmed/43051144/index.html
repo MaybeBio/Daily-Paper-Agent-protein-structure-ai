@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAQplugin: Interactive deep learning-based validation of Cryo-EM protein models in ChimeraX. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>DAQplugin: Interactive deep learning-based validation of Cryo-EM protein models in ChimeraX.</h1>
+      <div class="meta">Terashi, Genki; Zhu, Han; Kihara, Daisuke</div>
+      <div class="meta muted">
+        
+        <span class="journal">Structure (London, England : 1993)</span>
+        · 2026-11-18
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43051144/">原文</a>
+      </div>
+      <p class="one-liner">该文开发了基于深度学习的ChimeraX插件DAQplugin，用于冷冻电镜蛋白模型与密度图的实时交互验证和序列错位校正，属于蛋白质结构计算建模中的模型验证与修正工具，方法上使用深度学习但偏工程应用，创新性有限。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Although protein structures are increasingly determined by cryogenic electron microscopy (cryo-EM), structure modeling frequently suffers from residue misassignments and sequence register shifts, particularly in regions with ambiguous density. Here, we present DAQplugin, a ChimeraX plugin for real-time evaluation of protein models against cryo-EM density maps using the deep-learning-based residue-wise model quality (DAQ) score. Unlike existing validation tools applied after model construction, DAQplugin enables interactive validation during model building and refinement. DAQ identifies residue assignment errors, including sequence register shifts, as well as local conformational modeling errors. DAQplugin also guides correction of sequence register shifts by suggesting alternative residue placements along the backbone. The plugin is computationally efficient and runs on standard CPUs without requiring GPU hardware, enabling deep-learning-based validation on ordinary laptops during interactive model building, model-map fitting, and refinement. DAQplugin facilitates more accurate interpretation of cryo-EM density maps and improves the reliability assessment of protein structure models.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">尽管蛋白质结构越来越多地通过冷冻电子显微镜（cryo-EM）确定，但结构建模经常遭受残基错配和序列寄存器移位的问题，尤其是在密度模糊的区域。在此，我们介绍DAQplugin，一个ChimeraX插件，用于利用基于深度学习的残基级模型质量（DAQ）评分，对蛋白质模型与cryo-EM密度图进行实时评估。与在模型构建后应用的现有验证工具不同，DAQplugin能够在模型构建和精修过程中进行交互式验证。DAQ能识别残基分配错误，包括序列寄存器移位，以及局部构象建模错误。DAQplugin还通过建议沿主链的替代残基位置，指导序列寄存器移位的修正。该插件计算效率高，可在标准CPU上运行，无需GPU硬件，从而在交互式模型构建、模型-图谱拟合和精修过程中，在普通笔记本电脑上实现基于深度学习的验证。DAQplugin促进了对cryo-EM密度图的更准确解读，并提高了蛋白质结构模型可靠性评估的水平。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: DAQplugin: Interactive deep learning-based validation of Cryo-EM protein models in ChimeraX</li>
+<li><strong>作者与单位</strong>: Terashi, Genki; Zhu, Han; Kihara, Daisuke（普渡大学，Purdue University，Kihara 实验室）</li>
+<li><strong>期刊/预印本平台</strong>: Structure (London, England : 1993)</li>
+<li><strong>年份</strong>: 2026（在线日期 2026-11-18）</li>
+<li><strong>论文类型</strong>: 方法学/软件工具论文</li>
+<li><strong>领域</strong>: 冷冻电镜（cryo-EM）蛋白质结构建模验证 × 深度学习</li>
+<li><strong>关键词</strong>: cryo-EM, model validation, deep learning, ChimeraX, DAQ score, sequence register shift</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1016/j.str.2026.10.012</li>
+<li><strong>代码</strong>: 未提供（推测可从 Kihara 实验室获取，但原文未给出）</li>
+<li><strong>数据</strong>: 未提供（原文未列出具体数据集）</li>
+<li><strong>阅读日期</strong>: 2026-12-08</li>
+<li><strong>该文在课题方向中的位置</strong>: 本文属于「蛋白质结构相关计算研究 × AI 方法」中的结构验证子方向，聚焦 cryo-EM 密度图与模型的一致性评估。与 AlphaFold 等结构预测方法互补——预测方法关注模型生成，本文关注模型质量验证，且强调在建模过程中的交互式验证，而非事后验证。与 MD 模拟的关联在于：局部构象错误检测可辅助 MD 初始结构的质量筛选。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文开发了 ChimeraX 插件 DAQplugin，将已有的深度学习残基级模型质量评分 DAQ 集成到交互式建模环境中，在模型构建和精修过程中实时检测残基错配和序列移位错误，并指导用户沿主链建议替代残基位置以纠正序列移位。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 如何让 cryo-EM 蛋白质模型的质量验证从「事后验证」变为「建模过程中的实时交互验证」，特别是检测残基错配（residue misassignments）和序列移位（sequence register shifts）？</li>
+<li><strong>为什么重要</strong>: cryo-EM 分辨率有限时，密度图模糊区域容易出现残基分配错误和序列移位，这些错误在模型构建完成后才被发现，返工成本高。实时验证可减少错误累积，提高最终模型可靠性。</li>
+<li><strong>现有方法为何不足</strong>: 现有验证工具（如 EMRinger、Q-score、MolProbity 等）通常在模型构建完成后运行，无法在建模过程中提供即时反馈；且多数工具不专门针对序列移位错误进行检测和纠正指导。</li>
+<li><strong>精确研究问题</strong>: Can a deep-learning-based residue-wise quality score be integrated into an interactive modeling environment (ChimeraX) to enable real-time detection and correction of residue assignment errors and sequence register shifts during cryo-EM model building?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：此脉络为「经外部核验」——基于 cryo-EM 验证领域公认发展历程，结合本文框架）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>几何/立体化学验证</td>
+<td>MolProbity, Ramachandran plot</td>
+<td>快速、不依赖密度图</td>
+<td>不检测与密度图的不匹配</td>
+<td>本文不替代此类工具，但补充密度图一致性维度</td>
+</tr>
+<tr>
+<td>密度图匹配验证</td>
+<td>EMRinger, Q-score, phenix.mtriage</td>
+<td>直接评估模型-密度图拟合</td>
+<td>事后验证；对序列移位不敏感</td>
+<td>DAQ 的深度学习方法可检测序列移位</td>
+</tr>
+<tr>
+<td>深度学习质量评估</td>
+<td>DeepAccNet, DAQ, ModelAngelo</td>
+<td>残基级精度、可检测局部错误</td>
+<td>多为离线工具，未集成到交互环境</td>
+<td>DAQplugin 将 DAQ 集成到 ChimeraX 实现交互式验证</td>
+</tr>
+<tr>
+<td>交互式建模工具</td>
+<td>Coot, ISOLDE, ChimeraX</td>
+<td>实时操作、可视化</td>
+<td>缺乏深度学习质量评分集成</td>
+<td>DAQplugin 填补此空白</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>: 在交互式建模工具（ChimeraX）中集成深度学习质量评分（DAQ），实现建模过程中的实时验证与纠错指导，而非事后验证。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>残基错配（residue misassignments）</td>
+<td>密度图中氨基酸类型分配错误</td>
+<td>分辨率有限时密度图无法清晰区分相似氨基酸</td>
+<td>Summary 第 2 句</td>
+</tr>
+<tr>
+<td>序列移位（sequence register shifts）</td>
+<td>模型序列沿主链偏移，导致整段残基错位</td>
+<td>密度图模糊区域缺乏明确侧链密度特征</td>
+<td>Summary 第 2 句</td>
+</tr>
+<tr>
+<td>事后验证的滞后性</td>
+<td>错误在模型构建完成后才被发现</td>
+<td>现有验证工具设计为独立于建模流程运行</td>
+<td>Summary 第 3 句 "Unlike existing validation tools applied after model construction"</td>
+</tr>
+<tr>
+<td>计算资源门槛</td>
+<td>深度学习验证工具通常需要 GPU</td>
+<td>深度学习模型推理通常依赖 GPU 加速</td>
+<td>Summary 末句 "runs on standard CPUs without requiring GPU hardware"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>: 将已有的 DAQ（Deep-learning-based Assessment of model Quality）评分系统封装为 ChimeraX 插件，提供实时残基级质量评分可视化，并在检测到序列移位时建议替代残基位置。</p>
+<p><strong>2) 核心洞察</strong>: 深度学习质量评分（DAQ）的预测速度足够快，可以在 CPU 上实时运行，因此可以嵌入到交互式建模流程中，将验证从「终点检查」变为「过程监控」。同时，DAQ 的残基级输出不仅给出「哪里错了」，还能通过比较不同残基位置的评分来指导「如何纠正」。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>: 深度学习模型的推理效率（CPU 可运行）是决定其能否从「离线工具」变为「交互式工具」的关键瓶颈。许多深度学习方法虽然精度高，但因推理速度慢或依赖 GPU 而无法嵌入交互式工作流。将模型轻量化或优化推理路径，可显著扩大其应用场景。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: cryo-EM 密度图（.map/.mrc 格式）+ 蛋白质结构模型（.pdb/.cif 格式，部分构建或精修中状态）</li>
+<li><strong>输出</strong>: 残基级 DAQ 质量评分（可视化热图/颜色映射）、序列移位检测提示、替代残基位置建议</li>
+<li><strong>模块</strong>:
+  1. DAQ 评分引擎（深度学习模型推理）
+  2. ChimeraX 插件界面（可视化与交互）
+  3. 序列移位检测与纠正建议模块</li>
+<li><strong>训练</strong>: DAQ 模型本身已在先前工作中训练（本文引用），插件为推理部署</li>
+<li><strong>工具</strong>: ChimeraX（UCSF ChimeraX），Python</li>
+<li><strong>反馈回路</strong>: 用户根据 DAQ 评分调整模型 → 重新评分 → 实时更新质量反馈</li>
+<li><strong>假设</strong>: DAQ 评分在部分构建的模型上仍然有效（即模型不完整时评分仍有指导意义）</li>
+<li><strong>文字流程</strong>: 用户在 ChimeraX 中加载密度图和模型 → DAQplugin 对当前模型计算残基级 DAQ 评分 → 评分以颜色映射显示在模型上 → 用户识别低分区域 → 若检测到序列移位，插件建议替代残基位置 → 用户调整模型 → 插件重新评分，形成交互循环</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAQ 评分引擎</td>
+<td>计算残基级模型质量评分</td>
+<td>提供深度学习驱动的质量评估</td>
+<td>输入：密度图+模型；输出：每残基评分</td>
+<td>Summary 第 2 句 "deep-learning-based residue-wise model quality (DAQ) score"</td>
+<td>插件失去核心功能（预期影响）</td>
+</tr>
+<tr>
+<td>ChimeraX 集成层</td>
+<td>在 ChimeraX 中显示评分并交互</td>
+<td>实现交互式验证而非事后验证</td>
+<td>输入：DAQ 评分；输出：可视化颜色映射</td>
+<td>Summary 第 3 句 "enables interactive validation during model building"</td>
+<td>回到离线验证模式（预期影响）</td>
+</tr>
+<tr>
+<td>序列移位检测与纠正模块</td>
+<td>识别序列移位并建议替代残基位置</td>
+<td>专门针对 cryo-EM 建模中的常见错误</td>
+<td>输入：DAQ 评分模式；输出：替代残基位置建议</td>
+<td>Summary 第 4 句 "guides correction of sequence register shifts by suggesting alternative residue placements"</td>
+<td>失去纠错指导能力（预期影响）</td>
+</tr>
+<tr>
+<td>CPU 推理优化</td>
+<td>在无 GPU 条件下实时运行</td>
+<td>降低硬件门槛，支持普通笔记本</td>
+<td>输入：模型权重；输出：快速推理</td>
+<td>Summary 末句 "runs on standard CPUs without requiring GPU hardware"</td>
+<td>无法在普通硬件上交互式使用（预期影响）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：原文未提供消融实验数据，以上「预期影响」为 [Analysis] 推断。</em></p>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。原文为工具/软件论文，未提供数学公式。DAQ 评分的具体计算方式需参考先前 DAQ 论文（未在摘要中给出）。</p>
+<h2>10 实验设计与证据链</h2>
+<p><em>（注：原文仅提供摘要，无详细实验数据。以下基于摘要可获取信息）</em></p>
+<ul>
+<li><strong>数据集</strong>: 未提供（摘要未说明验证所用 cryo-EM 数据集）</li>
+<li><strong>规模</strong>: 未提供</li>
+<li><strong>指标</strong>: DAQ 评分（残基级）</li>
+<li><strong>基线</strong>: 未提供（摘要未提及对比工具）</li>
+<li><strong>评测协议</strong>: 未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAQ 错误检测能力</td>
+<td>DAQ 能识别残基错配和序列移位</td>
+<td>未提供具体对比</td>
+<td>摘要声称可识别</td>
+<td>支持 DAQ 可检测两类错误</td>
+<td>未提供量化精度/召回率</td>
+<td>Summary 第 3 句</td>
+</tr>
+<tr>
+<td>CPU 实时运行</td>
+<td>无需 GPU 即可交互式运行</td>
+<td>未提供具体硬件/时间数据</td>
+<td>摘要声称可在 CPU 上运行</td>
+<td>支持 CPU 可行性</td>
+<td>未提供具体帧率/延迟数据</td>
+<td>Summary 末句</td>
+</tr>
+<tr>
+<td>交互式验证</td>
+<td>可在建模过程中实时验证</td>
+<td>未提供与事后验证的对比</td>
+<td>摘要声称支持交互式</td>
+<td>支持交互式工作流可行性</td>
+<td>未提供用户研究/效率提升数据</td>
+<td>Summary 第 3-4 句</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文结论仅适用于 cryo-EM 蛋白质模型的残基级质量验证，不涉及核酸、配体或其他分子类型。</li>
+<li><strong>oracle/真值输入</strong>: DAQ 评分需要密度图和模型作为输入，评分质量依赖于密度图质量和模型构建状态。</li>
+<li><strong>端到端状态</strong>: 插件提供的是「验证+建议」功能，不自动修正模型——最终调整由用户执行。</li>
+<li><strong>算力成本</strong>: 声称 CPU 可运行，但未提供具体时间数据；「实时」的具体含义（帧率/响应时间）未量化。</li>
+<li><strong>历史数据依赖</strong>: DAQ 模型在训练数据上学习，对训练分布外的密度图质量或构象类型可能表现下降。</li>
+<li><strong>模型依赖</strong>: 插件功能完全依赖 DAQ 模型的预测准确性；DAQ 的已知局限会传导到插件。</li>
+<li><strong>最难情形</strong>: 摘要提及「ambiguous density」区域是主要难点，但未量化在极端低分辨率下的表现。</li>
+<li><strong>群体/领域边界</strong>: 结论基于 cryo-EM 数据，不适用于 X 射线晶体学或 NMR 结构验证。</li>
+<li><strong>不确定性</strong>: 未提供置信区间、误差分析或失败案例讨论。</li>
+<li><strong>有边界的复述</strong>: DAQplugin 在 ChimeraX 环境中提供基于 DAQ 评分的实时残基级质量反馈，可检测残基错配和序列移位并建议纠正方向，在 CPU 上可运行；其检测精度、速度的具体量化指标及在极端低分辨率下的表现，原文摘要未提供。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><em>作者提及的相关约束（非正式局限）</em>:
+- 摘要提及「particularly in regions with ambiguous density」——暗示在密度模糊区域错误更易发生，但未明确承认这是插件局限。
+- 摘要强调「computationally efficient and runs on standard CPUs」——暗示计算效率是设计考量，但未讨论精度-速度权衡。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供 DAQ 与现有验证工具（EMRinger、Q-score）的定量对比</td>
+<td>DAQ 可能并不优于现有工具，只是提供了交互式界面</td>
+<td>用户需要知道 DAQ 的增量价值</td>
+<td>在相同数据集上对比 DAQ 与 EMRinger/Q-score 的残基级错误检测精度</td>
+<td>Summary 未提及任何对比实验</td>
+</tr>
+<tr>
+<td>「实时」和「CPU 可运行」未量化</td>
+<td>可能仅对小型模型或低分辨率图实时，大型模型可能延迟明显</td>
+<td>影响实际可用性判断</td>
+<td>报告不同模型大小/密度图尺寸下的推理延迟</td>
+<td>Summary 末句仅定性描述</td>
+</tr>
+<tr>
+<td>序列移位纠正建议的具体机制未说明</td>
+<td>建议可能基于简单评分比较，而非全局优化</td>
+<td>影响纠正建议的可靠性</td>
+<td>详细描述建议算法并评估纠正成功率</td>
+<td>Summary 第 4 句仅提及「suggesting alternative residue placements」</td>
+</tr>
+<tr>
+<td>未讨论 DAQ 在部分构建/低质量模型上的表现</td>
+<td>交互式验证的关键场景是模型不完整时，此时 DAQ 可能不可靠</td>
+<td>影响交互式工作流的实际价值</td>
+<td>在部分构建模型上测试 DAQ 评分稳定性</td>
+<td>摘要未提及部分模型场景</td>
+</tr>
+<tr>
+<td>未提供用户研究或工作流效率数据</td>
+<td>「交互式」的价值主张需要证明能减少建模时间或提高最终模型质量</td>
+<td>影响采纳决策</td>
+<td>设计用户研究比较 DAQplugin 辅助 vs 传统流程的建模效率</td>
+<td>摘要未提及用户研究</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>交互式验证的架构模式</strong>: 将深度学习质量评分封装为可视化插件（ChimeraX），实现「评分→可视化→用户调整→重新评分」的闭环。可迁移到其他结构验证场景（如 MD 模拟轨迹的实时质量监控）。</p>
+</li>
+<li>
+<p><strong>CPU 推理优化作为产品化关键</strong>: 深度学习工具从「离线批处理」到「交互式实时」的转化，关键在于推理效率优化。本课题中，若要将 AlphaFold 或能量评估工具嵌入交互式建模流程，需关注推理速度。</p>
+</li>
+<li>
+<p><strong>残基级评分用于序列移位检测</strong>: DAQ 的残基级输出不仅用于「打分」，还通过比较不同残基位置的评分来定位序列移位并建议纠正。这种「评分差异→错误类型推断→纠正建议」的思路可迁移到其他结构错误检测场景。</p>
+</li>
+<li>
+<p><strong>验证工具与建模工具深度集成</strong>: 将验证嵌入建模过程（而非事后），减少错误累积。本课题中，结构预测（AlphaFold）的输出也可用类似插件在建模环境中实时验证。</p>
+</li>
+<li>
+<p><strong>针对 cryo-EM 特定错误的专门检测</strong>: 序列移位是 cryo-EM 建模特有错误，深度学习模型可专门训练检测此类错误。本课题中，可考虑针对 MD 模拟中的特定错误模式（如局部展开、错误二面角）训练专门检测器。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>DAQ 评分系统</strong>: 本文基于 Kihara 实验室先前开发的 DAQ 方法（Terashi et al.，需查阅原文引用）。DAQ 属于深度学习残基级质量评估系列，与 DeepAccNet（Hiranuma et al.）、AlphaFold 的 pLDDT 分数同属「模型自评估/质量评估」范畴。</li>
+<li><strong>ChimeraX 插件生态</strong>: ChimeraX 已有多种验证插件（如 ISOLDE 用于实时 MD 精修、Coot 用于手动建模），DAQplugin 补充了深度学习质量评分维度。</li>
+<li><strong>cryo-EM 验证工具谱系</strong>: EMRinger（Barad et al. 2015）、Q-score（Pintilie et al. 2020）为传统验证方法，DAQplugin 代表深度学习方法的集成。</li>
+<li><strong>与 AlphaFold 的关系</strong>: AlphaFold 预测结构也需 cryo-EM 密度图验证，DAQplugin 可用于验证 AlphaFold 预测模型与实验密度图的一致性。</li>
+<li><strong>与 MD 模拟的关联 [Analysis]</strong>: MD 模拟初始结构质量直接影响模拟可靠性，DAQplugin 可作为初始结构筛选工具；反之，MD 模拟也可用于验证 DAQ 标记的错误区域是否确实构象不稳定。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: DAQ-guided iterative refinement for AlphaFold-predicted cryo-EM models
+   - <strong>来源局限/观察</strong>: AlphaFold 预测结构在 cryo-EM 密度图中常需手动调整，但缺乏实时质量反馈
+   - <strong>核心假设</strong>: 将 DAQ 评分作为 AlphaFold 预测结构的迭代精修目标，可减少人工调整次数
+   - <strong>初步方法</strong>: 在 ChimeraX 中集成 AlphaFold 预测 + DAQ 评分 + 自动局部调整（如侧链重打包）
+   - <strong>验证方式</strong>: 在公开 cryo-EM 数据集上比较 DAQplugin 辅助 vs 传统流程的最终模型质量
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: DAQ-informed sampling bias detection in MD simulations
+   - <strong>来源局限/观察</strong>: MD 模拟的初始结构错误（如序列移位）会导致模拟轨迹偏离真实构象
+   - <strong>核心假设</strong>: DAQ 标记的低质量区域在 MD 模拟中表现出异常动力学特征
+   - <strong>初步方法</strong>: 对 DAQ 低分区域进行增强采样（如 replica exchange），比较与高分区域的构象差异
+   - <strong>验证方式</strong>: 在已知正确结构的蛋白质上，人为引入序列移位后运行 MD，检测 DAQ 信号与构象偏差的相关性
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: Real-time deep learning validation for cryo-EM model building in Coot
+   - <strong>来源局限/观察</strong>: DAQplugin 仅支持 ChimeraX，但许多建模者使用 Coot
+   - <strong>核心假设</strong>: 将 DAQ 集成到 Coot 可覆盖更广用户群体
+   - <strong>初步方法</strong>: 开发 Coot 插件版本，利用 Coot 的 Python API 实现类似功能
+   - <strong>验证方式</strong>: 用户研究比较 Coot+DAQ vs 纯 Coot 的建模效率
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: Sequence register shift correction via DAQ-guided backbone rethreading
+   - <strong>来源局限/观察</strong>: 摘要提及 DAQplugin 建议替代残基位置，但未说明是否自动执行
+   - <strong>核心假设</strong>: 基于 DAQ 评分的自动 backbone rethreading 可高效纠正序列移位
+   - <strong>初步方法</strong>: 在 DAQ 低分区域枚举可能的序列移位偏移量，选择 DAQ 评分最高的排列
+   - <strong>验证方式</strong>: 在已知序列移位的 cryo-EM 模型上测试自动纠正成功率
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: DAQ score as a training signal for deep learning structure refinement
+   - <strong>来源局限/观察</strong>: DAQ 是判别式评分，可反向传播指导结构优化
+   - <strong>核心假设</strong>: 以 DAQ 评分为损失函数微调结构生成模型，可生成更符合密度图的构象
+   - <strong>初步方法</strong>: 将 DAQ 作为可微损失项，训练扩散模型或生成网络输出 cryo-EM 密度图一致的构象
+   - <strong>验证方式</strong>: 在 cryo-EM 基准集上比较生成结构的 DAQ 分数和传统指标
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no full text, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present DAQplugin, a ChimeraX plugin that uses a deep-learning-based residue-wise model quality score (DAQ) for real-time validation of protein models against cryo-EM density maps. The plugin is claimed to identify residue assignment errors, including sequence register shifts, and local conformational errors, and to guide correction of register shifts by suggesting alternative residue placements. It is stated to be computationally efficient, running on standard CPUs without GPU hardware, and to facilitate more accurate interpretation of cryo-EM density maps and improved reliability assessment.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, benchmark data, case studies, or performance metrics are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods description, validation benchmarks, comparison with existing tools, runtime measurements, case study details, and any figures or tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially useful tool for interactive cryo-EM model validation, addressing a real need in the field. However, the claims are broad and largely unsupported by the evidence visible in the abstract. No quantitative results, benchmarks, or comparisons are presented, and the technical basis for the DAQ score is not described. The manuscript cannot be evaluated for scientific soundness from the supplied material alone.</li>
+<li><strong>Who would be interested in the results, and why</strong> Structural biologists, particularly those working on cryo-EM structure determination and model building, would be interested in a tool that enables interactive validation during model construction. Developers of structural biology software and computational methods for model quality assessment would also find the approach relevant.</li>
+<li><strong>Major strengths</strong> The concept of interactive, real-time validation during model building addresses a practical gap, as most existing validation tools are applied post hoc. The claim of CPU-only operation without GPU requirements is a practical advantage for accessibility. The focus on identifying sequence register shifts, a known and challenging problem in cryo-EM modeling, is timely and relevant.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> The abstract claims that DAQplugin "identifies residue assignment errors, including sequence register shifts, as well as local conformational modeling errors" and "guides correction of sequence register shifts by suggesting alternative residue placements."  </li>
+<li><strong>Evidence pointer</strong> Abstract, Summary section; location not provided  </li>
+<li><strong>Concern</strong> No quantitative results, validation benchmarks, or case studies are presented to support the claimed capabilities. The abstract does not report accuracy, sensitivity, specificity, or any comparison with existing validation methods.  </li>
+<li><strong>Why it matters</strong> Without evidence of performance, the central claims of the tool's utility cannot be assessed. The field requires demonstrated accuracy and reliability before a validation tool can be adopted.  </li>
+<li><strong>Resolution test</strong> Provide benchmark results on a defined test set, including comparison with existing validation tools, with metrics such as precision and recall for register shift detection and error identification.  </li>
+<li><strong>Concern ID</strong> R1-M2  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The abstract states that DAQplugin uses "the deep-learning-based residue-wise model quality (DAQ) score" and is "computationally efficient and runs on standard CPUs without requiring GPU hardware."  </li>
+<li><strong>Evidence pointer</strong> Abstract, Summary section; location not provided  </li>
+<li><strong>Concern</strong> The DAQ score is referenced as if previously established, but no description of its architecture, training data, or validation is provided. The claim of CPU-only efficiency is not supported by any runtime measurements or hardware specifications.  </li>
+<li><strong>Why it matters</strong> The technical basis of the method is essential for reproducibility and for assessing whether the performance claims are plausible. Without this information, the method cannot be evaluated or compared with alternatives.  </li>
+<li><strong>Resolution test</strong> Describe the DAQ model architecture, training data, and validation in the methods. Provide runtime benchmarks on representative structures and density maps, specifying hardware and software environments.  </li>
+<li><strong>Concern ID</strong> R1-M3  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Novelty and differentiation  </li>
+<li><strong>Claim pointer</strong> The abstract claims that "Unlike existing validation tools applied after model construction, DAQplugin enables interactive validation during model building and refinement."  </li>
+<li><strong>Evidence pointer</strong> Abstract, Summary section; location not provided  </li>
+<li><strong>Concern</strong> The abstract does not identify which existing tools are being compared with, nor does it demonstrate how DAQplugin differs functionally from other interactive validation approaches, if any exist.  </li>
+<li><strong>Why it matters</strong> The novelty claim is central to the manuscript's contribution. Without a clear comparison, the reader cannot judge whether the tool fills a genuine gap or is an incremental addition.  </li>
+<li><strong>Resolution test</strong> Provide a comparative analysis with existing validation tools, including a discussion of their limitations in interactive settings and a demonstration of DAQplugin's unique features.</li>
+<li><strong>Minor Comments</strong>  </li>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Terminology  </li>
+<li><strong>Evidence pointer</strong> Abstract, Summary section; location not provided  </li>
+<li><strong>Issue</strong> The term "DAQ score" is used without definition or context, assuming prior knowledge that the reader may not have.  </li>
+<li><strong>Required correction</strong> Define the DAQ score and its meaning in the abstract or provide a brief explanation of what it measures.  </li>
+<li><strong>Concern ID</strong> R1-m2  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Scope of claims  </li>
+<li><strong>Affected element</strong> Generalization  </li>
+<li><strong>Evidence pointer</strong> Abstract, Summary section; location not provided  </li>
+<li><strong>Issue</strong> The abstract states that DAQplugin "facilitates more accurate interpretation of cryo-EM density maps," which is a broad claim that goes beyond the specific validation functions described.  </li>
+<li><strong>Required correction</strong> Restrict the claim to what the tool actually does, such as "improves the reliability assessment of protein structure models," and avoid overgeneralization.  </li>
+<li><strong>Concern ID</strong> R1-m3  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Affected element</strong> Availability  </li>
+<li><strong>Evidence pointer</strong> Abstract, Summary section; location not provided  </li>
+<li><strong>Issue</strong> No information is provided on software availability, licensing, or distribution channels for the plugin.  </li>
+<li><strong>Required correction</strong> Include a data and code availability statement in the manuscript.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 and R1-M2 are blocking. The absence of any quantitative validation and the lack of technical description of the DAQ score mean that the core claims are not established from the provided evidence.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li><strong>Originality</strong> The concept of interactive validation during model building is potentially original, but the abstract does not provide enough context to establish novelty relative to existing tools.  </li>
+<li><strong>Scientific importance</strong> The problem addressed, sequence register shifts in cryo-EM modeling, is important and relevant to a broad structural biology community.  </li>
+<li><strong>Interdisciplinary readership</strong> The tool is likely to appeal to structural biologists and computational method developers, but the abstract does not demonstrate broader interdisciplinary relevance.  </li>
+<li><strong>Technical soundness</strong> Not assessable from the abstract alone. The lack of method description and validation data prevents evaluation.  </li>
+<li><strong>Readability for nonspecialists</strong> The abstract is generally clear, but the undefined "DAQ score" and lack of context for the problem may limit accessibility for nonspecialists.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript may become supportive if the technical concerns are resolved with full methods, benchmarks, and comparisons, but the abstract alone does not support the claims made.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that DAQplugin "identifies residue assignment errors, including sequence register shifts, as well as local conformational modeling errors" is unsupported by any quantitative evidence in the abstract.</li>
+<li>The claim that DAQplugin "guides correction of sequence register shifts by suggesting alternative residue placements" is unsupported by any demonstration or example.</li>
+<li>The claim that the plugin "runs on standard CPUs without requiring GPU hardware" is unsupported by runtime measurements or hardware specifications.</li>
+<li>The claim that DAQplugin "facilitates more accurate interpretation of cryo-EM density maps" is an overgeneralization beyond the specific functions described.</li>
+<li>The novelty claim relative to "existing validation tools" is not assessable without identification and comparison with those tools.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

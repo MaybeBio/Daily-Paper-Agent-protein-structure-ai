@@ -1,0 +1,24 @@
+{
+  "source": "biorxiv",
+  "id": "10.64898/2026.11.18.767551",
+  "title": "Prediction and Dissection of Nitrogenase Activity Based on Protein Sequences using Dual Descriptor",
+  "authors": "Zhao Y; Wu G; Wu L; Hu X; Guo F; Ma B",
+  "journal": "bioRxiv",
+  "published_date": "2026-11-19",
+  "window": {
+    "start": "2026-11-15",
+    "end": "2026-11-21"
+  },
+  "score": 5,
+  "one_liner_zh": "该文基于序列预测固氮酶活性，虽涉及蛋白序列和结构映射，但核心是序列-活性回归而非蛋白质结构计算建模，方法为序列描述符而非AI/物理模拟，故属边缘相关。",
+  "abstract": "Nitrogenase reduces N2 to ammonia at ambient temperature and pressure, but its activity differs markedly among natural sequences, and conventional wet-laboratory screening suffers from low throughput and long turnaround times. Existing computational methods have partially alleviated this bottleneck, yet most of them rely on protein embeddings obtained from protein language models together with features such as gene expression, and their interpretability analyses mostly stop at the level of feature contribution. Here we present CarmnaDD, a purely sequence-driven framework built on the dual descriptor (DD): two learnable components, the composition weight map (CWM) and the position weight function (PWF), jointly generate a position-resolved description N(k), so that activity can be predicted without any prior knowledge beyond the sequence. On the same dataset used by Carmna, CarmnaDD attains R2 = 0.60 for regression and AUC = 0.94 and F1 = 0.86 for classification, better than our previous Carmna, which integrates multiple features. Interpretability analysis shows that the amplitude of the periodic terms of the PWF decreases as the rank increases, indicating that the positional encoding strategy adapts to the rank; the high-weight 3-mer fragments in the CWM are significantly enriched in polar uncharged residues, which corroborates the SHAP-based conclusion of Carmna; sliding-window scanning identifies fragments significantly associated with activity (FDR < 0.05), and the strongest window displays a D-X-E pattern with conserved flanks and a polymorphic center, sequences carrying R at the central position showing the highest activity; conservation is significantly negatively correlated (ρ = −0.30) with description intensity. Mapping the key windows onto the protein structure shows that four highly correlated windows converge on the nucleotide-binding interface and the conformational-transmission/protein-docking interface of NifH. These results provide a purely sequence-based framework for nitrogenase activity prediction that balances performance and interpretability.",
+  "abstract_zh": "氮固氮酶（nitrogenase）在常温常压下将N2还原为氨，但其活性在不同天然序列间差异显著，而传统湿实验室筛选存在通量低、周期长的问题。现有计算方法部分缓解了这一瓶颈，但大多数依赖从蛋白质语言模型获得的蛋白质嵌入（protein embeddings）以及基因表达等特征，其可解释性分析大多止步于特征贡献层面。在此，我们提出CarmnaDD，一个纯粹基于序列的框架，构建于双描述符（dual descriptor, DD）之上：两个可学习组件，即组成权重图（composition weight map, CWM）和位置权重函数（position weight function, PWF），共同生成位置分辨描述N(k)，从而无需序列以外的任何先验知识即可预测活性。在与Carmna相同的数据集上，CarmnaDD在回归任务中达到R² = 0.60，在分类任务中达到AUC = 0.94和F1 = 0.86，优于我们先前整合多种特征的Carmna。可解释性分析表明，PWF周期项的振幅随秩增加而减小，指示位置编码策略适应秩；CWM中高权重3-mer片段显著富集极性不带电残基，这印证了Carmna基于SHAP的结论；滑动窗口扫描识别出与活性显著相关的片段（FDR < 0.05），最强窗口呈现D-X-E模式，具有保守侧翼和多态中心，中心位置携带R的序列显示最高活性；保守性与描述强度显著负相关（ρ = −0.30）。将关键窗口映射到蛋白质结构上显示，四个高度相关窗口汇聚于NifH的核苷酸结合界面和构象传递/蛋白质对接界面。这些结果提供了一个纯粹基于序列的氮固氮酶活性预测框架，兼顾性能与可解释性。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.11.18.767551",
+  "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.18.767551",
+  "paper_page_path": "papers/biorxiv/10.64898_2026.11.18.767551/index.html"
+}

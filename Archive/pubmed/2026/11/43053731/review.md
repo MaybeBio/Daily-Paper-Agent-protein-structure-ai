@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; structural and methodological details not available for verification
+- **Shared manuscript claim summary** The authors propose that P5CS, a fused two-domain enzyme involved in proline biosynthesis, evolved from a single fusion event between gamma-GK and gamma-GPR, with subsequent lineage-specific reversion to one-domain forms in trypanosomatids. They base this on structural comparisons of AlphaFold models from 15 proteins across nine species, report a loop present in bona fide gamma-GPR but absent in P5CS and trypanosomatid gamma-GPR, and claim first-time proposal of the GPR catalytic mechanism and conserved ATP-binding residues in GK.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary material provided
+- **Missing materials affecting confidence** Full manuscript, structural alignment details, model quality metrics, phylogenetic analyses, sequence accession identifiers, and any experimental validation
+
+## Reviewer
+- **Overall assessment** The abstract presents an interesting evolutionary hypothesis with potential relevance to proline metabolism and structural biology. However, the evidence base visible here is insufficient to evaluate the robustness of the structural comparisons, the phylogenetic inference, or the novelty of the proposed catalytic mechanism. The claim of a single fusion event followed by reversion is plausible but requires stronger support than the abstract provides.
+- **Who would be interested in the results, and why** Evolutionary biologists studying gene fusion and domain loss events, structural biologists working on amino acid metabolism enzymes, and researchers in plant stress biology or cancer metabolism where proline biosynthesis is relevant. The proposed GPR catalytic mechanism may interest enzymologists.
+- **Major strengths** The study addresses a clear evolutionary question with a structural approach, which is timely given the availability of AlphaFold models. The classification of P5CS variants, including the trypanosomatid reversion case, provides a useful framework. The identification of a loop difference between fused and non-fused forms is a concrete, testable observation.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that structural comparisons "reinforce the fold similarity" and "highlight significant differences" between P5CS and non-fused enzymes, and that the trypanosomatid gamma-GPR lacking a loop "probably indicates a lineage of P5CS that has lost the GK domain."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not describe how structural comparisons were quantified, what thresholds defined "significant differences," or how model quality was assessed. AlphaFold models vary in confidence, and without per-residue pLDDT scores or alignment metrics, the loop difference and domain loss inference cannot be evaluated.
+  - **Why it matters** The central evolutionary conclusion rests on structural interpretations. If model quality is poor in the relevant regions, the loop absence could be an artifact rather than a biological signal.
+  - **Resolution test** Provide model confidence scores, alignment methods, and a clear definition of structural significance. Show that the loop absence in trypanosomatid gamma-GPR is robust across alternative alignments and model versions.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Originality and support for novelty
+  - **Claim pointer** The authors state "for the first time, we suggest the catalytic mechanism of the GPR domain and detail the conserved residues involved in ATP binding in the GK domain."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract provides no details on the proposed mechanism or the conserved residues, nor does it explain how these were derived. Without a comparison to existing literature on gamma-GPR or related enzymes, the novelty claim cannot be assessed.
+  - **Why it matters** A first-time mechanistic proposal requires clear evidence that prior work did not address this, and the proposal must be grounded in structural or biochemical data, not speculation.
+  - **Resolution test** Include a literature comparison showing absence of prior mechanistic proposals, and present the structural basis for the proposed mechanism with specific residue positions and functional rationale.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The abstract implies that the single fusion event hypothesis is challenged by the reversion cases, but the broader significance for proline metabolism or evolution is not articulated.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not explain why resolving the fusion versus reversion debate matters beyond the specific gene family. The connection to tumor development and plant redox balance is mentioned but not integrated into the evolutionary findings.
+  - **Why it matters** For a broad readership, the significance of the evolutionary scenario needs to be tied to functional or biomedical implications.
+  - **Resolution test** Clarify in the abstract how the evolutionary history of P5CS informs understanding of proline metabolism regulation or the functional consequences of domain loss.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** Terms like "bona fide gamma-GPR" and "reversion case" are used without definition, which may confuse readers unfamiliar with the enzyme family.
+  - **Required correction** Define these terms briefly on first use, or rephrase to be self-explanatory.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity of methods
+  - **Affected element** Sample description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states "15 proteins from nine species" but does not list the species or the distribution across the five groups, making it hard to gauge taxonomic coverage.
+  - **Required correction** Provide a brief species list or a supplementary table reference in the abstract.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Model classification
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The classification into "plant and animal P5CS, gamma-GK and gamma-GPR, trypanosomatid P5CS, complete, and reversion case" is ambiguous. It is unclear whether "complete" refers to a full-length P5CS or something else.
+  - **Required correction** Clarify the group definitions and how each protein was assigned.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The structural evidence and the novelty claim require full methodological detail and literature context that are absent from the abstract.
+- **Assessment against Nature-style criteria** 
+  - Originality: The reversion hypothesis and the proposed GPR mechanism are potentially original, but the abstract does not demonstrate novelty against prior work.
+  - Scientific importance: The evolutionary question is of moderate interest, but the broader implications for proline metabolism or disease are not developed.
+  - Interdisciplinary readership: The topic bridges evolution, structural biology, and metabolism, but the abstract is too specialized without clear framing for non-experts.
+  - Technical soundness: Not assessable from the abstract; structural methods and model quality are not described.
+  - Readability for nonspecialists: The abstract uses jargon without explanation and lacks context for the significance of the findings.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting hypothesis, but the blocking concerns on structural evidence and novelty must be resolved with full manuscript details before the case can be supported.
+
+## Risk / unsupported claims
+- The claim that all P5CS genes derive from a single fusion event is presented as prior knowledge, but the abstract does not provide the phylogenetic evidence to support or refute it.
+- The inference that the trypanosomatid gamma-GPR lacking a loop indicates GK domain loss is speculative without phylogenetic or functional corroboration.
+- The first-time proposal of the GPR catalytic mechanism is unsupported in the abstract, as no mechanistic details or literature comparison are provided.
+- The structural "significant differences" between P5CS and non-fused enzymes are not quantified or defined.

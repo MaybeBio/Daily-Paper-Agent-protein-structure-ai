@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, tables, methods details, or supplementary material were provided
+- **Shared manuscript claim summary** The authors report that microsecond all-atom molecular dynamics simulations of GSK3beta in three states (unphosphorylated apo, phosphorylated apo, phosphorylated ATP-bound) show that Tyr216 phosphorylation reduces conformational fluctuations in key functional regions, that the phospho-ATP-bound system has improved stability and a more constrained conformational landscape, and that phosphorylation stabilizes energetically favorable and dynamically conserved conformations.
+- **Visible evidence base** Abstract text only; no quantitative data, trajectory analyses, or methodological parameters beyond the statement that simulations were run for 1 micros in Schrodinger Maestro
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, simulation setup details (force field, water model, ion concentration, temperature/pressure coupling, equilibration protocol), convergence criteria, error estimates, and any comparison with experimental data
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and potentially useful computational study of a biologically important kinase. The central claim, that Tyr216 phosphorylation stabilizes GSK3beta and reduces fluctuations in functional regions, is mechanistically interesting and consistent with the general notion that phosphorylation can rigidify kinase domains. However, the abstract alone provides no quantitative evidence, no error analysis, and no methodological detail sufficient to assess the robustness of the simulations. The claim that phosphorylation stabilizes "dynamically conserved conformations" is vague and not supported by any specific metric in the abstract. The study is likely of interest to the computational biophysics and kinase signaling communities, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational biophysicists studying kinase dynamics and allostery; structural biologists interested in GSK3beta regulation; medicinal chemists targeting GSK3beta for therapeutic purposes, as the ATP-bound phosphorylated state is directly relevant to inhibitor design. The work may also interest experimentalists seeking hypotheses about phosphorylation-induced conformational changes that could be tested by NMR or hydrogen-deuterium exchange.
+- **Major strengths** The study addresses a specific and under-explored question, namely the structural dynamic consequences of Tyr216 phosphorylation in GSK3beta, rather than merely recapitulating known static structures. The use of microsecond simulations is appropriate for capturing slow conformational transitions in kinases. The comparison across three states (unphosphorylated apo, phosphorylated apo, phosphorylated ATP-bound) is a sensible design that allows separation of phosphorylation and ligand-binding effects.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Tyr216 phosphorylation decreased conformational fluctuations in important functional regions such as the activation loop, hinge region, glycine-rich loop, and alphaC-helix."
+  - **Evidence pointer** Abstract, results section; location not provided
+  - **Concern** The abstract reports reduced fluctuations in four specific regions but provides no quantitative values, no statistical comparison between states, and no indication of whether the differences exceed simulation noise. Without RMSF values, standard deviations across replicate simulations, or at least a statement of the magnitude of the effect, the claim is not verifiable.
+  - **Why it matters** Conformational fluctuation differences between states can easily arise from insufficient sampling or from a single trajectory artifact. The absence of any error estimate or replicate information means the reader cannot judge whether the reported stabilization is a genuine physical effect or a simulation artifact.
+  - **Resolution test** Provide RMSF values for each region in each state, with standard errors or confidence intervals, and state whether multiple independent simulations were performed. If only single trajectories were run, the authors should acknowledge this limitation and temper the claim accordingly.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "The phospho-ATP bound system exhibited improved structural stability, continuous salt-bridge interactions and a more constrained conformational landscape than the respective apo state."
+  - **Evidence pointer** Abstract, results section; location not provided
+  - **Concern** The abstract does not define what is meant by "improved structural stability" beyond a general reference to RMSD, nor does it specify which salt bridges were monitored, how "continuous" was defined, or how the conformational landscape was quantified. The comparison is made only to the "respective apo state," which is ambiguous, as the phospho-ATP-bound system is compared to which apo state, the unphosphorylated or the phosphorylated apo.
+  - **Why it matters** These terms are central to the paper's conclusions but are not operationally defined in the abstract. Without clear definitions and quantitative support, the claims are unfalsifiable from the provided material.
+  - **Resolution test** Define the specific metrics used for stability, salt-bridge persistence, and conformational landscape width. Report the numerical values for each state and clarify the exact pairwise comparisons being made.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** "These findings provide atomic details on the phosphorylation-mediated regulation of GSK3beta and its consequences on protein structural dynamics."
+  - **Evidence pointer** Abstract, conclusion; location not provided
+  - **Concern** The abstract claims to provide "atomic details" but presents only qualitative statements about fluctuations and stability. No specific atomic interactions, hydrogen bonds, or conformational states are described. The claim of "dynamically conserved conformations" is particularly unclear, as it is not defined what conservation refers to, conserved across what, or how it was assessed.
+  - **Why it matters** The stated significance of the work rests on the claim that it reveals mechanistic detail. If the findings are only qualitative and descriptive, the contribution to understanding phosphorylation-mediated regulation is limited and the claim of "atomic details" is overstated.
+  - **Resolution test** Provide specific examples of atomic-level interactions that change upon phosphorylation, such as particular hydrogen bonds or salt bridges that form or break, and define what is meant by "dynamically conserved conformations" with a concrete metric.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract, methods description
+  - **Evidence pointer** Abstract, methods section; location not provided
+  - **Issue** The methods section states simulations were performed in "Schrodinger Maestro molecular modeling environment" but does not specify the force field, water model, or simulation engine. This level of detail is insufficient for reproducibility and is unusual for a methods statement.
+  - **Required correction** Specify the force field (e.g., OPLS, CHARMM, AMBER), water model (e.g., TIP3P, SPC), and the actual MD engine used (e.g., Desmond, GROMACS), as Maestro is an interface rather than a simulation engine.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract, results description
+  - **Evidence pointer** Abstract, results section; location not provided
+  - **Issue** The abstract states simulations were run for "1 micros" but does not report the number of independent simulations or whether the results are from a single trajectory per state. Single-trajectory analyses are generally insufficient for drawing robust conclusions about conformational ensembles.
+  - **Required correction** State the number of replicate simulations per system and, if only one was run, acknowledge this as a limitation and temper the strength of the conclusions.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract, conclusion
+  - **Evidence pointer** Abstract, conclusion; location not provided
+  - **Issue** The abstract does not mention any comparison with experimental data or known structural information on GSK3beta. Such comparison would strengthen the relevance of the findings.
+  - **Required correction** Add a sentence in the abstract or discussion noting whether the simulated states are consistent with known crystal structures or experimental observations of GSK3beta.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of quantitative data, operational definitions, and methodological detail means the central claims cannot be evaluated from the supplied material.
+- **Assessment against Nature-style criteria** Originality: the question is specific and not widely addressed, but the approach is standard for the field. Scientific importance: moderate, as GSK3beta is a drug target and understanding phosphorylation effects could inform inhibitor design, but the abstract does not establish a new conceptual framework. Interdisciplinary readership: limited, as the abstract is written for a computational audience and does not frame the findings for experimentalists. Technical soundness: not assessable from the abstract alone, and the lack of methodological detail is a concern. Readability for nonspecialists: the abstract is generally clear but uses terms such as "dynamically conserved conformations" without definition, which would confuse a broader audience.
+- **Recommendation posture** Currently not established from the provided evidence. The study may be sound, but the abstract does not provide sufficient quantitative or methodological detail to support the claims. A full manuscript with figures, tables, and detailed methods would be required to assess whether the conclusions are justified.
+
+## Risk / unsupported claims
+- The claim that Tyr216 phosphorylation decreases conformational fluctuations in specific regions is unsupported by quantitative data in the abstract.
+- The claim of "improved structural stability" and "continuous salt-bridge interactions" is unsupported without operational definitions and numerical values.
+- The claim that phosphorylation stabilizes "dynamically conserved conformations" is not defined and is not assessable from the abstract.
+- The claim of providing "atomic details" is overstated given the qualitative nature of the reported findings.
+- The comparison between the phospho-ATP-bound system and the "respective apo state" is ambiguous, as it is unclear which apo state is the reference.

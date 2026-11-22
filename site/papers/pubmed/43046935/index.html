@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANCHOR: AI-NGS consensus hierarchy for optimized refinement of high-affinity binders from affinity maturation. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>ANCHOR: AI-NGS consensus hierarchy for optimized refinement of high-affinity binders from affinity maturation.</h1>
+      <div class="meta">Zou, Yang; Li, Shuhao; Jiang, Haoqiang; Zhang, Lin; Deng, Li; Zhang, Hanzhong; Wang, Bin; Liu, Huadong; Li, Lei</div>
+      <div class="meta muted">
+        
+        <span class="journal">Briefings in bioinformatics</span>
+        · 2026-11-18
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43046935/">原文</a>
+      </div>
+      <p class="one-liner">该文开发了结合AI与NGS的共识层次方法ANCHOR，用于从展示文库亲和力成熟数据中优化筛选高亲和力蛋白结合物，虽以蛋白结合物为对象并涉及序列筛选，但核心问题偏向实验筛选流程优化，而非蛋白质结构计算建模，方法上AI应用有限，故评分为6。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Affinity maturation for the systematic discovery of high-affinity protein reagents remains a major challenge in display-based protein engineering, largely because phenotypic enrichment frequently fails to correlate with true binding affinity. To improve candidate identification, we developed ANCHOR, an artificial intelligence (AI) and next-generation sequencing (NGS) consensus hierarchy for optimized refinement that implements a score-decoupled, two-stage strategy. Enrichment-trained classifier and regression models are used to construct a candidate pool, from which group-specific consensus sequences are subsequently derived without ranking candidates solely by individual model scores. Using the phosphotyrosine-binding Fyn SH2 domain as a model system, the two models achieved strong performance on untouched independent test sets (classification area under the receiver operating characteristic curve (AUROC) = 0.974; regression Pearson&#39;s r = 0.870). By leveraging a biopanning-guided filter, ANCHOR reduced the searchable sequence space by approximately four orders of magnitude while maintaining a ~90% overlap with exhaustive screening and retained 297 enrichment-predicted variants. These variants were grouped by residue identity at the least-conserved position (P4) and consensus sequences were derived within each group. Among the 16 evaluable consensus variants, 9 (56%) matched or exceeded the affinity of TrM, a previously established 100-fold-improved superbinder, with several showing a two-fold further improvement. Exploratory analyses using a structural proxy indicated robustness to parameter choices and a higher observed hit rate for ANCHOR than for the evaluated alternatives. Application to a public anti-HER2 scFv yeast-display NGS dataset demonstrated computational portability across datasets and library designs. Collectively, ANCHOR provides a practical framework for prioritizing affinity-maturation candidates from display-derived NGS data.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">通过亲和力成熟系统性地发现高亲和力蛋白试剂，在展示型蛋白质工程中仍是一项重大挑战，主要因为表型富集往往与真实结合亲和力不相关。为改进候选物识别，我们开发了ANCHOR，一种人工智能（AI）与下一代测序（NGS）共识层级优化精炼策略，其采用分数解耦的两阶段方法。利用富集训练的分类器和回归模型构建候选池，随后在不仅依赖个体模型分数排序的情况下，推导出组特异性共识序列。以磷酸酪氨酸结合Fyn SH2结构域为模型系统，两个模型在未触碰的独立测试集上表现出强劲性能（分类接收者操作特征曲线下面积（AUROC）= 0.974；回归皮尔逊r = 0.870）。通过利用生物淘选引导的过滤器，ANCHOR将可搜索序列空间减少了约四个数量级，同时与穷举筛选保持约90%的重叠，并保留了297个富集预测的变体。这些变体按最不保守位置（P4）的残基身份分组，并在每组内推导共识序列。在16个可评估的共识变体中，9个（56%）达到或超过了TrM（先前建立的100倍改进的超强结合子）的亲和力，其中几个显示出两倍的进一步改进。使用结构代理的探索性分析表明，ANCHOR对参数选择具有稳健性，且其观察到的命中率高于所评估的替代方法。应用于公共抗HER2 scFv酵母展示NGS数据集，证明了该方法在不同数据集和文库设计间的计算可移植性。总体而言，ANCHOR为从展示来源的NGS数据中优先排序亲和力成熟候选物提供了一个实用框架。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: ANCHOR: AI-NGS consensus hierarchy for optimized refinement of high-affinity binders from affinity maturation</li>
+<li><strong>作者与单位</strong>: Zou, Yang; Li, Shuhao; Jiang, Haoqiang; Zhang, Lin; Deng, Li; Zhang, Hanzhong; Wang, Bin; Liu, Huadong; Li, Lei（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: Briefings in Bioinformatics</li>
+<li><strong>年份</strong>: 2026（在线日期 2026-11-18）</li>
+<li><strong>论文类型</strong>: 方法学研究（含实验验证）</li>
+<li><strong>领域</strong>: 蛋白质工程、亲和力成熟、深度学习、NGS 数据分析</li>
+<li><strong>关键词</strong>: affinity maturation; deep learning; next-generation sequencing; consensus sequence; protein engineering; SH2 domain</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1093/bib/bbag639</li>
+<li><strong>代码</strong>: https://github.com/joeyyangzou/ANCHOR (release v1.2.1)</li>
+<li><strong>数据</strong>: NCBI SRA PRJNA664254</li>
+<li><strong>阅读日期</strong>: 2026-05-13</li>
+<li><strong>在课题方向中的位置</strong>: 本文属于「AI × 蛋白质工程」交叉方向，聚焦于从噬菌体展示 + NGS 数据中优先排序高亲和力候选变体。与结构预测（AlphaFold3）结合作为验证工具，核心方法（分类/回归模型 + 保守性共识序列）可迁移至其他亲和力成熟或文库筛选场景。与 MD 模拟、构象采样等物理方法无直接关联，但「富集分数 ≠ 亲和力」的核心洞察对任何基于实验筛选数据的计算工作流均有参考价值。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>开发了一个两阶段（分类/回归模型构建候选池 + 保守性引导的共识序列衍生）的计算框架 ANCHOR，在 Fyn SH2 结构域亲和力成熟数据上，从 2.56×10¹⁰ 理论序列空间中优先排序出 297 个候选变体，经实验验证 16 个可评估共识变体中 9 个（56%）达到或超过已知 100 倍改进 superbinder（TrM）的亲和力。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 在噬菌体展示亲和力成熟实验中，如何从多轮筛选后的 NGS 数据中可靠地优先排序高亲和力候选变体？富集分数（enrichment）与真实亲和力之间的不一致性如何被克服？</li>
+<li><strong>为什么重要</strong>: 展示筛选（噬菌体/酵母展示）是蛋白质工程和抗体发现的核心技术，但表型富集常受生长优势、扩增偏差等非亲和力因素干扰，导致高富集变体并非高亲和力变体。可靠的计算优先排序方法可显著减少实验验证工作量。</li>
+<li><strong>现有方法不足</strong>: 传统方法直接按富集分数或单一模型分数排序候选变体，忽略了富集-亲和力不一致性；预训练语言模型（ESM-2、ProtT5）的零样本分数主要反映序列自然演化 plausibility，而非目标特异性亲和力。</li>
+<li><strong>精确研究问题</strong>: Can a score-decoupled, consensus-based computational framework improve the recovery rate of experimentally validated high-affinity binders from display-derived NGS data compared to direct ranking by enrichment or single-model scores?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络基于本文 Introduction 与 Discussion 的框架，未经外部系统核验，属「仅本文框架」）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统展示筛选</td>
+<td>多轮生物淘选 + Sanger 测序</td>
+<td>实验直接、无需计算</td>
+<td>通量低、随机偏差大、文库覆盖有限</td>
+</tr>
+<tr>
+<td>NGS 辅助筛选</td>
+<td>深度测序 + 富集分数排序</td>
+<td>通量高、可定量</td>
+<td>富集 ≠ 亲和力，受扩增/生长偏差干扰</td>
+</tr>
+<tr>
+<td>数据训练模型</td>
+<td>分类/回归模型预测富集或活性</td>
+<td>可泛化至未采样序列</td>
+<td>依赖标签质量，单一分数排序仍受富集噪声影响</td>
+</tr>
+<tr>
+<td>预训练语言模型</td>
+<td>ESM-2、ProtT5 零样本评分</td>
+<td>无需任务特定训练</td>
+<td>反映演化 plausibility 而非目标特异性亲和力</td>
+</tr>
+<tr>
+<td>结构预测辅助</td>
+<td>AlphaFold3 等预测复合物结构</td>
+<td>提供机制解释</td>
+<td>计算成本高、突变体精度有限</td>
+</tr>
+<tr>
+<td><strong>本文位置</strong></td>
+<td><strong>ANCHOR: 富集训练模型构建候选池 + 保守性共识序列衍生</strong></td>
+<td><strong>解耦分数排序与候选衍生，利用群体共识而非个体分数</strong></td>
+<td>依赖多轮筛选数据质量，共识序列可能丢失稀有高亲和力变体</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>富集分数与亲和力不一致</td>
+<td>最高富集变体（V7、V14）亲和力与 WT 相当</td>
+<td>克隆富集受亲和力无关的扩增/生长优势影响</td>
+<td>Results 节 "the two most enriched variants in R4 (V7 and V14) displayed binding affinities comparable to wild type"</td>
+</tr>
+<tr>
+<td>单一模型分数排序不可靠</td>
+<td>分类模型产生大量分数为 1.0 的平局（~2.88×10⁵ 变体）</td>
+<td>分类器概率饱和，无法区分顶级候选</td>
+<td>Results 节 "~2.88 × 10⁵ variants received the maximum probability of 1.0"</td>
+</tr>
+<tr>
+<td>预训练语言模型缺乏目标特异性</td>
+<td>ESM-2/ProtT5 零样本分数偏好 WT 残基</td>
+<td>模型学习的是自然序列分布而非目标亲和力</td>
+<td>Results 节 "ProtT5 favored the WT residue at all eight variable positions"</td>
+</tr>
+<tr>
+<td>序列空间过大无法穷举</td>
+<td>8 个突变位点全组合 2.56×10¹⁰ 变体</td>
+<td>组合爆炸</td>
+<td>Results 节 "2.56 × 10¹⁰ variants (20⁸)"</td>
+</tr>
+<tr>
+<td>共识序列可能丢失多样性</td>
+<td>单一位点分组可能忽略多位点协同效应</td>
+<td>单残基分组简化了上位效应</td>
+<td>Discussion 节 "single-position stratification is most appropriate when residual diversity is concentrated at one position"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>: 两阶段流程——(1) 用 R2/R4 NGS 数据训练 CNN 分类器和回归器，以双阈值（分类分数 &gt;0.99 且回归分数 &gt;0.75）筛选出 297 个候选变体；(2) 对候选池按最不保守位点（P4）的残基身份分组，在每组内衍生共识序列，得到 18 个共识变体用于实验验证。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>: 个体变体的预测分数（无论是富集分数还是模型分数）不可靠，但<strong>群体层面的保守性模式</strong>是更稳健的信号。通过将候选池按关键位点残基分组，再在组内取共识，相当于利用「多个相关候选变体的共同特征」来抵消个体预测噪声。这本质上是将「点估计」问题转化为「分布估计」问题。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]: 在蛋白质工程中，当个体预测分数噪声大、且存在系统性偏差（如富集-亲和力不一致）时，<strong>从预测候选集合中提取群体统计特征（如共识序列）可能比直接信任个体分数更鲁棒</strong>。这一思想可迁移至其他筛选场景（酵母展示、深度突变扫描），也可与结构预测结合——例如对共识变体做 AlphaFold3 结构验证，而非对大量个体突变体逐一预测。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: 噬菌体展示多轮筛选（R0–R4）的 NGS 数据；8 个突变位点的序列信息；WT Fyn SH2 序列</li>
+<li><strong>输出</strong>: 18 个共识候选变体（其中 16 个可评估），实验验证 9 个为高亲和力</li>
+<li><strong>模块</strong>:
+  1. <strong>NGS 预处理</strong>: FLASH 合并 reads，对齐模板，翻译为氨基酸，提取 8 个突变位点
+  2. <strong>标签构建</strong>: 分类标签 = Δ(frequency_R4 − frequency_R2) &gt; 0；回归标签 = log10(frequency_R4/frequency_R2)（伪计数 10）
+  3. <strong>CNN 模型</strong>: 1D CNN，4 层 128-filter ReLU Conv1D（kernel 1, 3, 9, 10），MaxPooling，dense 层 64/32/8，分类器用 sigmoid + dropout 0.5/0.5/0.5/0.7，回归器用 tanh + dropout 0.5/0.3
+  4. <strong>候选池构建</strong>: 双阈值筛选（分类 &gt;0.99 且回归 &gt;0.75），得到 297 个变体
+  5. <strong>保守性分析</strong>: 计算 8 个位点的保守性，确定 P4 为最不保守位点
+  6. <strong>共识衍生</strong>: 按 P4 残基分组，组内逐位点取最频繁残基，得到 18 个共识变体
+  7. <strong>实验验证</strong>: 蛋白表达纯化、ELISA 初筛、SPR 定量亲和力
+  8. <strong>结构分析</strong>: AlphaFold3 预测 WT/TrM/共识变体复合物结构，PLIP 分析 pY 相互作用</li>
+<li><strong>训练</strong>: Adam (lr=0.001)，分类器 binary cross-entropy，回归器 MSE，early stopping（分类 patience 20，回归 patience 50），10 折交叉验证（仅开发集）</li>
+<li><strong>工具</strong>: TensorFlow 2.4.0, Python 3.8.20, scikit-learn, SciPy, AlphaFold3, PLIP, Biacore T200</li>
+<li><strong>假设</strong>: 富集分数是亲和力的噪声代理；共识序列能捕获组内共享的高亲和力决定因素</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NGS 预处理</td>
+<td>将原始 reads 转为 8 位点氨基酸序列</td>
+<td>多轮筛选数据需统一格式</td>
+<td>输入: 原始 FASTQ；输出: 8-mer 肽段计数表</td>
+<td>Methods "NGS data preprocessing"</td>
+<td>无法进行后续建模</td>
+</tr>
+<tr>
+<td>CNN 分类器</td>
+<td>预测变体是否富集（Δ&gt;0）</td>
+<td>构建候选池的第一道筛选</td>
+<td>输入: 8-mer one-hot；输出: 富集概率</td>
+<td>Results 图 3b, AUROC=0.974</td>
+<td>单独使用分类器产生大量平局（~2.88×10⁵ 分数=1.0），无法排序</td>
+</tr>
+<tr>
+<td>CNN 回归器</td>
+<td>预测富集程度（log ratio）</td>
+<td>提供连续分数以补充分类器</td>
+<td>输入: 8-mer one-hot；输出: 连续分数</td>
+<td>Results 图 3c, Pearson r=0.870</td>
+<td>单独使用回归器可能受极端值影响</td>
+</tr>
+<tr>
+<td>双阈值筛选</td>
+<td>取分类 &gt;0.99 且回归 &gt;0.75 的变体</td>
+<td>减少候选数量至可处理规模</td>
+<td>输入: 两个模型分数；输出: 297 个候选</td>
+<td>Results "identified 297 candidates"</td>
+<td>阈值过严可能遗漏真阳性，过松则候选过多</td>
+</tr>
+<tr>
+<td>保守性分析</td>
+<td>识别最不保守位点（P4）</td>
+<td>确定分组依据</td>
+<td>输入: 297 候选序列；输出: P4 为分组位点</td>
+<td>Results 图 5a</td>
+<td>若多位点均高度可变，单一位点分组可能不够</td>
+</tr>
+<tr>
+<td>共识衍生</td>
+<td>组内逐位点取最频繁残基</td>
+<td>从群体中提取代表性序列</td>
+<td>输入: P4 分组后的候选；输出: 18 个共识变体</td>
+<td>Results 图 5b, 表 1</td>
+<td>移除后需直接排序个体分数，恢复率显著降低（见对比）</td>
+</tr>
+<tr>
+<td>实验验证</td>
+<td>ELISA + SPR 定量亲和力</td>
+<td>确认计算预测</td>
+<td>输入: 18 个共识变体；输出: KD 值</td>
+<td>Results 图 6, 表 1</td>
+<td>无法验证计算流程有效性</td>
+</tr>
+<tr>
+<td>AlphaFold3 + PLIP</td>
+<td>结构预测 + 相互作用分析</td>
+<td>探索性机制解释</td>
+<td>输入: 变体序列；输出: 相互作用计数</td>
+<td>Results 表 3</td>
+<td>仅作为探索性工具，非核心流程</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>本文方法部分未提供显式数学公式。以下为理解所需的关键定义：</p>
+<ul>
+<li><strong>富集标签（分类）</strong>: Δ = frequency_R4 − frequency_R2；正类 = Δ &gt; 0</li>
+<li><strong>回归目标</strong>: y = log10((frequency_R4 + 10) / (frequency_R2 + 10))，其中 10 为伪计数</li>
+<li><strong>Hamming 距离</strong>: 用于序列相似性缓冲分析，排除与测试集距离 ≤1 的开发集序列</li>
+<li><strong>共识序列</strong>: 在 P4 分组内，每个位点取出现频率最高的残基</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>: </li>
+<li>Fyn SH2 噬菌体展示库：8 个突变位点，理论空间 20⁸ = 2.56×10¹⁰；NGS 覆盖 R0–R4 共 5 轮，约 1.9×10⁶ 独特变体（R2/R4）</li>
+<li>分类数据集: 16,920 变体（8,460 正类 + 8,460 负类），80/20 开发/测试划分</li>
+<li>回归数据集: 4,506 变体，4:1 划分（3,604/902）</li>
+<li>抗 HER2 scFv 酵母展示数据集: 9 个突变位点，E1/E4 两轮</li>
+<li><strong>基线</strong>: 富集排序、单模型排序、ESM-2 零样本、ProtT5 零样本、层次聚类</li>
+<li><strong>指标</strong>: AUROC, Pearson r, 实验验证命中率（高亲和力变体比例）</li>
+<li><strong>评测协议</strong>: 独立测试集（未参与训练/验证）；实验验证通过 ELISA 初筛 + SPR 定量</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNN 分类器独立测试</td>
+<td>模型能预测富集状态</td>
+<td>独立测试集 3,384 变体</td>
+<td>AUROC=0.974 (95% CI 0.968–0.978)</td>
+<td>模型有效捕捉富集模式</td>
+<td>富集 ≠ 亲和力，模型预测的是富集而非亲和力</td>
+<td>Results 图 3b</td>
+</tr>
+<tr>
+<td>CNN 回归器独立测试</td>
+<td>模型能预测富集程度</td>
+<td>独立测试集 902 变体</td>
+<td>Pearson r=0.870 (95% CI 0.849–0.889)</td>
+<td>连续分数有预测能力</td>
+<td>同上</td>
+<td>Results 图 3c</td>
+</tr>
+<tr>
+<td>序列相似性缓冲分析</td>
+<td>性能不依赖近邻泄漏</td>
+<td>排除 Hamming ≤1 后重训</td>
+<td>AUROC 降至 0.950</td>
+<td>模型仍有泛化能力</td>
+<td>性能下降 0.026 可能反映近邻信息贡献</td>
+<td>Results "sequence-similarity sensitivity analysis"</td>
+</tr>
+<tr>
+<td>共识 vs 直接排序</td>
+<td>共识衍生优于个体分数排序</td>
+<td>16 个共识变体 vs 11 个直接排序变体</td>
+<td>共识: 9/16 (56%) 高亲和力；直接排序: 0/9 高亲和力</td>
+<td>共识策略显著提高命中率</td>
+<td>样本量小，需更多重复</td>
+<td>Results 表 1, 2, 图 6</td>
+</tr>
+<tr>
+<td>排除已知高亲和力变体后</td>
+<td>共识策略独立于已知变体</td>
+<td>排除 4 个已知变体后</td>
+<td>5/9 (56%) 仍为高亲和力</td>
+<td>共识策略发现新变体</td>
+<td>样本量极小</td>
+<td>Results "after excluding the four previously reported binders"</td>
+</tr>
+<tr>
+<td>AlphaFold3-PLIP 分析</td>
+<td>结构特征区分高/低亲和力</td>
+<td>10 高 vs 7 低亲和力变体</td>
+<td>平均相互作用数 9.8 vs 8.9 (P=0.002)</td>
+<td>结构代理可区分群体</td>
+<td>个体水平预测不准确</td>
+<td>Results 表 3</td>
+</tr>
+<tr>
+<td>抗 HER2 scFv 数据集</td>
+<td>框架可迁移至其他系统</td>
+<td>9 位点酵母展示数据</td>
+<td>分类 AUROC=0.96, 回归 r=0.87</td>
+<td>计算流程可迁移</td>
+<td>无实验验证，仅计算层面</td>
+<td>Results "application to public anti-HER2 scFv dataset"</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文解决的是「从已有 NGS 筛选数据中优先排序候选变体」这一下游任务，而非「从头设计高亲和力蛋白」。ANCHOR 不生成新序列，而是从实验产生的序列库中提取候选。</li>
+<li><strong>Oracle/真值输入</strong>: 训练标签来自富集分数（Δ 或 log ratio），而非直接亲和力测量。这意味着模型学到的本质是「富集模式」而非「亲和力模式」。实验验证仅覆盖 18 个共识变体，未对 297 个候选池整体验证。</li>
+<li><strong>端到端状态</strong>: 流程包含计算 + 实验验证，但实验验证仅针对 Fyn SH2 系统。抗 HER2 scFv 数据集的验证仅停留在计算层面（预测分数），无实验确认。</li>
+<li><strong>算力成本</strong>: 1D CNN 模型规模小，训练时间短（未提供具体数值）；AlphaFold3 预测仅用于 17 个变体，计算成本可控。</li>
+<li><strong>历史数据依赖</strong>: 方法依赖多轮筛选（至少 2 轮）的 NGS 数据，且需要足够的序列多样性。单轮筛选或低覆盖度数据可能不适用。</li>
+<li><strong>模型依赖</strong>: CNN 架构简单，但性能依赖数据质量；预训练语言模型（ESM-2、ProtT5）在本文中表现不佳，但作者未排除其他 PLM 或微调策略的有效性。</li>
+<li><strong>最难情形</strong>: 当多个位点均高度可变（如 CDR 环区域），单一位点分组策略可能失效；当富集信号极弱或筛选轮次不足时，模型可能无法学习有效模式。</li>
+<li><strong>群体边界</strong>: 验证仅限于 Fyn SH2 结构域（8 位点）和抗 HER2 scFv（9 位点）两个系统，均为单域小蛋白。对多结构域蛋白、酶活性筛选等场景的适用性未验证。</li>
+<li><strong>有边界的复述</strong>: 在 Fyn SH2 噬菌体展示数据中，ANCHOR 通过「富集训练模型构建候选池 + 最不保守位点分组共识衍生」的策略，从 2.56×10¹⁰ 理论空间中优先排序出 297 个候选，实验验证 16 个可评估共识变体中 9 个达到或超过 TrM 亲和力，命中率显著高于直接按富集或模型分数排序。该策略在抗 HER2 scFv 数据集上展示了计算层面的可迁移性，但跨系统实验验证尚缺。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型训练基于富集而非亲和力</td>
+<td>模型预测的是富集行为，不直接预测亲和力</td>
+<td>未明确提及</td>
+<td>Discussion "our models are trained on enrichment rather than direct affinity measurements"</td>
+</tr>
+<tr>
+<td>共识衍生不解决富集-亲和力不一致的根本原因</td>
+<td>共识策略提高命中率但不解释为何富集与亲和力脱节</td>
+<td>未明确提及</td>
+<td>Discussion "it does not resolve the enrichment-affinity mismatch"</td>
+</tr>
+<tr>
+<td>实验验证仅限于 SH2 系统</td>
+<td>抗 HER2 scFv 仅计算层面验证</td>
+<td>未来需实验验证跨支架适用性</td>
+<td>Discussion "cross-scaffold applicability is supported computationally rather than experimentally"</td>
+</tr>
+<tr>
+<td>依赖多轮筛选数据质量</td>
+<td>浅测序、少轮次或弱富集信号可能限制性能</td>
+<td>未明确提及</td>
+<td>Discussion "shallow sequencing, few selection rounds, or weak enrichment signal may limit its performance"</td>
+</tr>
+<tr>
+<td>单一位点分组策略的局限</td>
+<td>当多个位点均高度可变时可能不适用</td>
+<td>提及多位置分层或混合策略</td>
+<td>Discussion "when multiple positions remain diverse, multi-position stratification, hierarchical clustering, or a hybrid strategy may be preferable"</td>
+</tr>
+<tr>
+<td>随机划分可能高估性能</td>
+<td>89.9% 测试变体有 Hamming 距离 1 的近邻</td>
+<td>通过缓冲分析缓解，但性能仍下降</td>
+<td>Results "sequence-similarity sensitivity analysis"</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共识序列衍生本质上是一种「多数投票」</td>
+<td>可能偏向于高丰度但非高亲和力的序列家族；如果某个低亲和力但高扩增的序列家族主导了候选池，共识序列会继承其偏好</td>
+<td>直接决定候选质量</td>
+<td>对候选池进行序列家族聚类分析，检查共识序列是否来自多个独立起源</td>
+<td>Results 图 5a 显示 P4 残基分布，但未分析序列家族结构</td>
+</tr>
+<tr>
+<td>实验验证仅覆盖 18 个共识变体，未对 297 个候选池整体评估</td>
+<td>无法确定共识衍生步骤的增量贡献——也许直接从 297 个候选中随机选 18 个也有类似命中率</td>
+<td>核心 claim 需要更严格的对照</td>
+<td>从 297 个候选中随机采样 18 个变体进行实验验证，与共识变体比较命中率</td>
+<td>Results 表 1 仅列出共识变体结果</td>
+</tr>
+<tr>
+<td>AlphaFold3-PLIP 分析存在循环论证风险</td>
+<td>高/低亲和力分组本身来自实验 KD 值，PLIP 相互作用数可能只是反映了 KD 测量中的系统偏差</td>
+<td>结构代理的独立性存疑</td>
+<td>使用未参与 KD 测量的独立结构预测（如不同软件或不同构象采样）验证 PLIP 计数</td>
+<td>Results 表 3 使用同一 AlphaFold3 流程预测所有变体</td>
+</tr>
+<tr>
+<td>与 PLM 基线比较可能不公平</td>
+<td>ESM-2/ProtT5 零样本分数未经过任何微调，而 CNN 使用了大量任务特定数据训练</td>
+<td>结论「PLM 不如 ANCHOR」可能仅反映零样本 vs 监督学习的差异</td>
+<td>对 ESM-2/ProtT5 进行任务特定微调后重新比较</td>
+<td>Results "zero-shot scoring" 明确标注为零样本设置</td>
+</tr>
+<tr>
+<td>抗 HER2 scFv 数据集的「可迁移性」验证较弱</td>
+<td>仅报告了计算指标（AUROC, r），未报告该数据集上共识变体的实验命中率</td>
+<td>跨系统适用性证据不足</td>
+<td>在 scFv 数据集上进行实验验证，或至少报告候选池的已知阳性率</td>
+<td>Results "computational portability" 部分</td>
+</tr>
+<tr>
+<td>阈值选择（分类 &gt;0.99, 回归 &gt;0.75）可能过拟合</td>
+<td>未报告阈值敏感性分析</td>
+<td>阈值直接影响候选池大小和组成</td>
+<td>对阈值进行网格扫描，报告候选池大小和命中率随阈值的变化</td>
+<td>Methods 未提供阈值选择依据</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>「富集训练模型 + 保守性共识」的两阶段策略</strong> [可迁移方法]: 当个体预测分数噪声大时，先构建候选池，再从候选池中提取群体统计特征（共识序列），而非直接信任个体分数排序。可迁移至：深度突变扫描数据分析、酵母展示文库筛选、CAR-T 受体工程等场景。</p>
+</li>
+<li>
+<p><strong>「最不保守位点分组」的锚定策略</strong> [可迁移概念]: 选择保守性最低的位点作为分组依据，相当于在该位点保留替代性残基分支，同时在其他位点取共识。这比全局共识（所有位点取最频繁残基）保留了更多多样性。可迁移至：多靶点特异性工程、酶底物特异性改造。</p>
+</li>
+<li>
+<p><strong>双模型（分类 + 回归）互补筛选</strong> [可迁移方法]: 分类器提供二值判断（是否富集），回归器提供连续排序，双阈值联合筛选比单模型更稳健。可迁移至：任何需要从噪声标签中筛选候选的 ML 工作流。</p>
+</li>
+<li>
+<p><strong>结构代理（AlphaFold3-PLIP）作为群体水平验证工具</strong> [可迁移概念]: 虽然个体水平预测不准确，但群体水平（高 vs 低亲和力组）的相互作用数差异显著，可作为计算验证的辅助手段。可迁移至：突变体功能预测、结合特异性分析。</p>
+</li>
+<li>
+<p><strong>「富集 ≠ 亲和力」的系统性验证</strong> [可迁移洞察]: 本文用实验数据明确展示了最高富集变体亲和力与 WT 相当，这提醒所有基于筛选数据的计算工作流：<strong>标签本身可能是噪声代理</strong>，需要在方法设计中考虑标签噪声。</p>
+</li>
+<li>
+<p><strong>随机森林/CNN 等简单模型 + 精心设计的后处理可能优于复杂生成模型</strong> [可迁移洞察]: 在本文基准中，CNN + 共识衍生优于 ESM-2/ProtT5 零样本评分。这提示：任务特定的小模型 + 领域知识后处理，可能比通用大模型的零样本推理更有效。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>: </li>
+<li>Fowler &amp; Fields (2014) 深度突变扫描（DMS）数据分析中的富集分数计算，本文的 Δ 和 log-ratio 标签与 DMS 标准做法一致。</li>
+<li>Fowler et al. (2010) 蛋白结合亲和力与富集分数相关性的系统研究，本文的「富集 ≠ 亲和力」观察与此一致。</li>
+<li>Hie et al. (2022) 语言模型引导的蛋白演化（Science），本文直接对比了 ESM-2 零样本评分，发现其不适用于该任务。</li>
+<li><strong>组合/互补关系</strong>:</li>
+<li>本文的 CNN 模型可视为 AlphaFold2/3 等结构预测工具的补充：结构预测用于理解机制，ANCHOR 用于候选优先排序。</li>
+<li>与生成式模型（RFdiffusion、ESM3）互补：生成模型产生候选，ANCHOR 可用于从生成候选池中优先排序。</li>
+<li><strong>冲突/对比</strong>:</li>
+<li>与「直接按富集分数排序」的传统做法冲突，本文数据显示最高富集变体并非高亲和力。</li>
+<li>与「PLM 零样本评分可泛化至亲和力预测」的假设冲突，本文数据显示 ESM-2/ProtT5 在该任务上表现不佳。</li>
+<li><strong>可迁移领域</strong>:</li>
+<li>抗体人源化、酶热稳定性工程、蛋白-蛋白相互作用抑制剂设计等需要从文库筛选中优先排序候选的场景。</li>
+<li>深度突变扫描数据的下游分析，特别是当实验表型（如生长、荧光）与目标性质（如亲和力、活性）不完全一致时。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 多位置分层共识衍生（Multi-position Stratified Consensus, MPSC）
+   - <strong>来源局限/观察</strong>: ANCHOR 仅用单一位点（P4）分组，作者也承认当多位点均高度可变时可能不适用。
+   - <strong>核心假设</strong>: 当多个位点均高度可变时，基于多位点联合分组的共识衍生能比单一位点分组保留更多高亲和力变体。
+   - <strong>初步方法</strong>: 对候选池进行多位点联合聚类（如基于 Hamming 距离的层次聚类），在每个聚类内衍生共识序列；与单一位点分组比较命中率。
+   - <strong>验证方式</strong>: 在 Fyn SH2 数据上重分析，或应用于抗 HER2 scFv 数据集进行实验验证。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 富集-亲和力解耦的对抗训练（Enrichment-Affinity Disentangled Training, EADT）
+   - <strong>来源局限/观察</strong>: 模型训练标签是富集分数而非亲和力，导致模型学到的模式可能包含扩增偏差。
+   - <strong>核心假设</strong>: 通过对抗训练去除标签中的扩增偏差，可提高模型对亲和力的预测能力。
+   - <strong>初步方法</strong>: 设计一个辅助分类器预测序列是否来自高扩增背景（如已知的宿主偏好序列），主模型通过对抗学习最小化该辅助分类器的准确率。
+   - <strong>验证方式</strong>: 在 Fyn SH2 数据上比较 EADT 与标准训练的候选池命中率。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 结构感知的共识序列过滤（Structure-Aware Consensus Filtering, SACF）
+   - <strong>来源局限/观察</strong>: AlphaFold3-PLIP 分析显示高/低亲和力变体在相互作用数上有显著差异，但仅用于事后分析。
+   - <strong>核心假设</strong>: 将结构预测信息作为共识衍生前的过滤条件，可进一步提高候选质量。
+   - <strong>初步方法</strong>: 对候选池中每个变体做 AlphaFold3 预测，过滤掉与 WT 结构偏差过大或相互作用数过低的变体，再执行共识衍生。
+   - <strong>验证方式</strong>: 在 Fyn SH2 数据上比较 SACF 与标准 ANCHOR 的命中率。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 跨系统迁移的元学习框架（Cross-System Meta-Learning for Binder Prioritization）
+   - <strong>来源局限/观察</strong>: 抗 HER2 scFv 数据集的迁移验证仅停留在计算层面，且未利用 Fyn SH2 数据中的知识。
+   - <strong>核心假设</strong>: 通过元学习，可以从 Fyn SH2 数据中提取可迁移的「富集-亲和力关系」模式，用于新系统。
+   - <strong>初步方法</strong>: 在 Fyn SH2 上训练模型，用抗 HER2 scFv 数据微调，比较与从头训练的差异。
+   - <strong>验证方式</strong>: 在多个公开展示筛选数据集上评估迁移效果。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 不确定性感知的共识衍生（Uncertainty-Aware Consensus Derivation, UACD）
+   - <strong>来源局限/观察</strong>: 作者报告了模型间不确定性（10 seeds 的 SD），但未将其纳入候选衍生过程。
+   - <strong>核心假设</strong>: 在共识衍生时对高不确定性位点给予更高权重（或排除），可提高共识序列的可靠性。
+   - <strong>初步方法</strong>: 利用 10 个 seed 的预测方差作为位点不确定性估计，在共识衍生时加权。
+   - <strong>验证方式</strong>: 在 Fyn SH2 数据上比较 UACD 与标准共识衍生的命中率。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods, results, discussion, conclusion, supplementary material references)</li>
+<li><strong>Assessment boundary</strong> Scientific soundness, methodological rigor, claim-evidence alignment, and clarity of the ANCHOR pipeline as presented in the provided manuscript</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present ANCHOR, a two-stage AI-NGS consensus hierarchy for prioritizing high-affinity binders from affinity maturation campaigns. Using a Fyn SH2 domain model system, they report strong model performance (classification AUROC = 0.974; regression Pearson's r = 0.870), a biopanning-guided filter reducing search space by ~4 orders of magnitude with ~90% overlap with exhaustive screening, and a 56% hit rate among 16 evaluable consensus variants, several exceeding a previously established superbinder. They also demonstrate computational portability to an anti-HER2 scFv dataset.</li>
+<li><strong>Visible evidence base</strong> Full manuscript text including methods, results, tables (referenced as Table 1-4), figures (referenced as Fig 1-6), and supplementary materials (referenced as Supplementary Tables S1-S31, Supplementary Figures S1-S18)</li>
+<li><strong>Missing materials affecting confidence</strong> Actual figures and supplementary tables/figures were not provided; only referenced. This limits verification of detailed data, statistical analyses, and visual representations.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> The manuscript presents a well-structured and thoughtfully designed computational pipeline for affinity maturation candidate prioritization. The core idea of decoupling model scores from candidate ranking and using conservation-guided consensus refinement is novel and addresses a genuine problem in display-based protein engineering. The experimental validation in the Fyn SH2 system is commendable, with a reasonable sample size of tested variants. However, several methodological details require clarification, and the reliance on a structural proxy for key comparative analyses weakens the strength of some claims. The transferability demonstration to the anti-HER2 dataset is computational only and lacks experimental validation, which is appropriately acknowledged but limits the generalizability claim.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Researchers in protein engineering, display technologies (phage/yeast display), computational biology, and AI-guided protein design would find this work relevant. The ANCHOR pipeline offers a practical framework for those working with NGS data from affinity maturation campaigns, particularly where enrichment-affinity correlation is poor. The comparative benchmarking against language model zero-shot scoring and GP-based methods would interest computational protein engineers seeking robust prioritization strategies.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong> 
+  1. The score-decoupled prioritization principle is conceptually novel and addresses a well-recognized limitation in display-based screening.
+  2. The biopanning-guided filtering strategy is practical and computationally efficient, with a clear demonstration of ~4 orders of magnitude reduction in search space.
+  3. The experimental validation with 16 consensus variants, including SPR-based affinity measurements, provides direct evidence for the pipeline's utility.
+  4. The robustness analyses, including the Hamming-distance buffering and parameter sensitivity studies, demonstrate methodological thoroughness.
+  5. The comparative benchmarking against multiple alternative approaches (ESM-2, ProtT5, GP-PI, hierarchical clustering) is comprehensive.</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "ANCHOR reduced the searchable sequence space by approximately four orders of magnitude while maintaining a ~90% overlap with exhaustive screening"</li>
+<li><strong>Evidence pointer</strong> Results section "A biopanning-guided filtering strategy to reduce computational load"; Supplementary Figure S7 and Supplementary Table S4</li>
+<li><strong>Concern</strong> The ~90% overlap claim is based on comparison with exhaustive screening of the full 2.56 × 10^10 variant space. However, the exhaustive screening itself relies on the same classifier model applied to the full space, which is a computational prediction rather than experimental validation. The overlap metric therefore measures consistency between two computational approaches, not experimental recovery.</li>
+<li><strong>Why it matters</strong> The claim of maintaining ~90% overlap with exhaustive screening is presented as a key advantage of the filtering strategy. If this overlap is between two computational predictions, it does not directly demonstrate that the filtered space retains experimentally validated high-affinity binders. The actual experimental hit rate (56%) is the more meaningful metric, but the overlap claim could be misinterpreted as experimental validation.</li>
+<li>
+<p><strong>Resolution test</strong> Clarify explicitly that the overlap is between computational predictions. If possible, provide experimental validation of a random sample of variants from the filtered space versus the exhaustive space to demonstrate that the filtering does not systematically exclude experimentally validated binders.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological rigor</li>
+<li><strong>Claim pointer</strong> "Exploratory analyses using a structural proxy indicated robustness to parameter choices and a higher observed hit rate for ANCHOR than for the evaluated alternatives."</li>
+<li><strong>Evidence pointer</strong> Results section "Proxy-based evaluation of ANCHOR robustness and comparative performance"; Table 4; Supplementary Figures S11-S16</li>
+<li><strong>Concern</strong> The structural proxy (AF3-PLIP interaction count) is used as the primary outcome metric for multiple comparative analyses, including benchmarking against alternative methods. However, the proxy is validated only at the group level (high vs. low affinity), with a moderate and non-significant correlation with KD (Spearman's rho = -0.453, P = 0.139). Using this proxy to classify individual variants as "putative high-affinity" with a threshold of ≥10 interactions is not well-justified, given the weak individual-level correlation.</li>
+<li><strong>Why it matters</strong> The comparative performance claims (ANCHOR vs. alternatives) rest heavily on this proxy. If the proxy is not reliable at the individual variant level, the comparative hit rates may not reflect true affinity differences. This is particularly concerning for the claim that ANCHOR outperforms GP-PI and other methods.</li>
+<li>
+<p><strong>Resolution test</strong> Provide additional validation of the proxy, such as correlation with experimentally measured KD for a larger set of variants, or use experimentally confirmed high/low affinity variants as the primary outcome for the comparative benchmarking. Alternatively, present the proxy-based results as purely exploratory and clearly separate them from experimentally validated claims.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> "Application to a public anti-HER2 scFv yeast-display NGS dataset demonstrated computational portability across datasets and library designs."</li>
+<li><strong>Evidence pointer</strong> Results section "Computational application to a public anti-HER2 scFv display dataset"; Supplementary Figures S17-S18; Supplementary Table S31</li>
+<li><strong>Concern</strong> The transferability demonstration is entirely computational. The authors identify 18 prioritized variants and use structural modeling to predict that 4 form more contacts with the antigen than WT. However, no experimental validation of these predictions is provided. The claim of "computational portability" is accurate, but the framing in the abstract and discussion could be interpreted as broader validation.</li>
+<li><strong>Why it matters</strong> The utility of ANCHOR for other protein engineering campaigns depends on whether the computational prioritization translates to experimentally confirmed improved binders. Without experimental validation in a second system, the generalizability claim remains speculative.</li>
+<li>
+<p><strong>Resolution test</strong> Either temper the language to clearly state this is a computational demonstration only, or provide experimental validation of at least a subset of the prioritized anti-HER2 variants.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Claim pointer</strong> "9 of 16 (56%) matched or exceeded the affinity of TrM" and "5 of 9 versus 0 of 6 (P = .0440)" after excluding previously reported binders</li>
+<li><strong>Evidence pointer</strong> Results section "Conservation-guided consensus refinement improves the recovery of high-affinity variants"; Table 1; Table 2</li>
+<li><strong>Concern</strong> The statistical comparison between ANCHOR and the regression-only baseline relies on very small sample sizes (9 vs. 6 after exclusions). The Fisher's exact test P-value of 0.0440 is marginally significant and would not survive multiple testing correction if multiple comparisons were considered. Additionally, the selection of which variants to exclude (previously reported binders) could introduce bias.</li>
+<li><strong>Why it matters</strong> The claim that consensus refinement outperforms direct regression-based selection is a central finding. With such small sample sizes, the robustness of this conclusion is uncertain. The authors should acknowledge the exploratory nature of this comparison.</li>
+<li>
+<p><strong>Resolution test</strong> Provide confidence intervals for the hit rate differences, or acknowledge the limited statistical power and frame the comparison as preliminary. Consider whether additional experimental validation of more variants would strengthen the comparison.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Methods section "Construction of convolutional neural network prediction models"</li>
+<li><strong>Evidence pointer</strong> Methods section; Figure 3a</li>
+<li><strong>Issue</strong> The description of the CNN architecture is somewhat brief. While the grid-search procedure is mentioned, the final selected hyperparameters (beyond learning rate and batch size) are not fully specified. The kernel sizes for the four Conv1D layers are mentioned (1, 3, 9, 10) but other architectural details such as activation functions, padding strategies, and the exact structure of the dense layers could be clearer.</li>
+<li>
+<p><strong>Required correction</strong> Provide a more complete specification of the final model architectures, including activation functions, padding, and any regularization techniques. This would enhance reproducibility.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Data availability</li>
+<li><strong>Affected element</strong> Data and code availability section</li>
+<li><strong>Evidence pointer</strong> Data and code availability section</li>
+<li><strong>Issue</strong> The raw sequencing data are available under accession PRJNA664254, but it is unclear whether this accession corresponds to the specific dataset used in this study or includes additional data from previous work. The GitHub repository is provided, but the specific version (v1.2.1) is noted as the "revision" version, which may cause confusion about which version corresponds to the published results.</li>
+<li>
+<p><strong>Required correction</strong> Clarify the relationship between the SRA accession and the specific dataset used here. Ensure the GitHub repository version is clearly linked to the published manuscript.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interpretation</li>
+<li><strong>Affected element</strong> Discussion section, paragraph on language model comparison</li>
+<li><strong>Evidence pointer</strong> Discussion section; Supplementary Figure S14</li>
+<li><strong>Issue</strong> The authors note that ESM-2 and ProtT5 zero-shot scores did not separate high- and low-affinity groups, and interpret this as indicating these models capture general sequence plausibility rather than target-specific affinity. While this interpretation is reasonable, the authors could more explicitly discuss the implications for the broader field of AI-guided protein engineering, where such models are increasingly used.</li>
+<li>
+<p><strong>Required correction</strong> Consider adding a brief discussion of how ANCHOR's approach complements or contrasts with language model-based methods, and under what conditions each might be preferred.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The abstract is dense and technical, which may limit accessibility for non-specialist readers. The key innovation (score-decoupled prioritization) is mentioned but could be explained more intuitively.</li>
+<li>
+<p><strong>Required correction</strong> Consider adding one sentence that explains the score-decoupled concept in plain language, e.g., "Instead of ranking candidates solely by model scores, ANCHOR uses model predictions to define a candidate pool and then derives consensus sequences within groups defined by the most variable position."</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Methods section "Phage biopanning"</li>
+<li><strong>Evidence pointer</strong> Methods section</li>
+<li><strong>Issue</strong> The biopanning procedure is described as "previously described [7]" with some details provided. However, the number of panning rounds, the specific washing conditions, and the criteria for increasing stringency across rounds are not fully detailed. This limits the reproducibility of the experimental protocol.</li>
+<li><strong>Required correction</strong> Provide a more complete description of the biopanning protocol, including the number of rounds, washing conditions, and how stringency was increased.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "~90% overlap with exhaustive screening" is between computational predictions, not experimentally validated, and could be misinterpreted.</li>
+<li>The comparative performance claims against alternative methods (ESM-2, ProtT5, GP-PI, hierarchical clustering) rely heavily on the AF3-PLIP structural proxy, which has weak individual-level correlation with KD.</li>
+<li>The transferability to the anti-HER2 scFv system is demonstrated computationally only, with no experimental validation.</li>
+<li>The statistical comparison between ANCHOR and regression-only baseline is based on small sample sizes and may not be robust.</li>
+<li>The statement "ANCHOR provides a practical framework for prioritizing affinity-maturation candidates" is supported for the Fyn SH2 system but broader applicability remains to be demonstrated.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

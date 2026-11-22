@@ -1,0 +1,81 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors propose Cerebra, a protein structure prediction framework that predicts multiple atomic coordinate sets in parallel and uses a new attention mechanism, path synthesis attention (PSA), to leverage complementarity among these sets. They report reduced computational cost for training and inference relative to OpenFold, comparable accuracy on the CAMEO 2025 dataset with limited GPU resources, accelerated convergence via PSA, and utility in hallucination-based de novo protein backbone design.
+- **Visible evidence base** Abstract text only; no quantitative results, dataset descriptions, architecture details, or benchmark protocols are visible
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, training and inference time measurements, CAMEO 2025 evaluation details, ablation study results, and de novo design validation metrics
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable contribution to computational protein structure prediction, addressing a real bottleneck in training cost. The core idea of parallel coordinate prediction with a dedicated attention mechanism is interesting and could appeal to a broad structural biology audience. However, the abstract provides no quantitative evidence for any of the central claims. Training and inference acceleration, accuracy parity with OpenFold, convergence improvement, and designability of generated backbones are all stated without supporting numbers or statistical comparisons. The claim of comparable performance to OpenFold is particularly difficult to evaluate without knowing the exact evaluation protocol, the number of GPUs used, and the training data. The de novo design claim is also underspecified, as no metrics for designability or novelty are given. The work may be sound, but the current evidence base is insufficient to assess its validity or significance.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein structure prediction would be the primary audience, especially those who find AlphaFold2-class models too resource-intensive to train. Researchers developing deep learning methods for protein design, particularly those using hallucination-based approaches, would also be interested in the inference speed improvements. The work could also attract method developers in the broader graph neural network community, given the proposed PSA mechanism for handling many-body effects.
+- **Major strengths** The problem addressed is well motivated and practically important, as the computational cost of training large structure prediction models is a genuine barrier for many academic groups. The proposed architecture, with parallel coordinate prediction and a dedicated attention mechanism, is conceptually novel and distinct from the standard single-output regression approach used in AlphaFold2. The claimed dual benefit of faster training and faster inference, if substantiated, would have immediate practical utility. The connection to de novo design is a useful demonstration of downstream applicability.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "Cerebra markedly reduces the computational consumption, achieving evident acceleration on both model training and inference, in comparison to OpenFold"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** No quantitative acceleration factors, hardware specifications, or measurement protocols are provided. The abstract states "evident acceleration" without reporting wall-clock times, GPU hours, or speedup ratios for either training or inference.
+  - **Why it matters** The central value proposition of Cerebra is computational efficiency. Without concrete numbers, the reader cannot judge whether the improvement is marginal or substantial, nor whether the comparison to OpenFold is fair in terms of hardware, software versions, and optimization effort.
+  - **Resolution test** Provide training time in GPU hours and inference time per protein for both Cerebra and OpenFold under identical hardware and software conditions, with speedup ratios and confidence intervals.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "the Cerebra model trained on a limited number of GPUs shows comparable performance to the published OpenFold model that has been thoroughly optimized using a plethora of computational resources"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The term "comparable performance" is undefined. No accuracy metrics such as TM-score, lDDT, or pLDDT are reported for either model on CAMEO 2025. The number of GPUs used for Cerebra is not specified, and the evaluation protocol is not described.
+  - **Why it matters** Accuracy parity with a well-optimized OpenFold model is the key scientific claim that would justify the efficiency advantage. Without quantitative accuracy measures and a clear description of the evaluation setup, this claim cannot be verified or compared against existing benchmarks.
+  - **Resolution test** Report TM-score and lDDT distributions for Cerebra and OpenFold on the full CAMEO 2025 set, specify the exact number and type of GPUs used for Cerebra training, and describe the inference protocol including any ensembling or recycling settings.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "ablation studies confirm that the PSA mechanism efficiently accelerates the network convergence"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** No convergence curves, loss values, or training epochs are reported. The phrase "efficiently accelerates" is qualitative, and the ablation design is not described, including what baseline architecture was used and which components were removed.
+  - **Why it matters** The claim that PSA accelerates convergence is central to the mechanistic novelty of the work. Without quantitative convergence data and a clear ablation protocol, the reader cannot assess whether the effect is robust or specific to the proposed mechanism.
+  - **Resolution test** Provide training loss versus epoch curves for the full model and for ablations without PSA, with the number of epochs to reach a predefined accuracy threshold reported for each condition.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "the fast inference of Cerebra effectively assists hallucination-based de novo protein backbone design, allowing the production of abundant backbone structures with sufficient designability and novelty"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** No metrics for designability or novelty are provided. The abstract does not state how many backbones were generated, what validation methods were used, or how designability and novelty were quantified.
+  - **Why it matters** The de novo design application is presented as a key downstream benefit. Without quantitative validation, the claim that the generated backbones have "sufficient designability and novelty" is unsupported and could mislead readers interested in using Cerebra for design purposes.
+  - **Resolution test** Report the number of generated backbones, the percentage passing designability filters such as AlphaFold2 confidence or Rosetta energy, and a novelty metric such as sequence or structural dissimilarity to known proteins.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The term "path synthesis attention" is introduced without any explanation of what "path" refers to in the context of protein structure prediction or how it relates to the parallel coordinate sets.
+  - **Required correction** Provide a one-sentence definition of the term in the abstract, or clarify the terminology in the main text.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Model availability
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract does not state whether the Cerebra model, training code, or inference scripts will be made publicly available.
+  - **Required correction** Add a data and code availability statement in the main text or abstract.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Context
+  - **Affected element** Related work
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract mentions AlphaFold and RoseTTAFold but does not discuss other efficiency-focused approaches, such as ESMFold or ColabFold, which also address computational cost.
+  - **Required correction** Briefly situate Cerebra relative to these existing efficiency-oriented methods in the introduction or discussion.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. All four major concerns are blocking because the abstract provides no quantitative evidence for any of the central claims. The case for Cerebra as an efficient and accurate framework is not established from the supplied material.
+- **Assessment against Nature-style criteria** Originality: The parallel coordinate prediction approach with a dedicated attention mechanism appears conceptually novel, though the abstract does not provide enough detail to fully assess novelty relative to existing multi-head or ensemble methods. Scientific importance: The problem of reducing training cost for structure prediction is important and timely, and the work could have broad impact if the claims are substantiated. Interdisciplinary readership: The work would interest structural biologists, computational biologists, and machine learning researchers, which is a broad and appropriate audience. Technical soundness: Cannot be assessed from the abstract alone; no architecture details, training protocols, or evaluation methods are provided. Readability for nonspecialists: The abstract is generally clear and accessible, though the term "path synthesis attention" is unexplained and the lack of quantitative results makes the claims difficult to interpret for any reader.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting idea with potentially significant practical value, but the absence of any quantitative results for the four central claims prevents a supportive recommendation. The authors should provide full experimental details, including acceleration factors, accuracy metrics, convergence data, and design validation results, before the case for Cerebra can be assessed.
+
+## Risk / unsupported claims
+- The claim of "evident acceleration" on training and inference is unsupported by any quantitative data.
+- The claim of "comparable performance" to OpenFold on CAMEO 2025 is unsupported by any accuracy metrics.
+- The claim that PSA "efficiently accelerates" network convergence is unsupported by any convergence data.
+- The claim that generated backbones have "sufficient designability and novelty" is unsupported by any validation metrics.
+- The general statement that Cerebra "markedly reduces" computational consumption is not quantifiable from the abstract.
+- The claim that PSA handles "many-body effects of protein geometries" is a mechanistic interpretation that is not supported by any evidence in the abstract.

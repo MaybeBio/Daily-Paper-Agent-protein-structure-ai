@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the supplied abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present ProtFlap, a graph neural network framework that predicts residue-level protein flexibility from static protein structures using atomic energy features, trained on RMSF labels from short MD simulations, and report robust accuracy across diverse protein domains with van der Waals energy terms as dominant predictors
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark comparisons, dataset descriptions, or validation details are provided
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, dataset specifications, training and test splits, baseline comparisons, statistical significance tests, and code or model availability statements
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially useful idea, namely predicting protein flexibility from static structures using graph neural networks with atomic energy features. The motivation is clear and the problem is of practical importance. However, the abstract provides no quantitative evidence of performance, no comparison to existing methods, and no details on dataset construction or validation. The central hypothesis, that atomic energy networks in a frozen structure encode flexibility, is plausible but not substantiated by any visible data. As presented, the case is not established.
+- **Who would be interested in the results, and why** Computational structural biologists and bioinformaticians working on protein dynamics, function prediction, and drug discovery would be interested. The approach could be useful for high-throughput screening of protein flexibility without running MD simulations, which would benefit applications in enzyme engineering, protein design, and understanding allosteric regulation.
+- **Major strengths** The problem addressed is important and timely, given the gap between static structure prediction and dynamic functional understanding. The proposed approach is computationally efficient in principle, as it bypasses MD simulations. The use of physically interpretable energy features is a thoughtful design choice that could provide mechanistic insight.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that ProtFlap "achieves robust and accurate flexibility prediction across diverse protein domains"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No quantitative results are presented. There are no correlation coefficients, error metrics, or comparisons to baselines or existing methods. The claim of robustness and accuracy is unsupported by any visible data.
+  - **Why it matters** Without quantitative evidence, the reader cannot assess whether the method performs adequately for any practical use case. The central claim of the paper is unverifiable from the supplied material.
+  - **Resolution test** Provide performance metrics such as Pearson or Spearman correlation between predicted and MD-derived RMSF, mean absolute error, and comparisons to at least one existing flexibility prediction method on a held-out test set.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The abstract states that ProtFlap "integrates empirical atomic energy features extracted from a single energy-minimised snapshot with structural and sequence-derived descriptors"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not describe how the energy features are computed, which energy function is used, how the graph is constructed, what structural and sequence descriptors are included, or how the model is trained and validated. The training label, normalized RMSF from short MD simulations, is mentioned but the simulation length, force field, and system preparation are not specified.
+  - **Why it matters** Reproducibility is a core requirement for computational methods. Without methodological detail, the approach cannot be evaluated, replicated, or compared fairly with alternatives.
+  - **Resolution test** Provide a complete methods description including energy function, feature engineering, graph construction, model architecture, training procedure, and MD simulation parameters.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability evidence
+  - **Claim pointer** The abstract claims prediction is "across diverse protein domains"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No information is given about the composition of the training and test sets, the number of proteins, the range of folds represented, or the sequence identity thresholds used to prevent data leakage. The claim of diversity is not supported.
+  - **Why it matters** Generalizability is a key claim for a method intended for broad use. If the test set is not diverse or if there is homology between training and test proteins, the reported performance would be inflated and the method would not transfer to novel proteins.
+  - **Resolution test** Describe the dataset composition, report sequence identity cutoffs, and show performance stratified by fold class or functional category.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Comparative benchmarking
+  - **Claim pointer** The abstract implies the method is useful because MD simulations are computationally expensive, suggesting ProtFlap is a practical alternative
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No comparison is made to existing flexibility prediction methods, such as those based on elastic network models, normal mode analysis, or other machine learning approaches. The computational cost of ProtFlap is also not quantified.
+  - **Why it matters** The practical value of the method depends on whether it outperforms or at least matches existing cheaper alternatives. Without benchmarking, the contribution relative to the state of the art is unclear.
+  - **Resolution test** Compare ProtFlap to at least two existing methods on the same benchmark dataset and report runtime and accuracy.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "atomic energy network" is used in the title and abstract but is not defined. It is unclear whether this refers to a graph of atoms with energy-based edge weights or something else.
+  - **Required correction** Define the term explicitly in the abstract or introduction.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Availability statement
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** No statement is made about code or model availability, which is increasingly expected for computational biology papers.
+  - **Required correction** Add a data and code availability statement.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretability
+  - **Affected element** Feature attribution
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The claim that van der Waals terms dominate is presented without any quantification or context. It is unclear how much they dominate and whether this is consistent across protein types.
+  - **Required correction** Report the attribution values and discuss whether the dominance is consistent or varies by structural context.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3
+- **Assessment against Nature-style criteria** 
+  - Originality: The idea of using atomic energy features from a static structure to predict flexibility is somewhat novel, though related concepts exist in elastic network models and normal mode analysis. The originality is moderate.
+  - Scientific importance: The problem is important, but the abstract does not demonstrate that the method advances the field beyond existing approaches.
+  - Interdisciplinary readership: The topic would appeal to structural biologists, computational chemists, and machine learning researchers, but the abstract is too thin to engage a broad audience.
+  - Technical soundness: Cannot be assessed from the abstract alone. The lack of methodological detail and quantitative results prevents evaluation.
+  - Readability for nonspecialists: The abstract is readable and the motivation is clear, but the technical claims are unverifiable.
+- **Recommendation posture** Currently not established from the provided evidence. The idea is promising and the direction is worth pursuing, but the abstract alone does not provide sufficient evidence to support the claims. A full manuscript with quantitative results, methodological detail, and benchmarking would be needed to assess the contribution.
+
+## Risk / unsupported claims
+- The claim of "robust and accurate flexibility prediction" is unsupported by any visible quantitative data.
+- The claim of prediction "across diverse protein domains" is unsupported without dataset description.
+- The claim that van der Waals terms are "dominant contributors" is unsupported without attribution values.
+- The implied practical advantage over MD simulations is unquantified in terms of accuracy or speed.
+- The central hypothesis that atomic energy networks in a frozen structure encode flexibility is plausible but not tested against alternative hypotheses in the supplied material.

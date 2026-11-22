@@ -1,0 +1,88 @@
+## Review setup
+
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full methods, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors construct a biophysically enriched synthetic protein dataset by applying multi-objective optimization (stability, solubility, flexibility) to 21,668 CATH 4.3 sequences using a Heuristic Metropolis-Hastings Optimization approach. Retraining the PiFold architecture on this dataset (PiFoldOPT) yields designs with improved predicted stability and solubility relative to the baseline PiFold model, while maintaining comparable sequence recovery, structural integrity (TM-score, RMSD, pLDDT), and favorable ESM-2 zero-shot scores.
+- **Visible evidence base** Abstract text only; statistical results reported as p-values, effect sizes, and point estimates; no figures, tables, or methodological details provided
+- **Missing materials affecting confidence** Full methods, optimization details, dataset construction criteria, statistical analysis specifics, all figures and tables, supplementary information, and code availability
+
+## Reviewer
+
+- **Overall assessment** The abstract presents a potentially valuable data-centric contribution to inverse folding, with a clear hypothesis and a reasonable evaluation strategy. The reported improvements in predicted biophysical properties are encouraging. However, the abstract alone does not provide sufficient methodological detail to assess the validity of the optimization procedure, the quality of the synthetic dataset, or the robustness of the statistical claims. Several key claims, particularly regarding structural integrity and the generalizability of the approach, require additional evidence and clarification.
+- **Who would be interested in the results, and why** Researchers in computational protein design, machine learning for structural biology, and protein engineering would be interested. The work addresses a recognized limitation of current inverse folding models, namely the neglect of biophysical properties, and proposes a data-centric solution that is architecture-agnostic. This could inform future training dataset design and model development.
+- **Major strengths** The study addresses a relevant and under-explored problem. The data-centric approach is a sensible complement to architecture-focused improvements. The evaluation strategy includes multiple complementary metrics (biophysical predictors, sequence recovery, confidence, ESM-2 scoring, structural integrity) and uses paired analyses with appropriate statistical tests. The use of equivalence and non-inferiority tests for structural integrity is a thoughtful addition.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The construction of the biophysically enriched dataset via HMHO multi-objective optimization is a central claim, but the abstract provides no details on the objective functions, constraints, convergence criteria, or validation of the optimization.
+  - **Evidence pointer** Abstract, methods not provided
+  - **Concern** The HMHO optimization procedure is described in a single sentence. Without details on the objective functions for stability, solubility, and flexibility, the weighting scheme, the acceptance criteria, the number of iterations, and the validation of the optimized sequences, the reader cannot assess whether the dataset is truly "biophysically enriched" or whether the optimization introduced artifacts.
+  - **Why it matters** The entire premise of the study rests on the quality and validity of the synthetic dataset. If the optimization is flawed or poorly calibrated, the downstream results are meaningless. The abstract's claim that the dataset is "biophysically enriched" is unverifiable without methodological detail.
+  - **Resolution test** Provide a detailed description of the HMHO procedure, including objective functions, parameters, convergence checks, and a demonstration that the optimized sequences retain foldability (e.g., via structural prediction or comparison to known functional proteins).
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical rigor and interpretation
+  - **Claim pointer** The claim that PiFoldOPT designs exhibit "markedly lower instability index values and higher predicted solubility" with effect sizes of [Formula: see text] and [Formula: see text] is presented as a key result.
+  - **Evidence pointer** Abstract, statistical results
+  - **Concern** The effect sizes are not interpretable without knowing the scale and units of the instability index and solubility predictions. A "marked" difference in a predictor's output may not correspond to a biologically meaningful difference. Additionally, the abstract does not report confidence intervals or the distribution of differences, only p-values and effect sizes.
+  - **Why it matters** The biological significance of the reported improvements is unclear. If the effect sizes are small in absolute terms, the claim of "markedly" lower instability may be overstated. The reader cannot judge whether the improvements are practically relevant for experimental applications.
+  - **Resolution test** Report absolute values, units, and confidence intervals for the biophysical metrics. Provide a biological interpretation of the effect sizes, e.g., by comparing to known thresholds for stability or solubility.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence for structural integrity
+  - **Claim pointer** The claim that PiFoldOPT designs maintain structural integrity, supported by mean TM-scores of 0.784 and 0.792, RMSD of 2.17 and 2.13 A, and pLDDT of 66.34 and 66.37, is used to argue that biophysical gains are not associated with a loss of structure.
+  - **Evidence pointer** Abstract, structural analysis on 161 proteins
+  - **Concern** The reported pLDDT values (around 66) are relatively low, suggesting moderate confidence in the predicted structures. The abstract does not report the distribution of these metrics, the number of designs that failed structural criteria, or whether the equivalence/non-inferiority tests were adequately powered. A mean TM-score of 0.78-0.79 may hide a significant fraction of designs with poor structural similarity.
+  - **Why it matters** The claim that structural integrity is preserved is central to the practical utility of the approach. If a substantial fraction of designs have poor predicted structures, the approach may not be suitable for experimental use. The abstract's summary statistics may be misleading.
+  - **Resolution test** Report the full distribution of TM-scores, RMSD, and pLDDT, including the proportion of designs below acceptable thresholds. Provide details on the equivalence margins and the power of the non-inferiority tests.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability and scope of evaluation
+  - **Claim pointer** The abstract claims that "biophysically guided training data enable the design of more stable and soluble protein sequences" and that this represents a "complementary data-centric strategy."
+  - **Evidence pointer** Abstract, evaluation on 155-161 proteins from a 200-protein subset
+  - **Concern** The evaluation is limited to a subset of 200 proteins from the CATH test set, and only 155-161 were included in the paired analyses. The abstract does not explain why 39-45 proteins were excluded. The generalizability of the findings to the full test set, to other protein families, or to de novo designed proteins is unclear.
+  - **Why it matters** The claim of a general strategy requires evidence that the approach works across a diverse range of protein structures and sequences. A biased or small subset could lead to overoptimistic conclusions.
+  - **Resolution test** Report the characteristics of the excluded proteins and justify the subset selection. Ideally, validate the approach on a larger and more diverse test set, or at least discuss the limitations of the subset.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of reporting
+  - **Affected element** Statistical reporting
+  - **Evidence pointer** Abstract, statistical results
+  - **Issue** The abstract uses "[Formula: see text]" for p-values and effect sizes, which is not informative to the reader.
+  - **Required correction** Provide the actual numerical values for p-values and effect sizes in the abstract or main text.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness of evaluation
+  - **Affected element** Sequence recovery and confidence
+  - **Evidence pointer** Abstract, sequence-level metrics
+  - **Issue** The abstract reports a small reduction in prediction confidence (0.3779 vs. 0.3932) but does not discuss whether this is practically significant or what it implies for design reliability.
+  - **Required correction** Add a brief interpretation of the confidence reduction and its potential implications.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Dataset and code availability
+  - **Evidence pointer** Abstract, no mention of availability
+  - **Issue** The abstract does not state whether the synthetic dataset, the optimized sequences, or the code for HMHO will be made available.
+  - **Required correction** Include a data and code availability statement.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (optimization details), R1-M2 (effect size interpretation), R1-M3 (structural integrity evidence). These are the primary technical issues that prevent a full assessment of the claims.
+- **Assessment against Nature-style criteria** 
+  - Originality: The data-centric approach to biophysical enrichment is a novel contribution, though the underlying idea of optimizing training data is not entirely new. The specific combination of HMHO with inverse folding is original.
+  - Scientific importance: The problem addressed is important for the field of protein design. If the approach is validated, it could have practical implications. However, the importance is currently tempered by the limited evaluation and lack of methodological detail.
+  - Interdisciplinary readership: The work bridges machine learning and biophysics, which could appeal to a broad audience. However, the abstract is written in a way that assumes familiarity with both fields, which may limit accessibility.
+  - Technical soundness: The evaluation strategy is thoughtful, but the lack of methodological detail and the potential issues with effect size interpretation and structural integrity metrics prevent a full assessment of technical soundness.
+  - Readability for nonspecialists: The abstract is dense and uses field-specific terminology without sufficient explanation. It would be challenging for a nonspecialist to follow.
+- **Recommendation posture** Supportive if technical concerns are resolved. The core idea is promising and the evaluation strategy is commendable, but the current abstract does not provide enough evidence to fully establish the claims. The authors should address the methodological transparency, statistical interpretation, and structural integrity concerns before the case is fully established.
+
+## Risk / unsupported claims
+
+- The claim that the HMHO-optimized dataset is "biophysically enriched" is unsupported without details on the optimization procedure and validation.
+- The claim of "markedly" improved biophysical properties is not fully supported without absolute values and biological context for the effect sizes.
+- The claim that structural integrity is preserved is not fully supported given the moderate pLDDT values and lack of distributional data.
+- The generalizability of the findings beyond the 200-protein subset is unsupported.
+- The ESM-2 zero-shot scoring results are mentioned but not quantified, making the claim "more favorable" unverifiable.

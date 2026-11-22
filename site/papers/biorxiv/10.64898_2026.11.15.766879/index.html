@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoldMapper: Protein Inverse Folding Model with Structure-Derived Evolutionary Profiles and a Multiscale Graph Encoder · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>FoldMapper: Protein Inverse Folding Model with Structure-Derived Evolutionary Profiles and a Multiscale Graph Encoder</h1>
+      <div class="meta">Haelyn Kim; Juyong Lee</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-17
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.15.766879">原文</a>
+      </div>
+      <p class="one-liner">该文提出FoldMapper，利用结构同源物构建进化谱并借助多尺度图编码器进行蛋白质逆折叠序列设计，在序列恢复率和结构自洽性上超越现有方法，直接命中蛋白质结构计算与序列设计核心课题。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein inverse folding designs amino-acid sequences that fold into a target backbone structure. Existing deep-learning methods exploit backbone geometry but not evolutionary statistics. Those statistics come from a multiple sequence alignment, which must be built from a query sequence. That query is the sequence to be designed, so the dependency is circular. We present FoldMapper, an inverse folding model that breaks this circularity. It retrieves structural homologues by shape alone, then aggregates their amino-acid identities into a per-residue structural position-specific frequency (SPSF) profile. A Multiscale Graph Encoder passes a sparse profile-conditioned encoding into a dense structure-conditioned message-passing network. FoldMapper reaches 60.0% best-of-100 sequence recovery on TED domains, 64.9% on PDB, and 51.3%/53.1% on PPIBindBench non-peptide and peptide binders. Across both benchmarks, it lies on the recovery–diversity Pareto front. Structure self-consistency surpasses all baselines on RFdiffusion de novo monomer and binder backbones, and matches the strongest baselines on natural proteins. Ablations and profile-quality analyses show that structure itself encodes recoverable evolutionary information, accessible without a sequence-homology search.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质逆折叠设计将氨基酸序列折叠成目标骨架结构。现有的深度学习方法利用骨架几何信息，但未利用进化统计信息。这些统计信息来源于多序列比对，而多序列比对必须基于查询序列构建。该查询序列正是待设计的序列，因此这种依赖关系是循环的。我们提出了FoldMapper，一种打破这种循环性的逆折叠模型。它仅通过形状检索结构同源物，然后将其氨基酸身份聚合成每个残基的结构位置特异性频率（SPSF）谱。多尺度图编码器将稀疏的谱条件编码传递到密集的结构条件消息传递网络中。FoldMapper在TED域上达到60.0%的最佳100序列恢复率，在PDB上达到64.9%，在PPIBindBench非肽和肽结合物上分别达到51.3%和53.1%。在两个基准测试中，它均位于恢复率-多样性帕累托前沿。在RFdiffusion从头设计的单体和结合物骨架上，结构自洽性超越了所有基线，并在天然蛋白质上与最强基线相当。消融实验和谱质量分析表明，结构本身编码了可恢复的进化信息，无需序列同源性搜索即可获取。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：FoldMapper: Protein Inverse Folding Model with Structure-Derived Evolutionary Profiles and a Multiscale Graph Encoder</li>
+<li><strong>作者</strong>：Haelyn Kim; Juyong Lee</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学论文）</li>
+<li><strong>领域</strong>：蛋白质逆折叠（inverse folding）、结构-序列映射、深度学习</li>
+<li><strong>关键词</strong>：inverse folding, structural homolog retrieval, position-specific frequency profile, multiscale graph encoder, sequence recovery</li>
+<li><strong>DOI/ID</strong>：10.64898/2026.11.15.766879</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：TED domains、PDB、PPIBindBench（非肽/肽结合物）、RFdiffusion de novo 骨架</li>
+<li><strong>阅读日期</strong>：2026-11-17</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × 深度学习」中的逆折叠任务，核心创新在于用结构同源物检索替代序列同源检索来构建进化谱，打破序列依赖的循环性，并引入多尺度图编码器提升序列恢复率与结构自洽性。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>FoldMapper 通过仅基于形状的结构同源物检索构建 per-residue 结构位置特异性频率（SPSF）谱，并将其作为条件输入到多尺度图编码器中，在多个逆折叠基准上达到领先的序列恢复率与结构自洽性，同时证明结构本身编码了可恢复的进化信息。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：蛋白质逆折叠（给定目标骨架，设计能折叠为该结构的氨基酸序列）中，如何在不依赖序列同源检索的前提下利用进化统计信息？</li>
+<li><strong>为什么重要</strong>：进化统计（如 MSA 衍生的位置特异性谱）能显著提升序列设计质量，但传统方法需要查询序列来构建 MSA，而查询序列正是待设计的序列，形成循环依赖。</li>
+<li><strong>现有方法不足</strong>：现有深度学习方法仅利用骨架几何特征，未纳入进化统计；而依赖 MSA 的方法受限于序列同源检索的循环性问题。</li>
+<li><strong>精确研究问题</strong>：Can structure-derived evolutionary profiles, obtained purely from shape-based structural homolog retrieval, replace sequence-based MSA profiles to improve inverse folding performance without circular dependency?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文框架，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期物理/能量函数方法</td>
+<td>Rosetta</td>
+<td>可解释、物理约束</td>
+<td>速度慢、精度有限</td>
+<td>—</td>
+</tr>
+<tr>
+<td>深度几何学习方法</td>
+<td>GVP-GNN, ProteinMPNN</td>
+<td>快速、端到端、利用骨架几何</td>
+<td>未利用进化统计</td>
+<td>—</td>
+</tr>
+<tr>
+<td>序列谱增强方法</td>
+<td>MSA-conditioned models</td>
+<td>利用进化信息提升恢复率</td>
+<td>依赖序列同源检索，循环依赖</td>
+<td>—</td>
+</tr>
+<tr>
+<td>结构谱方法（本文）</td>
+<td>FoldMapper</td>
+<td>结构同源检索打破循环依赖，多尺度编码</td>
+<td>依赖结构数据库覆盖度</td>
+<td>本文位置</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列同源检索的循环依赖</td>
+<td>逆折叠需要查询序列来构建 MSA，但查询序列正是待设计序列</td>
+<td>进化谱传统上从 MSA 构建，MSA 需从查询序列出发</td>
+<td>摘要中明确描述该循环性</td>
+</tr>
+<tr>
+<td>现有深度方法忽略进化统计</td>
+<td>仅用骨架几何，序列恢复率受限</td>
+<td>未将进化信息纳入模型输入</td>
+<td>摘要对比现有方法</td>
+</tr>
+<tr>
+<td>结构同源检索的可行性未验证</td>
+<td>结构本身是否编码足够进化信息未知</td>
+<td>缺乏系统性分析</td>
+<td>本文通过 profile-quality 分析验证</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：用结构比对（shape-only）检索结构同源物，聚合其氨基酸身份为 per-residue SPSF 谱；将稀疏的谱条件编码与密集的结构条件消息传递网络结合，形成多尺度图编码器。</li>
+<li><strong>核心洞察</strong>：结构本身编码了可恢复的进化信息——即使没有序列同源检索，仅靠形状匹配的结构同源物也能提供有效的进化统计，打破序列依赖的循环性。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：在结构-序列映射任务中，结构数据库的覆盖度和形状匹配可以作为序列信息的替代信号；多尺度编码（稀疏条件 + 密集结构）能有效融合异质信息。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：目标骨架结构（backbone coordinates）</li>
+<li><strong>输出</strong>：每个残基位置的氨基酸概率分布（用于序列设计）</li>
+<li><strong>模块</strong>：
+  1. 结构同源物检索（shape-only）
+  2. SPSF 谱构建（per-residue 频率聚合）
+  3. Multiscale Graph Encoder（稀疏谱条件编码 + 密集结构条件消息传递）</li>
+<li><strong>训练</strong>：未提供具体训练细节（损失函数、优化器等）</li>
+<li><strong>工具</strong>：未提供</li>
+<li><strong>反馈回路</strong>：无显式反馈回路</li>
+<li><strong>假设</strong>：结构同源物集合能提供足够的进化信号；多尺度编码能有效融合谱与结构信息</li>
+<li><strong>流程</strong>：目标骨架 → 结构同源检索 → 聚合 SPSF 谱 → 稀疏编码 → 与结构图编码融合 → 输出残基氨基酸概率</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构同源物检索</td>
+<td>仅基于形状找到结构相似蛋白</td>
+<td>替代序列同源检索，打破循环依赖</td>
+<td>输入：目标骨架；输出：结构同源物集合</td>
+<td>摘要中描述为方法核心</td>
+<td>预期：移除后无法构建 SPSF 谱，退化为纯几何方法</td>
+</tr>
+<tr>
+<td>SPSF 谱构建</td>
+<td>聚合同源物氨基酸身份为 per-residue 频率</td>
+<td>提供进化统计信息</td>
+<td>输入：同源物集合；输出：SPSF 谱</td>
+<td>摘要中描述</td>
+<td>预期：移除后丢失进化信息，恢复率下降</td>
+</tr>
+<tr>
+<td>Multiscale Graph Encoder</td>
+<td>融合稀疏谱条件与密集结构消息传递</td>
+<td>同时利用进化与几何信息</td>
+<td>输入：SPSF 谱 + 骨架图；输出：残基概率</td>
+<td>摘要中描述</td>
+<td>预期：移除多尺度融合，性能下降（未提供实测消融）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：文中未提供具体消融实验数据，以上「预期影响」为 [Analysis] 推断。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用（文中未提供具体公式）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：TED domains、PDB、PPIBindBench（非肽/肽结合物）、RFdiffusion de novo monomer/binder 骨架</li>
+<li><strong>规模</strong>：未提供具体数量</li>
+<li><strong>指标</strong>：sequence recovery（best-of-100）、recovery–diversity Pareto front、structure self-consistency</li>
+<li><strong>基线</strong>：未提供具体基线名称（文中称「all baselines」「strongest baselines」）</li>
+<li><strong>评测协议</strong>：best-of-100 序列恢复率；结构自洽性通过重新折叠设计序列评估</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TED domains 恢复率</td>
+<td>结构谱提升恢复率</td>
+<td>与基线对比</td>
+<td>60.0% best-of-100</td>
+<td>结构谱有效</td>
+<td>未证明在所有数据集上最优</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>PDB 恢复率</td>
+<td>结构谱泛化性</td>
+<td>与基线对比</td>
+<td>64.9%</td>
+<td>在 PDB 上领先</td>
+<td>未提供方差/显著性</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>PPIBindBench 恢复率</td>
+<td>结合物场景适用性</td>
+<td>非肽/肽结合物</td>
+<td>51.3%/53.1%</td>
+<td>结合物设计有效</td>
+<td>未与专门结合物设计方法对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>Pareto front 分析</td>
+<td>恢复率-多样性权衡</td>
+<td>两个基准</td>
+<td>位于前沿</td>
+<td>恢复率与多样性兼优</td>
+<td>未提供具体多样性数值</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>结构自洽性</td>
+<td>设计序列可折叠性</td>
+<td>RFdiffusion de novo 骨架</td>
+<td>超越所有基线</td>
+<td>结构自洽性领先</td>
+<td>未提供具体数值</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>自然蛋白自洽性</td>
+<td>自然结构适用性</td>
+<td>与最强基线对比</td>
+<td>匹配最强基线</td>
+<td>自然蛋白上不劣</td>
+<td>未证明超越</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>消融与 profile-quality 分析</td>
+<td>结构编码进化信息</td>
+<td>移除谱或改变检索</td>
+<td>结构本身可恢复进化信息</td>
+<td>打破循环依赖可行</td>
+<td>未提供具体消融数值</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：逆折叠（序列设计），非结构预测或对接。</li>
+<li><strong>oracle/真值输入</strong>：目标骨架结构（已知），结构同源检索依赖结构数据库覆盖度。</li>
+<li><strong>端到端状态</strong>：方法端到端可训练，但结构检索为外部步骤。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖结构数据库的覆盖度和同源物多样性。</li>
+<li><strong>模型依赖</strong>：依赖多尺度图编码器架构；未与其他架构对比。</li>
+<li><strong>最难情形</strong>：结构同源物稀少或数据库覆盖不足时，SPSF 谱可能稀疏或噪声大。</li>
+<li><strong>群体/领域边界</strong>：结果限于测试的基准（TED、PDB、PPIBindBench、RFdiffusion 骨架），未覆盖所有蛋白类型。</li>
+<li><strong>不确定性</strong>：未提供方差、置信区间或显著性检验。</li>
+<li><strong>有边界的复述</strong>：FoldMapper 在测试的逆折叠基准上，通过结构同源检索构建的 SPSF 谱达到了领先的序列恢复率与结构自洽性，但具体数值和泛化边界受限于数据集和评测协议。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 结构同源检索依赖结构数据库的覆盖度（摘要中隐含）。
+- 未提供具体消融数值，可能意味着某些模块的贡献未完全量化。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供基线名称</td>
+<td>无法判断对比公平性</td>
+<td>影响结论可信度</td>
+<td>获取全文核对基线设置</td>
+<td>摘要中仅称「all baselines」</td>
+</tr>
+<tr>
+<td>未提供消融数值</td>
+<td>多尺度编码器的贡献不明确</td>
+<td>无法确认各模块必要性</td>
+<td>查看全文消融表</td>
+<td>摘要仅定性描述</td>
+</tr>
+<tr>
+<td>结构同源检索的数据库依赖</td>
+<td>数据库覆盖度低时性能可能下降</td>
+<td>影响泛化性</td>
+<td>在低覆盖度子集上测试</td>
+<td>摘要未讨论</td>
+</tr>
+<tr>
+<td>未提供方差/显著性</td>
+<td>结果可能不稳健</td>
+<td>影响统计可信度</td>
+<td>查看全文统计检验</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>结构自洽性评测细节缺失</td>
+<td>自洽性计算方式可能影响结果</td>
+<td>影响可复现性</td>
+<td>查看全文方法</td>
+<td>摘要未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>结构同源检索替代序列同源检索</strong>：在逆折叠中，可以用 shape-only 的结构比对构建进化谱，避免序列依赖的循环性。可迁移到其他结构-序列映射任务（如结合物设计、功能位点设计）。</li>
+<li><strong>SPSF 谱的构建</strong>：per-residue 频率聚合是简单有效的进化信号编码方式，可迁移到需要进化信息的其他结构任务。</li>
+<li><strong>多尺度图编码器</strong>：稀疏条件编码 + 密集结构消息传递的融合策略，可迁移到其他需要融合异质信息的结构任务（如对接、MD 模拟中的特征融合）。</li>
+<li><strong>恢复率-多样性 Pareto 前沿分析</strong>：作为评测协议，可迁移到序列设计任务的评估中。</li>
+<li><strong>结构自洽性作为评测指标</strong>：通过重新折叠设计序列验证可折叠性，可迁移到其他设计任务。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：ProteinMPNN（几何消息传递）、GVP-GNN（几何向量感知）、ESM-IF（蛋白质语言模型逆折叠）——本文在架构上类似，但新增结构谱条件。</li>
+<li><strong>组合方向</strong>：与 AlphaFold 结合——用 AlphaFold 预测结构作为输入，再逆折叠设计序列；与 MD 模拟结合——用结构谱指导 MD 力场参数或增强采样。</li>
+<li><strong>冲突观点</strong>：部分方法认为序列信息不可替代（如 MSA-based 方法），本文主张结构本身足够，需进一步验证。</li>
+<li><strong>可迁移领域</strong>：结构比对（如 TM-align、Foldseek）与深度学习结合；进化谱在结构任务中的通用性。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：SPSF 谱在 MD 模拟增强采样中的应用
+   - <strong>来源局限/观察</strong>：本文证明结构谱可替代序列谱，但未涉及动态构象。
+   - <strong>核心假设</strong>：SPSF 谱可作为 MD 模拟中偏置势的输入，引导采样到进化上有利的构象。
+   - <strong>初步方法</strong>：将 SPSF 谱编码为残基级偏置，结合 metadynamics 或 replica exchange。
+   - <strong>验证方式</strong>：在已知构象切换的蛋白上比较采样效率。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：结构谱增强的分子对接
+   - <strong>来源局限/观察</strong>：本文聚焦逆折叠，但结构谱可能包含结合位点进化信息。
+   - <strong>核心假设</strong>：SPSF 谱可提升对接 pose 排序精度。
+   - <strong>初步方法</strong>：将 SPSF 谱作为额外特征输入到对接评分函数。
+   - <strong>验证方式</strong>：在 PPIBindBench 上对比有无谱的对接精度。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：多尺度图编码器用于构象生成
+   - <strong>来源局限/观察</strong>：本文编码器用于序列设计，但多尺度融合可能适用于构象生成。
+   - <strong>核心假设</strong>：稀疏条件 + 密集消息传递可生成更合理的构象分布。
+   - <strong>初步方法</strong>：将编码器嵌入扩散模型或 flow matching 框架。
+   - <strong>验证方式</strong>：在 RFdiffusion 骨架上对比生成质量。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：结构谱与 AlphaFold 的联合训练
+   - <strong>来源局限/观察</strong>：本文结构谱来自实验结构，但 AlphaFold 预测结构也可用。
+   - <strong>核心假设</strong>：用 AlphaFold 预测结构构建 SPSF 谱，可提升无实验结构蛋白的设计效果。
+   - <strong>初步方法</strong>：在 AlphaFold 预测结构上构建谱，训练逆折叠模型。
+   - <strong>验证方式</strong>：在预测结构上测试恢复率与自洽性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present FoldMapper, a protein inverse folding model that uses structure-derived evolutionary profiles (SPSF) and a multiscale graph encoder to achieve state-of-the-art sequence recovery and structure self-consistency across multiple benchmarks, while avoiding the circular dependency on sequence-based multiple sequence alignments</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results beyond headline numbers, no methodological details, no benchmark descriptions, no statistical analyses</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, benchmark definitions, baseline descriptions, ablation details, profile-quality analysis methodology, and code or data availability statements</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a conceptually interesting approach to a known limitation in inverse folding, namely the circular dependency on sequence-derived evolutionary information. The reported performance numbers are competitive with or better than existing methods. However, the abstract alone provides insufficient detail to evaluate the validity of the core claims. Key methodological aspects, such as how structural homologues are retrieved by shape alone, how the SPSF profile is constructed, and how the multiscale graph encoder operates, are not described. The benchmark results are presented without context regarding baseline comparability, statistical significance, or experimental setup. The claim that structure itself encodes recoverable evolutionary information is intriguing but cannot be assessed from the supplied material. The manuscript may represent a meaningful contribution, but the evidence base provided is too thin to establish the case.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and machine learning researchers working on protein design, particularly those focused on inverse folding, structure-based sequence design, and the integration of evolutionary information into deep learning models. The potential to bypass sequence-homology search in favor of structure-only evolutionary profiles could be of interest to researchers developing de novo protein design pipelines and those working on proteins with few known homologues.</li>
+<li><strong>Major strengths</strong> The conceptual framing addresses a real limitation in existing inverse folding methods. The reported performance across multiple benchmarks, including de novo and binder backbones, suggests broad applicability. The Pareto front claim for recovery and diversity indicates attention to a trade-off that is often neglected in the field.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "It retrieves structural homologues by shape alone, then aggregates their amino-acid identities into a per-residue structural position-specific frequency (SPSF) profile"</li>
+<li><strong>Evidence pointer</strong> Methods section, location not provided</li>
+<li><strong>Concern</strong> The abstract states that structural homologues are retrieved by shape alone, but provides no description of the retrieval method, the database used, the similarity threshold, or how the retrieved set is filtered. Without this information, it is impossible to assess whether the retrieved homologues are truly independent of sequence information or whether the method introduces hidden sequence bias.</li>
+<li><strong>Why it matters</strong> The central claim of the paper is that FoldMapper breaks the circular dependency on sequence-based alignments. If the structural retrieval method implicitly uses sequence information, or if the retrieved set is contaminated by sequence-similar proteins, the core premise of the paper would be undermined.</li>
+<li><strong>Resolution test</strong> Provide a detailed description of the structural retrieval method, including the database, the shape similarity metric, any filtering steps, and an analysis demonstrating that the retrieved homologues are not enriched for sequence similarity beyond what would be expected by chance.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "FoldMapper reaches 60.0% best-of-100 sequence recovery on TED domains, 64.9% on PDB, and 51.3%/53.1% on PPIBindBench non-peptide and peptide binders"</li>
+<li><strong>Evidence pointer</strong> Results section, location not provided</li>
+<li><strong>Concern</strong> The reported recovery numbers are presented without any indication of the variance across test sets, the number of test proteins, or the statistical significance of the differences compared to baselines. The abstract does not state which baselines were compared, how they were configured, or whether the same train and test splits were used.</li>
+<li><strong>Why it matters</strong> Without measures of variance and significance, the reported improvements could be within noise. The absence of baseline descriptions makes it impossible to determine whether the comparison is fair or whether the baselines were optimally configured.</li>
+<li><strong>Resolution test</strong> Provide per-protein results, confidence intervals, and statistical tests comparing FoldMapper to each baseline. Describe the baseline configurations and confirm that identical train and test splits were used across all methods.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "Structure self-consistency surpasses all baselines on RFdiffusion de novo monomer and binder backbones, and matches the strongest baselines on natural proteins"</li>
+<li><strong>Evidence pointer</strong> Results section, location not provided</li>
+<li><strong>Concern</strong> The abstract reports self-consistency results but does not define the metric, describe the protocol for generating and evaluating designs, or specify the number of designs evaluated. The distinction between de novo and natural backbones is mentioned but not elaborated.</li>
+<li><strong>Why it matters</strong> Self-consistency is a critical metric for practical utility in design. Without a clear definition and protocol, the results cannot be reproduced or compared to other work. The claim of matching the strongest baselines on natural proteins is vague and does not indicate whether this is a positive or negative result.</li>
+<li><strong>Resolution test</strong> Define the self-consistency metric, describe the design and evaluation protocol, report the number of designs and backbones tested, and provide per-backbone results for all methods.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Originality</li>
+<li><strong>Claim pointer</strong> "Ablations and profile-quality analyses show that structure itself encodes recoverable evolutionary information, accessible without a sequence-homology search"</li>
+<li><strong>Evidence pointer</strong> Ablations and profile-quality analyses, location not provided</li>
+<li><strong>Concern</strong> The abstract claims that ablations demonstrate the recoverability of evolutionary information from structure alone, but provides no details on what was ablated, what the control conditions were, or what the profile-quality analyses measured. The claim is presented as a conclusion without any visible supporting evidence.</li>
+<li><strong>Why it matters</strong> This is the most conceptually significant claim in the paper. If true, it would have implications beyond inverse folding. However, the abstract provides no basis for evaluating whether the ablations were designed to rule out alternative explanations, such as the model learning sequence patterns from the training set rather than from the retrieved profiles.</li>
+<li>
+<p><strong>Resolution test</strong> Describe the ablation design, including what components were removed and what the expected outcomes would be under alternative hypotheses. Provide the profile-quality metrics and explain how they demonstrate that the profiles carry evolutionary signal independent of sequence homology.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract terminology</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The term "best-of-100 sequence recovery" is used without definition. Nonspecialist readers may not know what this metric means or why it is reported.</li>
+<li><strong>Required correction</strong> Define the metric in the abstract or provide a brief explanation of why best-of-100 is reported rather than a single-shot recovery rate.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interdisciplinary readership</li>
+<li><strong>Affected element</strong> Benchmark descriptions</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The benchmarks TED, PDB, and PPIBindBench are named without any description of what they contain or why they are appropriate for evaluating inverse folding.</li>
+<li><strong>Required correction</strong> Add a brief description of each benchmark, including the number of proteins and the type of structures included.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Baseline comparisons</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The abstract states that FoldMapper "lies on the recovery-diversity Pareto front" but does not name the baselines that were used to construct the Pareto front or how diversity was measured.</li>
+<li><strong>Required correction</strong> Name the baselines and define the diversity metric in the abstract or refer to a figure that presents this information.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Model architecture description</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The phrase "sparse profile-conditioned encoding into a dense structure-conditioned message-passing network" is dense and may be difficult for nonspecialists to parse.</li>
+<li><strong>Required correction</strong> Simplify the architecture description or add a brief explanation of what each component does in plain language.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that FoldMapper "breaks the circularity" of sequence-derived evolutionary information cannot be verified from the abstract alone, as the structural retrieval method is not described.</li>
+<li>The claim that FoldMapper "lies on the recovery-diversity Pareto front" is unsupported without naming baselines or defining the diversity metric.</li>
+<li>The claim that "structure itself encodes recoverable evolutionary information" is presented as a conclusion but the supporting ablations and analyses are not visible in the supplied material.</li>
+<li>All quantitative performance claims (60.0%, 64.9%, 51.3%/53.1%) are unverifiable without information on variance, test set composition, and baseline configurations.</li>
+<li>The self-consistency results are not assessable without a definition of the metric and the evaluation protocol.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

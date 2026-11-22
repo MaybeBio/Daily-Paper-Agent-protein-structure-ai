@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report a computational workflow combining genome mining and multiscale molecular dynamics simulations to discover and engineer a cytochrome P450 monooxygenase (CosaP450) for 11alpha-hydroxylation of steroids. Sequential engineering yielded variants MT3 and MT6 with progressively increased product titers, and redox partner fusion further improved production to 2489 mg/L.
+- **Visible evidence base** Abstract text only; no experimental methods, sequence data, simulation parameters, statistical analyses, or raw yields are provided
+- **Missing materials affecting confidence** Full methods, all figures and tables, supplementary data, sequence alignments, simulation trajectories, experimental replicates, and statistical details
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting application of computational protein engineering to a biocatalytic problem of industrial relevance. The reported yield improvements are substantial and the workflow is logically structured. However, the abstract alone provides insufficient detail to evaluate the technical soundness of the computational methods, the robustness of the experimental data, or the generalizability of the claimed framework. The central claims regarding mechanism and design principles are plausible but not verifiable from the supplied material.
+- **Who would be interested in the results, and why** Researchers in biocatalysis, enzyme engineering, and steroid chemistry would find the results relevant. The work may also appeal to those applying computational methods to P450 engineering and to industrial groups seeking efficient hydroxylation catalysts for pharmaceutical intermediates.
+- **Major strengths** The abstract describes a clear progression from discovery to engineering with quantitative yield improvements at each stage. The integration of genome mining with dynamic simulations is a sensible strategy. The reported final titer of 2489 mg/L is notable and suggests practical potential.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The engineered variants MT3 and MT6 increased production from 680 mg/L to 1140 mg/L and 1863 mg/L, respectively, and MT6 AnCPR reached 2489 mg/L.  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The abstract reports specific yield values but provides no information on experimental conditions, fermentation parameters, substrate loading, reaction times, or whether these values represent single experiments or replicates. No statistical measures such as standard deviation or error bars are mentioned.  
+  - **Why it matters** Without replication details and variability estimates, the reported improvements cannot be distinguished from experimental noise or condition-specific effects. The quantitative claims are central to the paper's significance.  
+  - **Resolution test** Provide replicate numbers, standard deviations, and clear definitions of the production system and conditions for each reported titer.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** MD analysis revealed that V374A relieved channel steric hindrance, while G137T/E118G remodeled the hydrogen-bond network to stabilize the binding conformation.  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The mechanistic interpretations are stated as definitive findings, but no simulation details are given. Force field parameters, simulation length, sampling methodology, convergence criteria, and the specific analyses used to infer steric and hydrogen-bonding effects are absent.  
+  - **Why it matters** The claimed design principles depend entirely on the quality and interpretation of the simulations. Without methodological detail, the mechanistic conclusions cannot be assessed for validity or reproducibility.  
+  - **Resolution test** Describe simulation protocols, show convergence and validation data, and provide quantitative metrics supporting the steric and hydrogen-bonding interpretations.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Scientific importance  
+  - **Claim pointer** This work establishes a computational framework for rational discovery and engineering of efficient 11alpha-hydroxylases.  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The abstract demonstrates the framework on a single enzyme and a single reaction. The claim of establishing a general framework implies transferability, but no evidence is presented that the approach works beyond this specific case.  
+  - **Why it matters** The broader significance of the work depends on whether the workflow is generalizable. A single demonstration is insufficient to support a framework-level claim.  
+  - **Resolution test** Provide evidence of application to at least one additional enzyme or substrate, or temper the claim to reflect the single-case demonstration.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Readability for nonspecialists  
+  - **Affected element** Abstract text  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The term "gating helix (N62-E75)" is introduced without explaining its functional significance in a way accessible to readers outside the P450 field.  
+  - **Required correction** Add a brief phrase describing the role of the gating helix in substrate access or product release.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Technical soundness  
+  - **Affected element** Variant nomenclature  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The variant names MT3 and MT6 are used without a clear explanation of the mutation order or the relationship between them.  
+  - **Required correction** Clarify whether MT6 is derived from MT3 and list all mutations in a consistent format.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Scientific importance  
+  - **Affected element** Context for yield values  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The abstract does not state how the reported yields compare to existing industrial or literature benchmarks for 11alpha-hydroxylation.  
+  - **Required correction** Add a sentence contextualizing the final titer relative to previously reported systems.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The quantitative claims and mechanistic interpretations cannot be evaluated without full experimental and simulation details.
+- **Assessment against Nature-style criteria**  
+  - Originality: The combination of genome mining with global dynamic simulations for P450 engineering appears novel, though the abstract does not fully distinguish it from prior computational enzyme engineering efforts.  
+  - Scientific importance: The work addresses a relevant biocatalytic challenge, but the framework-level claim requires broader validation.  
+  - Interdisciplinary readership: The topic bridges computational biology, enzymology, and industrial chemistry, which could attract a broad audience if the methods are clearly presented.  
+  - Technical soundness: Not assessable from the abstract alone. The absence of methodological detail prevents verification of the central claims.  
+  - Readability for nonspecialists: The abstract is generally clear but uses field-specific terms without sufficient explanation.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract suggests a potentially valuable contribution, but the blocking concerns regarding experimental reproducibility and simulation validity must be resolved before the case is made.
+
+## Risk / unsupported claims
+- The quantitative yield improvements (680 to 1140 to 1863 to 2489 mg/L) are unsupported without replicate data and experimental conditions.
+- The mechanistic roles of V374A, G137T, and E118G are unsupported without simulation details and validation.
+- The claim of establishing a general computational framework is unsupported by the single-case demonstration.
+- The identity and activity of CosaP450 as a natural 11alpha-hydroxylase are not verifiable from the abstract alone.

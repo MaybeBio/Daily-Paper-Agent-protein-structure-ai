@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unsupervised Deep Learning for Cryo-EM/ET Particle Classification. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Unsupervised Deep Learning for Cryo-EM/ET Particle Classification.</h1>
+      <div class="meta">Uddin, Mostofa Rafid; Min, Seonghui; Wu, Qifeng; Zhan, Xueying; Chen, Muyuan; Xu, Min</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv : the preprint server for biology</span>
+        · 2026-11-20
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43059876/">原文</a>
+      </div>
+      <p class="one-liner">该文提出无监督深度学习框架，通过自编码器多阶段管线联合优化粒子的姿态与结构，实现冷冻电镜/断层扫描粒子图像的分类与蛋白结构发现，直接服务于蛋白质结构解析。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Cryogenic electron microscopy (cryo-EM) is widely used to determine protein structures from purified samples. With cryogenic electron tomography (cryo-ET), it is possible to image thin sections of cells and directly visualize diverse proteins in their native environment. However, separating the massive mixture of different types of proteins inside cells remains challenging, especially without human intervention. In this work, we present an unsupervised deep learning framework for classifying cryo-EM/ET particle images that jointly optimizes for pose and structure through an autoencoder-based multi-stage pipeline. On single-particle cryo-EM datasets, our framework can capture the continuous variation in particle views and separate images of real particles from contamination. Using in silico mixtures of multiple types of proteins, we demonstrated our method&#39;s capability of separating the protein classes without supervision. Finally in a real cryo-ET dataset of algal chloroplast, our deep learning model successfully detected the four main protein complexes of photosynthesis on native thylakoid membranes. Taken together, these results demonstrate that our framework offers a scalable, annotation-free solution for robust structural discovery across diverse cryo-EM and cryo-ET applications.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">冷冻电子显微镜（cryo-EM）广泛用于从纯化样本中确定蛋白质结构。借助冷冻电子断层扫描（cryo-ET），可以对细胞薄切片进行成像，并直接观察其天然环境中的多种蛋白质。然而，分离细胞内大量不同类型的蛋白质混合物仍然具有挑战性，尤其是在没有人工干预的情况下。在本工作中，我们提出了一种无监督深度学习框架，用于对cryo-EM/ET粒子图像进行分类，该框架通过基于自编码器的多阶段流程联合优化姿态和结构。在单粒子cryo-EM数据集上，我们的框架能够捕捉粒子视图的连续变化，并将真实粒子图像与污染物分离。利用多种蛋白质类型的计算机模拟混合物，我们证明了该方法无需监督即可分离蛋白质类别。最后，在藻类叶绿体的真实cryo-ET数据集中，我们的深度学习模型成功检测到天然类囊体膜上光合作用的四种主要蛋白质复合物。综合这些结果，我们的框架为多种cryo-EM和cryo-ET应用提供了一种可扩展、无需注释的稳健结构发现解决方案。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Unsupervised Deep Learning for Cryo-EM/ET Particle Classification</li>
+<li><strong>作者</strong>：Uddin, Mostofa Rafid; Min, Seonghui; Wu, Qifeng; Zhan, Xueying; Chen, Muyuan; Xu, Min</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：bioRxiv (preprint server for biology)</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本</li>
+<li><strong>领域</strong>：冷冻电镜（cryo-EM）/冷冻电子断层扫描（cryo-ET）粒子分类 × 无监督深度学习</li>
+<li><strong>关键词</strong>：cryo-EM, cryo-ET, unsupervised learning, particle classification, autoencoder, pose estimation, protein structure</li>
+<li><strong>DOI/arXiv</strong>：10.64898/2026.11.12.766036</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（提及单颗粒 cryo-EM 数据集、in silico 混合蛋白数据集、藻类叶绿体 cryo-ET 数据集）</li>
+<li><strong>阅读日期</strong>：2026-12-01</li>
+<li><strong>方向定位</strong>：该文处于「蛋白质结构相关计算研究 × AI 方法」交叉点，聚焦于 cryo-EM/ET 粒子图像的<strong>无监督分类</strong>，与结构预测（如 AlphaFold）和物理模拟（如 MD）不同，其核心是<strong>从原始粒子图像中自动分离不同蛋白类别</strong>，为后续结构解析提供输入。与 cryoSPARC、RELION 等传统有监督/半监督分类方法形成对比，属于「结构发现前端的自动化」环节。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>该文提出一个基于自编码器的多阶段无监督深度学习框架，通过联合优化粒子的姿态（pose）和结构（structure），在无需人工标注的条件下，实现 cryo-EM/ET 粒子图像中不同蛋白类别的自动分离，并在单颗粒数据、in silico 混合蛋白和真实藻类叶绿体 cryo-ET 数据上验证了其分类能力。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在无人工标注的条件下，从 cryo-EM/ET 粒子图像中自动分离大量不同类型的蛋白质？</li>
+<li><strong>为何重要</strong>：cryo-ET 可在天然环境中直接可视化细胞内多种蛋白，但细胞内的蛋白混合物极其复杂，人工分类耗时且主观，成为结构发现的瓶颈。</li>
+<li><strong>现有方法不足</strong>：传统 cryo-EM 分类方法（如 RELION 的 2D/3D classification）通常需要一定程度的监督或人工干预；有监督深度学习方法依赖大量标注数据，而 cryo-ET 数据难以获得可靠标注。</li>
+<li><strong>精确研究问题</strong>：Can an autoencoder-based unsupervised framework jointly optimize pose and structure to achieve accurate particle classification across diverse cryo-EM/ET datasets without any labels?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：此脉络为「仅本文框架」，基于摘要推断，未经外部核验）</em>
+- <strong>阶段一：传统 cryo-EM 单颗粒分析</strong>（如 RELION, cryoSPARC）
+  - 方法：通过 2D/3D 分类和 refinement 迭代求解结构
+  - 优点：成熟、广泛使用
+  - 局限：需要人工挑选粒子、分类过程需监督或半监督，难以扩展到 cryo-ET 的复杂混合物
+- <strong>阶段二：有监督深度学习方法</strong>
+  - 方法：用 CNN 等对粒子图像分类，需标注数据
+  - 优点：分类准确率高
+  - 局限：依赖大量标注，cryo-ET 中难以获得
+- <strong>阶段三：无监督/自监督方法</strong>
+  - 方法：利用自编码器、对比学习等从数据自身学习表征
+  - 优点：无需标注，可扩展
+  - 局限：早期方法未联合优化 pose 和 structure，分类精度有限
+- <strong>本文位置</strong>：提出一个多阶段自编码器框架，<strong>联合优化 pose 和 structure</strong>，在无监督条件下实现粒子分类，填补了 cryo-ET 复杂混合物自动分类的空白。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人工标注瓶颈</td>
+<td>cryo-ET 中蛋白类型繁多，人工分类耗时且主观</td>
+<td>细胞内蛋白混合物复杂，缺乏可靠 ground truth</td>
+<td>摘要："separating the massive mixture of different types of proteins inside cells remains challenging, especially without human intervention"</td>
+</tr>
+<tr>
+<td>有监督方法不可行</td>
+<td>有监督深度学习需大量标注数据</td>
+<td>cryo-ET 数据难以获得可靠标注</td>
+<td>摘要："without human intervention" 的强调</td>
+</tr>
+<tr>
+<td>传统分类方法无法处理连续变化</td>
+<td>单颗粒 cryo-EM 中粒子视图连续变化，传统方法难以捕捉</td>
+<td>粒子姿态变化导致视图连续分布</td>
+<td>摘要："capture the continuous variation in particle views"</td>
+</tr>
+<tr>
+<td>污染粒子干扰</td>
+<td>真实数据中混有非蛋白颗粒（污染）</td>
+<td>实验制备过程中引入杂质</td>
+<td>摘要："separate images of real particles from contamination"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：一个多阶段自编码器（autoencoder）流水线，联合优化粒子的 pose（姿态）和 structure（结构），在无监督条件下对 cryo-EM/ET 粒子图像进行分类。</li>
+<li><strong>核心洞察</strong>：粒子的 pose 和 structure 是耦合的——通过自编码器同时学习这两者，可以在不依赖标签的情况下，让模型自动发现不同蛋白类别之间的结构差异，从而实现分类。pose 的连续变化被编码为隐变量，structure 的离散差异则自然形成类别分离。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：在结构生物学中，<strong>将物理先验（如 pose 变化）与数据驱动表征学习结合</strong>，可以在无监督条件下解决传统上需要人工干预的任务。这一思路可迁移到其他结构计算任务（如 MD 模拟的构象分类、AlphaFold 的构象采样），即利用生成模型的隐空间来捕捉物理连续变化，同时实现离散类别分离。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：cryo-EM/ET 粒子图像（2D 投影图像）</li>
+<li><strong>输出</strong>：粒子类别标签（无监督聚类结果）</li>
+<li><strong>模块</strong>：
+  1. 自编码器（autoencoder）：编码器将粒子图像映射到隐空间，解码器重建图像
+  2. Pose 估计模块：在隐空间中编码粒子的姿态参数
+  3. 多阶段流水线：逐步优化 pose 和 structure</li>
+<li><strong>训练</strong>：无监督，无标签，通过重建损失（reconstruction loss）优化</li>
+<li><strong>工具</strong>：深度学习框架（具体未提供）</li>
+<li><strong>反馈回路</strong>：重建误差反馈到编码器/解码器，逐步改进 pose 和 structure 的表征</li>
+<li><strong>假设</strong>：不同蛋白类别的结构差异在隐空间中表现为可分离的聚类；pose 变化是连续的，可被低维隐变量捕捉</li>
+<li><strong>流程</strong>：粒子图像 → 编码器提取隐表征（含 pose 和 structure 信息）→ 解码器重建 → 通过重建损失优化 → 在隐空间中对 structure 表征进行聚类 → 输出类别标签</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自编码器</td>
+<td>学习粒子图像的压缩表征并重建</td>
+<td>无监督学习的基础，无需标签</td>
+<td>输入：粒子图像；输出：重建图像 + 隐表征</td>
+<td>摘要："autoencoder-based multi-stage pipeline"</td>
+<td>预期影响：无法学习有效表征，分类失败 [Analysis]</td>
+</tr>
+<tr>
+<td>Pose 编码模块</td>
+<td>在隐空间中编码粒子姿态</td>
+<td>姿态变化是 cryo-EM 数据的主要变异性来源</td>
+<td>输入：隐表征；输出：姿态参数</td>
+<td>摘要："jointly optimizes for pose and structure"</td>
+<td>预期影响：无法捕捉连续视图变化，分类精度下降 [Analysis]</td>
+</tr>
+<tr>
+<td>Structure 编码模块</td>
+<td>编码粒子的结构信息</td>
+<td>结构差异是分类的依据</td>
+<td>输入：隐表征；输出：结构表征</td>
+<td>摘要："jointly optimizes for pose and structure"</td>
+<td>预期影响：无法区分不同蛋白类别 [Analysis]</td>
+</tr>
+<tr>
+<td>多阶段流水线</td>
+<td>逐步优化 pose 和 structure</td>
+<td>联合优化可能陷入局部最优，分阶段可稳定训练</td>
+<td>输入：原始粒子图像；输出：最终分类结果</td>
+<td>摘要："multi-stage pipeline"</td>
+<td>预期影响：训练不稳定，分类性能下降 [Analysis]</td>
+</tr>
+<tr>
+<td>聚类模块</td>
+<td>在隐空间中对结构表征进行聚类</td>
+<td>实现无监督分类</td>
+<td>输入：结构表征；输出：类别标签</td>
+<td>摘要："separating the protein classes without supervision"</td>
+<td>预期影响：无法输出最终分类结果 [Analysis]</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：以上模块拆解基于摘要推断，具体实现细节未提供。</em></p>
+<h2>09 关键公式符号</h2>
+<p>不适用。摘要中未提供具体公式或符号。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：
+  1. 单颗粒 cryo-EM 数据集（具体规模未提供）
+  2. In silico 混合多种蛋白的数据集（具体组成未提供）
+  3. 真实 cryo-ET 数据集：藻类叶绿体（含光合作用四种主要蛋白复合物）</li>
+<li><strong>指标</strong>：未提供（推测为分类准确率、聚类纯度等，但未在摘要中说明）</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+<li><strong>oracle 输入</strong>：无（无监督方法）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单颗粒 cryo-EM 分类</td>
+<td>框架能捕捉连续视图变化并分离真实粒子与污染</td>
+<td>无监督，无标签</td>
+<td>成功捕捉连续变化，分离真实粒子与污染</td>
+<td>框架在单颗粒数据上有效</td>
+<td>未提供定量指标，无法评估精度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>In silico 混合蛋白分类</td>
+<td>框架能在无监督下分离多种蛋白类别</td>
+<td>多种蛋白混合，无标签</td>
+<td>成功分离蛋白类别</td>
+<td>框架可处理多类别混合</td>
+<td>未提供类别数、准确率等细节</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>真实 cryo-ET 叶绿体数据</td>
+<td>框架能在天然环境中检测蛋白复合物</td>
+<td>藻类叶绿体 cryo-ET 数据，无标签</td>
+<td>成功检测四种光合作用蛋白复合物</td>
+<td>框架可应用于真实 cryo-ET 数据</td>
+<td>未提供检测精度、假阳性率等</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：该框架解决的是 cryo-EM/ET 粒子图像的<strong>分类</strong>问题，而非结构解析（如 3D 重建）或结构预测。其输出是粒子类别标签，为后续结构分析提供输入。</li>
+<li><strong>oracle/真值输入</strong>：无监督方法，不依赖任何标签或真值。</li>
+<li><strong>端到端状态</strong>：框架是端到端的，从粒子图像直接输出分类结果，但具体流程细节（如多阶段的具体划分）未提供。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：不依赖历史标注数据，但依赖训练数据的多样性和代表性。</li>
+<li><strong>模型依赖</strong>：依赖自编码器架构和 pose-structure 联合优化的有效性。</li>
+<li><strong>最难情形</strong>：真实 cryo-ET 数据中蛋白复合物的检测（叶绿体数据），涉及低信噪比、高复杂度背景。</li>
+<li><strong>群体/领域边界</strong>：结果局限于 cryo-EM/ET 粒子分类，未涉及其他结构计算任务（如 MD 模拟、AlphaFold 结构预测）。</li>
+<li><strong>不确定性</strong>：摘要未提供定量指标，无法评估分类精度、鲁棒性等。</li>
+<li><strong>有边界的复述</strong>：该框架在无监督条件下，通过联合优化 pose 和 structure，能够在单颗粒 cryo-EM、in silico 混合蛋白和真实 cryo-ET 数据上实现粒子分类，但具体性能指标和泛化能力未在摘要中量化。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><em>作者提及的相关约束（非正式局限）</em>：
+- 摘要中强调"without human intervention"和"scalable, annotation-free"，暗示当前方法的目标是减少人工干预，但未讨论其局限性（如对低信噪比数据的鲁棒性、计算成本等）。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供定量指标</td>
+<td>分类精度、聚类纯度、与有监督方法的对比均未报告</td>
+<td>无法评估方法实际性能</td>
+<td>要求作者提供定量结果，与 RELION 等基线对比</td>
+<td>摘要仅定性描述"successfully"</td>
+</tr>
+<tr>
+<td>多阶段流水线的具体设计未说明</td>
+<td>阶段划分、各阶段目标、超参数选择均不透明</td>
+<td>影响可复现性</td>
+<td>查阅全文 Methods 节</td>
+<td>摘要仅提及"multi-stage pipeline"</td>
+</tr>
+<tr>
+<td>真实 cryo-ET 数据的检测标准未明确</td>
+<td>"成功检测四种蛋白复合物"的判定标准（如与已知结构比对？）未说明</td>
+<td>影响结果可信度</td>
+<td>查阅全文实验部分</td>
+<td>摘要未提供检测细节</td>
+</tr>
+<tr>
+<td>无监督分类的类别数如何确定</td>
+<td>聚类数是否预先设定？如何选择？</td>
+<td>影响分类结果的有效性</td>
+<td>查阅全文方法部分</td>
+<td>摘要未提及类别数选择</td>
+</tr>
+<tr>
+<td>与现有有监督/半监督方法的性能差距未讨论</td>
+<td>无监督方法通常精度低于有监督，但差距多大？</td>
+<td>影响方法实用性评估</td>
+<td>要求作者提供对比实验</td>
+<td>摘要未提及对比</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>联合优化 pose 和 structure 的无监督策略</strong>：在 cryo-EM/ET 粒子分类中，将姿态估计与结构表征学习耦合，可在无标签条件下实现类别分离。这一思路可迁移到 MD 模拟的构象分类——将模拟轨迹中的构象变化视为"pose"的连续变化，通过自编码器学习构象隐空间，实现无监督的构象状态识别。
+2. <strong>多阶段流水线设计</strong>：分阶段优化（先 pose 后 structure 或交替优化）可避免联合优化的局部最优问题。可迁移到蛋白质结构预测的 refinement 阶段，分步优化 backbone 和 side-chain。
+3. <strong>自编码器作为无监督结构表征工具</strong>：自编码器可学习粒子图像的压缩表征，其中隐变量自然分离 pose 和 structure 信息。这一框架可迁移到 AlphaFold 的嵌入空间分析，用于无监督发现构象亚态。
+4. <strong>从单颗粒到原位（in situ）的扩展路径</strong>：方法从单颗粒 cryo-EM 验证，扩展到 in silico 混合，再到真实 cryo-ET 原位数据，展示了从简到繁的验证策略。这一验证路径可迁移到其他结构计算方法的评估设计中。
+5. <strong>无监督分类作为结构发现的前端</strong>：在 cryo-ET 中，无监督分类可自动识别不同蛋白复合物，为后续 subtomogram averaging 或结构预测提供输入。这一"分类-解析"流水线可迁移到其他结构发现任务。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与 cryoSPARC 的 2D classification 和 RELION 的 3D classification 目标相似，但本文强调无监督和 pose-structure 联合优化。与自监督学习方法（如 SwAV, SimCLR）在无监督表征学习上相关，但本文针对 cryo-EM 特定领域。</li>
+<li><strong>组合方向</strong>：与 AlphaFold 的结构预测结合——无监督分类可作为 AlphaFold 多构象预测的前端，先分类再分别预测各构象；与 MD 模拟结合——分类结果可作为 MD 模拟的初始构象选择依据。</li>
+<li><strong>冲突观点</strong>：传统观点认为 cryo-EM 分类需要一定程度的监督或人工干预，本文挑战了这一假设，主张纯无监督可行。</li>
+<li><strong>可迁移领域</strong>：方法可迁移到其他粒子分类任务（如电子断层扫描中的细胞器分类）、医学图像中的无监督病变检测等。</li>
+<li><strong>候选方向</strong> [Analysis]：将 pose-structure 联合优化的思想扩展到 cryo-EM 的 3D 重建——在无监督条件下同时求解 pose 和 3D 结构，可能减少对初始模型（initial model）的依赖。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：无监督构象分类驱动的 MD 模拟增强采样
+   - <strong>来源局限/观察</strong>：MD 模拟的构象分类通常依赖人工选择的反应坐标或有监督分类器，主观且不全面。
+   - <strong>核心假设</strong>：利用自编码器在无监督条件下学习 MD 轨迹的构象隐空间，可自动发现 metastable states，并指导增强采样（如 metadynamics 的 collective variables 选择）。
+   - <strong>相对本文的增量</strong>：将本文的 pose-structure 联合优化思想从 cryo-EM 图像迁移到 MD 轨迹，用隐空间中的连续变化捕捉构象转变，用离散聚类识别亚态。
+   - <strong>初步方法</strong>：对 MD 轨迹的每个 frame 提取结构特征（如距离矩阵、接触图），输入自编码器学习隐空间，对隐变量聚类得到构象亚态，用亚态间转变路径指导 metadynamics 的 CV 选择。
+   - <strong>验证方式</strong>：在已知构象转变的蛋白体系（如腺苷酸激酶）上测试，比较隐空间聚类与已知亚态的一致性，评估增强采样效率。
+   - <strong>可能的失败模式</strong>：隐空间可能混合 pose 和构象信息，导致聚类不纯；MD 轨迹的采样不足可能导致隐空间不连续。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：AlphaFold 多构象预测的无监督聚类增强
+   - <strong>来源局限/观察</strong>：AlphaFold 对多构象蛋白通常只预测单一结构，无法捕捉构象多样性。
+   - <strong>核心假设</strong>：对 AlphaFold 的 MSA 嵌入或结构模块输出进行无监督聚类，可识别多构象蛋白的不同亚态。
+   - <strong>相对本文的增量</strong>：将本文的无监督分类框架应用于 AlphaFold 的中间表征，而非粒子图像。
+   - <strong>初步方法</strong>：提取 AlphaFold 的 pair representation 或 structure module 的中间输出，用自编码器降维并聚类，对每个聚类分别运行 structure module 生成多构象。
+   - <strong>验证方式</strong>：在已知多构象蛋白（如 kinases, transporters）上测试，比较预测构象与实验结构（如不同 PDB 条目）的匹配度。
+   - <strong>可能的失败模式</strong>：AlphaFold 的嵌入可能不包含足够的构象多样性信息；聚类可能不稳定。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：cryo-ET 原位蛋白复合物的无监督分类与结构预测流水线
+   - <strong>来源局限/观察</strong>：cryo-ET 中蛋白复合物的识别和分类是 subtomogram averaging 的前端瓶颈，传统方法依赖模板匹配。
+   - <strong>核心假设</strong>：本文的无监督分类框架可直接应用于 cryo-ET 的 subtomogram 分类，无需模板或标注。
+   - <strong>相对本文的增量</strong>：将本文方法从 2D 粒子图像扩展到 3D subtomogram，并整合到结构预测流水线。
+   - <strong>初步方法</strong>：对 cryo-ET 的 subtomogram 进行 3D 自编码器学习，联合优化 pose 和 structure，聚类后对每类进行 subtomogram averaging 和结构预测。
+   - <strong>验证方式</strong>：在模拟 cryo-ET 数据和真实叶绿体数据上测试，比较分类结果与已知蛋白复合物的匹配度。
+   - <strong>可能的失败模式</strong>：3D 数据的计算成本高；低信噪比导致聚类不稳定。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：无监督 pose-structure 联合优化的 cryo-EM 3D 重建
+   - <strong>来源局限/观察</strong>：cryo-EM 3D 重建通常需要初始模型，且 pose 估计和结构优化交替进行，易陷入局部最优。
+   - <strong>核心假设</strong>：将本文的 pose-structure 联合优化框架扩展到 3D 重建，可在无初始模型条件下同时求解 pose 和结构。
+   - <strong>相对本文的增量</strong>：从分类任务扩展到重建任务，从 2D 扩展到 3D。
+   - <strong>初步方法</strong>：用自编码器将 2D 粒子图像映射到 3D 结构隐空间，同时估计 pose 参数，通过重建损失联合优化。
+   - <strong>验证方式</strong>：在标准 cryo-EM 数据集（如 EMPIAR）上测试，比较重建结构与已知结构的 FSC 曲线。
+   - <strong>可能的失败模式</strong>：3D 重建的搜索空间巨大，优化困难；无初始模型可能导致收敛到错误结构。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; full text not available for verification</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present an unsupervised deep learning framework for classifying cryo-EM/ET particle images, jointly optimizing pose and structure via an autoencoder-based multi-stage pipeline. They report performance on single-particle cryo-EM datasets, in silico mixtures of multiple protein types, and a real cryo-ET dataset of algal chloroplast, claiming successful detection of four main photosynthetic protein complexes on native thylakoid membranes.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods, or quantitative results provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full text, methods details, architecture specifications, quantitative performance metrics, dataset descriptions, validation procedures, and comparison baselines</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially valuable unsupervised approach to a well-recognized challenge in cryo-EM/ET analysis. The claimed outcomes span multiple application domains and suggest broad utility. However, the abstract alone provides insufficient technical detail to evaluate the novelty, rigor, or validity of the proposed framework. Key methodological choices, quantitative results, and validation strategies are not described, preventing an informed assessment of whether the claims are supported.</li>
+<li><strong>Who would be interested in the results, and why</strong> Structural biologists using cryo-EM/ET, computational biologists developing image analysis tools, and researchers in unsupervised deep learning applied to biological imaging. The promise of annotation-free particle classification and structural discovery in native cellular contexts would appeal to those seeking scalable solutions for heterogeneous datasets.</li>
+<li><strong>Major strengths</strong> The problem addressed is timely and important, as manual particle classification remains a bottleneck in cryo-ET workflows. The proposed framework appears to target a general solution applicable to both single-particle and tomographic data. The inclusion of a real biological application on photosynthetic complexes suggests practical relevance beyond synthetic benchmarks.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The framework "jointly optimizes for pose and structure through an autoencoder-based multi-stage pipeline" and "can capture the continuous variation in particle views and separate images of real particles from contamination."</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract provides no description of the autoencoder architecture, the multi-stage pipeline design, the optimization objective, or how pose and structure are jointly learned. Without these details, the technical approach cannot be evaluated for correctness, novelty, or reproducibility.</li>
+<li><strong>Why it matters</strong> The core methodological contribution is the proposed framework itself. If the architecture and training procedure are not described, readers cannot assess whether the method is sound, how it differs from existing approaches, or whether the reported results are attributable to the claimed design.</li>
+<li><strong>Resolution test</strong> Provide a detailed methods section including network architecture, loss functions, training procedures, hyperparameters, and a clear explanation of how pose and structure are jointly optimized. Include a diagram or pseudocode of the pipeline.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence quality</li>
+<li><strong>Claim pointer</strong> "On single-particle cryo-EM datasets, our framework can capture the continuous variation in particle views and separate images of real particles from contamination."</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> No quantitative results are reported for the single-particle experiments. Terms such as "capture" and "separate" are qualitative and do not convey the degree of success, the datasets used, or the comparison to existing methods.</li>
+<li><strong>Why it matters</strong> Without quantitative metrics such as classification accuracy, precision, recall, or comparison to supervised or other unsupervised baselines, the claimed capability cannot be verified. The absence of dataset identifiers also prevents reproducibility.</li>
+<li><strong>Resolution test</strong> Report quantitative performance metrics on publicly available datasets, include confusion matrices or equivalent visualizations, and compare against at least one established baseline method.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence quality</li>
+<li><strong>Claim pointer</strong> "Using in silico mixtures of multiple types of proteins, we demonstrated our method’s capability of separating the protein classes without supervision."</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify how the in silico mixtures were generated, how many protein types were included, what the separation accuracy was, or how "separation" was defined and measured.</li>
+<li><strong>Why it matters</strong> In silico experiments are only meaningful if the simulation conditions are realistic and the evaluation criteria are clearly defined. Without these details, the claim of unsupervised class separation is not substantiated.</li>
+<li><strong>Resolution test</strong> Describe the simulation protocol, report quantitative separation metrics, and show representative examples of the separated classes.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence quality</li>
+<li><strong>Claim pointer</strong> "In a real cryo-ET dataset of algal chloroplast, our deep learning model successfully detected the four main protein complexes of photosynthesis on native thylakoid membranes."</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract does not state how detection was validated, what the ground truth was, how the four complexes were identified, or what the detection accuracy was. The term "successfully detected" is not quantified.</li>
+<li><strong>Why it matters</strong> Real-world validation is the strongest evidence for practical utility, but only if the validation is rigorous. Without ground truth or independent verification, the detection claim could reflect false positives or circular reasoning.</li>
+<li><strong>Resolution test</strong> Provide validation details including ground truth generation, detection metrics, and ideally independent confirmation of the identified complexes.</li>
+<li><strong>Concern ID</strong> R1-M5</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Originality</li>
+<li><strong>Claim pointer</strong> The framework is presented as novel, but no comparison to existing unsupervised cryo-EM/ET classification methods is mentioned.</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract does not situate the work within the existing literature on unsupervised particle classification, cryo-EM image analysis, or deep learning for structural biology. Without this context, the novelty claim cannot be assessed.</li>
+<li><strong>Why it matters</strong> Originality is a core criterion for significance. If similar methods already exist, the contribution may be incremental. The authors must clearly state what is new relative to prior work.</li>
+<li><strong>Resolution test</strong> Include a literature review in the full text and explicitly state the novel contributions relative to prior unsupervised classification methods.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability</li>
+<li><strong>Affected element</strong> Abstract structure</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract moves from single-particle to in silico mixtures to real cryo-ET without clear transitions or a summary of how these experiments build on each other.</li>
+<li><strong>Required correction</strong> Restructure the abstract to present the method, then each experiment in a logical sequence, and conclude with a synthesis of what the results collectively demonstrate.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> "continuous variation in particle views"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> This phrase is vague and could refer to pose variation, conformational heterogeneity, or both.</li>
+<li><strong>Required correction</strong> Clarify what type of variation is captured and how it is represented in the latent space.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Dataset descriptions</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> No dataset names, accession numbers, or preprocessing details are provided.</li>
+<li><strong>Required correction</strong> Specify the datasets used and provide access information in the full text.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4, R1-M5. The abstract does not provide sufficient technical or quantitative detail to establish any of the central claims.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: Not assessable from the abstract alone. The authors do not describe how the method differs from existing unsupervised approaches.</li>
+<li>Scientific importance: Potentially high, as unsupervised classification of heterogeneous cryo-ET data is a recognized bottleneck. However, importance depends on demonstrated performance, which is not quantified.</li>
+<li>Interdisciplinary readership: The topic bridges structural biology and machine learning, which could attract a broad audience. The abstract is written accessibly but lacks technical depth.</li>
+<li>Technical soundness: Not assessable. No architecture, training details, or evaluation metrics are provided.</li>
+<li>Readability for nonspecialists: The abstract is generally clear but uses terms such as "autoencoder-based multi-stage pipeline" without explanation, which may hinder nonspecialist comprehension.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract describes promising directions but does not provide the technical or quantitative information needed to evaluate the claims. A full manuscript with detailed methods, results, and comparisons is required before the case can be assessed.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the framework "offers a scalable, annotation-free solution for robust structural discovery" is unsupported without scalability analysis or robustness metrics.</li>
+<li>The claim of "successfully detected" the four photosynthetic complexes is unsupported without validation details.</li>
+<li>The claim of capturing "continuous variation in particle views" is unsupported without a description of the representation or evaluation.</li>
+<li>The general applicability to "diverse cryo-EM and cryo-ET applications" is an extrapolation beyond the presented experiments.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

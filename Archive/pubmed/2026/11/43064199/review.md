@@ -1,0 +1,78 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** The abstract describes structural, mechanistic, and phylogenetic findings for PcfL. Assessment is limited to claims and evidence as presented in the abstract.
+- **Shared manuscript claim summary** The authors report crystal structures of PcfL with and without a bound aromatic ligand, molecular dynamics simulations of substrate interactions, site-directed mutagenesis and substrate specificity data, a proposed catalytic mechanism involving a quinone methide intermediate, and phylogenetic evidence for a subfamily of diaryl formaldehyde lyases.
+- **Visible evidence base** Abstract text only. No figures, tables, methods, or supplementary materials were provided.
+- **Missing materials affecting confidence** Full manuscript, structural coordinates, crystallographic statistics, simulation parameters, mutagenesis data, kinetic measurements, phylogenetic tree, and all figures and tables.
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially significant contribution to the understanding of a novel lignin catabolic enzyme. The proposed mechanism is chemically plausible and the combination of structural, computational, and biochemical approaches is appropriate. However, the abstract alone does not provide sufficient detail to evaluate the rigor of the structural determination, the quality of the molecular dynamics simulations, the quantitative basis for substrate preference, or the statistical support for the phylogenetic claims. The central mechanistic proposal, while interesting, rests on inferences that cannot be verified from the supplied material.
+- **Who would be interested in the results, and why** Researchers in lignin biodegradation, enzyme mechanism, and the NTF2-like protein superfamily would be interested. The work addresses an understudied bond type in lignin and proposes a new catalytic strategy, which could inform biotechnological applications in aromatic compound valorization and metabolic engineering.
+- **Major strengths** The study addresses a biologically and industrially relevant reaction, the beta-5 linkage cleavage, which is underexplored. The combination of crystallography, simulation, and mutagenesis is a strong integrated approach. The proposal of a quinone methide intermediate is mechanistically novel for this enzyme family and provides a testable hypothesis. The phylogenetic analysis extends the relevance beyond a single enzyme.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract claims that the structure of PcfL was determined with and without a bound aromatic ligand and that this supports the proposed mechanism.  
+  - **Evidence pointer** Abstract, structural results section not provided  
+  - **Concern** The abstract does not provide any crystallographic statistics, such as resolution, R-factors, or validation metrics. Without these, the quality of the structural models cannot be assessed, and the reliability of the proposed active site interactions is uncertain.  
+  - **Why it matters** The entire mechanistic proposal depends on the accurate placement of residues Y37, Y149, E145, Y167, and H99 relative to the substrate. If the structures are of insufficient quality or the ligand binding is ambiguous, the mechanistic conclusions are not supported.  
+  - **Resolution test** Provide crystallographic data quality metrics, omit map evidence for the ligand, and clearly describe how the ligand was modeled and validated.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract claims that molecular dynamics simulations model interactions supporting activity with both stereoisomers of DC-C and that the kinetically preferred substrate is (alphaR, betaS)-DC-C.  
+  - **Evidence pointer** Abstract, methods for simulations not provided  
+  - **Concern** No simulation details are given, including force field, simulation length, equilibration protocol, or how the stereoisomers were parameterized. The claim of kinetic preference is stated without any quantitative data, such as kcat or Km values.  
+  - **Why it matters** The mechanistic proposal distinguishes between stereoisomers, and the claim of kinetic preference is central to the proposed mechanism. Without simulation validation and kinetic measurements, the stereochemical specificity is not established.  
+  - **Resolution test** Provide simulation parameters and convergence checks, and report kinetic constants for both stereoisomers with appropriate statistical analysis.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Support for claims  
+  - **Claim pointer** The abstract proposes a detailed mechanism involving a quinone methide intermediate, specific residue roles, and a transient solvent molecule.  
+  - **Evidence pointer** Abstract, mechanistic proposal section not provided  
+  - **Concern** The mechanism is presented as a proposal, but the abstract does not describe any experimental evidence that directly tests the intermediate, such as trapping experiments, kinetic isotope effects, or computational reaction coordinate analysis. The role of the transient solvent molecule is particularly speculative.  
+  - **Why it matters** A mechanistic proposal of this specificity requires direct evidence for the intermediate and for the proposed roles of individual residues. Without such evidence, the mechanism remains a hypothesis that is not distinguished from alternative possibilities.  
+  - **Resolution test** Provide experimental or computational evidence for the quinone methide intermediate, and show that mutation of each proposed catalytic residue has the predicted effect on activity and product formation.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Interdisciplinary readership  
+  - **Claim pointer** The abstract claims that phylogenetic analysis predicts a subfamily of diaryl formaldehyde lyases within the NTF2-like protein superfamily.  
+  - **Evidence pointer** Abstract, phylogenetic analysis section not provided  
+  - **Concern** The phylogenetic claim is made without any supporting details, such as the number of sequences analyzed, the statistical support for the clade, or the criteria used to define the subfamily.  
+  - **Why it matters** This claim extends the significance of the work beyond the single enzyme, but without statistical support it is not possible to evaluate whether the proposed subfamily is robust or an artifact of the analysis.  
+  - **Resolution test** Provide the phylogenetic tree with bootstrap or posterior probability values, and describe the sequence selection and alignment methods.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Readability for nonspecialists  
+  - **Affected element** Abstract background  
+  - **Evidence pointer** Abstract, first sentence  
+  - **Issue** The term "beta-5 linkage" is used without explanation of its chemical nature, which may be unclear to readers outside lignin chemistry.  
+  - **Required correction** Briefly define the beta-5 linkage as a phenylcoumaran bond formed between specific lignin monomer units.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Clarity of claims  
+  - **Affected element** Mechanistic description  
+  - **Evidence pointer** Abstract, mechanism section  
+  - **Issue** The phrase "a transient solvent molecule provide positive charge" is grammatically awkward and mechanistically vague.  
+  - **Required correction** Clarify whether the solvent molecule acts as a proton donor, an electrostatic stabilizer, or a hydrogen bond donor, and revise the sentence for grammatical accuracy.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Completeness of reporting  
+  - **Affected element** Substrate specificity  
+  - **Evidence pointer** Abstract, substrate panel description  
+  - **Issue** The abstract states that a panel of aromatic dimers was tested but does not indicate how many compounds were tested or what the range of activities was.  
+  - **Required correction** Provide a brief summary of the panel size and the range of relative activities to give readers a sense of the specificity profile.
+
+## Risk / unsupported claims
+- The claim that Y37 and Y149 form a clamp that preferentially binds the phenolate state of DC-C is unsupported without structural or spectroscopic evidence for the protonation state.
+- The claim that E145, Y167, and a transient solvent molecule activate the furan ring is unsupported without mutational or computational evidence for each residue's specific role.
+- The claim that H99 acts as a base to release formaldehyde is unsupported without direct evidence for the proposed reaction coordinate.
+- The claim of a kinetically preferred substrate, (alphaR, betaS)-DC-C, is unquantified and cannot be evaluated from the abstract.
+- The phylogenetic prediction of a diaryl formaldehyde lyase subfamily is unsupported without statistical details.
+- The overall mechanistic proposal, while plausible, is not established from the supplied material.

@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as stated in the abstract, without access to full methods, results, or figures
+- **Shared manuscript claim summary** The authors compare quantum-inspired Gaussian Boson Sampling (GBS), dynamic programming, and machine learning methods for RNA secondary structure prediction. They report that GBS achieves competitive predictions without training, shows stable scaling in matched base pairs and energetic objective value, and offers interpretability and modularity suitable for ensemble and consensus frameworks. Deep learning methods attain higher absolute accuracy, but GBS provides a transparent, data-independent alternative.
+- **Visible evidence base** Abstract text only. No methods, datasets, benchmark details, quantitative results, or figures are provided.
+- **Missing materials affecting confidence** Full manuscript, methods section, dataset descriptions, benchmark protocols, quantitative performance tables, scaling analyses, and any code or reproducibility information are not available. The abstract contains no numerical results or statistical comparisons.
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and potentially interesting comparative study, but the evidence base is insufficient to evaluate the validity of the central claims. The claims of competitive performance, stable scaling, and suitability for ensemble frameworks are stated without quantitative support. The work may be of interest to the RNA bioinformatics and quantum computing communities, but the current abstract alone does not establish the case.
+- **Who would be interested in the results, and why** Researchers in RNA bioinformatics, computational biology, and quantum computing applications. The comparison of classical, deep learning, and quantum-inspired methods addresses a practical need for interpretable and scalable folding tools. The potential for GBS in consensus and ensemble prediction could interest method developers seeking alternatives to black-box models.
+- **Major strengths** The study addresses a timely and relevant problem, namely the trade-off between accuracy, interpretability, and scalability in RNA folding prediction. The comparative scope across three paradigms is broad and potentially valuable. The emphasis on interpretability and data independence is a meaningful contribution to the ongoing discussion about deep learning limitations.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that the GBS approach achieves competitive structural predictions without training and exhibits stable scaling behavior in matched base pairs and energetic objective value as sequence length increases.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** No quantitative data, benchmark details, or statistical analyses are presented to support the claims of competitiveness and stable scaling. The abstract does not specify which datasets, sequence lengths, or comparison metrics were used.
+  - **Why it matters** Without quantitative evidence, the central claims cannot be verified or reproduced. The term "competitive" is undefined, and "stable scaling" is not demonstrated with any numbers or figures.
+  - **Resolution test** Provide a results section with tables or figures showing performance metrics (e.g., F1 score, base pair accuracy, energy values) across sequence lengths, with error bars or statistical tests, and a clear definition of "competitive" relative to baselines.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological clarity
+  - **Claim pointer** The abstract states that the GBS-based formulation offers a transparent, interpretable, and data-independent alternative that effectively captures dominant folding patterns.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The abstract does not describe the GBS formulation, the graph-based representation, or how interpretability is assessed. The claim of "effectively captures dominant folding patterns" is not supported by any example or analysis.
+  - **Why it matters** Interpretability and pattern capture are qualitative claims that require demonstration, such as case studies, visualizations, or comparison with known structures. Without methodological detail, the reader cannot assess whether these claims are justified.
+  - **Resolution test** Include a methods section describing the GBS encoding, a figure showing example predictions versus known structures, and a qualitative or quantitative analysis of interpretability (e.g., feature importance or graph motif analysis).
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Comparative rigor
+  - **Claim pointer** The abstract claims that deep learning-based methods generally attain higher absolute pairing accuracy, while GBS offers a trade-off between simplicity, interpretability, and predictive performance.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The comparison between methods is stated without any details on the deep learning architectures, training data, hyperparameters, or evaluation protocol. The claim of "generally higher" accuracy is vague and lacks statistical context.
+  - **Why it matters** A fair comparison requires controlled conditions, such as identical datasets, evaluation metrics, and computational budgets. Without these details, the relative performance claims are not credible.
+  - **Resolution test** Provide a benchmark table with all methods evaluated on the same datasets and metrics, including standard deviations and significance tests, and describe the deep learning models and training procedures in the methods.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of scope
+  - **Affected element** Title and abstract framing
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The title mentions "dynamic programming" as a major paradigm, but the abstract does not describe how dynamic programming methods were implemented or compared.
+  - **Required correction** Add a sentence in the abstract or methods summarizing the dynamic programming baseline and its role in the comparison.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology precision
+  - **Affected element** Use of "quantum-inspired"
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The term "quantum-inspired" is used but not defined. It is unclear whether the GBS approach is simulated classically or run on quantum hardware.
+  - **Required correction** Clarify in the abstract or methods whether the GBS is simulated or executed on actual quantum devices, and define the scope of "quantum-inspired."
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility statement
+  - **Affected element** Data and code availability
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** No mention of data or code availability, which is important for a comparative study.
+  - **Required correction** Include a data and code availability statement in the manuscript.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of quantitative results, methodological detail, and controlled comparisons means the core claims are not currently supported.
+- **Assessment against Nature-style criteria** Originality: The combination of GBS with RNA folding is potentially novel, but the abstract does not demonstrate novelty relative to existing quantum-inspired or classical methods. Scientific importance: The topic is relevant, but the importance is not established without evidence of practical advantage. Interdisciplinary readership: The work could appeal to both quantum computing and bioinformatics audiences, but the abstract lacks sufficient detail for either to evaluate it. Technical soundness: Cannot be assessed from the abstract alone. Readability for nonspecialists: The abstract is generally clear, but terms like "Gaussian boson sampling" and "energetic objective value" are not explained for a broad audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a promising direction, but the lack of quantitative and methodological detail prevents a supportive recommendation. The case would be strengthened by a full manuscript with results, methods, and comparisons.
+
+## Risk / unsupported claims
+- The claim of "competitive structural predictions" is unsupported without quantitative benchmarks.
+- The claim of "stable scaling behavior" is unsupported without scaling data or figures.
+- The claim of "effectively captures dominant folding patterns" is unsupported without examples or analysis.
+- The claim of "suitability for consensus and ensemble frameworks" is speculative and not demonstrated.
+- The relative performance of deep learning versus GBS is unquantified and cannot be evaluated.

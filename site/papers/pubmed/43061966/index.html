@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMY-SA-XGBoost: A Machine Learning Model to Predict Amylase Specific Activity. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>AMY-SA-XGBoost: A Machine Learning Model to Predict Amylase Specific Activity.</h1>
+      <div class="meta">Yang, Zhonghua; Qi, Weibo; Li, Chunxiao; Jiang, Ao; Huang, Ying; Xia, Jiaqi</div>
+      <div class="meta muted">
+        
+        <span class="journal">ACS synthetic biology</span>
+        · 2026-11-20
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43061966/">原文</a>
+      </div>
+      <p class="one-liner">该文用XGBoost基于序列预测淀粉酶比活性并实验验证突变体，虽涉及蛋白质序列-功能预测，但未聚焦结构计算建模，方法为传统机器学习，与蛋白质结构课题关联有限。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Amylase is an important enzyme preparation, and its enzyme activity directly determines its catalytic efficiency in starch hydrolysis. However, current experimental methods for determining amylase specific activity are time-consuming and costly, and experimentally measured specific activity data are sparse and noisy, with limited experimental data currently available. We developed AMY-SA-XGBoost, a machine learning-based approach for predicting amylase specific activity. We systematically constructed a high-quality dataset comprising 178 samples suitable for studying amylase catalytic efficiency by collecting and screening amylase activity data from enzyme databases and literature. The XGBoost-based model exhibited strong predictive performance for amylase activity, with an R2 of 0.9378 and an RMSE of 0.4329. The AMY-SA-XGBoost can capture specific activity changes in mutated enzymes and identify amino acid residues with substantial impact on specific activity. In addition, we screened 14 amylase mutants with the highest predicted increases in specific activity and experimentally validated each mutant. Experimental results confirm that AMY-SA-XGBoost accurately predicts the specific activity of amylase mutants based on their amino acid sequences, successfully identifying variants with higher activity. Among the tested mutants, S359N demonstrated the most significant improvement, achieving a specific activity of 9573 +/- 21.30 U/mg. This work provides both theoretical foundation and practical insights for enhancing the catalytic efficiency of amylase in pharmaceutical and food industry applications.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">淀粉酶是一种重要的酶制剂，其酶活性直接决定其在淀粉水解中的催化效率。然而，目前测定淀粉酶比活力的实验方法耗时且成本高昂，实验测得的比活力数据稀疏且噪声较大，现有实验数据有限。我们开发了AMY-SA-XGBoost，一种基于机器学习的方法，用于预测淀粉酶比活力。通过从酶数据库和文献中收集并筛选淀粉酶活性数据，我们系统构建了一个包含178个样本的高质量数据集，适用于研究淀粉酶催化效率。基于XGBoost的模型对淀粉酶活性表现出较强的预测性能，其R²为0.9378，RMSE为0.4329。AMY-SA-XGBoost能够捕捉突变酶中的比活力变化，并识别对比活力具有显著影响的氨基酸残基。此外，我们筛选出14个预测比活力增加最多的淀粉酶突变体，并对每个突变体进行了实验验证。实验结果证实，AMY-SA-XGBoost能够基于氨基酸序列准确预测淀粉酶突变体的比活力，成功识别出具有更高活性的变体。在测试的突变体中，S359N表现出最显著的提升，其比活力达到9573 ± 21.30 U/mg。这项工作为在制药和食品工业应用中提高淀粉酶催化效率提供了理论基础和实践见解。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：AMY-SA-XGBoost: A Machine Learning Model to Predict Amylase Specific Activity</li>
+<li><strong>作者与单位</strong>：Yang, Zhonghua; Qi, Weibo; Li, Chunxiao; Jiang, Ao; Huang, Ying; Xia, Jiaqi（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：ACS Synthetic Biology</li>
+<li><strong>年份</strong>：2026（在线日期 2026-11-20）</li>
+<li><strong>论文类型</strong>：研究论文（含实验验证）</li>
+<li><strong>领域</strong>：酶工程 × 机器学习（蛋白质功能预测）</li>
+<li><strong>关键词</strong>：amylase; specific activity; machine learning; XGBoost; enzyme engineering; mutant screening</li>
+<li><strong>DOI/arXiv 号</strong>：10.1021/acssynbio.6c00466</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：178 个样本的高质量数据集（来源：酶数据库 + 文献筛选）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质序列 → 功能属性（酶活）预测」的监督学习任务，与结构预测/构象采样/分子对接等结构相关计算不同，其核心是序列-活性关系的统计建模。对本课题的可迁移点在于：特征工程策略（序列特征编码）、小样本数据集构建与清洗流程、以及「预测-实验验证」闭环设计，可类比用于结构-活性或突变效应预测任务。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文构建了一个基于 XGBoost 的回归模型 AMY-SA-XGBoost，以淀粉酶氨基酸序列为输入预测其比活（specific activity），在 178 个样本上取得 R²=0.9378、RMSE=0.4329，并通过 14 个突变体的湿实验验证了模型对高活性变体的筛选能力，其中 S359N 比活达 9573 ± 21.30 U/mg。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：能否仅从淀粉酶氨基酸序列准确预测其比活（specific activity），并用于筛选高活性突变体？</li>
+<li><strong>为什么重要</strong>：淀粉酶是重要的酶制剂，其比活直接决定淀粉水解催化效率。实验测定比活耗时、昂贵，且现有实验数据稀疏、噪声大，限制了酶工程改造的效率。</li>
+<li><strong>现有方法为何不足</strong>：传统实验方法通量低、成本高；已有的计算预测方法（未在文中详述）可能受限于数据质量、特征表示或模型容量，难以在小样本下稳定预测酶活。</li>
+<li><strong>精确研究问题</strong>：Can a machine learning model trained on a small, curated dataset of amylase sequences predict specific activity accurately enough to identify higher-activity mutants prior to experimental validation?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<ul>
+<li><strong>脉络标注</strong>：仅本文框架（作者在摘要中未系统回顾历史方法，以下为基于摘要的合理重构，需外部核验）。</li>
+<li><strong>阶段一：实验测定为主</strong>。直接测定酶活，准确但耗时、成本高，通量低。</li>
+<li><strong>阶段二：数据库积累</strong>。酶数据库（如 BRENDA 等）和文献积累了大量活性数据，但数据稀疏、噪声大、实验条件不一致。</li>
+<li><strong>阶段三：机器学习预测</strong>。利用序列特征（如氨基酸组成、理化性质等）训练回归模型预测酶活。本文主张：通过系统构建高质量数据集 + XGBoost，可在小样本下获得高预测精度，并具备突变体筛选能力。</li>
+<li><strong>本文位置</strong>：属于「序列-功能」监督学习在酶工程中的应用，强调数据质量与模型可解释性（识别关键残基）的结合。</li>
+</ul>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验测定耗时且昂贵</td>
+<td>比活测定需纯化、底物反应、定量分析</td>
+<td>传统生化实验流程长、成本高</td>
+<td>摘要第 2 句</td>
+</tr>
+<tr>
+<td>实验数据稀疏且噪声大</td>
+<td>可用样本仅 178 个，且来源多样</td>
+<td>不同实验室条件、测定方法不一致；数据库记录不统一</td>
+<td>摘要第 3 句</td>
+</tr>
+<tr>
+<td>现有数据难以直接用于建模</td>
+<td>数据质量参差，需人工筛选</td>
+<td>数据库与文献中活性数据缺乏统一标准</td>
+<td>摘要第 3 句「collecting and screening」</td>
+</tr>
+<tr>
+<td>突变体筛选缺乏先验指导</td>
+<td>随机突变实验成本高、成功率低</td>
+<td>缺乏可靠的序列-活性关系模型</td>
+<td>摘要第 6-7 句（实验验证 14 个突变体）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建 178 个样本的高质量淀粉酶比活数据集，用序列特征（具体特征类型未在摘要中详述）训练 XGBoost 回归模型，预测比活；用模型筛选高活性突变体并湿实验验证。</li>
+<li><strong>核心洞察</strong>：在数据稀疏、噪声大的情况下，通过严格的数据筛选（而非增加模型复杂度）即可获得高预测精度（R²=0.9378）；且树模型（XGBoost）能提供特征重要性，从而识别对比活影响大的氨基酸残基。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：对于酶工程中的小样本回归任务，数据清洗与特征工程往往比模型架构更重要；「预测-实验验证」闭环是检验模型实用性的金标准；树模型的可解释性（特征重要性）可直接转化为生物学假设（关键残基）。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：淀粉酶氨基酸序列（经特征编码，具体编码方式未提供）。</li>
+<li><strong>输出</strong>：预测的比活值（U/mg）。</li>
+<li><strong>模块</strong>：
+  1. 数据收集与筛选（酶数据库 + 文献 → 178 个样本）
+  2. 特征工程（序列 → 数值特征，具体未详述）
+  3. 模型训练（XGBoost 回归）
+  4. 突变体筛选（模型预测 → 选出 14 个预测增幅最大的突变体）
+  5. 实验验证（湿实验测定 14 个突变体的实际比活）</li>
+<li><strong>训练</strong>：XGBoost，具体超参数、训练/验证划分未提供。</li>
+<li><strong>工具</strong>：XGBoost 库（推断）。</li>
+<li><strong>反馈回路</strong>：预测 → 实验验证 → 确认模型有效性（未提及模型迭代更新）。</li>
+<li><strong>假设</strong>：序列特征足以编码比活相关信息；178 个样本足以训练泛化模型；实验测定条件可比。</li>
+<li><strong>文字流程</strong>：收集淀粉酶活性数据 → 筛选构建 178 样本数据集 → 提取序列特征 → 训练 XGBoost 回归模型 → 评估（R²=0.9378, RMSE=0.4329）→ 对突变体进行预测 → 选出 14 个预测增幅最高者 → 湿实验验证 → 确认 S359N 等突变体活性提升。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据收集与筛选</td>
+<td>构建高质量训练集</td>
+<td>原始数据稀疏、噪声大，需人工清洗</td>
+<td>输入：数据库/文献记录；输出：178 个样本</td>
+<td>摘要第 3 句</td>
+<td>预期影响：样本减少或噪声增加，模型精度显著下降 [Analysis]</td>
+</tr>
+<tr>
+<td>特征工程</td>
+<td>将序列转为数值特征</td>
+<td>树模型无法直接处理序列</td>
+<td>输入：氨基酸序列；输出：特征向量</td>
+<td>未提供具体方法</td>
+<td>预期影响：特征选择不当将直接降低 R² [Analysis]</td>
+</tr>
+<tr>
+<td>XGBoost 回归</td>
+<td>学习序列-比活映射</td>
+<td>小样本下树模型鲁棒、可解释</td>
+<td>输入：特征矩阵；输出：比活预测值</td>
+<td>R²=0.9378, RMSE=0.4329</td>
+<td>实测影响：模型整体预测性能（摘要第 4 句）</td>
+</tr>
+<tr>
+<td>特征重要性分析</td>
+<td>识别关键残基</td>
+<td>提供生物学可解释性</td>
+<td>输入：训练好的模型；输出：残基重要性排序</td>
+<td>摘要第 5 句</td>
+<td>预期影响：无法指导后续突变设计 [Analysis]</td>
+</tr>
+<tr>
+<td>突变体筛选与实验验证</td>
+<td>检验模型实用性</td>
+<td>证明模型可用于实际酶工程</td>
+<td>输入：14 个预测高活性突变体；输出：实测比活</td>
+<td>S359N: 9573 ± 21.30 U/mg</td>
+<td>实测影响：验证模型筛选能力（摘要第 6-7 句）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<ul>
+<li><strong>R²（决定系数）</strong>：R² = 1 - SS_res / SS_tot，其中 SS_res 为残差平方和，SS_tot 为总平方和。用途：衡量模型解释方差的比例。直觉：越接近 1 越好。来源：摘要第 4 句。</li>
+<li><strong>RMSE（均方根误差）</strong>：RMSE = sqrt( (1/n) Σ(y_i - ŷ_i)² )，其中 y_i 为实测比活，ŷ_i 为预测比活，n 为样本数。用途：衡量预测误差的绝对大小。直觉：与比活单位一致（U/mg）。来源：摘要第 4 句。</li>
+<li>注：XGBoost 内部的目标函数（损失 + 正则化）未在摘要中给出，不展开。</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：178 个淀粉酶样本，来源为酶数据库与文献，经筛选构建。</li>
+<li><strong>规模</strong>：178 个样本（训练/验证划分未提供）。</li>
+<li><strong>指标</strong>：R²=0.9378, RMSE=0.4329。</li>
+<li><strong>基线</strong>：未提供（无对比模型）。</li>
+<li><strong>预算/骨干/仪器</strong>：未提供。</li>
+<li><strong>oracle 输入</strong>：无（监督学习，标签为实验测定的比活值）。</li>
+<li><strong>评测协议</strong>：未提供（交叉验证或独立测试集未知）。</li>
+<li><strong>实验列表</strong>：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型训练与评估</td>
+<td>XGBoost 能准确预测比活</td>
+<td>无基线对比</td>
+<td>R²=0.9378, RMSE=0.4329</td>
+<td>模型在 178 样本上预测精度高</td>
+<td>无法证明优于其他模型；无法证明泛化到更大序列空间</td>
+<td>摘要第 4 句</td>
+</tr>
+<tr>
+<td>突变体筛选</td>
+<td>模型能识别高活性突变体</td>
+<td>14 个预测增幅最高突变体</td>
+<td>S359N 比活 9573 ± 21.30 U/mg</td>
+<td>模型预测与实验一致，能筛选出高活性变体</td>
+<td>未报告阴性对照（预测低活性是否确实低）；未报告 14 个突变体的全部结果</td>
+<td>摘要第 6-7 句</td>
+</tr>
+<tr>
+<td>关键残基识别</td>
+<td>模型能识别影响比活的关键残基</td>
+<td>特征重要性分析</td>
+<td>摘要称「identify amino acid residues with substantial impact」</td>
+<td>模型提供可解释性</td>
+<td>未提供具体残基列表或实验验证这些残基的因果作用</td>
+<td>摘要第 5 句</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限淀粉酶比活预测，序列-活性回归任务，不涉及结构预测、构象采样或分子对接。</li>
+<li><strong>oracle/真值输入</strong>：训练标签为实验测定的比活值，但未说明测定条件（温度、pH、底物等）是否统一，这直接影响标签可比性。</li>
+<li><strong>端到端状态</strong>：模型输入为序列特征，输出为比活预测值，但特征编码细节未提供，无法复现。</li>
+<li><strong>算力成本</strong>：XGBoost 训练成本低，但未提供具体硬件与时间。</li>
+<li><strong>历史数据依赖</strong>：依赖数据库与文献中已有的实验数据，数据质量决定模型上限。</li>
+<li><strong>模型依赖</strong>：仅验证了 XGBoost，未与其他模型（如 SVM、神经网络）对比。</li>
+<li><strong>最难情形</strong>：突变体预测仅验证了 14 个「预测增幅最高」的样本，未测试预测降幅或随机突变，存在选择偏差。</li>
+<li><strong>不确定性</strong>：未报告预测置信区间或误差分布；RMSE=0.4329 的相对大小需结合比活范围判断（未提供）。</li>
+<li><strong>有边界的复述</strong>：在 178 个筛选后的淀粉酶样本上，XGBoost 能高精度拟合序列-比活关系，并在 14 个预测高活性突变体中成功验证了至少一个显著提升的变体（S359N），但该结论不适用于其他酶类、其他特征编码或未经筛选的数据分布。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。
+- <strong>作者提及的相关约束</strong>（非正式局限）：
+  - 数据量小（178 个样本），作者通过「systematically constructed a high-quality dataset」来缓解，但未讨论小样本的过拟合风险。
+  - 实验验证仅覆盖 14 个突变体，未讨论统计功效。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R²=0.9378 在 178 样本上可能过拟合</td>
+<td>未提供交叉验证或独立测试集信息；树模型在小样本上易过拟合</td>
+<td>高 R² 可能不代表泛化能力</td>
+<td>要求作者提供留一法或独立测试集结果；检查训练/验证划分</td>
+<td>摘要第 4 句未提及验证策略</td>
+</tr>
+<tr>
+<td>特征工程细节缺失</td>
+<td>序列特征编码方式未知，无法判断是否泄漏（如使用同源序列信息）</td>
+<td>影响结果可复现性与公平性</td>
+<td>要求提供特征列表与编码代码</td>
+<td>摘要未提供方法细节</td>
+</tr>
+<tr>
+<td>突变体验证存在选择偏差</td>
+<td>只验证了「预测增幅最高」的 14 个，未验证预测降幅或随机突变</td>
+<td>无法证明模型能区分高低活性，只证明能挑出高分样本</td>
+<td>要求补充预测低活性突变体的实验验证</td>
+<td>摘要第 6 句</td>
+</tr>
+<tr>
+<td>比活测定条件未统一</td>
+<td>不同来源数据的测定条件（pH、温度、底物浓度）可能不同，导致标签噪声</td>
+<td>标签噪声会高估或低估模型性能</td>
+<td>要求提供数据集的实验条件元数据</td>
+<td>摘要第 3 句「collecting and screening」</td>
+</tr>
+<tr>
+<td>无基线对比</td>
+<td>未与线性模型、SVM、神经网络或已有酶活预测工具对比</td>
+<td>无法证明 XGBoost 是更优选择</td>
+<td>要求补充基线实验</td>
+<td>摘要未提及对比</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>
+1. <strong>小样本酶活预测的数据清洗流程</strong>：从数据库与文献中筛选高质量样本（178 个）是建模成功的关键前提。可迁移到本课题：构建结构-活性数据集时，应优先保证标签质量与条件一致性，而非追求样本量。
+2. <strong>树模型在序列-功能回归中的适用性</strong>：XGBoost 在小样本、高噪声表格数据上表现稳健，且提供特征重要性。可迁移到本课题：对于结构描述符（如二面角、接触数、溶剂可及性）与活性/稳定性的回归任务，可先尝试树模型作为强基线。
+3. <strong>特征重要性 → 关键残基识别的可解释性路径</strong>：模型输出的特征重要性可直接映射为生物学假设（关键残基）。可迁移到本课题：在结构-活性模型中，可用类似方法识别对功能关键的结构 motif 或残基位点。
+4. <strong>「预测-实验验证」闭环设计</strong>：用模型筛选候选突变体，再湿实验验证，是检验模型实用性的高效策略。可迁移到本课题：在构象采样或对接打分函数优化中，可设计「计算筛选 → 实验/高精度模拟验证」的闭环。
+5. <strong>评价指标选择</strong>：R² 与 RMSE 组合使用，兼顾解释方差与绝对误差。可迁移到本课题：在结构预测或活性预测中，应同时报告相对与绝对误差指标。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：酶活预测的机器学习方法已有先例，如基于序列特征预测酶热稳定性、pH 稳定性等（如 ProTherm 数据库相关建模）。本文的独特之处在于聚焦「比活」且强调数据筛选。</li>
+<li><strong>可组合方法</strong>：本文的序列特征 + XGBoost 框架可与结构特征（如 AlphaFold 预测的结构描述符）结合，用于「序列-结构-活性」联合建模，这是本课题可探索的方向。</li>
+<li><strong>冲突点</strong>：本文未使用任何结构信息，暗示序列特征可能已编码大部分比活信息；这与结构相关计算中「结构决定功能」的假设存在张力，值得在本课题中检验。</li>
+<li><strong>可迁移领域</strong>：数据筛选流程可迁移到 MD 模拟或对接数据的整理；特征重要性分析可迁移到构象采样中关键自由度识别。</li>
+<li><strong>候选方向（未验证）</strong>：将本文的 XGBoost 框架替换为图神经网络，输入 AlphaFold 预测的结构图，可能提升对突变效应的预测精度——此为 [Analysis] 推测，需实验验证。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>
+1. <strong>名称</strong>：结构感知的酶活预测模型（Structure-Aware Amylase Activity Prediction）
+   - <strong>来源局限/观察</strong>：本文仅用序列特征，未利用结构信息；结构决定功能，加入结构描述符可能提升预测精度。
+   - <strong>核心假设</strong>：将 AlphaFold 预测的结构（如残基接触图、溶剂可及性）作为额外特征，可提升比活预测的准确性与泛化性。
+   - <strong>初步方法</strong>：在本文 178 样本数据集上，提取 AlphaFold 结构特征，与序列特征拼接，训练 XGBoost 或轻量 GNN，对比有无结构特征的性能。
+   - <strong>验证方式</strong>：交叉验证 R²/RMSE；对 14 个已验证突变体进行盲测。
+   - <strong>可能的失败模式</strong>：结构特征与序列特征高度冗余，无增量；AlphaFold 对突变体结构预测不准，引入噪声。
+   - <strong>创新状态</strong>：unverified（需文献检索确认是否已有类似工作）。</p>
+<ol start="2">
+<li>
+<p><strong>名称</strong>：突变效应预测的校准不确定性量化
+   - <strong>来源局限/观察</strong>：本文未报告预测置信区间，而酶活预测的误差分布可能非均匀。
+   - <strong>核心假设</strong>：对预测比活进行不确定性量化（如分位数回归或集成方差），可提高突变体筛选的可靠性。
+   - <strong>初步方法</strong>：用 XGBoost 集成或分位数损失，输出预测区间；在 14 个突变体上检验区间覆盖率。
+   - <strong>验证方式</strong>：区间覆盖率与锐度（sharpness）指标。
+   - <strong>可能的失败模式</strong>：小样本下不确定性估计不稳定。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：跨酶家族的活性预测迁移学习
+   - <strong>来源局限/观察</strong>：本文仅针对淀粉酶，样本量小；其他酶家族有更多数据。
+   - <strong>核心假设</strong>：用其他水解酶（如蛋白酶、糖苷酶）的数据预训练，再在淀粉酶上微调，可提升小样本性能。
+   - <strong>初步方法</strong>：收集多酶家族活性数据，训练共享特征提取器，迁移到淀粉酶任务。
+   - <strong>验证方式</strong>：对比直接训练与迁移学习的 R²。
+   - <strong>可能的失败模式</strong>：不同酶家族的活性决定因素差异大，负迁移。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：基于主动学习的酶活数据高效采集
+   - <strong>来源局限/观察</strong>：实验测定比活成本高，178 个样本已属不易；主动学习可减少所需实验次数。
+   - <strong>核心假设</strong>：用模型不确定性指导下一轮实验设计，可在更少样本下达到同等预测精度。
+   - <strong>初步方法</strong>：在现有数据上训练模型，用不确定性采样选择下一批突变体进行实验，迭代更新。
+   - <strong>验证方式</strong>：模拟主动学习曲线（样本数 vs R²）。
+   - <strong>可能的失败模式</strong>：初始模型偏差导致采样偏向错误区域。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：酶活预测与分子动力学模拟的交叉验证
+   - <strong>来源局限/观察</strong>：本文为纯统计模型，未涉及物理模拟；MD 可提供动力学机制解释。
+   - <strong>核心假设</strong>：对模型识别出的关键残基（如 S359N）进行 MD 模拟，可揭示其影响比活的分子机制，并反过来指导特征工程。
+   - <strong>初步方法</strong>：对 S359N 及野生型进行 MD 模拟，比较活性位点构象动态、底物结合自由能。
+   - <strong>验证方式</strong>：MD 结果与实验比活变化趋势是否一致。
+   - <strong>可能的失败模式</strong>：MD 采样不足或力场误差导致结论不可靠。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose AMY-SA-XGBoost, a machine learning model based on XGBoost, to predict amylase specific activity from amino acid sequences. They report construction of a curated dataset of 178 samples, model performance with R2 of 0.9378 and RMSE of 0.4329, identification of impactful residues, and experimental validation of 14 predicted high-activity mutants, with S359N achieving 9573 +/- 21.30 U/mg.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no dataset description, model architecture details, feature encoding, cross-validation strategy, or experimental protocols are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, dataset composition and curation criteria, model hyperparameters, feature importance analysis, experimental methods for mutant construction and activity assays, statistical analysis details, and any supplementary data</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially useful application of machine learning to enzyme engineering, but the evidence provided is insufficient to evaluate the robustness of the model, the quality of the dataset, or the validity of the experimental validation. The reported performance metrics are promising, yet key methodological details are absent, and the small dataset size raises concerns about generalizability and overfitting. The claim that the model can identify impactful residues and predict mutant activity is not substantiated by the abstract alone.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in enzyme engineering, protein engineering, and industrial biotechnology would be interested, as the approach could reduce the cost and time of screening amylase variants for food and pharmaceutical applications. Machine learning practitioners focused on protein function prediction may also find the methodology relevant.</li>
+<li><strong>Major strengths</strong> The problem is practically important, as experimental activity measurement is resource-intensive. The inclusion of experimental validation for 14 predicted mutants is a notable strength, as it provides a direct test of the model's utility. The reported performance metrics are strong, if reproducible.</li>
+<li><strong>Major Concerns</strong> </li>
+<li>R1-M1</li>
+<li>R1-M2</li>
+<li>R1-M3</li>
+<li>R1-M4</li>
+<li><strong>Minor Comments</strong> </li>
+<li>R1-m1</li>
+<li>R1-m2</li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is moderate, as machine learning for enzyme property prediction is an active field, though the specific application to amylase specific activity may be novel. Scientific importance is moderate, given the industrial relevance of amylase, but the impact is limited by the narrow scope and small dataset. Interdisciplinary readership is plausible, spanning synthetic biology, bioinformatics, and biocatalysis. Technical soundness cannot be assessed from the abstract alone, as critical details on data curation, model validation, and experimental methods are missing. Readability for nonspecialists is adequate, but the abstract lacks sufficient context on the machine learning approach and its limitations.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract suggests potential, but the absence of methodological detail and the small dataset size preclude a supportive recommendation without full manuscript review.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Dataset quality and size</li>
+<li><strong>Claim pointer</strong> The authors claim to have constructed a high-quality dataset comprising 178 samples suitable for studying amylase catalytic efficiency.</li>
+<li><strong>Evidence pointer</strong> Abstract, dataset description; location not provided</li>
+<li><strong>Concern</strong> The dataset contains only 178 samples, which is very small for training a machine learning model to predict a continuous enzymatic activity value. The abstract does not describe how the data were collected, screened, or normalized, nor does it specify the range of amylase sequences, organisms, or activity values included. The term "high-quality" is asserted without supporting criteria.</li>
+<li><strong>Why it matters</strong> A small, potentially heterogeneous dataset risks overfitting and limits the generalizability of the model to unseen amylase variants. Without clear curation criteria, the reproducibility and applicability of the model are questionable.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed description of the dataset, including source databases, inclusion and exclusion criteria, sequence diversity metrics, activity value distribution, and any normalization or outlier handling. Demonstrate that the dataset size is sufficient for the model complexity, for example through learning curve analysis or cross-validation performance.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Model validation and performance</li>
+<li><strong>Claim pointer</strong> The XGBoost-based model exhibited strong predictive performance for amylase activity, with an R2 of 0.9378 and an RMSE of 0.4329.</li>
+<li><strong>Evidence pointer</strong> Abstract, performance metrics; location not provided</li>
+<li><strong>Concern</strong> The abstract reports only R2 and RMSE without specifying the validation scheme, such as train-test split, cross-validation, or independent test set. It is unclear whether these metrics reflect performance on held-out data or on the training set. The units of RMSE are not stated, and the range of specific activity values is not given, making the RMSE difficult to interpret.</li>
+<li><strong>Why it matters</strong> Without a clear validation strategy, the reported performance may be optimistically biased. The interpretability of RMSE depends on the activity scale, and the absence of this context undermines the claim of strong predictive performance.</li>
+<li>
+<p><strong>Resolution test</strong> Specify the validation protocol, including the proportion of data used for training and testing, the number of cross-validation folds if used, and the distribution of activity values. Report performance metrics on an independent test set and provide the units and scale of the activity values.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Experimental validation</li>
+<li><strong>Claim pointer</strong> The authors screened 14 amylase mutants with the highest predicted increases in specific activity and experimentally validated each mutant. Experimental results confirm that AMY-SA-XGBoost accurately predicts the specific activity of amylase mutants based on their amino acid sequences, successfully identifying variants with higher activity.</li>
+<li><strong>Evidence pointer</strong> Abstract, experimental validation; location not provided</li>
+<li><strong>Concern</strong> The abstract states that 14 mutants were validated, but it does not provide details on the experimental methods, such as expression system, purification protocol, activity assay conditions, or the number of replicates. Only one mutant, S359N, is mentioned with a specific activity value, and the error is reported as 9573 +/- 21.30 U/mg, but the number of replicates and the statistical analysis are not described. The claim that the model "accurately predicts" is based on a small number of validated mutants, and the abstract does not report how many of the 14 mutants showed increased activity or the correlation between predicted and measured values.</li>
+<li><strong>Why it matters</strong> Experimental validation is the key evidence for the model's practical utility. Without detailed methods and a full reporting of results for all 14 mutants, the claim of accurate prediction is not supported. The selection of only the top 14 predicted mutants may introduce selection bias, and the absence of negative controls or comparison to baseline methods weakens the conclusion.</li>
+<li>
+<p><strong>Resolution test</strong> Provide full experimental details, including expression and assay protocols, replicate numbers, and statistical error analysis. Report the predicted and measured specific activities for all 14 mutants, including any that did not show improvement, and present a correlation or error analysis between predictions and measurements.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Feature and residue importance</li>
+<li><strong>Claim pointer</strong> The AMY-SA-XGBoost can capture specific activity changes in mutated enzymes and identify amino acid residues with substantial impact on specific activity.</li>
+<li><strong>Evidence pointer</strong> Abstract, residue identification; location not provided</li>
+<li><strong>Concern</strong> The abstract claims that the model can identify impactful residues, but no details are given on the feature encoding, the method for assessing residue importance, or the specific residues identified. The claim is presented without supporting evidence, such as a list of residues, a comparison to known functional residues, or experimental validation of residue contributions.</li>
+<li><strong>Why it matters</strong> Identifying impactful residues is a potentially valuable outcome, but the abstract does not demonstrate that the model's importance scores are biologically meaningful. Without validation, this claim remains speculative and could mislead readers about the model's interpretability.</li>
+<li><strong>Resolution test</strong> Describe the feature encoding and the method used to derive residue importance, such as SHAP values or permutation importance. Provide a list of identified residues and validate their impact through mutagenesis experiments or comparison to published functional data.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of model naming</li>
+<li><strong>Affected element</strong> Model name</li>
+<li><strong>Evidence pointer</strong> Abstract, title; location not provided</li>
+<li><strong>Issue</strong> The model name "AMY-SA-XGBoost" is descriptive but the abstract does not explain the acronym or the rationale for the name.</li>
+<li>
+<p><strong>Required correction</strong> Define the acronym in the abstract, for example, "AMY-SA-XGBoost (Amylase Specific Activity XGBoost)".</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Error reporting</li>
+<li><strong>Affected element</strong> Experimental result for S359N</li>
+<li><strong>Evidence pointer</strong> Abstract, experimental validation; location not provided</li>
+<li><strong>Issue</strong> The value "9573 +/- 21.30 U/mg" is reported without specifying the number of replicates or the type of error (standard deviation or standard error).</li>
+<li>
+<p><strong>Required correction</strong> Specify the number of replicates and the error type, for example, "mean +/- SD from three independent measurements".</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Context for performance comparison</li>
+<li><strong>Affected element</strong> Model performance</li>
+<li><strong>Evidence pointer</strong> Abstract, performance metrics; location not provided</li>
+<li><strong>Issue</strong> The abstract does not compare the model's performance to any baseline or alternative method, such as other machine learning models or traditional sequence-based predictors.</li>
+<li><strong>Required correction</strong> Include a brief comparison to a baseline model or a statement on why XGBoost was chosen over other approaches.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the dataset is "high-quality" is unsupported without curation details.</li>
+<li>The claim that the model "can capture specific activity changes in mutated enzymes and identify amino acid residues with substantial impact" is unsupported without feature importance analysis or validation.</li>
+<li>The claim that experimental results "confirm that AMY-SA-XGBoost accurately predicts" is not fully supported, as results for only one of 14 mutants are reported.</li>
+<li>The generalizability of the model to diverse amylase sequences is not assessable from the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

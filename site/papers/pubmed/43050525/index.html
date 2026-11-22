@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenNA: Conditional generation of nucleotide sequences guided by natural language annotations. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">5</span>
+    <div>
+      <h1>GenNA: Conditional generation of nucleotide sequences guided by natural language annotations.</h1>
+      <div class="meta">Shen, Yi; Cao, Guangshuo; Wu, Jianghong; Chen, Dijun; Feng, Cong; Chen, Ming</div>
+      <div class="meta muted">
+        
+        <span class="journal">Science advances</span>
+        · 2026-11-18
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43050525/">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于自然语言注释的核苷酸序列生成模型GenNA，虽非蛋白质结构核心对象，但其多模态序列-语义生成框架可迁移至蛋白质序列与结构设计，对课题有借鉴意义。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Deciphering the mapping between biomolecular sequences and complex biological functions is a central challenge in genomics. While existing generative nucleotide models capture sequence distributions, they lack explicit access to gene-associated biological semantics, limiting semantics-guided design. Here, we present GenNA, a generative nucleotide foundation model guided by natural language annotations. Pretrained on a multimodal nucleotide-text corpus spanning 2221 eukaryotic species ( approximately 416 billion characters), GenNA internalizes relationships between sequence syntax and functional semantics within a unified autoregressive framework. Without explicit rule-based supervision, GenNA yields distinguishable perplexity responses to sequence-annotation mismatches, mutational variants, and species-label perturbations. Furthermore, across diverse generation tasks, GenNA produces statistically plausible nucleotide sequences consistent with target semantics, structural constraints, and species contexts. Overall, GenNA provides a versatile framework for controllable nucleotide generation, establishing a practical route to integrate functional descriptions with sequence design.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">破译生物分子序列与复杂生物功能之间的映射关系是基因组学中的一个核心挑战。尽管现有的生成性核苷酸模型能够捕捉序列分布，但它们缺乏对基因相关生物学语义的显式访问，限制了语义引导的设计。在此，我们提出GenNA，一种由自然语言注释引导的生成性核苷酸基础模型。GenNA在涵盖2221个真核物种（约4160亿字符）的多模态核苷酸-文本语料库上进行预训练，在统一的自回归框架内内化了序列语法与功能语义之间的关系。在没有显式基于规则的监督下，GenNA对序列-注释不匹配、突变变异和物种标签扰动产生了可区分的困惑度响应。此外，在多样化的生成任务中，GenNA生成了与目标语义、结构约束和物种背景一致的统计上合理的核苷酸序列。总体而言，GenNA为可控核苷酸生成提供了一个多功能框架，建立了将功能描述与序列设计相结合的实际途径。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：GenNA: Conditional generation of nucleotide sequences guided by natural language annotations</li>
+<li><strong>作者与单位</strong>：Shen, Yi; Cao, Guangshuo; Wu, Jianghong; Chen, Dijun; Feng, Cong; Chen, Ming（单位未提供，推测为浙江大学等，未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Science Advances</li>
+<li><strong>年份</strong>：2026-11-18</li>
+<li><strong>论文类型</strong>：研究论文（Research Article）</li>
+<li><strong>领域</strong>：核苷酸序列生成、多模态大语言模型、基因组学</li>
+<li><strong>关键词</strong>：nucleotide generation, natural language annotations, multimodal pretraining, autoregressive model, eukaryotic genomes</li>
+<li><strong>DOI/arXiv 号</strong>：10.1126/sciadv.aej1481</li>
+<li><strong>代码</strong>：https://github.com/DrBlackZJU/GenNA；https://zenodo.org/records/21837810</li>
+<li><strong>数据</strong>：https://zenodo.org/records/20374845（生成序列）；预训练数据来自 NCBI RefSeq</li>
+<li><strong>阅读日期</strong>：2026-11-18</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质/核酸结构相关计算研究 × AI 方法」中的核酸序列生成方向，与蛋白质结构预测/设计课题共享「序列-功能映射」的核心问题，其「自然语言注释引导的条件生成」思路可迁移至蛋白质功能注释引导的序列设计。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>GenNA 是一个约 36 亿参数的 decoder-only 核苷酸大语言模型，通过在 2221 个真核物种的约 4160 亿字符多模态语料上预训练，将自然语言功能注释与核苷酸序列联合建模，实现了无需显式规则监督即可对序列-注释错配、突变类型和物种标签扰动产生可区分性困惑度响应，并在短前缀条件下实现优于 Evo2-7B 和 GENERator-v2 的序列恢复性能。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何让核苷酸生成模型显式利用自然语言功能注释作为条件信号，实现语义引导的序列设计？</li>
+<li><strong>为什么重要</strong>：现有核苷酸生成模型（如 Evo、GENERator）主要捕捉序列分布，缺乏对基因功能语义的显式访问，限制了「按功能描述设计序列」这一合成生物学核心需求。</li>
+<li><strong>现有方法不足</strong>：基于结构化标签（如基因名、物种名）的条件生成表达力有限，无法捕捉复杂、上下文相关的功能描述；纯序列模型无法回答「生成一个具有某功能的基因」这类语义级查询。</li>
+<li><strong>精确研究问题</strong>：Can a nucleotide language model pretrained on a unified nucleotide-text corpus internalize sequence-function relationships such that natural language annotations serve as effective conditional signals for controllable sequence generation?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」——基于文中引用的代表性工作及领域公认发展路径）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编码器时代</td>
+<td>DNABERT (5), Nucleotide Transformer (6)</td>
+<td>表征学习、下游预测任务</td>
+<td>不能生成序列</td>
+<td>超越</td>
+</tr>
+<tr>
+<td>长上下文编码</td>
+<td>DNABERT-2 (7), GENA-LM (8), NT-v3 (10)</td>
+<td>更长上下文、跨物种</td>
+<td>仍以理解为主</td>
+<td>超越</td>
+</tr>
+<tr>
+<td>自回归生成</td>
+<td>GenSLMs (11), DNAGPT (12), HyenaDNA (13)</td>
+<td>可生成序列</td>
+<td>条件信号有限</td>
+<td>超越</td>
+</tr>
+<tr>
+<td>基因组规模生成</td>
+<td>megaDNA (14), Evo (15), Evo 2 (16), GENERator (17), ATGC-Gen (18)</td>
+<td>大规模、多物种</td>
+<td>缺乏语义条件</td>
+<td>超越</td>
+</tr>
+<tr>
+<td>多模态核酸-文本</td>
+<td>OmniNA (19)</td>
+<td>联合建模序列与文本</td>
+<td>侧重理解而非生成</td>
+<td>本文直接推进</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：首个以自然语言注释为主要条件信号、面向序列生成的 decoder-only 核苷酸基础模型，填补「语义引导的序列设计」空白。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>条件信号表达力不足</td>
+<td>现有模型仅支持物种名、基因名等结构化标签</td>
+<td>结构化标签无法表达复杂功能描述</td>
+<td>Introduction 节</td>
+</tr>
+<tr>
+<td>语义与序列脱节</td>
+<td>生成序列缺乏功能一致性验证</td>
+<td>预训练目标未显式对齐文本与序列</td>
+<td>Introduction 节</td>
+</tr>
+<tr>
+<td>短前缀下生成困难</td>
+<td>10-50 nt 前缀时恢复率低</td>
+<td>模型过度依赖序列上下文，缺乏语义先验</td>
+<td>Results 图 3B</td>
+</tr>
+<tr>
+<td>分布过度集中</td>
+<td>生成序列多样性不足</td>
+<td>解码策略（温度、top-p）导致典型样本偏好</td>
+<td>Results 图 4E, figs. S7-S8</td>
+</tr>
+<tr>
+<td>缺乏跨模态评估</td>
+<td>生成质量难以从功能角度衡量</td>
+<td>缺少语义一致性指标</td>
+<td>Methods 节（Sentence-BERT 语义评估）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>构建一个约 36 亿参数的 decoder-only Transformer（架构参考 Qwen3），使用自定义跨模态 BPE 词表（6000 tokens），在包含核苷酸序列、自然语言功能注释、XML 风格结构化标签的统一语料上进行因果语言建模预训练。</p>
+<h3>2) 核心洞察</h3>
+<p><strong>将自然语言功能注释视为序列的「软标签」</strong>——通过共享的 token 空间和自回归目标，模型被迫学习序列语法与功能语义之间的统计关联，从而在不引入显式生物规则的情况下内化「什么序列对应什么功能」的映射。</p>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>跨模态预训练（序列+文本）可作为「隐式生物知识蒸馏」的通用框架，无需人工标注规则。</li>
+<li>困惑度（PPL）可作为序列-注释一致性的无监督探针，这一思路可迁移至蛋白质-功能文本对齐。</li>
+<li>短前缀条件下的生成能力是评估「语义先验」强度的有效实验范式。</li>
+</ul>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：多模态 token 序列，包含 [Molecule Type], [Species Name], [Gene Symbol], [Functional Annotation], XML 标签（如 <code>&lt;cds&gt;&lt;/cds&gt;</code>），以及核苷酸序列 token</li>
+<li><strong>输出</strong>：自回归生成的核苷酸序列（及可选的元数据字段）</li>
+<li><strong>模型架构</strong>：decoder-only Transformer，36 层，hidden size 2560，grouped query attention（32 query heads, 8 KV heads），RoPE 位置编码，SwiGLU 激活，RMSNorm 预归一化</li>
+<li><strong>词表</strong>：自定义跨模态 BPE，6000 tokens，在 10,000 条记录上训练</li>
+<li><strong>预训练数据</strong>：NCBI RefSeq 真核生物基因组/转录组注释，2221 物种，约 4160 亿字符，约 2470 万 packed samples</li>
+<li><strong>训练配置</strong>：5× NVIDIA A800 GPU（80GB），400,000 步，batch size 60，学习率 2×10⁻⁴，线性 warmup 5000 步 + 余弦退火至 10%</li>
+<li><strong>动态掩码</strong>：训练后期以 0.5 概率随机移除物种名或基因名，增强对上下文统计模式的依赖</li>
+<li><strong>推理</strong>：温度缩放 + top-p 核采样，默认温度 0.7，top-p 0.8，重复惩罚 1.3，no-repeat n-gram 5</li>
+<li><strong>文字流程</strong>：构建多模态语料 → 训练 BPE 词表 → 预训练（CLM）→ 下游评估（PPL 分析、序列恢复、条件生成）</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨模态 BPE 词表</td>
+<td>统一编码序列、文本、标签</td>
+<td>单一 token 空间实现跨模态建模</td>
+<td>输入：原始字符；输出：6000 token 词表</td>
+<td>Methods 节；fig. S2, table S3</td>
+<td>无法联合建模多模态；需分离词表，增加复杂度</td>
+</tr>
+<tr>
+<td>多模态语料构建</td>
+<td>从 RefSeq 提取序列+注释配对</td>
+<td>提供序列-语义联合分布的训练信号</td>
+<td>输入：GenBank 记录；输出：统一格式样本</td>
+<td>Methods 节；table S1-S2</td>
+<td>缺乏语义监督信号，退化为纯序列模型</td>
+</tr>
+<tr>
+<td>Decoder-only Transformer</td>
+<td>自回归序列生成</td>
+<td>直接支持条件生成</td>
+<td>输入：token 序列；输出：下一个 token 分布</td>
+<td>Methods 节；Fig. 1A</td>
+<td>无法生成；需改为编码器-解码器，增加训练成本</td>
+</tr>
+<tr>
+<td>动态掩码策略</td>
+<td>随机移除物种/基因名</td>
+<td>防止模型过度依赖显式标识符</td>
+<td>输入：完整样本；输出：部分掩码样本</td>
+<td>Methods 节</td>
+<td>模型可能仅记忆物种-序列关联，泛化性下降</td>
+</tr>
+<tr>
+<td>PPL 评估框架</td>
+<td>量化序列-注释一致性</td>
+<td>无需监督标签即可检测错配</td>
+<td>输入：序列+注释对；输出：PPL 值</td>
+<td>Results 图 2A-B；fig. S3</td>
+<td>无法评估语义一致性</td>
+</tr>
+<tr>
+<td>序列恢复基准</td>
+<td>衡量条件生成能力</td>
+<td>量化注释对生成的贡献</td>
+<td>输入：前缀+注释；输出：恢复序列</td>
+<td>Results 图 3A-D</td>
+<td>无法评估生成质量</td>
+</tr>
+<tr>
+<td>语义一致性分析</td>
+<td>用 Sentence-BERT 评估生成注释-序列匹配</td>
+<td>验证生成结果的功能合理性</td>
+<td>输入：生成序列+注释；输出：余弦相似度</td>
+<td>Results 图 4B-C</td>
+<td>生成结果缺乏功能验证</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1. 因果语言建模目标（公式 1）</strong>
+$$L_{CLM} = -\sum_{t=1}^{T} \log P(x_t \mid x_{&lt;t})$$
+- $x_t$：第 t 个 token
+- $x_{&lt;t}$：前 t-1 个 token
+- $P(x_t \mid x_{&lt;t})$：模型对下一个 token 的条件概率</p>
+<p><strong>2. 困惑度定义（公式 2-4）</strong>
+$$PPL(X) = \exp\left(-\frac{1}{T-1}\sum_{t=2}^{T}\log P(x_t \mid x_{&lt;t})\right) = \exp(L_{CE}(X))$$
+- $X$：输入 token 序列
+- $T$：序列长度
+- $L_{CE}(X)$：平均交叉熵损失</p>
+<p><strong>3. 突变扰动度量（公式 5）</strong>
+$$\Delta PPL = PPL(S_{mut}) - PPL(S_{wt})$$
+- $S_{mut}$：突变序列
+- $S_{wt}$：野生型序列
+- 正值表示模型认为突变序列偏离自然分布</p>
+<p><strong>4. 物种标签扰动度量（公式 6）</strong>
+$$\Delta PPL_{i \to j} = PPL(X_i \mid C_j) - PPL(X_i \mid C_i)$$
+- $X_i$：物种 i 的目标序列
+- $C_i, C_j$：正确/替换的物种标签条件</p>
+<p><strong>5. 比对一致性（公式 7）</strong>
+$$\text{Alignment identity} = \frac{N_{match}}{N_{match} + N_{mismatch} + N_{gap}}$$
+- $N_{match}$：匹配碱基对数
+- $N_{mismatch}$：错配碱基对数
+- $N_{gap}$：含 gap 的比对位置数</p>
+<p><strong>6. 系统发育广度评分（公式 8-9）</strong>
+$$b_j = 1 - \frac{d[LCA(H, t_j)]}{d(H)}$$
+$$C = \frac{1}{n}\sum_{j=1}^{n} b_j$$
+- $H$：智人
+- $t_j$：第 j 个非人直系同源物种
+- $LCA(H, t_j)$：最低共同祖先
+- $d(\cdot)$：沿 NCBI 谱系的分类深度</p>
+<h2>10 实验设计与证据链</h2>
+<h3>数据集与规模</h3>
+<ul>
+<li><strong>预训练</strong>：NCBI RefSeq 真核生物，2221 物种，约 4160 亿字符，约 2470 万 packed samples</li>
+<li><strong>PPL 错配分析</strong>：9 个真实基因序列（held-out）</li>
+<li><strong>突变分析</strong>：100 个蛋白质编码基因</li>
+<li><strong>序列恢复基准</strong>：2000 个人类 mRNA + 1000 个人类基因组 DNA（非 RefSeq）</li>
+<li><strong>物种生成</strong>：6 个模式物种，每物种 2000 条序列</li>
+<li><strong>tRNA 生成</strong>：61 个反密码子类别，每类 500 条，共 30,500 条</li>
+<li><strong>rRNA 生成</strong>：4 类（5S, 5.8S, 18S, 28S），每类 1000 条</li>
+<li><strong>组蛋白生成</strong>：5 类（H1, H2A, H2B, H3, H4），4 种采样参数组合，每类每组合 1000 条</li>
+</ul>
+<h3>评测协议</h3>
+<ul>
+<li><strong>PPL 计算</strong>：公式 (2)，对整个输入序列（含注释+序列）计算</li>
+<li><strong>序列恢复</strong>：20 次独立采样取平均，全局比对计算 identity</li>
+<li><strong>tRNA 评估</strong>：tRNAscan-SE 2.0，默认真核设置，Cove score</li>
+<li><strong>rRNA 评估</strong>：cmsearch（Infernal）对 Rfam 协方差模型</li>
+<li><strong>组蛋白评估</strong>：翻译后蛋白的 MW、pI、氨基酸组成与自然参考集比较</li>
+<li><strong>语义一致性</strong>：Sentence-BERT (all-MiniLM-L6-v2) 计算生成注释与 BLASTP 命中注释的余弦相似度</li>
+</ul>
+<h3>实验表格</h3>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列-注释错配 PPL</td>
+<td>模型对注释敏感</td>
+<td>9 序列 × 9 注释，全排列</td>
+<td>匹配组中位 PPL 6.68 vs 错配 331.24；61.37 倍差异；P=2.76×10⁻⁶</td>
+<td>模型内化了序列-功能关联</td>
+<td>不能证明因果理解</td>
+<td>Results 图 2A-B</td>
+</tr>
+<tr>
+<td>基因家族交换</td>
+<td>模型捕获家族级功能相似性</td>
+<td>15 基因 × 4 家族</td>
+<td>ΔPPL 呈结构化模式</td>
+<td>家族内交换扰动小于家族间</td>
+<td>不能证明系统发育感知</td>
+<td>fig. S3</td>
+</tr>
+<tr>
+<td>突变类型分层</td>
+<td>模型区分突变严重性</td>
+<td>100 基因，同义/错义/无义/移码</td>
+<td>移码 ΔPPL 中位 5.411 &gt; 无义 1.732 &gt; 终止丢失 1.558 &gt; 错义 0.291 &gt; 同义 0.076</td>
+<td>模型编码了遗传密码简并性</td>
+<td>不能预测真实表型效应</td>
+<td>Results 图 2E-F</td>
+</tr>
+<tr>
+<td>序列恢复（10 nt）</td>
+<td>注释提升短前缀生成</td>
+<td>GenNA 全注释 vs 仅基因名 vs 无注释 vs Evo2/GENERATOR</td>
+<td>GenNA 全注释 RNA 0.465，DNA 0.455，均最高</td>
+<td>注释在极短前缀下提供关键先验</td>
+<td>不适用于长前缀</td>
+<td>Results 图 3B</td>
+</tr>
+<tr>
+<td>序列恢复（50 nt）</td>
+<td>注释贡献持续</td>
+<td>同上</td>
+<td>GenNA RNA 0.487，DNA 0.469，最高</td>
+<td>注释优势在中短前缀保持</td>
+<td>200 nt 时优势减弱</td>
+<td>Results 图 3B</td>
+</tr>
+<tr>
+<td>物种生成</td>
+<td>模型捕获物种特异组成</td>
+<td>6 物种，GC 含量、密码子偏好</td>
+<td>生成序列反映物种间 GC 差异</td>
+<td>模型学习物种相关统计特征</td>
+<td>不能保证功能有效性</td>
+<td>Results 图 4D-G</td>
+</tr>
+<tr>
+<td>tRNA 生成</td>
+<td>结构约束内化</td>
+<td>61 反密码子，tRNAscan-SE</td>
+<td>高 Cove score，反密码子一致</td>
+<td>模型学习 tRNA 二级结构约束</td>
+<td>未做湿实验验证</td>
+<td>Results 图 5A-C</td>
+</tr>
+<tr>
+<td>rRNA 生成</td>
+<td>长链结构兼容</td>
+<td>4 类 rRNA，Rfam CM</td>
+<td>位点分数接近自然参考</td>
+<td>模型可生成结构兼容的 rRNA</td>
+<td>未验证体内功能</td>
+<td>Results 图 5D</td>
+</tr>
+<tr>
+<td>组蛋白生成</td>
+<td>蛋白理化性质保持</td>
+<td>5 类组蛋白，MW/pI/氨基酸组成</td>
+<td>分布与自然参考重叠</td>
+<td>模型捕获蛋白编码约束</td>
+<td>未验证翻译后修饰</td>
+<td>Results 图 5E-H</td>
+</tr>
+<tr>
+<td>语义一致性</td>
+<td>生成注释-序列匹配</td>
+<td>Sentence-BERT 余弦相似度</td>
+<td>生成注释与 BLASTP 命中注释语义一致</td>
+<td>模型生成「合理」的功能描述</td>
+<td>非功能验证</td>
+<td>Results 图 4B-C</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文评估限于计算指标（PPL、比对 identity、协方差模型分数、理化性质分布），未包含任何湿实验功能验证。所有「功能一致性」结论均为统计/结构层面的间接证据。</li>
+<li><strong>oracle/真值输入</strong>：预训练语料来自 RefSeq 注释，注释质量依赖 NCBI 数据库；序列恢复基准使用非 RefSeq 人类记录，但 Evo2 训练数据可能包含类似序列，存在数据泄漏风险（作者承认）。</li>
+<li><strong>端到端状态</strong>：模型可端到端生成序列，但「注释→序列」的映射质量未通过实验验证；「序列→注释」的生成（即理解方向）未做系统评估。</li>
+<li><strong>算力成本</strong>：5×A800 训练 3 个月，约 400,000 步，总计算量未给出 FLOPs，但属于中等规模（36 亿参数）。</li>
+<li><strong>历史数据依赖</strong>：预训练数据截至 RefSeq 当前版本，未说明时间截点；跨物种泛化依赖 2221 物种的覆盖度。</li>
+<li><strong>最难情形</strong>：短前缀（10 nt）下 DNA 序列恢复（0.455）仍低于 RNA（0.465），且所有模型在 200 nt 前缀时差异缩小，说明注释优势主要在信息匮乏时体现。</li>
+<li><strong>群体/领域边界</strong>：仅覆盖真核生物，未涉及原核/病毒；tRNA/rRNA 评估限于已有 Rfam 模型覆盖的类别。</li>
+<li><strong>有边界的复述</strong>：GenNA 在计算指标上展示了「注释条件化」的有效性，即模型能利用自然语言功能描述来约束序列生成，且这种约束在短前缀下显著提升序列恢复率。但所有结论均限于计算层面，功能有效性需湿实验验证。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺乏湿实验验证</td>
+<td>所有评估基于计算指标</td>
+<td>需要实验验证生成序列的功能</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>分布集中（sharpening）</td>
+<td>生成序列多样性低于自然分布</td>
+<td>改进解码策略、校准采样</td>
+<td>Discussion 节；figs. S7-S8</td>
+</tr>
+<tr>
+<td>数据泄漏风险</td>
+<td>Evo2 训练数据可能含基准序列</td>
+<td>构建更严格的非重叠基准</td>
+<td>Methods 节（基准构建部分）</td>
+</tr>
+<tr>
+<td>词表大小限制</td>
+<td>6000 token 可能损失单核苷酸分辨率</td>
+<td>探索分层 tokenization</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>上下文长度限制</td>
+<td>4096 token 约 20k 字符，不足以覆盖完整基因组</td>
+<td>扩展上下文窗口</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>未探索 scaling laws</td>
+<td>未系统研究模型规模与性能关系</td>
+<td>更大规模实验</td>
+<td>Discussion 节</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PPL 错配实验样本量小（9 序列）</td>
+<td>可能过度拟合特定基因家族</td>
+<td>核心 claim 的统计效力存疑</td>
+<td>扩大至数百序列，分层采样</td>
+<td>Results 图 2A-B</td>
+</tr>
+<tr>
+<td>序列恢复基准中 Evo2 可能见过基准数据</td>
+<td>比较不公平，GenNA 优势可能被夸大</td>
+<td>直接影响「优于 Evo2」结论</td>
+<td>用严格时间截断的基准重测</td>
+<td>Methods 节（作者自认）</td>
+</tr>
+<tr>
+<td>突变 ΔPPL 分层可能反映序列先验而非功能</td>
+<td>高 ΔPPL 可能仅因序列偏离训练分布，与功能无关</td>
+<td>「编码遗传密码简并性」claim 需更直接证据</td>
+<td>对照实验：同义突变在非编码区是否也有 ΔPPL</td>
+<td>Results 图 2E-F</td>
+</tr>
+<tr>
+<td>语义一致性用 Sentence-BERT 是间接度量</td>
+<td>嵌入相似 ≠ 功能相似</td>
+<td>「生成合理注释」结论较弱</td>
+<td>人工评估或功能预测器交叉验证</td>
+<td>Results 图 4B-C</td>
+</tr>
+<tr>
+<td>物种生成仅统计特征匹配</td>
+<td>GC 含量匹配 ≠ 物种特异功能</td>
+<td>「物种感知」结论有限</td>
+<td>比较同源基因的保守基序</td>
+<td>Results 图 4D-G</td>
+</tr>
+<tr>
+<td>tRNA 高 Cove score 可能因训练数据偏差</td>
+<td>模型可能记忆 RefSeq 中 tRNA 模式</td>
+<td>「结构约束内化」需更严格测试</td>
+<td>与未见于训练的 tRNA 家族测试</td>
+<td>Results 图 5A-C</td>
+</tr>
+<tr>
+<td>未报告生成序列的多样性指标</td>
+<td>高 identity 可能来自低多样性</td>
+<td>「生成能力」需同时评估多样性</td>
+<td>计算生成集内部 pairwise distance</td>
+<td>Results 图 3</td>
+</tr>
+<tr>
+<td>无消融实验量化各模态贡献</td>
+<td>无法区分序列 vs 注释 vs 标签的贡献</td>
+<td>「注释驱动」claim 需消融支持</td>
+<td>分别移除各模态重新训练</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li>
+<p><strong>跨模态 BPE 词表设计</strong>：将核苷酸序列、自然语言、结构化标签统一到单一 token 空间，是实现「序列-语义」联合建模的关键工程决策。可迁移至蛋白质序列+功能文本（如 Gene Ontology 注释）的联合建模。</p>
+</li>
+<li>
+<p><strong>PPL 作为无监督一致性探针</strong>：利用困惑度差异检测序列-注释错配、突变严重性、物种标签扰动，无需任何监督标签。可迁移至蛋白质突变效应预测（如 AlphaFold 结构域 + 文本注释的错配检测）。</p>
+</li>
+<li>
+<p><strong>动态掩码策略</strong>：训练后期随机移除显式标识符（物种名/基因名），强制模型学习更泛化的上下文统计模式。可迁移至蛋白质设计中的「去偏」训练，防止模型过度依赖特定标签。</p>
+</li>
+<li>
+<p><strong>短前缀恢复基准</strong>：通过提供极短序列前缀（10 nt）评估模型利用语义先验的能力，是衡量「条件生成质量」的灵敏实验范式。可迁移至蛋白质设计中的「功能基序引导生成」评估。</p>
+</li>
+<li>
+<p><strong>分布集中问题的解码策略敏感性</strong>：温度与 top-p 参数显著影响生成分布与自然分布的匹配度，提示在蛋白质设计生成任务中需系统调参而非默认设置。</p>
+</li>
+<li>
+<p><strong>跨物种泛化的涌现性质</strong>：仅用浅层物种标签预训练，模型自发形成与系统发育相关的表征结构（ΔPPL 矩阵聚类），提示蛋白质语言模型可能同样涌现进化相关表征。</p>
+</li>
+<li>
+<p><strong>多模态预训练作为隐式知识蒸馏</strong>：无需显式生物规则，仅通过文本-序列共现即可内化功能约束。可迁移至蛋白质-配体、蛋白质-功能注释等跨模态建模。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>Evo / Evo2 (16)</strong>：GenNA 与 Evo2 同属 decoder-only 核苷酸生成模型，但 GenNA 引入文本模态；Evo2 的 StripedHyena 架构与 GenNA 的 Transformer 架构对比可参考。</li>
+<li><strong>GENERator-v2 (17, 33)</strong>：使用 Factorized Nucleotide Supervision 改进核苷酸重建，GenNA 在短前缀下超越之，说明语义先验的补充价值。</li>
+<li><strong>OmniNA (19)</strong>：联合建模核苷酸与文本，但侧重理解；GenNA 侧重生成，两者互补。</li>
+<li><strong>DNABERT 系列 (5, 7)</strong>：编码器模型的表征可迁移至 GenNA 的评估任务（如突变效应预测）。</li>
+<li><strong>蛋白质语言模型（ESM, ProGen）</strong>：GenNA 的「文本引导生成」思路与 ProGen 的「属性标签条件生成」类似，但自然语言比离散标签表达力更强。</li>
+<li><strong>AlphaFold 相关</strong>：GenNA 的 PPL 突变分析可类比 AlphaFold 的 pLDDT 突变效应预测，但基于序列似然而非结构。</li>
+<li><strong>候选方向</strong>：将 GenNA 的跨模态框架迁移至蛋白质序列+功能文本（如 UniProt 注释）的联合建模，或蛋白质-核酸复合物的多模态生成。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：ProtGenNA——蛋白质序列的自然语言引导生成
+   - <strong>来源局限/观察</strong>：GenNA 证明核苷酸-文本跨模态预训练有效，但蛋白质结构/功能更复杂，需验证该框架是否可迁移。
+   - <strong>核心假设</strong>：在蛋白质序列+UniProt 功能注释上预训练 decoder-only 模型，可实现「按功能描述设计蛋白质序列」。
+   - <strong>初步方法</strong>：构建蛋白质序列+文本注释语料，训练跨模态 BPE 词表，decoder-only Transformer 预训练，评估序列恢复、突变敏感性、功能一致性。
+   - <strong>验证方式</strong>：与 ProGen、ESM 生成对比；用 AlphaFold 预测生成序列的结构；湿实验验证（如适用）。
+   - <strong>可能的失败模式</strong>：蛋白质序列空间更稀疏，文本-序列对齐更难；功能注释噪声大。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：PPL-guided mutation prioritization for protein engineering
+   - <strong>来源局限/观察</strong>：GenNA 用 ΔPPL 区分突变类型，但未与结构信息结合。
+   - <strong>核心假设</strong>：将蛋白质语言模型的 ΔPPL 与 AlphaFold 的 pLDDT/PAE 结合，可更准确预测突变功能影响。
+   - <strong>初步方法</strong>：对蛋白质突变体计算 ΔPPL 和结构稳定性变化，训练融合模型预测功能评分。
+   - <strong>验证方式</strong>：在 DeepMut 等突变数据库上评估 AUC。
+   - <strong>可能的失败模式</strong>：ΔPPL 与功能相关性弱；结构预测误差传播。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Cross-modal consistency as zero-shot functional assay
+   - <strong>来源局限/观察</strong>：GenNA 的 PPL 错配检测本质上是「序列-注释一致性」的零样本度量。
+   - <strong>核心假设</strong>：序列-注释一致性分数可替代部分湿实验功能筛选。
+   - <strong>初步方法</strong>：对候选序列生成注释，计算与目标注释的一致性分数，排序筛选。
+   - <strong>验证方式</strong>：在已知功能数据集上比较排序与实验结果的秩相关。
+   - <strong>可能的失败模式</strong>：一致性 ≠ 功能；注释表达模糊。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Phylogeny-aware conditional generation with dynamic masking
+   - <strong>来源局限/观察</strong>：GenNA 的动态掩码策略增强泛化，但未与系统发育信息结合。
+   - <strong>核心假设</strong>：在掩码时优先保留保守位点，可提升跨物种生成的功能保守性。
+   - <strong>初步方法</strong>：利用多序列比对计算位点保守性，指导掩码概率。
+   - <strong>验证方式</strong>：生成序列的保守位点恢复率、系统发育一致性。
+   - <strong>可能的失败模式</strong>：保守位点掩码不足导致过拟合；计算开销增加。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Structure-aware nucleotide generation via text-guided constraints
+   - <strong>来源局限/观察</strong>：GenNA 仅用序列+文本，未利用 RNA 二级结构信息。
+   - <strong>核心假设</strong>：在文本注释中嵌入结构约束（如「形成茎环结构」），可引导生成具有特定结构的 RNA。
+   - <strong>初步方法</strong>：扩展注释格式，加入结构描述；用 RNAfold 验证生成序列的结构。
+   - <strong>验证方式</strong>：结构预测准确率、与 Rfam 协方差模型匹配度。
+   - <strong>可能的失败模式</strong>：文本无法精确表达结构约束；结构-序列映射模糊。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, results, discussion, materials and methods, supplementary materials description)</li>
+<li><strong>Assessment boundary</strong> Scientific claims, methodological soundness, evidence quality, and presentation as presented in the provided manuscript text. No external data, figures, or supplementary materials were available for inspection.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present GenNA, a 3.6-billion-parameter autoregressive decoder-only transformer model pretrained on a multimodal nucleotide-text corpus spanning 2221 eukaryotic species (~416 billion characters). The model is claimed to: (1) internalize relationships between nucleotide sequence syntax and functional semantics via natural language annotations; (2) exhibit sensitivity to sequence-annotation mismatches, mutation types, and species-label perturbations without explicit supervision; (3) generate statistically plausible nucleotide sequences consistent with target semantics, structural constraints, and species contexts; and (4) outperform or match existing models (Evo2-7B, GENERator-v2, HyenaDNA) in sequence recovery under short nucleotide prefixes.</li>
+<li><strong>Visible evidence base</strong> Main text only. Figures and tables are referenced but not provided. Supplementary materials (figs. S1–S10, tables S1–S4, data S1) are referenced but not provided.</li>
+<li><strong>Missing materials affecting confidence</strong> All figures, tables, and supplementary materials. Statistical details (exact distributions, confidence intervals, full test results) are only partially reported in text. Baseline model configurations and hyperparameters for comparison experiments are not fully specified. The held-out evaluation pool composition and selection criteria are not described in sufficient detail.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> The manuscript presents a technically ambitious and potentially valuable contribution to the field of nucleotide foundation models. The core idea of conditioning nucleotide sequence generation on natural language annotations is timely and addresses a genuine gap in current approaches. The scale of pretraining data (2221 species, ~416 billion characters) is substantial, and the reported results suggest the model has learned meaningful cross-modal associations. However, the evidence as presented in the text alone is insufficient to fully evaluate the strength of the claims. Key quantitative results are reported as point estimates without measures of variance or statistical significance in several cases. The absence of figures and supplementary materials prevents verification of the qualitative claims about attention patterns, sequence logos, and distributional comparisons. The sequence recovery benchmark, while cleverly designed, relies on alignment identity as the sole metric, which may not capture functional validity. The manuscript would benefit from clearer articulation of the novelty relative to existing multimodal genomic models, and from more rigorous statistical reporting throughout.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians working on foundation models for genomics will find this work directly relevant. Researchers in synthetic biology and genetic engineering may be interested in the controllable generation capabilities. The cross-modal approach (nucleotide-text) may also appeal to the broader machine learning community working on multimodal learning for scientific domains. The demonstrated sensitivity to mutation types and species labels could be of interest to those studying sequence-function relationships and evolutionary genomics.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong>
+  1. The core concept of using natural language annotations as the primary conditioning signal for nucleotide generation is novel and addresses a real limitation of existing models that rely on structured labels or sequence context alone.
+  2. The scale and diversity of the pretraining corpus (2221 eukaryotic species) is a significant asset, potentially enabling broad cross-species generalization.
+  3. The multi-faceted evaluation strategy (mismatch detection, mutation sensitivity, species perturbation, sequence recovery, and generation tasks) is comprehensive and thoughtful.
+  4. The authors are appropriately cautious in interpreting ΔPPL as a proxy rather than a direct measure of functional effect, and they acknowledge the limitation of computational validation.
+  5. The release of model weights, training code, and inference code is commendable and will facilitate reproducibility and community adoption.</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "GenNA yields distinguishable perplexity responses to sequence-annotation mismatches, mutational variants, and species-label perturbations" (Abstract; Results section "GenNA internalizes sequence-function relationships" and "Zero-shot prediction of mutation effects")</li>
+<li><strong>Evidence pointer</strong> Figures 2A–2J; location not provided for exact statistical values</li>
+<li><strong>Concern</strong> The text reports point estimates (e.g., median PPL increase from 6.68 to 331.24 for mismatches; median ΔPPL values for different mutation classes) but does not report measures of dispersion, confidence intervals, or effect sizes across the full distribution of test samples. The permutation test p-values are reported for two analyses, but the number of permutations, the test statistic distribution, and the stability of the p-value estimates are not described. For the mutation analysis, only median values are given; the spread of ΔPPL across genes and positions is not characterized. Without these details, it is difficult to assess whether the reported differences are robust and meaningful or driven by outliers.</li>
+<li><strong>Why it matters</strong> The central claim of the paper is that GenNA has internalized sequence-function relationships. This claim rests on the statistical separation between matched and mismatched conditions. If the separation is only present in the median but with substantial overlap in the distributions, the practical utility of the model for distinguishing functional from non-functional sequences would be limited. The current reporting does not allow this assessment.</li>
+<li>
+<p><strong>Resolution test</strong> Provide full distributions (e.g., box plots or violin plots) of PPL and ΔPPL values for all conditions, with sample sizes, confidence intervals, and effect sizes. Report the permutation test procedure in detail, including the number of permutations and the null distribution. For the mutation analysis, report the proportion of genes for which the expected ordering of ΔPPL across mutation classes is observed, not just the median.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological clarity</li>
+<li><strong>Claim pointer</strong> "GenNA with natural language annotation guidance achieved higher alignment identities than Evo2-7B and GENERator-v2 when provided with short nucleotide prefixes [10 or 50 nucleotides]" (Results section "Annotation supports sequence recovery under limited context")</li>
+<li><strong>Evidence pointer</strong> Figure 3B; location not provided</li>
+<li><strong>Concern</strong> The sequence recovery benchmark is described at a high level, but critical methodological details are missing. The text states that 2000 human mRNA and 1000 genomic DNA sequences were used, but does not specify: (a) how these sequences were selected to avoid redundancy with the pretraining corpus, (b) whether the same sequences were used for all models, (c) the exact prompting format for baseline models (which do not support natural language annotations), (d) the number of samples generated per sequence and how variance across samples was handled, (e) the alignment parameters and whether they were optimized per model, and (f) whether any post-processing or filtering was applied to generated sequences before alignment. The claim of superiority at 10-nt and 50-nt prefixes is based on mean alignment identity, but the text does not report whether these differences are statistically significant across the set of test sequences.</li>
+<li><strong>Why it matters</strong> The benchmark is the primary quantitative evidence for the practical utility of natural language guidance. If the comparison is not carefully controlled, the reported advantage could be due to differences in prompting, decoding, or evaluation procedures rather than the model's intrinsic capability. The absence of statistical testing makes it impossible to determine whether the reported differences are reliable.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed description of the benchmark construction, including redundancy filtering, sequence selection criteria, and the exact prompts used for each model. Report the full distribution of alignment identities (not just means) for each model and condition, with appropriate statistical tests (e.g., paired tests across sequences). Describe how sampling stochasticity was handled (e.g., number of samples per sequence, aggregation method).</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> External validation</li>
+<li><strong>Claim pointer</strong> "GenNA produces statistically plausible nucleotide sequences consistent with target semantics, structural constraints, and species contexts" (Abstract; Results sections "Unconditional generation" and "Controllable generation")</li>
+<li><strong>Evidence pointer</strong> Figures 4A–4G, 5A–5H; location not provided</li>
+<li><strong>Concern</strong> The generation tasks are evaluated using computational metrics (tRNAscan-SE scores, Rfam covariance model bit scores, physicochemical property distributions, ProGen2 PPL). While these are appropriate first-pass filters, they do not demonstrate that the generated sequences are functionally active in any biological sense. The manuscript does not report any experimental validation (e.g., in vitro or in vivo assays) of generated sequences. The authors acknowledge this limitation in the Discussion, but the claims in the Abstract and Results are stated more strongly than the evidence supports.</li>
+<li><strong>Why it matters</strong> For a paper whose central contribution is a generative model, the ultimate test is whether generated sequences can perform the intended biological functions. Computational plausibility is necessary but not sufficient. The current evidence cannot distinguish between a model that generates genuinely functional sequences and one that generates sequences that merely resemble natural sequences in statistical properties.</li>
+<li>
+<p><strong>Resolution test</strong> Either temper the claims in the Abstract and Results to explicitly state that functional activity has not been experimentally verified, or include at least a small-scale experimental validation (e.g., expression assays, binding assays) for a subset of generated sequences. If experimental validation is not feasible, clearly frame the results as computational predictions requiring further validation.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Comparative analysis</li>
+<li><strong>Claim pointer</strong> "GenNA provides a versatile framework for controllable nucleotide generation, establishing a practical route to integrate functional descriptions with sequence design" (Abstract; Discussion)</li>
+<li><strong>Evidence pointer</strong> Results section "Annotation supports sequence recovery under limited context"; location not provided</li>
+<li><strong>Concern</strong> The comparison with existing models is limited to three baselines (GENERator-v2, Evo2-7B, HyenaDNA) in a single task (sequence recovery). The manuscript does not compare against other multimodal or annotation-conditioned genomic models (e.g., Nucleotide Transformer, DNAGPT, or any model that supports text conditioning). The choice of baselines is not justified, and the comparison is restricted to a narrow task. The claim of "versatility" is not supported by systematic comparison across tasks.</li>
+<li><strong>Why it matters</strong> The field of genomic foundation models is rapidly evolving, and several models claim similar capabilities. Without a broader comparative analysis, it is difficult to position GenNA's contribution relative to existing work. The "versatility" claim requires demonstration across multiple tasks and against multiple relevant baselines.</li>
+<li>
+<p><strong>Resolution test</strong> Expand the comparative analysis to include at least one additional multimodal or text-conditioned model, and evaluate all models on a broader set of tasks (e.g., promoter prediction, splice site prediction, variant effect prediction). Justify the choice of baselines and report the computational cost of each model.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract, first sentence</li>
+<li><strong>Issue</strong> The phrase "Deciphering the mapping between biomolecular sequences and complex biological functions is a central challenge in genomics" is generic and could apply to any paper in this field. The abstract would benefit from a more specific statement of the problem that GenNA addresses.</li>
+<li>
+<p><strong>Required correction</strong> Rephrase the opening to more specifically frame the gap in existing nucleotide foundation models (e.g., "Existing nucleotide foundation models lack explicit access to functional annotations, limiting their utility for semantics-guided sequence design").</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Results section "GenNA internalizes sequence-function relationships"</li>
+<li><strong>Evidence pointer</strong> Figure 2A; location not provided</li>
+<li><strong>Concern</strong> The text reports a permutation test p-value of 2.76×10⁻⁶ for the mismatch analysis, but the number of permutations is not stated. For a permutation test with 9 sequences, the minimum achievable p-value is 1/9! ≈ 2.76×10⁻⁶, which suggests that the reported p-value is the minimum possible for this sample size. This should be stated explicitly.</li>
+<li>
+<p><strong>Required correction</strong> State the number of permutations used and clarify that the reported p-value is the minimum achievable given the sample size.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Materials and Methods, "Pretraining corpus construction"</li>
+<li><strong>Evidence pointer</strong> Materials and Methods section; location not provided</li>
+<li><strong>Concern</strong> The description of the pretraining corpus construction states that "all available GenBank-formatted genomic DNA and RNA annotation files for eukaryotic species" were collected, but does not specify the exact date of data collection, the version of the RefSeq database used, or the criteria for including or excluding records beyond the general description.</li>
+<li>
+<p><strong>Required correction</strong> Specify the data collection date, database version, and any additional filtering criteria applied during corpus construction.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Results section "Controllable generation of nucleotide sequences"</li>
+<li><strong>Evidence pointer</strong> Figure 5F; location not provided</li>
+<li><strong>Concern</strong> The use of ProGen2 PPL as an evaluation metric for generated histone-coding sequences is mentioned, but the rationale for choosing ProGen2 specifically (rather than another external model) is not explained.</li>
+<li>
+<p><strong>Required correction</strong> Briefly justify the choice of ProGen2 as the external evaluation model.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Discussion</li>
+<li><strong>Evidence pointer</strong> Discussion section; location not provided</li>
+<li><strong>Concern</strong> The Discussion mentions plans for "parameter-efficient fine-tuning" and "low-rank adaptation" but does not discuss potential limitations of the cross-modal BPE tokenization approach in more depth, particularly regarding the trade-off between vocabulary size and sequence resolution.</li>
+<li>
+<p><strong>Required correction</strong> Add a brief discussion of the limitations of the 6000-token BPE vocabulary and potential alternative tokenization strategies.</p>
+</li>
+<li>
+<p><strong>Technical failings that need to be addressed before the case is established</strong></p>
+</li>
+<li>R1-M1: Insufficient statistical detail for the central claims of mismatch sensitivity and mutation-type discrimination.</li>
+<li>R1-M2: Incomplete methodological description of the sequence recovery benchmark, preventing assessment of fairness and validity of the comparison.</li>
+<li>R1-M3: Overstated claims of functional relevance without experimental validation.</li>
+<li>
+<p>R1-M4: Limited comparative analysis against relevant baselines.</p>
+</li>
+<li>
+<p><strong>Assessment against Nature-style criteria</strong></p>
+</li>
+<li><strong>Originality</strong>: The concept of using natural language annotations as the primary conditioning signal for nucleotide sequence generation is genuinely novel and distinguishes GenNA from existing nucleotide foundation models. The cross-modal BPE tokenization approach is also a creative solution to the challenge of jointly modeling heterogeneous data types. This is a clear strength.</li>
+<li><strong>Scientific importance</strong>: The work addresses a significant gap in the field: the lack of semantics-guided sequence design. If the claims are substantiated, the approach could have broad implications for synthetic biology and functional genomics. However, the importance is somewhat tempered by the lack of experimental validation and the reliance on computational proxies.</li>
+<li><strong>Interdisciplinary readership</strong>: The work is likely to appeal to computational biologists, bioinformaticians, and machine learning researchers. The potential interest from experimental biologists is less clear, given the absence of experimental validation. The writing is generally accessible, but the heavy reliance on computational metrics may limit appeal to a broader biological audience.</li>
+<li><strong>Technical soundness</strong>: The architectural choices are reasonable and well-motivated. The pretraining corpus is large and diverse. However, the evaluation methodology has gaps (as detailed in R1-M1 and R1-M2) that prevent full assessment of technical soundness. The lack of statistical rigor in key comparisons is a concern.</li>
+<li>
+<p><strong>Readability for nonspecialists</strong>: The manuscript is generally well-written and the logic is clear. The use of PPL as a central metric is explained, and the authors are careful to define terms. However, the Results section is dense and would benefit from more explicit connections between the methods and the implications of the findings. The abstract is accessible but could be more specific.</p>
+</li>
+<li>
+<p><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The core idea is novel and potentially impactful, and the preliminary evidence is encouraging. However, the manuscript in its current form does not provide sufficient statistical detail or methodological transparency to fully substantiate the central claims. The authors should address the major concerns regarding statistical reporting, benchmark methodology, and claim calibration before the case is fully established.</p>
+</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

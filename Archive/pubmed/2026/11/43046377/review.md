@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose that second-derivative analysis of the Amide I' FTIR band provides a distinct spectral fingerprint for intrinsically disordered proteins (IDPs), enabling discrimination of structural organization modes within conformational ensembles. They report identification of "ordered random coils" and "disordered alpha-helices" states via integration of SD-IR and CD spectroscopies, supported by molecular dynamics simulations, and demonstrate utility for validating putative IDPs using sericin.
+- **Visible evidence base** Abstract text only; no experimental details, spectra, simulation parameters, or statistical analyses provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, experimental methods, sample preparation details, spectral acquisition parameters, data processing protocols, MD simulation setup and validation, statistical analyses, and any control experiments
+
+## Reviewer
+- **Overall assessment** The abstract presents an intriguing and potentially valuable concept: that second-derivative FTIR analysis of the Amide I' band can resolve organizational heterogeneity within disordered protein ensembles beyond what conventional secondary structure methods capture. The proposed distinction between "ordered random coils" and "disordered alpha-helices" is conceptually appealing and could have broad utility in the IDP field. However, the abstract alone provides insufficient evidence to evaluate the robustness of the spectral assignments, the validity of the MD support, or the generalizability of the approach. The claims are ambitious and would require rigorous validation with appropriate controls, quantitative metrics, and independent benchmarks. The work appears potentially significant, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers studying intrinsically disordered proteins and regions, structural biologists employing vibrational spectroscopy, biophysicists interested in conformational ensembles, and investigators validating putative IDPs in proteomic or functional contexts. The proposed method could offer a relatively accessible spectroscopic tool for characterizing disorder heterogeneity, which is currently challenging with conventional techniques.
+- **Major strengths** The conceptual framing is novel and addresses a genuine gap in the field: distinguishing modes of disorder rather than merely detecting its presence. The integration of FTIR and CD spectroscopies with MD simulations represents a multi-method approach that aligns with best practices for studying IDPs. The identification of specific conformational states that evade conventional characterization is potentially impactful. The application to sericin as a validation example suggests practical utility.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The abstract claims that second-derivative FTIR analysis identifies a "distinct spectral fingerprint of IDPs" and that "spectral features encode distinct modes of structural organization within conformationally heterogeneous ensembles."  
+  - **Evidence pointer** Abstract only; no figures or tables provided  
+  - **Concern** The abstract provides no quantitative data, representative spectra, or statistical comparisons demonstrating that the proposed fingerprint is reproducible, specific to IDPs, and distinct from globular proteins across a diverse sample set. No information is given on the number of proteins examined, the range of disorder content, or the criteria used to classify spectral features.  
+  - **Why it matters** Without quantitative evidence and appropriate controls, the claim of a "distinct fingerprint" cannot be distinguished from idiosyncratic observations on a limited sample set. The field has seen overinterpretation of Amide I' features in disordered proteins, and the specificity of the proposed markers must be rigorously established.  
+  - **Resolution test** Provide representative second-derivative spectra for multiple IDPs and globular proteins with quantitative metrics (e.g., peak positions, intensities, widths) and statistical tests demonstrating separation between classes. Include a defined classification scheme with sensitivity and specificity values.
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Claim substantiation  
+  - **Claim pointer** The abstract claims identification of "ordered random coils" and "disordered alpha-helices" states based on integration of SD-IR and CD spectroscopies.  
+  - **Evidence pointer** Abstract only; no experimental data provided  
+  - **Concern** The existence of these hybrid states is a strong claim that requires direct evidence linking spectroscopic signatures to structural ensembles. The abstract does not specify which proteins or conditions exhibited these states, how many replicates were performed, or how the assignments were validated against independent structural methods.  
+  - **Why it matters** These states challenge conventional understanding of secondary structure descriptors. If not rigorously supported, the claims could mislead the field into adopting a framework without adequate validation. Independent structural validation (e.g., NMR, SAXS, or computational ensemble validation) is essential.  
+  - **Resolution test** Provide detailed case studies with spectra, CD data, and MD-derived ensembles for at least one protein per state. Show that the spectroscopic assignments correlate with ensemble properties (e.g., backbone dihedral distributions, hydrogen bonding patterns) and are reproducible across conditions.
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Support adequacy  
+  - **Claim pointer** The abstract states that "molecular dynamics simulations support these assignments, revealing the structural basis underlying the spectroscopic findings."  
+  - **Evidence pointer** Abstract only; no simulation details provided  
+  - **Concern** No information is given on the simulation methodology, force fields, system setup, sampling length, convergence criteria, or how simulated spectra were generated and compared to experimental data. The claim of "support" is unverifiable without these details.  
+  - **Why it matters** MD simulations can be biased by force field choices and insufficient sampling, particularly for IDPs. Without evidence of convergence and robust spectral prediction, the support claim is not credible.  
+  - **Resolution test** Describe simulation protocols, show convergence metrics, and provide quantitative comparison between simulated and experimental spectra (e.g., correlation coefficients or error metrics). Include validation against known structural properties of the studied proteins.
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Generalizability  
+  - **Claim pointer** The abstract claims the approach is "powerful" for resolving organizational states and demonstrates efficacy for validating putative IDPs using sericin.  
+  - **Evidence pointer** Abstract only; sericin example mentioned without data  
+  - **Concern** The sericin application is presented as a demonstration, but no results are shown. It is unclear whether sericin was previously characterized, what the validation criteria were, or how the SD-IR approach outperformed existing methods.  
+  - **Why it matters** The utility claim rests on this example. Without evidence, the practical value of the method for the broader community remains speculative.  
+  - **Resolution test** Provide the sericin data showing SD-IR spectra, CD data, and the validation outcome. Compare with existing characterization of sericin to demonstrate added value.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Terminology  
+  - **Evidence pointer** Abstract  
+  - **Issue** The terms "ordered random coils" and "disordered alpha-helices" are provocative but potentially confusing, as they combine contradictory descriptors.  
+  - **Required correction** Define these terms operationally in the abstract or provide a brief explanation of what structural features they refer to, to avoid misinterpretation.
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Sample description  
+  - **Evidence pointer** Abstract  
+  - **Issue** The abstract does not specify the number or types of IDPs and globular proteins compared, nor the range of disorder content.  
+  - **Required correction** Include a brief statement on the sample set size and diversity in the abstract or indicate that full details are in the manuscript.
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Reproducibility  
+  - **Affected element** Method description  
+  - **Evidence pointer** Abstract  
+  - **Issue** The abstract does not mention whether the SD-IR analysis was performed on proteins in various conditions (e.g., temperature, pH, ionic strength) that could affect spectral features.  
+  - **Required correction** Clarify whether the fingerprint is condition-dependent and whether the conclusions hold across physiologically relevant conditions.
+  - **Concern ID** R1-m4  
+  - **Severity** Minor  
+  - **Axis** Interpretation  
+  - **Affected element** Comparison to existing methods  
+  - **Evidence pointer** Abstract  
+  - **Issue** The abstract states the approach uncovers states "not captured by conventional techniques" but does not specify which techniques were compared or how the comparison was conducted.  
+  - **Required correction** Briefly indicate the conventional methods used for comparison and the basis for claiming the new states are not captured.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The core claims of a distinct fingerprint, identification of hybrid states, and MD support are all unverifiable from the abstract. These must be substantiated with full experimental and computational details.
+- **Assessment against Nature-style criteria**  
+  - **Originality** The concept of using second-derivative FTIR to resolve organizational heterogeneity within disorder is novel and not a mere incremental extension of existing methods. This is a strength.  
+  - **Scientific importance** If validated, the approach could provide a widely accessible tool for characterizing IDP ensembles, addressing a significant need in the field. The potential impact is high.  
+  - **Interdisciplinary readership** The work bridges spectroscopy, biophysics, and computational chemistry, and would appeal to a broad audience. However, the abstract assumes familiarity with both FTIR and CD terminology, which may limit accessibility.  
+  - **Technical soundness** Cannot be assessed from the abstract. The lack of methodological detail and quantitative evidence prevents evaluation of technical rigor.  
+  - **Readability for nonspecialists** The abstract is reasonably clear but uses specialized terms without definition. The conceptual message is accessible, but the technical basis is not.
+- **Recommendation posture** Currently not established from the provided evidence. The concept is promising and potentially significant, but the abstract alone does not provide sufficient data to support the claims. A full review of the manuscript with complete experimental and computational details would be required to assess whether the case can be made. I would be supportive if the technical concerns are resolved with rigorous evidence.
+
+## Risk / unsupported claims
+- The claim of a "distinct spectral fingerprint of IDPs" is unsupported without quantitative spectral data and statistical comparisons.
+- The identification of "ordered random coils" and "disordered alpha-helices" states is unsupported without direct experimental evidence and independent validation.
+- The claim that MD simulations "support" the spectroscopic assignments is unsupported without simulation details and quantitative spectral comparisons.
+- The demonstration of SD-IR efficacy for validating sericin as a putative IDP is unsupported without data.
+- The general claim that SD-IR resolves "distinct organizational states" beyond conventional methods is unverifiable from the abstract.

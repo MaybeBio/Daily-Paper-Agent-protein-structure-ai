@@ -1,0 +1,78 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors report that integrative modeling combining cryo-EM structures, cross-linking mass spectrometry (XL-MS), and deep learning-based conformational ensemble prediction reveals significant inter-domain flexibility in FBXL2 and FBXL17 within assembled SCF and CSN-SCF complexes, while FBXL1 and FBXO22 show narrower conformational landscapes. They propose that inter-domain plasticity is a tunable architectural feature of F-box proteins that may shape functional versatility.
+- **Visible evidence base** Abstract text only; no quantitative results, model validation metrics, or experimental details are available
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods section, model parameters, validation statistics, and any supplementary data
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting hypothesis regarding inter-domain flexibility in F-box proteins, but the evidence base available for review is limited to the abstract alone. The central claims regarding differential flexibility between FBXL2/FBXL17 and FBXL1/FBXO22 cannot be evaluated without access to the underlying modeling data, validation metrics, and experimental details. The conceptual framing is reasonable and the topic is of interest to the ubiquitin signaling and structural biology communities, but the current submission cannot be assessed for technical soundness from the provided material.
+- **Who would be interested in the results, and why** Structural biologists studying ubiquitin ligase complexes, researchers investigating SCF complex assembly and dynamics, and cell biologists interested in substrate recognition mechanisms in targeted protein degradation would find these results relevant. The potential link between conformational plasticity and functional versatility in F-box proteins could also interest those studying protein-protein interaction networks and conformational ensemble prediction methods.
+- **Major strengths** The abstract addresses a gap in current understanding of F-box protein dynamics, as most prior work has focused on static structures. The proposed integrative approach combining multiple structural and computational methods is appropriate for studying conformational flexibility. The comparative design across multiple F-box proteins is a useful strategy for identifying general versus protein-specific features.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The claim that integrative modeling reveals significant inter-domain flexibility in FBXL2 and FBXL17 enabling sampling of a broad range of conformations within assembled SCF and CSN-SCF complexes  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract states that flexibility was revealed but provides no quantitative measures of conformational sampling, no comparison metrics between proteins, and no details on how the integrative model was validated. Without access to the modeling results, the magnitude and significance of the reported flexibility differences cannot be assessed.  
+  - **Why it matters** The central conclusion of the paper rests on the ability to distinguish between broad and narrow conformational landscapes across different F-box proteins. If the modeling approach cannot reliably resolve these differences, the main claim is unsupported.  
+  - **Resolution test** Provide quantitative descriptors of conformational ensembles for each F-box protein studied, including measures of inter-domain angle distributions, sampling coverage, and statistical comparisons between proteins. Include validation metrics for the integrative models against experimental data.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The claim that the integrative approach combines cryo-EM structures, XL-MS, and deep learning-based conformational ensemble prediction to profile accessible conformations  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract does not describe how the three data types were integrated, what weights were assigned to each, how conflicts between data sources were resolved, or how the deep learning predictions were benchmarked. The reliability of the resulting ensembles depends critically on these methodological choices.  
+  - **Why it matters** Integrative modeling is only as trustworthy as its input data and validation strategy. Without methodological transparency, the reader cannot judge whether the reported conformational landscapes are artifacts of the modeling procedure or genuine biological features.  
+  - **Resolution test** Describe the integration protocol in detail, including any scoring functions, sampling algorithms, and cross-validation against held-out experimental data. Provide benchmarks of the deep learning component against known structures or experimental ensembles.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Claim scope  
+  - **Claim pointer** The claim that inter-domain plasticity is a tunable architectural feature of F-box proteins that may shape functional versatility within SCF complexes  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract presents this as a general conclusion but only examines four F-box proteins. The functional consequences of the observed flexibility are not demonstrated experimentally, and the link between conformational sampling and substrate recognition or complex assembly is speculative.  
+  - **Why it matters** The broader significance of the work depends on whether the observed flexibility has functional relevance. Without functional assays or at least correlation with known substrate profiles, the claim remains a hypothesis rather than an established finding.  
+  - **Resolution test** Either temper the conclusion to reflect the limited protein set examined, or provide additional evidence linking conformational flexibility to functional outcomes, such as differential substrate recruitment or altered complex stability.
+
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Abstract wording  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The phrase "significant inter-domain flexibility" is used without statistical context. It is unclear whether "significant" refers to statistical significance, biological relevance, or simply qualitative observation.  
+  - **Required correction** Clarify the meaning of "significant" in this context, and if statistical tests were performed, report the relevant metrics.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Protein selection rationale  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The abstract does not explain why FBXL2, FBXL17, FBXL1, and FBXO22 were chosen for comparison. The selection criteria may affect the generalizability of the conclusions.  
+  - **Required correction** Briefly state the rationale for selecting these specific F-box proteins, such as known structural features, substrate diversity, or prior experimental data.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Terminology  
+  - **Affected element** "Tunable architectural feature"  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The term "tunable" implies that the flexibility can be modulated by some mechanism, but no such mechanism is described in the abstract.  
+  - **Required correction** Either provide evidence for a mechanism that tunes flexibility or rephrase to avoid implying active regulation without support.
+
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract alone does not provide sufficient methodological detail or quantitative results to establish the central claims. The lack of validation metrics for the integrative models and the absence of functional evidence linking flexibility to biological outcomes are the primary technical gaps.
+- **Assessment against Nature-style criteria**  
+  - Originality: The focus on inter-domain dynamics in F-box proteins is a relatively underexplored area, and the integrative approach is appropriate. However, the conceptual advance over existing static structural studies is incremental unless the functional implications are demonstrated.  
+  - Scientific importance: The topic is relevant to ubiquitin biology and protein degradation, but the importance of the specific findings cannot be assessed without quantitative results and functional validation.  
+  - Interdisciplinary readership: The work bridges structural biology, computational modeling, and ubiquitin signaling, which could attract a broad audience if the methods and results are presented accessibly.  
+  - Technical soundness: Cannot be evaluated from the abstract. The lack of methodological detail and validation metrics is a significant barrier.  
+  - Readability for nonspecialists: The abstract is generally clear and accessible, though terms such as "integrative modeling" and "conformational ensemble prediction" could benefit from brief contextual explanation.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible hypothesis and an appropriate methodological approach, but the absence of quantitative results, validation details, and functional evidence prevents assessment of whether the claims are supported. A full review of the complete manuscript would be required to determine whether the technical concerns can be resolved.
+
+## Risk / unsupported claims
+- The claim of significant inter-domain flexibility in FBXL2 and FBXL17 is unsupported without quantitative ensemble descriptors and statistical comparisons.
+- The claim that FBXL1 and FBXO22 are restricted to a considerably narrower conformational landscape is unsupported without comparative metrics.
+- The claim that inter-domain plasticity is a tunable architectural feature is unsupported without evidence of a modulation mechanism.
+- The functional relevance of the observed flexibility is not established; the statement that it "may shape functional versatility" is appropriately speculative but remains untested.
+- The reliability of the integrative modeling approach cannot be assessed without methodological details and validation metrics.

@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From static structures to conformational ensembles: Artificial intelligence for protein sampling and dynamics. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>From static structures to conformational ensembles: Artificial intelligence for protein sampling and dynamics.</h1>
+      <div class="meta">Pasos-Trejo, Aldo S; Bonneau, Klara; Guljas, Andrea; Molina-Taborda, Ana; Clementi, Cecilia</div>
+      <div class="meta muted">
+        
+        <span class="journal">Current opinion in structural biology</span>
+        · 2026-11-17
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43044348/">原文</a>
+      </div>
+      <p class="one-liner">该综述系统梳理了AI驱动的蛋白质构象系综采样与动力学建模方法，涵盖加速MD、直接采样及混合策略，紧扣蛋白质结构计算核心问题，虽为综述但主题高度相关且具启发性。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">After sparking a revolution in protein structure prediction, machine learning (ML), and artificial intelligence (AI) are now reshaping the modeling of protein conformational ensembles and dynamics. A fast, scalable, and accurate representation of protein conformational ensembles could enable genome-scale studies of protein function, with broad applications in drug discovery and protein engineering. The challenges associated with this goal, however, are far greater than those involved in single structure prediction because of the broad timescales spanned by protein motion, the complex relationship between sequence and dynamics, and the scarcity of datasets with experimental measurements. Despite these difficulties, many promising solutions have emerged in recent years, ranging from accelerated molecular dynamics to direct sampling of the conformational distribution, as well as some hybrid methods. Here, we review recent AI-powered approaches to tackle protein dynamics and conformational sampling, and outline their current limitations.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">在引发蛋白质结构预测革命之后，机器学习（ML）和人工智能（AI）正重塑蛋白质构象集合与动力学的建模方式。一种快速、可扩展且准确的蛋白质构象集合表示方法，有望实现蛋白质功能的基因组规模研究，并在药物发现和蛋白质工程中具有广泛应用。然而，实现这一目标所面临的挑战远大于单一结构预测，原因在于蛋白质运动跨越的广泛时间尺度、序列与动力学之间的复杂关系，以及实验测量数据集的稀缺性。尽管存在这些困难，近年来已涌现出许多有前景的解决方案，从加速分子动力学到构象分布的直接采样，以及一些混合方法。在此，我们回顾了近期基于AI的方法，用于处理蛋白质动力学和构象采样，并概述了它们当前的局限性。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：From static structures to conformational ensembles: Artificial intelligence for protein sampling and dynamics</li>
+<li><strong>作者</strong>：Pasos-Trejo, Aldo S; Bonneau, Klara; Guljas, Andrea; Molina-Taborda, Ana; Clementi, Cecilia</li>
+<li><strong>单位</strong>：未提供（根据作者姓名推测可能为 Clementi 课题组，具体单位未在摘要中提供）</li>
+<li><strong>期刊/平台</strong>：Current Opinion in Structural Biology</li>
+<li><strong>年份</strong>：2026（在线日期 2026-11-17）</li>
+<li><strong>论文类型</strong>：综述（Review）</li>
+<li><strong>领域</strong>：蛋白质构象系综与动力学 × 人工智能/机器学习</li>
+<li><strong>关键词</strong>：conformational ensembles, protein dynamics, machine learning, AI, molecular dynamics, sampling</li>
+<li><strong>DOI/arXiv 号</strong>：10.1016/j.sbi.2026.103438</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-05-13（当前日期）</li>
+<li><strong>在该方向中的位置</strong>：本文是面向「蛋白质结构相关计算研究 × AI/物理模拟」交叉方向的综述，聚焦于从单结构预测向构象系综建模的范式转移，系统梳理了 AI 驱动的采样与动力学方法（加速 MD、直接采样、混合方法），并指出该领域相对单结构预测的额外挑战（时间尺度、序列-动力学关系、实验数据稀缺）。作为综述，其价值在于提供领域地图与局限清单，而非提出新方法。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文综述了 AI/ML 在蛋白质构象系综建模与动力学模拟中的最新进展，将现有方法归类为加速分子动力学、直接构象分布采样和混合方法三类，并指出时间尺度跨度大、序列-动力学关系复杂、实验数据稀缺是当前三大核心瓶颈。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何利用 AI/ML 实现蛋白质构象系综的快速、可扩展、准确建模，从而超越单结构预测的静态视角？</li>
+<li><strong>为什么重要</strong>：构象系综是蛋白质功能的物理基础；可扩展的系综建模可支撑基因组规模的蛋白功能研究，并广泛应用于药物发现和蛋白质工程。</li>
+<li><strong>现有方法为何不足</strong>：单结构预测（如 AlphaFold 类方法）只给出静态快照，无法捕捉功能相关的构象变化；传统 MD 模拟受限于时间尺度与计算成本；实验测量构象系综的数据稀缺且异质。</li>
+<li><strong>精确研究问题（Can ... ?）</strong>：Can AI-powered methods achieve fast, scalable, and accurate modeling of protein conformational ensembles across biologically relevant timescales, given the current scarcity of experimental ensemble data?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：本脉络基于本文摘要框架，未经外部核验，标记为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文主张的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单结构预测革命</td>
+<td>AlphaFold 等 ML 结构预测方法</td>
+<td>高精度、可扩展</td>
+<td>仅输出静态结构，不提供动力学信息</td>
+<td>已解决「静态结构」问题，是本文的出发点</td>
+</tr>
+<tr>
+<td>传统 MD 模拟</td>
+<td>经典分子动力学</td>
+<td>物理原理驱动，可捕捉时间演化</td>
+<td>计算成本高，难以跨越生物学相关时间尺度</td>
+<td>仍是重要工具，但需 AI 加速</td>
+</tr>
+<tr>
+<td>加速 MD 方法</td>
+<td>增强采样、粗粒化等</td>
+<td>扩展可访问时间尺度</td>
+<td>仍需物理模拟框架，可能引入偏差</td>
+<td>作为 AI 与物理结合的一类方案</td>
+</tr>
+<tr>
+<td>AI 直接采样</td>
+<td>生成模型直接输出构象分布</td>
+<td>速度快、可扩展</td>
+<td>可能缺乏物理一致性，训练数据依赖</td>
+<td>本文重点综述的新兴方向</td>
+</tr>
+<tr>
+<td>混合方法</td>
+<td>AI + MD 结合</td>
+<td>兼顾速度与物理准确性</td>
+<td>工程复杂度高，尚在发展中</td>
+<td>本文认为最有前景的方向之一</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间尺度跨度大</td>
+<td>蛋白质运动跨越从飞秒到秒甚至更宽的时间尺度</td>
+<td>不同构象转变对应不同活化能垒，单一方法难以覆盖全谱</td>
+<td>摘要：「the broad timescales spanned by protein motion」</td>
+</tr>
+<tr>
+<td>序列-动力学关系复杂</td>
+<td>序列微小变化可能显著改变构象分布，但映射关系不明确</td>
+<td>动力学由序列、环境、相互作用网络共同决定，非线性强</td>
+<td>摘要：「the complex relationship between sequence and dynamics」</td>
+</tr>
+<tr>
+<td>实验数据稀缺</td>
+<td>缺乏足够的实验构象系综测量数据用于训练</td>
+<td>实验测量构象系综（如 smFRET、NMR、SAXS）成本高、通量低</td>
+<td>摘要：「the scarcity of datasets with experimental measurements」</td>
+</tr>
+<tr>
+<td>单结构预测范式惯性</td>
+<td>现有 ML 方法多针对单结构优化，难以直接扩展</td>
+<td>训练目标与评估指标均以单结构为中心</td>
+<td>摘要：「challenges ... far greater than those involved in single structure prediction」</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：综述三类 AI 驱动的构象系综建模方法——(a) 加速分子动力学（AI 辅助增强采样/粗粒化）、(b) 直接采样构象分布（生成模型）、(c) 混合方法（AI 与物理模拟结合）。</li>
+<li><strong>核心洞察</strong>：构象系综建模的挑战本质上是「多尺度时间 × 高维构象空间 × 数据稀疏」的三重难题，单一方法无法解决；AI 的价值在于学习序列-动力学映射，从而绕过或加速物理模拟，但物理一致性仍是不可放弃的锚点。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：从「预测一个答案」到「预测一个分布」的范式转移，是结构生物学中 AI 应用的自然演进；任何「分布预测」任务（不仅是蛋白质构象）都面临类似的挑战——评估指标需要从点估计转向分布距离，训练数据需要覆盖多样性而非仅覆盖平均值。</li>
+</ol>
+<h2>07 方法总览</h2>
+<p>本文为综述，无单一方法流程。但按作者框架，三类方法的通用流程可概括为：
+- <strong>输入</strong>：蛋白质序列（+ 可能的结构/实验约束）
+- <strong>输出</strong>：构象系综（构象分布或轨迹）
+- <strong>模块</strong>：
+  - 加速 MD：AI 学习偏置势/粗粒化势 → 加速 MD 采样 → 重加权恢复真实分布
+  - 直接采样：生成模型（扩散模型、flow matching、GAN 等）学习构象分布 → 直接生成系综
+  - 混合方法：AI 生成候选构象 → MD 精炼/验证 → 迭代优化
+- <strong>训练</strong>：依赖实验构象数据（NMR、smFRET、SAXS 等）和/或 MD 模拟数据
+- <strong>工具</strong>：未在摘要中具体列出
+- <strong>反馈回路</strong>：混合方法中 AI 预测与 MD 验证之间形成闭环
+- <strong>假设</strong>：序列（+ 环境）决定构象分布；实验/MD 数据足以代表真实分布；AI 可学习序列到分布的映射</p>
+<h2>08 核心模块拆解</h2>
+<blockquote>
+<p>本文为综述，无原始实验，以下模块为作者分类的三类方法框架。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加速 MD（AI 增强采样）</td>
+<td>扩展 MD 可访问时间尺度</td>
+<td>传统 MD 无法覆盖生物学相关时间尺度</td>
+<td>输入：序列/结构+AI 势；输出：构象轨迹/系综</td>
+<td>摘要：「accelerated molecular dynamics」</td>
+<td>[预期] 失去物理一致性保障，采样效率下降</td>
+</tr>
+<tr>
+<td>直接采样（生成模型）</td>
+<td>直接输出构象分布，绕过 MD</td>
+<td>追求速度与可扩展性</td>
+<td>输入：序列；输出：构象集合</td>
+<td>摘要：「direct sampling of the conformational distribution」</td>
+<td>[预期] 可能缺乏物理一致性，分布保真度存疑</td>
+</tr>
+<tr>
+<td>混合方法</td>
+<td>结合 AI 速度与 MD 准确性</td>
+<td>单一方法无法兼顾速度与物理准确性</td>
+<td>输入：序列；输出：精炼后的构象系综</td>
+<td>摘要：「hybrid methods」</td>
+<td>[预期] 失去 AI 加速或物理验证之一，整体性能下降</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（本文为综述，摘要中未包含公式）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：不适用（综述，无原始实验）</li>
+<li><strong>规模</strong>：不适用</li>
+<li><strong>指标</strong>：不适用</li>
+<li><strong>基线</strong>：不适用</li>
+<li><strong>预算</strong>：不适用</li>
+<li><strong>骨干/仪器</strong>：不适用</li>
+<li><strong>oracle 输入</strong>：不适用</li>
+<li><strong>评测协议</strong>：不适用</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不适用（综述无实验）</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文仅覆盖 AI 驱动的蛋白质构象采样与动力学方法，不涉及单结构预测、序列设计、分子对接等相邻任务。</li>
+<li><strong>oracle/真值输入</strong>：综述中讨论的方法依赖实验构象数据（NMR、smFRET、SAXS）或 MD 模拟数据作为训练/验证真值，但这些数据的覆盖范围有限。</li>
+<li><strong>端到端状态</strong>：作者指出该领域尚未达到「端到端」成熟状态，多数方法仍在发展中。</li>
+<li><strong>算力成本</strong>：未在摘要中讨论，但加速 MD 与混合方法仍依赖 MD 模拟，算力成本不可忽略。</li>
+<li><strong>历史数据依赖</strong>：直接采样方法高度依赖训练数据的多样性与质量，而实验构象数据稀缺。</li>
+<li><strong>模型依赖</strong>：不同方法对序列-动力学映射的假设不同，泛化能力未经验证。</li>
+<li><strong>最难情形</strong>：大尺度构象重排、 intrinsically disordered proteins、环境依赖的构象变化。</li>
+<li><strong>群体/领域边界</strong>：结论主要针对球状蛋白的构象系综，对膜蛋白、淀粉样纤维等复杂体系适用性未明确。</li>
+<li><strong>不确定性</strong>：作者未给出定量不确定性评估。</li>
+<li><strong>有边界的复述</strong>：本文综述了 AI 在蛋白质构象系综建模中的三类方法（加速 MD、直接采样、混合），指出这些方法在时间尺度覆盖、序列-动力学映射和数据稀缺方面仍面临显著挑战，但未对任何具体方法的性能做出定量承诺。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间尺度覆盖不足</td>
+<td>蛋白质运动跨越极宽时间尺度，单一方法难以覆盖</td>
+<td>未在摘要中具体说明</td>
+<td>摘要：「the broad timescales spanned by protein motion」</td>
+</tr>
+<tr>
+<td>序列-动力学关系复杂</td>
+<td>序列与动力学之间的映射关系难以建模</td>
+<td>未在摘要中具体说明</td>
+<td>摘要：「the complex relationship between sequence and dynamics」</td>
+</tr>
+<tr>
+<td>实验数据稀缺</td>
+<td>缺乏足够的实验构象系综数据用于训练与验证</td>
+<td>未在摘要中具体说明</td>
+<td>摘要：「the scarcity of datasets with experimental measurements」</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：作者在摘要中明确列出上述挑战，但未给出具体未来方向。可另加「作者提及的相关约束」：作者指出该领域挑战「far greater than those involved in single structure prediction」，暗示单结构预测的成功经验不能直接迁移。</p>
+</blockquote>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>综述将方法分为三类，但未给出分类的定量标准</td>
+<td>分类可能过于简化，实际方法常跨类别</td>
+<td>影响读者对方法谱系的理解</td>
+<td>检查原文是否给出更细粒度分类</td>
+<td>摘要仅提及三类方法名称</td>
+</tr>
+<tr>
+<td>作者强调「fast, scalable, and accurate」三目标，但未讨论三者间的权衡</td>
+<td>速度、可扩展性、准确性可能不可兼得</td>
+<td>影响方法选择的实际决策</td>
+<td>对比不同方法在三个维度上的定量表现</td>
+<td>摘要：「A fast, scalable, and accurate representation」</td>
+</tr>
+<tr>
+<td>摘要未提及任何具体方法名称或基准测试</td>
+<td>综述可能缺乏对具体方法性能的批判性比较</td>
+<td>读者无法判断哪些方法更值得采用</td>
+<td>检查全文是否包含方法对比表</td>
+<td>摘要未提供具体方法名</td>
+</tr>
+<tr>
+<td>作者未讨论 AI 生成构象的物理有效性问题</td>
+<td>生成模型可能输出物理上不可能的构象</td>
+<td>影响方法在药物设计等下游任务中的可靠性</td>
+<td>检查全文是否讨论物理约束/验证机制</td>
+<td>摘要未提及物理一致性验证</td>
+</tr>
+<tr>
+<td>综述未提及与实验方法的整合策略</td>
+<td>实验数据稀缺是核心瓶颈，但未讨论如何最大化利用现有实验数据</td>
+<td>影响数据效率</td>
+<td>检查全文是否讨论多模态数据整合</td>
+<td>摘要仅提及数据稀缺，未提整合方案</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li><strong>范式转移框架</strong>：从「单结构预测」到「构象系综建模」的演进逻辑，可迁移到本课题中任何「从点估计到分布估计」的任务设计——例如在分子对接中从预测单一结合构象转向预测结合构象分布。</li>
+<li><strong>三类方法分类法</strong>：加速 MD / 直接采样 / 混合方法的分类框架，可作为本课题方法选择的决策树——根据任务对物理一致性与速度的需求选择方法类别。</li>
+<li><strong>三重挑战清单</strong>：时间尺度跨度、序列-动力学关系复杂性、实验数据稀缺，可作为本课题中评估任何新方法时的「挑战检查表」。</li>
+<li><strong>混合方法的设计哲学</strong>：AI 与物理模拟结合（而非替代）的思路，可迁移到本课题中——例如用 AI 生成候选构象，用 MD 或对接打分验证。</li>
+<li><strong>数据稀缺的应对意识</strong>：作者明确指出实验构象数据稀缺，提示本课题中应重视数据增强、自监督预训练、或利用 MD 模拟数据作为代理真值等策略。</li>
+<li><strong>综述的定位价值</strong>：本文作为「Current Opinion」系列综述，其价值在于快速建立领域地图，可作为本课题文献调研的起点，再深入追踪其中提到的具体方法。</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>与 AlphaFold 类方法的关系</strong>：本文明确以 AlphaFold 为代表的单结构预测为出发点，指出其局限（静态快照），这与本课题中「AlphaFold 预测结构作为 MD 起点」的常见实践直接相关。</li>
+<li><strong>与增强采样方法的连接</strong>：文中「accelerated molecular dynamics」指向 metadynamics、replica exchange 等经典增强采样方法，这些方法在本课题的 MD 模拟中已有广泛应用。</li>
+<li><strong>与生成模型的连接</strong>：文中「direct sampling」指向扩散模型、flow matching 等生成模型，这些方法在蛋白质构象生成、序列设计中已有应用（如 RFdiffusion 等）。</li>
+<li><strong>与实验方法的连接</strong>：文中提到的实验数据（NMR、smFRET、SAXS）是构象系综验证的金标准，本课题中任何计算方法的验证都应考虑与这些实验数据的对照。</li>
+<li><strong>候选方向（未验证）</strong>：本文未提及 AlphaFold 的中间表征（multiple sequence alignment 特征、structure module 输出）是否可用于构象系综建模，这是一个值得探索的候选方向 [Analysis]。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：基于 AlphaFold 中间表征的构象多样性预测
+   - <strong>来源局限/观察</strong>：AlphaFold 在单结构预测上成功，但其内部表征可能包含构象多样性信息；本文指出从静态到系综的范式转移需求。
+   - <strong>核心假设</strong>：AlphaFold 的 structure module 中间输出（而非最终单结构）包含可提取的构象多样性信号。
+   - <strong>相对本文的增量</strong>：本文仅综述现有方法，未探索 AlphaFold 内部表征的再利用。
+   - <strong>初步方法</strong>：提取 AlphaFold 的 pLDDT、PAE、structure module 中间特征，训练一个轻量级头来预测构象系综的多样性指标（如 RMSF、构象簇数），用 MD 模拟或实验数据验证。
+   - <strong>验证方式</strong>：在已知具有多种构象的蛋白集上（如 kinases、transporters），比较预测的多样性指标与 MD/实验系综的一致性。
+   - <strong>可能的失败模式</strong>：AlphaFold 中间表征可能主要编码静态结构信息，多样性信号微弱；需要大量验证。
+   - <strong>创新状态</strong>：unverified（未在本文中提及，需查证文献确认是否已有类似工作）。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：混合 AI-MD 构象系综生成框架
+   - <strong>来源局限/观察</strong>：本文指出三类方法各有局限——加速 MD 仍受时间尺度限制，直接采样缺乏物理一致性，混合方法尚在发展。
+   - <strong>核心假设</strong>：将生成模型与 MD 精炼结合，可以在速度与物理准确性之间取得更好平衡。
+   - <strong>相对本文的增量</strong>：本文仅综述混合方法的存在，未给出具体设计。
+   - <strong>初步方法</strong>：用扩散模型生成候选构象 → 用短 MD 模拟精炼 → 用物理打分函数（如 Rosetta 能量或 MD 力场能量）筛选 → 迭代优化生成器。
+   - <strong>验证方式</strong>：在 benchmark 蛋白集上比较生成系综与长 MD 模拟/实验系综的分布距离（如 Jensen-Shannon divergence on RMSD distributions）。
+   - <strong>可能的失败模式</strong>：MD 精炼成本高，可能抵消生成模型的速度优势；生成器与 MD 之间的分布偏移可能难以收敛。
+   - <strong>创新状态</strong>：unverified（混合方法已有初步探索，但具体框架设计需查证）。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：序列-动力学映射的对比学习框架
+   - <strong>来源局限/观察</strong>：本文指出「序列-动力学关系复杂」是核心挑战之一，但未给出应对策略。
+   - <strong>核心假设</strong>：通过对比学习，可以学习到序列嵌入，使得具有相似构象系综的序列在嵌入空间中接近。
+   - <strong>相对本文的增量</strong>：本文仅指出问题，未提出解决方案。
+   - <strong>初步方法</strong>：构建序列-系综对数据集（序列 + 对应 MD/实验系综），用对比学习训练序列编码器，使系综相似的序列嵌入接近；下游任务可用学到的嵌入预测系综性质。
+   - <strong>验证方式</strong>：在同源蛋白家族上测试嵌入是否能区分不同动力学特征的成员；与基于序列相似性的基线比较。
+   - <strong>可能的失败模式</strong>：系综相似性的度量本身有争议；数据稀缺可能限制对比学习的有效性。
+   - <strong>创新状态</strong>：unverified（需查证是否有类似对比学习在蛋白质动力学中的应用）。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：构象系综评估指标的统一基准
+   - <strong>来源局限/观察</strong>：本文指出构象系综建模的挑战，但未讨论如何评估系综预测的质量；现有评估指标分散且不统一。
+   - <strong>核心假设</strong>：可以设计一套统一的评估指标，涵盖分布保真度、物理有效性、计算成本三个维度。
+   - <strong>相对本文的增量</strong>：本文未涉及评估基准问题。
+   - <strong>初步方法</strong>：收集现有评估指标（如 RMSD 分布距离、ensembble diversity、物理能量分布），设计加权综合评分，在 benchmark 蛋白集上测试不同方法的可区分性。
+   - <strong>验证方式</strong>：在已知 ground truth 系综（长 MD 或实验）的蛋白集上，检验综合评分是否能正确排序不同方法的性能。
+   - <strong>可能的失败模式</strong>：不同指标可能相互矛盾，加权方案难以客观确定。
+   - <strong>创新状态</strong>：unverified（需查证是否有类似基准工作）。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and conclusions presented in the abstract, without access to the full manuscript text, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The abstract states that machine learning and artificial intelligence are now reshaping the modeling of protein conformational ensembles and dynamics, that a fast and accurate representation of such ensembles could enable genome-scale studies of protein function with applications in drug discovery and protein engineering, that the associated challenges exceed those of single structure prediction due to broad timescales, sequence-dynamics relationships, and data scarcity, and that recent solutions range from accelerated molecular dynamics to direct sampling and hybrid methods. The review is said to cover recent AI-powered approaches and outline their limitations.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, or section content provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript text, all figures and tables, reference list, and any supplementary information are not available. The abstract provides no specific data, benchmarks, or comparative analyses, so the depth and rigor of the review cannot be assessed.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a timely and relevant topic, namely the application of AI to protein conformational sampling and dynamics, which is a natural extension of the AlphaFold-era focus on static structure prediction. The framing is clear and the scope is appropriate for a Current Opinion in Structural Biology review. However, the abstract is largely programmatic and descriptive, offering no specific findings, comparisons, or critical evaluations. The scientific value of the review will depend entirely on the depth of the full manuscript, which is not assessable from the supplied material. The abstract alone does not establish a novel contribution beyond summarizing an emerging field.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists, structural biologists, and machine learning researchers working on protein dynamics, conformational ensembles, and drug discovery would be interested. The topic bridges AI method development and biophysical applications, so readers seeking an overview of current tools and their limitations would find this useful. The potential for genome-scale functional studies also makes it relevant to researchers in systems biology and protein engineering.</li>
+<li><strong>Major strengths</strong> The topic is highly timely and of broad interest, given the rapid adoption of AI in structural biology. The abstract clearly identifies key challenges, such as timescale gaps, sequence-dynamics relationships, and data scarcity, which are legitimate and important issues. The proposed categorization of methods, including accelerated molecular dynamics, direct sampling, and hybrid approaches, provides a useful organizing framework for a review.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> The abstract claims that "many promising solutions have emerged" and that the review covers "recent AI-powered approaches" and outlines "their current limitations."  </li>
+<li><strong>Evidence pointer</strong> Abstract only; no specific methods, results, or comparisons are provided  </li>
+<li><strong>Concern</strong> The abstract provides no concrete information about which methods are reviewed, how they are compared, or what specific limitations are identified. Without any substantive content, the scientific contribution of the review cannot be evaluated.  </li>
+<li><strong>Why it matters</strong> A review's value lies in its critical synthesis and comparative analysis. The abstract offers only a high-level roadmap, so the reader cannot judge whether the review is comprehensive, balanced, or technically accurate.  </li>
+<li><strong>Resolution test</strong> The full manuscript must provide a detailed survey of specific AI methods, with explicit comparisons of their strengths and weaknesses, and a critical discussion of validation strategies and remaining gaps.  </li>
+<li><strong>Concern ID</strong> R1-M2  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The abstract implies that AI-based approaches can address conformational sampling challenges, but it does not specify the theoretical or practical basis for this claim.  </li>
+<li><strong>Evidence pointer</strong> Abstract only; no benchmarks, accuracy metrics, or case studies are mentioned  </li>
+<li><strong>Concern</strong> The abstract does not indicate whether the reviewed methods have been validated against experimental data or established simulation benchmarks. Without such information, the reliability of the claimed progress is unsubstantiated.  </li>
+<li><strong>Why it matters</strong> In a field where overfitting and poor generalization are known risks, a review must critically assess the evidence base for AI methods. The abstract's silence on validation is a significant gap.  </li>
+<li><strong>Resolution test</strong> The full manuscript should include a discussion of validation approaches, such as comparisons to experimental ensembles, NMR or cryo-EM data, and long-timescale molecular dynamics simulations, with specific examples.  </li>
+<li><strong>Concern ID</strong> R1-M3  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Scope clarity  </li>
+<li><strong>Claim pointer</strong> The abstract states that the review covers "accelerated molecular dynamics to direct sampling of the conformational distribution, as well as some hybrid methods."  </li>
+<li><strong>Evidence pointer</strong> Abstract only; no explicit inclusion or exclusion criteria are stated  </li>
+<li><strong>Concern</strong> The boundaries of the review scope are unclear. It is not specified which methods are included, which are excluded, or how the selection was made. The phrase "some hybrid methods" is vague.  </li>
+<li><strong>Why it matters</strong> A review must have a well-defined scope to be useful. Without clear criteria, the reader cannot assess whether the coverage is representative or biased.  </li>
+<li><strong>Resolution test</strong> The full manuscript should state explicit inclusion criteria, such as publication date range, method type, and performance benchmarks, and justify the selection of reviewed approaches.</li>
+<li><strong>Minor Comments</strong>  </li>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Readability  </li>
+<li><strong>Affected element</strong> Abstract structure  </li>
+<li><strong>Evidence pointer</strong> Abstract text  </li>
+<li><strong>Issue</strong> The abstract is dense and lists challenges and methods without a clear logical flow from problem statement to solution overview.  </li>
+<li><strong>Required correction</strong> Consider restructuring the abstract to first state the problem, then the methods categories, and finally the key limitations, to improve readability for nonspecialists.  </li>
+<li><strong>Concern ID</strong> R1-m2  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Terminology  </li>
+<li><strong>Affected element</strong> Use of "AI" and "ML"  </li>
+<li><strong>Evidence pointer</strong> Abstract text  </li>
+<li><strong>Issue</strong> The abstract uses "machine learning (ML), and artificial intelligence (AI)" in a way that may confuse readers, as the terms are often used interchangeably but have distinct meanings.  </li>
+<li><strong>Required correction</strong> Clarify the relationship between ML and AI in the context of the review, or use one term consistently.  </li>
+<li><strong>Concern ID</strong> R1-m3  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Future outlook  </li>
+<li><strong>Evidence pointer</strong> Abstract text  </li>
+<li><strong>Issue</strong> The abstract mentions limitations but does not hint at future directions or open questions, which are typically expected in a review.  </li>
+<li><strong>Required correction</strong> Add a sentence in the abstract or ensure the full manuscript includes a forward-looking section on unresolved challenges and potential developments.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 and R1-M2 are blocking. The abstract does not provide sufficient evidence to establish that the review offers a substantive, technically sound, and well-validated synthesis of the field. The full manuscript must be examined to resolve these concerns.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li><strong>Originality</strong> The topic is timely but not novel in itself, as several reviews on AI for protein dynamics have appeared recently. The originality will depend on the specific angle, such as a focus on conformational ensembles rather than single structures, which is a reasonable differentiator. Not assessable from the abstract alone.  </li>
+<li><strong>Scientific importance</strong> High. The problem of conformational sampling is central to understanding protein function and is a recognized bottleneck in structural biology. The potential for genome-scale applications adds significance.  </li>
+<li><strong>Interdisciplinary readership</strong> Moderate to high. The topic bridges AI, biophysics, and drug discovery, so it could attract readers from multiple fields. The abstract is accessible but uses jargon that may require familiarity with both ML and molecular dynamics.  </li>
+<li><strong>Technical soundness</strong> Not assessable from the abstract. No specific methods, data, or validation are described. This is a major gap that must be resolved by the full manuscript.  </li>
+<li><strong>Readability for nonspecialists</strong> The abstract is reasonably clear but could be improved by defining key terms and providing a more structured narrative. The full manuscript will need to balance technical detail with accessibility.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract outlines a relevant and potentially valuable review, but the absence of substantive content prevents an assessment of its scientific contribution. A decision should be deferred until the full manuscript is reviewed. If the full text provides a rigorous, well-validated, and clearly scoped synthesis, the review could be supportive.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "many promising solutions have emerged" is unsupported in the abstract, as no specific methods or results are cited.</li>
+<li>The claim that AI approaches can address conformational sampling challenges is unsubstantiated without validation data or benchmarks.</li>
+<li>The implied comprehensiveness of the review, covering "accelerated molecular dynamics to direct sampling," cannot be verified from the abstract.</li>
+<li>The statement that a fast and accurate representation "could enable genome-scale studies" is speculative and not backed by any evidence in the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

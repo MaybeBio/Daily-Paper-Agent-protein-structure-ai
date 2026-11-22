@@ -1,0 +1,107 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, background, methods, results, conclusions) and figure legends; supplementary materials referenced but not provided.
+- **Assessment boundary** Scientific content, methodological soundness, database utility, and claims as presented in the provided text. Web server functionality and data accessibility were not independently verified.
+- **Shared manuscript claim summary** The authors present CMAdb, described as the first dedicated database for chaperone-mediated autophagy (CMA) substrates, integrating curated experimentally validated substrates, KFERQ-like motif annotations, structural annotations from experimental and AlphaFold-predicted models, and a web server for user queries. They report that approximately 72% of canonical motifs are in α-helical regions and ~81% are solvent-exposed, and demonstrate use of the resource to identify context-dependent motifs.
+- **Visible evidence base** Abstract, Background, Methods, Results, Conclusions, figure legends (Figs. 1–5), references to supplementary tables (S1A, S1B, S2) and figures (S1–S4). No actual data files, database snapshots, or supplementary materials were provided.
+- **Missing materials affecting confidence** Supplementary tables and figures (S1A, S1B, S2, S1–S4), actual database contents, web server implementation details, validation statistics, and any quantitative assessment of database accuracy or completeness. Without these, several quantitative claims cannot be independently verified.
+
+## Reviewer
+- **Overall assessment** The manuscript describes a potentially useful community resource for CMA research. The integration of curated substrate information with structural annotations addresses a genuine gap. However, the current evidence base is insufficient to fully evaluate the database's accuracy, completeness, and utility. Several methodological details are underspecified, and some claims extend beyond what the presented data can support. The resource, if properly validated and made accessible, would be of interest to the autophagy and protein degradation communities.
+- **Who would be interested in the results, and why** Researchers studying chaperone-mediated autophagy, protein quality control, and selective protein degradation. The database could also serve cell biologists investigating substrate-specific degradation pathways, structural biologists interested in motif accessibility, and bioinformaticians developing resources for pathway-focused annotation. The structural annotation approach may interest those using AlphaFold predictions for functional interpretation.
+- **Major strengths**
+  1. Addresses a clear need: CMA substrate information is scattered, and no dedicated structural database exists.
+  2. Integrates multiple data types (sequence, structure, conservation, interaction networks) into a single queryable resource.
+  3. Provides both curated content and an extensible web server for user-submitted queries.
+  4. Includes thoughtful discussion of limitations, including ascertainment bias and isolated-chain SASA calculations.
+  5. The identification of context-dependent motifs as a use case is a valuable demonstration of the resource's potential.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Data completeness and verification
+  - **Claim pointer** The database integrates "103 curated UniProt entries corresponding to experimentally validated CMA substrates, 463 annotated CMA-targeting motifs, structural annotations of 158 canonical motif instances."
+  - **Evidence pointer** Methods, "Curation of CMA-related proteins"; Results, "Comprehensive dataset of CMA substrates"; Table S1A, S1B (not provided)
+  - **Concern** The core dataset is presented only as summary counts. No information is provided on the literature search strategy, inclusion/exclusion criteria, how experimental validation was assessed, or how conflicts between sources were resolved. The supplementary tables that would document individual entries are not available for review. Without this, the completeness and accuracy of the curated dataset cannot be evaluated.
+  - **Why it matters** A database's value depends entirely on the quality and transparency of its underlying curation. If entries are missing, incorrectly annotated, or inconsistently classified, all downstream analyses and user queries will inherit these errors. The authors claim this is the "first dedicated CMA substrate database," which raises the bar for documentation.
+  - **Resolution test** Provide the full curation protocol, including search terms, databases queried, inclusion/exclusion criteria, and a list of all entries with their evidence sources. Make supplementary tables available for review. Ideally, compare the curated set against a systematic literature search to demonstrate completeness.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Structural annotation methodology
+  - **Claim pointer** "~72% of the identified CMA-targeting motifs are located within α-helical regions. ~81% of the motifs are observed to be solvent-exposed overall."
+  - **Evidence pointer** Results, "Sequence and structural annotations"; Fig. 3; Figure S1–S3 (not provided)
+  - **Concern** The methodology for assigning secondary structure and solvent accessibility is described only briefly. DSSR is mentioned for secondary structure, but the specific DSSP version, assignment criteria, and how AlphaFold models were handled (e.g., per-residue confidence filtering) are not specified. For SASA, the threshold of 25% is cited from prior work, but it is unclear whether calculations were performed on full-length models, isolated domains, or motif-only peptides. The distinction between experimental and predicted structures in the reported percentages is also unclear.
+  - **Why it matters** The central scientific claims of this paper are the structural preferences of CMA motifs. If the methodology is not reproducible, or if low-confidence AlphaFold regions are treated equivalently to high-resolution experimental structures, the reported percentages could be artifacts of the prediction pipeline rather than biological features.
+  - **Resolution test** Provide a detailed, step-by-step description of the structural annotation pipeline, including software versions, parameters, and any confidence-based filtering. Report the percentages separately for experimental structures versus AlphaFold predictions. Show that the results are robust to reasonable variations in methodology (e.g., different SASA thresholds, alternative secondary structure assignors).
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Web server functionality and reproducibility
+  - **Claim pointer** "The CMAdb developed in this study is freely accessible via the webserver at https://cma-substrates.co.in."
+  - **Evidence pointer** Methods, "Website design, architecture, and implementation"; Results, "Development of a web server"
+  - **Concern** The web server is a central deliverable, but no evidence of its functionality is presented beyond screenshots. There is no user testing data, no demonstration of query performance on diverse inputs, no documentation of error handling, and no statement about long-term maintenance or data versioning. The described architecture (Flask, SQLite, S3) is reasonable, but the actual deployment cannot be verified from the manuscript.
+  - **Why it matters** A database paper's claims are only as strong as the resource's accessibility and reliability. If the server is slow, frequently down, or returns incorrect results for edge cases, the scientific contribution is diminished. The authors state baseline response times, but these are not backed by any benchmarking methodology.
+  - **Resolution test** Provide evidence of web server testing, including query success rates, response time measurements under load, and handling of invalid inputs. Include a data versioning and update policy. Ideally, provide a link to a live demo or a containerized version for local deployment.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Context-dependent motif identification
+  - **Claim pointer** "In this study, we leveraged the tool to identify context-dependent motifs in CMA substrates through the integration of sequence and structural annotations, literature-curated evidence of context-dependent conformational transitions, and with template-based structural comparisons."
+  - **Evidence pointer** Abstract; Conclusions
+  - **Concern** This is presented as a key application, but the methods and results for this analysis are not described in the provided text. No specific examples of identified context-dependent motifs are given, no criteria for defining "context-dependent" are stated, and no validation of these predictions is presented. The claim appears in the abstract and conclusions but is not supported by a dedicated results section.
+  - **Why it matters** If the tool can genuinely identify motifs whose functionality depends on conformational context, this would be a significant advance. As presented, this claim is unsubstantiated and cannot be evaluated. It may be that the full manuscript contains this analysis, but it is not visible in the provided material.
+  - **Resolution test** Provide a dedicated section describing the methodology for identifying context-dependent motifs, specific examples with supporting evidence, and any experimental or literature-based validation. If this analysis is not yet complete, remove or soften the claim.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of classification scheme
+  - **Affected element** Results, "Sequence and structural annotations"
+  - **Evidence pointer** Fig. 3A
+  - **Issue** The classification of substrates into "canonical" and "potential" motif categories is described, but the criteria for assigning a protein to one category over another when both motif types are present are not fully explicit. The text states proteins with both are assigned to canonical, but the rationale and implications are not discussed.
+  - **Required correction** Clarify the classification rules and discuss whether the presence of potential motifs in canonical-classified proteins could affect downstream interpretations.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Results, "Sequence and structural annotations"
+  - **Evidence pointer** Fig. 3B, 3C
+  - **Issue** Percentages are reported without confidence intervals or statistical tests. For example, the difference in exposure between central and non-central residues is described but not tested for significance.
+  - **Required correction** Add appropriate statistical tests (e.g., chi-square or Fisher's exact test for proportions) and report effect sizes or confidence intervals where relevant.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Figure quality and accessibility
+  - **Affected element** Fig. 5
+  - **Evidence pointer** Fig. 5 legend
+  - **Issue** The screenshot-based figure is dense and may be difficult to interpret in print. The legend describes many features, but the figure itself may not clearly show all of them at publication resolution.
+  - **Required correction** Consider splitting Fig. 5 into multiple panels or providing a higher-resolution version with callouts for each described feature.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Terminology consistency
+  - **Affected element** Throughout
+  - **Evidence pointer** Abstract; Methods; Results
+  - **Issue** The terms "KFERQ-like motifs," "canonical motifs," and "CMA-targeting motifs" are used somewhat interchangeably. While the definitions are implied, explicit and consistent terminology would improve readability.
+  - **Required correction** Define all terms at first use and use them consistently throughout.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Comparison with existing resources
+  - **Affected element** Background; Conclusions
+  - **Evidence pointer** Not specified
+  - **Issue** The authors state this is the "first dedicated CMA substrate database," but do not discuss how it relates to broader autophagy databases or general protein databases that may include CMA annotations.
+  - **Required correction** Add a brief comparison with existing resources (e.g., Autophagy Database, Human Autophagy Database) to clarify the unique contribution.
+- **Technical failings that need to be addressed before the case is established**
+  - R1-M1 (data completeness and verification) is blocking because the core dataset cannot be evaluated.
+  - R1-M2 (structural annotation methodology) is blocking because the central scientific claims depend on reproducible methodology.
+  - The context-dependent motif analysis (R1-M4) is not described in the provided material and must be either fully presented or removed from the claims.
+- **Assessment against Nature-style criteria**
+  - **Originality** Moderate. The concept of a structurally annotated CMA substrate database is novel, and the integration of AlphaFold predictions with curated experimental data is timely. However, the underlying methods (motif prediction, structural annotation) are not new; the contribution is in their combination and application.
+  - **Scientific importance** Moderate to high for the autophagy field. A reliable, comprehensive resource could accelerate research on CMA substrate selectivity. The potential to identify context-dependent motifs is scientifically interesting, but this is not yet demonstrated.
+  - **Interdisciplinary readership** Limited. The primary audience is likely specialists in autophagy and protein degradation. Structural biologists and bioinformaticians may find the resource useful, but the presentation is not tailored to a broad readership.
+  - **Technical soundness** Cannot be fully assessed from the provided material. The methodological descriptions are insufficient to evaluate reproducibility, and the key quantitative claims lack supporting data. The web server's functionality is not independently verifiable.
+  - **Readability for nonspecialists** The manuscript is generally well-written and accessible to a biological audience. However, some sections (e.g., the detailed web server architecture) may be of limited interest to nonspecialists and could be condensed.
+- **Recommendation posture** Supportive if technical concerns are resolved. The resource addresses a real need, and the concept is sound. However, the current evidence base is insufficient to establish the database's accuracy, completeness, and utility. The authors must provide full curation documentation, detailed structural annotation methodology, and evidence of web server functionality. The context-dependent motif analysis must be either fully presented or removed from the claims.
+
+## Risk / unsupported claims
+- The claim that CMAdb is the "first dedicated CMA substrate database" cannot be verified without a systematic comparison with existing resources.
+- The quantitative claims (72% α-helical, 81% solvent-exposed) are not fully supported without detailed methodology and access to the underlying data.
+- The claim of identifying context-dependent motifs is unsupported in the provided material; no methods or results for this analysis are presented.
+- The statement that the database provides "approximately 8000 superimposed structures" is not verifiable without access to the database or a detailed description of how this number was computed.
+- The assertion that AlphaFold predictions reflect "structural tendencies" rather than rigid states is an interpretation that goes beyond the data presented.

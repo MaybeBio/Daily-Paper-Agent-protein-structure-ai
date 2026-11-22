@@ -1,0 +1,72 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report structure-guided engineering of phospholipase D (PLD) to enhance synthesis of phosphatidyldisaccharides, specifically identifying mutant R34(W217N) that increases phosphatidylmaltoside conversion from 0.56 +/- 0.03% to 75.45 +/- 0.49%. The mutant also improves production of other phosphatidyldisaccharides. Molecular dynamics simulations are used to propose a mechanistic explanation involving reduced steric crowding, strengthened interactions near HKD motifs, and improved donor hydroxyl positioning.
+- **Visible evidence base** Abstract text only; no experimental methods, sequence alignments, structural coordinates, simulation parameters, or quantitative data beyond the single conversion value pair
+- **Missing materials affecting confidence** Full methods, experimental replicates and statistics, enzyme kinetics data, substrate specificity data, structural models and validation, MD simulation protocols and convergence analyses, comparison with prior benchmarks, and any supporting figures or tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting enzyme engineering result with a plausible mechanistic hypothesis. However, the evidence base available for review is limited to the abstract, which precludes verification of the central claims regarding conversion efficiency, substrate scope, and mechanistic interpretation. The reported improvement in conversion is substantial and could be of interest to the biocatalysis community, but the mechanistic claims derived from molecular dynamics simulations require careful validation that cannot be assessed from the supplied material.
+- **Who would be interested in the results, and why** Researchers in enzyme engineering, phospholipid biochemistry, and biocatalytic synthesis of glycosylated lipids would find the results relevant. The work addresses a known limitation of PLD in accepting disaccharide donors, and the reported mutant could serve as a starting point for further engineering. The mechanistic insights, if validated, would inform rational design of PLD variants for broader substrate acceptance.
+- **Major strengths** The reported conversion improvement is large and clearly quantified. The engineering strategy is structure-guided, which provides a rational basis for the mutation choice. The substrate scope extension beyond maltoside suggests generalizability of the approach. The combination of experimental conversion data with molecular dynamics simulations represents a comprehensive approach to understanding the underlying mechanism.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The mutant R34(W217N) increased phosphatidylmaltoside conversion from 0.56 +/- 0.03% to 75.45 +/- 0.49%.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract reports a single conversion value pair without specifying reaction conditions, enzyme loading, substrate concentrations, reaction time, or the number of independent replicates. The standard deviations are provided, but the experimental design underlying these values is not described.
+  - **Why it matters** Conversion percentages are highly dependent on reaction conditions. Without knowing the conditions under which both the wild-type and mutant were evaluated, it is impossible to determine whether the improvement reflects a genuine catalytic advantage or an artifact of suboptimal wild-type conditions. The magnitude of the improvement (over 130-fold) is unusual and warrants scrutiny of the experimental setup.
+  - **Resolution test** Provide full experimental details including reaction conditions, enzyme and substrate concentrations, time courses, and replicate numbers. Show that the wild-type conversion is not artificially suppressed by non-optimal conditions and that the mutant improvement is reproducible across independent experiments.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Mechanistic support
+  - **Claim pointer** Molecular dynamics simulations indicated that W217N relieved steric crowding at the active-site entrance, strengthened van der Waals and hydrogen-bond interactions near the HKD motifs, and favored donor hydroxyl positioning for nucleophilic attack, thereby stabilizing the enzyme-substrate complex and improving catalytic efficiency.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The mechanistic claims are based entirely on molecular dynamics simulations, but no simulation details are provided. The abstract does not describe the simulation length, force field, system setup, equilibration protocol, or how the relevant interactions were quantified. The causal link between the observed structural changes and the improved catalytic efficiency is asserted rather than demonstrated.
+  - **Why it matters** Molecular dynamics simulations can support mechanistic hypotheses, but they are only meaningful when the simulation methodology is sound and the analysis is rigorous. Without these details, the mechanistic interpretation cannot be evaluated. Moreover, simulations alone cannot establish causality; they can only provide a plausible structural rationale that must be consistent with experimental data.
+  - **Resolution test** Provide full simulation methods, including force field parameters, simulation timescales, convergence checks, and analysis protocols. Show that the proposed interactions are statistically robust across replicate simulations and that the structural observations are consistent with experimental mutagenesis data beyond the single reported mutant.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability
+  - **Claim pointer** The mutant also markedly enhanced production of phosphatidylsucroside, phosphatidyllactoside, and phosphatidyllactofructoside, exceeding previous benchmarks.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract states that the mutant enhanced production of three additional phosphatidyldisaccharides and exceeded previous benchmarks, but no quantitative data are provided for these substrates. The term "markedly enhanced" is not defined, and the comparison to "previous benchmarks" is not specified.
+  - **Why it matters** The generalizability of the engineering strategy is a key claim of the work. Without quantitative data for these additional substrates, it is not possible to assess the breadth of the improvement or whether the effect is specific to maltoside or general across disaccharide donors. The comparison to prior benchmarks is also unverifiable without specific references and values.
+  - **Resolution test** Provide conversion or yield data for each additional substrate with appropriate controls and statistical analysis. Clearly identify the prior benchmarks being compared and show that the improvements are statistically significant and practically meaningful.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Nomenclature clarity
+  - **Affected element** Mutant designation
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The mutant is designated as "R34(W217N)," which is ambiguous. It is unclear whether this indicates a single mutation W217N in a variant named R34, or two mutations R34 and W217N, or a mutation at position 34 that is somehow related to W217N.
+  - **Required correction** Clarify the mutant nomenclature. If it is a single W217N mutation, state this explicitly. If it is a double mutant, list both mutations clearly.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Conversion data
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract reports conversion values with standard deviations but does not state the number of replicates or the statistical test used to establish significance of the difference between wild-type and mutant.
+  - **Required correction** State the number of independent replicates and the statistical method used to compare wild-type and mutant conversions.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Mechanistic terminology
+  - **Affected element** "Nucleophilic attack" description
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The phrase "favored donor hydroxyl positioning for nucleophilic attack" is mechanistically imprecise. In PLD-catalyzed transphosphatidylation, the donor hydroxyl acts as the nucleophile that attacks the phosphatidyl-enzyme intermediate. The abstract should clarify which hydroxyl group is being positioned and how this positioning is quantified in the simulations.
+  - **Required correction** Specify the donor hydroxyl group involved and describe how the positioning was assessed in the simulations, such as through distance or angle measurements relative to the reactive phosphorus atom.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The central claims of enhanced conversion, mechanistic interpretation, and substrate generalizability cannot be verified from the abstract alone. Full experimental and simulation details are required to establish the case.
+- **Assessment against Nature-style criteria** Originality: The work addresses a specific limitation in PLD substrate acceptance and proposes a mechanistic explanation, which is a reasonable contribution to the enzyme engineering field. However, the abstract does not demonstrate conceptual novelty beyond incremental improvement of a known enzyme. Scientific importance: The synthesis of phosphatidyldisaccharides has potential applications, but the broader significance is not clearly articulated in the abstract. Interdisciplinary readership: The work sits at the interface of enzymology, biocatalysis, and computational chemistry, which could attract a cross-disciplinary audience if the mechanistic claims are well supported. Technical soundness: Cannot be assessed from the abstract alone. The reported conversion data lack experimental context, and the simulation-based mechanistic claims lack methodological detail. Readability for nonspecialists: The abstract is reasonably accessible, though the mechanistic section assumes familiarity with enzyme catalysis and molecular dynamics concepts.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a promising result, but the lack of experimental and computational detail prevents verification of the central claims. The work could become publishable if the full manuscript provides rigorous experimental data, complete simulation methods, and clear statistical analysis.
+
+## Risk / unsupported claims
+- The claim that W217N "relieved steric crowding at the active-site entrance" is unsupported without structural or simulation evidence showing the wild-type residue causes crowding.
+- The claim that the mutant "strengthened van der Waals and hydrogen-bond interactions near the HKD motifs" is unsupported without quantitative interaction analysis from simulations.
+- The claim that the mutant "favored donor hydroxyl positioning for nucleophilic attack" is unsupported without specific geometric measurements from simulations.
+- The claim that the mutant "markedly enhanced production" of three additional substrates is unsupported without quantitative data.
+- The claim that the results "exceeded previous benchmarks" is unverifiable without specific references and comparative data.
+- The mechanistic conclusion that the observed structural changes "stabilized the enzyme-substrate complex and improved catalytic efficiency" is asserted without direct experimental evidence linking structure to function.

@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2611.20986v1",
+  "title": "Calpha: Toward Native Biomolecular Intelligence in a General-Purpose Language Model",
+  "authors": "Yong Liu; Zhanpeng Shi; Peicong Lin; Zhenyi Zhong; Yizhou Dang; Wendi Wu; Haoling Li; Shuangjia Zheng",
+  "journal": "",
+  "published_date": "2026-11-16",
+  "window": {
+    "start": "2026-11-15",
+    "end": "2026-11-21"
+  },
+  "score": 8,
+  "one_liner_zh": "该文提出Calpha，将大语言模型与蛋白质结构预测头结合，使LLM能直接输出单链蛋白结构，属于蛋白质结构预测与AI方法融合的创新工作，与本课题高度相关。",
+  "abstract": "Biomolecular foundation models predict the structures of proteins and their complexes accurately, and large language models (LLMs) reason in natural language, but the two remain separate: the abilities of the former are not part of a general-purpose LLM, and the reasoning of the latter does not enter a structure prediction. Calpha aims at one general model that folds proteins and complexes, understands protein sequence and structure, and lets its language reasoning influence the structures it predicts. This report covers the first step, in which an LLM outputs single-chain protein structures. Qwen3.5-9B reads a sequence enriched with ESM2 residue features. It can respond in text or emit a token that invokes a pretrained SimpleFold structure head, which receives information about the protein only through Qwen's residue states. Under a fixed folding request, the head achieves mean TM-scores of 0.808 on the FoldBench-334 development set, 0.635 on CASP16 domains and 0.900 on a CAMEO-style PDB set. We compare these predictions with a baseline in which ESM2-3B encodes the sequence and a fine-tuned SimpleFold-3B head predicts the coordinates. The two systems also differ in trainable weights, training duration and crop length. For chains of 100--299 residues, all three paired confidence intervals include zero. At 300--600 residues, the mean differences are -0.044, -0.160 and -0.025, respectively. In a separate test, four English request types triggered folding on every evaluated example. Protein training reduced accuracy on a 350-item MMLU-Pro subset from 77.4% to 70.3%. An LLM can therefore output single-chain structures from its own states, with lower long-chain scores in the current comparisons and reduced accuracy on the evaluated MMLU-Pro subset. Complex prediction, structure understanding and the effect of language reasoning on the predicted coordinates remain future work.",
+  "abstract_zh": "生物分子基础模型能够准确预测蛋白质及其复合物的结构，而大型语言模型（LLMs）在自然语言中进行推理，但两者仍保持分离：前者的能力不包含在通用LLM中，后者的推理也不进入结构预测。Calpha旨在构建一个通用模型，既能折叠蛋白质和复合物，又能理解蛋白质序列和结构，并让其语言推理影响所预测的结构。本报告涵盖第一步，即LLM输出单链蛋白质结构。Qwen3.5-9B读取富含ESM2残基特征的序列。它可以以文本形式响应，或发出一个令牌，调用预训练的SimpleFold结构头，该结构头仅通过Qwen的残基状态获取蛋白质信息。在固定折叠请求下，该结构头在FoldBench-334开发集上达到平均TM分数0.808，在CASP16结构域上为0.635，在CAMEO风格的PDB集上为0.900。我们将这些预测与基线进行比较，其中ESM2-3B编码序列，微调的SimpleFold-3B头预测坐标。两个系统在可训练权重、训练持续时间和裁剪长度方面也有所不同。对于100-299残基的链，所有三个配对置信区间均包含零。在300-600残基时，平均差异分别为-0.044、-0.160和-0.025。在另一项测试中，四种英语请求类型在每个评估示例上都触发了折叠。蛋白质训练将350项MMLU-Pro子集的准确率从77.4%降至70.3%。因此，LLM可以从其自身状态输出单链结构，在当前比较中长链分数较低，且在评估的MMLU-Pro子集上准确率降低。复合物预测、结构理解以及语言推理对预测坐标的影响仍是未来工作。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2611.20986v1",
+  "source_url": "https://arxiv.org/abs/2611.20986v1",
+  "paper_page_path": "papers/arxiv/2611.20986v1/index.html"
+}

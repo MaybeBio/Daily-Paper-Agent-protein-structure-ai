@@ -1,0 +1,24 @@
+{
+  "source": "biorxiv",
+  "id": "10.64898/2026.11.13.766417",
+  "title": "IMPRESS: AI-coupled HPC workflows for protein design",
+  "authors": "Mason Hooten; Amanda Liyanaarachchi; Aymen Alsaadi; Mariya Goliyad; Shantenu Jha; Sagar D. Khare",
+  "journal": "bioRxiv",
+  "published_date": "2026-11-17",
+  "window": {
+    "start": "2026-11-15",
+    "end": "2026-11-21"
+  },
+  "score": 7,
+  "one_liner_zh": "该文提出IMPRESS框架，将蛋白质设计流水线构建为可自适应调整采样策略的有状态对象，通过AI耦合HPC工作流优化生成、逆折叠和结构预测的级联过程，虽侧重工程框架而非新模型，但直接针对蛋白质结构设计问题，方法上结合AI与计算，具有较强相关性。",
+  "abstract": "Protein design campaigns are often run as multi-stage pipelines with a generative backbone model, an inverse-folding model, and a structure predictor chained together in that order. The stages differ by one to two orders of magnitude in cost per candidate, and the allocation of sampling effort across them is fixed before a campaign begins. Such a filter cascade can only discard candidates. It cannot redirect sampling toward the regions of design space a model stack can reach, and for targets whose constraints are far from the generative model’s training distribution it may return no solution at any practical sample count. We present IMPRESS (Integrated Machine-learning for PRotein Structures at Scale), a framework in which design pipelines are stateful objects that halt, continue, resample, or branch at runtime from their own accumulated results. Adaptive decisions are evaluated asynchronously with respect to execution, so a campaign refines itself without global synchronization. We apply IMPRESS to three problems: backbone generation on discontinuous enzyme active-site motifs, de novo small-molecule binder design, and PDZ binder redesign. Adaptive parameterization solves active-site motifs carried on three or more discontinuous residue islands that a fixed cascade does not solve, shifts the realized task mix toward inexpensive sequence exploration, and produces sequence ensembles that explore broadly but stay near their inputs. All comparisons reported here are between in silico metrics. We expect that adaptive parameterization will matter most for targets furthest from the training distributions of the underlying models, and that the same primitives will accommodate experimental measurement as a steering signal. TOC Graphic",
+  "abstract_zh": "蛋白质设计活动通常以多阶段流水线形式运行，依次串联生成骨干模型、逆折叠模型和结构预测器。各阶段在每候选成本上相差一到两个数量级，且采样工作的分配在活动开始前即已固定。这种过滤级联只能丢弃候选，无法将采样重定向至模型堆栈可达的设计空间区域，对于约束条件远离生成模型训练分布的目标，在实际采样数量下可能无法返回任何解决方案。我们提出IMPRESS（大规模蛋白质结构的集成机器学习），这是一个框架，其中设计流水线为有状态对象，可在运行时根据自身累积结果暂停、继续、重采样或分支。自适应决策相对于执行异步评估，因此活动无需全局同步即可自我优化。我们将IMPRESS应用于三个问题：不连续酶活性位点基序上的骨干生成、从头小分子结合剂设计以及PDZ结合剂重新设计。自适应参数化解决了固定级联无法解决的、承载于三个或更多不连续残基岛上的活性位点基序，将实现任务组合转向低成本的序列探索，并产生广泛探索但保持接近其输入的序列集合。此处报告的所有比较均基于计算模拟指标。我们预期自适应参数化对最远离底层模型训练分布的目标最为重要，且相同的原语将能容纳实验测量作为引导信号。TOC图形",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.11.13.766417",
+  "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.13.766417",
+  "paper_page_path": "papers/biorxiv/10.64898_2026.11.13.766417/index.html"
+}

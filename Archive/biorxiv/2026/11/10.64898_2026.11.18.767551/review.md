@@ -1,0 +1,104 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present CarmnaDD, a sequence-only framework using a dual descriptor (composition weight map and position weight function) to predict nitrogenase activity. They report improved regression and classification performance over a prior multi-feature model (Carmna) on the same dataset, and provide interpretability analyses linking positional encoding, 3-mer fragment composition, sliding-window signals, conservation patterns, and structural mapping to functional relevance.
+- **Visible evidence base** Abstract text only; no quantitative details beyond reported metrics (R2, AUC, F1, FDR, ρ), no dataset description, no model architecture, no validation procedure, no structural mapping details
+- **Missing materials affecting confidence** Full manuscript, methods section, figures, tables, supplementary information, dataset specifications, baseline comparisons, statistical test details, structural coordinates and mapping procedure
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting sequence-based approach to nitrogenase activity prediction with interpretability components. However, the evidence provided is insufficient to evaluate the validity of the core claims. Key methodological details, dataset characteristics, baseline fairness, and statistical rigor are not assessable from the abstract alone. The interpretability findings are suggestive but lack the supporting quantitative and procedural context needed to establish their robustness.
+- **Who would be interested in the results, and why** Researchers in enzyme engineering, nitrogen fixation biology, and computational biology would be interested. Those working on sequence-function prediction methods, particularly in cases where interpretability is prioritized, may find the dual descriptor approach relevant. The structural mapping of predictive windows onto NifH could interest structural biologists studying nitrogenase assembly and function.
+- **Major strengths** The framework is purely sequence-driven, which addresses a practical bottleneck in high-throughput screening. The dual descriptor design offers a potentially interpretable alternative to black-box protein language model embeddings. The inclusion of multiple complementary interpretability analyses (periodic term analysis, fragment enrichment, sliding-window scanning, conservation correlation, structural mapping) suggests a thoughtful effort to move beyond feature contribution levels.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "On the same dataset used by Carmna, CarmnaDD attains R2 = 0.60 for regression and AUC = 0.94 and F1 = 0.86 for classification, better than our previous Carmna, which integrates multiple features."
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The claim of superiority over Carmna cannot be evaluated without knowing the exact dataset split, the number of sequences, the sequence identity thresholds, the cross-validation scheme, and whether the comparison was performed under identical conditions. The abstract does not state whether the same train/test partitions were used, whether hyperparameters were optimized separately, or whether statistical significance of the performance differences was tested.
+  - **Why it matters** Without a controlled comparison, the reported improvement could arise from differences in data handling, evaluation protocol, or random variation. The core value proposition of the method depends on this comparison being fair and statistically grounded.
+  - **Resolution test** Provide the full experimental setup including dataset size, sequence redundancy reduction, cross-validation strategy, and a statistical test (e.g., paired bootstrap or repeated CV with confidence intervals) demonstrating that the performance difference is significant.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Interpretability analysis shows that the amplitude of the periodic terms of the PWF decreases as the rank increases, indicating that the positional encoding strategy adapts to the rank."
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The claim that decreasing amplitude with increasing rank indicates adaptation is an interpretive leap. The abstract does not explain what "rank" refers to, how the periodic terms are defined, what the amplitude values are, or what null expectation would be. Without a defined baseline or a formal test, this observation could be a trivial property of the model architecture rather than evidence of meaningful adaptation.
+  - **Why it matters** This is presented as a key interpretability result. If the pattern is an artifact of the functional form of the PWF, the conclusion would be misleading. The reader cannot assess whether this finding carries biological or methodological significance.
+  - **Resolution test** Define the rank variable, show the amplitude values across ranks, and provide a comparison against a null model (e.g., randomized sequences or a model with fixed positional weights) to demonstrate that the observed trend is non-trivial.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Sliding-window scanning identifies fragments significantly associated with activity (FDR < 0.05), and the strongest window displays a D-X-E pattern with conserved flanks and a polymorphic center, sequences carrying R at the central position showing the highest activity."
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The statistical framework for the sliding-window analysis is not described. The abstract does not state what test was used, how multiple testing was controlled beyond the FDR threshold, what the window size was, how the background distribution was defined, or how the "strongest window" was selected. The claim about R at the central position conferring highest activity requires knowledge of the number of sequences carrying each residue, the effect size, and the confidence interval.
+  - **Why it matters** This is a central biological finding with potential mechanistic implications. Without a clear statistical procedure, the finding cannot be distinguished from a multiple-testing artifact or a small-sample effect.
+  - **Resolution test** Describe the statistical test, the multiple-testing correction procedure, the window size and step, the background model, and provide effect sizes with confidence intervals for the residue-specific activity comparisons.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Conservation is significantly negatively correlated (ρ = −0.30) with description intensity."
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The correlation coefficient is reported without a p-value, confidence interval, or sample size. The abstract does not state what "description intensity" means operationally, how conservation was quantified, or whether the correlation was computed across positions, sequences, or windows. A ρ of −0.30 could be meaningful or negligible depending on the sample size and the units of analysis.
+  - **Why it matters** This correlation is used to support the biological relevance of the description. Without statistical context, the reader cannot judge whether this is a robust signal or a weak association.
+  - **Resolution test** Report the sample size, p-value, confidence interval, and clearly define both variables and the unit of analysis.
+  - **Concern ID** R1-M5
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Mapping the key windows onto the protein structure shows that four highly correlated windows converge on the nucleotide-binding interface and the conformational-transmission/protein-docking interface of NifH."
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The structural mapping is described without any procedural detail. The abstract does not state which structure was used, how the windows were mapped onto the structure, what "highly correlated" means in this context, or how the interface annotations were derived. The convergence claim requires a statistical assessment of whether the observed overlap with known interfaces is greater than expected by chance.
+  - **Why it matters** This is the most mechanistically informative claim in the abstract. If the mapping procedure is not rigorous, the conclusion about functional relevance is unsupported.
+  - **Resolution test** Provide the PDB identifier, the mapping algorithm, the definition of interface residues, and a permutation or enrichment test showing that the observed convergence is statistically significant.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Dataset description
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract refers to "the same dataset used by Carmna" but does not describe the dataset composition, size, or source.
+  - **Required correction** Provide a brief dataset description in the abstract or refer to a specific table in the full manuscript.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The terms "composition weight map," "position weight function," and "description intensity" are introduced without operational definitions.
+  - **Required correction** Define these terms concisely in the abstract or indicate where formal definitions appear in the main text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Baseline comparison
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The comparison with Carmna is mentioned but no other baselines are referenced, leaving the reader unsure of the state of the art.
+  - **Required correction** Mention at least one additional baseline or state explicitly that Carmna is the current best method on this dataset.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Performance metrics
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** R2, AUC, and F1 are reported as point estimates without variance or confidence intervals.
+  - **Required correction** Report confidence intervals or standard deviations for the main performance metrics.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Interpretability
+  - **Affected element** Fragment enrichment
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The claim that high-weight 3-mer fragments are enriched in polar uncharged residues is presented without an enrichment statistic or background comparison.
+  - **Required correction** Provide the enrichment score and the background model used for comparison.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (comparison fairness and statistical significance), R1-M2 (interpretation of periodic term trend without null model), R1-M3 (sliding-window statistical framework), R1-M4 (correlation without statistical context), R1-M5 (structural mapping without procedural or statistical rigor)
+- **Assessment against Nature-style criteria** Originality: The dual descriptor approach appears novel in its combination of learnable composition and position components for sequence-based prediction, though the abstract does not allow full assessment of novelty relative to existing interpretable sequence models. Scientific importance: Nitrogenase activity prediction has practical relevance for sustainable ammonia production, and a purely sequence-based interpretable method could be valuable, but the importance claim depends on the robustness of the findings, which is not yet established. Interdisciplinary readership: The work bridges computational biology, enzymology, and structural biology, and the abstract is written accessibly for a broad audience. Technical soundness: Not assessable from the abstract; the reported metrics and interpretability findings lack the statistical and procedural context required for evaluation. Readability for nonspecialists: The abstract is generally clear, though some terms (dual descriptor, composition weight map, position weight function) are introduced without sufficient explanation for a general reader.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting framework and suggestive findings, but the absence of methodological detail, statistical context, and controlled comparisons prevents validation of the core claims. A full manuscript with complete methods, figures, and supplementary materials would be required to assess whether the case can be made.
+
+## Risk / unsupported claims
+- The claim that CarmnaDD is "better than" Carmna is unsupported without details on the comparison protocol and statistical testing.
+- The claim that decreasing periodic term amplitude with rank indicates adaptive positional encoding is unsupported without a null model or formal definition.
+- The claim that the strongest sliding window displays a D-X-E pattern with R at the central position conferring highest activity is unsupported without the statistical framework and effect sizes.
+- The claim that conservation is negatively correlated with description intensity is unsupported without p-value, confidence interval, and sample size.
+- The claim that key windows converge on specific NifH interfaces is unsupported without structural mapping details and enrichment testing.
+- The overall claim of a framework that "balances performance and interpretability" is not assessable from the abstract alone.

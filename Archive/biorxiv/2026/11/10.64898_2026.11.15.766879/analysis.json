@@ -1,0 +1,24 @@
+{
+  "source": "biorxiv",
+  "id": "10.64898/2026.11.15.766879",
+  "title": "FoldMapper: Protein Inverse Folding Model with Structure-Derived Evolutionary Profiles and a Multiscale Graph Encoder",
+  "authors": "Haelyn Kim; Juyong Lee",
+  "journal": "bioRxiv",
+  "published_date": "2026-11-17",
+  "window": {
+    "start": "2026-11-15",
+    "end": "2026-11-21"
+  },
+  "score": 9,
+  "one_liner_zh": "该文提出FoldMapper，利用结构同源物构建进化谱并借助多尺度图编码器进行蛋白质逆折叠序列设计，在序列恢复率和结构自洽性上超越现有方法，直接命中蛋白质结构计算与序列设计核心课题。",
+  "abstract": "Protein inverse folding designs amino-acid sequences that fold into a target backbone structure. Existing deep-learning methods exploit backbone geometry but not evolutionary statistics. Those statistics come from a multiple sequence alignment, which must be built from a query sequence. That query is the sequence to be designed, so the dependency is circular. We present FoldMapper, an inverse folding model that breaks this circularity. It retrieves structural homologues by shape alone, then aggregates their amino-acid identities into a per-residue structural position-specific frequency (SPSF) profile. A Multiscale Graph Encoder passes a sparse profile-conditioned encoding into a dense structure-conditioned message-passing network. FoldMapper reaches 60.0% best-of-100 sequence recovery on TED domains, 64.9% on PDB, and 51.3%/53.1% on PPIBindBench non-peptide and peptide binders. Across both benchmarks, it lies on the recovery–diversity Pareto front. Structure self-consistency surpasses all baselines on RFdiffusion de novo monomer and binder backbones, and matches the strongest baselines on natural proteins. Ablations and profile-quality analyses show that structure itself encodes recoverable evolutionary information, accessible without a sequence-homology search.",
+  "abstract_zh": "蛋白质逆折叠设计将氨基酸序列折叠成目标骨架结构。现有的深度学习方法利用骨架几何信息，但未利用进化统计信息。这些统计信息来源于多序列比对，而多序列比对必须基于查询序列构建。该查询序列正是待设计的序列，因此这种依赖关系是循环的。我们提出了FoldMapper，一种打破这种循环性的逆折叠模型。它仅通过形状检索结构同源物，然后将其氨基酸身份聚合成每个残基的结构位置特异性频率（SPSF）谱。多尺度图编码器将稀疏的谱条件编码传递到密集的结构条件消息传递网络中。FoldMapper在TED域上达到60.0%的最佳100序列恢复率，在PDB上达到64.9%，在PPIBindBench非肽和肽结合物上分别达到51.3%和53.1%。在两个基准测试中，它均位于恢复率-多样性帕累托前沿。在RFdiffusion从头设计的单体和结合物骨架上，结构自洽性超越了所有基线，并在天然蛋白质上与最强基线相当。消融实验和谱质量分析表明，结构本身编码了可恢复的进化信息，无需序列同源性搜索即可获取。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.11.15.766879",
+  "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.15.766879",
+  "paper_page_path": "papers/biorxiv/10.64898_2026.11.15.766879/index.html"
+}

@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors benchmark diverse mutational effect and drug-target affinity prediction models using deep mutational scanning datasets for the MET kinase domain across 11 inhibitor conditions. They report that current AI models produce largely ligand-invariant predictions despite experimentally distinct inhibitor-dependent fitness landscapes. Ligand-aware geometric models partially recover resistance-associated hotspots, while deep learning affinity prediction models underestimate mutation-induced changes in binding affinity. The authors attribute this deficiency to mutation-invariant structural priors and the absence of mutation-conditioned supervision in affinity datasets. They extend the analysis to additional kinase-inhibitor datasets and conclude that the primary limitation is scarcity of mutation-conditioned protein-ligand training data rather than model architecture alone.
+- **Visible evidence base** Abstract text only; no datasets, benchmark protocols, model specifications, or quantitative results are visible
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, dataset descriptions, model implementation details, baseline definitions, statistical analyses, and extended kinase-inhibitor dataset results
+
+## Reviewer
+- **Overall assessment** The abstract presents a timely and potentially important benchmarking study addressing generalization of AI models to mutation-dependent drug responses. The central observation that current models produce ligand-invariant predictions despite distinct experimental fitness landscapes is compelling and clinically relevant. However, the abstract alone provides insufficient detail to evaluate the rigor of the benchmarking protocol, the statistical robustness of the claims, or the validity of the causal attribution to training data scarcity. The conclusion that data scarcity rather than model architecture is the primary limitation is a strong claim that requires substantial evidence not visible here.
+- **Who would be interested in the results, and why** Computational drug discovery researchers, protein language model developers, structural biology groups working on kinase inhibitors, and clinicians or translational scientists interested in resistance mechanisms. The work directly addresses a practical gap between AI-driven drug discovery tools and their applicability to mutation-dependent therapeutic responses, which is relevant to personalized medicine and resistance prediction.
+- **Major strengths** The study addresses a clinically meaningful and technically underexplored problem. The use of deep mutational scanning data as a benchmark ground truth is appropriate and rigorous. The comparison across multiple model classes, including ligand-aware geometric models, provides a useful landscape of current capabilities. The extension to multiple kinase-inhibitor datasets strengthens the generalizability of the findings.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that "current AI models produce largely ligand-invariant predictions despite experimentally distinct inhibitor-dependent fitness landscapes."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states this as a central finding but provides no quantitative metrics, no definition of "ligand-invariant," no statistical comparison between model predictions and experimental data, and no description of how invariance was measured. Without visible effect sizes, confidence intervals, or baseline comparisons, the strength of this claim cannot be assessed.
+  - **Why it matters** This is the foundational observation of the paper. If the invariance claim is overstated or based on a narrow metric, the entire narrative about model limitations and data scarcity is weakened.
+  - **Resolution test** Provide quantitative metrics (e.g., correlation coefficients, error distributions) comparing model predictions across inhibitor conditions, with statistical significance tests and effect sizes. Define the invariance threshold and show that it is not an artifact of the specific benchmark or metric chosen.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Causal attribution
+  - **Claim pointer** The authors claim that "a primary limitation in improving performance on this task lies in the scarcity of mutation-conditioned protein-ligand training data rather than model architecture alone."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** This is a causal claim about the source of model failure. The abstract provides no ablation studies, no controlled comparisons where training data volume is varied, and no evidence that model architecture improvements would not overcome the data limitation. The claim conflates correlation (models trained on limited data perform poorly) with causation (data scarcity is the primary bottleneck).
+  - **Why it matters** The conclusion directly informs future research directions in the field. If the causal attribution is incorrect, the community may misallocate resources toward data collection rather than architectural innovation.
+  - **Resolution test** Include ablation experiments where models are trained on varying amounts of mutation-conditioned data, or where architectures are systematically varied while holding data constant. Show that performance plateaus with architecture improvements but scales with data volume.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability
+  - **Claim pointer** The authors claim that "we further extended our analysis to several kinase-inhibitor deep mutational scanning datasets and confirm the overall trends."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not specify which kinase-inhibitor datasets were used, how many were analyzed, whether they cover diverse kinase families or inhibitor mechanisms, or what statistical methods were used to confirm the trends. Without this information, the generalizability claim is unverifiable.
+  - **Why it matters** The extension is presented as a key validation of the findings beyond MET. If the additional datasets are limited in scope or analyzed with insufficient rigor, the broader conclusions about model limitations may not hold.
+  - **Resolution test** List the specific datasets, their sizes, inhibitor conditions, and kinase families. Provide quantitative confirmation of the main trends across all datasets, with appropriate statistical tests accounting for multiple comparisons.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "ligand-invariant predictions" is used without a precise operational definition. It is unclear whether this refers to identical predictions across ligands, low variance, or lack of correlation with ligand-specific experimental effects.
+  - **Required correction** Define the term explicitly in the abstract or methods, specifying the metric used to quantify invariance.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Model coverage
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions "diverse mutational effect and drug-target affinity prediction models" but does not enumerate the model classes beyond LigandMPNN and LASErMPNN. The scope of the benchmark is unclear.
+  - **Required correction** Provide a brief enumeration of model categories in the abstract or refer to a table listing all models and their types.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Data availability
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not state whether the deep mutational scanning datasets and benchmark code will be made publicly available, which is critical for reproducibility.
+  - **Required correction** Add a data and code availability statement in the abstract or main text.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (quantitative evidence for ligand invariance), R1-M2 (causal evidence for data scarcity), R1-M3 (details on extended datasets)
+- **Assessment against Nature-style criteria** 
+  - Originality: The work addresses a novel question about generalization of AI models to mutation-dependent drug responses, which is underexplored. The use of deep mutational scanning as a benchmark is a creative approach.
+  - Scientific importance: The findings have direct implications for computational drug discovery and resistance prediction, which are clinically relevant. The potential conclusion about data scarcity could influence research priorities.
+  - Interdisciplinary readership: The topic bridges machine learning, structural biology, and pharmacology, making it relevant to multiple communities. However, the abstract assumes familiarity with both deep mutational scanning and protein language models, which may limit accessibility.
+  - Technical soundness: Cannot be fully assessed from the abstract. The benchmarking protocol, statistical methods, and model implementations are not visible. The causal claim about data scarcity is not supported by the evidence presented.
+  - Readability for nonspecialists: The abstract is reasonably clear but uses field-specific jargon (e.g., "co-folded structure prediction frameworks") without sufficient context. The logical flow from observation to conclusion is understandable.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a promising study with potentially important findings, but the central claims require quantitative support and causal evidence that are not visible. A full manuscript review is necessary to determine whether the case is established.
+
+## Risk / unsupported claims
+- The claim that current AI models produce "largely ligand-invariant predictions" is unsupported without quantitative metrics and statistical comparisons.
+- The claim that the primary limitation is "scarcity of mutation-conditioned protein-ligand training data rather than model architecture alone" is a causal assertion not supported by the abstract evidence.
+- The claim that "ligand-aware geometric models... partially recover experimentally validated resistance-associated hotspots" is unquantified and cannot be evaluated.
+- The claim that "deep learning affinity prediction models underestimate mutation-induced changes in binding affinity" lacks effect sizes or error metrics.
+- The generalizability claim based on "several kinase-inhibitor deep mutational scanning datasets" is unverifiable without dataset details and statistical confirmation.

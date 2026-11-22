@@ -1,0 +1,98 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present SIREN, a sequence-based framework that ranks small molecules against RNA targets using a pretrained RNA language model, molecular language model embeddings, and physicochemical descriptors. They report that SIREN outperforms structure-based methods on four held-out ROBIN riboswitch targets, achieves strong discrimination on an HIV-1 TAR benchmark without an experimental RNA ensemble, and identifies micromolar-affinity binders in prospective screening against IRES-derived RNA hairpins.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary data were supplied
+- **Missing materials affecting confidence** Full methods, model architecture details, training and evaluation protocols, benchmark statistics, prospective screening data, chemical library composition, experimental validation procedures, and all quantitative results
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable approach to RNA-small molecule interaction prediction that avoids the need for tertiary structure. The conceptual framing is clear and the reported results are promising. However, the absence of any quantitative data, methodological detail, or supporting figures means that the core claims cannot be evaluated from the supplied material. The claim of outperforming structure-based methods, the cross-target analysis, and the prospective validation results all require substantial supporting evidence that is not visible here.
+- **Who would be interested in the results, and why** Researchers in RNA-targeted drug discovery, computational chemists working on virtual screening, and developers of language model-based approaches for biomolecular interaction prediction would be interested. The work addresses a recognized bottleneck in RNA drug discovery and offers a structure-free alternative that could be broadly applicable.
+- **Major strengths** The conceptual advance is clear and well motivated. The integration of RNA and molecular language models with physicochemical descriptors is a sensible design choice. The inclusion of prospective experimental validation is a strong feature that goes beyond purely computational benchmarking. The claim of cross-target generalization is important and, if substantiated, would strengthen the case for practical utility.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** SIREN outperforms structure-based methods RNAmigos2, RNAmigos++, and rDock on four held-out ROBIN riboswitch targets in both enrichment and overall discrimination  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** No quantitative results are provided. There are no enrichment scores, discrimination metrics, error bars, or statistical significance values. The comparison to three structure-based methods is stated without any supporting numbers.  
+  - **Why it matters** The central claim of the work is that SIREN outperforms existing structure-based approaches. Without quantitative evidence, this claim cannot be assessed, and the reader cannot determine whether the reported advantage is meaningful or marginal.  
+  - **Resolution test** Provide the relevant metrics for all methods on all four targets, including confidence intervals and statistical tests where appropriate.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** A cross-target derangement analysis confirms that SIREN rankings depend on RNA identity rather than general ligand propensity alone  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The derangement analysis is described but no results are shown. It is unclear what the analysis entails, how it was performed, and what the outcome was.  
+  - **Why it matters** This analysis is presented as evidence that the model is not simply learning a ligand-based bias. Without seeing the analysis and its results, the claim of target-specific learning is unsupported.  
+  - **Resolution test** Describe the derangement procedure and report the quantitative outcome that supports the conclusion.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** On an independent HIV-1 TAR benchmark, SIREN achieves strong discrimination without an experimentally derived RNA conformational ensemble  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** No discrimination metric is reported. The benchmark composition and the comparison baseline are not described.  
+  - **Why it matters** This is a key transferability claim. Without a quantitative result and a clear description of the benchmark, the claim of strong discrimination cannot be verified.  
+  - **Resolution test** Report the discrimination metric, the benchmark details, and the comparison to relevant baselines.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** Prospective screening against IRES-derived RNA hairpins from cMyc and XIAP mRNAs identifies multiple experimentally validated, micromolar-affinity binders from a diverse chemical library  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** No details are given on the chemical library, the number of compounds screened, the hit rate, the affinity values, or the experimental validation method.  
+  - **Why it matters** Prospective experimental validation is a major strength of the work, but without the underlying data the claim is not assessable. The reader cannot judge the significance of the findings or the rigor of the validation.  
+  - **Resolution test** Provide the screening details, hit rates, affinity measurements, and validation protocols.  
+  - **Concern ID** R1-M5  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Reproducibility  
+  - **Claim pointer** SIREN integrates a pretrained RNA language model with molecular language model embeddings and physicochemical descriptors through an interaction network  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** No details are given on the specific language models, the interaction network architecture, the training data, or the training procedure.  
+  - **Why it matters** Reproducibility is a core requirement for computational methods. Without these details, the method cannot be reimplemented or independently evaluated.  
+  - **Resolution test** Provide full methodological details in the main text or supplementary materials.
+
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Terminology  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The term "derangement analysis" is used without definition.  
+  - **Required correction** Define the term and explain the procedure in the main text.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Benchmark description  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The ROBIN riboswitch targets are described as "held-out" but the relationship between the training set and these targets is not specified.  
+  - **Required correction** Clarify the sequence or structural similarity between training and held-out targets.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Comparison framing  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The comparison to structure-based methods is framed as a general advantage, but the abstract does not acknowledge potential trade-offs such as computational cost or applicability limits.  
+  - **Required correction** Add a brief statement on the complementary nature of the approach and any known limitations.
+
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4, R1-M5. The absence of quantitative results and methodological detail means that none of the central claims can be verified from the supplied material.
+
+- **Assessment against Nature-style criteria**  
+  - **Originality** The approach is conceptually original in combining RNA and molecular language models for structure-free interaction prediction. This is a plausible advance over existing methods.  
+  - **Scientific importance** The problem addressed is important for RNA-targeted drug discovery. If the claims are substantiated, the work would have clear practical value.  
+  - **Interdisciplinary readership** The work would appeal to computational biologists, medicinal chemists, and RNA biologists. The abstract is written in a way that is broadly accessible.  
+  - **Technical soundness** Cannot be assessed from the abstract alone. The lack of quantitative results and methodological detail prevents evaluation.  
+  - **Readability for nonspecialists** The abstract is clear and well structured. The terminology is mostly accessible, though "derangement analysis" would benefit from definition.
+
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framing is promising and the reported results are potentially significant, but the absence of quantitative data and methodological detail means that the core claims cannot be evaluated. The manuscript would need to be reviewed in full before a supportive recommendation could be considered.
+
+## Risk / unsupported claims
+- The claim that SIREN outperforms structure-based methods on four ROBIN riboswitch targets is unsupported due to the absence of quantitative results.
+- The claim that cross-target derangement analysis confirms target-specific ranking is unsupported because the analysis and its results are not shown.
+- The claim of strong discrimination on the HIV-1 TAR benchmark is unsupported because no metric is reported.
+- The claim of identifying multiple experimentally validated micromolar-affinity binders in prospective screening is unsupported because no screening or validation data are provided.
+- The general claim that SIREN generalizes to unseen RNA targets and transfers across independent benchmarks is not assessable from the abstract alone.

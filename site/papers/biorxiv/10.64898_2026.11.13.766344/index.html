@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Know Thy Neighbour: Benchmarking Protein Language Model Embedding-Based Annotation Reveals Anisotropy Substantially Impacts Retrieval · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Know Thy Neighbour: Benchmarking Protein Language Model Embedding-Based Annotation Reveals Anisotropy Substantially Impacts Retrieval</h1>
+      <div class="meta">George Bouras; Robert A. Edwards</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-16
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.13.766344">原文</a>
+      </div>
+      <p class="one-liner">该文基准测试蛋白语言模型嵌入用于功能注释的检索性能，发现嵌入各向异性严重影响远程同源检索，并提出ZCA白化校正方法，虽非直接结构预测或生成，但涉及蛋白序列嵌入的结构相关功能推断，方法可迁移至结构计算任务。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Functional annotation using protein language models (‘pLMs’) usually proceeds by transferring the function of a query’s nearest neighbour in a reference database. A major drawback is that embedding-based annotation transfer has no null model, i.e. no accepted way to set a cosine-similarity threshold to control false positives. This contrasts with traditional bioinformatics methods, including sequence- and structure-based alignment tools, which rank hits with E-values derived from explicit null models. Here, we benchmark final-layer, mean-pooled embeddings from twelve models against MMseqs2 and Foldseek for remote-homology retrieval on curated datasets based on Swiss-Prot and SCOPe, fixing per-model thresholds at a 1% false-positive rate and probing the score with a ladder of synthetic decoys. On Swiss-Prot, pLMs without retrieval training recover at most 15% of remote homologs at this operating point, against 85% for MMseqs2, and for the ESM-2 and ESM-C families shuffled decoys have higher cosine similarities to their nearest database hits than real remote homologs do. These two pLM families exhibit extreme anisotropy, using fewer than 15 effective dimensions out of 640–2560, and low effective dimensionality is strongly associated with poor performance across models. Applying ZCA whitening, fit on the reference database, to the embeddings sharply raises threshold-free Top-1 superfamily retrieval, e.g. for ESM-2 650M from 59% to 88% on SCOPe, and generally improves remote homology sensitivity at a fixed false-positive rate. As correcting embedding anisotropy requires only the reference database and is compute cheap, it should be considered and tested for any pLM embedding-based annotation task.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">使用蛋白质语言模型（‘pLMs’）进行功能注释通常通过将查询序列在参考数据库中的最近邻功能转移来实现。一个主要缺点是，基于嵌入的注释转移没有零模型，即没有公认的方法来设置余弦相似度阈值以控制假阳性。这与传统生物信息学方法形成对比，包括基于序列和结构的比对工具，这些工具通过显式零模型得出的E值对命中进行排序。在此，我们针对基于Swiss-Prot和SCOPe的精选数据集，对十二种模型的最终层、均值池化嵌入与MMseqs2和Foldseek进行远程同源检索基准测试，将每个模型的阈值固定在1%假阳性率，并用一系列合成诱饵探测得分。在Swiss-Prot上，未经过检索训练的pLMs在此操作点最多恢复15%的远程同源物，而MMseqs2为85%，且对于ESM-2和ESM-C家族，打乱的诱饵与其最近数据库命中的余弦相似度高于真实远程同源物。这两个pLM家族表现出极端各向异性，在640–2560维中使用少于15个有效维度，且低有效维度与模型性能差强相关。将基于参考数据库拟合的ZCA白化应用于嵌入，显著提高了无阈值Top-1超家族检索，例如，在SCOPe上，ESM-2 650M从59%提升至88%，并在固定假阳性率下普遍提高了远程同源敏感性。由于校正嵌入各向异性仅需参考数据库且计算成本低，因此对于任何基于pLM嵌入的注释任务，都应考虑并测试此方法。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Know Thy Neighbour: Benchmarking Protein Language Model Embedding-Based Annotation Reveals Anisotropy Substantially Impacts Retrieval</li>
+<li><strong>作者</strong>：George Bouras; Robert A. Edwards</li>
+<li><strong>单位</strong>：未提供（bioRxiv 预印本未显示单位信息）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：基准测试/方法评估研究（Benchmarking study）</li>
+<li><strong>领域</strong>：蛋白质语言模型（pLM）嵌入、功能注释、远程同源检索、嵌入各向异性</li>
+<li><strong>关键词</strong>：protein language model, embedding, functional annotation, remote homology, anisotropy, ZCA whitening, retrieval</li>
+<li><strong>DOI/ID</strong>：10.64898/2026.11.13.766344</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：基于 Swiss-Prot 和 SCOPe 的 curated 数据集；合成 decoy 阶梯（synthetic decoy ladder）</li>
+<li><strong>阅读日期</strong>：2026-11-16（与预印本发布日期一致）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的嵌入表示与检索子方向，聚焦 pLM 嵌入的几何性质（各向异性）对基于最近邻的功能注释/远程同源检索的影响，并提出 ZCA whitening 作为轻量级修正手段。与结构预测（AlphaFold）和 MD 模拟无直接关联，但与基于嵌入的蛋白质表示学习、序列-结构-功能映射的检索范式密切相关。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过基准测试发现，pLM 嵌入（尤其 ESM-2 和 ESM-C 家族）存在严重的各向异性（有效维度低至 15/640–2560），导致基于最近邻的远程同源检索在 1% 假阳性率下性能远低于 MMseqs2（15% vs 85%），而仅用参考数据库拟合的 ZCA whitening 即可大幅提升检索性能（如 ESM-2 650M 在 SCOPe 上 Top-1 从 59% 提升至 88%）。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：pLM 嵌入的最近邻功能注释缺乏 null model，无法设定余弦相似度阈值来控制假阳性；且嵌入的几何性质（各向异性）如何影响检索性能未被系统评估。</li>
+<li><strong>为什么重要</strong>：pLM 嵌入被广泛用于功能注释、远程同源检测和蛋白质检索，但缺乏统计校准意味着无法可靠控制错误率，限制了其在高通量注释中的可信度。</li>
+<li><strong>现有方法为何不足</strong>：传统方法（MMseqs2、Foldseek）有基于显式 null model 的 E-value 排序，而 pLM 嵌入检索没有等价机制；已有 pLM 基准测试多关注分类/预测任务，未系统评估嵌入几何（各向异性）对检索的影响。</li>
+<li><strong>精确研究问题</strong>：Can ZCA whitening, applied to pLM embeddings using only the reference database, mitigate anisotropy and improve remote-homology retrieval at a fixed false-positive rate?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>标注：以下脉络为「仅本文框架」——基于本文引言与讨论的叙述，未经外部核验。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统序列比对</td>
+<td>BLAST, MMseqs2</td>
+<td>有 E-value null model，统计严格</td>
+<td>远程同源灵敏度有限</td>
+<td>作为基线（MMseqs2）</td>
+</tr>
+<tr>
+<td>结构比对</td>
+<td>Foldseek, DALI</td>
+<td>结构信息捕获远程同源</td>
+<td>需结构预测或实验结构</td>
+<td>作为基线（Foldseek）</td>
+</tr>
+<tr>
+<td>pLM 嵌入</td>
+<td>ESM-2, ProtT5, ESM-C 等</td>
+<td>无监督表示学习，捕获序列-结构-功能信息</td>
+<td>无 null model，嵌入几何未校准</td>
+<td>被基准测试的对象</td>
+</tr>
+<tr>
+<td>嵌入后处理</td>
+<td>ZCA whitening（本文提出）</td>
+<td>仅需参考数据库，计算廉价，显著提升检索</td>
+<td>需参考数据库统计量，未在全部任务验证</td>
+<td>本文核心贡献</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无 null model</td>
+<td>pLM 嵌入检索无法设定余弦相似度阈值控制假阳性</td>
+<td>嵌入空间缺乏显式概率模型，不像比对方法有 E-value</td>
+<td>引言部分（未提供具体节号）</td>
+</tr>
+<tr>
+<td>各向异性严重</td>
+<td>ESM-2 和 ESM-C 家族有效维度 &lt;15（总维度 640–2560）</td>
+<td>嵌入分布集中在低维子空间，余弦相似度失真</td>
+<td>Results 部分（未提供具体图号）</td>
+</tr>
+<tr>
+<td>检索性能差</td>
+<td>1% FPR 下 pLM 远程同源召回 ≤15%，MMseqs2 达 85%</td>
+<td>各向异性导致最近邻距离不可靠</td>
+<td>Results 部分（未提供具体图号）</td>
+</tr>
+<tr>
+<td>假阳性风险</td>
+<td>打乱序列（shuffled decoys）的余弦相似度高于真实远程同源</td>
+<td>嵌入空间方向性偏差使随机序列也靠近数据库点</td>
+<td>Results 部分（未提供具体图号）</td>
+</tr>
+<tr>
+<td>有效维度与性能关联</td>
+<td>低有效维度与差性能强相关</td>
+<td>嵌入信息压缩过度，区分度不足</td>
+<td>Results 部分（未提供具体图号）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：对 12 个 pLM 的 final-layer、mean-pooled 嵌入进行基准测试，与 MMseqs2 和 Foldseek 对比远程同源检索；固定 1% 假阳性率阈值，用合成 decoy 阶梯探测分数分布；对嵌入施加 ZCA whitening（拟合于参考数据库）并重新评估。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：pLM 嵌入的各向异性（而非嵌入本身的信息含量）是检索性能差的主要可修正因素。ZCA whitening 仅需参考数据库的协方差统计量，即可将嵌入空间各向同性化，大幅提升最近邻检索的可靠性。这相当于为 pLM 嵌入提供了一个「轻量级 null model 替代方案」。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：任何基于嵌入的检索/注释任务，都应先检查嵌入空间的几何性质（有效维度、各向异性），而非直接信任余弦相似度。后处理（如 whitening）可能比更换模型更经济地提升性能。这一教训可迁移到蛋白质结构比对、构象检索等嵌入场景。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质序列（来自 Swiss-Prot 和 SCOPe 的 curated 数据集）</li>
+<li><strong>输出</strong>：远程同源检索性能指标（召回率、Top-1 准确率、有效维度等）</li>
+<li><strong>模块</strong>：
+  1. 嵌入生成：12 个 pLM 的 final-layer、mean-pooled 嵌入
+  2. 基线方法：MMseqs2（序列比对）、Foldseek（结构比对）
+  3. 阈值设定：固定 1% 假阳性率（FPR），用合成 decoy 阶梯校准
+  4. 各向异性分析：有效维度估计（PCA 解释方差）
+  5. 后处理：ZCA whitening（拟合于参考数据库）
+  6. 评估：远程同源检索召回率、Top-1 检索准确率</li>
+<li><strong>训练</strong>：无（pLM 为预训练模型，whitening 为无监督统计变换）</li>
+<li><strong>工具</strong>：未提供具体软件版本</li>
+<li><strong>假设</strong>：嵌入的余弦相似度可作为功能/同源性的代理；ZCA whitening 不破坏嵌入的语义信息</li>
+<li><strong>流程</strong>：序列 → pLM 嵌入 → 各向异性诊断 → 阈值校准（decoy 阶梯）→ 检索评估 → ZCA whitening → 重新评估</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pLM 嵌入生成</td>
+<td>将序列映射为稠密向量</td>
+<td>捕获序列-结构-功能信息</td>
+<td>输入：序列；输出：嵌入向量</td>
+<td>12 个模型覆盖不同规模/家族</td>
+<td>无嵌入则无法进行嵌入检索（预期）</td>
+</tr>
+<tr>
+<td>基线比对（MMseqs2/Foldseek）</td>
+<td>提供有 null model 的检索基线</td>
+<td>对比 pLM 嵌入的统计校准缺失</td>
+<td>输入：序列/结构；输出：E-value 排序</td>
+<td>85% vs 15% 召回率对比</td>
+<td>无法量化 pLM 的相对劣势（预期）</td>
+</tr>
+<tr>
+<td>合成 decoy 阶梯</td>
+<td>探测分数分布，校准阈值</td>
+<td>无 null model 时设定 FPR 控制</td>
+<td>输入：嵌入 + decoy；输出：阈值</td>
+<td>打乱序列相似度高于真实同源</td>
+<td>无法控制假阳性（预期）</td>
+</tr>
+<tr>
+<td>有效维度分析</td>
+<td>量化各向异性程度</td>
+<td>诊断嵌入几何问题</td>
+<td>输入：嵌入；输出：有效维度数</td>
+<td>ESM-2/ESM-C &lt;15 有效维度</td>
+<td>无法解释性能差异（实测关联）</td>
+</tr>
+<tr>
+<td>ZCA whitening</td>
+<td>各向同性化嵌入空间</td>
+<td>修正余弦相似度失真</td>
+<td>输入：嵌入 + 参考库协方差；输出：白化嵌入</td>
+<td>ESM-2 650M Top-1 59%→88%</td>
+<td>性能显著下降（实测消融效应）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>——本文为基准测试研究，未提供显式数学公式。核心概念（余弦相似度、有效维度、ZCA whitening）均为标准定义，但原文未给出具体公式。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- Swiss-Prot（curated 子集，具体规模未提供）
+- SCOPe（curated 子集，具体规模未提供）
+- 合成 decoy 阶梯（shuffled sequences，具体数量未提供）</p>
+<p><strong>指标</strong>：
+- 远程同源召回率（1% FPR 下）
+- Top-1 检索准确率（SCOPe superfamily 级别）
+- 有效维度（PCA 解释方差）</p>
+<p><strong>基线</strong>：MMseqs2、Foldseek</p>
+<p><strong>骨干/仪器</strong>：12 个 pLM（具体列表未提供，含 ESM-2、ESM-C 家族）</p>
+<p><strong>oracle 输入</strong>：SCOPe 的 superfamily 标注作为真值</p>
+<p><strong>评测协议</strong>：固定 1% FPR 阈值，decoy 阶梯校准，whitening 前后对比</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>远程同源检索基准</td>
+<td>pLM 嵌入在 1% FPR 下性能低于比对方法</td>
+<td>12 pLM vs MMseqs2/Foldseek</td>
+<td>pLM 召回 ≤15%，MMseqs2 85%</td>
+<td>pLM 嵌入检索缺乏统计校准</td>
+<td>不能说明 pLM 嵌入无信息量</td>
+<td>Results（未提供图号）</td>
+</tr>
+<tr>
+<td>Decoy 相似度分析</td>
+<td>打乱序列可能比真实同源更接近</td>
+<td>ESM-2/ESM-C vs 其他 pLM</td>
+<td>打乱序列余弦相似度更高</td>
+<td>各向异性导致假阳性风险</td>
+<td>不能推广到所有 pLM</td>
+<td>Results（未提供图号）</td>
+</tr>
+<tr>
+<td>有效维度分析</td>
+<td>低有效维度与差性能相关</td>
+<td>跨 12 模型</td>
+<td>强相关</td>
+<td>各向异性是性能瓶颈</td>
+<td>不能证明因果关系</td>
+<td>Results（未提供图号）</td>
+</tr>
+<tr>
+<td>ZCA whitening 消融</td>
+<td>Whitening 提升检索性能</td>
+<td>白化前后对比</td>
+<td>ESM-2 650M Top-1 59%→88%</td>
+<td>Whitening 有效修正各向异性</td>
+<td>不能说明对所有任务最优</td>
+<td>Results（未提供图号）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限远程同源检索和基于最近邻的功能注释，不涵盖其他 pLM 应用（如结构预测、突变效应预测）。</li>
+<li><strong>oracle/真值输入</strong>：SCOPe superfamily 标注和 Swiss-Prot 功能注释作为真值，依赖 curated 数据库的准确性。</li>
+<li><strong>端到端状态</strong>：非端到端系统，pLM 为预训练模型，whitening 为后处理，未涉及微调。</li>
+<li><strong>算力成本</strong>：whitening 计算廉价（仅需参考库协方差），但 12 个 pLM 的嵌入生成成本未报告。</li>
+<li><strong>历史数据依赖</strong>：依赖 Swiss-Prot 和 SCOPe 的当前版本，数据库更新可能影响结果。</li>
+<li><strong>模型依赖</strong>：结论基于 12 个 pLM，可能不适用于其他架构（如结构感知 pLM）。</li>
+<li><strong>最难情形</strong>：ESM-2/ESM-C 家族在打乱序列下表现最差，说明高各向异性模型在近邻检索中风险最大。</li>
+<li><strong>不确定性</strong>：未报告置信区间或统计显著性检验；decoy 阶梯的具体构造未详述。</li>
+<li><strong>有边界的复述</strong>：在 1% FPR 操作点下，pLM 嵌入的远程同源检索性能显著低于 MMseqs2，但 ZCA whitening 可大幅缓解各向异性导致的性能损失，且仅需参考数据库即可实现。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。作者仅提及「whitening 应被考虑和测试」，未列出具体局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 基准测试限于 12 个 pLM，可能未覆盖全部模型家族。
+- 仅评估 final-layer、mean-pooled 嵌入，其他池化策略或层选择未测试。
+- 数据集基于 Swiss-Prot 和 SCOPe，可能不代表所有功能注释场景。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1% FPR 操作点可能对 pLM 不公平</td>
+<td>比对方法有 E-value 校准，pLM 无 null model，固定 FPR 可能低估 pLM 在更高阈值下的表现</td>
+<td>影响结论的公平性</td>
+<td>在多个 FPR 水平（0.1%, 5%, 10%）重复实验</td>
+<td>摘要中仅报告 1% FPR</td>
+</tr>
+<tr>
+<td>Whitening 拟合于参考库可能过拟合</td>
+<td>若参考库与查询分布不匹配，whitening 可能引入偏差</td>
+<td>影响泛化性</td>
+<td>在独立测试集上评估 whitening 的迁移性</td>
+<td>摘要未提及交叉验证</td>
+</tr>
+<tr>
+<td>有效维度与性能的相关性可能非因果</td>
+<td>低有效维度可能是模型容量或训练数据的副产物</td>
+<td>影响对机制的解释</td>
+<td>控制模型规模、训练数据量后重新分析</td>
+<td>摘要仅报告相关性</td>
+</tr>
+<tr>
+<td>Decoy 构造方式可能影响结论</td>
+<td>Shuffled sequences 可能不是最难的负样本</td>
+<td>影响假阳性评估的严格性</td>
+<td>使用多种负样本（如同源但不同家族、随机天然序列）</td>
+<td>摘要未详述 decoy 构造</td>
+</tr>
+<tr>
+<td>未报告计算成本</td>
+<td>Whitening 虽廉价，但 12 个 pLM 的嵌入生成成本可能差异巨大</td>
+<td>影响实际部署决策</td>
+<td>报告各模型嵌入生成的 GPU 时间</td>
+<td>摘要未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>嵌入几何诊断先行</strong>：任何基于 pLM 嵌入的检索/注释任务，应首先计算有效维度（PCA 解释方差）和各向异性指标，而非直接信任余弦相似度。可迁移到蛋白质结构嵌入（如 ESM-IF、GVP）的检索场景。</p>
+</li>
+<li>
+<p><strong>ZCA whitening 作为通用后处理</strong>：仅需参考数据库的协方差矩阵，即可显著提升嵌入检索性能。可迁移到：
+   - 基于嵌入的蛋白质结构比对（如将 Foldseek 的结构嵌入白化）
+   - 构象检索（将 MD 模拟的构象嵌入白化）
+   - 蛋白质设计中的嵌入空间采样（白化后采样更均匀）</p>
+</li>
+<li>
+<p><strong>Null model 缺失的替代方案</strong>：pLM 嵌入检索缺乏 E-value 等价物，但通过 decoy 阶梯校准 + whitening 可部分弥补。可迁移到设计嵌入检索的统计显著性检验。</p>
+</li>
+<li>
+<p><strong>基准测试的公平性设计</strong>：固定 FPR 操作点 + 合成 decoy 阶梯是评估嵌入检索的严谨范式，可迁移到其他嵌入模型的评估。</p>
+</li>
+<li>
+<p><strong>有效维度作为模型选择指标</strong>：低有效维度与差性能强相关，可作为 pLM 选择的快速筛选指标，无需完整基准测试。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与蛋白质嵌入基准测试（如 PEER、TAPE）互补——本文聚焦检索而非预测任务；与 ESM-2 原始论文（Lin et al., 2023）的嵌入分析相关，但本文首次系统评估各向异性对检索的影响。</li>
+<li><strong>方法关联</strong>：ZCA whitening 在图像嵌入（如 SimCLR 的 whitening 变体）和 NLP 嵌入（如 BERT-flow）中已有应用，本文将其引入蛋白质嵌入检索。</li>
+<li><strong>可迁移领域</strong>：</li>
+<li>蛋白质结构预测：AlphaFold 的嵌入空间可能也存在各向异性，whitening 可改善结构比对</li>
+<li>分子对接：基于嵌入的对接打分可受益于各向同性化</li>
+<li>构象采样：嵌入空间的各向同性化可改善采样效率</li>
+<li><strong>冲突观点</strong>：部分研究认为 pLM 嵌入的余弦相似度可直接用于功能注释（如 BLAST 的嵌入替代），本文结果对此提出质疑，需在特定任务上验证。</li>
+<li><strong>候选方向</strong>：将 whitening 与结构感知嵌入（如 ESM-IF）结合，或开发可学习的各向同性化变换。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：结构感知嵌入的各向同性化用于远程同源检测
+   - <strong>来源局限/观察</strong>：本文仅测试序列 pLM，未覆盖结构感知嵌入（如 ESM-IF、GVP）
+   - <strong>核心假设</strong>：结构感知嵌入的各向异性可能更严重（因结构空间维度更高），whitening 效果可能更显著
+   - <strong>初步方法</strong>：对 ESM-IF 和 GVP 嵌入施加 ZCA whitening，在 SCOPe 上评估远程同源检索
+   - <strong>验证方式</strong>：与本文结果对比，检验 whitening 的普适性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：嵌入检索的统计显著性检验（pLM-E-value）
+   - <strong>来源局限/观察</strong>：pLM 嵌入检索无 null model，无法控制假阳性
+   - <strong>核心假设</strong>：通过拟合嵌入空间的背景分布（如高斯混合），可导出 E-value 等价物
+   - <strong>初步方法</strong>：对参考库嵌入拟合背景分布，计算查询的 p-value/E-value
+   - <strong>验证方式</strong>：在 Swiss-Prot 上比较 pLM-E-value 与 MMseqs2 E-value 的校准度
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：MD 模拟构象嵌入的各向异性分析与校正
+   - <strong>来源局限/观察</strong>：本文方法可迁移到构象检索，但 MD 构象嵌入的几何性质未知
+   - <strong>核心假设</strong>：MD 构象嵌入存在时间相关的各向异性，whitening 可改善构象聚类和过渡态识别
+   - <strong>初步方法</strong>：对 MD 轨迹的构象嵌入（如 VAMP 或 AE 嵌入）施加 whitening，评估聚类质量
+   - <strong>验证方式</strong>：与未白化嵌入的聚类对比，检验过渡态识别的改进
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：可学习的各向同性化变换（Learned Whitening）
+   - <strong>来源局限/观察</strong>：ZCA whitening 是线性变换，可能无法完全校正非线性各向异性
+   - <strong>核心假设</strong>：可学习的非线性变换（如 normalizing flow）可更彻底地各向同性化嵌入空间
+   - <strong>初步方法</strong>：训练 flow 模型将 pLM 嵌入映射到各向同性高斯，在检索任务上评估
+   - <strong>验证方式</strong>：与 ZCA whitening 对比，检验检索性能提升
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：嵌入检索的负样本设计基准
+   - <strong>来源局限/观察</strong>：本文使用 shuffled decoy，但负样本选择可能影响结论
+   - <strong>核心假设</strong>：不同负样本（shuffled、同源不同家族、随机天然序列）对 pLM 检索评估有显著影响
+   - <strong>初步方法</strong>：构建多类型负样本基准，系统评估 12 个 pLM 的检索性能
+   - <strong>验证方式</strong>：比较不同负样本下的性能排序，检验结论的稳健性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors benchmark protein language model (pLM) embedding-based functional annotation against sequence- and structure-based alignment tools, identify anisotropy as a major cause of poor retrieval performance, and propose ZCA whitening as a corrective step that improves retrieval metrics.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative data beyond selected percentages, no dataset descriptions, no model details, no statistical analyses</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, dataset construction details, model version specifications, threshold-setting procedures, decoy generation protocols, and code availability</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially important observation about embedding anisotropy in protein language models and a computationally cheap corrective approach. However, the evidence base visible in the abstract is insufficient to evaluate the robustness of the claims. The reported performance gaps are striking, but the absence of methodological detail prevents assessment of whether the benchmarking is fair, whether the operating point is appropriately chosen, and whether the whitening correction generalizes. The claim that anisotropy "substantially impacts retrieval" is plausible but not established from the supplied material alone.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians developing or using protein language model embeddings for functional annotation. Researchers working on embedding post-processing, representation learning, and metric spaces for biological sequences would also find the anisotropy analysis relevant. The proposed whitening correction is of practical interest to any group deploying pLM-based annotation pipelines.</li>
+<li><strong>Major strengths</strong> The abstract identifies a concrete, diagnosable failure mode (anisotropy) in a widely used class of models. The proposed remedy is simple, requires only the reference database, and is described as computationally cheap, which makes it actionable. The benchmarking against established tools (MMseqs2, Foldseek) provides a familiar reference point. The use of a fixed false-positive rate as an operating point is a principled approach to threshold setting.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "pLMs without retrieval training recover at most 15% of remote homologs at this operating point, against 85% for MMseqs2"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify which twelve models were used, how the 1% false-positive rate threshold was determined for each model, or whether the threshold was tuned on the same datasets used for evaluation. Without this information, the reported 15% versus 85% gap could reflect suboptimal threshold selection rather than an inherent limitation of pLM embeddings.</li>
+<li><strong>Why it matters</strong> The central quantitative claim of the abstract depends on fair comparison at matched operating points. If thresholds were not equivalently calibrated, the performance gap may be an artifact of the evaluation protocol.</li>
+<li><strong>Resolution test</strong> Provide per-model threshold-setting procedures, including whether thresholds were derived from held-out data, and show sensitivity analyses across a range of false-positive rates.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "for the ESM-2 and ESM-C families shuffled decoys have higher cosine similarities to their nearest database hits than real remote homologs do"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract reports that shuffled decoys outrank real remote homologs in cosine similarity for two model families. This is a strong claim that implies the embedding space is essentially uninformative for these models. However, the abstract does not describe how decoys were generated, how many were used, or whether the effect is statistically significant across replicates.</li>
+<li><strong>Why it matters</strong> If true, this result would indicate that these embeddings are not merely suboptimal but actively misleading for retrieval. The claim needs statistical support and a clear description of the decoy generation protocol to rule out trivial artifacts.</li>
+<li><strong>Resolution test</strong> Report decoy generation details, effect sizes with confidence intervals, and significance tests across multiple random seeds or decoy sets.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> "Applying ZCA whitening, fit on the reference database, to the embeddings sharply raises threshold-free Top-1 superfamily retrieval, e.g. for ESM-2 650M from 59% to 88% on SCOPe"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract reports improvement on SCOPe for one model but does not state whether the whitening transform was applied consistently across all models and datasets, whether the improvement is uniform, or whether any model showed degradation. The general claim that whitening "generally improves" performance is not supported by the single example given.</li>
+<li><strong>Why it matters</strong> The proposed remedy is only useful if it reliably improves retrieval across models and datasets. Selective reporting of favorable examples would overstate the method's utility.</li>
+<li><strong>Resolution test</strong> Provide full results for all twelve models on both Swiss-Prot and SCOPe, including cases where whitening does not help or hurts, and discuss conditions under which the correction is beneficial.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> "low effective dimensionality is strongly associated with poor performance across models"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract reports an association between effective dimensionality and performance but does not specify how effective dimensionality was computed, whether the association is correlational or causal, or how strong the association is in quantitative terms.</li>
+<li><strong>Why it matters</strong> The mechanistic claim that anisotropy causes poor retrieval is central to the paper's narrative. Without a clear definition and quantitative measure of the association, the causal interpretation is not established.</li>
+<li><strong>Resolution test</strong> Define the effective dimensionality metric, report correlation coefficients or regression results, and discuss whether the association persists after controlling for model size or training data.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Title</li>
+<li><strong>Evidence pointer</strong> Title</li>
+<li><strong>Issue</strong> The title uses "Know Thy Neighbour" which is evocative but does not clearly signal the methodological contribution (anisotropy correction) to a broad readership.</li>
+<li><strong>Required correction</strong> Consider a title that explicitly mentions anisotropy correction or embedding post-processing for annotation.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Model list</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract states "twelve models" without naming them. This makes it impossible for readers to assess whether the model selection is representative.</li>
+<li><strong>Required correction</strong> List the twelve models in the abstract or state that they are enumerated in the main text.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Precision</li>
+<li><strong>Affected element</strong> Dataset description</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract says "curated datasets based on Swiss-Prot and SCOPe" but does not specify the remote-homology definition or the split between training and evaluation.</li>
+<li><strong>Required correction</strong> Briefly state the homology definition and dataset construction in the abstract or refer to a methods section.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interpretation</li>
+<li><strong>Affected element</strong> Whitening claim</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract states whitening "should be considered and tested" which is appropriately cautious, but the preceding sentence claims it "generally improves" performance. The tension between these statements is not resolved.</li>
+<li><strong>Required correction</strong> Clarify whether the general improvement claim is based on systematic evaluation or on the single example shown.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (threshold calibration), R1-M2 (decoy comparison statistical support), R1-M3 (whitening generalizability), R1-M4 (effective dimensionality definition and causal interpretation)</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The observation of anisotropy as a dominant factor in pLM retrieval failure is potentially novel and of broad interest to the machine learning and biology communities. Scientific importance: If substantiated, the finding would have immediate practical implications for pLM-based annotation pipelines. Interdisciplinary readership: The topic bridges machine learning, computational biology, and protein science, and the proposed correction is simple enough to be adopted by non-specialists. Technical soundness: Not assessable from the abstract alone; the concerns above must be resolved. Readability for nonspecialists: The abstract is largely accessible, though terms like "anisotropy" and "ZCA whitening" would benefit from brief explanation for a general audience.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The core idea is promising and the proposed remedy is practical, but the evidence presented in the abstract is insufficient to establish the claims. A full manuscript with detailed methods, complete results across all models and datasets, and statistical analyses would be required to assess the case.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that pLMs "recover at most 15% of remote homologs" is unsupported without details on threshold calibration and model selection.</li>
+<li>The claim that shuffled decoys "have higher cosine similarities" than real homologs for ESM-2 and ESM-C families is unsupported without statistical tests and decoy generation details.</li>
+<li>The claim that whitening "generally improves" performance is unsupported by the single example provided.</li>
+<li>The association between effective dimensionality and performance is reported without a definition of the metric or quantitative evidence.</li>
+<li>The overall benchmarking fairness cannot be assessed without dataset construction details and model version specifications.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present DAQplugin, a ChimeraX plugin that uses a deep-learning-based residue-wise model quality score (DAQ) for real-time validation of protein models against cryo-EM density maps. The plugin is claimed to identify residue assignment errors, including sequence register shifts, and local conformational errors, and to guide correction of register shifts by suggesting alternative residue placements. It is stated to be computationally efficient, running on standard CPUs without GPU hardware, and to facilitate more accurate interpretation of cryo-EM density maps and improved reliability assessment.
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark data, case studies, or performance metrics are provided
+- **Missing materials affecting confidence** Full manuscript, methods description, validation benchmarks, comparison with existing tools, runtime measurements, case study details, and any figures or tables
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful tool for interactive cryo-EM model validation, addressing a real need in the field. However, the claims are broad and largely unsupported by the evidence visible in the abstract. No quantitative results, benchmarks, or comparisons are presented, and the technical basis for the DAQ score is not described. The manuscript cannot be evaluated for scientific soundness from the supplied material alone.
+- **Who would be interested in the results, and why** Structural biologists, particularly those working on cryo-EM structure determination and model building, would be interested in a tool that enables interactive validation during model construction. Developers of structural biology software and computational methods for model quality assessment would also find the approach relevant.
+- **Major strengths** The concept of interactive, real-time validation during model building addresses a practical gap, as most existing validation tools are applied post hoc. The claim of CPU-only operation without GPU requirements is a practical advantage for accessibility. The focus on identifying sequence register shifts, a known and challenging problem in cryo-EM modeling, is timely and relevant.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The abstract claims that DAQplugin "identifies residue assignment errors, including sequence register shifts, as well as local conformational modeling errors" and "guides correction of sequence register shifts by suggesting alternative residue placements."  
+  - **Evidence pointer** Abstract, Summary section; location not provided  
+  - **Concern** No quantitative results, validation benchmarks, or case studies are presented to support the claimed capabilities. The abstract does not report accuracy, sensitivity, specificity, or any comparison with existing validation methods.  
+  - **Why it matters** Without evidence of performance, the central claims of the tool's utility cannot be assessed. The field requires demonstrated accuracy and reliability before a validation tool can be adopted.  
+  - **Resolution test** Provide benchmark results on a defined test set, including comparison with existing validation tools, with metrics such as precision and recall for register shift detection and error identification.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract states that DAQplugin uses "the deep-learning-based residue-wise model quality (DAQ) score" and is "computationally efficient and runs on standard CPUs without requiring GPU hardware."  
+  - **Evidence pointer** Abstract, Summary section; location not provided  
+  - **Concern** The DAQ score is referenced as if previously established, but no description of its architecture, training data, or validation is provided. The claim of CPU-only efficiency is not supported by any runtime measurements or hardware specifications.  
+  - **Why it matters** The technical basis of the method is essential for reproducibility and for assessing whether the performance claims are plausible. Without this information, the method cannot be evaluated or compared with alternatives.  
+  - **Resolution test** Describe the DAQ model architecture, training data, and validation in the methods. Provide runtime benchmarks on representative structures and density maps, specifying hardware and software environments.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Novelty and differentiation  
+  - **Claim pointer** The abstract claims that "Unlike existing validation tools applied after model construction, DAQplugin enables interactive validation during model building and refinement."  
+  - **Evidence pointer** Abstract, Summary section; location not provided  
+  - **Concern** The abstract does not identify which existing tools are being compared with, nor does it demonstrate how DAQplugin differs functionally from other interactive validation approaches, if any exist.  
+  - **Why it matters** The novelty claim is central to the manuscript's contribution. Without a clear comparison, the reader cannot judge whether the tool fills a genuine gap or is an incremental addition.  
+  - **Resolution test** Provide a comparative analysis with existing validation tools, including a discussion of their limitations in interactive settings and a demonstration of DAQplugin's unique features.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Terminology  
+  - **Evidence pointer** Abstract, Summary section; location not provided  
+  - **Issue** The term "DAQ score" is used without definition or context, assuming prior knowledge that the reader may not have.  
+  - **Required correction** Define the DAQ score and its meaning in the abstract or provide a brief explanation of what it measures.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Scope of claims  
+  - **Affected element** Generalization  
+  - **Evidence pointer** Abstract, Summary section; location not provided  
+  - **Issue** The abstract states that DAQplugin "facilitates more accurate interpretation of cryo-EM density maps," which is a broad claim that goes beyond the specific validation functions described.  
+  - **Required correction** Restrict the claim to what the tool actually does, such as "improves the reliability assessment of protein structure models," and avoid overgeneralization.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Reproducibility  
+  - **Affected element** Availability  
+  - **Evidence pointer** Abstract, Summary section; location not provided  
+  - **Issue** No information is provided on software availability, licensing, or distribution channels for the plugin.  
+  - **Required correction** Include a data and code availability statement in the manuscript.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The absence of any quantitative validation and the lack of technical description of the DAQ score mean that the core claims are not established from the provided evidence.
+- **Assessment against Nature-style criteria**  
+  - **Originality** The concept of interactive validation during model building is potentially original, but the abstract does not provide enough context to establish novelty relative to existing tools.  
+  - **Scientific importance** The problem addressed, sequence register shifts in cryo-EM modeling, is important and relevant to a broad structural biology community.  
+  - **Interdisciplinary readership** The tool is likely to appeal to structural biologists and computational method developers, but the abstract does not demonstrate broader interdisciplinary relevance.  
+  - **Technical soundness** Not assessable from the abstract alone. The lack of method description and validation data prevents evaluation.  
+  - **Readability for nonspecialists** The abstract is generally clear, but the undefined "DAQ score" and lack of context for the problem may limit accessibility for nonspecialists.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript may become supportive if the technical concerns are resolved with full methods, benchmarks, and comparisons, but the abstract alone does not support the claims made.
+
+## Risk / unsupported claims
+- The claim that DAQplugin "identifies residue assignment errors, including sequence register shifts, as well as local conformational modeling errors" is unsupported by any quantitative evidence in the abstract.
+- The claim that DAQplugin "guides correction of sequence register shifts by suggesting alternative residue placements" is unsupported by any demonstration or example.
+- The claim that the plugin "runs on standard CPUs without requiring GPU hardware" is unsupported by runtime measurements or hardware specifications.
+- The claim that DAQplugin "facilitates more accurate interpretation of cryo-EM density maps" is an overgeneralization beyond the specific functions described.
+- The novelty claim relative to "existing validation tools" is not assessable without identification and comparison with those tools.

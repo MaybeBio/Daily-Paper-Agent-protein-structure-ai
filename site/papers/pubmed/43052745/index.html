@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMAdb: a structurally annotated database of chaperone-mediated autophagy substrates. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>CMAdb: a structurally annotated database of chaperone-mediated autophagy substrates.</h1>
+      <div class="meta">Sahu, Devid; Kaur, Joytika; Puthin, Nihar; Kumari, Sweta; Somani, Archit; Malhotra, Nidhi</div>
+      <div class="meta muted">
+        
+        <span class="journal">BMC bioinformatics</span>
+        · 2026-11-19
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43052745/">原文</a>
+      </div>
+      <p class="one-liner">该文构建了分子伴侣介导自噬底物的结构注释数据库，利用AlphaFold预测和实验结构分析KFERQ基序的溶剂可及性与二级结构偏好，虽非直接开发新算法，但将结构预测与蛋白功能注释结合，对蛋白质结构计算应用有参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Chaperone-Mediated Autophagy (CMA) is a highly selective pathway of protein degradation implicated in multiple diseases. The precise role of the pathway under pathological conditions is speculated to be largely governed by the nature of the substrate undergoing degradation. Although numerous proteins containing KFERQ-like motifs have been identified as CMA substrates, the information remains scattered across the literature. Importantly, the structural determinants governing CMA substrate recognition are poorly understood, particularly, in proteins with multiple potential targeting motifs, whose functionality may depend on motif exposure, solvent accessibility, and secondary structure preferences. In this work, we developed the Chaperone-Mediated Autophagy substrate database (CMAdb), the first dedicated CMA substrate database integrating 103 curated UniProt entries corresponding to experimentally validated CMA substrates, 463 annotated CMA-targeting motifs, structural annotations of 158 canonical motif instances, full-length protein structural information, and ortholog-based sequence and structural comparisons. These assessments incorporate both experimentally resolved and AlphaFold (AF)-predicted structures. Where experimentally resolved structures of the same protein are available, they are used to assess agreement with the corresponding AF model. For homologous proteins, sequence- and structure-based comparisons are provided to facilitate structural interpretation. In total, the database provides approximately 8000 superimposed structures together with annotations of structural features and CMA-targeting motifs. Analysis of the curated canonical CMA substrate dataset showed that approximately 72% of the identified CMA-targeting motifs are located within alpha-helical regions. ~81% of the motifs are observed to be solvent-exposed overall, while the central residue exhibits the highest proportion of buried conformations. Additionally, we provide an interactive web server that allows users to query any protein and seamlessly retrieve all integrated information, including CMA-targeting motif predictions, solvent accessibility analysis, sequence and structural alignments, and structural comparisons of AlphaFold-predicted models with experimentally resolved and homologous protein structures. The CMAdb developed in this study is freely accessible via the webserver at https://cma-substrates.co.in . In this study, we leveraged the tool to identify context-dependent motifs in CMA substrates through the integration of sequence and structural annotations, literature-curated evidence of context-dependent conformational transitions, and with template-based structural comparisons.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">分子伴侣介导的自噬（Chaperone-Mediated Autophagy, CMA）是一种高度选择性的蛋白质降解途径，与多种疾病相关。该途径在病理条件下的精确作用被认为主要受降解底物性质的影响。尽管许多含有KFERQ样基序的蛋白质已被鉴定为CMA底物，但这些信息仍分散在文献中。重要的是，调控CMA底物识别的结构决定因素尚不明确，尤其是在具有多个潜在靶向基序的蛋白质中，其功能可能取决于基序暴露程度、溶剂可及性和二级结构偏好。在本研究中，我们开发了分子伴侣介导的自噬底物数据库（CMAdb），这是首个专门的CMA底物数据库，整合了103个经实验验证的CMA底物对应的精选UniProt条目、463个注释的CMA靶向基序、158个典型基序实例的结构注释、全长蛋白质结构信息，以及基于直系同源物的序列和结构比较。这些评估结合了实验解析结构和AlphaFold（AF）预测结构。当同一蛋白质的实验解析结构可用时，用于评估与相应AF模型的一致性。对于同源蛋白质，提供基于序列和结构的比较以促进结构解释。总体而言，该数据库提供约8000个叠加结构，并附有结构特征和CMA靶向基序的注释。对精选的典型CMA底物数据集的分析显示，约72%的已鉴定CMA靶向基序位于α-螺旋区域。约81%的基序整体上呈溶剂暴露状态，而中心残基则表现出最高的埋藏构象比例。此外，我们提供了一个交互式网络服务器，允许用户查询任何蛋白质并无缝检索所有整合信息，包括CMA靶向基序预测、溶剂可及性分析、序列和结构比对，以及AlphaFold预测模型与实验解析和同源蛋白质结构的结构比较。本研究中开发的CMAdb可通过网络服务器免费访问，网址为https://cma-substrates.co.in。在本研究中，我们利用该工具，通过整合序列和结构注释、文献中关于上下文依赖性构象转变的实验证据，以及基于模板的结构比较，识别了CMA底物中的上下文依赖性基序。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: CMAdb: a structurally annotated database of chaperone-mediated autophagy substrates</li>
+<li><strong>作者与单位</strong>: Sahu, Devid; Kaur, Joytika; Puthin, Nihar; Kumari, Sweta; Somani, Archit; Malhotra, Nidhi（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: BMC bioinformatics</li>
+<li><strong>年份</strong>: 2026-11-19</li>
+<li><strong>论文类型</strong>: 数据库/资源型论文（Database/Resource Article）</li>
+<li><strong>领域</strong>: 蛋白质结构生物信息学 × 自噬（Chaperone-Mediated Autophagy, CMA）</li>
+<li><strong>关键词</strong>: Chaperone-mediated autophagy; KFERQ-like motifs; AlphaFold; Structural annotation; Database; Solvent accessibility</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1186/s12859-026-06611-z</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 数据库可通过 https://cma-substrates.co.in 访问</li>
+<li><strong>阅读日期</strong>: 2026-11-19</li>
+<li><strong>在课题方向中的位置</strong>: 该文属于「蛋白质结构相关计算研究 × AI 方法」方向中的<strong>结构注释与数据库构建</strong>子方向。其核心贡献在于将 AlphaFold 预测结构与实验结构整合，对 CMA 底物的 KFERQ-like 基序进行系统性的结构注释（溶剂可及性、二级结构偏好），并构建了首个专门的 CMA 底物结构注释数据库。对于本课题读者，该文提供了一个将 AlphaFold 结构预测应用于<strong>基序/功能位点结构特征分析</strong>的完整范式，其「预测结构 + 实验结构交叉验证」的方法论可迁移至其他蛋白质功能基序的结构注释任务。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>该文通过整合 103 个经实验验证的 CMA 底物 UniProt 条目、463 个 KFERQ-like 基序及 AlphaFold/实验结构，构建了首个 CMA 底物结构注释数据库 CMAdb，并基于 154 个非冗余 canonical 基序的结构分析发现约 72% 位于 α-螺旋区域、约 81% 溶剂暴露，其中中心残基埋藏比例最高（约 36.4%）。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: CMA 底物中 KFERQ-like 靶向基序的结构特征（二级结构偏好、溶剂可及性）是什么？这些基序如何嵌入全长蛋白结构中？多基序蛋白中哪些基序可能具有功能相关性？</li>
+<li><strong>为什么重要</strong>: CMA 是一种高度选择性的蛋白降解途径，其底物选择性由 KFERQ-like 基序决定。理解这些基序的结构特征对于阐明 CMA 的调控机制、预测新型底物以及理解疾病相关 CMA 失调至关重要。此前约 75% 的人类蛋白质组被预测含有潜在 CMA 靶向基序，但缺乏结构层面的系统注释。</li>
+<li><strong>现有方法不足</strong>: ① CMA 底物信息分散于大量文献中，缺乏集中式资源；② 已有研究主要聚焦于序列层面的基序识别，缺乏对基序在三维结构中嵌入方式（溶剂可及性、二级结构）的系统分析；③ 未充分利用 AlphaFold 预测结构来补充实验结构的覆盖不足。</li>
+<li><strong>精确研究问题</strong>: Can structural annotation of KFERQ-like motifs (secondary structure preference and solvent accessibility) in experimentally validated CMA substrates reveal conserved structural features that inform substrate recognition mechanisms?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」——基于正文引用及领域常识）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>基序发现期</strong></td>
+<td>KFERQ 基序的原始鉴定（Dice 实验室）</td>
+<td>确立了 CMA 靶向的序列基础</td>
+<td>仅识别线性序列基序，无结构信息</td>
+<td>继承此基础，将基序概念扩展至结构层面</td>
+</tr>
+<tr>
+<td><strong>基序预测期</strong></td>
+<td>KFERQ finder (Kirchner et al., 2019)</td>
+<td>系统识别 canonical 和 potential 基序</td>
+<td>仅基于序列，无法区分功能性基序与非功能性基序</td>
+<td>直接采用 KFERQ finder 进行基序注释</td>
+</tr>
+<tr>
+<td><strong>结构预测突破期</strong></td>
+<td>AlphaFold (Jumper et al., 2021; Abramson et al., 2024)</td>
+<td>高精度预测单体蛋白结构</td>
+<td>预测结构≠实验结构，动态构象缺失</td>
+<td>将 AF 预测结构作为实验结构的补充</td>
+</tr>
+<tr>
+<td><strong>结构-功能整合期</strong></td>
+<td>本文 CMAdb</td>
+<td>首次将 CMA 底物、基序、结构注释整合为数据库</td>
+<td>基于静态结构，无法捕捉构象动态</td>
+<td>本文位置：此阶段的开创性工作</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>信息分散</strong></td>
+<td>CMA 底物数据散落于大量独立研究</td>
+<td>缺乏系统性的文献整理与集中式资源</td>
+<td>"information remains scattered across the literature"（Background 节）</td>
+</tr>
+<tr>
+<td><strong>结构信息缺失</strong></td>
+<td>已有基序分析仅停留在序列层面</td>
+<td>缺乏将基序映射到三维结构的系统方法</td>
+<td>"structural determinants governing CMA substrate recognition are poorly understood"（Abstract）</td>
+</tr>
+<tr>
+<td><strong>多基序功能不明</strong></td>
+<td>多基序蛋白中哪些基序实际功能未知</td>
+<td>基序功能可能取决于结构暴露程度，但缺乏结构注释</td>
+<td>"whose functionality may depend on motif exposure, solvent accessibility, and secondary structure preferences"（Abstract）</td>
+</tr>
+<tr>
+<td><strong>实验结构覆盖不足</strong></td>
+<td>许多底物缺乏实验解析结构</td>
+<td>膜蛋白、大复合物等难以结晶</td>
+<td>使用 AlphaFold 预测结构补充（Methods 节）</td>
+</tr>
+<tr>
+<td><strong>结构比较缺乏标准</strong></td>
+<td>预测结构与实验结构的一致性评估缺乏系统框架</td>
+<td>需要统一的 RMSD 计算和可视化方案</td>
+<td>通过 MatchMaker 叠加并报告 RMSD（Methods 节）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+构建一个整合文献 curated 的 CMA 底物数据集、KFERQ-like 基序注释、AlphaFold 预测结构与实验结构的数据库，并提供交互式 web 服务器供用户查询任意蛋白的结构注释信息。</p>
+<p><strong>2) 核心洞察</strong>：
+- <strong>结构上下文决定基序功能</strong>：KFERQ-like 基序的功能不仅取决于序列本身，更取决于其在三维结构中的暴露程度和二级结构环境。约 81% 的基序溶剂暴露、72% 位于 α-螺旋，提示基序的可及性是 CMA 识别的前提。
+- <strong>AlphaFold 预测结构可作为实验结构的有效补充</strong>：通过将 AF 预测结构与实验结构叠加（RMSD &lt; 0.5 Å 为主），验证了 AF 模型在基序结构注释中的可靠性。
+- <strong>多基序蛋白的基序选择性可能由结构可及性决定</strong>：在多基序蛋白中，至少一个基序保持暴露的观察提示基序冗余可能是功能保障机制。</p>
+<p><strong>3) 可能的普适教训</strong> [Analysis]：
+- 对于任何基于序列基序的功能注释任务（如磷酸化位点、泛素化位点、蛋白互作 motif），将基序映射到三维结构并评估其可及性，可以显著提升功能预测的特异性。
+- AlphaFold 预测结构在缺乏实验结构时的「结构倾向性」（structural tendencies）解读方式，为处理低置信度区域提供了新思路——预测结构反映的是构象倾向而非刚性状态。</p>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：用户提交的基因名或 UniProt 登录号（web server 查询）；curated 的 CMA 底物列表（数据库构建）</p>
+<p><strong>输出</strong>：
+- 蛋白的 KFERQ-like 基序位置、类型（canonical/potential）、二级结构、溶剂可及性（RSA）
+- 实验结构与 AlphaFold 预测结构的叠加可视化及 RMSD 值
+- 同源蛋白结构模板信息
+- 保守性分析结果</p>
+<p><strong>模块</strong>：
+1. <strong>数据 curation 模块</strong>：从文献中系统收集实验验证的 CMA 底物，使用 KFERQ finder 识别基序
+2. <strong>结构获取模块</strong>：从 PDB 获取实验结构，从 AlphaFold Database 获取预测结构
+3. <strong>结构分析模块</strong>：DSSP 计算二级结构，FreeSASA 计算溶剂可及性
+4. <strong>同源搜索模块</strong>：BLASTp 序列搜索 + Foldseek 结构搜索
+5. <strong>结构叠加模块</strong>：ChimeraX MatchMaker 进行结构叠加并计算 RMSD
+6. <strong>Web 展示模块</strong>：前端（HTML/Bootstrap/JavaScript）+ 后端（Flask/Gunicorn/Nginx）+ 存储（SQLite/S3）</p>
+<p><strong>流程</strong>：
+1. 用户输入查询 → UniProt REST API 解析为登录号
+2. 检索 PDB 实验结构 + AlphaFold 预测结构
+3. BLASTp 搜索同源蛋白（E-value ≤ 1×10⁻⁷）
+4. Foldseek 结构搜索识别结构同源物
+5. 对每个结构：DSSP 注释二级结构，FreeSASA 计算 RSA
+6. ChimeraX 叠加 AF 模型与实验结构，计算 RMSD
+7. 结果以 JSON 返回前端渲染</p>
+<p><strong>假设</strong>：
+- AlphaFold 预测结构可作为实验结构的合理近似（通过 RMSD 验证）
+- 溶剂可及性阈值 25% 可区分埋藏/暴露基序（依据文献标准）
+- 分离的蛋白链结构可代表生理状态下的可及性（作者承认此局限）</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>文献 curation 模块</strong></td>
+<td>系统收集实验验证的 CMA 底物</td>
+<td>信息分散，需集中化</td>
+<td>输入：文献；输出：99 个非冗余底物、103 个 UniProt 条目</td>
+<td>Abstract: "103 curated UniProt entries"</td>
+<td>数据库失去核心数据基础</td>
+</tr>
+<tr>
+<td><strong>KFERQ 基序注释模块</strong></td>
+<td>使用 KFERQ finder 识别 canonical/potential 基序</td>
+<td>基序是 CMA 靶向的核心信号</td>
+<td>输入：蛋白序列；输出：463 个基序（含 154 个非冗余 canonical）</td>
+<td>Abstract: "463 annotated CMA-targeting motifs"</td>
+<td>无法进行任何基序相关分析</td>
+</tr>
+<tr>
+<td><strong>结构获取与整合模块</strong></td>
+<td>获取 PDB 实验结构 + AlphaFold 预测结构</td>
+<td>需要三维结构信息进行注释</td>
+<td>输入：UniProt ID；输出：实验结构 + AF 模型</td>
+<td>Methods: "integrating experimentally determined structures...with AlphaFold"</td>
+<td>结构注释无法完成</td>
+</tr>
+<tr>
+<td><strong>二级结构注释模块</strong></td>
+<td>使用 DSSP 注释基序残基的二级结构</td>
+<td>揭示基序的构象偏好</td>
+<td>输入：结构文件；输出：每个基序残基的二级结构</td>
+<td>Results: "~72% of the motifs are located within α-helical regions"</td>
+<td>无法发现 α-螺旋偏好这一核心发现</td>
+</tr>
+<tr>
+<td><strong>溶剂可及性分析模块</strong></td>
+<td>使用 FreeSASA 计算相对溶剂可及表面积</td>
+<td>评估基序是否暴露于溶剂</td>
+<td>输入：结构文件；输出：每个基序残基的 RSA 值</td>
+<td>Results: "~81% of the motifs are solvent-exposed"</td>
+<td>无法区分功能性基序与非功能性基序</td>
+</tr>
+<tr>
+<td><strong>同源搜索模块</strong></td>
+<td>BLASTp 序列搜索 + Foldseek 结构搜索</td>
+<td>提供同源结构模板和进化保守性</td>
+<td>输入：查询序列/结构；输出：同源蛋白列表、保守性分数</td>
+<td>Methods: "BLASTp...Foldseek"</td>
+<td>无法提供保守性分析和结构上下文</td>
+</tr>
+<tr>
+<td><strong>结构叠加与 RMSD 模块</strong></td>
+<td>ChimeraX MatchMaker 叠加 AF 模型与实验结构</td>
+<td>验证 AF 预测可靠性</td>
+<td>输入：AF 模型 + 实验结构；输出：叠加结构 + RMSD</td>
+<td>Results: "RMSD values...less than 0.5 Å"</td>
+<td>无法评估 AF 预测质量</td>
+</tr>
+<tr>
+<td><strong>Web 服务器模块</strong></td>
+<td>提供交互式查询界面</td>
+<td>使数据库可被社区使用</td>
+<td>输入：用户查询；输出：结构注释结果</td>
+<td>Methods: "Flask...Gunicorn...Nginx"</td>
+<td>数据库不可访问，失去实用价值</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。该文为数据库/资源型论文，未涉及数学公式或算法推导。核心分析指标为描述性统计（百分比、RMSD 值），无需公式化表达。</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- 99 个非冗余实验验证 CMA 底物蛋白（103 个 UniProt 条目，含跨物种同源）
+- 463 个 KFERQ-like 基序注释
+- 154 个非冗余 canonical 基序用于结构分析
+- 158 个 canonical 基序的结构注释（含同源）
+- 约 8000 个结构叠加</p>
+<p><strong>指标</strong>：
+- 相对溶剂可及表面积（RSA），阈值 25% 区分埋藏/暴露
+- RMSD（结构叠加质量）
+- 二级结构分类（DSSP：α-螺旋、β-折叠、loop/转角）
+- 保守性分数（Shannon 熵归一化）</p>
+<p><strong>基线</strong>：无明确基线比较，为描述性分析</p>
+<p><strong>评测协议</strong>：无标准 benchmark，采用文献 curated 数据集 + 结构分析</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基序分类统计</td>
+<td>底物可按基序类型分类</td>
+<td>canonical vs potential vs 无基序</td>
+<td>67 canonical、27 potential、5 无基序</td>
+<td>大多数底物含 canonical 基序</td>
+<td>不能推断基序类型与底物功能的关系</td>
+<td>Results 节, Fig. 3A</td>
+</tr>
+<tr>
+<td>溶剂可及性分析</td>
+<td>多数基序溶剂暴露</td>
+<td>RSA ≥ 25% vs &lt; 25%</td>
+<td>约 81%（125/154）暴露</td>
+<td>基序可及性是 CMA 识别的必要条件</td>
+<td>不能证明暴露基序一定被识别</td>
+<td>Results 节, Fig. 3B</td>
+</tr>
+<tr>
+<td>二级结构偏好分析</td>
+<td>基序偏好 α-螺旋</td>
+<td>α-螺旋 vs β-折叠 vs loop</td>
+<td>约 72%（110/154）位于 α-螺旋</td>
+<td>基序具有 α-螺旋构象偏好</td>
+<td>不能推断 α-螺旋是功能必需</td>
+<td>Results 节, Fig. 3B</td>
+</tr>
+<tr>
+<td>残基位置可及性分析</td>
+<td>中心残基可及性最低</td>
+<td>位置 -2 至 +2 的 RSA 比较</td>
+<td>中心残基（位置 0）埋藏比例最高（约 36.4%）</td>
+<td>中心残基的埋藏可能具有功能意义</td>
+<td>不能确定中心残基埋藏的功能后果</td>
+<td>Results 节, Fig. 3C</td>
+</tr>
+<tr>
+<td>AF 与实验结构叠加</td>
+<td>AF 预测与实验结构一致</td>
+<td>RMSD 比较</td>
+<td>多数 RMSD &lt; 0.5 Å，少数 &gt; 1 Å</td>
+<td>AF 模型可用于基序结构注释</td>
+<td>不能保证所有 AF 预测均可靠</td>
+<td>Results 节, Fig. 4</td>
+</tr>
+<tr>
+<td>保守性分析</td>
+<td>基序跨物种保守</td>
+<td>6 个物种的直系同源比对</td>
+<td>保守性分数接近 1</td>
+<td>基序在进化上保守</td>
+<td>保守性不等于功能性</td>
+<td>Results 节, Fig. S4</td>
+</tr>
+<tr>
+<td>KEGG 富集分析</td>
+<td>底物富集于特定通路</td>
+<td>79 个人类底物 vs 全基因组背景</td>
+<td>富集于癌症代谢、HIF-1 等通路</td>
+<td>底物功能多样性</td>
+<td>不能推断通路富集的因果机制</td>
+<td>Results 节, Fig. 2C-D</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 该文仅针对 CMA 底物（实验验证的 99 个非冗余蛋白），不涵盖所有含 KFERQ-like 基序的蛋白（后者约 75% 人类蛋白质组）。结论不能外推至所有潜在底物。</li>
+<li><strong>oracle/真值输入</strong>: 底物列表来自文献实验验证（生化/细胞实验），基序识别依赖 KFERQ finder 的规则。结构注释依赖 AlphaFold 预测（非实验结构）作为主要来源。</li>
+<li><strong>端到端状态</strong>: 数据库为静态资源，不提供动态构象采样或结合机制预测。web server 仅提供结构注释和比较，不进行新基序预测。</li>
+<li><strong>算力成本</strong>: 未提供具体算力需求。AlphaFold 预测和结构叠加计算在服务器端完成，用户端仅需浏览器渲染。</li>
+<li><strong>历史数据依赖</strong>: 底物列表截至论文发表时，数据库声明会定期更新，但更新频率未明确。</li>
+<li><strong>模型依赖</strong>: 结构注释高度依赖 AlphaFold 预测质量。作者通过 RMSD 验证了与实验结构的一致性，但未系统评估 AF 低置信度区域（pLDDT &lt; 50）的注释可靠性。</li>
+<li><strong>最难情形</strong>: 多基序蛋白中基序的功能选择性、膜蛋白/ intrinsically disordered regions 的结构注释、低保守性基序的跨物种推断。</li>
+<li><strong>群体/领域边界</strong>: 底物覆盖 6 个物种（人、鼠、大鼠、牛、猪、兔），以人类为主（79/99）。其他物种的底物覆盖有限。</li>
+<li><strong>不确定性</strong>: 结构注释基于静态结构，无法反映基序在 Hsc70 结合时的构象变化。作者明确承认"structures...may not capture conformational changes that occur during substrate recognition by Hsc70"（Results 节）。</li>
+</ul>
+<p><strong>有边界的复述</strong>: 在 99 个实验验证的 CMA 底物中，canonical KFERQ-like 基序主要位于 α-螺旋区域（约 72%）且多数溶剂暴露（约 81%），中心残基埋藏比例最高（约 36.4%）。这些发现基于静态结构（实验 + AlphaFold 预测），描述了 curated 数据集的结构特征，但不构成对 CMA 识别机制的因果解释。</p>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>静态结构局限</strong></td>
+<td>展示的结构为未结合（native/unbound）构象，无法捕捉 Hsc70 识别过程中的构象变化</td>
+<td>未明确提及</td>
+<td>Results 节: "structures...may not capture conformational changes that occur during substrate recognition by Hsc70"</td>
+</tr>
+<tr>
+<td><strong>溶剂可及性计算基于分离链</strong></td>
+<td>对实验结构，溶剂可及性计算在分离的蛋白链上进行，而非完整生物学组装体</td>
+<td>未明确提及</td>
+<td>Results 节: "solvent accessibility calculations were performed on isolated protein chains rather than reconstructed biological assemblies"</td>
+</tr>
+<tr>
+<td><strong>寡聚体界面基序可能误判</strong></td>
+<td>位于寡聚体界面的基序在分离链中可能显示为暴露，但在组装体中实际埋藏</td>
+<td>未明确提及</td>
+<td>Results 节（同上）</td>
+</tr>
+<tr>
+<td><strong>数据集偏差</strong></td>
+<td>数据集为实验验证底物，可能偏向易于验证的蛋白，存在 ascertainment bias</td>
+<td>未明确提及</td>
+<td>Results 节: "dataset may be enriched for solvent-exposed motifs that were more readily identified as functional"</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>α-螺旋偏好的普遍性存疑</strong></td>
+<td>72% 基序位于 α-螺旋可能反映数据集偏差（可溶性球蛋白为主），而非 CMA 识别的普遍特征。膜蛋白、 intrinsically disordered proteins 的基序构象偏好可能不同</td>
+<td>若 α-螺旋偏好是数据偏差而非生物学规律，则基于此的底物预测策略可能失效</td>
+<td>在独立数据集（如膜蛋白底物、液-液相分离蛋白）中检验基序的二级结构分布</td>
+<td>Results 节 Fig. 3B；数据集构成（99 个底物，物种和蛋白类型分布未详细报告）</td>
+</tr>
+<tr>
+<td><strong>溶剂可及性阈值 25% 的合理性</strong></td>
+<td>25% 阈值来自文献，但不同蛋白大小、构象状态下 RSA 计算可能不稳定。中心残基埋藏比例最高（36.4%）的发现可能受阈值选择影响</td>
+<td>若阈值不恰当，暴露/埋藏分类可能误导功能推断</td>
+<td>进行阈值敏感性分析（如 15%、35%），检验结论是否稳健</td>
+<td>Results 节 Fig. 3C；Methods 节 FreeSASA 参数</td>
+</tr>
+<tr>
+<td><strong>AlphaFold 预测结构的验证不充分</strong></td>
+<td>仅报告 RMSD &lt; 0.5 Å 为主，但未系统区分高/低置信度区域。低 pLDDT 区域的基序注释可能不可靠</td>
+<td>AF 预测在 loop 区域和 domain 边界常不可靠，这些区域恰可能是基序所在位置</td>
+<td>按 pLDDT 分层报告基序注释的可靠性；对低置信度基序进行实验验证</td>
+<td>Results 节 Fig. 4；Methods 节 pLDDT 着色方案</td>
+</tr>
+<tr>
+<td><strong>多基序蛋白的功能推断不足</strong></td>
+<td>观察到多基序蛋白中至少一个基序暴露，但未检验暴露基序是否实际介导 CMA</td>
+<td>暴露是必要条件而非充分条件，其他因素（如邻近序列、翻译后修饰）可能调控基序功能</td>
+<td>对多基序底物进行突变分析，验证暴露基序的功能贡献</td>
+<td>Results 节："at least one of the motifs remain exposed"</td>
+</tr>
+<tr>
+<td><strong>web server 的验证缺失</strong></td>
+<td>未报告 web server 的基准测试、用户测试或与其他数据库的互操作性验证</td>
+<td>数据库的实用性和可访问性是其核心价值，缺乏验证影响可信度</td>
+<td>提供 API 文档、示例查询、与其他资源（UniProt, PDB）的交叉引用测试</td>
+<td>Methods 节 web server 描述</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>基序-结构映射方法论</strong>：将线性序列基序（如 KFERQ-like）映射到三维结构并系统评估其溶剂可及性和二级结构，是提升基序功能预测特异性的通用策略。可迁移至其他功能基序（如磷酸化位点、蛋白互作 motif、信号肽）的结构注释任务。</p>
+</li>
+<li>
+<p><strong>AlphaFold 预测结构的「结构倾向性」解读</strong>：将 AF 预测结构视为「结构倾向」而非刚性状态，特别适用于低置信度区域的功能注释。这一思路可迁移至 intrinsically disordered regions 的功能预测和构象转换位点的识别。</p>
+</li>
+<li>
+<p><strong>多基序蛋白的基序冗余假说</strong>：多基序蛋白中至少一个基序保持暴露的观察，提示基序冗余可能是功能保障机制。这一假说可迁移至其他多价相互作用系统（如多泛素化位点、多 SH3 配体）的功能分析。</p>
+</li>
+<li>
+<p><strong>实验结构与预测结构的互补验证框架</strong>：通过 RMSD 叠加验证 AF 预测与实验结构的一致性，并分别报告两种来源的结构注释，为结构生物信息学数据库提供了质量控制的范例。</p>
+</li>
+<li>
+<p><strong>上下文依赖性基序的识别策略</strong>：通过整合结构注释和文献证据识别「上下文依赖性基序」（context-dependent motifs），即那些在特定构象或结合状态下才暴露的基序。这一策略可迁移至构象激活的酶活性位点、隐蔽核定位信号等研究。</p>
+</li>
+<li>
+<p><strong>数据库设计的模块化架构</strong>：前端展示 + 后端处理 + 缓存存储（SQLite + S3）的架构，以及异步任务处理（冷查询 60-180 秒），为构建交互式结构生物学数据库提供了可复用的技术方案。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>CMA 领域基础</strong>: 与 Dice 实验室的 KFERQ 基序原始鉴定工作直接衔接（参考文献 5-8），以及 Kirchner et al. (2019) 的 KFERQ finder 工具（参考文献 9）。CMAdb 是对这些序列层面工作的结构层面扩展。</li>
+<li><strong>AlphaFold 应用</strong>: 与 Jumper et al. (2021) Nature 和 Abramson et al. (2024) Nature 的 AlphaFold 系列工作直接相关。该文展示了 AF 预测结构在功能注释（而非单纯结构预测）中的应用范式。</li>
+<li><strong>结构-功能关系数据库</strong>: 与 PDBe、SCOP、CATH 等结构数据库互补，CMAdb 聚焦于特定功能基序的结构注释，类似于 ELM（Eukaryotic Linear Motif）数据库的结构扩展。</li>
+<li><strong>自噬领域</strong>: 与宏观自噬（macroautophagy）和微自噬（microautophagy）的底物数据库形成对比，CMAdb 是首个专门针对 CMA 底物的结构注释资源。</li>
+<li><strong>[Analysis] 可迁移方向</strong>: 该文的方法论可迁移至其他选择性蛋白降解途径（如 N-end rule pathway、ubiquitin-proteasome system 的 degron 结构注释），以及泛素化、磷酸化等 PTM 位点的结构上下文分析。其「预测结构 + 实验结构交叉验证」的框架也适用于其他 AF 预测结构的下游功能注释任务。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 基于结构可及性的 KFERQ-like 基序功能预测器
+   - <strong>来源局限/观察</strong>: CMAdb 发现约 19% 的 canonical 基序埋藏，但这些埋藏基序是否具有功能尚不明确。现有 KFERQ finder 仅基于序列，无法区分功能性基序。
+   - <strong>核心假设</strong>: 结合结构可及性（RSA）、二级结构偏好和进化保守性，可以显著提升 KFERQ-like 基序功能预测的特异性。
+   - <strong>初步方法</strong>: 以 CMAdb 的 154 个 canonical 基序为训练集，提取 RSA、二级结构、保守性、domain 位置等特征，训练分类器区分功能性/非功能性基序。使用实验验证的底物作为正例，随机蛋白中的基序作为负例。
+   - <strong>验证方式</strong>: 留一法交叉验证 + 独立实验数据集验证；对预测的功能性基序进行突变分析。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: CMA 底物构象动态与基序暴露的 MD 模拟研究
+   - <strong>来源局限/观察</strong>: CMAdb 基于静态结构，作者承认无法捕捉 Hsc70 识别时的构象变化。约 19% 的埋藏基序可能在特定构象下暴露。
+   - <strong>核心假设</strong>: 埋藏基序通过构象波动（如 domain 运动、局部展开）实现瞬时暴露，这种动态暴露是 CMA 调控的重要机制。
+   - <strong>初步方法</strong>: 选取 CMAdb 中埋藏基序的代表性底物，进行 μs 级 MD 模拟，计算基序的瞬时 RSA 分布和暴露频率。结合 Markov state model 识别暴露态。
+   - <strong>验证方式</strong>: 与实验数据（如 HDX-MS、交联质谱）对比；检验暴露频率与底物降解速率的相关性。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 基于 AF2 结构比对的新型 CMA 底物预测
+   - <strong>来源局限/观察</strong>: CMAdb 仅包含实验验证的底物，而约 75% 人类蛋白质组含潜在基序。结构上下文可能比序列本身更具预测力。
+   - <strong>核心假设</strong>: 含暴露 canonical 基序且基序位于 α-螺旋区域的蛋白更可能是功能性 CMA 底物。
+   - <strong>初步方法</strong>: 对人类蛋白质组运行 AF2 预测，计算所有 KFERQ-like 基序的 RSA 和二级结构，筛选高暴露 + α-螺旋的候选底物。与已知底物特征比对，排序候选。
+   - <strong>验证方式</strong>: 选取 top 候选进行体外 Hsc70 结合实验和细胞降解实验。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 上下文依赖性基序（context-dependent motifs）的系统识别与数据库扩展
+   - <strong>来源局限/观察</strong>: CMAdb 识别了「上下文依赖性基序」的概念，但未系统化。这类基序可能在特定细胞条件（如应激、代谢变化）下通过 PTM 或构象变化激活。
+   - <strong>核心假设</strong>: 上下文依赖性基序可通过整合结构注释、PTM 位点和蛋白互作网络信息进行系统识别。
+   - <strong>初步方法</strong>: 扩展 CMAdb 框架，整合 PhosphoSitePlus 等 PTM 数据库，识别位于基序内或邻近的 PTM 位点。结合 AlphaFold 预测的构象变化（如 AF-cluster）识别条件性暴露基序。
+   - <strong>验证方式</strong>: 文献验证 + 细胞实验验证特定条件下的基序激活。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 基于结构注释的 CMA 底物-疾病关联分析
+   - <strong>来源局限/观察</strong>: CMAdb 的 KEGG 富集分析显示底物富集于癌症代谢、HIF-1 信号等通路，但未深入分析结构特征与疾病关联。
+   - <strong>核心假设</strong>: 底物基序的结构特征（暴露程度、二级结构）与疾病相关突变存在关联，结构破坏可能导致 CMA 底物异常积累。
+   - <strong>初步方法</strong>: 将 CMAdb 底物与 ClinVar、COSMIC 等疾病突变数据库交叉比对，分析位于基序区域或影响基序可及性的突变。使用 AF2 预测突变体的结构变化。
+   - <strong>验证方式</strong>: 统计富集分析 + 代表性突变体的功能实验。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, background, methods, results, conclusions) and figure legends; supplementary materials referenced but not provided.</li>
+<li><strong>Assessment boundary</strong> Scientific content, methodological soundness, database utility, and claims as presented in the provided text. Web server functionality and data accessibility were not independently verified.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present CMAdb, described as the first dedicated database for chaperone-mediated autophagy (CMA) substrates, integrating curated experimentally validated substrates, KFERQ-like motif annotations, structural annotations from experimental and AlphaFold-predicted models, and a web server for user queries. They report that approximately 72% of canonical motifs are in α-helical regions and ~81% are solvent-exposed, and demonstrate use of the resource to identify context-dependent motifs.</li>
+<li><strong>Visible evidence base</strong> Abstract, Background, Methods, Results, Conclusions, figure legends (Figs. 1–5), references to supplementary tables (S1A, S1B, S2) and figures (S1–S4). No actual data files, database snapshots, or supplementary materials were provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary tables and figures (S1A, S1B, S2, S1–S4), actual database contents, web server implementation details, validation statistics, and any quantitative assessment of database accuracy or completeness. Without these, several quantitative claims cannot be independently verified.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript describes a potentially useful community resource for CMA research. The integration of curated substrate information with structural annotations addresses a genuine gap. However, the current evidence base is insufficient to fully evaluate the database's accuracy, completeness, and utility. Several methodological details are underspecified, and some claims extend beyond what the presented data can support. The resource, if properly validated and made accessible, would be of interest to the autophagy and protein degradation communities.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers studying chaperone-mediated autophagy, protein quality control, and selective protein degradation. The database could also serve cell biologists investigating substrate-specific degradation pathways, structural biologists interested in motif accessibility, and bioinformaticians developing resources for pathway-focused annotation. The structural annotation approach may interest those using AlphaFold predictions for functional interpretation.</li>
+<li><strong>Major strengths</strong>
+  1. Addresses a clear need: CMA substrate information is scattered, and no dedicated structural database exists.
+  2. Integrates multiple data types (sequence, structure, conservation, interaction networks) into a single queryable resource.
+  3. Provides both curated content and an extensible web server for user-submitted queries.
+  4. Includes thoughtful discussion of limitations, including ascertainment bias and isolated-chain SASA calculations.
+  5. The identification of context-dependent motifs as a use case is a valuable demonstration of the resource's potential.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Data completeness and verification</li>
+<li><strong>Claim pointer</strong> The database integrates "103 curated UniProt entries corresponding to experimentally validated CMA substrates, 463 annotated CMA-targeting motifs, structural annotations of 158 canonical motif instances."</li>
+<li><strong>Evidence pointer</strong> Methods, "Curation of CMA-related proteins"; Results, "Comprehensive dataset of CMA substrates"; Table S1A, S1B (not provided)</li>
+<li><strong>Concern</strong> The core dataset is presented only as summary counts. No information is provided on the literature search strategy, inclusion/exclusion criteria, how experimental validation was assessed, or how conflicts between sources were resolved. The supplementary tables that would document individual entries are not available for review. Without this, the completeness and accuracy of the curated dataset cannot be evaluated.</li>
+<li><strong>Why it matters</strong> A database's value depends entirely on the quality and transparency of its underlying curation. If entries are missing, incorrectly annotated, or inconsistently classified, all downstream analyses and user queries will inherit these errors. The authors claim this is the "first dedicated CMA substrate database," which raises the bar for documentation.</li>
+<li><strong>Resolution test</strong> Provide the full curation protocol, including search terms, databases queried, inclusion/exclusion criteria, and a list of all entries with their evidence sources. Make supplementary tables available for review. Ideally, compare the curated set against a systematic literature search to demonstrate completeness.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Structural annotation methodology</li>
+<li><strong>Claim pointer</strong> "~72% of the identified CMA-targeting motifs are located within α-helical regions. ~81% of the motifs are observed to be solvent-exposed overall."</li>
+<li><strong>Evidence pointer</strong> Results, "Sequence and structural annotations"; Fig. 3; Figure S1–S3 (not provided)</li>
+<li><strong>Concern</strong> The methodology for assigning secondary structure and solvent accessibility is described only briefly. DSSR is mentioned for secondary structure, but the specific DSSP version, assignment criteria, and how AlphaFold models were handled (e.g., per-residue confidence filtering) are not specified. For SASA, the threshold of 25% is cited from prior work, but it is unclear whether calculations were performed on full-length models, isolated domains, or motif-only peptides. The distinction between experimental and predicted structures in the reported percentages is also unclear.</li>
+<li><strong>Why it matters</strong> The central scientific claims of this paper are the structural preferences of CMA motifs. If the methodology is not reproducible, or if low-confidence AlphaFold regions are treated equivalently to high-resolution experimental structures, the reported percentages could be artifacts of the prediction pipeline rather than biological features.</li>
+<li><strong>Resolution test</strong> Provide a detailed, step-by-step description of the structural annotation pipeline, including software versions, parameters, and any confidence-based filtering. Report the percentages separately for experimental structures versus AlphaFold predictions. Show that the results are robust to reasonable variations in methodology (e.g., different SASA thresholds, alternative secondary structure assignors).</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Web server functionality and reproducibility</li>
+<li><strong>Claim pointer</strong> "The CMAdb developed in this study is freely accessible via the webserver at https://cma-substrates.co.in."</li>
+<li><strong>Evidence pointer</strong> Methods, "Website design, architecture, and implementation"; Results, "Development of a web server"</li>
+<li><strong>Concern</strong> The web server is a central deliverable, but no evidence of its functionality is presented beyond screenshots. There is no user testing data, no demonstration of query performance on diverse inputs, no documentation of error handling, and no statement about long-term maintenance or data versioning. The described architecture (Flask, SQLite, S3) is reasonable, but the actual deployment cannot be verified from the manuscript.</li>
+<li><strong>Why it matters</strong> A database paper's claims are only as strong as the resource's accessibility and reliability. If the server is slow, frequently down, or returns incorrect results for edge cases, the scientific contribution is diminished. The authors state baseline response times, but these are not backed by any benchmarking methodology.</li>
+<li><strong>Resolution test</strong> Provide evidence of web server testing, including query success rates, response time measurements under load, and handling of invalid inputs. Include a data versioning and update policy. Ideally, provide a link to a live demo or a containerized version for local deployment.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Context-dependent motif identification</li>
+<li><strong>Claim pointer</strong> "In this study, we leveraged the tool to identify context-dependent motifs in CMA substrates through the integration of sequence and structural annotations, literature-curated evidence of context-dependent conformational transitions, and with template-based structural comparisons."</li>
+<li><strong>Evidence pointer</strong> Abstract; Conclusions</li>
+<li><strong>Concern</strong> This is presented as a key application, but the methods and results for this analysis are not described in the provided text. No specific examples of identified context-dependent motifs are given, no criteria for defining "context-dependent" are stated, and no validation of these predictions is presented. The claim appears in the abstract and conclusions but is not supported by a dedicated results section.</li>
+<li><strong>Why it matters</strong> If the tool can genuinely identify motifs whose functionality depends on conformational context, this would be a significant advance. As presented, this claim is unsubstantiated and cannot be evaluated. It may be that the full manuscript contains this analysis, but it is not visible in the provided material.</li>
+<li><strong>Resolution test</strong> Provide a dedicated section describing the methodology for identifying context-dependent motifs, specific examples with supporting evidence, and any experimental or literature-based validation. If this analysis is not yet complete, remove or soften the claim.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of classification scheme</li>
+<li><strong>Affected element</strong> Results, "Sequence and structural annotations"</li>
+<li><strong>Evidence pointer</strong> Fig. 3A</li>
+<li><strong>Issue</strong> The classification of substrates into "canonical" and "potential" motif categories is described, but the criteria for assigning a protein to one category over another when both motif types are present are not fully explicit. The text states proteins with both are assigned to canonical, but the rationale and implications are not discussed.</li>
+<li><strong>Required correction</strong> Clarify the classification rules and discuss whether the presence of potential motifs in canonical-classified proteins could affect downstream interpretations.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Results, "Sequence and structural annotations"</li>
+<li><strong>Evidence pointer</strong> Fig. 3B, 3C</li>
+<li><strong>Issue</strong> Percentages are reported without confidence intervals or statistical tests. For example, the difference in exposure between central and non-central residues is described but not tested for significance.</li>
+<li><strong>Required correction</strong> Add appropriate statistical tests (e.g., chi-square or Fisher's exact test for proportions) and report effect sizes or confidence intervals where relevant.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Figure quality and accessibility</li>
+<li><strong>Affected element</strong> Fig. 5</li>
+<li><strong>Evidence pointer</strong> Fig. 5 legend</li>
+<li><strong>Issue</strong> The screenshot-based figure is dense and may be difficult to interpret in print. The legend describes many features, but the figure itself may not clearly show all of them at publication resolution.</li>
+<li><strong>Required correction</strong> Consider splitting Fig. 5 into multiple panels or providing a higher-resolution version with callouts for each described feature.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology consistency</li>
+<li><strong>Affected element</strong> Throughout</li>
+<li><strong>Evidence pointer</strong> Abstract; Methods; Results</li>
+<li><strong>Issue</strong> The terms "KFERQ-like motifs," "canonical motifs," and "CMA-targeting motifs" are used somewhat interchangeably. While the definitions are implied, explicit and consistent terminology would improve readability.</li>
+<li><strong>Required correction</strong> Define all terms at first use and use them consistently throughout.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Comparison with existing resources</li>
+<li><strong>Affected element</strong> Background; Conclusions</li>
+<li><strong>Evidence pointer</strong> Not specified</li>
+<li><strong>Issue</strong> The authors state this is the "first dedicated CMA substrate database," but do not discuss how it relates to broader autophagy databases or general protein databases that may include CMA annotations.</li>
+<li><strong>Required correction</strong> Add a brief comparison with existing resources (e.g., Autophagy Database, Human Autophagy Database) to clarify the unique contribution.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong></li>
+<li>R1-M1 (data completeness and verification) is blocking because the core dataset cannot be evaluated.</li>
+<li>R1-M2 (structural annotation methodology) is blocking because the central scientific claims depend on reproducible methodology.</li>
+<li>The context-dependent motif analysis (R1-M4) is not described in the provided material and must be either fully presented or removed from the claims.</li>
+<li><strong>Assessment against Nature-style criteria</strong></li>
+<li><strong>Originality</strong> Moderate. The concept of a structurally annotated CMA substrate database is novel, and the integration of AlphaFold predictions with curated experimental data is timely. However, the underlying methods (motif prediction, structural annotation) are not new; the contribution is in their combination and application.</li>
+<li><strong>Scientific importance</strong> Moderate to high for the autophagy field. A reliable, comprehensive resource could accelerate research on CMA substrate selectivity. The potential to identify context-dependent motifs is scientifically interesting, but this is not yet demonstrated.</li>
+<li><strong>Interdisciplinary readership</strong> Limited. The primary audience is likely specialists in autophagy and protein degradation. Structural biologists and bioinformaticians may find the resource useful, but the presentation is not tailored to a broad readership.</li>
+<li><strong>Technical soundness</strong> Cannot be fully assessed from the provided material. The methodological descriptions are insufficient to evaluate reproducibility, and the key quantitative claims lack supporting data. The web server's functionality is not independently verifiable.</li>
+<li><strong>Readability for nonspecialists</strong> The manuscript is generally well-written and accessible to a biological audience. However, some sections (e.g., the detailed web server architecture) may be of limited interest to nonspecialists and could be condensed.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The resource addresses a real need, and the concept is sound. However, the current evidence base is insufficient to establish the database's accuracy, completeness, and utility. The authors must provide full curation documentation, detailed structural annotation methodology, and evidence of web server functionality. The context-dependent motif analysis must be either fully presented or removed from the claims.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that CMAdb is the "first dedicated CMA substrate database" cannot be verified without a systematic comparison with existing resources.</li>
+<li>The quantitative claims (72% α-helical, 81% solvent-exposed) are not fully supported without detailed methodology and access to the underlying data.</li>
+<li>The claim of identifying context-dependent motifs is unsupported in the provided material; no methods or results for this analysis are presented.</li>
+<li>The statement that the database provides "approximately 8000 superimposed structures" is not verifiable without access to the database or a detailed description of how this number was computed.</li>
+<li>The assertion that AlphaFold predictions reflect "structural tendencies" rather than rigid states is an interpretation that goes beyond the data presented.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

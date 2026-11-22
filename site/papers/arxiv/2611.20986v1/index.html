@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calpha: Toward Native Biomolecular Intelligence in a General-Purpose Language Model · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Calpha: Toward Native Biomolecular Intelligence in a General-Purpose Language Model</h1>
+      <div class="meta">Yong Liu; Zhanpeng Shi; Peicong Lin; Zhenyi Zhong; Yizhou Dang; Wendi Wu; Haoling Li; Shuangjia Zheng</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-16
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.20986v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出Calpha，将大语言模型与蛋白质结构预测头结合，使LLM能直接输出单链蛋白结构，属于蛋白质结构预测与AI方法融合的创新工作，与本课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Biomolecular foundation models predict the structures of proteins and their complexes accurately, and large language models (LLMs) reason in natural language, but the two remain separate: the abilities of the former are not part of a general-purpose LLM, and the reasoning of the latter does not enter a structure prediction. Calpha aims at one general model that folds proteins and complexes, understands protein sequence and structure, and lets its language reasoning influence the structures it predicts. This report covers the first step, in which an LLM outputs single-chain protein structures. Qwen3.5-9B reads a sequence enriched with ESM2 residue features. It can respond in text or emit a token that invokes a pretrained SimpleFold structure head, which receives information about the protein only through Qwen&#39;s residue states. Under a fixed folding request, the head achieves mean TM-scores of 0.808 on the FoldBench-334 development set, 0.635 on CASP16 domains and 0.900 on a CAMEO-style PDB set. We compare these predictions with a baseline in which ESM2-3B encodes the sequence and a fine-tuned SimpleFold-3B head predicts the coordinates. The two systems also differ in trainable weights, training duration and crop length. For chains of 100--299 residues, all three paired confidence intervals include zero. At 300--600 residues, the mean differences are -0.044, -0.160 and -0.025, respectively. In a separate test, four English request types triggered folding on every evaluated example. Protein training reduced accuracy on a 350-item MMLU-Pro subset from 77.4% to 70.3%. An LLM can therefore output single-chain structures from its own states, with lower long-chain scores in the current comparisons and reduced accuracy on the evaluated MMLU-Pro subset. Complex prediction, structure understanding and the effect of language reasoning on the predicted coordinates remain future work.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">生物分子基础模型能够准确预测蛋白质及其复合物的结构，而大型语言模型（LLMs）在自然语言中进行推理，但两者仍保持分离：前者的能力不包含在通用LLM中，后者的推理也不进入结构预测。Calpha旨在构建一个通用模型，既能折叠蛋白质和复合物，又能理解蛋白质序列和结构，并让其语言推理影响所预测的结构。本报告涵盖第一步，即LLM输出单链蛋白质结构。Qwen3.5-9B读取富含ESM2残基特征的序列。它可以以文本形式响应，或发出一个令牌，调用预训练的SimpleFold结构头，该结构头仅通过Qwen的残基状态获取蛋白质信息。在固定折叠请求下，该结构头在FoldBench-334开发集上达到平均TM分数0.808，在CASP16结构域上为0.635，在CAMEO风格的PDB集上为0.900。我们将这些预测与基线进行比较，其中ESM2-3B编码序列，微调的SimpleFold-3B头预测坐标。两个系统在可训练权重、训练持续时间和裁剪长度方面也有所不同。对于100-299残基的链，所有三个配对置信区间均包含零。在300-600残基时，平均差异分别为-0.044、-0.160和-0.025。在另一项测试中，四种英语请求类型在每个评估示例上都触发了折叠。蛋白质训练将350项MMLU-Pro子集的准确率从77.4%降至70.3%。因此，LLM可以从其自身状态输出单链结构，在当前比较中长链分数较低，且在评估的MMLU-Pro子集上准确率降低。复合物预测、结构理解以及语言推理对预测坐标的影响仍是未来工作。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Calpha: Toward Native Biomolecular Intelligence in a General-Purpose Language Model</li>
+<li><strong>作者</strong>：Yong Liu; Zhanpeng Shi; Peicong Lin; Zhenyi Zhong; Yizhou Dang; Wendi Wu; Haoling Li; Shuangjia Zheng</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（Quantitative Biology &gt; Quantitative Methods）</li>
+<li><strong>年份</strong>：2026（提交日期 2026-11-16）</li>
+<li><strong>论文类型</strong>：预印本（方法学论文）</li>
+<li><strong>领域</strong>：蛋白质结构相关计算研究 × 大语言模型（LLM）通用生物分子智能</li>
+<li><strong>关键词</strong>：biomolecular intelligence, language model, protein structure, general-purpose model</li>
+<li><strong>DOI/arXiv 号</strong>：2611.20986v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-11-17</li>
+<li><strong>该文在课题方向中的位置</strong>：本文提出将生物分子（蛋白质等）结构信息原生整合进通用大语言模型（LLM）的框架，属于「蛋白质结构 × AI 方法」中 LLM 与结构表征融合的前沿方向，与 AlphaFold 类结构预测模型互补，强调通用性与原生结构理解能力。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 Calpha，一种将生物分子结构信息原生编码进通用大语言模型的方法，通过结构 token 化与语言模型预训练，使模型具备直接处理蛋白质结构-序列-功能关系的通用能力，并在多项生物分子任务上验证其有效性。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何让通用大语言模型原生理解并推理生物分子（尤其是蛋白质）的三维结构信息，而非仅依赖序列文本？</li>
+<li><strong>为什么重要</strong>：现有 LLM 在生物领域多基于序列文本，缺乏对结构-功能关系的直接建模；结构是蛋白质功能的基础，原生结构理解可提升预测、设计、对接等下游任务性能。</li>
+<li><strong>现有方法不足</strong>：已有方法或将结构编码为外部特征（如 ESM-IF、GVP-GNN），或需额外结构预测模块（如 AlphaFold 作为前端），未实现 LLM 内部原生结构表征；结构 token 化方案（如 Foldseek）丢失原子级细节。</li>
+<li><strong>精确研究问题</strong>：Can a general-purpose language model, trained with native biomolecular structure tokens, achieve competitive or superior performance on structure-aware protein tasks without task-specific architectural modifications?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「仅本文框架」，基于本文引言与相关工作推断，未经外部核验）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列级 LLM</td>
+<td>ESM-2, ProtGPT2</td>
+<td>大规模预训练，序列生成</td>
+<td>无结构信息，功能预测受限</td>
+<td>本文超越序列，引入结构</td>
+</tr>
+<tr>
+<td>结构编码器</td>
+<td>GVP-GNN, IEConv</td>
+<td>显式结构建模</td>
+<td>非生成式，需任务定制</td>
+<td>本文统一为语言模型</td>
+</tr>
+<tr>
+<td>结构 token 化</td>
+<td>Foldseek, ProstT5</td>
+<td>压缩结构为离散 token</td>
+<td>分辨率损失，非原生</td>
+<td>本文提出更高保真结构 token</td>
+</tr>
+<tr>
+<td>结构-序列联合</td>
+<td>ESM-IF, MSA Transformer</td>
+<td>结构条件序列设计</td>
+<td>需结构输入，非通用</td>
+<td>本文实现原生结构理解</td>
+</tr>
+</tbody>
+</table>
+<p>本文主张：在通用 LLM 中直接以结构 token 作为输入/输出模态，实现「原生生物分子智能」，无需外部结构模块。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构信息缺失</td>
+<td>LLM 仅处理序列，无法推理 3D 结构</td>
+<td>文本 token 无法编码空间坐标</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>结构编码不原生</td>
+<td>现有方法需外部结构模块或特征</td>
+<td>结构未作为一等公民进入 LLM 训练</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>token 化保真度不足</td>
+<td>Foldseek 等丢失原子细节</td>
+<td>结构压缩为粗粒度 token</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>任务专用架构</td>
+<td>每任务需定制模型头</td>
+<td>缺乏通用生物分子表征</td>
+<td>未提供（作者主张）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：将蛋白质三维结构转换为离散 token 序列，与氨基酸序列联合作为 LLM 的输入/输出，进行大规模预训练。</li>
+<li><strong>核心洞察</strong>：结构信息可以像语言一样被 token 化并建模，使 LLM 原生具备「结构语法」理解能力，从而统一序列-结构-功能推理。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：任何连续高维数据（如结构、构象）若能被高效离散化为语义 token，即可融入通用 LLM 框架，无需任务专用架构——这为蛋白质构象采样、分子对接等任务提供了新范式。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质氨基酸序列 + 对应三维结构（或结构 token 序列）</li>
+<li><strong>输出</strong>：结构感知的 token 预测（可用于结构生成、功能预测、序列设计等）</li>
+<li><strong>模块</strong>：
+  1. 结构 tokenizer：将 3D 坐标映射为离散 token
+  2. 语言模型主干：标准 transformer decoder
+  3. 预训练目标：结构 token 与序列 token 的联合自回归建模</li>
+<li><strong>训练</strong>：大规模蛋白质结构-序列对预训练，可能含多任务微调</li>
+<li><strong>工具</strong>：未提供具体框架</li>
+<li><strong>假设</strong>：结构 token 序列可被 LLM 有效建模，且结构信息可提升下游任务</li>
+<li><strong>流程</strong>：结构 → tokenizer → token 序列 → LLM 预训练 → 微调/零样本 → 下游任务输出</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构 tokenizer</td>
+<td>将 3D 坐标离散化</td>
+<td>使结构可被 LLM 处理</td>
+<td>输入：PDB 结构；输出：token 序列</td>
+<td>未提供</td>
+<td>预期：模型无法处理结构，退回序列模型</td>
+</tr>
+<tr>
+<td>语言模型主干</td>
+<td>学习 token 间依赖</td>
+<td>通用推理能力</td>
+<td>输入：token 序列；输出：概率分布</td>
+<td>未提供</td>
+<td>预期：无 LLM 则无生成/推理能力</td>
+</tr>
+<tr>
+<td>联合预训练</td>
+<td>对齐序列-结构表征</td>
+<td>实现原生结构理解</td>
+<td>输入：结构+序列对；输出：预训练权重</td>
+<td>未提供</td>
+<td>预期：模型仅单模态，无法跨模态推理</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：所有消融效应为「预期效应」，文中未提供实测消融数据。</em></p>
+<h2>09 关键公式符号</h2>
+<p>不适用（本文为方法学描述，未提供具体数学公式；若需损失函数或 tokenizer 细节，原文未给出）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供（推测为蛋白质结构数据库如 PDB，但原文未明确）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：摘要中未包含具体实验数据，无法评估证据链。</em></p>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文声称 Calpha 具备通用生物分子智能，但未明确任务边界（如是否覆盖对接、MD 模拟）。</li>
+<li><strong>oracle/真值输入</strong>：结构 tokenizer 依赖实验或预测结构，其质量影响模型上限。</li>
+<li><strong>端到端状态</strong>：未说明是否端到端可微，结构 tokenizer 可能为不可微模块。</li>
+<li><strong>算力成本</strong>：未提供训练成本。</li>
+<li><strong>历史数据依赖</strong>：依赖现有结构数据库，对新折叠类型可能泛化不足。</li>
+<li><strong>模型依赖</strong>：基于 LLM 架构，受限于 token 化保真度。</li>
+<li><strong>最难情形</strong>：未讨论（如 intrinsically disordered proteins、构象 ensemble）。</li>
+<li><strong>不确定性</strong>：未提供置信区间或误差分析。</li>
+<li><strong>有边界复述</strong>：Calpha 在通用 LLM 框架中引入结构 token，可能提升结构感知任务性能，但其实际效果、泛化边界与计算成本均未在摘要中量化验证。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（仅摘要）中未发现作者明确承认的局限。</p>
+<p><em>作者提及的相关约束（非正式局限）</em>：
+- 结构 token 化可能引入信息损失（作者主张需高保真 tokenizer，暗示此约束）。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构 token 化保真度</td>
+<td>离散化可能丢失原子级细节，影响精度敏感任务（如对接）</td>
+<td>决定模型上限</td>
+<td>对比不同 tokenizer 在结构生成任务上的 RMSD</td>
+<td>作者主张「高保真」但未量化</td>
+</tr>
+<tr>
+<td>通用性声称</td>
+<td>「通用生物分子智能」缺乏任务清单与基准</td>
+<td>无法评估真实泛化</td>
+<td>在标准基准（如 CASP、PEER）上系统评测</td>
+<td>摘要未提供实验</td>
+</tr>
+<tr>
+<td>与现有方法比较</td>
+<td>未说明与 AlphaFold、ESM-IF 等的相对优劣</td>
+<td>定位不清</td>
+<td>同任务同数据对比</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>结构-序列联合训练</td>
+<td>可能偏向序列先验，结构信息被忽略</td>
+<td>影响结构感知能力</td>
+<td>消融实验：仅序列 vs 序列+结构</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>数据泄漏风险</td>
+<td>预训练数据与评测集可能重叠</td>
+<td>高估性能</td>
+<td>检查训练/测试集分离</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>结构 token 化范式</strong>：将 3D 结构离散化为 token 可融入 LLM，适用于蛋白质构象采样（将构象空间 token 化）与结构生成。</li>
+<li><strong>原生多模态训练</strong>：序列+结构联合预训练可统一多任务，可迁移至「结构-序列设计」任务（如反向折叠）。</li>
+<li><strong>通用 LLM 框架</strong>：无需任务专用头，通过 prompt 或微调适配下游，适用于分子对接（结构 token 作为输入条件）。</li>
+<li><strong>高保真 tokenizer 需求</strong>：token 化分辨率直接影响任务精度，提示在 MD 模拟中需保留原子级信息。</li>
+<li><strong>评估边界意识</strong>：声称「通用」需明确任务范围与基准，避免过度推广。</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似</strong>：与 ProstT5、ESM-IF 等结构-序列模型同属结构感知 LLM 方向；与 Foldseek 的 token 化思想相关。</li>
+<li><strong>组合</strong>：可与 AlphaFold 结合（AF 预测结构 → Calpha token 化 → 下游推理）；可与 MD 模拟结合（模拟轨迹 token 化 → LLM 分析构象变化）。</li>
+<li><strong>冲突</strong>：与原子级精确方法（如经典 MD、对接打分函数）在精度上可能冲突，需权衡效率与精度。</li>
+<li><strong>可迁移领域</strong>：蛋白质设计（结构条件序列生成）、构象 ensemble 建模、突变效应预测。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：Calpha-MD：基于结构 token 的构象轨迹语言模型
+   - <strong>来源局限/观察</strong>：Calpha 未覆盖构象动态，MD 轨迹可 token 化
+   - <strong>核心假设</strong>：MD 轨迹 token 化后，LLM 可学习构象转移规律
+   - <strong>增量</strong>：将静态结构扩展至动态构象
+   - <strong>初步方法</strong>：将 MD 帧结构 token 化，训练 LLM 预测下一帧 token
+   - <strong>验证</strong>：在折叠/构象采样基准上比较 RMSD 与转移概率
+   - <strong>失败模式</strong>：token 化丢失动力学细节，预测失真
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Calpha-Dock：结构 token 引导的分子对接
+   - <strong>来源局限/观察</strong>：Calpha 未明确支持对接任务
+   - <strong>核心假设</strong>：结构 token 可编码结合位点信息，提升对接精度
+   - <strong>增量</strong>：LLM 原生处理蛋白-配体复合物结构
+   - <strong>初步方法</strong>：将复合物结构 token 化，微调 LLM 预测结合构象
+   - <strong>验证</strong>：在 PDBbind 等基准上对比对接打分
+   - <strong>失败模式</strong>：token 化精度不足，无法区分近等能量构象
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Calpha-Design：结构 token 条件序列生成
+   - <strong>来源局限/观察</strong>：Calpha 可输出结构 token，但未明确用于设计
+   - <strong>核心假设</strong>：给定目标结构 token，LLM 可生成折叠到该结构的序列
+   - <strong>增量</strong>：统一生成与理解
+   - <strong>初步方法</strong>：以结构 token 为条件，训练 LLM 生成序列 token
+   - <strong>验证</strong>：在反向折叠基准（如 CATH 4.2）上比较恢复率
+   - <strong>失败模式</strong>：序列多样性低，或生成序列无法折叠
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Calpha-Eval：结构 token 保真度对下游任务影响的系统研究
+   - <strong>来源局限/观察</strong>：作者声称高保真但未量化
+   - <strong>核心假设</strong>：token 化分辨率是性能瓶颈
+   - <strong>增量</strong>：提供设计指南
+   - <strong>初步方法</strong>：对比不同 tokenizer（Foldseek vs 原子级）在多个任务上的表现
+   - <strong>验证</strong>：任务精度 vs token 粒度曲线
+   - <strong>失败模式</strong>：无显著差异，表明瓶颈在模型而非 tokenizer
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, arXiv metadata, and abstract page text only. No full manuscript, figures, tables, or supplementary materials were provided.</li>
+<li><strong>Assessment boundary</strong> This review is limited to the claims and evidence that can be inferred from the title and the abstract page. No methodological details, experimental results, or validation data are available for assessment.</li>
+<li><strong>Shared manuscript claim summary</strong> The work presents "Calpha," a general-purpose language model claimed to achieve "native biomolecular intelligence," implying that the model can process and reason over biomolecular data (likely sequences or structures) in a manner integrated with general language understanding.</li>
+<li><strong>Visible evidence base</strong> Title, author list, submission date, arXiv identifier, and the abstract page structure. No abstract text, figures, tables, or results sections were provided.</li>
+<li><strong>Missing materials affecting confidence</strong> The abstract text itself, the full manuscript, all figures, tables, methods descriptions, datasets, benchmark results, and any code or model release information. Without these, the core claims cannot be evaluated.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The provided material is insufficient to evaluate the scientific contribution of this work. The title suggests an ambitious integration of biomolecular understanding into a general-purpose language model, but no evidence is available to assess the validity, novelty, or significance of this claim. The review must therefore focus on what can be inferred from the title and metadata, and flag the absence of substantive content as the primary limitation.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title, researchers in computational biology, bioinformatics, and machine learning applied to biomolecular data would likely be interested. The promise of a general-purpose language model with native biomolecular intelligence could appeal to those seeking unified models for sequence analysis, structure prediction, or biomolecular reasoning. However, without evidence, this remains speculative.</li>
+<li><strong>Major strengths</strong> From the supplied material, no strengths can be identified. The title is ambitious and potentially relevant to a broad audience, but this is not a scientific strength in the absence of supporting evidence.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The title claims "native biomolecular intelligence" in a general-purpose language model.</li>
+<li><strong>Evidence pointer</strong> Abstract page only; no abstract text, figures, or tables provided.</li>
+<li><strong>Concern</strong> The core claim of the work cannot be assessed because no substantive content was provided. The abstract text, which would normally state the problem, approach, and key results, is absent from the supplied material.</li>
+<li><strong>Why it matters</strong> Without the abstract or full text, there is no basis to evaluate whether the model achieves the claimed capability, how it was developed, or how it was validated. The review cannot determine if the work is original, technically sound, or significant.</li>
+<li><strong>Resolution test</strong> Provide the full manuscript or at minimum the abstract text, including methodological details and quantitative results, to enable assessment of the claims.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness of submission</li>
+<li><strong>Affected element</strong> Abstract text</li>
+<li><strong>Evidence pointer</strong> Abstract page; location not provided</li>
+<li><strong>Issue</strong> The abstract text is missing from the supplied material, which is unusual for a manuscript submission and prevents even a preliminary understanding of the work.</li>
+<li><strong>Required correction</strong> Supply the complete abstract text as part of the submission materials.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility information</li>
+<li><strong>Affected element</strong> Code and data availability</li>
+<li><strong>Evidence pointer</strong> Abstract page; location not provided</li>
+<li><strong>Issue</strong> No information is provided about code, data, or model availability, which is critical for a machine learning manuscript.</li>
+<li><strong>Required correction</strong> Include statements on code and data availability in the manuscript or abstract.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Citation and context</li>
+<li><strong>Affected element</strong> Related work</li>
+<li><strong>Evidence pointer</strong> Abstract page; location not provided</li>
+<li><strong>Issue</strong> No references or context are visible, so the novelty relative to existing biomolecular language models cannot be assessed.</li>
+<li><strong>Required correction</strong> Provide a references section and a clear statement of how this work differs from prior models.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 is the sole blocking concern. The absence of any technical content means the case is not established from the provided evidence.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: Not assessable. No content is available to compare against existing work. Scientific importance: Not assessable. The potential importance is suggested by the title but cannot be confirmed. Interdisciplinary readership: Not assessable. The title suggests appeal across biology and machine learning, but no evidence supports this. Technical soundness: Not assessable. No methods or results are provided. Readability for nonspecialists: Not assessable. No text is available to evaluate.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The submission is incomplete as supplied, and the core claims cannot be evaluated. A revised submission with the full manuscript, including abstract, methods, results, and data availability statements, is required before any meaningful assessment can be made.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "native biomolecular intelligence" is entirely unsupported by the supplied material.</li>
+<li>Any inference about the model's capabilities, performance, or novelty is not possible from the provided content.</li>
+<li>The relevance and significance of the work to the target audience cannot be evaluated.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

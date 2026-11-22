@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose a computational pipeline combining structure prediction, protein-protein docking, deep-learning-assisted screening of squalene analogues, and multiscale molecular dynamics simulations to characterize the Hc-Pro-CP-stylin ternary complex in papaya ringspot virus transmission. They report that a top-ranked compound, CID 20980857, perturbs interfacial interactions between Hc-Pro and stylin, and that free-energy landscape and MM-PBSA analyses support a mechanism whereby ligand binding stabilizes an alternative conformational ensemble weakening the transmission-relevant interface.
+- **Visible evidence base** Abstract text only; no structural coordinates, simulation parameters, validation metrics, or quantitative results are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, simulation protocols, docking scores, MM-PBSA values, free-energy landscape plots, structure prediction confidence metrics, and details of the squalene analogue library composition
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible computational workflow addressing a relevant question in plant virology, namely the structural basis of non-persistent virus transmission mediated by Hc-Pro. The integration of structure prediction, docking, and molecular dynamics is methodologically reasonable in principle. However, the abstract lacks quantitative evidence, validation of predicted structures, and any experimental or orthogonal computational support for the central claim that ligand binding weakens the Hc-Pro-stylin interface. As presented, the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Plant virologists studying virus-vector interactions, computational biologists working on protein-protein interface modulation, and researchers interested in structure-based strategies for disrupting non-persistent transmission. The potential practical application to reducing PRSV spread in papaya crops would also interest agricultural biotechnology groups.
+- **Major strengths** The study addresses a biologically important and under-characterized interaction. The multiscale approach from structure prediction to ligand screening to dynamics is coherent. The focus on a specific compound with a defined mechanism of action is a strength if the supporting data are robust.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that the 3D structures of viral and vector proteins were predicted and assembled through protein-protein docking to construct a ternary bridge complex.
+  - **Evidence pointer** Abstract, methods description; location not provided
+  - **Concern** No confidence metrics for the predicted structures are reported. Structure prediction methods vary widely in reliability, and for proteins without close homologues, errors can be substantial. The ternary complex assembly via docking is highly sensitive to input structure quality, and no validation of the docked complex is described.
+  - **Why it matters** If the starting structures are inaccurate, all downstream analyses including ligand screening and molecular dynamics are built on an unreliable foundation. The central mechanistic conclusions depend entirely on the validity of the predicted complex.
+  - **Resolution test** Provide per-residue confidence scores for each predicted structure, compare predicted structures to known homologues if available, and validate the docked complex using independent methods such as cross-docking with known complexes or experimental constraints.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that ligand binding perturbs key interfacial interactions including disruption of salt bridges and hydrophobic contacts, and that free-energy landscape and MM-PBSA analyses indicate ligand association stabilizes an alternative conformational ensemble weakening the transmission-relevant interface.
+  - **Evidence pointer** Abstract, results description; location not provided
+  - **Concern** No quantitative data are provided. There are no MM-PBSA binding free energy values, no comparison of free-energy landscapes between apo and holo states, no measures of structural drift or interaction persistence, and no statistical significance assessments. The claim of "disruption" is qualitative and cannot be evaluated.
+  - **Why it matters** The central conclusion that the compound weakens the Hc-Pro-stylin interface rests entirely on these analyses. Without numbers, error bars, or replicate information, the claim is unsupported.
+  - **Resolution test** Report MM-PBSA values with standard errors, show free-energy landscape projections with clear basins for apo and holo states, and provide time series of key interfacial contacts demonstrating disruption.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** The authors suggest that targeting the Hc-Pro-stylin interface may represent a feasible strategy for disrupting virus-vector interactions and limiting PRSV spread.
+  - **Evidence pointer** Abstract, conclusion; location not provided
+  - **Concern** The feasibility claim is extrapolated from purely computational results with no experimental validation. No evidence is presented that CID 20980857 has any activity in vivo or in vitro, that it is cell-permeable, non-toxic, or bioavailable in plant or aphid systems. The leap from a docking hit to a feasible intervention strategy is not justified.
+  - **Why it matters** The practical significance of the work depends on this claim. Overstating feasibility based on in silico data alone could mislead readers and future research directions.
+  - **Resolution test** Clearly frame the conclusion as a hypothesis requiring experimental testing, or provide additional computational evidence such as drug-likeness filters, toxicity predictions, and comparison to known active compounds.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract structure
+  - **Evidence pointer** Abstract, overall; location not provided
+  - **Issue** The abstract moves from methods to results to conclusions without clear separation, making it difficult to distinguish what was done from what was found.
+  - **Required correction** Restructure the abstract with explicit sentences for objective, methods, key results with numbers, and a clearly labeled conclusion.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Ligand screening description
+  - **Evidence pointer** Abstract, methods; location not provided
+  - **Issue** The phrase "focused library of squalene analogues" is vague. The size of the library, the selection criteria, and the rationale for choosing squalene analogues are not stated.
+  - **Required correction** Specify the library size, the source or design logic, and why squalene analogues were prioritized over other chemical classes.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Simulation description
+  - **Evidence pointer** Abstract, methods; location not provided
+  - **Issue** "Multiscale molecular dynamics simulations" is not defined. The reader cannot tell which scales were used, what force fields were applied, or what time scales were sampled.
+  - **Required correction** Briefly describe the simulation levels, force fields, and total simulation times in the abstract or indicate that full details are in the methods section.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3
+- **Assessment against Nature-style criteria** Originality is moderate; the application of computational methods to this specific viral system is novel but the approach itself is not unprecedented. Scientific importance is potentially high given the agricultural impact of PRSV, but the current evidence does not establish the central mechanistic claim. Interdisciplinary readership is plausible, spanning virology, structural biology, and computational chemistry, but the abstract is too technical and lacks context for non-specialists. Technical soundness cannot be assessed from the abstract alone due to missing validation and quantitative data. Readability for nonspecialists is limited by undefined jargon and the absence of a clear take-home message supported by numbers.
+- **Recommendation posture** Currently not established from the provided evidence. The work is potentially interesting, but the abstract does not provide sufficient quantitative or validated support for the central claims. A revised version with full methodological details, validation metrics, and numerical results would be required for a supportive assessment.
+
+## Risk / unsupported claims
+- The claim that CID 20980857 perturbs interfacial interactions is unsupported without quantitative contact analysis data.
+- The claim that free-energy landscape and MM-PBSA analyses indicate stabilization of an alternative conformational ensemble is unsupported without numerical values or plots.
+- The claim that targeting the Hc-Pro-stylin interface is a feasible strategy for disrupting transmission is an overreach from purely computational data.
+- The construction of the ternary complex is unverifiable without structure prediction confidence scores and docking validation.
+- The biological relevance of the squalene analogue library is not justified in the abstract.

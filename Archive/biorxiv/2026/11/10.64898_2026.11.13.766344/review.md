@@ -1,0 +1,87 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors benchmark protein language model (pLM) embedding-based functional annotation against sequence- and structure-based alignment tools, identify anisotropy as a major cause of poor retrieval performance, and propose ZCA whitening as a corrective step that improves retrieval metrics.
+- **Visible evidence base** Abstract text only; no quantitative data beyond selected percentages, no dataset descriptions, no model details, no statistical analyses
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, dataset construction details, model version specifications, threshold-setting procedures, decoy generation protocols, and code availability
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially important observation about embedding anisotropy in protein language models and a computationally cheap corrective approach. However, the evidence base visible in the abstract is insufficient to evaluate the robustness of the claims. The reported performance gaps are striking, but the absence of methodological detail prevents assessment of whether the benchmarking is fair, whether the operating point is appropriately chosen, and whether the whitening correction generalizes. The claim that anisotropy "substantially impacts retrieval" is plausible but not established from the supplied material alone.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians developing or using protein language model embeddings for functional annotation. Researchers working on embedding post-processing, representation learning, and metric spaces for biological sequences would also find the anisotropy analysis relevant. The proposed whitening correction is of practical interest to any group deploying pLM-based annotation pipelines.
+- **Major strengths** The abstract identifies a concrete, diagnosable failure mode (anisotropy) in a widely used class of models. The proposed remedy is simple, requires only the reference database, and is described as computationally cheap, which makes it actionable. The benchmarking against established tools (MMseqs2, Foldseek) provides a familiar reference point. The use of a fixed false-positive rate as an operating point is a principled approach to threshold setting.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "pLMs without retrieval training recover at most 15% of remote homologs at this operating point, against 85% for MMseqs2"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not specify which twelve models were used, how the 1% false-positive rate threshold was determined for each model, or whether the threshold was tuned on the same datasets used for evaluation. Without this information, the reported 15% versus 85% gap could reflect suboptimal threshold selection rather than an inherent limitation of pLM embeddings.
+  - **Why it matters** The central quantitative claim of the abstract depends on fair comparison at matched operating points. If thresholds were not equivalently calibrated, the performance gap may be an artifact of the evaluation protocol.
+  - **Resolution test** Provide per-model threshold-setting procedures, including whether thresholds were derived from held-out data, and show sensitivity analyses across a range of false-positive rates.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "for the ESM-2 and ESM-C families shuffled decoys have higher cosine similarities to their nearest database hits than real remote homologs do"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports that shuffled decoys outrank real remote homologs in cosine similarity for two model families. This is a strong claim that implies the embedding space is essentially uninformative for these models. However, the abstract does not describe how decoys were generated, how many were used, or whether the effect is statistically significant across replicates.
+  - **Why it matters** If true, this result would indicate that these embeddings are not merely suboptimal but actively misleading for retrieval. The claim needs statistical support and a clear description of the decoy generation protocol to rule out trivial artifacts.
+  - **Resolution test** Report decoy generation details, effect sizes with confidence intervals, and significance tests across multiple random seeds or decoy sets.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability
+  - **Claim pointer** "Applying ZCA whitening, fit on the reference database, to the embeddings sharply raises threshold-free Top-1 superfamily retrieval, e.g. for ESM-2 650M from 59% to 88% on SCOPe"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports improvement on SCOPe for one model but does not state whether the whitening transform was applied consistently across all models and datasets, whether the improvement is uniform, or whether any model showed degradation. The general claim that whitening "generally improves" performance is not supported by the single example given.
+  - **Why it matters** The proposed remedy is only useful if it reliably improves retrieval across models and datasets. Selective reporting of favorable examples would overstate the method's utility.
+  - **Resolution test** Provide full results for all twelve models on both Swiss-Prot and SCOPe, including cases where whitening does not help or hurts, and discuss conditions under which the correction is beneficial.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Reproducibility
+  - **Claim pointer** "low effective dimensionality is strongly associated with poor performance across models"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports an association between effective dimensionality and performance but does not specify how effective dimensionality was computed, whether the association is correlational or causal, or how strong the association is in quantitative terms.
+  - **Why it matters** The mechanistic claim that anisotropy causes poor retrieval is central to the paper's narrative. Without a clear definition and quantitative measure of the association, the causal interpretation is not established.
+  - **Resolution test** Define the effective dimensionality metric, report correlation coefficients or regression results, and discuss whether the association persists after controlling for model size or training data.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Title
+  - **Evidence pointer** Title
+  - **Issue** The title uses "Know Thy Neighbour" which is evocative but does not clearly signal the methodological contribution (anisotropy correction) to a broad readership.
+  - **Required correction** Consider a title that explicitly mentions anisotropy correction or embedding post-processing for annotation.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Model list
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states "twelve models" without naming them. This makes it impossible for readers to assess whether the model selection is representative.
+  - **Required correction** List the twelve models in the abstract or state that they are enumerated in the main text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Precision
+  - **Affected element** Dataset description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract says "curated datasets based on Swiss-Prot and SCOPe" but does not specify the remote-homology definition or the split between training and evaluation.
+  - **Required correction** Briefly state the homology definition and dataset construction in the abstract or refer to a methods section.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Whitening claim
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states whitening "should be considered and tested" which is appropriately cautious, but the preceding sentence claims it "generally improves" performance. The tension between these statements is not resolved.
+  - **Required correction** Clarify whether the general improvement claim is based on systematic evaluation or on the single example shown.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (threshold calibration), R1-M2 (decoy comparison statistical support), R1-M3 (whitening generalizability), R1-M4 (effective dimensionality definition and causal interpretation)
+- **Assessment against Nature-style criteria** Originality: The observation of anisotropy as a dominant factor in pLM retrieval failure is potentially novel and of broad interest to the machine learning and biology communities. Scientific importance: If substantiated, the finding would have immediate practical implications for pLM-based annotation pipelines. Interdisciplinary readership: The topic bridges machine learning, computational biology, and protein science, and the proposed correction is simple enough to be adopted by non-specialists. Technical soundness: Not assessable from the abstract alone; the concerns above must be resolved. Readability for nonspecialists: The abstract is largely accessible, though terms like "anisotropy" and "ZCA whitening" would benefit from brief explanation for a general audience.
+- **Recommendation posture** Supportive if technical concerns are resolved. The core idea is promising and the proposed remedy is practical, but the evidence presented in the abstract is insufficient to establish the claims. A full manuscript with detailed methods, complete results across all models and datasets, and statistical analyses would be required to assess the case.
+
+## Risk / unsupported claims
+- The claim that pLMs "recover at most 15% of remote homologs" is unsupported without details on threshold calibration and model selection.
+- The claim that shuffled decoys "have higher cosine similarities" than real homologs for ESM-2 and ESM-C families is unsupported without statistical tests and decoy generation details.
+- The claim that whitening "generally improves" performance is unsupported by the single example provided.
+- The association between effective dimensionality and performance is reported without a definition of the metric or quantitative evidence.
+- The overall benchmarking fairness cannot be assessed without dataset construction details and model version specifications.

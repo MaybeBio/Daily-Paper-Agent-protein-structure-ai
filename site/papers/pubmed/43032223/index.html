@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRIZM: combining low-N data and zero-shot models to design enhanced protein variants. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>PRIZM: combining low-N data and zero-shot models to design enhanced protein variants.</h1>
+      <div class="meta">Harding-Larsen, David; Lax, Brianna M; Escorial Garcia, Martina; Mendonca, Catarina; Mejia-Otalvaro, Felipe; Welner, Ditte Hededam; Mazurenko, Stanislav</div>
+      <div class="meta muted">
+        
+        <span class="journal">Bioinformatics advances</span>
+        · 2026-11-15
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43032223/">原文</a>
+      </div>
+      <p class="one-liner">该文提出PRIZM工作流，利用少量标记数据选择最优零样本模型来排序和设计蛋白变体，属于蛋白质序列设计计算研究，但方法创新性一般，偏工程应用。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">MOTIVATION: Machine learning has repeatedly shown the ability to accelerate protein engineering, but many approaches demand large amounts of robust, high-quality training data as well as substantial computational expertise. While large pre-trained models can function as zero-shot proxies for predicting variant effects, selecting the best model for a given protein property is often non-trivial. RESULTS: Here, we introduce Protein Ranking using Informed Zero-shot Modelling (PRIZM), a two-phase workflow that first uses a high-quality low-N dataset to identify the most suitable pre-trained zero-shot model for a target protein property and then applies that model to rank and prioritize an in silico variant library for experimental testing. Across diverse benchmark datasets spanning multiple protein properties, PRIZM reliably separated low- from high-performing models using datasets of  approximately 20 labelled variants. We further demonstrate PRIZM in enzyme engineering case studies targeting sucrose synthase thermostability and glycosyltransferase activity, where PRIZM-guided selection identified improved variants, including gains of  approximately 3 degrees C in apparent melting temperature and  approximately 20% higher relative activity. PRIZM provides an accessible, data-efficient route to leverage foundation models for protein design while requiring minimal experimental data. AVAILABILITY AND IMPLEMENTATION: PRIZM is publicly available via Zenodo, DOI: 10.5281/zenodo.23035983, and the PRIZM GitHub repository https://github.com/daha-la/PRIZM.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">动机：机器学习已多次展现出加速蛋白质工程的能力，但许多方法需要大量稳健、高质量的训练数据以及大量的计算专业知识。虽然大型预训练模型可以作为预测变异效应的零样本代理，但为特定蛋白质特性选择最佳模型往往并非易事。结果：在此，我们介绍一种名为“基于信息零样本建模的蛋白质排序 (Protein Ranking using Informed Zero-shot Modelling, PRIZM)”的两阶段工作流程，该流程首先使用高质量的低N数据集为目标蛋白质特性识别最合适的预训练零样本模型，然后应用该模型对计算机模拟变异文库进行排序和优先级划分，以供实验测试。在涵盖多种蛋白质特性的多样化基准数据集中，PRIZM使用约20个标记变异的数据集可靠地区分了低性能和高性能模型。我们还在针对蔗糖合酶热稳定性和糖基转移酶活性的酶工程案例研究中进一步展示了PRIZM，其中PRIZM引导的选择识别出改进的变异体，包括表观熔解温度提高约3摄氏度，相对活性提高约20%。PRIZM提供了一种可访问、数据高效的途径，利用基础模型进行蛋白质设计，同时仅需最少的实验数据。可用性和实现：PRIZM通过Zenodo公开可用，DOI：10.5281/zenodo.23035983，以及PRIZM GitHub仓库 https://github.com/daha-la/PRIZM。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：PRIZM: combining low-N data and zero-shot models to design enhanced protein variants</li>
+<li><strong>作者</strong>：Harding-Larsen, David; Lax, Brianna M; Escorial Garcia, Martina; Mendonca, Catarina; Mejia-Otalvaro, Felipe; Welner, Ditte Hededam; Mazurenko, Stanislav</li>
+<li><strong>单位</strong>：未提供（推测为丹麦技术大学及诺和诺德生物可持续性中心相关机构，但原文未明确列出）</li>
+<li><strong>期刊/平台</strong>：Bioinformatics Advances</li>
+<li><strong>年份</strong>：2026-11-15（在线发表日期）</li>
+<li><strong>论文类型</strong>：方法学（Method）+ 应用案例研究（Case Study）</li>
+<li><strong>领域</strong>：蛋白质工程、机器学习、零样本预测、酶工程</li>
+<li><strong>关键词</strong>：蛋白质变体设计、零样本模型、低N数据、模型选择、酶工程</li>
+<li><strong>DOI/ID</strong>：10.1093/bioadv/vbag299</li>
+<li><strong>代码</strong>：https://github.com/daha-la/PRIZM（v1.1.2）</li>
+<li><strong>数据</strong>：Zenodo, DOI: 10.5281/zenodo.23035983</li>
+<li><strong>阅读日期</strong>：2026-07-01（按当前日期推算）</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI/深度学习」中的<strong>零样本变异效应预测与模型选择</strong>方向。它不训练新模型，而是提出一个两阶段工作流，利用低N实验数据从25个预训练零样本模型中选择最适模型，再用于in silico变体库排序。与AlphaFold、ESM等结构/序列模型直接相关，属于「结构-序列-进化信息联合利用」的实用型方法框架。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>PRIZM提出一个两阶段工作流：先用约20-50个带标签的低N实验数据点，通过Spearman相关和平均精度从25个预训练零样本模型（序列、MSA、结构、混合输入）中选出最适合目标蛋白属性的模型，再用该模型对in silico变体库排序，在蔗糖合酶热稳定性和糖基转移酶活性两个案例中分别鉴定出ΔTm,app约+3.0°C和相对活性约+20%的改进变体。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：在低N（少量标记数据）条件下，如何为非专家用户选择最适合特定蛋白质工程任务的零样本变异效应预测模型，并利用该模型设计增强型蛋白变体？</li>
+<li><strong>为什么重要</strong>：监督式ML方法在低N条件下容易过拟合，且需要ML专家进行模型设计、训练和调优；零样本模型无需训练即可使用，但模型众多、性能因任务而异，缺乏系统性的选择指南。</li>
+<li><strong>现有方法不足</strong>：</li>
+<li>监督式MLDE（如EVOLVEpro）需要大量高质量数据和多轮迭代实验，成本高。</li>
+<li>零样本模型基准（如ProteinGym）提供全局平均性能，但全局最优模型在特定蛋白/属性上未必最优，且非专家难以判断。</li>
+<li>现有零样本工作流（如Hie et al. 2024的共识方法）无法处理无共识变体的情况，且不能利用已有实验数据来指导模型选择。</li>
+<li><strong>精确研究问题</strong>：Can a low-N dataset of ~20-50 labelled variants be used to reliably identify the best-performing zero-shot model for a given protein property, and can the selected model then rank in silico variants to identify experimentally validated improvements?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文引用和讨论，结合领域常识整理，标记为「经外部核验」部分。</p>
+</blockquote>
+<ol>
+<li><strong>传统蛋白质工程</strong>（1990s-2010s）：理性设计（基于结构/机制）与定向进化（随机突变+筛选）并行。优点：无需ML；缺点：理性设计依赖深度结构知识，定向进化实验量大。</li>
+<li><strong>监督式ML辅助定向进化（MLDE）</strong>（2018-2024）：如Yang et al. 2019、Biswas et al. 2021（微调语言模型）、Hsu et al. 2022a（联合进化与实验数据）、Jiang et al. 2025（EVOLVEpro，少轮次高命中率）。优点：可学习复杂序列-功能关系；缺点：需要大量标记数据、ML专业知识、多轮迭代。</li>
+<li><strong>零样本变异效应预测</strong>（2021-至今）：基于蛋白质语言模型（ESM-1b/1v、ESM2、MIF-ST）和MSA模型（EVE、Tranception、MSA Transformer）的零样本打分，无需任务特定训练。ProteinGym（Notin et al. 2023）提供系统基准。优点：即插即用；缺点：模型选择困难，性能因蛋白/属性而异。</li>
+<li><strong>模型选择与低N利用</strong>（2024-2026）：本文PRIZM填补的空白——用低N实验数据做模型选择，而非训练或微调。与Hie et al. 2024（多模型共识）形成对比，PRIZM允许单模型或加权组合，且能处理无共识情况。</li>
+</ol>
+<p><strong>本文主张的位置</strong>：PRIZM位于「零样本预测」与「低N实验数据」的交汇点，是一种<strong>无训练的模型选择框架</strong>，而非新的预测模型。它强调利用已有实验数据（即使是少量）来指导模型选择，从而避免监督学习的复杂性和零样本的盲目性。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>监督式ML在低N下过拟合</td>
+<td>少量标记数据不足以训练可靠模型，train/test split不可靠</td>
+<td>低N条件下监督模型无法泛化，需要大量数据或复杂正则化</td>
+<td>Introduction: "many approaches demand large amounts of robust, high-quality training data"；Methods 2.2: "Conventional train/test splitting is thus not directly applicable"</td>
+</tr>
+<tr>
+<td>零样本模型选择困难</td>
+<td>全局基准最优模型在特定任务上未必最优，模型排名因蛋白/属性而异</td>
+<td>不同模型捕捉不同生物信号（序列保守性、结构约束、共进化），任务特异性强</td>
+<td>Introduction: "selecting the best model for a given protein property is often non-trivial"；Results 3.1: "the ranking of the models changes dramatically"</td>
+</tr>
+<tr>
+<td>非专家难以应用ML</td>
+<td>监督ML需要模型设计、训练、调优等ML专业知识</td>
+<td>现有工具面向ML专家，缺乏即插即用方案</td>
+<td>Introduction: "substantial computational expertise"；"can make supervised MLDE daunting, if not downright impossible to implement for non-experts"</td>
+</tr>
+<tr>
+<td>零样本模型无法利用已有实验数据</td>
+<td>纯零样本方法忽略已有标记数据，无法适应特定系统</td>
+<td>零样本模型是静态的，不随任务调整</td>
+<td>Discussion: "zero-shot settings, by definition, do not incorporate any prior experimental data"</td>
+</tr>
+<tr>
+<td>共识方法可能无解</td>
+<td>多模型共识（Hie et al.）要求多个模型同时预测优于WT，否则无法提名</td>
+<td>不同模型预测可能不一致，导致无候选变体</td>
+<td>Results 3.1: "a key limitation of the Hie et al. approach is that it can only propose mutations that are predicted to outperform WT by multiple zero-shot models simultaneously. If no such variants exist... the method cannot nominate any candidates"</td>
+</tr>
+<tr>
+<td>双突变体预测困难</td>
+<td>零样本模型对双突变体的预测精度普遍下降</td>
+<td>模型对表位效应（epistasis）理解不足</td>
+<td>Results 3.1: "a general decrease in performance of the zero-shot models when predicting the effects of double mutants"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>PRIZM是一个两阶段工作流：
+- <strong>阶段一（Model Selection）</strong>：用低N实验数据集（约20-50个标记变体），计算每个零样本模型（共25个）的绝对Spearman相关和平均精度（AP），两者相加得到综合性能分，选出最佳模型。
+- <strong>阶段二（Variant Ranking）</strong>：用选出的最佳模型（或top模型组合）对in silico变体库（如全单点突变库）进行打分排序，输出排序后的CSV供实验验证。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>低N数据不是用来训练，而是用来选择</strong>：即使20个数据点不足以训练监督模型，但足以区分哪些零样本模型与目标属性相关（或反相关）。这是一个「元学习」视角——用少量数据做模型选择而非参数拟合。</li>
+<li><strong>反相关模型同样有用</strong>：PRIZM使用绝对Spearman相关，意味着一个与实验数据强烈反相关的模型同样可以被选中（只需反转排序），这扩展了可用模型池。</li>
+<li><strong>模型多样性是资源而非噪音</strong>：不同模型捕捉不同生物信号（序列、结构、共进化），通过低N数据选择最匹配的模型，比固定使用单一模型或全局最优模型更有效。</li>
+<li><strong>专家知识与零样本预测可互补</strong>：在TOGT1_1案例中，PRIZM识别的G401F虽排名第三，但因其引入大幅生化变化而被选中，体现了「算法排序+专家筛选」的协同。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>「选择优于训练」在低N极限下是合理策略</strong>：当数据量不足以支撑监督学习时，将数据用于模型选择而非训练，可以避免过拟合且计算成本低。这提示在蛋白质工程中，低N数据的第一用途可能是「导航」而非「建模」。</li>
+<li><strong>模型池的多样性比单一模型的精度更重要</strong>：PRIZM的成功依赖于25个模型的多样性。这暗示在构建预测工作流时，应优先考虑覆盖不同生物信号来源的模型集合，而非追求单一模型的极致精度。</li>
+<li><strong>绝对相关的使用是一个被低估的技巧</strong>：允许反相关模型参与选择，实际上将模型池扩大了一倍（每个模型的正反两个方向），这在低N条件下尤其有价值。</li>
+<li><strong>「算法+专家」混合决策优于纯自动流程</strong>：两个案例中都引入了专家知识（结构检查、生化合理性）来修正或补充算法排序，说明在低N场景下，人机协同比全自动更稳健。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：</li>
+<li>目标蛋白的野生型（WT）序列</li>
+<li>低N实验数据集（变体列表+实验值，如ΔTm或相对活性）</li>
+<li>可选：蛋白结构（实验或AlphaFold3预测）、MSA（EVcouplings生成）</li>
+<li>in silico变体库定义（如全单点突变）</li>
+<li><strong>输出</strong>：</li>
+<li>排序后的变体列表（CSV格式），含每个变体的零样本分数和排名</li>
+<li>模型性能报告（各模型的Spearman相关、AP、综合分）</li>
+<li><strong>模块</strong>：
+  1. <strong>预处理模块</strong>：收集序列、结构（如有）、MSA；格式化低N数据集
+  2. <strong>零样本打分模块</strong>：25个预训练模型，分为序列型（ESM-1b/1v、ESM2、Tranception等）、MSA型（EVE、MSA Transformer、Tranception-MSA等）、结构型（MIF-ST、VenusREM等）、混合型
+  3. <strong>模型选择模块</strong>：计算每个模型的绝对Spearman相关和归一化AP，相加得综合分，排序选优
+  4. <strong>变体排序模块</strong>：用选中模型对in silico库打分，输出排序结果
+  5. <strong>可视化模块</strong>：相关性图、模型性能对比图、单突变景观图</li>
+<li><strong>训练</strong>：无训练。所有模型均为预训练零样本模型，PRIZM本身不涉及参数学习。</li>
+<li><strong>工具</strong>：Python；各模型有独立conda环境；GPU加速（NVIDIA V100）；EVcouplings用于MSA生成；AlphaFold3用于结构预测（案例中）</li>
+<li><strong>假设</strong>：</li>
+<li>零样本模型分数与实验测量值之间存在单调关系（允许反相关）</li>
+<li>低N数据集（≥20个变体）足以区分模型优劣</li>
+<li>单点突变库的零样本预测可推广到实验验证</li>
+<li><strong>文字流程</strong>：
+  1. 输入WT序列，生成/获取结构（AlphaFold3）和MSA（EVcouplings）
+  2. 收集低N实验数据集（历史数据或预实验）
+  3. 运行25个零样本模型，对低N数据集中的每个变体打分
+  4. 计算每个模型的绝对Spearman相关和AP，相加得综合分
+  5. 选出综合分最高的模型（或top 3组合）
+  6. 生成in silico变体库（默认全单点突变）
+  7. 用选中模型对库中所有变体打分并排序
+  8. 输出排序CSV，结合专家知识（结构检查、化学合理性）选择候选变体
+  9. 实验验证候选变体</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>零样本模型集合（25个）</td>
+<td>为每个变体生成分数</td>
+<td>提供多样化的生物信号来源（序列、MSA、结构）</td>
+<td>输入：变体序列/结构/MSA；输出：每个变体的分数</td>
+<td>Methods 2.1.2: "The collection of models is based on the work done by Notin et al. (2023) in ProteinGym"</td>
+<td>模型池缩小会降低选择灵活性，可能无法覆盖目标属性的信号类型</td>
+</tr>
+<tr>
+<td>模型选择模块（Spearman + AP）</td>
+<td>从25个模型中选出最适合目标属性的模型</td>
+<td>不同模型在不同任务上表现差异大，需要数据驱动的选择</td>
+<td>输入：低N数据集+各模型分数；输出：模型性能排名</td>
+<td>Results 3.1: "using datasets of ~20 labelled variants" 即可区分模型；图2A</td>
+<td>移除后回到盲目选择或全局最优，性能下降</td>
+</tr>
+<tr>
+<td>绝对Spearman相关</td>
+<td>衡量模型分数与实验值的单调相关性（允许反相关）</td>
+<td>反相关模型同样可用于排序（反转即可）</td>
+<td>输入：模型分数+实验值；输出：相关系数</td>
+<td>Methods 2.1.3: "Absolute rather than signed correlation is used, as an anti-correlated model is equally informative"</td>
+<td>使用有符号相关会丢失反相关模型，缩小选择范围</td>
+</tr>
+<tr>
+<td>平均精度（AP）</td>
+<td>衡量模型在二值化（优于/劣于阈值）分类上的精度</td>
+<td>补充Spearman相关，评估模型在「识别高表现变体」任务上的能力</td>
+<td>输入：模型分数+二值化标签；输出：AP值</td>
+<td>Methods 2.1.3: "average precision, which specifically evaluates the model's ability to classify high-performing variants above the threshold"</td>
+<td>移除后仅依赖排序相关性，可能忽略分类精度</td>
+</tr>
+<tr>
+<td>综合评分（Spearman + AP）</td>
+<td>将两个指标合并为单一性能分</td>
+<td>提供统一的模型选择标准</td>
+<td>输入：Spearman相关+AP；输出：综合分</td>
+<td>Methods 2.1.3: "The performance metrics are added together, resulting in a single performance metric"</td>
+<td>移除后需手动权衡两个指标，增加主观性</td>
+</tr>
+<tr>
+<td>in silico变体库生成</td>
+<td>生成所有可能的单点突变</td>
+<td>定义搜索空间</td>
+<td>输入：WT序列；输出：变体列表</td>
+<td>Methods 2.1.4: "default setup being a full single-point mutagenesis of the WT protein"</td>
+<td>移除后无法进行系统搜索</td>
+</tr>
+<tr>
+<td>变体排序模块</td>
+<td>用选中模型对库中变体打分排序</td>
+<td>输出可操作的候选列表</td>
+<td>输入：变体库+选中模型；输出：排序CSV</td>
+<td>Methods 2.1.4: "The final ranked in silico library is returned as a sorted CSV-file"</td>
+<td>移除后无法生成候选</td>
+</tr>
+<tr>
+<td>专家筛选步骤（案例中）</td>
+<td>结合结构检查和化学知识修正算法排序</td>
+<td>零样本模型可能忽略结构约束或生化合理性</td>
+<td>输入：算法排序+结构/化学知识；输出：最终候选</td>
+<td>Results 3.2: "we incorporated expert curation"；G401F选择理由</td>
+<td>移除后可能错过G401F这类「非最高排名但生化上有意义」的变体</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>本文核心公式为Spearman相关系数和平均精度（AP），均为标准定义，原文未给出具体公式推导，但以下为理解所需：</p>
+<p><strong>1. Spearman相关系数（ρ）</strong>：
+[
+\rho = 1 - \frac{6\sum d_i^2}{n(n^2-1)}
+]
+其中 (d_i) 为第i个样本的秩差，n为样本数。PRIZM使用<strong>绝对</strong>Spearman相关 (|\rho|)。</p>
+<p><strong>2. 平均精度（Average Precision, AP）</strong>：
+[
+AP = \sum_{k=1}^{n} (P(k) \times \Delta R(k))
+]
+其中 (P(k)) 为前k个样本的精确率，(\Delta R(k)) 为第k个样本的召回率变化。PRIZM将AP进行min-max归一化：
+[
+AP_{norm} = \frac{AP - AP_{min}}{AP_{max} - AP_{min}}
+]
+其中 (AP_{min}) 为随机基线AP（即正类比例），(AP_{max}) 为1。</p>
+<p><strong>3. 综合性能分</strong>：
+[
+Score_{model} = |\rho| + AP_{norm}
+]
+其中 (|\rho| \in [0,1])，(AP_{norm} \in [0,1])，故 (Score \in [0,2])。</p>
+<p><strong>4. Cohen's d（效应量）</strong>：
+[
+d = \frac{\bar{B} - \bar{W}}{\sqrt{(\sigma_B^2 + \sigma_W^2)/2}}
+]
+其中 (\bar{B})、(\bar{W}) 为最佳/最差模型性能均值，(\sigma_B)、(\sigma_W) 为标准差。用于量化最佳与最差模型之间的分离程度。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<h3>数据集/群体</h3>
+<ul>
+<li><strong>基准验证</strong>：10个来自ProteinGym的DMS数据集，覆盖多种蛋白属性：蛋白聚集（Seuma et al. 2022）、受体活性（Jones et al. 2020）、热稳定性（Nutschel et al. 2020）、抑制剂抗性（Brenan et al. 2016）、荧光（Ellis et al. 2024）、受体结合（Starr et al. 2020）、肽结合（Araya et al. 2012）、酶活性（Romero et al. 2015, Chiasson et al. 2020, Hobbs et al. 2022）</li>
+<li><strong>案例1</strong>：蔗糖合酶（GmSuSy）热稳定性，68个单突变体数据集（来自前期半理性工程）</li>
+<li><strong>案例2</strong>：UDP-糖基转移酶（TOGT1_1）活性，8个单突变体数据集（来自前期理性设计）</li>
+</ul>
+<h3>指标</h3>
+<ul>
+<li>模型选择：绝对Spearman相关、归一化AP、综合分</li>
+<li>变体排序：与全DMS数据集的top模型一致性、实验验证的命中率</li>
+<li>效应量：Cohen's d</li>
+</ul>
+<h3>基线</h3>
+<ul>
+<li>随机选择基线（AP_min）</li>
+<li>Hie et al. (2024)共识方法（ESM-1b + 5×ESM-1v共识）</li>
+<li>全局最优模型（在全DMS上表现最好的模型，作为「理想选择」的上限参考）</li>
+</ul>
+<h3>评测协议</h3>
+<ul>
+<li>从全DMS数据集中随机子采样10-200个变体作为低N数据集，重复100次</li>
+<li>每次子采样中，PRIZM选择最佳模型，评估该模型在全数据集上的表现</li>
+<li>与「全数据集上的全局最优模型」比较，衡量选择可靠性</li>
+</ul>
+<h3>实验列表</h3>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>低N数据集规模效应（10-200变体）</td>
+<td>20个变体足以区分模型优劣</td>
+<td>10个DMS数据集，100次重复子采样</td>
+<td>除MAPK1外，20个变体时Cohen's d&gt;0.5；50个变体时接近全局最优</td>
+<td>低N数据可用于可靠模型选择</td>
+<td>不能保证所有蛋白/属性在20变体时都有效</td>
+<td>Results 3.1, 图2A</td>
+</tr>
+<tr>
+<td>模型排名稳定性</td>
+<td>模型排名在低N与全数据间一致</td>
+<td>不同子采样规模下的模型排名与全数据排名比较</td>
+<td>50变体时排名高度一致</td>
+<td>低N选择可泛化到全数据集</td>
+<td>排名一致性随蛋白属性变化</td>
+<td>Results 3.1, 图2B</td>
+</tr>
+<tr>
+<td>模型规模与性能关系</td>
+<td>更大模型不一定更好</td>
+<td>按参数量排序的模型性能比较</td>
+<td>模型大小与性能无单调关系</td>
+<td>模型选择不能简化为「选最大模型」</td>
+<td>未系统评估所有模型规模</td>
+<td>Results 3.1, 图2C</td>
+</tr>
+<tr>
+<td>GmSuSy热稳定性案例</td>
+<td>PRIZM可利用68变体历史数据选出有效模型</td>
+<td>3个选中模型（Tranception No Retrieval, MIF-ST, MSA Transformer）排序，实验验证2个新变体</td>
+<td>L731E ΔTm,app +0.3°C；F468I ΔTm,app +3.0°C，且F468I在60°C残留活性&gt;60%（WT约23%）</td>
+<td>PRIZM可识别优于WT的新变体，且最佳变体超过原数据集所有变体</td>
+<td>仅2个新变体验证，样本量小</td>
+<td>Results 3.2, 图3C-D</td>
+</tr>
+<tr>
+<td>TOGT1_1活性案例</td>
+<td>PRIZM在极低N（8变体）下仍可提供指导</td>
+<td>VenusMARK选为最佳模型，结合专家筛选7个变体</td>
+<td>3/7变体相对活性&gt;WT（N72S 110.5%，G401F 119.9%，G401I 114.1%），命中率约43%</td>
+<td>极低N下PRIZM+专家筛选可识别改进变体</td>
+<td>改进幅度小（约10-20%），且命中率基于小样本</td>
+<td>Results 3.3, 图4D</td>
+</tr>
+<tr>
+<td>与Hie et al.共识方法比较</td>
+<td>PRIZM优于共识方法</td>
+<td>10个DMS数据集，PRIZM top-10命中率 vs Hie et al.共识</td>
+<td>PRIZM在6/10数据集上优于Hie et al.</td>
+<td>PRIZM提供更灵活的模型选择，优于固定共识</td>
+<td>比较基于特定实现，可能受参数影响</td>
+<td>Results 3.1, 图S20</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：PRIZM适用于<strong>单点突变</strong>的零样本效应预测和排序，不涉及多点突变组合优化（尽管可扩展）。验证的蛋白属性包括热稳定性、酶活性、结合、荧光等，但未覆盖所有可能的蛋白属性。</li>
+<li><strong>Oracle/真值输入</strong>：低N数据集中的实验值（ΔTm、相对活性）是模型选择的「oracle」。PRIZM不预测绝对实验值，只做相对排序。</li>
+<li><strong>端到端状态</strong>：PRIZM是<strong>半自动</strong>工作流——模型选择是自动的，但变体提名（尤其在极低N时）需要专家筛选。案例中G401F的选择明确依赖专家判断。</li>
+<li><strong>算力成本</strong>：主要成本在运行25个零样本模型（GPU数小时到一天，取决于模型和库大小）。相比监督式MLDE的训练和调优，成本显著更低。</li>
+<li><strong>历史数据依赖</strong>：PRIZM依赖已有低N数据集的存在。若无任何实验数据，则退化为纯零样本（需用户自行选择模型）。</li>
+<li><strong>模型依赖</strong>：PRIZM的性能上限受限于25个预训练模型的质量。若目标属性与所有模型均不相关，PRIZM无法提供有效指导（如MAPK1抑制剂抗性案例）。</li>
+<li><strong>最难情形</strong>：①属性与进化保守性/结构约束无关（如对合成抑制剂的抗性）；②双点突变（表位效应）；③极低N（&lt;20变体）且无专家知识辅助。</li>
+<li><strong>群体/领域边界</strong>：验证的10个DMS数据集和2个案例主要来自酶工程和结合蛋白，对膜蛋白、 intrinsically disordered proteins 等未验证。</li>
+<li><strong>有边界的复述</strong>：PRIZM在约20-50个标记变体下，能可靠区分25个零样本模型对特定蛋白属性的预测能力，并利用最佳模型排序in silico变体库；在两个前瞻性案例中，该方法鉴定的变体在实验验证中优于野生型，但改进幅度有限（ΔTm约3°C，相对活性约20%），且需要专家知识辅助最终选择。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>零样本模型对表位效应理解不足</td>
+<td>双突变体预测精度普遍下降</td>
+<td>未明确提及，但暗示需结合监督方法或物理模型</td>
+<td>Results 3.1: "a general decrease in performance of the zero-shot models when predicting the effects of double mutants"</td>
+</tr>
+<tr>
+<td>某些属性无模型可捕捉</td>
+<td>MAPK1抑制剂抗性与所有模型均不相关</td>
+<td>建议使用物理建模或定向进化替代</td>
+<td>Discussion: "PRIZM may struggle with properties for which no pre-trained model adequately captures the relevant mutational effects"</td>
+</tr>
+<tr>
+<td>极低N时需专家辅助</td>
+<td>TOGT1_1案例中8个数据点不足以完全信任模型排序</td>
+<td>建议结合专家知识进行最终选择</td>
+<td>Results 3.3: "we incorporated expert curation"</td>
+</tr>
+<tr>
+<td>模型选择框架而非预测器</td>
+<td>PRIZM不能超越最佳模型的性能上限</td>
+<td>可集成到监督式MLDE流程中作为模型选择步骤</td>
+<td>Discussion: "PRIZM can also act as an initial step within a larger design pipeline"</td>
+</tr>
+<tr>
+<td>案例验证规模有限</td>
+<td>仅2个案例，每个案例验证变体数少（2个和7个）</td>
+<td>未明确提及</td>
+<td>Results 3.2-3.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 计算资源需求：运行25个模型需要GPU，但作者认为「modest by modern standards」
+- 低N数据集质量直接影响模型选择可靠性，但作者未讨论数据噪声的影响
+- 未讨论多轮迭代（PRIZM是单轮工作流，不涉及反馈循环）</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准验证使用「全DMS数据集的top模型」作为理想上限，但该上限本身是事后诸葛</td>
+<td>全数据集上的最优模型可能过拟合到特定DMS，未必是「真实」最优</td>
+<td>若上限本身不可靠，PRIZM的「接近上限」结论可能被高估</td>
+<td>使用独立测试集（非DMS来源）验证PRIZM选择的模型是否真正最优</td>
+<td>Methods 2.2: 子采样设计</td>
+</tr>
+<tr>
+<td>案例验证中F468I（ΔTm +3.0°C）来自MIF-ST（结构模型），但该模型在基准验证中并非始终最优</td>
+<td>案例的成功可能依赖特定蛋白/属性，而非PRIZM框架的普适性</td>
+<td>需要更多案例验证框架的泛化能力</td>
+<td>在更多蛋白-属性组合上测试PRIZM，特别是结构信息稀缺的蛋白</td>
+<td>Results 3.2</td>
+</tr>
+<tr>
+<td>TOGT1_1案例中命中率43%基于7个变体，样本量小，置信区间宽</td>
+<td>43%可能不显著高于随机选择（随机选择约50%概率选到优于WT的变体，取决于WT在分布中的位置）</td>
+<td>小样本命中率可能误导</td>
+<td>增加验证变体数量，或使用统计检验比较命中率与随机基线</td>
+<td>Results 3.3</td>
+</tr>
+<tr>
+<td>绝对Spearman相关允许反相关模型入选，但未讨论反相关模型的生物学解释</td>
+<td>反相关可能源于模型捕捉了与目标属性负相关的信号（如稳定性-活性权衡），但也可能是伪相关</td>
+<td>理解反相关机制有助于改进模型选择</td>
+<td>分析反相关模型的分数分布与实验值的关系，检查是否存在非线性关系</td>
+<td>Methods 2.1.3</td>
+</tr>
+<tr>
+<td>25个模型的选择基于ProteinGym，但ProteinGym本身可能偏向特定蛋白家族</td>
+<td>模型集合的多样性可能不足以覆盖所有蛋白类型</td>
+<td>对非典型蛋白（如膜蛋白、固有无序蛋白）的适用性未知</td>
+<td>在非ProteinGym来源的蛋白上测试PRIZM</td>
+<td>Methods 2.1.2</td>
+</tr>
+<tr>
+<td>未与监督式MLDE（如EVOLVEpro）进行直接比较</td>
+<td>作者声称PRIZM是「正交策略」，但未提供与监督方法的定量对比</td>
+<td>用户需要知道何时选择PRIZM而非监督方法</td>
+<td>在相同数据集上比较PRIZM与监督式MLDE的命中率和实验成本</td>
+<td>Discussion: "does not claim that PRIZM is superior to supervised learning"</td>
+</tr>
+<tr>
+<td>案例中「专家筛选」步骤的决策规则未形式化</td>
+<td>不同专家可能选择不同变体，结果可重复性存疑</td>
+<td>若专家筛选是关键步骤，框架的自动化程度被高估</td>
+<td>提供专家筛选的明确规则，或测试无专家筛选时的性能</td>
+<td>Results 3.3: "we incorporated expert curation"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>低N数据用于模型选择而非训练</strong>：在数据量不足以支撑监督学习时，将数据用于「选择预训练模型」是一个高效策略。可迁移到蛋白质结构预测任务中：当有少量实验数据（如突变效应、结合亲和力）时，可用类似方法选择最适合的AlphaFold/ESM变体或打分函数，而非微调大模型。</p>
+</li>
+<li>
+<p><strong>绝对相关的妙用</strong>：允许反相关模型参与选择，实际上将模型池扩大一倍。在蛋白质-配体对接评分函数选择中，若某个评分函数与实验结合亲和力反相关，反转后同样可用。这提示在评估计算工具时，应同时考虑正反两个方向。</p>
+</li>
+<li>
+<p><strong>模型多样性 &gt; 单一模型精度</strong>：PRIZM的成功依赖于25个覆盖不同信号来源的模型。在MD模拟或构象采样中，可考虑集成多个力场或采样方法，用少量实验数据选择最适方法，而非依赖单一「最佳」方法。</p>
+</li>
+<li>
+<p><strong>算法+专家混合决策</strong>：在极低N（8个数据点）下，PRIZM仍能提供有用指导，但需要专家筛选。这提示在蛋白质设计工作流中，计算排序应作为「候选生成器」而非「最终决策者」，尤其在数据稀缺时。</p>
+</li>
+<li>
+<p><strong>模型规模与性能无单调关系</strong>：图2C显示更大模型不一定更好。在结构预测中，这意味着不应盲目选择参数最多的模型，而应基于目标任务验证。</p>
+</li>
+<li>
+<p><strong>「选择优于训练」的元学习视角</strong>：PRIZM本质上是元学习——用低N数据学习「哪个模型可信」。这一思想可迁移到MD模拟的力场选择、对接评分函数选择、AlphaFold置信度校准等场景。</p>
+</li>
+<li>
+<p><strong>实验设计启示</strong>：PRIZM的验证策略（基准DMS子采样 + 前瞻性案例）值得借鉴——先用公开数据验证框架可靠性，再用新实验验证实用性。这种「回顾性基准 + 前瞻性验证」的双重验证模式适用于计算方法的评估。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ol>
+<li>
+<p><strong>ProteinGym（Notin et al. 2023）</strong>：PRIZM的25个模型集合和10个基准数据集直接来自ProteinGym。ProteinGym是变异效应预测的标准基准，本文在此基础上增加了「低N模型选择」的视角，而非简单报告全局平均性能。</p>
+</li>
+<li>
+<p><strong>Hie et al. 2024（零样本共识方法）</strong>：PRIZM直接与Hie et al.的共识方法对比，并在6/10数据集上胜出。Hie et al.的方法使用多个ESM模型的共识，而PRIZM用低N数据选择单一最佳模型，两者代表不同的集成策略。</p>
+</li>
+<li>
+<p><strong>EVOLVEpro（Jiang et al. 2025）</strong>：作者在Discussion中提及PRIZM可集成到EVOLVEpro流程中，替代其固定的ESM-2嵌入。这连接了零样本预测与监督式MLDE两个范式。</p>
+</li>
+<li>
+<p><strong>AlphaFold3（Abramson et al. 2024）</strong>：PRIZM的预处理步骤使用AlphaFold3预测结构（当无实验结构时），作为结构型零样本模型（如MIF-ST、VenusMARK）的输入。这体现了结构预测与变异效应预测的流水线整合。</p>
+</li>
+<li>
+<p><strong>ESM系列（Meier et al. 2021, Lin et al. 2023）</strong>：ESM-1b/1v/2是PRIZM中序列型零样本模型的核心。ESM模型基于进化序列训练，其分数反映序列约束，与PRIZM的「进化信号捕捉」理念一致。</p>
+</li>
+<li>
+<p><strong>Tranception（Notin et al. 2022）</strong>：Tranception及其MSA变体是PRIZM模型集合的重要成员，代表自回归式零样本预测方法。</p>
+</li>
+<li>
+<p><strong>MIF-ST / VenusMARK（结构感知模型）</strong>：这些模型利用结构信息进行变异效应预测，PRIZM案例中MIF-ST在GmSuSy上表现最佳，说明结构信息对稳定性预测的重要性。</p>
+</li>
+<li>
+<p><strong>共识设计（Consensus Design）与祖先序列重建（ASR）</strong>：GmSuSy案例中使用的历史数据集来自共识突变和ASR（Mejia-Otalvaro et al. 2026），PRIZM与这些传统方法互补——传统方法提供初始数据集，PRIZM利用该数据集选择模型并扩展搜索。</p>
+</li>
+<li>
+<p><strong>定向进化（Directed Evolution, Arnold 2018）</strong>：PRIZM可视为定向进化的计算加速器——用零样本模型预筛变体库，减少实验筛选轮次。</p>
+</li>
+<li>
+<p><strong>[Analysis] 候选连接</strong>：PRIZM的「低N模型选择」思想与<strong>迁移学习</strong>中的「源域选择」、<strong>AutoML</strong>中的「模型选择」有理论联系，但本文未显式讨论这些连接。此外，与<strong>贝叶斯优化</strong>（Hie and Yang 2022提及）的潜在结合是未来方向。</p>
+</li>
+</ol>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<h3>候选1：PRIZM-EPI——将低N模型选择扩展到表位效应预测</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：PRIZM对双点突变预测精度下降，作者归因于模型对表位效应理解不足。</li>
+<li><strong>核心假设</strong>：通过低N双突变数据选择对表位效应敏感的零样本模型（或模型组合），可提升双突变体排序精度。</li>
+<li><strong>增量</strong>：将PRIZM从单点突变扩展到双点突变，填补零样本表位效应预测的空白。</li>
+<li><strong>初步方法</strong>：在PRIZM框架中加入双突变体数据集，评估各模型对双突变体的预测能力；引入表位效应感知的评分（如ESM-1v的pairwise分数）。</li>
+<li><strong>验证方式</strong>：在ProteinGym的双突变体子集上基准测试，并在1-2个酶工程案例中前瞻性验证。</li>
+<li><strong>失败模式</strong>：零样本模型可能本质上无法捕捉非加性效应，低N数据不足以区分模型。</li>
+</ul>
+<h3>候选2：PRIZM-MD——用MD模拟增强零样本排序的物理一致性</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：PRIZM纯依赖统计模型，缺乏物理约束；作者建议在低N数据不足时使用物理建模。</li>
+<li><strong>核心假设</strong>：将MD模拟（如折叠自由能变化ΔΔG）作为额外「模型」加入PRIZM的模型池，可提升对稳定性相关属性的预测。</li>
+<li><strong>增量</strong>：桥接统计零样本预测与物理模拟，提供物理可解释的排序。</li>
+<li><strong>初步方法</strong>：在PRIZM模型池中加入Rosetta或FoldX的ΔΔG预测，与序列/结构模型共同参与选择；对top候选进行短MD模拟验证。</li>
+<li><strong>验证方式</strong>：在热稳定性数据集上比较PRIZM-MD与纯PRIZM的命中率。</li>
+<li><strong>失败模式</strong>：MD模拟计算成本高，且对力场选择敏感，可能引入额外噪声。</li>
+</ul>
+<h3>候选3：PRIZM-AF3——利用AlphaFold3结构置信度作为模型选择特征</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：PRIZM预处理使用AlphaFold3预测结构，但仅作为模型输入，未利用其置信度信息。</li>
+<li><strong>核心假设</strong>：AlphaFold3的pLDDT/PAE等置信度指标可预测哪些蛋白区域适合零样本预测，从而指导模型选择。</li>
+<li><strong>增量</strong>：将结构置信度作为元特征，提升模型选择的鲁棒性。</li>
+<li><strong>初步方法</strong>：提取AlphaFold3的残基级置信度，与低N数据结合，训练一个元分类器预测各零样本模型的适用性。</li>
+<li><strong>验证方式</strong>：在ProteinGym数据集上比较加入置信度特征前后的模型选择准确率。</li>
+<li><strong>失败模式</strong>：置信度与变异效应预测质量的相关性可能较弱，特征增益有限。</li>
+</ul>
+<h3>候选4：PRIZM-BO——与贝叶斯优化结合的自适应变体设计</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：PRIZM是单轮工作流，不涉及迭代反馈；作者提及贝叶斯优化作为潜在方向。</li>
+<li><strong>核心假设</strong>：将PRIZM的模型选择与贝叶斯优化结合，可在多轮实验中自适应调整模型和采样策略。</li>
+<li><strong>增量</strong>：将PRIZM从「一次性排序」升级为「迭代优化」，提高样本效率。</li>
+<li><strong>初步方法</strong>：每轮实验后更新低N数据集，重新运行PRIZM选择模型，用贝叶斯优化（如期望改进）选择下一轮变体。</li>
+<li><strong>验证方式</strong>：在模拟实验（in silico fitness landscape）中比较PRIZM-BO与固定模型BO的累积改进。</li>
+<li><strong>失败模式</strong>：多轮实验成本高，且模型选择的不稳定性可能影响BO收敛。</li>
+</ul>
+<h3>候选5：PRIZM-Ensemble——模型组合的加权策略优化</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：PRIZM选择单一最佳模型，但多个模型的组合可能更鲁棒。</li>
+<li><strong>核心假设</strong>：基于低N数据学习各模型的权重（而非二选一），可提升排序性能。</li>
+<li><strong>增量</strong>：将PRIZM从「模型选择」扩展为「模型加权」，利用更多模型信息。</li>
+<li><strong>初步方法</strong>：用低N数据拟合各模型的权重（如岭回归或简单平均），在in silico库上应用加权组合排序。</li>
+<li><strong>验证方式</strong>：在ProteinGym数据集上比较加权组合与单一最佳模型的top-K命中率。</li>
+<li><strong>失败模式</strong>：低N数据下权重估计方差大，可能过拟合。</li>
+</ul>
+<h3>候选6：PRIZM-ProtGPT——生成式模型与零样本排序的闭环</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：PRIZM只做排序，不生成新变体；生成式蛋白质模型（如ProtGPT2）可产生新序列。</li>
+<li><strong>核心假设</strong>：将生成式模型产生的候选序列输入PRIZM排序，可探索超出单点突变的空间。</li>
+<li><strong>增量</strong>：将PRIZM从「筛选」扩展为「设计」，覆盖更广的序列空间。</li>
+<li><strong>初步方法</strong>：用ProtGPT2或类似模型生成多样化的变体库，PRIZM排序后取top候选实验验证。</li>
+<li><strong>验证方式</strong>：在酶活性或稳定性案例中比较生成+PRIZM与单点突变+PRIZM的改进幅度。</li>
+<li><strong>失败模式</strong>：生成式模型可能产生不可折叠或不可表达的序列，实验验证失败率高。</li>
+</ul>
+<hr />
+<p><strong>创新状态标注</strong>：
+- 候选1-6均为「unverified」——基于本文框架的合理延伸，但未在文献中验证。
+- 候选2（PRIZM-MD）与候选4（PRIZM-BO）在本文Discussion中被作者提及为潜在方向，但未实施。
+- 候选3（PRIZM-AF3）利用了AlphaFold3置信度这一相对未开发的信号，具有一定新颖性。
+- 候选6（PRIZM-ProtGPT）结合生成式模型与零样本排序，是当前蛋白质设计的前沿方向，但本文未涉及。</p></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text, including abstract, introduction, methods, results, discussion, and supplementary material references</li>
+<li><strong>Assessment boundary</strong> Scientific validity, methodological soundness, reproducibility, and claims as supported by the provided evidence</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present PRIZM, a two-phase workflow that uses low-N experimental datasets (~20 variants) to select the most suitable zero-shot model for a target protein property, then applies that model to rank in silico variant libraries. They validate the approach on 10 ProteinGym benchmark datasets and demonstrate it in two enzyme engineering case studies, reporting gains of ~3°C in apparent melting temperature and ~20% higher relative activity.</li>
+<li><strong>Visible evidence base</strong> Main text figures (Fig 1-4), tables (Table 1), supplementary figures and tables referenced but not fully provided</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary figures (S1-S26), supplementary tables (S1-S3), supplementary methods, and full experimental protocols are referenced but not included in the provided material</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> The manuscript presents a conceptually simple but potentially useful workflow for protein engineering. The core idea, using a small labelled dataset to select among pre-trained zero-shot models, is sensible and addresses a real practical need. However, the evidence provided is insufficient to fully evaluate the robustness of the claims. The benchmark validation is described at a high level, and the case studies report modest improvements that may not convincingly demonstrate practical utility. The manuscript would benefit from clearer reporting of effect sizes, statistical significance, and comparison against simpler baselines.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Researchers in protein engineering and directed evolution, particularly those with limited computational expertise or small experimental budgets. The workflow offers a low-barrier entry point for leveraging foundation models. Practitioners in industrial biotechnology and enzyme engineering may find the case studies relevant, though the modest gains reported may limit enthusiasm.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong>
+  1. The workflow addresses a genuine practical problem: how to select among many available zero-shot models for a specific protein engineering task.
+  2. The two-phase design is conceptually clear and accessible, with a low barrier to adoption for non-experts.
+  3. The use of existing experimental datasets from prior engineering campaigns is a pragmatic and resource-efficient approach.
+  4. The authors are transparent about limitations, including the challenge of epistasis and the need for expert curation in low-N settings.</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "Across diverse benchmark datasets spanning multiple protein properties, PRIZM reliably separated low- from high-performing models using datasets of ~20 labelled variants."</li>
+<li><strong>Evidence pointer</strong> Section 3.1, Figure 2, Figures S2-S16</li>
+<li><strong>Concern</strong> The claim of reliable separation at ~20 variants is based on Cohen's d &gt; 0.5, but the manuscript does not report the variability of this metric across the 100 subsampling iterations, nor does it provide confidence intervals or statistical tests. The statement "for seven out of the ten datasets, our workflow successfully identified the model with the highest overall performance" suggests that in three datasets, the best model was not identified even with up to 200 variants. This is a substantial failure rate that is not adequately discussed. The manuscript should report per-dataset results more transparently, including cases where the approach fails.</li>
+<li><strong>Why it matters</strong> The central claim of the paper is that ~20 variants are sufficient for reliable model selection. If this holds for only 7/10 datasets, the generalizability of the approach is questionable. Readers need to understand when and why the approach fails to make informed decisions about its applicability.</li>
+<li>
+<p><strong>Resolution test</strong> Provide per-dataset results showing the success rate of identifying the true best model as a function of low-N dataset size, with confidence intervals. Discuss the characteristics of datasets where the approach fails and provide guidance on how users can detect such cases.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "PRIZM-guided selection identified improved variants, including gains of ~3°C in apparent melting temperature and ~20% higher relative activity."</li>
+<li><strong>Evidence pointer</strong> Sections 3.2 and 3.3, Figure 3, Figure 4, Tables S2 and S3</li>
+<li><strong>Concern</strong> The case study results are presented without statistical context. For the SuSy study, only two new variants were tested (L731E and F468I), and the manuscript does not report the experimental error of the Tm measurements. For the GT1 study, the hit rate of ~43% is based on only seven nominated variants, of which two could not be expressed. The improvements reported (0.3°C, 3.0°C, 10.5%, 19.9%, 14.1%) are modest, and it is unclear whether these are within experimental noise. The manuscript should report replicate measurements, standard deviations, and statistical significance.</li>
+<li><strong>Why it matters</strong> The case studies are the primary demonstration of real-world utility. Without statistical rigor, the improvements could be attributed to experimental noise, and the practical value of the workflow remains unproven.</li>
+<li>
+<p><strong>Resolution test</strong> Provide replicate measurements with standard deviations for all reported Tm and activity values. Report p-values or confidence intervals for the improvements relative to WT. If replicates are not available, state this limitation explicitly and temper the claims accordingly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Methodological clarity</li>
+<li><strong>Claim pointer</strong> "The performance metrics are added together, resulting in a single performance metric for each zero-shot model."</li>
+<li><strong>Evidence pointer</strong> Section 2.1.3</li>
+<li><strong>Concern</strong> The combined metric (Spearman correlation + min-max normalized average precision) is described but not justified. The two components measure different aspects of model performance, and the equal weighting is arbitrary. The manuscript does not explore whether alternative weighting schemes or alternative metrics would lead to different model selections. Additionally, the min-max normalization of average precision depends on the positive-class prevalence, which varies across datasets and thresholds, potentially making the combined metric difficult to interpret.</li>
+<li><strong>Why it matters</strong> The model selection step is the core of the workflow. If the combined metric is not robust or well-justified, the entire approach is on shaky ground. Users need to understand the properties of the metric to trust the selection.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a sensitivity analysis showing how model rankings change with different weighting schemes or alternative metrics. Justify the equal weighting or provide evidence that the selection is robust to this choice.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Comparison to baselines</li>
+<li><strong>Claim pointer</strong> "PRIZM outperformed the approach of Hie et al. across six of the 10 benchmark datasets."</li>
+<li><strong>Evidence pointer</strong> Section 3.1, Figure S20</li>
+<li><strong>Concern</strong> The comparison to the Hie et al. approach is described only in a supplementary figure, and the details of the comparison are not provided in the main text. It is unclear whether the comparison is fair: what parameters were used for the Hie et al. approach? Were the same low-N datasets used? What was the metric for "outperformed"? Additionally, the manuscript does not compare PRIZM to simpler baselines, such as using a single default model (e.g., ESM-1v) without any selection, or using a consensus of all models. Such comparisons are essential to demonstrate that the model selection step adds value.</li>
+<li><strong>Why it matters</strong> The claim of outperformance is central to the paper's contribution. Without a clear and fair comparison, readers cannot assess whether PRIZM is genuinely better than existing approaches or whether the improvement is marginal.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed description of the comparison methodology, including parameters and evaluation metrics. Add comparisons to simpler baselines, such as using a fixed default model or a simple average of all model scores.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Section 2.2, equation for Cohen's d</li>
+<li><strong>Evidence pointer</strong> Section 2.2</li>
+<li><strong>Issue</strong> The equation for Cohen's d is presented without a number or proper formatting, and the text refers to "where B¯, σB, W¯, and σW are the means and standard deviations" but the equation itself is not visible in the provided text.</li>
+<li>
+<p><strong>Required correction</strong> Ensure the equation is properly formatted and numbered. Clarify whether the standard deviations are pooled or unpooled.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Section 2.6, computational setup</li>
+<li><strong>Evidence pointer</strong> Section 2.6</li>
+<li><strong>Issue</strong> The manuscript states that PRIZM is available via Zenodo and GitHub, but does not specify the exact versions of the pre-trained models used, the random seeds for any stochastic processes, or the exact commands to reproduce the results.</li>
+<li>
+<p><strong>Required correction</strong> Provide a detailed reproducibility guide, including model versions, random seeds, and example commands. Consider adding a configuration file or script that reproduces all results.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interpretation</li>
+<li><strong>Affected element</strong> Section 3.1, model scaling analysis</li>
+<li><strong>Evidence pointer</strong> Section 3.1, Figure 2C</li>
+<li><strong>Issue</strong> The statement "increasing the number of model parameters did not necessarily lead to improved performance" is vague. The manuscript should report the actual correlation between model size and performance, and discuss whether any pattern exists.</li>
+<li>
+<p><strong>Required correction</strong> Provide a quantitative analysis of the relationship between model size and performance, and discuss implications for model selection.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Section 3.3, GT1 case study</li>
+<li><strong>Evidence pointer</strong> Section 3.3, Figure 4</li>
+<li><strong>Issue</strong> The manuscript states that two variants could not be expressed but does not discuss why or whether this is a common issue with the expression system. This information is relevant for assessing the practical utility of the workflow.</li>
+<li>
+<p><strong>Required correction</strong> Provide a brief discussion of the expression failure and its implications for the workflow.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation</li>
+<li><strong>Affected element</strong> Table 1</li>
+<li><strong>Evidence pointer</strong> Table 1</li>
+<li><strong>Issue</strong> The table lists 25 models but does not provide a clear description of the model categories or the rationale for including each model. Some models may be redundant or highly correlated.</li>
+<li><strong>Required correction</strong> Add a brief description of the model categories and the selection criteria. Consider reporting correlations between model scores to justify the diversity of the model set.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ol>
+<li>The claim that "~20 variants are sufficient for PRIZM to reliably distinguish between high- and low-performing models" is not fully supported, as the success rate is 7/10 datasets and the manuscript does not report confidence intervals or failure analysis.</li>
+<li>The claim that PRIZM "outperformed the approach of Hie et al." is not adequately documented in the main text, and the comparison methodology is not described in sufficient detail.</li>
+<li>The case study improvements (~3°C, ~20%) are reported without statistical significance testing or experimental error, making the practical significance uncertain.</li>
+<li>The claim that PRIZM "provides an accessible, data-efficient route" is plausible but not quantitatively supported by comparisons to alternative approaches in terms of user effort or computational cost.</li>
+<li>The manuscript states that "PRIZM can also be incorporated in such workflows" (i.e., supervised learning pipelines), but no evidence is provided to support this claim.</li>
+<li>The discussion of model scaling effects is qualitative and not supported by quantitative analysis.</li>
+<li>The claim that "the best-performing variants, G401F and G401I, perform comparably to the best variants from the original engineering campaign" is based on a single measurement without error bars, making this comparison unreliable.</li>
+</ol>
+<h2>Assessment against Nature-style criteria</h2>
+<ul>
+<li><strong>Originality</strong> Moderate. The idea of using low-N data to select among zero-shot models is not entirely new, but the specific two-phase workflow and its systematic evaluation are a useful contribution. The approach is more of a practical engineering solution than a fundamental scientific advance.</li>
+<li><strong>Scientific importance</strong> Moderate. The work addresses a real bottleneck in applying foundation models to protein engineering, but the demonstrated improvements are modest and the benchmark results are not fully convincing. The approach could be valuable to practitioners, but its impact is likely to be incremental.</li>
+<li><strong>Interdisciplinary readership</strong> Limited. The manuscript is primarily of interest to computational biologists and protein engineers. The methods and results are unlikely to attract readers from outside these fields.</li>
+<li><strong>Technical soundness</strong> The core methodology is sound in principle, but the evidence provided is insufficient to fully assess robustness. The lack of statistical rigor in the case studies and the incomplete reporting of benchmark results are significant weaknesses.</li>
+<li><strong>Readability for nonspecialists</strong> The manuscript is generally well-written and accessible. The workflow is described clearly, and the figures are likely to be helpful. However, some technical details, such as the combined metric, could be explained more clearly.</li>
+</ul>
+<h2>Recommendation posture</h2>
+<p>Currently not established from the provided evidence. The manuscript presents a promising workflow, but the evidence provided is insufficient to support the central claims. The benchmark validation needs more transparent reporting, the case studies need statistical rigor, and the comparison to baselines needs to be more thorough. The authors should address the major concerns before the manuscript can be considered for publication.</p></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

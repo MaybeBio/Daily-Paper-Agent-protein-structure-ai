@@ -1,0 +1,24 @@
+{
+  "source": "biorxiv",
+  "id": "10.64898/2026.11.19.767864",
+  "title": "GPU handling of OPC water in GROMACS: validation by protein folding and a 1.6-fold speed-up",
+  "authors": "Kato T; Shojima N; Yamauchi T",
+  "journal": "bioRxiv",
+  "published_date": "2026-11-20",
+  "window": {
+    "start": "2026-11-15",
+    "end": "2026-11-21"
+  },
+  "score": 8,
+  "one_liner_zh": "该文验证GROMACS中OPC水模型虚拟位点在GPU上的处理，通过蛋白折叠和膜蛋白MD模拟确认其与CPU结果一致并提速1.6倍，属于蛋白质结构相关的MD模拟方法优化。",
+  "abstract": "Molecular dynamics (MD) simulation is one of the core computational methods of the life sciences, used to study protein folding, receptor activation and drug binding in atomic detail. The timescales it can reach depend on speed, and running each step entirely on a graphics processing unit (GPU) is now essential for fast simulation. Optimal Point Charge (OPC) water, recommended for the ff19SB protein force field, carries its negative charge on a virtual site, and in GROMACS 2026.3 virtual sites prevent the coordinate update from running on the GPU. The GROMACS developers have recently added GPU handling of virtual sites to the development version as an experimental feature. Whether simulations run in this way agree with the established CPU calculation has to be measured, and no such test has been reported over microseconds or in a membrane-protein system of production size. We compared a modified build that handles OPC sites within the GPU update (Optimized) with the official release (Reference). The two builds placed the charge site with the same error (2.3 x 10^-7 nm) and gave relative force differences below 10^-6. In five matched pairs of 5-microsecond simulations, the Trp-cage miniprotein folded with both builds (three of five Reference and five of five Optimized runs; P = 0.44), and the folded ensembles matched. Both builds reproduced the density, diffusion coefficient, dielectric constant and second hydration shell that distinguish OPC from TIP3P water. In a 166,826-atom membrane system of the glucagon-like peptide-1 receptor, residue hydration agreed between the builds (r = 0.99), and Optimized ran 1.57-1.66 times as fast as tuned Reference on two GPUs, with 87-97% of the time saved coming from moving the coordinate update to the GPU. In these tests, GPU handling of OPC sites gave a substantial speed gain with no sign of altered physical behaviour.",
+  "abstract_zh": "分子动力学（molecular dynamics, MD）模拟是生命科学中的核心计算方法之一，用于在原子细节上研究蛋白质折叠、受体激活和药物结合。其可达到的时间尺度取决于速度，而每一步完全在图形处理单元（GPU）上运行现在对于快速模拟至关重要。推荐用于ff19SB蛋白质力场的优化点电荷（Optimal Point Charge, OPC）水模型，其负电荷位于虚拟位点上，在GROMACS 2026.3中，虚拟位点阻止坐标更新在GPU上运行。GROMACS开发者最近在开发版本中添加了GPU处理虚拟位点的实验性功能。以这种方式运行的模拟是否与已建立的CPU计算一致，必须进行测量，且尚未有在微秒级或生产规模的膜蛋白系统中进行此类测试的报告。我们比较了在GPU更新中处理OPC位点的修改版构建（优化版）与官方发布版（参考版）。两种构建在放置电荷位点时具有相同的误差（2.3 x 10^-7 nm），并给出低于10^-6的相对力差异。在五对匹配的5微秒模拟中，Trp-cage微型蛋白在两种构建下均发生折叠（参考版五次中三次，优化版五次中五次；P = 0.44），且折叠后的系综匹配。两种构建均再现了区分OPC与TIP3P水的密度、扩散系数、介电常数和第二水合层。在一个166,826原子的胰高血糖素样肽-1受体膜系统中，残基水合作用在两种构建间一致（r = 0.99），且优化版在两种GPU上比调优后的参考版快1.57-1.66倍，节省时间的87-97%来自将坐标更新移至GPU。在这些测试中，GPU处理OPC位点带来了显著的速度提升，且未显示物理行为改变的任何迹象。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.11.19.767864",
+  "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.19.767864",
+  "paper_page_path": "papers/biorxiv/10.64898_2026.11.19.767864/index.html"
+}

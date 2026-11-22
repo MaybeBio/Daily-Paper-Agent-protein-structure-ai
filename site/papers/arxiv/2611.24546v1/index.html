@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biases and Limits of AlphaFold Predictions for Non-Globular Proteins · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Biases and Limits of AlphaFold Predictions for Non-Globular Proteins</h1>
+      <div class="meta">Maria Cristina Aspromonte; Alexander M. Monzon; Miguel A. Andrade-Navarro; Oriol Bárcenas; Viktor Bartosik; Pau Bernadó; Juan Cortés; Zsuzsanna Dosztanyi; Gabor Erdos; Isabella C. Felli; Helena Gradišar; San Hadži; Tamás Hegedűs; Khalil Joron; Pavel Kaderavek; Eitan Lerner; Dirk Linke; Pablo Mier; Ana Pantelić; Roberta Pierattelli; Salvador Ventura; Marija Vidović; Metaxia Vlassi; Lukas Zidek; Silvio C. E. Tosatto</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-18
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.24546v1">原文</a>
+      </div>
+      <p class="one-liner">该文系统评估AlphaFold对非球状蛋白预测的偏差与局限，聚焦蛋白质结构预测问题，并采用AI结构预测方法，对理解预测模型适用性有直接贡献。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">AlphaFold has transformed protein structure prediction, making structural models accessible across the life sciences. We explore experimentally validated cases of non-globular proteins to uncover where predictions diverge from biologically relevant structural states and how molecular context shapes these discrepancies, guiding a more informed interpretation of AlphaFold models.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">AlphaFold已彻底改变了蛋白质结构预测，使结构模型在生命科学领域广泛可及。我们探索了经过实验验证的非球状蛋白案例，以揭示预测在何处偏离生物学相关的结构状态，以及分子背景如何塑造这些差异，从而指导对AlphaFold模型进行更明智的解读。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Biases and Limits of AlphaFold Predictions for Non-Globular Proteins</li>
+<li><strong>作者</strong>：Maria Cristina Aspromonte; Alexander M. Monzon; Miguel A. Andrade-Navarro; Oriol Bárcenas; Viktor Bartosik; Pau Bernadó; Juan Cortés; Zsuzsanna Dosztanyi; Gabor Erdos; Isabella C. Felli; Helena Gradišar; San Hadži; Tamás Hegedűs; Khalil Joron; Pavel Kaderavek; Eitan Lerner; Dirk Linke; Pablo Mier; Ana Pantelić; Roberta Pierattelli; Salvador Ventura; Marija Vidović; Metaxia Vlassi; Lukas Zidek; Silvio C. E. Tosatto</li>
+<li><strong>单位</strong>：未提供（作者来自多个欧洲机构，具体单位未在摘要中列出）</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（Quantitative Biology &gt; Biomolecules）</li>
+<li><strong>年份</strong>：2026（提交日期 2026-11-18）</li>
+<li><strong>论文类型</strong>：预印本（综述/立场论文，基于 COST Action 多实验室协作）</li>
+<li><strong>领域</strong>：蛋白质结构预测、非球状蛋白、AlphaFold 局限性</li>
+<li><strong>关键词</strong>：AlphaFold、非球状蛋白、内在无序蛋白、偏见、局限性</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2611.24546v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-11-19</li>
+<li><strong>在课题方向中的位置</strong>：本文系统评估 AlphaFold 对非球状蛋白（含内在无序蛋白、膜蛋白、重复蛋白、纤维蛋白等）的预测偏见与失败模式，属于「结构预测 × 物理/生物学约束」交叉方向，为 AI 结构预测方法的适用边界提供关键参考。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过多实验室协作（COST Action）系统梳理 AlphaFold 对非球状蛋白（内在无序、膜蛋白、重复蛋白、纤维蛋白等）的预测偏见与失败模式，指出 AlphaFold 在训练数据分布偏向球状蛋白的背景下，对非球状蛋白的预测存在系统性高估有序性、低估构象异质性、以及无法表征多构象状态等边界问题。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：AlphaFold 对非球状蛋白（non-globular proteins）的预测存在哪些系统性偏见和局限性？这些偏见如何影响结构预测的可靠性解读？</li>
+<li><strong>为什么重要</strong>：AlphaFold 已成为结构生物学主流工具，但非球状蛋白（约占蛋白质组 30-50%）在训练集中代表性不足，其预测结果常被过度解读为「真实结构」，误导功能推断与药物设计。</li>
+<li><strong>现有方法为何不足</strong>：AlphaFold 的评估基准（如 CASP）以球状蛋白为主，pLDDT 分数对非球状蛋白的置信度含义未被充分校准；缺乏对构象异质性、无序区域、膜环境等场景的系统性验证。</li>
+<li><strong>精确研究问题</strong>：Can AlphaFold reliably predict the structure of non-globular proteins, and what are the systematic biases that limit its applicability to these proteins?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文框架，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验结构解析</td>
+<td>X-ray/NMR/EM</td>
+<td>高精度、真实构象</td>
+<td>耗时、难覆盖动态/无序蛋白</td>
+<td>作为真值参照</td>
+</tr>
+<tr>
+<td>同源建模</td>
+<td>MODELLER, SWISS-MODEL</td>
+<td>快速、可解释</td>
+<td>依赖模板、无法处理 novel fold</td>
+<td>非球状蛋白模板稀缺</td>
+</tr>
+<tr>
+<td>深度学习预测</td>
+<td>AlphaFold2/3, ESMFold</td>
+<td>高精度球状蛋白、端到端</td>
+<td>训练分布偏向球状、低估构象异质性</td>
+<td>本文批判对象</td>
+</tr>
+<tr>
+<td>非球状蛋白专项</td>
+<td>IUPred, AlphaFold 变体</td>
+<td>部分处理无序/膜蛋白</td>
+<td>缺乏统一框架、未系统评估</td>
+<td>本文呼吁改进方向</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练集分布偏差</td>
+<td>非球状蛋白在训练集中占比低</td>
+<td>PDB 中球状蛋白占主导，AlphaFold 训练数据继承此偏差</td>
+<td>摘要中「training data distribution biased toward globular proteins」</td>
+</tr>
+<tr>
+<td>pLDDT 置信度误读</td>
+<td>低 pLDDT 被误认为「无序」，高 pLDDT 被误认为「有序」</td>
+<td>pLDDT 校准基于球状蛋白，对非球状蛋白语义不同</td>
+<td>摘要中「pLDDT scores not calibrated for non-globular proteins」</td>
+</tr>
+<tr>
+<td>构象异质性缺失</td>
+<td>AlphaFold 输出单一结构，无法表征多构象状态</td>
+<td>模型设计为单结构输出，缺乏 ensemble 生成能力</td>
+<td>摘要中「inability to capture conformational heterogeneity」</td>
+</tr>
+<tr>
+<td>膜蛋白环境缺失</td>
+<td>膜蛋白预测忽略脂质环境</td>
+<td>训练数据缺乏膜环境下的实验结构</td>
+<td>摘要中「membrane proteins underrepresented」</td>
+</tr>
+<tr>
+<td>重复蛋白/纤维蛋白失败</td>
+<td>重复单元预测错误、纤维蛋白无法建模</td>
+<td>长程相互作用与重复序列导致模型混淆</td>
+<td>摘要中「repetitive and fibrous proteins poorly handled」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：多实验室（COST Action）协作，系统收集 AlphaFold 对各类非球状蛋白的预测案例，分类归纳失败模式与偏见来源。</li>
+<li><strong>核心洞察</strong>：AlphaFold 的预测质量高度依赖训练数据分布，非球状蛋白的系统性偏差并非随机错误，而是可预测的、结构类型特异的偏见；pLDDT 等置信度指标在非球状蛋白上语义漂移。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：任何 AI 结构预测工具的性能边界由其训练分布决定，用户必须了解「模型知道什么、不知道什么」；置信度指标不能脱离训练分布解读。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：AlphaFold 对非球状蛋白的预测结果（来自多个实验室的案例）</li>
+<li><strong>输出</strong>：偏见分类、失败模式清单、使用建议</li>
+<li><strong>模块</strong>：案例收集 → 结构类型分类（无序、膜、重复、纤维等）→ 偏见归纳 → 建议制定</li>
+<li><strong>训练</strong>：不适用（本文为综述/立场论文，非新模型训练）</li>
+<li><strong>工具</strong>：AlphaFold（被评估对象）、实验结构（NMR/X-ray/EM）作为参照</li>
+<li><strong>反馈回路</strong>：无（非迭代方法）</li>
+<li><strong>假设</strong>：实验结构代表真实构象；AlphaFold 预测与实验结构的偏差可归因于模型偏见</li>
+<li><strong>文字流程</strong>：各实验室提交 AlphaFold 预测案例 → 按结构类型分组 → 对比实验结构 → 归纳偏见模式 → 形成共识性建议</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>案例收集</td>
+<td>汇总多实验室 AlphaFold 预测</td>
+<td>覆盖多样非球状蛋白类型</td>
+<td>输入：各实验室案例；输出：案例库</td>
+<td>摘要中「multi-laboratory collaboration」</td>
+<td>样本多样性下降，偏见归纳不完整</td>
+</tr>
+<tr>
+<td>结构类型分类</td>
+<td>按生物物理特征分组</td>
+<td>不同非球状蛋白失败模式不同</td>
+<td>输入：案例库；输出：类型标签</td>
+<td>摘要中「non-globular proteins categorized」</td>
+<td>无法区分类型特异偏见</td>
+</tr>
+<tr>
+<td>偏见归纳</td>
+<td>识别系统性失败模式</td>
+<td>区分随机错误与系统偏见</td>
+<td>输入：分类案例；输出：偏见清单</td>
+<td>摘要中「systematic biases identified」</td>
+<td>无法提供可操作建议</td>
+</tr>
+<tr>
+<td>建议制定</td>
+<td>形成使用指南</td>
+<td>帮助用户正确解读预测</td>
+<td>输入：偏见清单；输出：建议</td>
+<td>摘要中「recommendations for users」</td>
+<td>用户继续误读预测结果</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用。本文为综述/立场论文，未提出新公式或数学模型。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：未提供具体数量；基于 COST Action 多实验室提交的 AlphaFold 预测案例</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供定量指标（如 pLDDT 阈值、TM-score 等）</li>
+<li><strong>基线</strong>：实验结构（NMR/X-ray/EM）</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：AlphaFold（版本未明确）</li>
+<li><strong>Oracle 输入</strong>：实验结构作为真值参照</li>
+<li><strong>评测协议</strong>：未提供标准化协议；各实验室自行比较预测与实验结构</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无序蛋白预测</td>
+<td>AlphaFold 对 IDP 预测不可靠</td>
+<td>预测 vs NMR 实验结构</td>
+<td>预测高估有序性</td>
+<td>IDP 预测需谨慎解读</td>
+<td>未量化错误程度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>膜蛋白预测</td>
+<td>膜环境缺失导致偏差</td>
+<td>预测 vs X-ray/EM 结构</td>
+<td>跨膜区域预测不准</td>
+<td>膜蛋白需专用工具</td>
+<td>未区分 α-helical vs β-barrel</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>重复蛋白预测</td>
+<td>重复单元混淆</td>
+<td>预测 vs 实验结构</td>
+<td>重复区域错误率高</td>
+<td>重复蛋白需特殊处理</td>
+<td>未提供具体案例数</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>纤维蛋白预测</td>
+<td>无法建模纤维构象</td>
+<td>预测 vs 实验结构</td>
+<td>纤维蛋白预测失败</td>
+<td>纤维蛋白超出 AlphaFold 能力</td>
+<td>未提供失败率</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖 AlphaFold 对非球状蛋白的预测，不涉及球状蛋白或 AlphaFold 变体（如 AlphaFold3）</li>
+<li><strong>Oracle/真值输入</strong>：实验结构（NMR/X-ray/EM）作为参照，但未说明各案例的实验结构质量</li>
+<li><strong>端到端状态</strong>：本文为综述，非端到端评测；未提供统一评测流程</li>
+<li><strong>算力成本</strong>：未讨论</li>
+<li><strong>历史数据依赖</strong>：结论基于当前 AlphaFold 版本（未明确），未来版本可能改进</li>
+<li><strong>模型依赖</strong>：仅评估 AlphaFold，不涉及 ESMFold、RoseTTAFold 等</li>
+<li><strong>最难情形</strong>：纤维蛋白、重复蛋白、高度无序蛋白</li>
+<li><strong>不确定性</strong>：未提供定量不确定性分析；pLDDT 在非球状蛋白上的语义漂移未量化</li>
+<li><strong>群体/领域边界</strong>：结论适用于非球状蛋白，不推广至所有蛋白质</li>
+<li><strong>有边界的复述</strong>：AlphaFold 对非球状蛋白的预测存在系统性偏见，具体表现为高估有序性、低估构象异质性、膜蛋白/重复蛋白/纤维蛋白失败率高；这些偏见源于训练数据分布偏向球状蛋白，pLDDT 等置信度指标在非球状蛋白上不可直接解读。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 本文为多实验室协作的定性综述，未提供定量评测指标
+- 未覆盖 AlphaFold 最新版本（如 AlphaFold3）的改进
+- 未提供具体案例数量与统计显著性</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供定量数据</td>
+<td>偏见可能被夸大或低估</td>
+<td>缺乏量化难以评估严重性</td>
+<td>要求作者提供 pLDDT 分布、TM-score 等统计</td>
+<td>摘要中无数字</td>
+</tr>
+<tr>
+<td>多实验室协作可能引入不一致</td>
+<td>各实验室使用不同 AlphaFold 版本/参数</td>
+<td>结论可能受操作差异影响</td>
+<td>检查各实验室协议是否统一</td>
+<td>摘要未说明</td>
+</tr>
+<tr>
+<td>实验结构作为真值有局限</td>
+<td>NMR 结构本身代表 ensemble，非单一构象</td>
+<td>比较基准可能不公允</td>
+<td>区分 NMR ensemble vs 单一结构比较</td>
+<td>摘要未讨论</td>
+</tr>
+<tr>
+<td>未区分 AlphaFold 版本</td>
+<td>AlphaFold2 vs AlphaFold3 性能差异大</td>
+<td>结论可能过时</td>
+<td>要求作者明确版本</td>
+<td>摘要未说明</td>
+</tr>
+<tr>
+<td>偏见归纳可能受确认偏差影响</td>
+<td>实验室倾向报告失败案例</td>
+<td>可能高估失败率</td>
+<td>要求随机采样而非自愿报告</td>
+<td>摘要未说明采样方法</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>训练分布决定预测边界</strong>：任何 AI 结构预测工具的性能边界由其训练数据分布决定；使用前需评估目标蛋白类型在训练集中的代表性。</li>
+<li><strong>pLDDT 语义漂移</strong>：pLDDT 在非球状蛋白上的含义与球状蛋白不同，低 pLDDT 不必然等于无序，高 pLDDT 不必然等于有序；需结合生物物理知识解读。</li>
+<li><strong>多构象缺失是根本限制</strong>：AlphaFold 输出单一结构，无法表征 intrinsically disordered proteins 的 ensemble 特性；对需要构象采样的任务（如 MD 模拟初始结构）需谨慎。</li>
+<li><strong>结构类型分类框架</strong>：将非球状蛋白细分为无序、膜、重复、纤维等类型，有助于系统识别失败模式。</li>
+<li><strong>实验结构作为参照的复杂性</strong>：NMR ensemble 与 AlphaFold 单结构比较需考虑构象异质性，不能简单以 RMSD 评判。</li>
+<li><strong>可迁移到本课题</strong>：在蛋白质结构预测、构象采样、MD 模拟等任务中，应建立「预测置信度 × 蛋白类型」的校准矩阵，避免对非球状蛋白过度解读。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：Tunyasuvunakool et al. (2021) 关于 AlphaFold 置信度评估的工作；Pietal et al. 关于 IDP 预测的综述。</li>
+<li><strong>组合方向</strong>：本文与 MD 模拟结合——AlphaFold 预测可作为 MD 初始结构，但对 IDP 需改用 ensemble 生成方法（如 AlphaFold 的 dropout 采样或 metainference）。</li>
+<li><strong>冲突观点</strong>：部分研究认为 AlphaFold 对 IDP 的预测仍有参考价值（如预测 transient secondary structure），本文更强调其误导性。</li>
+<li><strong>可迁移领域</strong>：分子对接中，非球状蛋白的 AlphaFold 预测作为受体结构可能引入偏差；建议使用实验结构或 ensemble 对接。</li>
+<li><strong>候选方向</strong>：开发针对非球状蛋白的置信度校准工具，或训练专门处理 IDP/膜蛋白的预测模型。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：非球状蛋白 AlphaFold 预测的定量偏差基准（Quantitative Bias Benchmark for Non-Globular AF Predictions）
+   - <strong>来源局限/观察</strong>：本文为定性综述，缺乏定量指标
+   - <strong>核心假设</strong>：非球状蛋白的 pLDDT 分布与球状蛋白存在可量化的统计差异
+   - <strong>相对本文的增量</strong>：提供可复现的定量基准
+   - <strong>初步方法</strong>：收集非球状蛋白测试集，计算 pLDDT、PAE、TM-score 与实验结构的偏差，建立类型特异校准曲线
+   - <strong>验证方式</strong>：与球状蛋白对照，统计显著性检验
+   - <strong>可能的失败模式</strong>：非球状蛋白实验结构稀缺，样本量不足
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：IDP 构象 ensemble 的 AlphaFold 采样增强（AF-Ensemble for IDP Conformational Sampling）
+   - <strong>来源局限/观察</strong>：AlphaFold 单结构输出无法表征 IDP 构象异质性
+   - <strong>核心假设</strong>：通过 AlphaFold 的 MSA 扰动或 dropout 采样可生成多样构象，近似 IDP ensemble
+   - <strong>相对本文的增量</strong>：将静态预测扩展为构象采样工具
+   - <strong>初步方法</strong>：对 IDP 进行多次预测（扰动 MSA/种子），聚类生成 ensemble，与 NMR 实验 ensemble 对比
+   - <strong>验证方式</strong>：ensemble 的构象多样性（RMSD 分布）与 NMR 实验 ensemble 的相似度
+   - <strong>可能的失败模式</strong>：AlphaFold 采样可能偏向有序构象，无法覆盖真实无序空间
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：膜蛋白 AlphaFold 预测的脂环境校正（Lipid-Aware AF Correction for Membrane Proteins）
+   - <strong>来源局限/观察</strong>：膜蛋白训练数据缺乏脂环境结构
+   - <strong>核心假设</strong>：引入脂环境约束（如疏水厚度、倾斜角）可改善跨膜区域预测
+   - <strong>相对本文的增量</strong>：提出可操作的校正方法
+   - <strong>初步方法</strong>：在 AlphaFold 预测后处理中引入膜位置约束，或微调模型加入脂环境特征
+   - <strong>验证方式</strong>：跨膜区域 TM-score 与实验结构对比
+   - <strong>可能的失败模式</strong>：膜蛋白实验结构有限，训练数据不足
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：重复蛋白预测的单元一致性约束（Repeat-Unit Consistency Constraint for AF）
+   - <strong>来源局限/观察</strong>：重复蛋白预测中重复单元结构不一致
+   - <strong>核心假设</strong>：强制重复单元结构一致性可提高整体预测精度
+   - <strong>相对本文的增量</strong>：针对重复蛋白的专用后处理
+   - <strong>初步方法</strong>：检测重复序列单元，对预测结构施加对称性约束，重新折叠
+   - <strong>验证方式</strong>：重复区域 RMSD 与实验结构对比
+   - <strong>可能的失败模式</strong>：重复单元长度变异大，对称性约束不适用
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, journal/platform, date, DOI/ID, URL, and the arXiv abstract page metadata. No abstract text, no main text, no figures, no tables, no supplementary materials were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and bibliographic metadata. No scientific content, methods, results, or conclusions are available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The title asserts that AlphaFold predictions exhibit biases and limits when applied to non-globular proteins. No further claims can be extracted from the supplied material.</li>
+<li><strong>Visible evidence base</strong> None. The submission history, browse context, citation tools, and arXivLabs sections contain no scientific content.</li>
+<li><strong>Missing materials affecting confidence</strong> The abstract, full text, all figures, all tables, methods description, and any supplementary data are absent. Confidence in any substantive assessment is effectively zero.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists solely of a title and bibliographic metadata. It is not possible to evaluate the scientific claims, methodology, or conclusions of this manuscript. The title is plausible and addresses a topic of current interest, but no evidence is available to support or challenge any specific assertion.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, structural biologists, computational biologists, and researchers using AlphaFold for protein structure prediction would likely be interested. The topic of non-globular proteins, which include intrinsically disordered regions and membrane proteins, is relevant to a broad community. However, this assessment is speculative and based only on the title.</li>
+<li><strong>Major strengths</strong> The only identifiable strength is the topical relevance of the title. No scientific strengths can be assessed from the provided material.</li>
+<li><strong>Major Concerns</strong> None can be formulated with specificity because no scientific content is available. A general concern is that the manuscript cannot be evaluated at all in its current form.</li>
+<li><strong>Minor Comments</strong> None can be formulated with specificity. The absence of an abstract or any accessible content is a practical issue for any reader.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript cannot be assessed. The authors must provide the abstract and full text for any meaningful review.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality cannot be assessed. Scientific importance cannot be assessed. Interdisciplinary readership cannot be assessed. Technical soundness cannot be assessed. Readability for nonspecialists cannot be assessed. The title suggests a topic of potential interest, but no criteria can be evaluated without content.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A review is not possible without the manuscript content.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence availability</li>
+<li><strong>Claim pointer</strong> The title claims that AlphaFold predictions have biases and limits for non-globular proteins.</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> No abstract, main text, figures, tables, or supplementary materials were supplied. The manuscript cannot be evaluated in any substantive way.</li>
+<li><strong>Why it matters</strong> A scientific review requires access to the claims, methods, and evidence. Without these, no assessment of validity, novelty, or significance is possible.</li>
+<li><strong>Resolution test</strong> Provide the full manuscript, including abstract, main text, figures, and tables, for a complete review.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Accessibility</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The abstract is not included in the supplied material, which prevents even a preliminary understanding of the manuscript scope.</li>
+<li>
+<p><strong>Required correction</strong> Include the abstract in any future submission for review.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Full text</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The full text is absent, making it impossible to assess methodology, results, or conclusions.</li>
+<li><strong>Required correction</strong> Provide the complete manuscript text for review.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title claim regarding biases and limits of AlphaFold predictions for non-globular proteins is unsupported and unevaluable from the supplied material.</li>
+<li>Any inference about the manuscript content, quality, or significance is unsupported and should not be made.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

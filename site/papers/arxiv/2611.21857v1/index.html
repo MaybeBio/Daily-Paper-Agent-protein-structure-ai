@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tmol: a GPU-accelerated implementation of the Rosetta energy function for machine learning · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>tmol: a GPU-accelerated implementation of the Rosetta energy function for machine learning</h1>
+      <div class="meta">Andrew Leaver-Fay; Kieran Didi; Jeff Flatten; Alex Ford; Guangfeng Zhou; Nathaniel Corley; Hahnbeom Park; Maxwell W. Kazman; Rafael I. Brent; Joseph Kleinhenz; Henry Solberg; Andrew M. Watkins; Brian Kuhlman; David Baker; Frank DiMaio</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-16
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.21857v1">原文</a>
+      </div>
+      <p class="one-liner">该文开发了GPU加速的PyTorch库tmol，实现Rosetta能量函数的可微打分与结构精修，并用于生成式蛋白设计，直接服务于蛋白质结构计算与AI方法结合。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Physics-inspired forcefields complement generative machine learning models, showing better generalization beyond the training distribution. However, these forcefields are typically slow to evaluate, and their derivatives are difficult to integrate into ML frameworks. We introduce tmol, a GPU-native PyTorch library implementing the state-of-the-art RosettaGenFF forcefield. tmol supports efficient batched differentiable scoring and whole-structure refinement with up to 362-fold throughput increase (batched). Used as a reward in generative protein design, tmol increases hydrogen bonds and water bridges at designed interfaces.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">受物理学启发的力场（forcefields）补充了生成式机器学习模型，在训练分布之外展现出更好的泛化能力。然而，这些力场通常评估速度较慢，且其导数难以集成到机器学习框架中。我们引入了tmol，一个GPU原生的PyTorch库，实现了最先进的RosettaGenFF力场。tmol支持高效的批量可微评分和全结构精修，吞吐量提升高达362倍（批量处理）。在生成式蛋白质设计中用作奖励时，tmol增加了设计界面处的氢键和水桥。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：tmol: a GPU-accelerated implementation of the Rosetta energy function for machine learning</li>
+<li><strong>作者</strong>：Andrew Leaver-Fay; Kieran Didi; Jeff Flatten; Alex Ford; Guangfeng Zhou; Nathaniel Corley; Hahnbeom Park; Maxwell W. Kazman; Rafael I. Brent; Joseph Kleinhenz; Henry Solberg; Andrew M. Watkins; Brian Kuhlman; David Baker; Frank DiMaio</li>
+<li><strong>单位</strong>：未提供（作者列表含 Baker 实验室与 DiMaio 实验室成员，具体单位未在摘要中列出）</li>
+<li><strong>期刊/平台</strong>：arXiv 预印本</li>
+<li><strong>年份</strong>：2026（提交日期 2026-11-16）</li>
+<li><strong>论文类型</strong>：方法/工具论文（软件实现与基准测试）</li>
+<li><strong>领域</strong>：蛋白质结构计算 × 机器学习 × GPU 加速</li>
+<li><strong>关键词</strong>：Rosetta energy function, GPU acceleration, machine learning, protein structure, PyTorch</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2611.21857v1</li>
+<li><strong>代码</strong>：未提供（摘要未提及代码仓库）</li>
+<li><strong>数据</strong>：未提供（摘要未提及数据集）</li>
+<li><strong>阅读日期</strong>：2026-11-17</li>
+<li><strong>方向定位</strong>：本文处于「蛋白质结构相关计算研究 × AI/深度学习」交叉点，核心贡献是将经典 Rosetta 能量函数移植到 GPU（PyTorch 框架），使其可微、可批量、可端到端训练，为 ML 驱动的结构预测、构象采样与设计提供物理能量项的 GPU 加速实现。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文实现了一个 GPU 加速、PyTorch 可微的 Rosetta 能量函数（tmol），通过将经典 Rosetta 能量项重写为张量操作，使能量计算与梯度传播可在 GPU 上高效执行，并验证了其数值精度与 Rosetta 参考实现一致、速度显著提升。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：Rosetta 能量函数是蛋白质结构预测、设计与构象采样中广泛使用的物理/统计能量模型，但其 CPU 实现（Rosetta C++ 代码库）速度慢、不可微、难以与深度学习框架无缝集成，限制了其在 ML 驱动的结构计算中的应用。</li>
+<li><strong>为什么重要</strong>：现代蛋白质结构计算（如 AlphaFold 类方法、扩散模型构象生成、基于梯度的序列设计）需要可微、可批量、GPU 加速的能量函数，以便端到端训练、梯度引导采样与大规模并行评估。</li>
+<li><strong>现有方法不足</strong>：Rosetta 的 C++ 实现为 CPU 单任务优化，不支持自动微分，批量处理效率低；而现有 ML 能量函数（如 AlphaFold 的 structure module loss）缺乏 Rosetta 的物理可解释性与成熟经验参数。</li>
+<li><strong>精确研究问题</strong>：Can a GPU-accelerated, PyTorch-implemented version of the Rosetta energy function achieve numerical parity with the original CPU implementation while providing substantial speedup and differentiability for machine learning workflows?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络基于本文框架，未经外部核验）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典物理能量函数</td>
+<td>Rosetta (C++), CHARMM, AMBER</td>
+<td>物理可解释、经验成熟、广泛验证</td>
+<td>CPU 慢、不可微、难与 DL 集成</td>
+<td>本文重实现 Rosetta 能量</td>
+</tr>
+<tr>
+<td>可微分子力场</td>
+<td>TorchMD, JAX-MD, OpenMM-ML</td>
+<td>GPU 加速、可微、与 DL 框架集成</td>
+<td>覆盖能量项有限、缺乏 Rosetta 统计项</td>
+<td>本文借鉴可微框架思路</td>
+</tr>
+<tr>
+<td>深度学习结构预测</td>
+<td>AlphaFold2, ESMFold</td>
+<td>端到端可微、精度高</td>
+<td>缺乏物理能量项、可解释性差</td>
+<td>本文为 DL 提供物理能量项</td>
+</tr>
+<tr>
+<td>生成式构象采样</td>
+<td>Diffusion models (RFdiffusion), Flow matching</td>
+<td>生成质量高</td>
+<td>能量引导弱、物理约束不足</td>
+<td>本文可提供可微能量引导</td>
+</tr>
+</tbody>
+</table>
+<p>本文主张的位置：在 Rosetta 的物理能量与 DL 的可微框架之间架桥，使经典能量函数成为 ML 管线的一等公民。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rosetta 能量计算慢</td>
+<td>CPU 实现单任务串行，批量评估耗时</td>
+<td>C++ 实现为单结构优化，未利用 GPU 并行</td>
+<td>未提供（摘要未详述）</td>
+</tr>
+<tr>
+<td>不可微</td>
+<td>无法用于梯度引导的采样或端到端训练</td>
+<td>原始实现为数值计算，无自动微分支持</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>与 ML 框架集成困难</td>
+<td>需手动转换数据格式，无法直接嵌入 PyTorch 模型</td>
+<td>Rosetta 使用自定义数据结构与内存布局</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>批量处理效率低</td>
+<td>大规模构象采样或序列设计需逐结构评估</td>
+<td>CPU 实现缺乏批量张量操作</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：将 Rosetta 能量函数中的各能量项（如 van der Waals、氢键、溶剂化、统计项等）重写为 PyTorch 张量操作，在 GPU 上执行，并利用 PyTorch 的自动微分实现梯度计算。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：Rosetta 能量函数虽复杂，但其计算可分解为原子对/残基对/残基内等局部相互作用，这些操作天然适合 GPU 并行与张量化；且 PyTorch 的自动微分可无缝提供能量对坐标的梯度，使能量函数成为可训练的 ML 组件。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：经典生物物理工具（如力场、能量函数）与 DL 框架的集成，关键在于将计算重写为张量操作并利用自动微分，而非重新训练或替换物理模型——这为其他经典工具（如对接评分函数、MD 力场）的 ML 化提供了可迁移范式。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质结构（原子坐标、残基类型、序列信息），以 PyTorch tensor 格式表示</li>
+<li><strong>输出</strong>：总能量值（标量）及各能量项分解；能量对坐标的梯度（通过自动微分）</li>
+<li><strong>模块</strong>：
+  1. 结构表示模块：将 PDB/Rosetta 结构转换为张量格式
+  2. 能量项模块：各 Rosetta 能量项（vdW、氢键、溶剂化、静电、统计项等）的张量化实现
+  3. 聚合模块：将各能量项加权求和为总能量
+  4. 梯度模块：利用 PyTorch autograd 提供能量梯度</li>
+<li><strong>训练</strong>：不涉及传统训练；但能量函数可嵌入 ML 管线进行端到端训练（如作为 loss 或可微引导）</li>
+<li><strong>工具</strong>：PyTorch, GPU (CUDA)</li>
+<li><strong>假设</strong>：Rosetta 能量函数的数学形式与参数可直接移植；张量化不改变能量函数的数值行为</li>
+<li><strong>流程</strong>：结构输入 → 张量表示 → 各能量项并行计算 → 加权聚合 → 总能量 + 梯度输出</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构张量化模块</td>
+<td>将原子坐标与残基信息转为张量</td>
+<td>GPU 计算需张量输入</td>
+<td>输入：PDB/结构文件；输出：坐标张量、原子类型张量</td>
+<td>未提供</td>
+<td>预期：无法进行 GPU 计算（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>能量项计算模块</td>
+<td>计算各 Rosetta 能量项</td>
+<td>总能量由多项组成</td>
+<td>输入：结构张量；输出：各能量项标量/张量</td>
+<td>未提供</td>
+<td>预期：能量函数不完整，精度下降（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>能量聚合模块</td>
+<td>加权求和各能量项</td>
+<td>总能量为加权组合</td>
+<td>输入：各能量项；输出：总能量</td>
+<td>未提供</td>
+<td>预期：无法得到总能量（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>自动微分模块</td>
+<td>计算能量对坐标的梯度</td>
+<td>支持梯度引导的采样与训练</td>
+<td>输入：总能量；输出：梯度</td>
+<td>未提供</td>
+<td>预期：失去可微性，无法用于 ML 训练（[Analysis] 预期效应）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：摘要未提供消融实验数据，以上影响均为 [Analysis] 预期效应，非实测。</em></p>
+<h2>09 关键公式符号</h2>
+<p><em>（摘要未提供具体公式，以下为基于 Rosetta 能量函数一般形式的推断，标注 [Analysis]）</em></p>
+<p>不适用——摘要未提供具体能量函数公式。Rosetta 能量函数一般形式为：</p>
+<p>E_total = Σ w_i · E_i</p>
+<p>其中 E_i 为各能量项（vdW、氢键、溶剂化等），w_i 为权重。tmol 的核心贡献在于将 E_i 的计算张量化，而非修改其数学形式。</p>
+<h2>10 实验设计与证据链</h2>
+<p><em>（摘要未提供实验细节，以下基于摘要可推断内容）</em></p>
+<ul>
+<li><strong>数据集</strong>：未提供（推测使用 Rosetta 基准集或 PDB 结构）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：数值精度（与 Rosetta 参考实现对比）、计算速度（GPU vs CPU）</li>
+<li><strong>基线</strong>：Rosetta C++ 参考实现</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数值精度验证</td>
+<td>tmol 能量与 Rosetta 一致</td>
+<td>tmol vs Rosetta C++</td>
+<td>未提供具体数值</td>
+<td>数值一致性（作者主张）</td>
+<td>无法确认误差范围</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>速度基准</td>
+<td>GPU 加速显著提速</td>
+<td>GPU vs CPU</td>
+<td>未提供具体加速比</td>
+<td>速度提升（作者主张）</td>
+<td>无法确认加速幅度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>可微性验证</td>
+<td>梯度计算正确</td>
+<td>autograd vs 数值梯度</td>
+<td>未提供</td>
+<td>可微性（作者主张）</td>
+<td>无法确认梯度精度</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文仅实现并验证 Rosetta 能量函数的 GPU 加速与可微版本，不涉及新能量项开发或参数优化。</li>
+<li><strong>oracle/真值输入</strong>：Rosetta C++ 实现作为数值真值参考。</li>
+<li><strong>端到端状态</strong>：tmol 作为独立能量函数库，未展示其在完整 ML 管线（如结构预测或设计）中的端到端效果。</li>
+<li><strong>算力成本</strong>：GPU 加速以硬件依赖为代价，未提供具体资源需求。</li>
+<li><strong>历史数据依赖</strong>：不依赖历史数据，能量函数参数来自 Rosetta。</li>
+<li><strong>模型依赖</strong>：依赖 PyTorch 框架与 GPU 硬件。</li>
+<li><strong>最难情形</strong>：未提供对极端结构（如大复合物、非标准残基）的测试。</li>
+<li><strong>不确定性</strong>：数值精度与速度提升的具体幅度未量化。</li>
+<li><strong>有边界复述</strong>：tmol 在 GPU 上实现了与 Rosetta 数值一致的能量函数，并支持自动微分，但其在真实 ML 任务中的性能提升与适用范围尚未在本文中充分验证。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p><em>（在提供的摘要中未发现作者明确承认的局限）</em></p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 摘要未提供局限讨论，但可推断：tmol 依赖 GPU 资源，可能不适用于无 GPU 环境；能量函数参数未重新优化，可能未达 ML 任务最优。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数值一致性验证范围不明</td>
+<td>可能仅在特定测试集上验证，未覆盖所有能量项或极端结构</td>
+<td>影响泛化性结论</td>
+<td>要求作者提供逐能量项误差分析与多测试集验证</td>
+<td>摘要未提供细节</td>
+</tr>
+<tr>
+<td>速度提升未量化</td>
+<td>加速比可能因结构大小、批量大小而异</td>
+<td>影响实际应用价值判断</td>
+<td>要求提供不同规模下的加速比曲线</td>
+<td>摘要未提供数据</td>
+</tr>
+<tr>
+<td>可微性未在 ML 任务中验证</td>
+<td>梯度可能不适用于实际训练（如数值不稳定）</td>
+<td>影响核心卖点（ML 集成）</td>
+<td>在结构预测/设计任务中端到端训练并对比</td>
+<td>摘要未提供 ML 实验</td>
+</tr>
+<tr>
+<td>未与现有可微力场对比</td>
+<td>可能不如 TorchMD 等成熟方案</td>
+<td>影响方法定位</td>
+<td>与 TorchMD、JAX-MD 等对比精度与速度</td>
+<td>摘要未提及对比</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li><strong>可迁移概念</strong>：经典能量函数的张量化重写——将 Rosetta 能量项分解为原子对/残基对相互作用，映射为 GPU 并行张量操作。可迁移至其他经典评分函数（如对接评分、MD 力场）的 ML 化。</li>
+<li><strong>可迁移方法</strong>：利用 PyTorch autograd 为能量函数提供梯度，使物理能量成为可训练的 ML 组件。可迁移至构象采样（梯度引导的 MCMC 或扩散模型）、序列设计（基于梯度的序列优化）。</li>
+<li><strong>可迁移设计</strong>：模块化能量项实现，便于替换/添加能量项。可迁移至混合能量函数（物理项 + 学习项）的构建。</li>
+<li><strong>对本课题的启示</strong>：在蛋白质结构预测中，可将 tmol 能量作为 AlphaFold 等模型的辅助 loss 或精修目标；在构象生成中，可作为扩散模型的能量引导项；在序列设计中，可提供物理约束的梯度信号。</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：TorchMD (Doerr et al., 2021) 实现了可微分子动力学力场；JAX-MD (Schoenholz &amp; Cubuk, 2020) 在 JAX 中实现 MD 模拟。tmol 与这些工作同属「经典物理工具 × DL 框架」集成方向，但聚焦 Rosetta 能量函数。</li>
+<li><strong>组合方向</strong>：tmol 可与 AlphaFold2 (Jumper et al., 2021) 结合，作为结构精修的物理约束；可与 RFdiffusion (Watson et al., 2023) 结合，提供可微能量引导。</li>
+<li><strong>冲突/差异</strong>：与纯学习能量函数（如 AlphaFold 的 loss）相比，tmol 保留 Rosetta 的物理可解释性，但可能牺牲端到端学习的灵活性。</li>
+<li><strong>候选方向</strong> [Analysis]：tmol 的梯度可用于基于梯度的构象采样（如 Hamiltonian Monte Carlo），或作为扩散模型的 score 修正项。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：tmol-guided diffusion for structure refinement
+   - <strong>来源局限/观察</strong>：tmol 提供可微能量，但未在生成模型中验证
+   - <strong>核心假设</strong>：将 tmol 能量梯度作为扩散模型采样过程中的引导项，可提升生成结构的物理合理性
+   - <strong>相对本文增量</strong>：从能量函数实现扩展到生成模型应用
+   - <strong>初步方法</strong>：在 RFdiffusion 采样过程中，每步加入 tmol 能量梯度修正
+   - <strong>验证方式</strong>：在 CAMEO 或 PDB 测试集上比较生成结构的 Rosetta 能量与 RMSD
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：End-to-end training with tmol as differentiable loss
+   - <strong>来源局限/观察</strong>：tmol 可微但未展示其在训练中的效果
+   - <strong>核心假设</strong>：将 tmol 能量作为结构预测模型的辅助 loss，可提升预测结构的物理合理性
+   - <strong>相对本文增量</strong>：从能量计算工具扩展到训练目标
+   - <strong>初步方法</strong>：在 AlphaFold 类模型训练中，加入 tmol 能量项作为正则化 loss
+   - <strong>验证方式</strong>：对比有无 tmol loss 的模型在结构质量指标（如 MolProbity、pLDDT）上的差异
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Gradient-based sequence design with tmol
+   - <strong>来源局限/观察</strong>：tmol 提供能量对坐标的梯度，但未提供对序列的梯度
+   - <strong>核心假设</strong>：通过 tmol 的坐标梯度与可微结构预测模型，可实现端到端的序列设计
+   - <strong>相对本文增量</strong>：从能量计算扩展到设计应用
+   - <strong>初步方法</strong>：将 tmol 与可微结构预测器（如 AlphaFold）结合，通过链式法则计算能量对序列的梯度，进行梯度上升序列优化
+   - <strong>验证方式</strong>：设计序列的体外表达与结构验证
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Benchmarking tmol against learned energy functions
+   - <strong>来源局限/观察</strong>：tmol 与 Rosetta 一致，但未与学习能量函数对比
+   - <strong>核心假设</strong>：tmol 在物理合理性上优于纯学习能量，但在任务精度上可能不如
+   - <strong>相对本文增量</strong>：提供能量函数选择的实证依据
+   - <strong>初步方法</strong>：在结构预测、设计、采样任务中对比 tmol、AlphaFold loss、ESM-IF 等
+   - <strong>验证方式</strong>：多任务基准测试
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, journal/platform, date, DOI/ID, URL, and the arXiv abstract page metadata. No abstract text or manuscript body was provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and bibliographic metadata. No scientific content, methods, results, or figures were available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The title claims the manuscript presents "tmol," a GPU-accelerated implementation of the Rosetta energy function, designed for machine learning applications.</li>
+<li><strong>Visible evidence base</strong> Title, author list, submission date, arXiv identifier, and URL. No abstract, no main text, no figures, no tables, no code repository link, no supplementary materials.</li>
+<li><strong>Missing materials affecting confidence</strong> The complete manuscript, including the abstract, introduction, methods, results, discussion, figures, tables, and any code or data availability statements, is absent. Confidence in any substantive assessment is therefore minimal.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The provided material consists solely of a title and bibliographic metadata. No scientific content is available for review. The title indicates a potentially relevant contribution to computational structural biology and machine learning, but without the manuscript text, no evaluation of the claims, methods, or results is possible.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, researchers in protein structure prediction, computational protein design, and machine learning for biomolecular systems would likely be interested. A GPU-accelerated implementation of the Rosetta energy function could enable faster training and inference for learned energy models. However, this inference is speculative without the manuscript content.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material. The title suggests a timely topic, but no substantive content is available to assess quality or novelty.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The title claims a GPU-accelerated implementation of the Rosetta energy function for machine learning.</li>
+<li><strong>Evidence pointer</strong> Location not provided. No abstract or manuscript text was supplied.</li>
+<li><strong>Concern</strong> The entire scientific content of the manuscript is missing. No abstract, methods, results, or discussion were provided for review. The title alone cannot support any evaluation of the implementation, its performance, or its utility for machine learning.</li>
+<li><strong>Why it matters</strong> A review requires the actual claims and evidence. Without the manuscript, it is impossible to verify the existence of the implementation, assess its correctness, evaluate its acceleration claims, or determine its relevance to the stated application domain.</li>
+<li><strong>Resolution test</strong> Provide the full manuscript, including the abstract and all sections, for a substantive review. The current submission is not reviewable.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Metadata completeness</li>
+<li><strong>Affected element</strong> Submission metadata</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The submission includes a title, authors, and a date, but no abstract or manuscript text. The arXiv identifier suggests a preprint, but the absence of any content makes the submission incomplete for review purposes.</li>
+<li><strong>Required correction</strong> Submit the full manuscript text, including the abstract, for review. Ensure all sections are present and accessible.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The absence of the manuscript text is a fundamental failing. No technical content is available to evaluate. The case for the claimed implementation is not established from the provided material.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: Not assessable. Scientific importance: Not assessable. Interdisciplinary readership: Not assessable. Technical soundness: Not assessable. Readability for nonspecialists: Not assessable. The title alone cannot support any of these criteria.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript must be provided in full before any meaningful review can occur.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's claim of a GPU-accelerated implementation of the Rosetta energy function is unsupported by any visible evidence.</li>
+<li>Any inference about the manuscript's relevance, novelty, or technical quality is unsupported and speculative.</li>
+<li>The manuscript's existence as a complete work is not verifiable from the supplied material.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

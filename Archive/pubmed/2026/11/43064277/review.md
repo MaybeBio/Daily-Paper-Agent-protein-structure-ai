@@ -1,0 +1,53 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Assessment is limited to the claims and content presented in the abstract. Full text, figures, tables, and supplementary materials were not provided.
+- **Shared manuscript claim summary** The abstract presents a review of strategies for small molecule-protein target validation, covering biophysical binding assays, cellular engagement methods, chemical proteomics, structural characterization, and AI-assisted approaches. It argues that reliable mechanism of action elucidation requires an integrated evidence framework combining computational, biochemical, cellular, structural, mutational, and functional data.
+- **Visible evidence base** Abstract text only. No figures, tables, references, or detailed methodological descriptions were provided.
+- **Missing materials affecting confidence** Full manuscript text, all figures and tables, reference list, and any supplementary information. Without these, the depth, accuracy, and novelty of the review cannot be fully assessed.
+
+## Reviewer
+- **Overall assessment** The abstract describes a timely and relevant review topic in drug discovery. The scope is broad, covering both experimental and computational approaches to target validation. However, the abstract is largely descriptive and programmatic, offering limited critical synthesis or comparative evaluation of the methods discussed. The claim that an integrated framework is required is reasonable but presented without supporting evidence or examples. The novelty of the review relative to existing literature cannot be assessed from the abstract alone.
+- **Who would be interested in the results, and why** Researchers in drug discovery, chemical biology, and pharmacology, particularly those involved in target deconvolution, hit-to-lead optimization, and mechanism of action studies. The review could serve as a practical guide for selecting appropriate validation methods.
+- **Major strengths** The topic is highly relevant and timely. The abstract covers a comprehensive range of established and emerging techniques. The emphasis on integrating multiple lines of evidence is scientifically sound and practically important.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance and novelty
+  - **Claim pointer** The abstract implies the review provides a current and comprehensive synthesis of target validation strategies, including AI-assisted approaches.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The abstract does not articulate what is new or distinctive about this review compared to existing reviews on target validation. It lists methods but does not indicate critical comparison, practical guidance, or a novel conceptual framework.
+  - **Why it matters** For a review to be scientifically important, it must offer added value beyond a catalogue of methods. Without a clear statement of novelty or critical synthesis, the contribution is unclear.
+  - **Resolution test** The full manuscript should demonstrate a critical, comparative analysis of methods, with clear guidance on when and how to use them, and a clearly articulated conceptual advance.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness and evidence support
+  - **Claim pointer** The abstract states that an integrated evidence framework combining computational prediction, biochemical validation, cellular evaluation, structural analysis, mutational studies, and functional confirmation is required for reliable mechanism of action elucidation.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** This central claim is presented as an assertion without supporting examples, case studies, or discussion of challenges and limitations. The abstract does not indicate how such integration would be operationalized or what evidence supports its necessity.
+  - **Why it matters** The claim is the core message of the review. Without supporting evidence or a reasoned argument, it remains an opinion rather than a substantiated conclusion.
+  - **Resolution test** The full manuscript should provide concrete examples, case studies, or a systematic analysis demonstrating the value and necessity of the proposed integrated framework.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The abstract lists many techniques without explaining their relative strengths, limitations, or appropriate contexts of use. This may be overwhelming for nonspecialist readers.
+  - **Required correction** The abstract should briefly indicate the rationale for selecting certain methods over others, or group them by their evidence contribution.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The abstract does not mention specific challenges, controversies, or unresolved questions in the field, which would help frame the review's significance.
+  - **Required correction** Add a sentence highlighting key challenges or debates that the review addresses.
+- **Technical failings that need to be addressed before the case is established** The abstract does not provide sufficient evidence to establish the novelty, critical depth, or practical utility of the review. The central claim about the integrated framework is unsupported in the abstract. Full manuscript content is required to assess these aspects.
+- **Assessment against Nature-style criteria** Originality: Not assessable from the abstract. The topic is not new, and the abstract does not indicate a novel angle. Scientific importance: Potentially high, but not demonstrated. The abstract lists important topics but does not show what new understanding is offered. Interdisciplinary readership: The topic spans pharmacology, chemical biology, and computational biology, which is broad. Technical soundness: Not assessable without full text. The abstract does not describe methods of the review itself. Readability for nonspecialists: The abstract is clear but dense with technique names, which may reduce accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract alone does not demonstrate that the review offers sufficient novelty, critical synthesis, or practical value. A full manuscript assessment is required.
+
+## Risk / unsupported claims
+- The claim that an integrated evidence framework is required for reliable mechanism of action elucidation is unsupported in the abstract.
+- The implication that the review provides a comprehensive and current synthesis of target validation strategies is not verifiable from the abstract.
+- The statement that AI-assisted approaches are "emerging" and highlighted in the review is not supported with specific examples or outcomes.

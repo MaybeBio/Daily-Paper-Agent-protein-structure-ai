@@ -2,6 +2,1056 @@
   "version": 1,
   "documents": [
     {
+      "id": "biorxiv:10.64898/2026.11.19.767864",
+      "title": "GPU handling of OPC water in GROMACS: validation by protein folding and a 1.6-fold speed-up",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.19.767864/index.html",
+      "meta": [
+        "Kato T; Shojima N; Yamauchi T",
+        "bioRxiv",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文验证GROMACS中OPC水模型虚拟位点在GPU上的处理，通过蛋白折叠和膜蛋白MD模拟确认其与CPU结果一致并提速1.6倍，属于蛋白质结构相关的MD模拟方法优化。",
+      "abstract": "Molecular dynamics (MD) simulation is one of the core computational methods of the life sciences, used to study protein folding, receptor activation and drug binding in atomic detail. The timescales it can reach depend on speed, and running each step entirely on a graphics processing unit (GPU) is now essential for fast simulation. Optimal Point Charge (OPC) water, recommended for the ff19SB protein force field, carries its negative charge on a virtual site, and in GROMACS 2026.3 virtual sites prevent the coordinate update from running on the GPU. The GROMACS developers have recently added GPU handling of virtual sites to the development version as an experimental feature. Whether simulations run in this way agree with the established CPU calculation has to be measured, and no such test has been reported over microseconds or in a membrane-protein system of production size. We compared a modified build that handles OPC sites within the GPU update (Optimized) with the official release (Reference). The two builds placed the charge site with the same error (2.3 x 10^-7 nm) and gave relative force differences below 10^-6. In five matched pairs of 5-microsecond simulations, the Trp-cage miniprotein folded with both builds (three of five Reference and five of five Optimized runs; P = 0.44), and the folded ensembles matched. Both builds reproduced the density, diffusion coefficient, dielectric constant and second hydration shell that distinguish OPC from TIP3P water. In a 166,826-atom membrane system of the glucagon-like peptide-1 receptor, residue hydration agreed between the builds (r = 0.99), and Optimized ran 1.57-1.66 times as fast as tuned Reference on two GPUs, with 87-97% of the time saved coming from moving the coordinate update to the GPU. In these tests, GPU handling of OPC sites gave a substantial speed gain with no sign of altered physical behaviour. 分子动力学（molecular dynamics, MD）模拟是生命科学中的核心计算方法之一，用于在原子细节上研究蛋白质折叠、受体激活和药物结合。其可达到的时间尺度取决于速度，而每一步完全在图形处理单元（GPU）上运行现在对于快速模拟至关重要。推荐用于ff19SB蛋白质力场的优化点电荷（Optimal Point Charge, OPC）水模型，其负电荷位于虚拟位点上，在GROMACS 2026.3中，虚拟位点阻止坐标更新在GPU上运行。GROMACS开发者最近在开发版本中添加了GPU处理虚拟位点的实验性功能。以这种方式运行的模拟是否与已建立的CPU计算一致，必须进行测量，且尚未有在微秒级或生产规模的膜蛋白系统中进行此类测试的报告。我们比较了在GPU更新中处理OPC位点的修改版构建（优化版）与官方发布版（参考版）。两种构建在放置电荷位点时具有相同的误差（2.3 x 10^-7 nm），并给出低于10^-6的相对力差异。在五对匹配的5微秒模拟中，Trp-cage微型蛋白在两种构建下均发生折叠（参考版五次中三次，优化版五次中五次；P = 0.44），且折叠后的系综匹配。两种构建均再现了区分OPC与TIP3P水的密度、扩散系数、介电常数和第二水合层。在一个166,826原子的胰高血糖素样肽-1受体膜系统中，残基水合作用在两种构建间一致（r = 0.99），且优化版在两种GPU上比调优后的参考版快1.57-1.66倍，节省时间的87-97%来自将坐标更新移至GPU。在这些测试中，GPU处理OPC位点带来了显著的速度提升，且未显示物理行为改变的任何迹象。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "biorxiv:10.64898/2026.11.19.768003",
+      "title": "SIREN: Predicting RNA-Small Molecule Interaction using Language Models without Requiring Structure",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.19.768003/index.html",
+      "meta": [
+        "Jang W; Kim Y; Heo J; Lee Y; Shin W",
+        "bioRxiv",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文提出基于序列的RNA-小分子相互作用预测框架SIREN，无需RNA三级结构，虽对象为RNA而非蛋白质，但其序列语言模型与分子嵌入结合的方法框架可迁移至蛋白质-配体对接或虚拟筛选，对蛋白质结构计算课题有借鉴意义。",
+      "abstract": "RNA-targeted drug discovery is constrained by the scarcity of resolved RNA tertiary structures and the conformational flexibility of RNA, which limit the applicability of structure-based virtual screening. Here, SIREN (Small molecule Interaction with RNA via sEquence-based predictioN) is presented, a sequence-based framework that ranks small molecules for a given RNA target directly from its primary sequence without requiring tertiary structure. SIREN integrates a pretrained RNA language model with molecular language model embeddings and physicochemical descriptors through an interaction network that outputs a target-specific compound-ranking score. On four held-out ROBIN riboswitch targets, SIREN outperforms the structure-based methods RNAmigos2, RNAmigos++, and rDock in both enrichment and overall discrimination, and a cross-target derangement analysis confirms that its rankings depend on RNA identity rather than general ligand propensity alone. On an independent HIV-1 TAR benchmark, SIREN achieves strong discrimination without an experimentally derived RNA conformational ensemble. Prospective screening against IRES-derived RNA hairpins from cMyc and XIAP mRNAs further identifies multiple experimentally validated, micromolar-affinity binders from a diverse chemical library. These results demonstrate that SIREN generalizes to unseen RNA targets, transfers across independent benchmarks, and provides a scalable, structure-free framework for RNA-targeted compound prioritization that complements existing structure-based screening approaches. RNA靶向药物发现受到已解析RNA三级结构稀缺及RNA构象灵活性的制约，这限制了基于结构的虚拟筛选的适用性。本文提出SIREN（基于序列预测的小分子与RNA相互作用），这是一种基于序列的框架，可直接从RNA靶标的一级序列对其小分子进行排序，无需三级结构。SIREN通过一个交互网络整合预训练的RNA语言模型、分子语言模型嵌入及物理化学描述符，输出靶标特异性化合物排序分数。在四个保留的ROBIN核糖开关靶标上，SIREN在富集性和整体区分度方面均优于基于结构的方法RNAmigos2、RNAmigos++和rDock，且跨靶标去相关分析确认其排序依赖于RNA身份，而非仅依赖通用配体倾向性。在独立的HIV-1 TAR基准测试中，SIREN无需实验衍生的RNA构象集合即可实现强区分度。针对来自cMyc和XIAP mRNA的IRES衍生RNA发夹结构的前瞻性筛选，进一步从多样化化学库中识别出多个经实验验证的微摩尔亲和力结合剂。这些结果表明，SIREN可泛化至未见过的RNA靶标，跨独立基准迁移，并提供一种可扩展、无结构的RNA靶向化合物优先级排序框架，补充现有基于结构的筛选方法。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43055515",
+      "title": "G4SAINT enables interpretable prediction of RNA G-quadruplex binding proteins across the human proteome via domain-guided learning.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43055515/index.html",
+      "meta": [
+        "Weng, Nan; Xiong, Dapeng; Shu, Huiling; Tao, Tiantong; Sun, Xiao",
+        "Briefings in bioinformatics",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文用深度学习方法预测RNA G-四链体结合蛋白，虽对象为RNA-蛋白互作而非蛋白质结构本身，但其蛋白语言模型与GNN结合的可迁移框架对蛋白质结构计算有借鉴意义。",
+      "abstract": "RNA G-quadruplexes (RG4s) are noncanonical four-stranded RNA structures that regulate post-transcriptional processes and are linked to multiple diseases, yet identifying their binding proteins remains experimentally challenging and computationally limited. Here, we present G4SAINT, a deep learning framework that predicts RG4-binding potential directly from protein sequence, structural, and domain-guided features. G4SAINT integrates residue-level embeddings from protein language models with graph neural networks and domain-guided attention to capture complementary signals across modalities. Across multiple benchmarks, G4SAINT outperforms existing approaches and accurately highlights regions associated with RG4 recognition. By leveraging multi-task learning across related binding prediction tasks, it enables scalable application to large, uncharacterized human proteomes. Overall, G4SAINT provides a robust and extensible approach for systematic discovery of RG4-binding proteins, offering new opportunities for understanding RNA-protein interactions and identifying potential therapeutic targets. Our code and datasets are available at: https://github.com/o-nwn-o/G4SAINT. RNA G-四链体（RG4s）是非经典的四链RNA结构，调控转录后过程，并与多种疾病相关，然而识别其结合蛋白在实验上仍具挑战性，在计算上也受到限制。在此，我们提出G4SAINT，一种深度学习框架，直接从蛋白质序列、结构和结构域引导特征预测RG4结合潜力。G4SAINT将蛋白质语言模型的残基级嵌入与图神经网络及结构域引导注意力相结合，以捕获跨模态的互补信号。在多个基准测试中，G4SAINT优于现有方法，并准确突出与RG4识别相关的区域。通过利用相关结合预测任务上的多任务学习，它能够可扩展地应用于大型、未表征的人类蛋白质组。总体而言，G4SAINT为系统性发现RG4结合蛋白提供了一种稳健且可扩展的方法，为理解RNA-蛋白质相互作用和识别潜在治疗靶点提供了新机会。我们的代码和数据集可在以下网址获取：https://github.com/o-nwn-o/G4SAINT。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43058119",
+      "title": "A defence-in-depth strategy for securing AI-driven biological sequence design.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43058119/index.html",
+      "meta": [
+        "Sprang, Maximilian; Hassan, Hassan Ahmed; Ektefaie, Yasha; Schmieder, Anne; Wasilenko, Alix; Hanke, Moritz S; Martin-Pena, Rosa E; Harkness, Rachael; Gotting, Jasper; Murphy, Alan; Mayer, Johannes U; Schafer, Marco; Friedrich, Andre; Lenhof, Kerstin; Rudorf, Sophia; Gronvall, Gigi; Kellmann, Jan; Anders, Simon; Aysan, Berkan; Saverschek, Nicole; Schuldt, Kathrin; Guell, Marc; Ladewig, Katharina; Hattab, Georges",
+        "Nature communications",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文讨论AI生物序列设计的安全治理策略，虽涉及蛋白质序列设计但聚焦于生物安全与政策，未涉及蛋白质结构计算建模或方法创新，与本课题关系较弱。",
+      "abstract": "Generative artificial intelligence can design biological sequences, from proteins to whole genomes, opening opportunities for medicine and biotechnology, but the same capability can be misused. The Wubben Sandpit conference brought together experts in biology, AI, biosecurity, ethics, medicine and policy to ask how the field can capture the benefits while managing the risks. Here we set out a defence-in-depth strategy that builds safeguards into every stage, from the data used to train models, to the models themselves, to the synthesis of physical DNA. We argue that responsible governance is not a brake on progress but a precondition for it. 生成式人工智能能够设计生物序列，从蛋白质到整个基因组，为医学和生物技术开辟了机遇，但同样的能力也可能被滥用。Wubben Sandpit会议汇聚了生物学、人工智能、生物安全、伦理学、医学和政策领域的专家，探讨该领域如何在管理风险的同时获取益处。在此，我们提出一项纵深防御策略，在从用于训练模型的数据、模型本身，到物理DNA合成的每个阶段都建立安全保障。我们认为，负责任的治理不是进步的阻碍，而是进步的前提。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43058193",
+      "title": "Unveiling the unique interaction mechanism of herpes simplex virus 2 glycoprotein C with C3b.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43058193/index.html",
+      "meta": [
+        "Rojas Rechy, Moises Hasim; Atanasiu, Doina; Hook, Lauren M; Cairns, Tina M; Saw, Wan Ting; Cahill, Adam; Guo, Zilin; Calabrese, Antonio N; Ranson, Neil A; Friedman, Harvey M; Cohen, Gary H; Fontana, Juan",
+        "Communications biology",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文结合AlphaFold预测与冷冻电镜解析HSV2 gC与C3b复合物结构，揭示独特相互作用机制，属于蛋白质结构计算与实验验证结合的研究，但方法创新性有限。",
+      "abstract": "The complement cascade is a critical first line of defence against infections, and many viruses have evolved to block it. For example, herpes simplex virus (HSV) glycoprotein C (gC) facilitates infection by modulating the complement cascade through interaction with C3b. However, our understanding of this regulation has been limited due to the lack of a gC structure. AlphaFold predicts that gC contains a disordered N-terminus and three immunoglobulin-like domains. Using different constructs of HSV2 gC, we show that gC domains 1 and 2 are necessary and sufficient for interaction with C3b and alternative pathway inhibition. Cryo-EM of this complex provided the structure of gC, revealing that the interaction is driven by gC domains 1 and 2 and the MG8 domain of C3b. Validation by cross-linking mass spectrometry and C3b-blocking antibodies confirmed these findings. Overall, the gC-C3b interaction differs from other C3b-interacting partners, highlighting a unique mechanism for complement regulation. 补体级联反应是对抗感染的关键第一道防线，许多病毒已进化出阻断该反应的机制。例如，单纯疱疹病毒（HSV）糖蛋白C（gC）通过与C3b相互作用调节补体级联反应，从而促进感染。然而，由于缺乏gC结构，我们对此调控机制的理解一直受限。AlphaFold预测gC包含一个无序的N端和三个免疫球蛋白样结构域。利用HSV2 gC的不同构建体，我们证明gC结构域1和2对于与C3b的相互作用及替代途径抑制是必要且充分的。该复合物的冷冻电镜（Cryo-EM）解析提供了gC的结构，揭示相互作用由gC结构域1和2以及C3b的MG8结构域驱动。通过交联质谱和C3b阻断抗体的验证确认了这些发现。总体而言，gC-C3b相互作用不同于其他C3b相互作用伙伴，突显了一种独特的补体调控机制。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43059063",
+      "title": "The two bond H(N)-C' coupling constant in NMR and peptide bond conformation: The special case of the cis-nonProline peptide bond.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43059063/index.html",
+      "meta": [
+        "Balamurughan, Suvedhaa; Teja, Adhada Sri; Nagesh, Jayashree; Sarma, Siddhartha P",
+        "Protein science : a publication of the Protein Society",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文通过NMR和DFT计算研究顺式非脯氨酸肽键的耦合常数特征，虽涉及肽键构象但核心是实验NMR表征，缺乏蛋白质结构计算建模或AI/物理模拟方法贡献。",
+      "abstract": "Cis-nonProline peptide bonds are rare (0.03%) in occurrence but functionally crucial. Cis-nonProline peptide bonds are difficult to assign by solution NMR methods. In this study we have characterized NMR signature(s) that define the cis-nonProline peptide bonds through a systematic investigation of a comprehensive set of heteronuclear scalar coupling constants and chemical shifts, using disulfide-rich peptides as model systems. The sign of the two-bond 2JHNC' scalar coupling, determined from an E-COSY type NMR experiment, is inverted for cis-nonProline peptide bonds when compared to those of the trans conformation and is corroborated computationally through DFT calculations. Thus, from our observation, the sign of 2JHNC' coupling in proteins emerges as a robust and unambiguous indicator for distinguishing cis- and trans-nonProline peptide bonds. The methods adopted here are easy to implement and will be useful to study peptide bond conformation under solution NMR conditions. Cis peptide bonds may play a significant role in the future where the emphasis will lie on the design of functional proteins and peptides either rationally or by artificial intelligence. 顺式非脯氨酸肽键在自然界中罕见（0.03%），但在功能上至关重要。顺式非脯氨酸肽键难以通过溶液核磁共振（NMR）方法进行归属。在本研究中，我们通过系统研究一组全面的异核标量耦合常数和化学位移，以富含二硫键的肽作为模型系统，表征了定义顺式非脯氨酸肽键的NMR特征。通过E-COSY型NMR实验确定的二键2JHNC'标量耦合的符号，在顺式非脯氨酸肽键中相对于反式构象发生反转，并通过DFT计算在计算上得到证实。因此，根据我们的观察，蛋白质中2JHNC'耦合的符号作为区分顺式和反式非脯氨酸肽键的稳健且明确的指标而出现。此处采用的方法易于实施，将有助于在溶液NMR条件下研究肽键构象。顺式肽键在未来可能发挥重要作用，届时重点将放在通过理性设计或人工智能设计功能性蛋白质和肽上。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43059069",
+      "title": "Computational Drug Discovery in the Pandemic Era: AI-Enhanced Virtual Screening Approaches and Medical Informatics.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43059069/index.html",
+      "meta": [
+        "Esther, Akinma Oluwabusayo; Akerele, Ifedayo David; Deborah, Ojo Ifeoluwa",
+        "Healthcare informatics research",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该综述探讨AI增强虚拟筛选（含图神经网络、MD模拟、AlphaFold结构预测）在抗病毒药物发现中的应用，虽以药物发现为主，但涉及蛋白质结构预测与对接，方法可迁移至蛋白结构计算，故评6分。",
+      "abstract": "OBJECTIVES: This narrative review examines how artificial intelligence-enhanced virtual screening (AI-VS), including multitarget screening strategies and hybrid AI-docking workflows, and the integration of medical informatics advance antiviral drug discovery and pandemic preparedness. METHODS: We reviewed recent studies that used graph neural networks to predict binding affinity, molecular dynamics simulations to validate binding stability, absorption, distribution, metabolism, excretion, and toxicity (ADMET) profiling frameworks, and protein structure prediction tools, including AlphaFold2 (2021) and AlphaFold3 (2024). A nonsystematic search of PubMed, Scopus, and Google Scholar identified seven representative studies published between 2020 and 2026, which were selected for their relevance, methodological innovation, and clinical applicability. RESULTS: Molecular dynamics simulations validated binding stability, while multi-target screening identified natural product inhibitors with favorable ADMET profiles. The hybrid AI-docking platform outperformed traditional docking, with VirtuDockDL achieving 99% accuracy and an area under the receiver operating characteristic curve of 0.99 on benchmark datasets, although external validation across protein families remains limited. These values apply to the benchmark dataset used and should not be generalized to other protein families, antiviral targets, or real-world drug discovery settings. CONCLUSIONS: AI-VS has the potential to shorten computational screening timelines from years to weeks and provide scalable frameworks that may support pandemic preparedness; this acceleration concerns in silico screening, not the full experimental or clinical development process. These methods illustrate how computational-first approaches can accelerate early therapeutic discovery, although they did not directly lead to the approval of nirmatrelvir or molnupiravir. Future priorities include expanding chemical probe libraries, improving the precision of scoring functions, and integrating AI-VS with medical informatics infrastructure. 目的：本叙述性综述探讨了人工智能增强虚拟筛选（AI-VS），包括多靶点筛选策略和混合AI-对接工作流程，以及医学信息学的整合如何推进抗病毒药物发现和大流行防范。方法：我们回顾了近期使用图神经网络预测结合亲和力、分子动力学模拟验证结合稳定性、吸收、分布、代谢、排泄和毒性（ADMET）评估框架，以及蛋白质结构预测工具（包括AlphaFold2（2021）和AlphaFold3（2024））的研究。对PubMed、Scopus和Google Scholar进行非系统性检索，确定了2020年至2026年间发表的七项代表性研究，这些研究因其相关性、方法创新性和临床适用性而被选中。结果：分子动力学模拟验证了结合稳定性，而多靶点筛选识别出具有良好ADMET特征的自然产物抑制剂。混合AI-对接平台优于传统对接，其中VirtuDockDL在基准数据集上实现了99%的准确率和0.99的受试者工作特征曲线下面积，尽管跨蛋白质家族的外部验证仍然有限。这些数值适用于所使用的基准数据集，不应推广至其他蛋白质家族、抗病毒靶点或真实药物发现场景。结论：AI-VS有潜力将计算筛选时间从数年缩短至数周，并提供可扩展框架以支持大流行防范；这种加速涉及计算机模拟筛选，而非完整的实验或临床开发过程。这些方法展示了计算优先策略如何加速早期治疗发现，尽管它们并未直接促成奈玛特韦或莫诺拉韦的批准。未来优先事项包括扩展化学探针库、提高评分函数的精度，以及将AI-VS与医学信息学基础设施整合。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43059400",
+      "title": "FusionGDB 3.0: integrating breakpoints, generating personalized sequences, and inferring tumorigenic scenarios for human fusion genes.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43059400/index.html",
+      "meta": [
+        "Kim, Pora; Yang, Zhengxiao; Kim, Jojo; Amjad, Wajid; Dang, Vy Thao; Kumar, Himansu; Zhou, Xiaobo; Rousan, Dana H Al",
+        "Nucleic acids research",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文构建人类融合基因功能注释知识库FusionGDB 3.0，虽涉及融合蛋白序列生成和结构变异注释，但核心是数据库资源整合而非蛋白质结构计算建模，与课题关联较弱。",
+      "abstract": "FusionGDB has served diverse biological, health, and clinical research communities as a unique functional annotation knowledgebase of human fusion genes. In this study, we report an updated resource of human fusion gene annotation (FusionGDB 3.0), available at https://compbio.uth.edu/FusionGDB/. FusionGDB 3.0 includes substantial content updates: 156K up-to-date human fusion genes established by integrating 216K RNA-seq-based and 100K WGS-based breakpoint events, comprehensive open reading frame annotations, protein domain retention searches, and 1.13 million personalized fusion protein sequences reflecting individual nsSNVs from TCGA and CCLE, as well as N- and C-truncated protein sequences alongside canonical in-frame products. Furthermore, it incorporates 18K potential tumorigenic scenarios, supported by evidence from the literature, spanning drug-targetable gene group fusions, the epigenomic architecture around breakpoint junctions, and therapeutic prioritization scoring. FusionGDB 3.0 establishes a systematic framework for the functional annotation of coding structural variants. FusionGDB 3.0 serves as a pivotal reference knowledgebase for the genomics, oncology, and precision pharmacology communities, while also functioning as a foundational benchmark dataset for training and validating machine learning models, structural biology platforms, and AI-driven therapeutic discovery pipelines. FusionGDB已作为人类融合基因独特功能注释知识库，服务于多样化的生物学、健康及临床研究社群。在本研究中，我们报告了人类融合基因注释的更新资源（FusionGDB 3.0），可通过https://compbio.uth.edu/FusionGDB/访问。FusionGDB 3.0包含大量内容更新：整合了216K基于RNA-seq和100K基于WGS的断点事件，建立了156K最新人类融合基因，提供了全面的开放阅读框注释、蛋白质结构域保留搜索，以及反映TCGA和CCLE个体nsSNVs的113万个性化融合蛋白序列，同时包含N端和C端截短蛋白序列及经典框内产物。此外，它还整合了18K潜在致瘤场景，这些场景得到文献证据支持，涵盖药物靶向基因群融合、断点连接周围表观基因组架构及治疗优先级评分。FusionGDB 3.0为编码结构变异的功能注释建立了系统框架。FusionGDB 3.0作为基因组学、肿瘤学和精准药理学社群的关键参考知识库，同时作为基础基准数据集，用于训练和验证机器学习模型、结构生物学平台及AI驱动的治疗发现流程。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43059715",
+      "title": "Learning inhibitor interactions from protein deep mutational scanning data and deep learning models.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43059715/index.html",
+      "meta": [
+        "Zou, Ziyue; Hazelwood, Isaiah; Estevam, Gabriella; Rao, Jingyou; Chrispens, Karson; Howard, Matthew K; Coyote-Maestas, Willow; Fraser, James S",
+        "bioRxiv : the preprint server for biology",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文利用深度突变扫描数据系统评估AI模型在激酶-抑制剂相互作用中的突变效应预测与亲和力预测能力，揭示当前模型对配体不敏感及结构先验的局限，核心聚焦蛋白质-配体结构计算建模，方法涉及蛋白语言模型、几何深度学习与结构预测，与课题高度相关。",
+      "abstract": "Recent advances in protein language models, geometric deep learning, and structure prediction frameworks have the potential to accelerate computational drug discovery. However, it remains unclear how well these methods generalize beyond their training sets. Mutation-dependent drug responses present a challenge to these methods because there are often large effects from relatively small perturbations. Here, we systematically benchmark diverse mutational effect and drug-target affinity prediction models using deep mutational scanning datasets spanning 11 inhibitor conditions for the MET kinase domain. Across both mutational effect prediction and drug-target affinity tasks, current AI models produce largely ligand-invariant predictions despite experimentally distinct inhibitor-dependent fitness landscapes. Ligand-aware geometric models, including LigandMPNN and LASErMPNN, partially recover experimentally validated resistance-associated hotspots, highlighting the importance of explicitly modeling protein-ligand interactions and local structural flexibility. In contrast, deep learning affinity prediction models underestimate mutation-induced changes in binding affinity. This deficiency likely reflects mutation-invariant structural priors derived from co-folded structure prediction frameworks and the absence of mutation-conditioned supervision in current affinity datasets. Finally, we further extended our analysis to several kinase-inhibitor deep mutational scanning datasets and confirm the overall trends. Our findings suggest that a primary limitation in improving performance on this task lies in the scarcity of mutation-conditioned protein-ligand training data rather than model architecture alone. 蛋白质语言模型、几何深度学习和结构预测框架的最新进展有望加速计算药物发现。然而，这些方法在其训练集之外的泛化能力仍不明确。突变依赖性药物反应对这些方法构成挑战，因为相对较小的扰动往往会产生显著效应。在此，我们利用涵盖MET激酶结构域11种抑制剂条件的深度突变扫描数据集，系统性地基准测试了多种突变效应和药物-靶点亲和力预测模型。在突变效应预测和药物-靶点亲和力任务中，尽管实验上存在抑制剂依赖的显著不同适应度景观，当前AI模型仍产生大致配体不变的预测。配体感知的几何模型，包括LigandMPNN和LASErMPNN，部分恢复了实验验证的耐药相关热点，凸显了显式建模蛋白质-配体相互作用和局部结构灵活性的重要性。相比之下，深度学习亲和力预测模型低估了突变诱导的结合亲和力变化。这一缺陷可能反映了来自共折叠结构预测框架的突变不变结构先验，以及当前亲和力数据集中缺乏突变条件监督。最后，我们进一步将分析扩展到多个激酶-抑制剂深度突变扫描数据集，并确认了总体趋势。我们的发现表明，提升此任务性能的主要限制在于突变条件蛋白质-配体训练数据的稀缺，而非仅模型架构本身。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43059781",
+      "title": "Unavoidable Disasters: the Hsp70 Chaperone Can Only Prevent Aggregation Over a Limited Time Span.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43059781/index.html",
+      "meta": [
+        "Mecha, Miranda F; Dahl, Matias J; Machhi, Jasmine K; Carey, Samuel C; Yang, Hanming; Chen, Xi; Cavagnero, Silvia",
+        "bioRxiv : the preprint server for biology",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文构建CHAMPION70动力学模型模拟Hsp70伴侣系统与客户蛋白折叠/聚集的相互作用，虽非直接结构预测或采样，但涉及蛋白质折叠与聚集的动力学计算建模，对蛋白质构象动力学研究有参考价值。",
+      "abstract": "Cells must attain and maintain proper protein folding and avoid aggregation: this is a pervasive challenge across all domains of life. Molecular chaperones are central to this process, acting through mechanisms shaped by the free-energy landscapes of their client proteins. The impact of chaperones on client-specific kinetic and thermodynamic characteristics, however, remains poorly characterized. Here, we develop the CHAMPION70 computational model to perform kinetic simulations on the E. Coli Hsp70 chaperone system in the presence of client-protein folding and aggregation. Experimentally determined folding/unfolding/aggregation rate constants are taken into account. In the case of weakly aggregation-prone clients, CHAMPION70 predicts that Hsp70 prevents aggregation only over timescales approaching the average human lifespan (79 years). For strongly aggregation-prone clients, however, aggregation inevitably occurs starting from a few minutes, even at higher-than-physiological Hsp70 concentrations. Thus, the Hsp70 chaperone system merely delays, yet surprisingly does not eliminate, the onset of aggregation. Further, CHAMPION70 predicts that Hsp70 most effectively retards the aggregation of slow-folding, thermodynamically stable clients. In contrast, thermodynamically unstable clients remain engaged with Hsp70 for prolonged periods even when aggregation propensity is low, thereby consuming chaperone capacity and reducing the extent of productive folding. This outcome suggests that condensate formation by proteins containing disordered regions may serve to mitigate unnecessary Hsp70 engagement. In all, our results provide a quantitative framework for understanding how client-specific kinetic and thermodynamic properties shape chaperone activity and show that the Hsp70 chaperone system does not altogether prevent aggregation: it merely retards it. 细胞必须达到并维持正确的蛋白质折叠，避免聚集：这是所有生命领域中普遍存在的挑战。分子伴侣（molecular chaperones）在此过程中起核心作用，其作用机制受客户蛋白自由能景观（free-energy landscapes）的塑造。然而，伴侣对客户特异性动力学和热力学特性的影响仍鲜有表征。在此，我们开发了CHAMPION70计算模型，在客户蛋白折叠和聚集存在的情况下，对大肠杆菌（E. Coli）Hsp70伴侣系统进行动力学模拟。实验确定的折叠/去折叠/聚集速率常数被纳入考虑。对于弱聚集倾向的客户，CHAMPION70预测Hsp70仅在接近人类平均寿命（79年）的时间尺度上防止聚集。然而，对于强聚集倾向的客户，聚集从几分钟开始就不可避免，即使在高于生理浓度的Hsp70条件下也是如此。因此，Hsp70伴侣系统仅延迟聚集的发生，但令人惊讶的是，并未消除聚集。此外，CHAMPION70预测Hsp70最有效地延缓慢折叠、热力学稳定客户的聚集。相反，热力学不稳定的客户即使在聚集倾向低的情况下，也会长时间与Hsp70结合，从而消耗伴侣容量并减少有效折叠的程度。这一结果表明，含有无序区域蛋白质的凝聚体形成可能有助于减少不必要的Hsp70结合。总之，我们的结果提供了一个定量框架，用于理解客户特异性动力学和热力学特性如何塑造伴侣活性，并表明Hsp70伴侣系统并未完全阻止聚集：它仅延缓聚集。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43059876",
+      "title": "Unsupervised Deep Learning for Cryo-EM/ET Particle Classification.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43059876/index.html",
+      "meta": [
+        "Uddin, Mostofa Rafid; Min, Seonghui; Wu, Qifeng; Zhan, Xueying; Chen, Muyuan; Xu, Min",
+        "bioRxiv : the preprint server for biology",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文提出无监督深度学习框架，通过自编码器多阶段管线联合优化粒子的姿态与结构，实现冷冻电镜/断层扫描粒子图像的分类与蛋白结构发现，直接服务于蛋白质结构解析。",
+      "abstract": "Cryogenic electron microscopy (cryo-EM) is widely used to determine protein structures from purified samples. With cryogenic electron tomography (cryo-ET), it is possible to image thin sections of cells and directly visualize diverse proteins in their native environment. However, separating the massive mixture of different types of proteins inside cells remains challenging, especially without human intervention. In this work, we present an unsupervised deep learning framework for classifying cryo-EM/ET particle images that jointly optimizes for pose and structure through an autoencoder-based multi-stage pipeline. On single-particle cryo-EM datasets, our framework can capture the continuous variation in particle views and separate images of real particles from contamination. Using in silico mixtures of multiple types of proteins, we demonstrated our method's capability of separating the protein classes without supervision. Finally in a real cryo-ET dataset of algal chloroplast, our deep learning model successfully detected the four main protein complexes of photosynthesis on native thylakoid membranes. Taken together, these results demonstrate that our framework offers a scalable, annotation-free solution for robust structural discovery across diverse cryo-EM and cryo-ET applications. 冷冻电子显微镜（cryo-EM）广泛用于从纯化样本中确定蛋白质结构。借助冷冻电子断层扫描（cryo-ET），可以对细胞薄切片进行成像，并直接观察其天然环境中的多种蛋白质。然而，分离细胞内大量不同类型的蛋白质混合物仍然具有挑战性，尤其是在没有人工干预的情况下。在本工作中，我们提出了一种无监督深度学习框架，用于对cryo-EM/ET粒子图像进行分类，该框架通过基于自编码器的多阶段流程联合优化姿态和结构。在单粒子cryo-EM数据集上，我们的框架能够捕捉粒子视图的连续变化，并将真实粒子图像与污染物分离。利用多种蛋白质类型的计算机模拟混合物，我们证明了该方法无需监督即可分离蛋白质类别。最后，在藻类叶绿体的真实cryo-ET数据集中，我们的深度学习模型成功检测到天然类囊体膜上光合作用的四种主要蛋白质复合物。综合这些结果，我们的框架为多种cryo-EM和cryo-ET应用提供了一种可扩展、无需注释的稳健结构发现解决方案。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43060092",
+      "title": "Inter-domain flexibility in F-Box proteins revealed by integrative modeling.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43060092/index.html",
+      "meta": [
+        "Shor, Ben; Jiao, Fenglong; Shi, Huigang; Mao, Haibin; Yu, Clinton; Braitbard, Merav; Huang, Lan; Zheng, Ning; Schneidman-Duhovny, Dina",
+        "bioRxiv : the preprint server for biology",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文通过整合冷冻电镜、交联质谱和深度学习构象预测，揭示F-box蛋白的域间柔性及其在SCF复合物中的构象景观，属于蛋白质构象采样与结构计算建模研究，与本课题高度相关。",
+      "abstract": "F-box proteins, the substrate-recognition modules of the SCF (Skp1-Cul1-F-box) ubiquitin ligase complex, play a central role in targeted protein degradation by enabling the selective recruitment of diverse substrates. F-box proteins share a common architecture with a conserved anchor domain linked to the substrate-binding domain. Despite extensive structural characterization of F-box proteins, their potential conformational dynamics remain poorly understood. Here, we employ an integrative modeling approach combining cryo-EM structures, cross-linking mass spectrometry (XL-MS), and deep learning-based conformational ensemble prediction to profile the accessible conformations of F-box proteins. Our analyses reveal a significant inter-domain flexibility in FBXL2 and FBXL17 that enables sampling of a broad range of conformations within assembled SCF and CSN-SCF complexes. By contrast, other F-box proteins, including FBXL1 and FBXO22, exhibit intrinsic flexibility but are restricted to a considerably narrower conformational landscape. Together, our work highlights inter-domain plasticity as a tunable architectural feature of F-box proteins, which may shape their functional versatility within SCF complexes. F-box蛋白作为SCF（Skp1-Cul1-F-box）泛素连接酶复合物的底物识别模块，通过选择性招募多种底物，在靶向蛋白降解中发挥核心作用。F-box蛋白共享一种通用架构，包含一个保守的锚定结构域，连接至底物结合结构域。尽管F-box蛋白已得到广泛的结构表征，其潜在的构象动态仍知之甚少。在此，我们采用一种整合建模方法，结合冷冻电镜（cryo-EM）结构、交联质谱（XL-MS）和基于深度学习的构象集合预测，来描绘F-box蛋白的可及构象。我们的分析揭示了FBXL2和FBXL17中显著的域间灵活性，使其能够在组装的SCF和CSN-SCF复合物内采样广泛的构象范围。相比之下，其他F-box蛋白，包括FBXL1和FBXO22，表现出内在灵活性，但被限制在相当狭窄的构象景观中。综合来看，我们的工作强调了域间可塑性作为F-box蛋白的一种可调架构特征，这可能塑造其在SCF复合物中的功能多样性。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43060319",
+      "title": "DEEPNET-LLM: Highly accurate structure prediction of unknown metabolites from mass spectra via their molecular neighborhoods.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43060319/index.html",
+      "meta": [
+        "Melnik, Alexey V; Semenov, Alexander; Roberts, Andrew; Moradi, Dana; Coler, Elizabeth A; Goldstein, Jennifer; Ojha, Bibhusha; Swift, Nathan J; Demirovic, Suada; Peczuh, Mark; Horvath, Thomas D; Engevik, Melinda A; Boginski, Vladimir; Aksenov, Alexander A",
+        "bioRxiv : the preprint server for biology",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文用LLM从质谱预测代谢物结构，对象为小分子代谢物而非蛋白质，且不涉及蛋白质结构计算，仅方法框架可部分借鉴，故判低分。",
+      "abstract": "Most molecular features detected by untargeted mass spectrometry-based metabolomics remain unannotated. This so-called \"dark matter\" currently comprises more than 90% and likely holds uncharacterized bioactive chemistry. Structure prediction from fragmentation spectra remains an outstanding challenge, because a spectrum does not uniquely determine a structure and the space of candidate structures is mostly unbounded; correspondingly, existing methods rarely return the correct de novo structure as their top prediction. Here we describe De novo Ego network-Enabled Propagation and Neighborhood Extrapolation of Topology using Large Language Models (DEEPNET-LLM) reasoning approach, which uses Molecular Community Networking (MCN) to restrict the search of a query spectrum to its local neighborhood within the global metabolome, and applies AI reasoning to propagate structural information from neighbors to the query. For a collection of 900 authentic standards (2,249 spectra) that have never been publicly released to exclude possibility of data leakage, DEEPNET-LLM returned the correct structure as its top prediction for 84.7% of spectra. Accuracy was independent of precursor mass across a range over which the number of candidate structures grows by 30 orders of magnitude, and was comparable across ion polarity, adducts and in-source fragmentation. On a random subset of the public MassSpecGym benchmark, DEEPNET-LLM reached 85.9% top-1 accuracy excluding stereochemistry. We showcase the use of DEEPNET-LLM with an example of a discovery of tryptamine amidate of a bile acid in mouse gut, confirmed against a synthetic standard. The DEEPNET-LLM approach is orthogonal to existing in silico methods and can be combined with them. ONE-SENTENCE SUMMARY: Restricting the search to the molecular neighborhoods of the global metabolome enables accurate structure prediction for unknown metabolites from their mass spectra. 基于非靶向质谱的代谢组学所检测到的大多数分子特征仍未得到注释。这种所谓的“暗物质”目前占比超过90%，很可能蕴含着未被表征的生物活性化学物质。从碎片谱图中预测结构仍是一个突出的挑战，因为谱图并不能唯一确定结构，且候选结构空间大多是无界的；相应地，现有方法很少能将正确的从头结构作为其首要预测结果。在此，我们描述了一种名为“基于大语言模型的从头Ego网络传播与拓扑邻域外推”（DEEPNET-LLM）的推理方法，该方法利用分子社区网络（MCN）将查询谱图的搜索限制在全局代谢组内的局部邻域中，并应用AI推理从邻域向查询传播结构信息。对于一组从未公开发布以排除数据泄露可能性的900个真实标准品（2,249个谱图），DEEPNET-LLM在84.7%的谱图中将正确结构作为其首要预测结果。在候选结构数量增长30个数量级的范围内，准确性与前体质量无关，并且在离子极性、加合物和源内碎裂方面表现相当。在公共MassSpecGym基准的随机子集上，DEEPNET-LLM达到了85.9%的top-1准确性（排除立体化学）。我们通过一个示例展示了DEEPNET-LLM的应用，即在小鼠肠道中发现了一种胆汁酸的色胺酰胺，并通过合成标准品进行了确认。DEEPNET-LLM方法与现有的计算机模拟方法正交，并可与之结合使用。一句话总结：将搜索限制在全局代谢组的分子邻域内，能够从质谱图中实现对未知代谢物的准确结构预测。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43060441",
+      "title": "Can the Human Plastisphere Account for the Rise of Type 1 Diabetes: A Computational Molecular Mimicry Study.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43060441/index.html",
+      "meta": [
+        "Facelli, Julio C; Jones, McKay; Mistry, Sejal; Gouripeddi, Ram",
+        "bioRxiv : the preprint server for biology",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该研究利用AI蛋白质结构预测与结合分析，探讨塑料碎片通过分子模拟诱发1型糖尿病的机制，虽以疾病为对象，但核心方法涉及蛋白质结构计算，可借鉴其结构预测与结合分析流程。",
+      "abstract": "An increased incidence of childhood type 1 diabetes mellitus (T1DM) has been widely documented, but its pathophysiological origins are poorly understood. The post-World War II expansion of the plastics industry in the United States and elsewhere coincides with a marked increase in T1DM incidence; however, no pathophysiological mechanism has been proposed that could justify such a temporal correlation. Here, we leverage recent advances in artificial intelligence and protein structure prediction and binding to show that molecular mimicry is a plausible pathophysiological mechanism for plastic fragments to induce onset of T1DM for individuals with certain HLA haplotypes. 儿童1型糖尿病（T1DM）发病率的增加已被广泛记录，但其病理生理起源尚不明确。二战后美国及其他地区塑料工业的扩张与T1DM发病率的显著上升在时间上吻合；然而，尚未有病理生理机制被提出以解释这种时间相关性。在此，我们利用人工智能和蛋白质结构预测及结合方面的最新进展，表明分子模拟（molecular mimicry）是塑料碎片对具有特定HLA单倍型个体诱发T1DM发病的一种合理病理生理机制。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43060824",
+      "title": "Efficient and Accurate Zero Shot Generation of Symmetric Protein Complexes.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43060824/index.html",
+      "meta": [
+        "Gao, Rory; Chen, Yuanzhou; Rajkumar, Prajit; Wang, Wei",
+        "ArXiv",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文提出ZeUS框架，将任意预训练SE(3)-等变生成模型零样本转化为对称蛋白复合物生成器，无需重训练即可高效生成大规模对称结构，核心贡献在蛋白质结构生成与设计，方法创新性强。",
+      "abstract": "Symmetric organization is a fundamental principle of biomolecular complex assembly. The same principle underlies engineered applications, from vaccine platforms to nanomaterials, making symmetric de novo generation a core capability for computational protein design. We establish a theoretical foundation equating generation of an assembly with underlying symmetry group $G$ to generation within a quotient space over $G$. This directly allows $\\mathrmSE(3)$-equivariant models to generate symmetric structures with minimal distribution shift. With this insight we introduce ZeUS ($\\textbfZe$ro-shot $\\textbfU$nified $\\textbfS$ymmetrization), a framework that converts any pretrained $\\mathrmSE(3)$-equivariant backbone generative model into an efficient generator of symmetric assemblies with no retraining. ZeUS operates on a single $\\textitcanonical subunit$ and utilizes $\\textitphantom subunits$ to preserve internal model operations, reducing memory and runtime cost by $\\mathcalO(|G|)$ for finite groups $G$, compared to a full-complex forward pass. We implement ZeUS for IPA-based models (FrameDiff, FoldFlow) and axial-attention-based RFdiffusion, showing high generation efficiency with minimal degradation to generation quality. We then apply ZeUS to generate symmetric complexes of over $10,000$ residues with exact, untruncated attention, a scale previously intractable with any model. 对称组织是生物分子复合物组装的基本原则。同一原则也支撑着从疫苗平台到纳米材料的工程应用，使得对称性从头生成成为计算蛋白质设计的核心能力。我们建立了一个理论基础，将具有底层对称群 $G$ 的组装生成等同于在 $G$ 上的商空间内的生成。这直接使 $\\mathrmSE(3)$-等变模型能够以最小分布偏移生成对称结构。基于这一洞见，我们引入了ZeUS（$\\textbfZe$ro-shot $\\textbfU$nified $\\textbfS$ymmetrization），一个框架，可将任何预训练的$\\mathrmSE(3)$-等变骨架生成模型转换为高效的对称组装生成器，无需重新训练。ZeUS操作于单个$\\textit规范亚基$，并利用$\\textit幻影亚基$来保留内部模型操作，对于有限群 $G$，与全复合物前向传播相比，内存和运行时间成本降低$\\mathcalO(|G|)$。我们为基于IPA的模型（FrameDiff、FoldFlow）和基于轴向注意力的RFdiffusion实现了ZeUS，展示了高生成效率且对生成质量影响极小。随后，我们应用ZeUS生成超过$10,000$个残基的对称复合物，采用精确、未截断的注意力机制，这一规模此前任何模型都无法处理。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43061966",
+      "title": "AMY-SA-XGBoost: A Machine Learning Model to Predict Amylase Specific Activity.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43061966/index.html",
+      "meta": [
+        "Yang, Zhonghua; Qi, Weibo; Li, Chunxiao; Jiang, Ao; Huang, Ying; Xia, Jiaqi",
+        "ACS synthetic biology",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文用XGBoost基于序列预测淀粉酶比活性并实验验证突变体，虽涉及蛋白质序列-功能预测，但未聚焦结构计算建模，方法为传统机器学习，与蛋白质结构课题关联有限。",
+      "abstract": "Amylase is an important enzyme preparation, and its enzyme activity directly determines its catalytic efficiency in starch hydrolysis. However, current experimental methods for determining amylase specific activity are time-consuming and costly, and experimentally measured specific activity data are sparse and noisy, with limited experimental data currently available. We developed AMY-SA-XGBoost, a machine learning-based approach for predicting amylase specific activity. We systematically constructed a high-quality dataset comprising 178 samples suitable for studying amylase catalytic efficiency by collecting and screening amylase activity data from enzyme databases and literature. The XGBoost-based model exhibited strong predictive performance for amylase activity, with an R2 of 0.9378 and an RMSE of 0.4329. The AMY-SA-XGBoost can capture specific activity changes in mutated enzymes and identify amino acid residues with substantial impact on specific activity. In addition, we screened 14 amylase mutants with the highest predicted increases in specific activity and experimentally validated each mutant. Experimental results confirm that AMY-SA-XGBoost accurately predicts the specific activity of amylase mutants based on their amino acid sequences, successfully identifying variants with higher activity. Among the tested mutants, S359N demonstrated the most significant improvement, achieving a specific activity of 9573 +/- 21.30 U/mg. This work provides both theoretical foundation and practical insights for enhancing the catalytic efficiency of amylase in pharmaceutical and food industry applications. 淀粉酶是一种重要的酶制剂，其酶活性直接决定其在淀粉水解中的催化效率。然而，目前测定淀粉酶比活力的实验方法耗时且成本高昂，实验测得的比活力数据稀疏且噪声较大，现有实验数据有限。我们开发了AMY-SA-XGBoost，一种基于机器学习的方法，用于预测淀粉酶比活力。通过从酶数据库和文献中收集并筛选淀粉酶活性数据，我们系统构建了一个包含178个样本的高质量数据集，适用于研究淀粉酶催化效率。基于XGBoost的模型对淀粉酶活性表现出较强的预测性能，其R²为0.9378，RMSE为0.4329。AMY-SA-XGBoost能够捕捉突变酶中的比活力变化，并识别对比活力具有显著影响的氨基酸残基。此外，我们筛选出14个预测比活力增加最多的淀粉酶突变体，并对每个突变体进行了实验验证。实验结果证实，AMY-SA-XGBoost能够基于氨基酸序列准确预测淀粉酶突变体的比活力，成功识别出具有更高活性的变体。在测试的突变体中，S359N表现出最显著的提升，其比活力达到9573 ± 21.30 U/mg。这项工作为在制药和食品工业应用中提高淀粉酶催化效率提供了理论基础和实践见解。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43062557",
+      "title": "Augmenting the CATH database: a synthetic protein database for training biophysical-aware inverse folding models.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43062557/index.html",
+      "meta": [
+        "Soyturk Patat, Aysenur; Nalbantoglu, Ozkan Ufuk; Uncu, Ali Tevfik",
+        "Journal of computer-aided molecular design",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该研究通过多目标优化构建生物物理富集的合成蛋白数据集，在不改变模型架构的情况下提升逆折叠模型的稳定性和可溶性设计能力，属于蛋白质序列设计的数据驱动方法创新。",
+      "abstract": "The three-dimensional structure of proteins is a fundamental determinant of their functional roles; however, biophysical properties such as stability, flexibility, and solubility are also critical for the experimental applicability of designed proteins. The generation of protein sequences capable of folding into a desired three-dimensional structure is known as the protein inverse folding problem and represents one of the fundamental computational challenges in protein engineering because of the vast search space involved. Current deep learning-based inverse folding models effectively learn structure-sequence relationships; however, these models largely overlook biophysical properties such as solubility and stability. This is primarily because these models are predominantly trained on natural protein datasets, and although natural proteins are highly efficient in cellular processes, they may not necessarily represent suitable candidates for experimental applications. In this study, 21,668 protein sequences from the CATH 4.3 database that passed the quality-filtering criteria were subjected to multi-objective optimization for stability, solubility, and flexibility using the Heuristic Metropolis-Hastings Optimization (HMHO) approach, resulting in the construction of a biophysically enriched synthetic protein dataset. To evaluate the effect of the data-centric approach independently of model architecture, the PiFold architecture was kept unchanged, and the baseline model trained on natural CATH sequences (PiFold) was compared with the model retrained on the optimized training data (PiFoldOPT) using natural CATH test sequences that had not been modified by HMHO. In accordance with the primary objective of the study, an initial set of 200 proteins was selected from the natural CATH test set using proportional stratified sampling that preserved the protein length distribution, with the aim of evaluating the biophysical properties of model-generated sequences on a representative test subset. In paired analyses conducted on 155 common proteins successfully designed by both models, PiFoldOPT designs exhibited markedly lower instability index values and higher predicted solubility than PiFold designs ([Formula: see text] for both comparisons; effect sizes [Formula: see text] and [Formula: see text], respectively). Furthermore, the proportion of designs classified as stable increased from 65% for PiFold to 81% for PiFoldOPT. To evaluate these biophysical gains together with potential changes in inverse folding performance, sequence-level metrics were also compared on the natural test set. PiFoldOPT maintained sequence recovery performance close to that of the baseline model (0.4270 vs. 0.4286), while showing a limited but systematic reduction in prediction confidence (0.3779 vs. 0.3932). ESM-2-based zero-shot sequence scoring, performed to provide an evaluation independent of the biophysical prediction tools used during optimization, further showed that PiFoldOPT designs achieved more favorable protein language model scores for the majority of proteins. Finally, to evaluate whether the biophysical improvements compromised structural integrity, the initial 200-protein test subset selected using proportional stratified sampling that preserved the protein length distribution was used. Within this subset, 161 proteins for which ESMFold structure predictions were successfully obtained for the natural sequence, the PiFold design, and the PiFoldOPT design were included in the paired structural analysis. To minimize method-dependent comparison bias, all sequences across the three groups were evaluated using the same ESMFold structure prediction protocol. Using structures predicted from the natural sequences as references, PiFold and PiFoldOPT designs exhibited mean TM-scores of 0.784 and 0.792, RMSD values of 2.17 and 2.13 A, and pLDDT values of 66.34 and 66.37, respectively. In addition to paired statistical comparisons, equivalence and non-inferiority analyses supported that the biophysical gains achieved with PiFoldOPT were not associated with a meaningful loss of predicted three-dimensional structural integrity. Taken together, these results demonstrate that biophysically guided training data enable the design of more stable and soluble protein sequences without modifying the model architecture. These findings reveal that, in protein inverse folding, not only model architecture but also the biophysical composition of the training data is an important determinant of design behavior, and demonstrate that biophysically enriched datasets represent a complementary data-centric strategy for protein design. 蛋白质的三维结构是其功能角色的基本决定因素；然而，稳定性、灵活性和溶解度等生物物理特性对于设计蛋白质的实验适用性也至关重要。生成能够折叠成所需三维结构的蛋白质序列被称为蛋白质逆折叠问题，由于涉及巨大的搜索空间，这代表了蛋白质工程中基础性的计算挑战之一。当前基于深度学习的逆折叠模型有效学习了结构-序列关系；然而，这些模型在很大程度上忽视了溶解度和稳定性等生物物理特性。这主要是因为这些模型主要基于天然蛋白质数据集进行训练，尽管天然蛋白质在细胞过程中高度高效，但它们不一定代表适合实验应用的候选对象。在本研究中，来自CATH 4.3数据库的21,668条通过质量过滤标准的蛋白质序列，使用启发式Metropolis-Hastings优化（HMHO）方法对稳定性、溶解度和灵活性进行了多目标优化，从而构建了一个生物物理富集的合成蛋白质数据集。为了独立于模型架构评估以数据为中心的方法的效果，PiFold架构保持不变，并在未经HMHO修改的天然CATH测试序列上，将基于天然CATH序列训练的基线模型（PiFold）与在优化训练数据上重新训练的模型（PiFoldOPT）进行了比较。根据研究的主要目标，使用保持蛋白质长度分布的比例分层抽样，从天然CATH测试集中初步选择了200个蛋白质，旨在代表性测试子集上评估模型生成序列的生物物理特性。在对两个模型均成功设计的155个常见蛋白质进行的配对分析中，PiFoldOPT设计表现出显著较低的 instability index 值和较高的预测溶解度，相较于PiFold设计（两种比较的[公式]；效应量分别为[公式]和[公式]）。此外，被分类为稳定的设计比例从PiFold的65%增加到PiFoldOPT的81%。为了评估这些生物物理增益以及逆折叠性能的潜在变化，还在天然测试集上比较了序列水平指标。PiFoldOPT保持了接近基线模型的序列恢复性能（0.4270对0.4286），同时显示出有限但系统性的预测置信度降低（0.3779对0.3932）。基于ESM-2的零样本序列评分，旨在提供独立于优化过程中使用的生物物理预测工具的评估，进一步显示PiFoldOPT设计在大多数蛋白质上获得了更有利的蛋白质语言模型评分。最后，为了评估生物物理改进是否损害了结构完整性，使用了通过保持蛋白质长度分布的比例分层抽样选择的初始200个蛋白质测试子集。在该子集中，对天然序列、PiFold设计和PiFoldOPT设计均成功获得ESMFold结构预测的161个蛋白质被纳入配对结构分析。为了最小化方法依赖的比较偏差，三组中的所有序列均使用相同的ESMFold结构预测协议进行评估。以天然序列预测结构为参考，PiFold和PiFoldOPT设计分别表现出平均TM分数为0.784和0.792，RMSD值为2.17和2.13 Å，pLDDT值为66.34和66.37。除了配对统计比较外，等价性和非劣效性分析支持PiFoldOPT实现的生物物理增益并未伴随预测三维结构完整性的有意义损失。综合来看，这些结果表明，生物物理引导的训练数据能够在不修改模型架构的情况下设计出更稳定和更可溶的蛋白质序列。这些发现揭示了在蛋白质逆折叠中，不仅模型架构，而且训练数据的生物物理组成也是设计行为的重要决定因素，并证明生物物理富集数据集代表了一种互补的以数据为中心的蛋白质设计策略。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43063572",
+      "title": "Multiscale molecular dynamics reveals the structural basis of Hc-Pro-mediated bridge complex assembly in papaya ringspot virus transmission.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43063572/index.html",
+      "meta": [
+        "Senthil Nathan, Vaishnavi; Subramanian, Boopathi; Sundara Sharmila, D Jeya; Gromiha, M Michael",
+        "Journal of molecular graphics & modelling",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文通过结构预测、蛋白-蛋白对接、深度学习辅助对接和多尺度分子动力学模拟，解析了PRSV Hc-Pro介导的三元桥接复合体结构并筛选小分子干扰剂，属于蛋白质结构计算建模与AI/物理模拟结合的研究，与课题高度相关。",
+      "abstract": "Papaya Ringspot Virus (PRSV) is a major plant pathogen transmitted in a non-persistent manner by aphid vectors, where the viral helper component proteinase (Hc-Pro) functions as a molecular bridge linking the viral coat protein (CP) to aphid stylet cuticular receptor, stylin. Disrupting this interaction could be a potential strategy to interfere with virus transmission. However, the structural basis of the Hc-Pro-CP-stylin ternary complex and the feasibility of targeting this interface remain poorly understood. In this study, we employed an integrated computational framework to investigate the molecular mechanism underlying PRSV transmission and to identify small molecules capable of perturbing this virus-vector interaction. The 3D structures of the viral and vector proteins were predicted using structure prediction methods and assembled through protein-protein docking to construct a ternary bridge complex. To identify potential modulators of the interaction, a focused library of squalene analogues was screened against the Hc-Pro interface using deep-learning-assisted docking. The top-ranked compound, CID 20980857, was further evaluated through multiscale molecular dynamics simulations. Comparative trajectory analyses revealed that ligand binding perturbs key interfacial interactions between Hc-Pro and stylin, including disruption of salt bridges and hydrophobic contacts that maintain the bridge assembly. Free-energy landscape analysis and MM-PBSA calculations indicate that ligand association stabilizes an alternative conformational ensemble of Hc-Pro that weakens the transmission-relevant interface. Collectively, these findings provide mechanistic insight into the molecular architecture governing PRSV transmission and suggest that targeting the Hc-Pro-stylin interface may represent a feasible strategy for disrupting virus-vector interactions and limiting PRSV spread. 番木瓜环斑病毒（Papaya Ringspot Virus, PRSV）是一种主要植物病原体，通过蚜虫媒介以非持久性方式传播，其中病毒辅助成分蛋白酶（helper component proteinase, Hc-Pro）作为分子桥梁，将病毒外壳蛋白（coat protein, CP）连接至蚜虫口针表皮受体stylin。破坏这一相互作用可能成为干扰病毒传播的潜在策略。然而，Hc-Pro-CP-stylin三元复合物的结构基础以及靶向该界面的可行性仍知之甚少。在本研究中，我们采用集成计算框架来探究PRSV传播的分子机制，并识别能够扰动这种病毒-载体相互作用的小分子。利用结构预测方法预测病毒和载体蛋白的三维结构，并通过蛋白质-蛋白质对接组装成三元桥梁复合物。为识别相互作用的潜在调节剂，我们使用深度学习辅助对接，针对Hc-Pro界面筛选了一个角鲨烯类似物的聚焦文库。排名最高的化合物CID 20980857进一步通过多尺度分子动力学模拟进行评估。比较轨迹分析显示，配体结合扰动了Hc-Pro与stylin之间的关键界面相互作用，包括破坏维持桥梁组装的盐桥和疏水接触。自由能景观分析和MM-PBSA计算表明，配体结合稳定了Hc-Pro的替代构象集合，从而削弱了与传播相关的界面。综合来看，这些发现为调控PRSV传播的分子架构提供了机制性见解，并提示靶向Hc-Pro-stylin界面可能代表一种破坏病毒-载体相互作用并限制PRSV传播的可行策略。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43064199",
+      "title": "Structural and mechanistic basis of phenylcoumaran formaldehyde lyase catalysis via a quinone methide intermediate.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43064199/index.html",
+      "meta": [
+        "Metz, Fletcher; Bingman, Craig A; Liew, Fong Ning; Lu, Fachuang; Vilbert, Avery C; Vartanova, Galina; Noguera, Daniel R; Fox, Brian G; Donohue, Timothy J",
+        "The Journal of biological chemistry",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该研究通过晶体结构和GROMACS分子动力学模拟解析了苯基香豆满甲醛裂解酶的催化机制，虽以酶催化机制为核心且涉及蛋白结构计算，但方法创新性有限，属于结构生物学与MD模拟的工程化应用。",
+      "abstract": "Phenylcoumaran formaldehyde lyase (PcfL) is a member of the nuclear transport factor 2 (NTF2)-like protein superfamily. In Novosphingobium aromaticivorans DSM12444, it catalyzes the conversion of a phenylcoumaran to a stilbene and formaldehyde, which represents a new route for bacterial catabolism of aromatics joined by a beta-5 linkage, the second most abundant interunit linkage in lignin. In this study, we determined the structure of PcfL with and without a bound aromatic ligand and used GROMACS molecular dynamics simulations to model the interactions supporting PcfL activity with both stereoisomers of its preferred substrate, dehydrodiconiferyl carboxylic acid (DC-C). Amino acid substitution PcfL variants were constructed and tested with DC-C while wild-type PcfL was tested with a panel of aromatic dimers related to DC-C, providing insight into enzyme and substrate features contributing to activity. From these data, we propose a mechanism for PcfL-mediated conversion of its kinetically preferred substrate (alphaR, betaS)-DC-C in which residues Y37 and Y149 form a clamp that preferentially binds the phenolate state of DC-C, allowing catalysis to proceed via a quinone methide intermediate. E145, Y167, and a transient solvent molecule provide positive charge to activate the furan ring of (alphaR, betaS)-DC-C. After the furan ring opens, we propose the gamma-hydroxyl group of the intermediate shifts toward H99 NE2, which acts as base, resulting in release of formaldehyde and rearomatization to form a stilbene. Phylogenetic analysis of putative homologs of PcfL predicts the existence of a subfamily of diaryl formaldehyde lyases within the NTF2-like protein superfamily. 苯基香豆满甲醛裂解酶（PcfL）是核转运因子2（NTF2）样蛋白超家族的成员。在芳香杆菌属（Novosphingobium aromaticivorans）DSM12444中，它催化苯基香豆满转化为二苯乙烯和甲醛，这代表了细菌通过β-5键（木质素中第二丰富的单元间连接）分解芳香族化合物的新途径。在本研究中，我们确定了PcfL在有无结合芳香配体情况下的结构，并使用GROMACS分子动力学模拟来模拟支持PcfL对其首选底物脱氢二松柏醇羧酸（DC-C）两种立体异构体活性的相互作用。我们构建了氨基酸替换的PcfL变体，并用DC-C进行测试，同时用与DC-C相关的芳香二聚体面板测试野生型PcfL，从而深入了解酶和底物特征对活性的贡献。基于这些数据，我们提出了PcfL介导其动力学首选底物（αR，βS）-DC-C转化的机制，其中残基Y37和Y149形成夹钳，优先结合DC-C的酚盐状态，允许通过醌甲基化物中间体进行催化。E145、Y167和一个瞬时溶剂分子提供正电荷以激活（αR，βS）-DC-C的呋喃环。呋喃环打开后，我们提出中间体的γ-羟基基团向H99 NE2移动，后者作为碱，导致甲醛释放和再芳构化形成二苯乙烯。对PcfL推定同源物的系统发育分析预测，在NTF2样蛋白超家族内存在一个二芳基甲醛裂解酶亚家族。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43064227",
+      "title": "A comparative study of quantum-inspired Gaussian Boson Sampling, dynamic programming, and machine learning methods for RNA folding prediction.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43064227/index.html",
+      "meta": [
+        "Raghuraman, Sarvesh; Philip, Noah; Patwardhan, Aditya; La Cour, Brian R; Sodagari, Shabnam",
+        "Bio Systems",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该文比较量子启发高斯玻色采样、动态规划和机器学习方法预测RNA二级结构，虽对象为RNA而非蛋白质，但其结构预测算法框架可迁移至蛋白质结构计算，具有借鉴价值。",
+      "abstract": "We investigate the feasibility of quantum-inspired methods for the prediction of RNA secondary structure. We further provide a comprehensive comparison and review of three major paradigms for RNA folding prediction, i.e., classical, deep learning-based, and quantum-inspired algorithms. Our results indicate that the quantum-inspired Gaussian boson sampling (GBS) approach achieves competitive structural predictions without any training requirement, exhibiting stable scaling behavior in both matched base pairs and energetic objective value as sequence length increases. While deep learning-based methods generally attain higher absolute pairing accuracy, the GBS-based formulation offers a transparent, interpretable, and data-independent alternative that effectively captures dominant folding patterns. Moreover, its simplicity and modular graph-based representation make it particularly well suited for consensus and ensemble prediction frameworks, where it can complement black-box learning models. These findings demonstrate that quantum-inspired techniques provide a promising and scalable trade-off between simplicity, interpretability, and predictive performance for RNA secondary structure prediction, particularly when used within ensemble or consensus frameworks. 我们探讨了量子启发方法在RNA二级结构预测中的可行性。我们进一步对RNA折叠预测的三大主要范式，即经典算法、基于深度学习的方法和量子启发算法，进行了全面比较与综述。我们的结果表明，量子启发的高斯玻色采样（GBS）方法在无需任何训练要求的情况下，实现了具有竞争力的结构预测，并在序列长度增加时，在匹配碱基对和能量目标值方面表现出稳定的缩放行为。尽管基于深度学习的方法通常能达到更高的绝对配对准确性，但基于GBS的公式提供了一种透明、可解释且不依赖数据的替代方案，能有效捕捉主导折叠模式。此外，其简洁性和模块化图表示使其特别适用于共识和集成预测框架，在这些框架中，它可以补充黑箱学习模型。这些发现表明，量子启发技术在RNA二级结构预测中，在简洁性、可解释性和预测性能之间提供了一种有前景且可扩展的权衡，尤其是在集成或共识框架中使用时。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "pubmed:43064277",
+      "title": "Small Molecule-Protein Target Validation Strategies From Biophysical Binding Analysis to AI-Assisted Mechanistic Discovery.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43064277/index.html",
+      "meta": [
+        "Zhang, Yongqiang; Chen, Xiaoyue; Hao, Xiaojiang; Ye, Jian",
+        "European journal of pharmacology",
+        "2026-11-20"
+      ],
+      "tags": [],
+      "summary": "该综述整合生物物理结合分析、化学蛋白质组学与AI辅助结构预测/虚拟筛选等策略，用于小分子-蛋白靶标验证，虽以药物靶标为核心而非蛋白质结构计算本身，但涵盖结构表征与AI方法，对蛋白结构计算课题有参考价值。",
+      "abstract": "The rapid development of phenotypic screening, omics technologies, and artificial intelligence (AI)-driven drug discovery has accelerated the identification of bioactive small molecules and potential therapeutic targets. However, establishing reliable relationships between small molecules and their functional protein targets remains a major challenge in modern drug discovery. Precise characterization of small molecule-protein interactions is essential for elucidating mechanisms of action, optimizing lead compounds, improving target selectivity, and minimizing off-target effects. Nevertheless, phenotypic responses or individual binding assays alone are often insufficient to confirm bona fide pharmacological targets and define their functional consequences. This review summarizes current strategies for small molecule-protein target validation, including quantitative biophysical binding analysis, cellular target engagement assessment, stability- and affinity-based target identification, chemical proteomics, and structural characterization of ligand binding sites and key residues. We discuss how complementary approaches, such as surface plasmon resonance, biolayer interferometry, isothermal titration calorimetry, microscale thermophoresis, nuclear magnetic resonance, cellular thermal shift assay, and proteome-based technologies, provide distinct layers of evidence for defining molecular recognition, intracellular target engagement, and functional regulation. In addition, emerging applications of AI-assisted approaches in protein structure prediction, binding pocket identification, virtual screening, affinity prediction, and rational compound optimization are highlighted. We propose that reliable mechanism of action elucidation requires an integrated evidence framework combining computational prediction, biochemical validation, cellular evaluation, structural analysis, mutational studies, and functional confirmation. Such multidisciplinary strategies will strengthen target validation, reduce mechanistic uncertainty, facilitate rational drug optimization, and accelerate the development of safer and more effective therapeutics. 表型筛选、组学技术以及人工智能（AI）驱动的药物研发的快速发展，加速了生物活性小分子和潜在治疗靶点的识别。然而，建立小分子与其功能性蛋白靶点之间的可靠关系仍是现代药物研发中的重大挑战。小分子-蛋白质相互作用的精确表征对于阐明作用机制、优化先导化合物、提高靶点选择性以及减少脱靶效应至关重要。尽管如此，仅凭表型反应或单一结合实验往往不足以确认真实的药理学靶点并定义其功能后果。本综述总结了当前小分子-蛋白质靶点验证的策略，包括定量生物物理结合分析、细胞靶点参与评估、基于稳定性和亲和力的靶点鉴定、化学蛋白质组学，以及配体结合位点和关键残基的结构表征。我们讨论了互补方法，如表面等离子体共振、生物层干涉法、等温滴定量热法、微量热泳动、核磁共振、细胞热位移分析以及基于蛋白质组的技术，如何为定义分子识别、细胞内靶点参与和功能调控提供不同层次的证据。此外，还重点介绍了AI辅助方法在蛋白质结构预测、结合口袋识别、虚拟筛选、亲和力预测和合理化合物优化中的新兴应用。我们提出，可靠的作用机制阐明需要结合计算预测、生化验证、细胞评估、结构分析、突变研究和功能确认的综合证据框架。这类多学科策略将加强靶点验证，减少机制不确定性，促进合理的药物优化，并加速更安全、更有效治疗药物的开发。",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "arxiv:2611.26077v1",
+      "title": "Same Judgement, Different Scores: Numerical Scoring Topology in LLM-as-a-Judge Evaluation",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/arxiv/2611.26077v1/index.html",
+      "meta": [
+        "Doyun Kim; Chanwoo Kim; Jiwoo Kum; Minsoo Song; Chanjun Park",
+        "arXiv",
+        "2026-11-19"
+      ],
+      "tags": [],
+      "summary": "该文研究LLM作为评估者时数值评分拓扑对评分可靠性的影响，与蛋白质结构计算建模完全无关。",
+      "abstract": "LLMs are increasingly used as automated evaluators to reduce the cost and time required for human annotation. However, the role of scoring-scheme design in the reliability of LLM-as-a-Judge evaluation remains underexplored. To address this problem, we introduce numerical scoring topology, which characterizes the structural design of a scoring scheme in terms of its scale width, granularity, offset, symmetry, and boundary placement. Building on this definition, we conduct the first systematic study of how numerical scoring topology influences zero-shot LLM-as-a-Judge evaluation across diverse benchmarks and judge models. Our results show that numerical scoring topology systematically affects judge scores, calibration, and robustness, particularly in judgment-intensive evaluations. Shifted and narrow ranges tend to induce some of the largest score deviations across many settings. We further find that stronger and larger judge models generally achieve higher discriminative validity and greater robustness to scoring-topology changes. These findings suggest that numerical scoring topology should be treated as an integral component of LLM-as-a-Judge evaluation and highlight the need for more principled and standardized scoring protocols. 大语言模型（LLMs）正日益被用作自动化评估器，以降低人工标注所需的时间和成本。然而，评分方案设计在LLM-as-a-Judge评估可靠性中的作用仍未得到充分探索。为解决这一问题，我们引入了数值评分拓扑（numerical scoring topology），该概念从量表宽度、粒度、偏移、对称性和边界位置等方面刻画评分方案的结构设计。基于这一定义，我们开展了首次系统性研究，探讨数值评分拓扑如何影响跨多样基准和评判模型的零样本LLM-as-a-Judge评估。我们的结果表明，数值评分拓扑系统性地影响评判分数、校准性和鲁棒性，尤其在评判密集型评估中表现显著。偏移和狭窄的范围往往在许多设置下引发最大的分数偏差。我们进一步发现，更强和更大的评判模型通常实现更高的判别有效性和对评分拓扑变化的更大鲁棒性。这些发现表明，数值评分拓扑应被视为LLM-as-a-Judge评估的组成部分，并强调了对更原则性和标准化评分协议的需求。",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "biorxiv:10.64898/2026.11.18.767551",
+      "title": "Prediction and Dissection of Nitrogenase Activity Based on Protein Sequences using Dual Descriptor",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.18.767551/index.html",
+      "meta": [
+        "Zhao Y; Wu G; Wu L; Hu X; Guo F; Ma B",
+        "bioRxiv",
+        "2026-11-19"
+      ],
+      "tags": [],
+      "summary": "该文基于序列预测固氮酶活性，虽涉及蛋白序列和结构映射，但核心是序列-活性回归而非蛋白质结构计算建模，方法为序列描述符而非AI/物理模拟，故属边缘相关。",
+      "abstract": "Nitrogenase reduces N2 to ammonia at ambient temperature and pressure, but its activity differs markedly among natural sequences, and conventional wet-laboratory screening suffers from low throughput and long turnaround times. Existing computational methods have partially alleviated this bottleneck, yet most of them rely on protein embeddings obtained from protein language models together with features such as gene expression, and their interpretability analyses mostly stop at the level of feature contribution. Here we present CarmnaDD, a purely sequence-driven framework built on the dual descriptor (DD): two learnable components, the composition weight map (CWM) and the position weight function (PWF), jointly generate a position-resolved description N(k), so that activity can be predicted without any prior knowledge beyond the sequence. On the same dataset used by Carmna, CarmnaDD attains R2 = 0.60 for regression and AUC = 0.94 and F1 = 0.86 for classification, better than our previous Carmna, which integrates multiple features. Interpretability analysis shows that the amplitude of the periodic terms of the PWF decreases as the rank increases, indicating that the positional encoding strategy adapts to the rank; the high-weight 3-mer fragments in the CWM are significantly enriched in polar uncharged residues, which corroborates the SHAP-based conclusion of Carmna; sliding-window scanning identifies fragments significantly associated with activity (FDR < 0.05), and the strongest window displays a D-X-E pattern with conserved flanks and a polymorphic center, sequences carrying R at the central position showing the highest activity; conservation is significantly negatively correlated (ρ = −0.30) with description intensity. Mapping the key windows onto the protein structure shows that four highly correlated windows converge on the nucleotide-binding interface and the conformational-transmission/protein-docking interface of NifH. These results provide a purely sequence-based framework for nitrogenase activity prediction that balances performance and interpretability. 氮固氮酶（nitrogenase）在常温常压下将N2还原为氨，但其活性在不同天然序列间差异显著，而传统湿实验室筛选存在通量低、周期长的问题。现有计算方法部分缓解了这一瓶颈，但大多数依赖从蛋白质语言模型获得的蛋白质嵌入（protein embeddings）以及基因表达等特征，其可解释性分析大多止步于特征贡献层面。在此，我们提出CarmnaDD，一个纯粹基于序列的框架，构建于双描述符（dual descriptor, DD）之上：两个可学习组件，即组成权重图（composition weight map, CWM）和位置权重函数（position weight function, PWF），共同生成位置分辨描述N(k)，从而无需序列以外的任何先验知识即可预测活性。在与Carmna相同的数据集上，CarmnaDD在回归任务中达到R² = 0.60，在分类任务中达到AUC = 0.94和F1 = 0.86，优于我们先前整合多种特征的Carmna。可解释性分析表明，PWF周期项的振幅随秩增加而减小，指示位置编码策略适应秩；CWM中高权重3-mer片段显著富集极性不带电残基，这印证了Carmna基于SHAP的结论；滑动窗口扫描识别出与活性显著相关的片段（FDR < 0.05），最强窗口呈现D-X-E模式，具有保守侧翼和多态中心，中心位置携带R的序列显示最高活性；保守性与描述强度显著负相关（ρ = −0.30）。将关键窗口映射到蛋白质结构上显示，四个高度相关窗口汇聚于NifH的核苷酸结合界面和构象传递/蛋白质对接界面。这些结果提供了一个纯粹基于序列的氮固氮酶活性预测框架，兼顾性能与可解释性。",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "pubmed:43052745",
+      "title": "CMAdb: a structurally annotated database of chaperone-mediated autophagy substrates.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43052745/index.html",
+      "meta": [
+        "Sahu, Devid; Kaur, Joytika; Puthin, Nihar; Kumari, Sweta; Somani, Archit; Malhotra, Nidhi",
+        "BMC bioinformatics",
+        "2026-11-19"
+      ],
+      "tags": [],
+      "summary": "该文构建了分子伴侣介导自噬底物的结构注释数据库，利用AlphaFold预测和实验结构分析KFERQ基序的溶剂可及性与二级结构偏好，虽非直接开发新算法，但将结构预测与蛋白功能注释结合，对蛋白质结构计算应用有参考价值。",
+      "abstract": "Chaperone-Mediated Autophagy (CMA) is a highly selective pathway of protein degradation implicated in multiple diseases. The precise role of the pathway under pathological conditions is speculated to be largely governed by the nature of the substrate undergoing degradation. Although numerous proteins containing KFERQ-like motifs have been identified as CMA substrates, the information remains scattered across the literature. Importantly, the structural determinants governing CMA substrate recognition are poorly understood, particularly, in proteins with multiple potential targeting motifs, whose functionality may depend on motif exposure, solvent accessibility, and secondary structure preferences. In this work, we developed the Chaperone-Mediated Autophagy substrate database (CMAdb), the first dedicated CMA substrate database integrating 103 curated UniProt entries corresponding to experimentally validated CMA substrates, 463 annotated CMA-targeting motifs, structural annotations of 158 canonical motif instances, full-length protein structural information, and ortholog-based sequence and structural comparisons. These assessments incorporate both experimentally resolved and AlphaFold (AF)-predicted structures. Where experimentally resolved structures of the same protein are available, they are used to assess agreement with the corresponding AF model. For homologous proteins, sequence- and structure-based comparisons are provided to facilitate structural interpretation. In total, the database provides approximately 8000 superimposed structures together with annotations of structural features and CMA-targeting motifs. Analysis of the curated canonical CMA substrate dataset showed that approximately 72% of the identified CMA-targeting motifs are located within alpha-helical regions. ~81% of the motifs are observed to be solvent-exposed overall, while the central residue exhibits the highest proportion of buried conformations. Additionally, we provide an interactive web server that allows users to query any protein and seamlessly retrieve all integrated information, including CMA-targeting motif predictions, solvent accessibility analysis, sequence and structural alignments, and structural comparisons of AlphaFold-predicted models with experimentally resolved and homologous protein structures. The CMAdb developed in this study is freely accessible via the webserver at https://cma-substrates.co.in . In this study, we leveraged the tool to identify context-dependent motifs in CMA substrates through the integration of sequence and structural annotations, literature-curated evidence of context-dependent conformational transitions, and with template-based structural comparisons. 分子伴侣介导的自噬（Chaperone-Mediated Autophagy, CMA）是一种高度选择性的蛋白质降解途径，与多种疾病相关。该途径在病理条件下的精确作用被认为主要受降解底物性质的影响。尽管许多含有KFERQ样基序的蛋白质已被鉴定为CMA底物，但这些信息仍分散在文献中。重要的是，调控CMA底物识别的结构决定因素尚不明确，尤其是在具有多个潜在靶向基序的蛋白质中，其功能可能取决于基序暴露程度、溶剂可及性和二级结构偏好。在本研究中，我们开发了分子伴侣介导的自噬底物数据库（CMAdb），这是首个专门的CMA底物数据库，整合了103个经实验验证的CMA底物对应的精选UniProt条目、463个注释的CMA靶向基序、158个典型基序实例的结构注释、全长蛋白质结构信息，以及基于直系同源物的序列和结构比较。这些评估结合了实验解析结构和AlphaFold（AF）预测结构。当同一蛋白质的实验解析结构可用时，用于评估与相应AF模型的一致性。对于同源蛋白质，提供基于序列和结构的比较以促进结构解释。总体而言，该数据库提供约8000个叠加结构，并附有结构特征和CMA靶向基序的注释。对精选的典型CMA底物数据集的分析显示，约72%的已鉴定CMA靶向基序位于α-螺旋区域。约81%的基序整体上呈溶剂暴露状态，而中心残基则表现出最高的埋藏构象比例。此外，我们提供了一个交互式网络服务器，允许用户查询任何蛋白质并无缝检索所有整合信息，包括CMA靶向基序预测、溶剂可及性分析、序列和结构比对，以及AlphaFold预测模型与实验解析和同源蛋白质结构的结构比较。本研究中开发的CMAdb可通过网络服务器免费访问，网址为https://cma-substrates.co.in。在本研究中，我们利用该工具，通过整合序列和结构注释、文献中关于上下文依赖性构象转变的实验证据，以及基于模板的结构比较，识别了CMA底物中的上下文依赖性基序。",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "pubmed:43053731",
+      "title": "Divided, united: evolution of P5CS told by its structural domains.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43053731/index.html",
+      "meta": [
+        "Filgueiras, Joao Pedro Carmo; Ligabue-Braun, Rodrigo; Turchetto-Zolet, Andreia Carina",
+        "Journal of biomolecular structure & dynamics",
+        "2026-11-19"
+      ],
+      "tags": [],
+      "summary": "该文利用AlphaFold结构模型分析P5CS及其结构域进化关系，虽以蛋白质结构为核心并采用AI预测工具，但主要聚焦进化生物学问题，而非结构计算建模方法创新。",
+      "abstract": "Proline metabolism is implicated in tumor development and plays a crucial role in redox balance in plants. The P5CS enzyme is responsible for initiating proline biosynthesis from glutamate. P5CS has two catalytic domains and originated from a fusion event between the gamma-GK and gamma-GPR enzymes. Plants, animals, and some unicellular eukaryotes possess the P5CS gene, whereas prokaryotes, fungi, and some algae encode the non-fused enzymes, gamma-GK and gamma-GPR. Previous evolutionary studies suggested that all P5CS genes are derived from a single fusion event. They also reported some possible cases of reversion to one-domain forms, like in Trypanosomatida. Here, we address the evolutionary relationship among P5CS, gamma-GK, and gamma-GPR enzymes by analyzing their three-dimensional structures and reviewing their functional aspects. Using models from 15 proteins from nine species, available in the AlphaFold Protein Structure Database, which we classified into the following groups: plant and animal P5CS, gamma-GK and gamma-GPR, trypanosomatid P5CS, complete, and reversion case. Our structural comparisons reinforce the fold similarity among them and highlight significant differences between P5CS and the non-fused gamma-GK and gamma-GPR. Among them, the bona fide gamma-GPR enzymes have an extra loop portion, absent in the fused form, P5CS. This loop is lacking in the trypanosomatid 'gamma-GPR', which probably indicates a lineage of P5CS that has lost the GK domain, reinforcing the reversion hypothesis. Here, for the first time, we suggest the catalytic mechanism of the GPR domain and detail the conserved residues involved in ATP binding in the GK domain. 脯氨酸代谢与肿瘤发展相关，并在植物的氧化还原平衡中发挥关键作用。P5CS酶负责从谷氨酸起始脯氨酸生物合成。P5CS具有两个催化结构域，起源于gamma-GK和gamma-GPR酶的融合事件。植物、动物及一些单细胞真核生物拥有P5CS基因，而原核生物、真菌及一些藻类编码非融合形式的gamma-GK和gamma-GPR酶。先前的进化研究表明，所有P5CS基因源自单一融合事件，并报告了某些可能回归单结构域形式的案例，如锥虫目（Trypanosomatida）。在此，我们通过分析P5CS、gamma-GK和gamma-GPR酶的三维结构并审视其功能方面，探讨它们之间的进化关系。利用来自九个物种的15种蛋白质模型（可从AlphaFold蛋白质结构数据库获取），我们将其分类为以下组别：植物和动物P5CS、gamma-GK和gamma-GPR、锥虫目P5CS、完整形式及回归案例。我们的结构比较强化了它们之间的折叠相似性，并突出了P5CS与非融合gamma-GK和gamma-GPR之间的显著差异。其中，真正的gamma-GPR酶具有一个额外的环状部分，而在融合形式P5CS中缺失。该环在锥虫目“gamma-GPR”中缺失，这可能表明一个已丢失GK结构域的P5CS谱系，从而支持回归假说。在此，我们首次提出GPR结构域的催化机制，并详述了GK结构域中参与ATP结合的保守残基。",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "pubmed:43055457",
+      "title": "Mechanism of Tau Diffusion along Microtubules.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43055457/index.html",
+      "meta": [
+        "Naveh-Tassa, Segev; Levy, Yaakov",
+        "The journal of physical chemistry. B",
+        "2026-11-19"
+      ],
+      "tags": [],
+      "summary": "该文通过粗粒化分子动力学模拟揭示Tau蛋白沿微管一维扩散的分子机制，属于蛋白质构象动态与底物结合的计算模拟研究，与本课题的蛋白质结构计算建模高度相关。",
+      "abstract": "By one-dimensional diffusion, proteins can search biological polymers while remaining associated with them. Tau, an intrinsically disordered microtubule-associated protein, undergoes rapid diffusion along the microtubule (MT) lattice primarily through electrostatic interactions with tubulin C-terminal tails (CTTs), yet the molecular mechanism underlying this behavior has remained unresolved. Here, we performed coarse-grained molecular dynamics simulations to characterize the diffusion mechanism of full-length Tau at domain and subdomain resolution. We show that Tau diffusion emerges from the heterogeneous translational behaviors of multiple weakly coupled MT-interacting subdomains. Although all contribute to diffusion, the proline-rich regions primarily act as persistent anchors, whereas the MT-binding repeats contribute most of the net translational displacement along the lattice. Together, these distinct dynamic roles give rise to a partially coordinated yet asynchronous diffusion mechanism. Electrostatic perturbations primarily altered the dynamics of the directly perturbed domain, supporting a locally regulated mechanism. Both the charge and the flexibility of the CTTs were essential for this mechanism: neutralizing the beta-tubulin tails had the strongest effect on Tau binding and mobility, and stiffening the tails weakened PRR anchoring. Moreover, Tau segments transiently wrap around individual CTTs, allowing them to remain attached while rearranging. Together, these findings provide a molecular mechanism for Tau diffusion and illustrate how multivalent intrinsically disordered proteins can reconcile persistent substrate association with efficient one-dimensional exploration. 通过一维扩散，蛋白质能够在保持与生物聚合物结合的同时对其进行搜索。Tau是一种 intrinsically disordered 微管相关蛋白，主要通过静电相互作用与微管蛋白C末端尾巴（CTTs）相互作用，在微管（MT）晶格上快速扩散，然而这一行为背后的分子机制至今尚未明确。在此，我们进行了粗粒化分子动力学模拟，以在全长Tau的结构域和亚结构域分辨率下表征其扩散机制。我们表明，Tau的扩散源于多个弱耦合的MT相互作用亚结构域异质性平移行为。尽管所有亚结构域都对扩散有所贡献，但富含脯氨酸的区域主要作为持久锚点，而MT结合重复序列则贡献了沿晶格的大部分净平移位移。这些不同的动态角色共同产生了一种部分协调但异步的扩散机制。静电扰动主要改变了直接受扰动结构域的动力学，支持了一种局部调控机制。CTTs的电荷和柔性对此机制均至关重要：中和β-微管蛋白尾巴对Tau结合和移动性影响最大，而增加尾巴的刚性则削弱了PRR锚定。此外，Tau片段瞬时缠绕在单个CTTs周围，使其在重排时仍能保持附着。综合这些发现，为Tau扩散提供了分子机制，并阐明了多价 intrinsically disordered 蛋白质如何能够协调持续的底物结合与高效的一维探索。",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "pubmed:43056392",
+      "title": "AlphaInterp: Revealing how AlphaFold 3 processes structure, confidence, and evolutionary information.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43056392/index.html",
+      "meta": [
+        "Feldman, Jonathan; Skolnick, Jeffrey",
+        "PLoS computational biology",
+        "2026-11-19"
+      ],
+      "tags": [],
+      "summary": "该文通过机制可解释性方法揭示AlphaFold 3如何将进化信息转化为蛋白质结构知识，核心聚焦蛋白质结构预测模型内部计算原理，与课题高度相关。",
+      "abstract": "How does evolutionary information become structural knowledge? AlphaFold 3 predicts protein structures and biomolecular assemblies with remarkable accuracy, yet how it transforms comparative sequence information into three-dimensional structure remains poorly understood. Here, we use mechanistic interpretability to follow this transformation through AlphaFold 3 and identify a computational principle underlying its structural inference. By extracting single- and pair-representations across the model's forward pass and combining representational-geometry analysis, linear probing, activation patching, and perturbation of the multiple-sequence alignment (MSA) and its phylogenetic diversity, we show that AlphaFold 3 does not simply infer structure from raw sequence nor from MSA depth. Instead, a small number of sufficiently divergent homologues provides enough comparative information to largely recover the structure predicted using the full MSA. The pairformer transforms this evolutionary signal into a compact latent space in which residue-pair distances, contacts, fold similarity, and structural confidence become progressively decodable. Removing the MSA disrupts these latent geometries. Replacing it with evolutionarily similar homologues provides substantially less information, while evolutionarily unrelated sequences fail to rescue prediction despite preserving the formal alignment input. In contrast, phylogenetically diverse MSA subsampling largely restores both prediction accuracy and representational coherence. These results suggest that AlphaFold 3 has learned to infer structure by constraining its geometric priors and structural hypotheses by the sequence variation of the MSA. This framework helps explain both the model's remarkable predictive power and its characteristic failure modes, with direct implications for protein design, conformational diversity, out-of-distribution generalization, and the interpretation of model confidence. 进化信息如何转化为结构知识？AlphaFold 3 以显著准确性预测蛋白质结构和生物分子组装体，但其如何将比较序列信息转化为三维结构仍知之甚少。在此，我们使用机制可解释性（mechanistic interpretability）追踪这一转化过程贯穿 AlphaFold 3，并识别其结构推断所依据的计算原理。通过提取模型前向传递中的单表示和双表示，并结合表征几何分析、线性探针、激活修补以及对多序列比对（MSA）及其系统发育多样性的扰动，我们表明 AlphaFold 3 并非简单地从原始序列或 MSA 深度推断结构。相反，少数足够分化的同源物提供了足够的比较信息，能在很大程度上恢复使用完整 MSA 所预测的结构。Pairformer 将这一进化信号转化为紧凑的潜在空间，在其中残基对距离、接触、折叠相似性和结构置信度逐渐变得可解码。移除 MSA 会破坏这些潜在几何结构。用进化上相似的同源物替换它提供的信息显著减少，而进化上无关的序列尽管保留了形式上的比对输入，却无法挽救预测。相比之下，系统发育多样化的 MSA 子采样在很大程度上恢复了预测准确性和表征连贯性。这些结果表明，AlphaFold 3 已学会通过利用 MSA 的序列变异来约束其几何先验和结构假设，从而推断结构。这一框架有助于解释模型显著的预测能力及其特有的失败模式，对蛋白质设计、构象多样性、分布外泛化以及模型置信度的解释具有直接影响。",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "pubmed:43056817",
+      "title": "Structure-dependent binding behaviors between beta-lactoglobulin and garlic volatile organosulfur compounds: Insights from multispectroscopy, molecular docking, and molecular dynamics simulation.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43056817/index.html",
+      "meta": [
+        "Li, Tianyou; Zhou, Shanshan; Shi, Yidan; Liu, Qianru; Liu, Bolin; Zheng, Zhenjia; Qiao, Yiteng; Zhang, Bin",
+        "Food chemistry",
+        "2026-11-19"
+      ],
+      "tags": [],
+      "summary": "该研究结合多光谱、分子对接和100 ns分子动力学模拟，探究大蒜挥发性有机硫化合物与β-乳球蛋白的结构依赖性结合行为及构象变化，属于蛋白质-配体相互作用的结构计算研究，但对象为食品蛋白且方法偏应用。",
+      "abstract": "This study compared the interactions of beta-lactoglobulin (beta-LG) with five garlic volatile organosulfur compounds (VOSCs) in a model protein solution using physicochemical measurements, multispectral techniques, and molecular simulations. Apparent DTNB-reactive sulfhydryl content decreased to 54.6%-61.2% of the control. At 50 mumol/L VOSCs, particle size increased from 225.2 to 331.3-379.7 nm, accompanied by increased turbidity and reduced absolute zeta potential and surface hydrophobicity. Spectroscopic analyses indicated changes in protein conformation and predominantly static fluorescence quenching. The apparent binding constants varied among ligands and temperatures, with allicin showing the highest value at 318 K (K(a) = 7.9 x 10(7) L mol(-1)). Thermodynamic estimates suggested ligand-dependent contributions from hydrophobic interactions, hydrogen bonding, and van der Waals forces. Molecular docking and 100 ns simulations described possible noncovalent contacts and associated conformational changes. These findings provide a basis for further investigation of volatile release and sensory effects in food systems. 本研究通过理化测量、多光谱技术和分子模拟，比较了β-乳球蛋白（beta-LG）与五种大蒜挥发性有机硫化合物（VOSCs）在模型蛋白溶液中的相互作用。表观DTNB反应性巯基含量降至对照组的54.6%-61.2%。在50 μmol/L VOSCs浓度下，粒径从225.2 nm增至331.3-379.7 nm，伴随浊度增加以及绝对zeta电位和表面疏水性降低。光谱分析表明蛋白质构象发生变化，并主要为静态荧光猝灭。表观结合常数随配体和温度而异，其中大蒜素在318 K时表现出最高值（K(a) = 7.9 x 10(7) L mol(-1)）。热力学估算提示疏水相互作用、氢键和范德华力的配体依赖性贡献。分子对接和100 ns模拟描述了可能的非共价接触及相关构象变化。这些发现为食品系统中挥发性释放和感官效应的进一步研究提供了基础。",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "arxiv:2611.23749v1",
+      "title": "Modeling LLM Reasoning Dynamics with Structural Representations",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/arxiv/2611.23749v1/index.html",
+      "meta": [
+        "Ilia Karpov; Andrey Atamanyuk; Dmitry Ilvovsky; Aleksandr Anokhin; Alex Elizov; Dmitry Zagorulkin; Sergei O. Kuznetsov",
+        "arXiv",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文研究语言模型推理动态的结构表示与预测，不涉及蛋白质结构计算或相关AI/物理模拟方法，与本课题无关。",
+      "abstract": "Language-model reasoning alternates between sustained activities and local operations. We study how this temporal structure predicts continuation and the computation needed to analyze it. T/E/S combines text, local events, and spans of activity. Across reasoning and information-seeking tasks, events and spans improve next-outcome prediction in 70 of 76 evaluation groups for a Transformer and 74 of 76 for Qwen with LoRA. Span duration and preceding events are associated with transitions, and retaining event history across span boundaries improves prediction. We formulate budget-allocation counting and action-conditional continuation queries, prove counting hardness under explicit encodings, and derive conditions for affordable decision certification. In finite-process experiments, bounds that cancel shared continuation mass recover the same optimal actions as full dynamic programming while reducing mean inference CPU time by 77.7%. On 71 held-out HotpotQA and MuSiQue questions, a compact structural observer improves prediction of whether a fixed inference procedure finishes within a CPU allowance: Brier loss falls from 0.0836 to 0.0756. An annotation audit identifies substantial errors in that observer, separating this computational result from semantic validation of its features. 语言模型推理在持续活动与局部操作之间交替进行。我们研究这种时间结构如何预测延续性以及分析它所需的计算。T/E/S结合了文本、局部事件和活动片段。在推理和信息寻求任务中，事件和片段在76个评估组中的70个（对于Transformer）和76个中的74个（对于带LoRA的Qwen）中改善了下一结果预测。片段持续时间和先前事件与转换相关联，跨片段边界保留事件历史可改善预测。我们制定了预算分配计数和动作条件延续查询，证明了在显式编码下计数的难度，并推导了可负担决策认证的条件。在有限过程实验中，取消共享延续质量的边界在减少平均推理CPU时间77.7%的同时，恢复了与完整动态规划相同的优化动作。在71个保留的HotpotQA和MuSiQue问题上，一个紧凑的结构观察器改善了固定推理过程在CPU配额内是否完成的预测：Brier损失从0.0836降至0.0756。注释审计识别出该观察器中的大量错误，将此计算结果与其特征的语义验证区分开来。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "arxiv:2611.23760v1",
+      "title": "Physics-Guided Crystal Structure Elucidation from Powder X-Ray Diffraction with Universal Machine-Learning Interatomic Potentials",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/arxiv/2611.23760v1/index.html",
+      "meta": [
+        "Yunsung Lim; Seungwoo Hwang; Seungwu Han",
+        "arXiv",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文提出XCAPE框架，利用通用机器学习原子间势和对称感知进化搜索从粉末X射线衍射数据解析晶体结构，虽对象为无机晶体而非蛋白质，但其结构预测与衍射约束的算法框架可迁移至蛋白质结构计算领域。",
+      "abstract": "Determining unique atomic coordinates from powder X-ray diffraction (PXRD) remains challenging because peak overlap, weak scattering from light elements, limited scattering contrast between elements with similar atomic numbers, and experimental noise render the inverse problem underdetermined. Here, we present XCAPE (XRD-Constrained Accelerated Prediction Engine), a crystal structure prediction (CSP) framework that integrates experimentally derived composition, unit cell parameters, space group, and PXRD data into a symmetry-aware evolutionary search. XCAPE explores Wyckoff-site configurations using tailored mutation operations, evaluates candidates by both energetic stability and diffraction agreement, and accelerates geometry optimization using a universal machine-learning interatomic potential (MLIP). The framework recovered 71 of 77 database-derived benchmark structures (92.2%) from simulated PXRD patterns and all 12 reference structures from experimental PXRD patterns. It further identified 12 candidate structure assignments that are consistent with experimental PXRD patterns, lack matching entries in the Inorganic Crystal Structure Database (ICSD), and are thermodynamically competitive at the MLIP level. Density functional theory (DFT) calculations showed that 10 of these 12 candidates lie within 10 meV/atom of the convex hull. By bridging experimental diffraction data and physically plausible atomistic models, XCAPE can provide structural insight into previously unresolved materials and support accelerated materials discovery in automated research workflows. 从粉末X射线衍射（PXRD）确定唯一原子坐标仍具挑战性，因为峰重叠、轻元素散射弱、原子序数相近元素间散射对比度有限以及实验噪声使逆问题欠定。在此，我们提出XCAPE（XRD约束加速预测引擎），一种晶体结构预测（CSP）框架，将实验获得的组成、晶胞参数、空间群和PXRD数据整合进对称感知的进化搜索中。XCAPE利用定制突变操作探索Wyckoff位点构型，通过能量稳定性和衍射一致性评估候选结构，并使用通用机器学习原子间势（MLIP）加速几何优化。该框架从模拟PXRD图谱中恢复了77个数据库衍生基准结构中的71个（92.2%），并从实验PXRD图谱中恢复了全部12个参考结构。它还识别出12个候选结构分配，这些分配与实验PXRD图谱一致，在无机晶体结构数据库（ICSD）中缺乏匹配条目，且在MLIP水平上具有热力学竞争力。密度泛函理论（DFT）计算表明，这12个候选中的10个位于凸包10 meV/原子以内。通过桥接实验衍射数据和物理上合理的原子模型，XCAPE可为先前未解析的材料提供结构见解，并支持自动化研究流程中的加速材料发现。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "arxiv:2611.23930v1",
+      "title": "A Hierarchical Onboard Vision-Language-Navigation Framework for Aerial Robots in Complex Environments",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/arxiv/2611.23930v1/index.html",
+      "meta": [
+        "Yuze Wu; Mo Zhu; Xingxing Li; Yuheng Du; Zhaoqi Wang; Yuxin Fan; Wenjun Li; Kenghou Hoi; Zhichao Han; Xin Zhou; Fei Gao",
+        "arXiv",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文研究无人机视觉-语言导航框架，不涉及蛋白质结构计算，与课题无关。",
+      "abstract": "Unmanned Aerial Vehicles (UAVs) are expected to achieve semantic reasoning, intelligent decision-making, and long-horizon navigation under strict onboard constraints. While recent foundation-model-driven approaches have shown promising progress toward this goal, existing methods remain limited by challenges in 3D data availability, trajectory feasibility, long-horizon reasoning, and computational efficiency in complex environments. To bridge these gaps, we propose VLN-AR, a hierarchical vision-language-navigation (VLN) framework for aerial robots. VLN-AR decouples multimodal reasoning and low-level control, enabling structured prediction of 3D pose commands and navigation intentions that are translated into dynamically feasible actions. To mitigate data scarcity and domain gaps, we introduce a fully automated 3D Gaussian Splatting (3DGS)-based pipeline to generate scalable photorealistic UAV navigation data. A progressive three-stage training strategy further enhances grounding, scene reasoning, and complex navigation. In addition, a lightweight cognitive agent improves long-horizon reasoning via memory-aware task decomposition. Finally, we design onboard optimization techniques, including token sparsification and model lightweighting, achieving 7.1x-9.4x speedup while maintaining high navigation performance on resource-limited UAV platforms. Experiments show great improvements over existing methods in both simulation and real-world UAV navigation. Project website: https://wyz000.github.io/VLN-AR/ 无人驾驶飞行器（UAV）预期在严格的机载约束下实现语义推理、智能决策和长时程导航。尽管近期基于基础模型驱动的方法在实现这一目标方面展现出有希望的进展，但现有方法仍受限于三维数据可用性、轨迹可行性、长时程推理以及复杂环境中的计算效率等挑战。为弥合这些差距，我们提出VLN-AR，一种面向空中机器人的分层视觉-语言-导航（VLN）框架。VLN-AR将多模态推理与低级控制解耦，实现三维姿态命令和导航意图的结构化预测，并将其转化为动态可行的动作。为缓解数据稀缺和领域差距，我们引入一种基于全自动三维高斯泼溅（3DGS）的流程，以生成可扩展的照片级逼真UAV导航数据。一种渐进式三阶段训练策略进一步增强了接地、场景推理和复杂导航能力。此外，一个轻量级认知智能体通过记忆感知任务分解改善长时程推理。最后，我们设计了机载优化技术，包括令牌稀疏化和模型轻量化，在资源受限的UAV平台上实现7.1倍至9.4倍的加速，同时保持高导航性能。实验表明，在仿真和真实世界UAV导航中，该方法相比现有方法均有显著改进。项目网站：https://wyz000.github.io/VLN-AR/",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "arxiv:2611.24535v1",
+      "title": "ProbMedTOD: A Bayesian Network Guided Task-Oriented Dialogue System for Patient History Taking",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/arxiv/2611.24535v1/index.html",
+      "meta": [
+        "Vishal Vivek Saley; Bhavesh Gurnani; Dinesh Raghu; Mausam",
+        "arXiv",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文研究基于贝叶斯网络的任务导向对话系统用于病史采集，不涉及蛋白质结构计算或相关AI/物理模拟方法，与课题无关。",
+      "abstract": "Patient history taking is a strategic, multi-turn process that refines diagnostic hypotheses through iterative questioning, mirroring clinical reasoning where each inquiry updates beliefs over candidate diagnoses. Deploying AI in this setting is constrained by privacy, cost, and latency, making Small Language Models (SLMs) a more desirable backbone compared to larger LLMs. However, SLMs capture only the fast, intuitive \"System 1\" side of this process and lack explicit mechanisms for the deliberative \"System 2\" reasoning needed to maintain and update diagnostic uncertainty over time. Bayesian Networks (BayesNets) offer a natural complement, providing an interpretable framework for auditable probabilistic belief tracking. Yet, clinical BayesNets are difficult to construct due to their reliance on expert curated structure, dependencies, and parameters. We introduce ProbMedTOD, which automatically synthesizes a clinical BayesNet from a small number of clinical notes in three stages: ontology building, structure prediction, and parameter estimation. ProbMedTOD then integrates the resulting BayesNet with SLMs, enabling probabilistic reasoning in multi-turn dialogues. A BayesNet Agent maintains real-time posterior distributions over diagnoses, while a Policy Agent picks diagnostically informative questions. Experiments on DDXPlus and MIMIC-IV Notes show that ProbMedTOD outperforms LLM-only and retrieval-based baselines, with especially strong gains for smaller models. 患者病史采集是一个策略性的多轮过程，通过迭代提问细化诊断假设，模拟临床推理，其中每次询问都会更新对候选诊断的信念。在此场景中部署AI受限于隐私、成本和延迟，使得小型语言模型（SLMs）相比更大的LLMs成为更优选的骨干。然而，SLMs仅捕捉这一过程的快速、直觉性“系统1”方面，缺乏用于随时间维持和更新诊断不确定性的审慎“系统2”推理的显式机制。贝叶斯网络（BayesNets）提供了自然的补充，为可审计的概率信念追踪提供了可解释框架。然而，临床贝叶斯网络因依赖专家策划的结构、依赖关系和参数而难以构建。我们提出ProbMedTOD，它通过三个阶段从少量临床笔记中自动合成临床贝叶斯网络：本体构建、结构预测和参数估计。ProbMedTOD随后将生成的贝叶斯网络与SLMs集成，在多轮对话中实现概率推理。贝叶斯网络代理维持对诊断的实时后验分布，而策略代理选择具有诊断信息性的问题。在DDXPlus和MIMIC-IV Notes上的实验表明，ProbMedTOD优于仅使用LLM和基于检索的基线，尤其在较小模型中表现突出。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "arxiv:2611.24546v1",
+      "title": "Biases and Limits of AlphaFold Predictions for Non-Globular Proteins",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/arxiv/2611.24546v1/index.html",
+      "meta": [
+        "Maria Cristina Aspromonte; Alexander M. Monzon; Miguel A. Andrade-Navarro; Oriol Bárcenas; Viktor Bartosik; Pau Bernadó; Juan Cortés; Zsuzsanna Dosztanyi; Gabor Erdos; Isabella C. Felli; Helena Gradišar; San Hadži; Tamás Hegedűs; Khalil Joron; Pavel Kaderavek; Eitan Lerner; Dirk Linke; Pablo Mier; Ana Pantelić; Roberta Pierattelli; Salvador Ventura; Marija Vidović; Metaxia Vlassi; Lukas Zidek; Silvio C. E. Tosatto",
+        "arXiv",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文系统评估AlphaFold对非球状蛋白预测的偏差与局限，聚焦蛋白质结构预测问题，并采用AI结构预测方法，对理解预测模型适用性有直接贡献。",
+      "abstract": "AlphaFold has transformed protein structure prediction, making structural models accessible across the life sciences. We explore experimentally validated cases of non-globular proteins to uncover where predictions diverge from biologically relevant structural states and how molecular context shapes these discrepancies, guiding a more informed interpretation of AlphaFold models. AlphaFold已彻底改变了蛋白质结构预测，使结构模型在生命科学领域广泛可及。我们探索了经过实验验证的非球状蛋白案例，以揭示预测在何处偏离生物学相关的结构状态，以及分子背景如何塑造这些差异，从而指导对AlphaFold模型进行更明智的解读。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43046238",
+      "title": "Recent advances in fabrication strategies, functional modulation and healthcare applications of native protein-based hydrogels.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43046238/index.html",
+      "meta": [
+        "Sun, Fuwei; Qu, Qiyang; Sun, Mingyang; Zhang, Tuo; Zang, Jiachen; Lv, Chenyan; Zhao, Guanghua; Wang, Zhongjiang",
+        "Journal of nanobiotechnology",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该综述聚焦天然蛋白水凝胶的制备策略与医疗应用，虽提及计算建模和机器学习作为未来方向，但核心对象是水凝胶材料而非蛋白质结构计算，方法贡献弱，与课题关联度低。",
+      "abstract": "Native protein-based hydrogels not only possess all advantages of their denatured analogues such as exceptional biocompatibility and low toxicity, but also retain the intrinsic function of the protein building block. Therefore, they exhibit novel favorable properties including inherent bioactivity and reversible sol-gel transformation behavior. As such, they have emerged as versatile biomaterials widely used in the biomedical field. This review provides a comprehensive and up-to date overview of design strategies, formation mechanisms, and healthcare applications of native protein-based hydrogels. We systematically summarize the key cross-linking strategies for fabricating reversible native protein-based hydrogels, with particular emphasis on how these interactions govern hydrogel formation and their functionality. We highlight recent advances in fabricating these hydrogels through chemical cross-linking, physical cross-linking, metal coordination, fusion protein design, key interface redesign, de novo design, and modular design strategies, which enable precise control over hierarchical architecture, stimuli-responsiveness, and biomechanical properties. Furthermore, we explore the diverse healthcare applications of these hydrogels, with emphasis on drug delivery, wound healing, and tissue engineering. Finally, we discuss perspectives on future directions, including the integration of computational modeling, machine learning, and high-throughput experimentation to enable rational design of smart, multifunctional native protein-based hydrogels with tailored performances for next-generation biomedical applications. 基于天然蛋白质的水凝胶不仅具备其变性类似物的所有优势，如卓越的生物相容性和低毒性，还保留了蛋白质构建模块的内在功能。因此，它们展现出新颖的有利特性，包括固有生物活性和可逆溶胶-凝胶转变行为。由此，它们已成为生物医学领域广泛使用的多功能生物材料。本综述全面且最新地概述了基于天然蛋白质的水凝胶的设计策略、形成机制及医疗应用。我们系统总结了构建可逆天然蛋白质基水凝胶的关键交联策略，特别强调这些相互作用如何调控水凝胶的形成及其功能性。我们重点介绍了通过化学交联、物理交联、金属配位、融合蛋白设计、关键界面重设计、从头设计及模块化设计策略制备这些水凝胶的最新进展，这些策略能够精确控制层级结构、刺激响应性和生物力学性能。此外，我们探讨了这些水凝胶的多样化医疗应用，重点关注药物递送、伤口愈合和组织工程。最后，我们讨论了未来方向的前景，包括整合计算建模、机器学习和高通量实验，以实现具有定制性能的智能、多功能天然蛋白质基水凝胶的合理设计，用于下一代生物医学应用。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43046257",
+      "title": "Reprogramming Protein Function by Expanding Chemical and Combinatorial Space: Integrating Chemical and Computational Strategies.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43046257/index.html",
+      "meta": [
+        "Shad, Mohsin",
+        "Biotechnology and bioengineering",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该综述整合化学与计算策略（含AI生成建模）探讨蛋白质工程与功能重编程，虽涉及结构计算但偏宽泛综述，方法创新性有限。",
+      "abstract": "Proteins are biological macromolecules that perform critical functions, including catalysis, molecular recognition, and cellular regulation. Natural evolution has generated remarkable protein diversity, leaving vast opportunities for engineered molecular innovation. Protein engineering has evolved from the rational design of proteins over the last few decades to approaches based on directed evolution and computational methods to enhance their properties. Protein engineering is shifting from optimization-based approaches to an integrated approach, which includes rational design, directed evolution, computational and generative modeling, synthetic chemistry, synthetic biology, and laboratory automation. These strategies widen the scope of experimentally accessible chemical and structural toolboxes in proteins without sacrificing the physicochemical constraints, cellular compatibility, evolutionary processes, and experimental validation. Meanwhile, synthetic chemistry is extending the natural abilities of proteins by incorporating noncanonical amino acids, novel cofactors, and modified metal centers and catalytic environments. These technologies enable the creation of artificial enzymes, programmed molecular binders, synthetic receptors, molecular machines, and biomaterials that have functions beyond those of their natural counterparts. This review introduces advances in the protein engineering field, from past methods of modifying proteins to present-day opportunities for generating proteins with artificial intelligence, and explains how the fields of computation, chemistry, and biology are driving the future of programmable proteins. 蛋白质是执行关键功能的生物大分子，包括催化、分子识别和细胞调控。自然进化产生了显著的蛋白质多样性，为工程化分子创新留下了广阔空间。蛋白质工程在过去几十年中从蛋白质的理性设计演变为基于定向进化和计算方法的方法，以增强其性能。蛋白质工程正从基于优化的方法转向一种综合方法，包括理性设计、定向进化、计算与生成建模、合成化学、合成生物学以及实验室自动化。这些策略拓宽了蛋白质中实验可及的化学和结构工具箱的范围，而不牺牲物理化学约束、细胞相容性、进化过程和实验验证。同时，合成化学通过引入非规范氨基酸、新型辅因子、修饰的金属中心及催化环境，扩展了蛋白质的天然能力。这些技术使得创造人工酶、程序化分子结合剂、合成受体、分子机器和生物材料成为可能，其功能超越天然对应物。本综述介绍了蛋白质工程领域的进展，从过去修饰蛋白质的方法到现今利用人工智能生成蛋白质的机会，并解释了计算、化学和生物学领域如何推动可编程蛋白质的未来。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43046377",
+      "title": "Second-Derivative IR Spectroscopy Reveals Hidden Modes of Structural Organization within Conformational Disorder.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43046377/index.html",
+      "meta": [
+        "Ami, Diletta; Vertemara, Jacopo; Mangiagalli, Marco; Mereghetti, Paolo; Fossati, Mattia Pietro; Bianchi, Greta; Vesentini, Simone; Brocca, Stefania; Zampella, Giuseppe; Natalello, Antonino",
+        "Analytical chemistry",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文用二阶导数红外光谱结合圆二色谱和分子动力学模拟，揭示无序蛋白构象集合中的隐藏结构组织模式，虽以实验光谱为主，但涉及蛋白质构象无序性计算模拟，与蛋白质结构计算课题部分相关。",
+      "abstract": "Intrinsically disordered proteins (IDPs) and regions constitute a significant fraction of the proteome. Unlike globular proteins, IDPs exist as dynamic conformational ensembles, allowing functional versatility while challenging conventional structural methods, necessitating an integrated, multi-method approach. Here, we systematically compare IDPs and globular proteins using Fourier Transform Infrared (FTIR) and circular dichroism (CD) spectroscopies to investigate not simply the presence of disorder but also its structural organization. By analyzing the second derivatives of the Amide I' absorption spectra, we identified a distinct spectral fingerprint of IDPs. Detailed analysis reveals that the spectral features encode distinct modes of structural organization within conformationally heterogeneous ensembles. Notably, the integration of second-derivative FTIR (SD-IR) and CD spectroscopies uncovers conformational states that are not captured by conventional techniques devoted to secondary structure characterization. Specifically, we identified conditions in which proteins retain a conformational order despite exhibiting random coil CD signatures (\"ordered random coils\") as well as states displaying canonical alpha-helical CD features while maintaining substantial structural heterogeneity (\"disordered alpha-helices\"). Molecular dynamics simulations support these assignments, revealing the structural basis underlying the spectroscopic findings. Finally, we demonstrate the efficacy of SD-IR spectroscopy for validating putative IDPs, exemplified by the silkworm protein sericin. Overall, this study establishes second-derivative analysis of the Amide I' band not merely as a diagnostic marker of disorder but also as a powerful approach to resolve distinct organizational states within conformationally heterogeneous protein ensembles. 固有无序蛋白（IDPs）及其区域构成了蛋白质组的重要部分。与球状蛋白不同，IDPs以动态构象集合体形式存在，这使其功能多样化，同时也对传统结构方法构成挑战，因此需要一种综合的多方法途径。在此，我们利用傅里叶变换红外（FTIR）和圆二色（CD）光谱系统比较IDPs与球状蛋白，不仅探究无序性的存在，还研究其结构组织方式。通过分析酰胺I'吸收光谱的二阶导数，我们识别出IDPs特有的光谱指纹。详细分析表明，这些光谱特征编码了构象异质性集合体内不同的结构组织模式。值得注意的是，二阶导数FTIR（SD-IR）与CD光谱的整合揭示了传统二级结构表征技术无法捕获的构象状态。具体而言，我们识别出某些条件下蛋白质尽管表现出无规卷曲CD特征，但仍保持构象有序（“有序无规卷曲”），以及表现出典型α-螺旋CD特征却维持显著结构异质性的状态（“无序α-螺旋”）。分子动力学模拟支持这些分配，揭示了光谱发现背后的结构基础。最后，我们展示了SD-IR光谱在验证推定IDPs方面的有效性，以蚕丝蛋白丝胶为例。总体而言，本研究确立了酰胺I'谱带的二阶导数分析不仅作为无序性的诊断标记，还作为解析构象异质性蛋白质集合体内不同组织状态的强大工具。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43046935",
+      "title": "ANCHOR: AI-NGS consensus hierarchy for optimized refinement of high-affinity binders from affinity maturation.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43046935/index.html",
+      "meta": [
+        "Zou, Yang; Li, Shuhao; Jiang, Haoqiang; Zhang, Lin; Deng, Li; Zhang, Hanzhong; Wang, Bin; Liu, Huadong; Li, Lei",
+        "Briefings in bioinformatics",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文开发了结合AI与NGS的共识层次方法ANCHOR，用于从展示文库亲和力成熟数据中优化筛选高亲和力蛋白结合物，虽以蛋白结合物为对象并涉及序列筛选，但核心问题偏向实验筛选流程优化，而非蛋白质结构计算建模，方法上AI应用有限，故评分为6。",
+      "abstract": "Affinity maturation for the systematic discovery of high-affinity protein reagents remains a major challenge in display-based protein engineering, largely because phenotypic enrichment frequently fails to correlate with true binding affinity. To improve candidate identification, we developed ANCHOR, an artificial intelligence (AI) and next-generation sequencing (NGS) consensus hierarchy for optimized refinement that implements a score-decoupled, two-stage strategy. Enrichment-trained classifier and regression models are used to construct a candidate pool, from which group-specific consensus sequences are subsequently derived without ranking candidates solely by individual model scores. Using the phosphotyrosine-binding Fyn SH2 domain as a model system, the two models achieved strong performance on untouched independent test sets (classification area under the receiver operating characteristic curve (AUROC) = 0.974; regression Pearson's r = 0.870). By leveraging a biopanning-guided filter, ANCHOR reduced the searchable sequence space by approximately four orders of magnitude while maintaining a ~90% overlap with exhaustive screening and retained 297 enrichment-predicted variants. These variants were grouped by residue identity at the least-conserved position (P4) and consensus sequences were derived within each group. Among the 16 evaluable consensus variants, 9 (56%) matched or exceeded the affinity of TrM, a previously established 100-fold-improved superbinder, with several showing a two-fold further improvement. Exploratory analyses using a structural proxy indicated robustness to parameter choices and a higher observed hit rate for ANCHOR than for the evaluated alternatives. Application to a public anti-HER2 scFv yeast-display NGS dataset demonstrated computational portability across datasets and library designs. Collectively, ANCHOR provides a practical framework for prioritizing affinity-maturation candidates from display-derived NGS data. 通过亲和力成熟系统性地发现高亲和力蛋白试剂，在展示型蛋白质工程中仍是一项重大挑战，主要因为表型富集往往与真实结合亲和力不相关。为改进候选物识别，我们开发了ANCHOR，一种人工智能（AI）与下一代测序（NGS）共识层级优化精炼策略，其采用分数解耦的两阶段方法。利用富集训练的分类器和回归模型构建候选池，随后在不仅依赖个体模型分数排序的情况下，推导出组特异性共识序列。以磷酸酪氨酸结合Fyn SH2结构域为模型系统，两个模型在未触碰的独立测试集上表现出强劲性能（分类接收者操作特征曲线下面积（AUROC）= 0.974；回归皮尔逊r = 0.870）。通过利用生物淘选引导的过滤器，ANCHOR将可搜索序列空间减少了约四个数量级，同时与穷举筛选保持约90%的重叠，并保留了297个富集预测的变体。这些变体按最不保守位置（P4）的残基身份分组，并在每组内推导共识序列。在16个可评估的共识变体中，9个（56%）达到或超过了TrM（先前建立的100倍改进的超强结合子）的亲和力，其中几个显示出两倍的进一步改进。使用结构代理的探索性分析表明，ANCHOR对参数选择具有稳健性，且其观察到的命中率高于所评估的替代方法。应用于公共抗HER2 scFv酵母展示NGS数据集，证明了该方法在不同数据集和文库设计间的计算可移植性。总体而言，ANCHOR为从展示来源的NGS数据中优先排序亲和力成熟候选物提供了一个实用框架。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43049393",
+      "title": "Molecular Engineering of Phospholipase D for Enhanced Phosphatidyldisaccharide Synthesis and Elucidation of Its Transphosphatidylation Mechanism.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43049393/index.html",
+      "meta": [
+        "Li, Xuehan; Zhang, Haiyang; Liu, Jingyuan; Gao, Kunpeng; Hu, Yang; Sun, Jianan; Dong, Hao; Mao, Xiangzhao",
+        "Journal of agricultural and food chemistry",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文通过结构引导工程改造磷脂酶D并利用分子动力学模拟阐明其转磷脂酰化机制，虽以酶蛋白结构为核心并采用MD方法，但主要面向糖脂合成应用，而非蛋白质结构预测/构象采样/设计等本课题核心问题。",
+      "abstract": "Phosphatidylsaccharides with diverse glycosyl headgroups have distinct functional applications, yet efficient synthesis of phosphatidyldisaccharides remains challenging because phospholipase D (PLD) preferentially accepts monosaccharides, and its transphosphatidylation mechanism is poorly understood. Here, structure-guided engineering of residues near the glycosyl donor site identified R34(W217N), which increased phosphatidylmaltoside (PtdMal) conversion from 0.56 +/- 0.03% to 75.45 +/- 0.49%. The mutant also markedly enhanced production of phosphatidylsucroside, phosphatidyllactoside, and phosphatidyllactofructoside, exceeding previous benchmarks. Molecular dynamics simulations indicated that W217N relieved steric crowding at the active-site entrance, strengthened van der Waals and hydrogen-bond interactions near the HKD motifs, and favored donor hydroxyl positioning for nucleophilic attack, thereby stabilizing the enzyme-substrate complex and improving catalytic efficiency. These findings provide mechanistic insight into PLD transphosphatidylation and establish a basis for engineering PLDs to synthesize structurally diverse phosphatidyloligosaccharides. 具有不同糖基头基的磷脂酰糖类具有各自独特的功能应用，然而，由于磷脂酶D（PLD）优先接受单糖，且其转磷脂酰化机制尚不明确，高效合成磷脂酰二糖仍具挑战性。在此，针对糖基供体位点附近残基的结构引导工程化鉴定出R34(W217N)突变体，该突变体将磷脂酰麦芽糖（PtdMal）的转化率从0.56 ± 0.03%提高至75.45 ± 0.49%。该突变体还显著增强了磷脂酰蔗糖、磷脂酰乳糖和磷脂酰乳果糖的生产，超越了以往基准。分子动力学模拟表明，W217N缓解了活性位点入口处的空间拥挤，增强了HKD基序附近的范德华力和氢键相互作用，并有利于供体羟基定位以进行亲核攻击，从而稳定酶-底物复合物并提高催化效率。这些发现为PLD转磷脂酰化机制提供了深入见解，并为工程化PLD以合成结构多样的磷脂酰寡糖奠定了基础。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43049404",
+      "title": "Affinity Engineering of a Hyaluronic Acid-Specific Carbohydrate-Binding Module Using a Rule-Constrained Large Language Model Agent.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43049404/index.html",
+      "meta": [
+        "Sun, Menghui; Liu, Kaimeng; Du, Jiawei; Lin, Yinhua; Wang, Xi; Liu, Chen; Mei, Xuanwei; Fan, Chuan; Chang, Yaoguang; Xue, Changhu",
+        "Journal of agricultural and food chemistry",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文用规则约束的大语言模型智能体对透明质酸结合模块进行亲和力工程优化，虽对象为糖类结合蛋白而非典型蛋白质结构计算，但方法涉及结构、能量与进化信息约束及迭代实验反馈，对蛋白质结构相关的序列设计有借鉴意义。",
+      "abstract": "Hyaluronic acid (HA) is widely used in food and nutritional supplements, yet reliable quantification in complex matrices remains limited by the lack of cost-effective, high-affinity recognition elements. Carbohydrate-binding modules (CBMs) are stable, recombinantly accessible, and intrinsically selective for polysaccharides. However, their native affinity is often insufficient for sensitive analysis. Here, we developed a rule-constrained large language model (LLM)-based agent for affinity optimization of the HA-binding CBM SrCBM70. The agent converts structural, energetic, and evolutionary information into rule constraints that compress the mutation search space, then refines design through iterative feedback from experimental affinity data. After two rounds of iterative optimization, the double mutant E29W/T112S reached a Kd of 154 +/- 7 nM, a 20.9-fold improvement over WT SrCBM70, and retained HA specificity. Mechanistic analysis suggested that E29W enhanced CH-pi interactions and T112S expanded the protein-HA contact interface. This work provides a nanomolar HA-recognition element for food analysis and establishes an agentic protein engineering strategy with potential extension to CBM affinity engineering. 透明质酸（Hyaluronic acid, HA）广泛应用于食品和营养补充剂中，然而在复杂基质中的可靠定量仍受限于缺乏成本效益高、亲和力强的识别元件。碳水化合物结合模块（Carbohydrate-binding modules, CBMs）具有稳定性、重组可及性，并对多糖具有内在选择性。然而，其天然亲和力往往不足以满足灵敏分析的需求。在此，我们开发了一种基于规则约束的大语言模型（large language model, LLM）智能体，用于优化HA结合CBM SrCBM70的亲和力。该智能体将结构、能量和进化信息转化为规则约束，压缩突变搜索空间，然后通过实验亲和力数据的迭代反馈来优化设计。经过两轮迭代优化，双突变体E29W/T112S达到Kd为154 ± 7 nM，较野生型SrCBM70提高了20.9倍，并保持了HA特异性。机制分析表明，E29W增强了CH-π相互作用，而T112S扩展了蛋白质-HA接触界面。本研究为食品分析提供了一种纳摩尔级HA识别元件，并建立了一种可扩展至CBM亲和力工程的智能体蛋白质工程策略。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43049421",
+      "title": "Rational Design of a Cytochrome P450 for Efficient 11alpha-Hydroxylation of Steroids by Integrating Genome Mining and Global Dynamic Simulations.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43049421/index.html",
+      "meta": [
+        "Du, Yuyao; Xie, Tianmeng; Sun, Ming; Chen, Xun; Liu, Weidong; Lu, Fuping; Qin, Hui-Min; Mao, Shuhong",
+        "Journal of agricultural and food chemistry",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文通过基因组挖掘和全局动态模拟理性设计细胞色素P450酶，实现类固醇11α-羟基化的高效改造，虽以酶工程为核心，但运用了结构-功能计算和MD模拟，对蛋白质结构计算建模有方法学参考价值。",
+      "abstract": "The 11alpha-hydroxylation of steroids is essential for their semisynthesis. However, natural 11alpha-hydroxylases are scarce and generally exhibit low catalytic activity. In this study, a structure-function-guided computational approach was applied to identify a cytochrome P450 monooxygenase (CosaP450) with 11alpha-hydroxylation activity. By modulating the flexibility of the gating helix (N62-E75), the engineered variant MT3 (T72Q/F70T/Y226Q) increased the production of 11alpha,17alpha-hydroxyprogesterone (11alpha,17alpha-OHP) from 680 mg/L to 1140 mg/L. Then, the targeted engineering of the substrate channel and active site was employed based on the multiscale MD simulations, and the mutant MT6 (T72Q/F70T/Y226Q/V374A/G137T/E118G) achieved a yield of 1863 mg/L. MD analysis revealed that V374A relieved channel steric hindrance, while G137T/E118G remodeled the hydrogen-bond network to stabilize the binding conformation. Redox partner engineering further enhanced the titer of MT6 AnCPR to 2489 mg/L. This work establishes a computational framework for rational discovery and engineering of efficient 11alpha-hydroxylases, providing a promising strategy for enzymatic steroid functionalization. 类固醇的11α-羟基化对其半合成至关重要。然而，天然的11α-羟化酶稀缺且通常催化活性较低。本研究采用结构-功能引导的计算方法，鉴定出一种具有11α-羟基化活性的细胞色素P450单加氧酶（CosaP450）。通过调节门控螺旋（N62-E75）的柔性，工程化变体MT3（T72Q/F70T/Y226Q）将11α,17α-羟基孕酮（11alpha,17alpha-OHP）的产量从680 mg/L提高至1140 mg/L。随后，基于多尺度分子动力学（MD）模拟，对底物通道和活性位点进行靶向工程改造，突变体MT6（T72Q/F70T/Y226Q/V374A/G137T/E118G）实现了1863 mg/L的产量。MD分析揭示，V374A缓解了通道的空间位阻，而G137T/E118G重塑了氢键网络以稳定结合构象。氧化还原伴侣工程进一步将MT6 AnCPR的滴度提升至2489 mg/L。本研究建立了一个用于理性发现和工程化高效11α-羟化酶的计算框架，为酶促类固醇功能化提供了一种有前景的策略。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43049620",
+      "title": "Structure-Guided Conversion of a TonB-Dependent Transporter into a Functional beta-Barrel Nanopore.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43049620/index.html",
+      "meta": [
+        "Tosaka, Toshiyuki; Kamiya, Koki",
+        "Nano letters",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文利用结构预测和分子动力学将TonB依赖性转运蛋白BtuB重设计为功能性β-桶纳米孔，核心涉及蛋白质结构计算建模与设计，与课题高度相关。",
+      "abstract": "Protein nanopores are valuable platforms for single-molecule sensing; however, expanding the range of structurally defined nanopores remains challenging. We describe a minimal, structure-guided redesign strategy that converts BtuB, a TonB-dependent vitamin B12 transporter, into a functional beta-barrel nanopore. Using protein structure prediction and molecular dynamics, we eliminated the internal plug domain, selected extracellular loops, and preserved the 22-stranded beta-barrel scaffold. BtuBDelta1-136_Deltaloops formed single channels in planar lipid bilayers, exhibiting an approximately linear current-voltage relationship and a single-channel conductance of  approximately 1.2 nS. Polymer exclusion analysis revealed an apparent PEG-accessible diameter of approximately 4 nm, indicating a highly accessible pore entrance. Noise analysis showed that extracellular loop architecture influences the stability of ion transport. These findings highlight the distinction between geometric pore accessibility and functional ion-conducting pathways in redesigned beta-barrel nanopores, suggesting that TonB-dependent transporters may serve as useful scaffolds for beta-barrel nanopore engineering. 蛋白质纳米孔是单分子传感的重要平台；然而，扩展结构明确的纳米孔范围仍具挑战性。我们描述了一种最小化、基于结构指导的重新设计策略，将BtuB（一种依赖TonB的维生素B12转运蛋白）转化为功能性β-桶纳米孔。利用蛋白质结构预测和分子动力学 (molecular dynamics)，我们消除了内部插头结构域，选择了胞外环，并保留了22链β-桶支架。BtuBDelta1-136_Deltaloops在平面脂质双层中形成单通道，表现出近似线性的电流-电压关系，单通道电导约为1.2 nS。聚合物排除分析显示，表观PEG可及直径约为4 nm，表明孔入口高度可及。噪声分析表明，胞外环架构影响离子传输的稳定性。这些发现突显了在重新设计的β-桶纳米孔中，几何孔可及性与功能性离子传导路径之间的区别，提示依赖TonB的转运蛋白可能作为β-桶纳米孔工程的有用支架。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43050525",
+      "title": "GenNA: Conditional generation of nucleotide sequences guided by natural language annotations.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43050525/index.html",
+      "meta": [
+        "Shen, Yi; Cao, Guangshuo; Wu, Jianghong; Chen, Dijun; Feng, Cong; Chen, Ming",
+        "Science advances",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文提出基于自然语言注释的核苷酸序列生成模型GenNA，虽非蛋白质结构核心对象，但其多模态序列-语义生成框架可迁移至蛋白质序列与结构设计，对课题有借鉴意义。",
+      "abstract": "Deciphering the mapping between biomolecular sequences and complex biological functions is a central challenge in genomics. While existing generative nucleotide models capture sequence distributions, they lack explicit access to gene-associated biological semantics, limiting semantics-guided design. Here, we present GenNA, a generative nucleotide foundation model guided by natural language annotations. Pretrained on a multimodal nucleotide-text corpus spanning 2221 eukaryotic species ( approximately 416 billion characters), GenNA internalizes relationships between sequence syntax and functional semantics within a unified autoregressive framework. Without explicit rule-based supervision, GenNA yields distinguishable perplexity responses to sequence-annotation mismatches, mutational variants, and species-label perturbations. Furthermore, across diverse generation tasks, GenNA produces statistically plausible nucleotide sequences consistent with target semantics, structural constraints, and species contexts. Overall, GenNA provides a versatile framework for controllable nucleotide generation, establishing a practical route to integrate functional descriptions with sequence design. 破译生物分子序列与复杂生物功能之间的映射关系是基因组学中的一个核心挑战。尽管现有的生成性核苷酸模型能够捕捉序列分布，但它们缺乏对基因相关生物学语义的显式访问，限制了语义引导的设计。在此，我们提出GenNA，一种由自然语言注释引导的生成性核苷酸基础模型。GenNA在涵盖2221个真核物种（约4160亿字符）的多模态核苷酸-文本语料库上进行预训练，在统一的自回归框架内内化了序列语法与功能语义之间的关系。在没有显式基于规则的监督下，GenNA对序列-注释不匹配、突变变异和物种标签扰动产生了可区分的困惑度响应。此外，在多样化的生成任务中，GenNA生成了与目标语义、结构约束和物种背景一致的统计上合理的核苷酸序列。总体而言，GenNA为可控核苷酸生成提供了一个多功能框架，建立了将功能描述与序列设计相结合的实际途径。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43051144",
+      "title": "DAQplugin: Interactive deep learning-based validation of Cryo-EM protein models in ChimeraX.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43051144/index.html",
+      "meta": [
+        "Terashi, Genki; Zhu, Han; Kihara, Daisuke",
+        "Structure (London, England : 1993)",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文开发了基于深度学习的ChimeraX插件DAQplugin，用于冷冻电镜蛋白模型与密度图的实时交互验证和序列错位校正，属于蛋白质结构计算建模中的模型验证与修正工具，方法上使用深度学习但偏工程应用，创新性有限。",
+      "abstract": "Although protein structures are increasingly determined by cryogenic electron microscopy (cryo-EM), structure modeling frequently suffers from residue misassignments and sequence register shifts, particularly in regions with ambiguous density. Here, we present DAQplugin, a ChimeraX plugin for real-time evaluation of protein models against cryo-EM density maps using the deep-learning-based residue-wise model quality (DAQ) score. Unlike existing validation tools applied after model construction, DAQplugin enables interactive validation during model building and refinement. DAQ identifies residue assignment errors, including sequence register shifts, as well as local conformational modeling errors. DAQplugin also guides correction of sequence register shifts by suggesting alternative residue placements along the backbone. The plugin is computationally efficient and runs on standard CPUs without requiring GPU hardware, enabling deep-learning-based validation on ordinary laptops during interactive model building, model-map fitting, and refinement. DAQplugin facilitates more accurate interpretation of cryo-EM density maps and improves the reliability assessment of protein structure models. 尽管蛋白质结构越来越多地通过冷冻电子显微镜（cryo-EM）确定，但结构建模经常遭受残基错配和序列寄存器移位的问题，尤其是在密度模糊的区域。在此，我们介绍DAQplugin，一个ChimeraX插件，用于利用基于深度学习的残基级模型质量（DAQ）评分，对蛋白质模型与cryo-EM密度图进行实时评估。与在模型构建后应用的现有验证工具不同，DAQplugin能够在模型构建和精修过程中进行交互式验证。DAQ能识别残基分配错误，包括序列寄存器移位，以及局部构象建模错误。DAQplugin还通过建议沿主链的替代残基位置，指导序列寄存器移位的修正。该插件计算效率高，可在标准CPU上运行，无需GPU硬件，从而在交互式模型构建、模型-图谱拟合和精修过程中，在普通笔记本电脑上实现基于深度学习的验证。DAQplugin促进了对cryo-EM密度图的更准确解读，并提高了蛋白质结构模型可靠性评估的水平。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "pubmed:43051773",
+      "title": "Construction of electrospun zein-based nanofibers mediated by multi-arm active sites of tea polyphenols and their application in room-temperature preservation of avocado.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43051773/index.html",
+      "meta": [
+        "Sun, Fang; Fan, Xin; Xian, Yujun; Li, Kai; Huang, Junrong",
+        "Food research international (Ottawa, Ont.)",
+        "2026-11-18"
+      ],
+      "tags": [],
+      "summary": "该文研究茶多酚介导的玉米醇溶蛋白静电纺丝纳米纤维用于牛油果保鲜，虽涉及分子模拟验证氢键，但核心是食品包装材料应用，非蛋白质结构计算建模，与课题关系较弱。",
+      "abstract": "Avocado, a high-value climacteric fruit, undergoes rapid post-harvest deterioration due to spontaneous ethylene release. Although electrospun zein nanofibers possess the capacity to adsorb ethylene, their restricted spinnability (which necessitates a zein content of >/=24 wt%) and high cost impede their practical application. This study utilized the active phenolic hydroxyl groups of tea polyphenols (TP) to create multi-arm active sites, which enabled specific hydrogen bonding with zein amino acid residues. This enhancement of zein molecular entanglement and improvement in spinnability ultimately promoted the controlled production of fine nanofibers at a low zein concentration (15 wt%). Molecular simulations and FTIR analysis confirmed the existence of intermolecular hydrogen bonds. In comparison with pure zein films (15Z), the 15Z-11TP composite displayed a 98.20% increase in ethylene adsorption. Furthermore, it exhibited superior hydrophobicity and mechanical strength. After 21 days of storage at room temperature, the total phenol content of avocado flesh in 15Z-11TP packaging was 0.48 +/- 0.01 mumol GAE/g DW, and the antioxidant activity was 68.63 +/- 1.41%. These values were elevated by 48.67% and 92.89% respectively in comparison with the control group. This research offers a low-cost and high-performance ethylene-scavenging film for avocado preservation. 鳄梨作为一种高价值的呼吸跃变型果实，因自发释放乙烯而迅速采后变质。尽管电纺玉米醇溶蛋白纳米纤维具备吸附乙烯的能力，但其受限的可纺性（需玉米醇溶蛋白含量≥24 wt%）及高成本阻碍了实际应用。本研究利用茶多酚（TP）的活性酚羟基创建多臂活性位点，使其能与玉米醇溶蛋白氨基酸残基形成特异性氢键。这一增强作用促进了玉米醇溶蛋白分子链缠结，改善了可纺性，最终在低玉米醇溶蛋白浓度（15 wt%）下实现了细纳米纤维的可控生产。分子模拟和FTIR分析证实了分子间氢键的存在。与纯玉米醇溶蛋白膜（15Z）相比，15Z-11TP复合膜对乙烯的吸附量增加了98.20%。此外，该复合膜展现出更优的疏水性和机械强度。在室温储存21天后，15Z-11TP包装中鳄梨果肉的总酚含量为0.48 ± 0.01 μmol GAE/g DW，抗氧化活性为68.63 ± 1.41%。与对照组相比，这些数值分别提高了48.67%和92.89%。本研究为鳄梨保鲜提供了一种低成本、高性能的乙烯清除膜。",
+      "date": "2026-11-18"
+    },
+    {
+      "id": "biorxiv:10.64898/2026.11.13.766417",
+      "title": "IMPRESS: AI-coupled HPC workflows for protein design",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.13.766417/index.html",
+      "meta": [
+        "Mason Hooten; Amanda Liyanaarachchi; Aymen Alsaadi; Mariya Goliyad; Shantenu Jha; Sagar D. Khare",
+        "bioRxiv",
+        "2026-11-17"
+      ],
+      "tags": [],
+      "summary": "该文提出IMPRESS框架，将蛋白质设计流水线构建为可自适应调整采样策略的有状态对象，通过AI耦合HPC工作流优化生成、逆折叠和结构预测的级联过程，虽侧重工程框架而非新模型，但直接针对蛋白质结构设计问题，方法上结合AI与计算，具有较强相关性。",
+      "abstract": "Protein design campaigns are often run as multi-stage pipelines with a generative backbone model, an inverse-folding model, and a structure predictor chained together in that order. The stages differ by one to two orders of magnitude in cost per candidate, and the allocation of sampling effort across them is fixed before a campaign begins. Such a filter cascade can only discard candidates. It cannot redirect sampling toward the regions of design space a model stack can reach, and for targets whose constraints are far from the generative model’s training distribution it may return no solution at any practical sample count. We present IMPRESS (Integrated Machine-learning for PRotein Structures at Scale), a framework in which design pipelines are stateful objects that halt, continue, resample, or branch at runtime from their own accumulated results. Adaptive decisions are evaluated asynchronously with respect to execution, so a campaign refines itself without global synchronization. We apply IMPRESS to three problems: backbone generation on discontinuous enzyme active-site motifs, de novo small-molecule binder design, and PDZ binder redesign. Adaptive parameterization solves active-site motifs carried on three or more discontinuous residue islands that a fixed cascade does not solve, shifts the realized task mix toward inexpensive sequence exploration, and produces sequence ensembles that explore broadly but stay near their inputs. All comparisons reported here are between in silico metrics. We expect that adaptive parameterization will matter most for targets furthest from the training distributions of the underlying models, and that the same primitives will accommodate experimental measurement as a steering signal. TOC Graphic 蛋白质设计活动通常以多阶段流水线形式运行，依次串联生成骨干模型、逆折叠模型和结构预测器。各阶段在每候选成本上相差一到两个数量级，且采样工作的分配在活动开始前即已固定。这种过滤级联只能丢弃候选，无法将采样重定向至模型堆栈可达的设计空间区域，对于约束条件远离生成模型训练分布的目标，在实际采样数量下可能无法返回任何解决方案。我们提出IMPRESS（大规模蛋白质结构的集成机器学习），这是一个框架，其中设计流水线为有状态对象，可在运行时根据自身累积结果暂停、继续、重采样或分支。自适应决策相对于执行异步评估，因此活动无需全局同步即可自我优化。我们将IMPRESS应用于三个问题：不连续酶活性位点基序上的骨干生成、从头小分子结合剂设计以及PDZ结合剂重新设计。自适应参数化解决了固定级联无法解决的、承载于三个或更多不连续残基岛上的活性位点基序，将实现任务组合转向低成本的序列探索，并产生广泛探索但保持接近其输入的序列集合。此处报告的所有比较均基于计算模拟指标。我们预期自适应参数化对最远离底层模型训练分布的目标最为重要，且相同的原语将能容纳实验测量作为引导信号。TOC图形",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "biorxiv:10.64898/2026.11.13.766537",
+      "title": "SMSTPred: Protein Language Model Embeddings Predict SAM-Methyltransferase Substrate Specificity and Reveal Metabolite Methyltransferasome Enrichment in Plants and Actinomycetota",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.13.766537/index.html",
+      "meta": [
+        "Nathaniel Roethler; Dmitrij Rappoport; Ricardo Almada Monter; Adriana Siordia; Javier Espinoza Herrera; Adrian Jinich",
+        "bioRxiv",
+        "2026-11-17"
+      ],
+      "tags": [],
+      "summary": "该文用蛋白语言模型嵌入预测SAM甲基转移酶的底物类型，虽以功能预测为主，但涉及蛋白序列-结构关系计算，方法可迁移至蛋白质结构相关任务。",
+      "abstract": "S-adenosyl-methionine (SAM)-dependent methyltransferases (MTases) are one of the largest and most ancient enzyme superfamilies in biology, transferring a methyl group from SAM to substrates as different as DNA, RNA, proteins, and small-molecule metabolites. Most SAM-MTases share a Class I Rossmann-like SAM-binding core, with substrate specificity determined by variable inserts and accessory domains rather than the conserved fold; as a result, substrate type is unknown for most MTases in sequence databases, which are dominated by unreviewed entries. Here we present SMSTPred (SAM-Methyltransferase Substrate-Type Predictor), a multi-label classifier that predicts MTase substrate type from protein language model embeddings and benchmarks it under homology-disjoint cross-validation against sequence-homology, structure-homology, and profile-HMM baselines. SMSTPred reaches a cluster-disjoint Matthews correlation coefficient (MCC) of 0.94, significantly ahead of sequence-homology (MMseqs2, 0.85), structure-homology (Foldseek, 0.89) and profile-HMM (0.52) baselines, while providing calibrated, per-substrate confidence. Applying it to ∼116,000 MTases across 1,249 reference proteomes, we map the substrate landscape of methylation across the tree of life. Substrate specialization tracks taxonomy: animals expand protein- and DNA-methylation, whereas small-molecule methyltransferases are enriched in plants and Actinomycetota; in Actinomycetota beyond what is expected for their proteome size, and in plants in proportion to their larger proteomes. The predictions identify thousands of uncharacterized methyltransferases with substrate type assignments (about half of those in uncharacterized clusters), many corroborated by an independent reaction-retrieval method. Notably, ∼11% of enzymes with a single substrate call lack any class-discriminative sequence motif, suggesting that substrate specificity is often encoded beyond short linear motifs. Together, this work provides SMSTPred, a substrate-type predictor for Class I methyltransferases, and a tree-of-life resource of testable functional hypotheses. S-腺苷甲硫氨酸（SAM）依赖性甲基转移酶（MTases）是生物学中最大且最古老的酶超家族之一，将甲基从SAM转移至DNA、RNA、蛋白质和小分子代谢物等不同底物。大多数SAM-MTases共享一个I类Rossmann样SAM结合核心，底物特异性由可变插入序列和辅助结构域决定，而非保守折叠；因此，序列数据库中大多数MTases的底物类型未知，这些数据库以未审核条目为主。在此，我们提出SMSTPred（SAM-甲基转移酶底物类型预测器），一种从蛋白质语言模型嵌入中预测MTase底物类型的多标签分类器，并在同源性不相交交叉验证下，与序列同源性、结构同源性和profile-HMM基线进行基准测试。SMSTPred达到簇不相交马修斯相关系数（MCC）0.94，显著领先于序列同源性（MMseqs2，0.85）、结构同源性（Foldseek，0.89）和profile-HMM（0.52）基线，同时提供校准的、每底物置信度。将其应用于1,249个参考蛋白质组中的约116,000个MTases，我们绘制了生命树中甲基化的底物景观。底物特化追踪分类学：动物扩展了蛋白质和DNA甲基化，而小分子甲基转移酶在植物和放线菌门中富集；在放线菌门中超出其蛋白质组大小的预期，在植物中则与其较大蛋白质组成比例。预测识别出数千个具有底物类型分配的未表征甲基转移酶（约占未表征簇中的一半），其中许多由独立的反应检索方法证实。值得注意的是，约11%具有单一底物调用的酶缺乏任何类别判别性序列基序，表明底物特异性通常编码在短线性基序之外。总之，这项工作提供了SMSTPred，一种I类甲基转移酶的底物类型预测器，以及一个可测试功能假设的生命树资源。",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "biorxiv:10.64898/2026.11.15.766879",
+      "title": "FoldMapper: Protein Inverse Folding Model with Structure-Derived Evolutionary Profiles and a Multiscale Graph Encoder",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.15.766879/index.html",
+      "meta": [
+        "Haelyn Kim; Juyong Lee",
+        "bioRxiv",
+        "2026-11-17"
+      ],
+      "tags": [],
+      "summary": "该文提出FoldMapper，利用结构同源物构建进化谱并借助多尺度图编码器进行蛋白质逆折叠序列设计，在序列恢复率和结构自洽性上超越现有方法，直接命中蛋白质结构计算与序列设计核心课题。",
+      "abstract": "Protein inverse folding designs amino-acid sequences that fold into a target backbone structure. Existing deep-learning methods exploit backbone geometry but not evolutionary statistics. Those statistics come from a multiple sequence alignment, which must be built from a query sequence. That query is the sequence to be designed, so the dependency is circular. We present FoldMapper, an inverse folding model that breaks this circularity. It retrieves structural homologues by shape alone, then aggregates their amino-acid identities into a per-residue structural position-specific frequency (SPSF) profile. A Multiscale Graph Encoder passes a sparse profile-conditioned encoding into a dense structure-conditioned message-passing network. FoldMapper reaches 60.0% best-of-100 sequence recovery on TED domains, 64.9% on PDB, and 51.3%/53.1% on PPIBindBench non-peptide and peptide binders. Across both benchmarks, it lies on the recovery–diversity Pareto front. Structure self-consistency surpasses all baselines on RFdiffusion de novo monomer and binder backbones, and matches the strongest baselines on natural proteins. Ablations and profile-quality analyses show that structure itself encodes recoverable evolutionary information, accessible without a sequence-homology search. 蛋白质逆折叠设计将氨基酸序列折叠成目标骨架结构。现有的深度学习方法利用骨架几何信息，但未利用进化统计信息。这些统计信息来源于多序列比对，而多序列比对必须基于查询序列构建。该查询序列正是待设计的序列，因此这种依赖关系是循环的。我们提出了FoldMapper，一种打破这种循环性的逆折叠模型。它仅通过形状检索结构同源物，然后将其氨基酸身份聚合成每个残基的结构位置特异性频率（SPSF）谱。多尺度图编码器将稀疏的谱条件编码传递到密集的结构条件消息传递网络中。FoldMapper在TED域上达到60.0%的最佳100序列恢复率，在PDB上达到64.9%，在PPIBindBench非肽和肽结合物上分别达到51.3%和53.1%。在两个基准测试中，它均位于恢复率-多样性帕累托前沿。在RFdiffusion从头设计的单体和结合物骨架上，结构自洽性超越了所有基线，并在天然蛋白质上与最强基线相当。消融实验和谱质量分析表明，结构本身编码了可恢复的进化信息，无需序列同源性搜索即可获取。",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "biorxiv:10.64898/2026.11.16.766921",
+      "title": "The evolution of the HIV-1 integrase through constraints from folding stability and functional interactions",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.16.766921/index.html",
+      "meta": [
+        "Zoni V; Cabaleiro-Martínez S; Ferreiro D; Arenas M",
+        "bioRxiv",
+        "2026-11-17"
+      ],
+      "tags": [],
+      "summary": "该文结合分子动力学模拟与系统发育推断，研究HIV-1整合酶折叠稳定性与DNA结合的结构约束对耐药突变进化的影响，属于蛋白质结构计算与进化建模的交叉应用，但方法创新性一般。",
+      "abstract": "The rapid evolution of human immunodeficiency virus type 1 (HIV-1) facilitates the emergence and fixation of drug-resistance mutations (DRMs). Although variants carrying DRMs gain a selective advantage under antiretroviral treatment, these mutations may compromise protein fitness, affecting viral replication efficiency and shaping evolutionary trajectories. Understanding the emergence, fixation, and fitness effects of DRMs is therefore essential for predicting evolutionary outcomes and optimizing therapies. Here, we investigated the evolution of the HIV-1 integrase, a key antiretroviral target, and the influence of common DRMs by analyzing folding stability, DNA substrate binding affinity, and structural properties across integrase variants using long molecular dynamics simulations combined with protein phylogenetic inference. DRMs generally altered protein folding stability and protein-DNA interactions to a marginal extent, due to their number, position, and physicochemical properties. Several DRMs altered catalytic site geometry, including alteration of magnesium coordination within the catalytic triad and modulation of enzymatic activity by changes in flexibility of the 140–149 loop involved in substrate binding, while others had minor effects on DNA binding. Over long evolutionary timescales, temporal fluctuations in folding stability and DNA-binding affinity were observed, potentially driven by alternating diversification and selection regimes at molecular and population levels. We conclude that HIV-1 integrase evolves under marginal stability, allowing structural variation that supports adaptation while preserving essential activity, which should be considered in predictions of structural evolutionary trajectories. Together, integrating biophysical properties with evolutionary modeling provides a robust framework for understanding how structural constraints influence the fixation of adaptive mutations. <h4>Statement</h4> Viral adaptation to antiretroviral therapies is a major health challenge. Understanding how HIV changes over time and develops drug resistance is essential for improving treatment strategies. Here, we studied HIV-1 integrase, an important target of antiretroviral drugs, and found that its drug-resistant variants can tolerate structural changes while maintaining their stability and function. This flexibility may help the virus adapt while preserving essential activity. 人类免疫缺陷病毒1型（HIV-1）的快速进化促进了耐药突变（DRMs）的出现和固定。尽管携带DRMs的变异体在抗逆转录病毒治疗下获得选择性优势，但这些突变可能损害蛋白质适应性，影响病毒复制效率并塑造进化轨迹。因此，理解DRMs的出现、固定及其适应性效应，对于预测进化结果和优化治疗策略至关重要。在本研究中，我们通过结合长时程分子动力学模拟与蛋白质系统发育推断，分析了HIV-1整合酶（一个关键的抗逆转录病毒靶点）的进化，以及常见DRMs对折叠稳定性、DNA底物结合亲和力和结构特性的影响。DRMs通常对蛋白质折叠稳定性和蛋白质-DNA相互作用的影响程度有限，这取决于其数量、位置和理化性质。若干DRMs改变了催化位点几何结构，包括改变催化三联体中的镁离子配位，以及通过调节参与底物结合的140–149环的柔性来调控酶活性，而其他DRMs对DNA结合的影响较小。在长期进化时间尺度上，观察到折叠稳定性和DNA结合亲和力的时间波动，这可能由分子和群体水平上交替的多样化与选择机制驱动。我们得出结论，HIV-1整合酶在边缘稳定性下进化，允许结构变异以支持适应，同时保留必需活性，这一特性应在结构进化轨迹预测中予以考虑。总之，将生物物理特性与进化建模相结合，为理解结构约束如何影响适应性突变的固定提供了一个稳健框架。  \n<h4>声明</h4> 病毒对抗逆转录病毒疗法的适应是一个重大健康挑战。理解HIV随时间变化并产生耐药性的机制，对于改进治疗策略至关重要。在本研究中，我们研究了HIV-1整合酶（抗逆转录病毒药物的重要靶点），发现其耐药变异体能够耐受结构变化，同时维持稳定性和功能。这种灵活性可能有助于病毒在保留必需活性的同时进行适应。",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "biorxiv:10.64898/2026.11.16.767115",
+      "title": "Contrasting Effects of Potassium Glutamate and Potassium Chloride on the Oligomerization Equilibrium and Kinetics of the PCNA Sliding Clamp",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.16.767115/index.html",
+      "meta": [
+        "Rathod D; Parrott K; Bloom L; Heyden M; Levitus M",
+        "bioRxiv",
+        "2026-11-17"
+      ],
+      "tags": [],
+      "summary": "该文结合荧光相关光谱与分子动力学模拟，研究钾盐对PCNA滑动夹三聚体解离平衡和动力学的影响，属于蛋白质复合物结构稳定性计算研究，但核心对象是寡聚化平衡而非典型结构预测/生成问题。",
+      "abstract": "1 While salt and osmolyte effects on protein folding have been extensively characterized, their effects on the dissociation equilibria of protein complexes are less well understood. These effects arise from preferential solute interactions with functional groups exposed during unfolding or dissociation, as described quantitatively by the solute partitioning model (SPM). The surface exposed upon unfolding has a remarkably similar functional-group composition among globular proteins, leading to broadly similar effects of a given solute on the unfolding free energy. In contrast, the composition of the surface exposed upon dissociation can vary substantially among protein assemblies, making solute effects dependent on the specific interface. Here, we use fluorescence correlation spectroscopy (FCS) to characterize the trimer–monomer equilibrium of the Saccharomyces cerevisiae proliferating cell nuclear antigen (PCNA) sliding clamp in 50–1000 mM potassium chloride (KCl) and potassium glutamate (KGlu). KCl, generally a weak stabilizer of folded proteins, had a modest, nonmonotonic effect on PCNA dissociation, with weak stabilization at intermediate concentrations and partial destabilization at higher concentrations. KGlu, a strong stabilizer of folded proteins, progressively stabilized the trimer, decreasing the effective dissociation concentration approximately fivefold between 50 mM and 1000 mM. Kinetic measurements showed that this stabilization arises predominantly from an increase in the association rate constant. Analysis of the crystal structure and molecular dynamics simulations showed that PCNA dissociation exposes a surface enriched in amide oxygen and depleted in hydrocarbon relative to typical unfolding surfaces. Within the SPM, the distinct interactions of KCl and KGlu with these groups provide a molecular rationale for their contrasting effects on PCNA dissociation. These results demon-strate that trends established in protein folding studies cannot be assumed to extend to protein dissociation equilibria. <h4>Table of Contents Only</h4> 虽然盐和渗透剂对蛋白质折叠的影响已被广泛表征，但它们对蛋白质复合物解离平衡的影响则了解较少。这些效应源于溶质与解折叠或解离过程中暴露的功能基团的优先相互作用，正如溶质分配模型（SPM）所定量描述的那样。解折叠时暴露的表面在球状蛋白质之间具有显著相似的功能基团组成，导致给定溶质对解折叠自由能的影响大致相似。相比之下，解离时暴露的表面的组成在蛋白质组装体之间可能差异显著，使得溶质效应依赖于特定界面。在此，我们使用荧光相关光谱（FCS）表征了酿酒酵母增殖细胞核抗原（PCNA）滑动夹在50–1000 mM氯化钾（KCl）和谷氨酸钾（KGlu）中的三聚体-单体平衡。KCl，通常作为折叠蛋白质的弱稳定剂，对PCNA解离产生适度且非单调的影响，在中等浓度下表现为弱稳定化，在较高浓度下则部分去稳定化。KGlu，作为折叠蛋白质的强稳定剂，逐渐稳定三聚体，使有效解离浓度在50 mM至1000 mM之间大约降低五倍。动力学测量显示，这种稳定化主要源于结合速率常数的增加。晶体结构和分子动力学模拟分析表明，PCNA解离暴露的表面相对于典型解折叠表面富含酰胺氧且缺乏烃类。在SPM框架内，KCl和KGlu与这些基团的不同相互作用为其对PCNA解离的对比效应提供了分子层面的解释。这些结果表明，蛋白质折叠研究中建立的趋势不能假定延伸至蛋白质解离平衡。<h4>仅目录</h4>",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "pubmed:43039905",
+      "title": "Rapid assessment of chemical complementarity of ligands for protein design.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43039905/index.html",
+      "meta": [
+        "Petrenas, Rokas; Ozga, Katarzyna; Chubb, Joel J; Romanyuk, Andrey V; Alibhai, Dominic; McManus, Jennifer J; Leggett, Graham J; Scrutton, Nigel S; Oliver, Thomas A A; Woolfson, Derek N",
+        "Nature communications",
+        "2026-11-17"
+      ],
+      "tags": [],
+      "summary": "该文提出一种基于物理的快速计算方法，为从头设计的蛋白质生成小分子靶标的等排且化学互补的结合口袋，并通过实验验证了微摩尔级亲和力及活细胞应用，核心贡献在蛋白质结构设计中的配体结合位点计算建模。",
+      "abstract": "Driven by deep-learning methods, computational protein design can now rapidly generate de novo structures, opening new frontiers for creating proteins that bind small molecules tightly and specifically, although achieving predictable and tunable binding remains challenging. Here we address this with a rapid physics-based computational method to generate isosteric and chemically complementary binding pockets for small-molecule targets in de novo designed proteins. We test this experimentally by constructing and characterizing binding proteins for several synthetic and natural chromophores. By evaluating only single-digit numbers of designs, the pipeline delivers stable proteins with pre-organised binding sites in apo structures confirmed by X-ray crystallography, which bind the targets with micromolar affinities or better. To illustrate the scope and applications of this approach, we incorporate selective and coupled chromophore-binding sites in a two-domain de novo protein enabling controlled energy transfer between the two sites, and we develop a small de novo binding protein that can be used in live mammalian cells to visualise sub-cellular structures. 在深度学习方法驱动下，计算蛋白质设计现已能快速生成全新结构，为创造紧密且特异结合小分子的蛋白质开辟了新前沿，尽管实现可预测和可调谐的结合仍具挑战性。在此，我们通过一种基于物理学的快速计算方法来解决这一问题，该方法能在全新设计的蛋白质中为小分子靶标生成等排且化学互补的结合口袋。我们通过构建并表征针对多种合成及天然发色团的结合蛋白，对此进行了实验验证。仅评估个位数数量的设计，该流程即可产出具有预组织结合位点的稳定蛋白质，其脱辅基结构经X射线晶体学确认，并以微摩尔级或更高亲和力结合靶标。为展示该方法的应用范围与潜力，我们在一个双结构域全新蛋白质中整合了选择性和偶联的发色团结合位点，实现两位置间的受控能量转移，并开发了一种小型全新结合蛋白，可用于活体哺乳动物细胞中可视化亚细胞结构。",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "pubmed:43040176",
+      "title": "Structural dynamics of phosphorylated and ATP-bound glycogen synthase kinase-3 beta revealed by microsecond molecular dynamics simulations.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43040176/index.html",
+      "meta": [
+        "Yadav, Manisha; Sahu, Sunil; Jujjavarapu, Satya Eswari",
+        "Journal of molecular modeling",
+        "2026-11-17"
+      ],
+      "tags": [],
+      "summary": "该文通过微秒级全原子分子动力学模拟，研究Tyr216磷酸化对GSK3beta激酶在apo和ATP结合态下结构动态的影响，属于蛋白质构象动态的物理模拟研究，与本课题高度相关。",
+      "abstract": "CONTEXT: Glycogen synthase kinase-3beta (GSK3beta) is a multifunctional serine/threonine kinase involved in a variety of cellular signaling pathways and has been associated with cancer, diabetes, and neurodegenerative disorders. Phosphorylation of Tyr216 is an important regulatory modification of GSK3beta, but the effect of this modification on the structural dynamics of the kinase remains poorly understood. In this study, we investigated the effect of phosphorylation of Tyr216 on GSK3beta in both apo and ATP-bound states using microsecond molecular dynamics simulations. We simulated the unphosphorylated apo, phosphorylated apo and phosphorylated ATP-bound GSK3beta for 1 micros.Tyr216 phosphorylation decreased conformational fluctuations in important functional regions such as the activation loop, hinge region, glycine-rich loop, and alphaC-helix. The phospho-ATP bound system exhibited improved structural stability, continuous salt-bridge interactions and a more constrained conformational landscape than the respective apo state. Further analysis of the principal component and free energy landscape also suggested that phosphorylation stabilizes energetically favorable and dynamically conserved conformations. These findings provide atomic details on the phosphorylation-mediated regulation of GSK3beta and its consequences on protein structural dynamics. METHODS: All-atom molecular dynamics simulations were performed for 1 micros under explicit-solvent conditions in the Schrodinger Maestro molecular modeling environment for each system. Structural and dynamic properties were evaluated by root-mean-square deviation, root-mean-square fluctuation, salt-bridge analysis, principal component analysis, and free-energy landscape analysis. 糖原合成酶激酶-3β（GSK3β）是一种多功能丝氨酸/苏氨酸激酶，参与多种细胞信号通路，并与癌症、糖尿病和神经退行性疾病相关。Tyr216的磷酸化是GSK3β的重要调控修饰，但该修饰对激酶结构动力学的影响仍知之甚少。在本研究中，我们利用微秒级分子动力学模拟，探讨了Tyr216磷酸化对GSK3β在无配体（apo）和三磷酸腺苷（ATP）结合状态下的影响。我们分别模拟了未磷酸化的apo、磷酸化的apo以及磷酸化的ATP结合GSK3β，时长各为1微秒。Tyr216磷酸化降低了激活环、铰链区、甘氨酸富集环和αC-螺旋等重要功能区域的结构波动。与相应的apo状态相比，磷酸化的ATP结合系统表现出更高的结构稳定性、持续的盐桥相互作用以及更受限的构象景观。主成分分析和自由能景观的进一步分析也表明，磷酸化稳定了能量上有利且动态保守的构象。这些发现为磷酸化介导的GSK3β调控及其对蛋白质结构动力学的影响提供了原子层面的细节。方法：在Schrodinger Maestro分子建模环境中，对每个系统在显式溶剂条件下进行了1微秒的全原子分子动力学模拟。通过均方根偏差、均方根波动、盐桥分析、主成分分析和自由能景观分析评估了结构和动态特性。",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "pubmed:43043707",
+      "title": "Unconventional modulation of Na(v)1.4 by a scorpion toxin through cooperative binding to voltage sensor and the pore domain.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43043707/index.html",
+      "meta": [
+        "Zhou, Xi; Wang, Huan; Lu, Minjuan; Cong, Ye; Zhang, Jiangtao; Chen, Minzhi; Cai, Jialing; Zhang, Jichen; Liu, Qihang; Huang, Junhao; Yan, Nieng; Jin, Xueqin; Liu, Zhonghua",
+        "Proceedings of the National Academy of Sciences of the United States of America",
+        "2026-11-17"
+      ],
+      "tags": [],
+      "summary": "该文通过冷冻电镜结构和分子动力学模拟揭示蝎毒毒素LmNaTx1对钠通道Na(v)1.4的双模态调控机制，虽对象为膜蛋白而非可溶性蛋白，但结构解析与MD模拟方法对蛋白质结构计算研究具有参考价值。",
+      "abstract": "Voltage-gated sodium (Na(v)) channels are targeted by animal peptide toxins, which serve as powerful molecular probes for dissecting channel structure-function relationships and lead molecules for drug discovery. beta-scorpion toxins trap voltage sensor domains to remodel Na(v) channel gating, yet high-resolution structural evidence defining this process remains elusive. Here, we characterize LmNaTx1, a beta-scorpion toxin from Lychas mucronatus. LmNaTx1 exerts state-dependent bimodal modulation on Na(v)1.4: it facilitates channel activation while suppressing sodium conductance, accelerates slow-inactivation onset, and delays recovery from slow inactivation. We solved the 2.68 A cryo-EM structure of the LmNaTx1-hNa(v)1.4 complex, revealing that LmNaTx1 inserts into the extracellular cleft jointly formed by domain II voltage sensor (VSD(II)) and the extracellular loop III (ECL(III)) of the pore domain. Toxin binding remodels the S3-S4(II) loop and displaces S0/S3(II) helices to trap VSD(II) within a pre-activated intermediate state. MD simulations recapitulate step-wise VSD(II) conformational transitions and demonstrate that toxin-driven rearrangements tighten the intracellular pore gate. Mutagenesis combined with electrophysiology confirm that VSD(II) trapping remodels the activation and inactivation gating, whereas ECL(III) engagement contributes both to inhibition and activation. Subtype-specific sequence variations in the ECL(III) region underlie the prominent species- and isoform-dependent activities of the toxin toward insect and mammalian Na(v) channels. Our study provides a structural basis for the dual-action mechanisms of beta-scorpion toxins on Na(v) channels and presents a structural framework for understanding toxin binding, channel gating modulation, ecological adaptation, and rational drug design. 电压门控钠（Na(v)）通道是动物肽毒素的靶标，这些毒素作为解析通道结构-功能关系的强大分子探针，以及药物发现的先导分子。β-蝎毒素通过捕获电压传感器结构域来重塑Na(v)通道的门控机制，然而定义这一过程的高分辨率结构证据仍然难以捉摸。在此，我们表征了LmNaTx1，一种来自Lychas mucronatus的β-蝎毒素。LmNaTx1对Na(v)1.4发挥状态依赖的双模态调节：它促进通道激活同时抑制钠电导，加速慢失活的发生，并延迟从慢失活中的恢复。我们解析了LmNaTx1-hNa(v)1.4复合物的2.68 Å冷冻电镜结构，揭示LmNaTx1插入由结构域II电压传感器（VSD(II)）和孔结构域胞外环III（ECL(III)）共同形成的胞外裂隙中。毒素结合重塑S3-S4(II)环，并移位S0/S3(II)螺旋，将VSD(II)捕获在预激活中间状态。分子动力学模拟重现了VSD(II)逐步的构象转变，并证明毒素驱动的重排收紧胞内孔道门。诱变结合电生理学确认，VSD(II)捕获重塑激活和失活门控，而ECL(III)的参与同时促进抑制和激活。ECL(III)区域的亚型特异性序列变异构成了毒素对昆虫和哺乳动物Na(v)通道显著的物种及亚型依赖性活性。我们的研究为β-蝎毒素对Na(v)通道的双重作用机制提供了结构基础，并为理解毒素结合、通道门控调节、生态适应及合理药物设计提供了结构框架。",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "pubmed:43044348",
+      "title": "From static structures to conformational ensembles: Artificial intelligence for protein sampling and dynamics.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43044348/index.html",
+      "meta": [
+        "Pasos-Trejo, Aldo S; Bonneau, Klara; Guljas, Andrea; Molina-Taborda, Ana; Clementi, Cecilia",
+        "Current opinion in structural biology",
+        "2026-11-17"
+      ],
+      "tags": [],
+      "summary": "该综述系统梳理了AI驱动的蛋白质构象系综采样与动力学建模方法，涵盖加速MD、直接采样及混合策略，紧扣蛋白质结构计算核心问题，虽为综述但主题高度相关且具启发性。",
+      "abstract": "After sparking a revolution in protein structure prediction, machine learning (ML), and artificial intelligence (AI) are now reshaping the modeling of protein conformational ensembles and dynamics. A fast, scalable, and accurate representation of protein conformational ensembles could enable genome-scale studies of protein function, with broad applications in drug discovery and protein engineering. The challenges associated with this goal, however, are far greater than those involved in single structure prediction because of the broad timescales spanned by protein motion, the complex relationship between sequence and dynamics, and the scarcity of datasets with experimental measurements. Despite these difficulties, many promising solutions have emerged in recent years, ranging from accelerated molecular dynamics to direct sampling of the conformational distribution, as well as some hybrid methods. Here, we review recent AI-powered approaches to tackle protein dynamics and conformational sampling, and outline their current limitations. 在引发蛋白质结构预测革命之后，机器学习（ML）和人工智能（AI）正重塑蛋白质构象集合与动力学的建模方式。一种快速、可扩展且准确的蛋白质构象集合表示方法，有望实现蛋白质功能的基因组规模研究，并在药物发现和蛋白质工程中具有广泛应用。然而，实现这一目标所面临的挑战远大于单一结构预测，原因在于蛋白质运动跨越的广泛时间尺度、序列与动力学之间的复杂关系，以及实验测量数据集的稀缺性。尽管存在这些困难，近年来已涌现出许多有前景的解决方案，从加速分子动力学到构象分布的直接采样，以及一些混合方法。在此，我们回顾了近期基于AI的方法，用于处理蛋白质动力学和构象采样，并概述了它们当前的局限性。",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "pubmed:43045138",
+      "title": "[A new chemical biology strategy for studying four natures and five flavors theory of traditional Chinese medicine].",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43045138/index.html",
+      "meta": [
+        "Wei, Tian-Tian; Zeng, Ke-Wu",
+        "Zhongguo Zhong yao za zhi = Zhongguo zhongyao zazhi = China journal of Chinese materia medica",
+        "2026-11-17"
+      ],
+      "tags": [],
+      "summary": "该综述从中药四性五味理论出发，提出利用结构生物学、AI结构预测和分子模拟研究天然产物与靶蛋白构象调控的化学生物学策略，虽非直接蛋白质结构计算研究，但方法框架可迁移至蛋白结构计算领域。",
+      "abstract": "The four natures and five flavors theory is one of the core frameworks in traditional Chinese medicine(TCM) for characterizing the medicinal properties and action patterns of Chinese materia medica. However, its modern interpretation remains limited by the gap between empirical description and mechanism understanding. From the perspective of TCM chemical biology, this review takes the Four Natures and Five Flavors theory as a starting point and proposes an experimentally testable research strategy. We suggest that the medicinal properties associated with the Four Natures and Five Flavors may arise from the coordinated actions of multiple natural constituents on chemosensory targets and related functional networks. Current evidence indicates that natural products can act on G protein-coupled receptors, transient receptor potential channels, and other chemosensory proteins, thereby modulating target conformations and downstream signaling and providing molecular entry points for investigating nature-and flavor-related properties. Advances in structural biology now enable the recognition modes and conformational changes of natural molecules interacting with their target proteins to be resolved at near-atomic detail, while AI-assisted structure prediction and molecular simulation provide complementary tools for mechanistic analysis and candidate screening. On this basis, we propose a TCM chemical biology framework in which pharmacologically active constituents serve as the material basis and nature-and flavor-related targets as mechanistic entry points, with particular emphasis on target conformational regulation, cellular and molecular mechanisms, and validation of disease-and syndrome-related phenotypes. This framework may provide a basis for modern studies of the Four Natures and Five Flavors theory and support TCM quality evaluation, bioactive constituent discovery, and innovative drug research. 四气五味理论是中医药学中表征中药药性特征与作用规律的核心框架之一，然而其现代诠释仍受限于经验描述与机制理解之间的鸿沟。本文从中医药化学生物学视角出发，以四气五味理论为切入点，提出一种可实验检验的研究策略。我们建议，四气五味相关的药性可能源于多种天然成分对化学感觉靶点及相关功能网络的协同作用。现有证据表明，天然产物可作用于G蛋白偶联受体、瞬时受体电位通道及其他化学感觉蛋白，从而调节靶点构象及下游信号传导，为研究寒热温凉与辛甘酸苦咸等药性相关属性提供分子切入点。结构生物学的进展使得天然分子与靶蛋白相互作用的识别模式及构象变化得以在近原子分辨率下解析，而人工智能辅助的结构预测与分子模拟则为机制分析和候选筛选提供补充工具。在此基础上，我们提出一个中医药化学生物学框架，以药理活性成分为物质基础、以寒热温凉及五味相关靶点为机制切入点，特别强调靶点构象调控、细胞与分子机制以及疾病和证候相关表型的验证。该框架可能为四气五味理论的现代研究提供基础，并支持中药质量评价、生物活性成分发现及创新药物研究。",
+      "date": "2026-11-17"
+    },
+    {
+      "id": "arxiv:2611.20986v1",
+      "title": "Calpha: Toward Native Biomolecular Intelligence in a General-Purpose Language Model",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/arxiv/2611.20986v1/index.html",
+      "meta": [
+        "Yong Liu; Zhanpeng Shi; Peicong Lin; Zhenyi Zhong; Yizhou Dang; Wendi Wu; Haoling Li; Shuangjia Zheng",
+        "arXiv",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文提出Calpha，将大语言模型与蛋白质结构预测头结合，使LLM能直接输出单链蛋白结构，属于蛋白质结构预测与AI方法融合的创新工作，与本课题高度相关。",
+      "abstract": "Biomolecular foundation models predict the structures of proteins and their complexes accurately, and large language models (LLMs) reason in natural language, but the two remain separate: the abilities of the former are not part of a general-purpose LLM, and the reasoning of the latter does not enter a structure prediction. Calpha aims at one general model that folds proteins and complexes, understands protein sequence and structure, and lets its language reasoning influence the structures it predicts. This report covers the first step, in which an LLM outputs single-chain protein structures. Qwen3.5-9B reads a sequence enriched with ESM2 residue features. It can respond in text or emit a token that invokes a pretrained SimpleFold structure head, which receives information about the protein only through Qwen's residue states. Under a fixed folding request, the head achieves mean TM-scores of 0.808 on the FoldBench-334 development set, 0.635 on CASP16 domains and 0.900 on a CAMEO-style PDB set. We compare these predictions with a baseline in which ESM2-3B encodes the sequence and a fine-tuned SimpleFold-3B head predicts the coordinates. The two systems also differ in trainable weights, training duration and crop length. For chains of 100--299 residues, all three paired confidence intervals include zero. At 300--600 residues, the mean differences are -0.044, -0.160 and -0.025, respectively. In a separate test, four English request types triggered folding on every evaluated example. Protein training reduced accuracy on a 350-item MMLU-Pro subset from 77.4% to 70.3%. An LLM can therefore output single-chain structures from its own states, with lower long-chain scores in the current comparisons and reduced accuracy on the evaluated MMLU-Pro subset. Complex prediction, structure understanding and the effect of language reasoning on the predicted coordinates remain future work. 生物分子基础模型能够准确预测蛋白质及其复合物的结构，而大型语言模型（LLMs）在自然语言中进行推理，但两者仍保持分离：前者的能力不包含在通用LLM中，后者的推理也不进入结构预测。Calpha旨在构建一个通用模型，既能折叠蛋白质和复合物，又能理解蛋白质序列和结构，并让其语言推理影响所预测的结构。本报告涵盖第一步，即LLM输出单链蛋白质结构。Qwen3.5-9B读取富含ESM2残基特征的序列。它可以以文本形式响应，或发出一个令牌，调用预训练的SimpleFold结构头，该结构头仅通过Qwen的残基状态获取蛋白质信息。在固定折叠请求下，该结构头在FoldBench-334开发集上达到平均TM分数0.808，在CASP16结构域上为0.635，在CAMEO风格的PDB集上为0.900。我们将这些预测与基线进行比较，其中ESM2-3B编码序列，微调的SimpleFold-3B头预测坐标。两个系统在可训练权重、训练持续时间和裁剪长度方面也有所不同。对于100-299残基的链，所有三个配对置信区间均包含零。在300-600残基时，平均差异分别为-0.044、-0.160和-0.025。在另一项测试中，四种英语请求类型在每个评估示例上都触发了折叠。蛋白质训练将350项MMLU-Pro子集的准确率从77.4%降至70.3%。因此，LLM可以从其自身状态输出单链结构，在当前比较中长链分数较低，且在评估的MMLU-Pro子集上准确率降低。复合物预测、结构理解以及语言推理对预测坐标的影响仍是未来工作。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "arxiv:2611.20998v1",
+      "title": "A tunable multi-gated platform for superlattice engineering in bilayer graphene",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/arxiv/2611.20998v1/index.html",
+      "meta": [
+        "Saisab Bhowmik; Satyarth Srivastav; Aditya Mehta; Robin Bajaj; Suvronil Datta; Rohit S Bhandari; Nikhlesh S. Mehta; Kenji Watanabe; Takashi Taniguchi; Manish Jain; Hridis K. Pal; U. Chandni",
+        "arXiv",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文研究双层石墨烯中的门控超晶格电子学，不涉及蛋白质结构计算，与本课题无关。",
+      "abstract": "Periodic potentials with length scales much larger than crystal lattice constants can generate low-energy electronic minibands. While small-angle twisted van der Waals heterostructures have been widely used to realize such physics, correlated phases are often limited by twist-angle inhomogeneity, strain, and disorder. Here, we investigate high-quality Bernal bilayer graphene placed on a patterned graphite gate, featuring a triangular array of holes, forming a new class of \"gate-engineered\" superlattices tunable through three independent electrostatic gates. Near the charge neutrality point, we observe insulating states characteristic of miniband formation. Temperature-dependent transport reveals activated gaps consistent with theory, and Hall measurements indicate charge-carrier inversion. Notably, the superlattice can be reconfigured electrostatically using various gate combinations, enabling flexible band-structure design without mechanical twisting. The results highlight a new route to band engineering, potentially extendable to complex periodic structures that are untenable in natural materials. 周期势场的长度尺度远大于晶格常数时，可产生低能电子微带。尽管小角度扭转范德华异质结构已被广泛用于实现此类物理现象，但相关相态常受限于扭转角不均匀性、应变和无序。在此，我们研究了置于图案化石墨栅极上的高质量伯纳尔双层石墨烯，该栅极具有三角形孔阵列，形成一类新型“栅极工程”超晶格，可通过三个独立静电栅极进行调控。在电荷中性点附近，我们观察到微带形成的绝缘态特征。温度依赖的输运测量揭示了与理论一致的激活能隙，霍尔测量表明载流子反转。值得注意的是，该超晶格可通过多种栅极组合进行静电重构，实现无需机械扭转的灵活能带结构设计。这些结果突显了能带工程的新途径，并可能扩展到天然材料中难以实现的复杂周期结构。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "arxiv:2611.21857v1",
+      "title": "tmol: a GPU-accelerated implementation of the Rosetta energy function for machine learning",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/arxiv/2611.21857v1/index.html",
+      "meta": [
+        "Andrew Leaver-Fay; Kieran Didi; Jeff Flatten; Alex Ford; Guangfeng Zhou; Nathaniel Corley; Hahnbeom Park; Maxwell W. Kazman; Rafael I. Brent; Joseph Kleinhenz; Henry Solberg; Andrew M. Watkins; Brian Kuhlman; David Baker; Frank DiMaio",
+        "arXiv",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文开发了GPU加速的PyTorch库tmol，实现Rosetta能量函数的可微打分与结构精修，并用于生成式蛋白设计，直接服务于蛋白质结构计算与AI方法结合。",
+      "abstract": "Physics-inspired forcefields complement generative machine learning models, showing better generalization beyond the training distribution. However, these forcefields are typically slow to evaluate, and their derivatives are difficult to integrate into ML frameworks. We introduce tmol, a GPU-native PyTorch library implementing the state-of-the-art RosettaGenFF forcefield. tmol supports efficient batched differentiable scoring and whole-structure refinement with up to 362-fold throughput increase (batched). Used as a reward in generative protein design, tmol increases hydrogen bonds and water bridges at designed interfaces. 受物理学启发的力场（forcefields）补充了生成式机器学习模型，在训练分布之外展现出更好的泛化能力。然而，这些力场通常评估速度较慢，且其导数难以集成到机器学习框架中。我们引入了tmol，一个GPU原生的PyTorch库，实现了最先进的RosettaGenFF力场。tmol支持高效的批量可微评分和全结构精修，吞吐量提升高达362倍（批量处理）。在生成式蛋白质设计中用作奖励时，tmol增加了设计界面处的氢键和水桥。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "biorxiv:10.64898/2026.11.13.766344",
+      "title": "Know Thy Neighbour: Benchmarking Protein Language Model Embedding-Based Annotation Reveals Anisotropy Substantially Impacts Retrieval",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.13.766344/index.html",
+      "meta": [
+        "George Bouras; Robert A. Edwards",
+        "bioRxiv",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文基准测试蛋白语言模型嵌入用于功能注释的检索性能，发现嵌入各向异性严重影响远程同源检索，并提出ZCA白化校正方法，虽非直接结构预测或生成，但涉及蛋白序列嵌入的结构相关功能推断，方法可迁移至结构计算任务。",
+      "abstract": "Functional annotation using protein language models (‘pLMs’) usually proceeds by transferring the function of a query’s nearest neighbour in a reference database. A major drawback is that embedding-based annotation transfer has no null model, i.e. no accepted way to set a cosine-similarity threshold to control false positives. This contrasts with traditional bioinformatics methods, including sequence- and structure-based alignment tools, which rank hits with E-values derived from explicit null models. Here, we benchmark final-layer, mean-pooled embeddings from twelve models against MMseqs2 and Foldseek for remote-homology retrieval on curated datasets based on Swiss-Prot and SCOPe, fixing per-model thresholds at a 1% false-positive rate and probing the score with a ladder of synthetic decoys. On Swiss-Prot, pLMs without retrieval training recover at most 15% of remote homologs at this operating point, against 85% for MMseqs2, and for the ESM-2 and ESM-C families shuffled decoys have higher cosine similarities to their nearest database hits than real remote homologs do. These two pLM families exhibit extreme anisotropy, using fewer than 15 effective dimensions out of 640–2560, and low effective dimensionality is strongly associated with poor performance across models. Applying ZCA whitening, fit on the reference database, to the embeddings sharply raises threshold-free Top-1 superfamily retrieval, e.g. for ESM-2 650M from 59% to 88% on SCOPe, and generally improves remote homology sensitivity at a fixed false-positive rate. As correcting embedding anisotropy requires only the reference database and is compute cheap, it should be considered and tested for any pLM embedding-based annotation task. 使用蛋白质语言模型（‘pLMs’）进行功能注释通常通过将查询序列在参考数据库中的最近邻功能转移来实现。一个主要缺点是，基于嵌入的注释转移没有零模型，即没有公认的方法来设置余弦相似度阈值以控制假阳性。这与传统生物信息学方法形成对比，包括基于序列和结构的比对工具，这些工具通过显式零模型得出的E值对命中进行排序。在此，我们针对基于Swiss-Prot和SCOPe的精选数据集，对十二种模型的最终层、均值池化嵌入与MMseqs2和Foldseek进行远程同源检索基准测试，将每个模型的阈值固定在1%假阳性率，并用一系列合成诱饵探测得分。在Swiss-Prot上，未经过检索训练的pLMs在此操作点最多恢复15%的远程同源物，而MMseqs2为85%，且对于ESM-2和ESM-C家族，打乱的诱饵与其最近数据库命中的余弦相似度高于真实远程同源物。这两个pLM家族表现出极端各向异性，在640–2560维中使用少于15个有效维度，且低有效维度与模型性能差强相关。将基于参考数据库拟合的ZCA白化应用于嵌入，显著提高了无阈值Top-1超家族检索，例如，在SCOPe上，ESM-2 650M从59%提升至88%，并在固定假阳性率下普遍提高了远程同源敏感性。由于校正嵌入各向异性仅需参考数据库且计算成本低，因此对于任何基于pLM嵌入的注释任务，都应考虑并测试此方法。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "biorxiv:10.64898/2026.11.13.766391",
+      "title": "ProtFlap: Structure-based Deep Learning Prediction of Protein Flexibility from Atomic Energy Networks",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.13.766391/index.html",
+      "meta": [
+        "Humaira Lubna; Yoonjoo Choi",
+        "bioRxiv",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文提出图神经网络框架ProtFlap，从静态蛋白结构预测残基级柔性，结合原子能量特征，绕过昂贵MD模拟，属于蛋白质结构计算与AI方法结合的核心研究。",
+      "abstract": "Protein flexibility is a key determinant of molecular recognition, catalysis, and regulation, yet remains difficult to characterise at scale. Molecular dynamics (MD) simulations provide detailed descriptions of time-dependent dynamics but are computationally expensive. Although recent AI-based structure prediction methods have substantially improved access to high-quality static protein structures, they inherently lack information regarding the dynamic fluctuations essential for functional understanding. There is therefore a need for scalable, structure-based computational approaches that can infer intrinsic protein flexibility without explicit dynamical sampling. We present ProtFlap, a graph neural network framework for predicting relative residue-level flexibility directly from static protein structures. ProtFlap represents proteins as residue interaction graphs and integrates empirical atomic energy features extracted from a single energy-minimised snapshot with structural and sequence-derived descriptors. Central to our approach is the hypothesis that the local atomic energy network encoded in a frozen protein structure contains sufficient information to estimate structural flexibility. Trained using atomic mobility labels, quantified via normalised root-mean-square fluctuation (RMSF) derived from short MD simulations, ProtFlap achieves robust and accurate flexibility prediction across diverse protein domains. Feature attribution analysis reveals that van der Waals–related energy terms are the dominant contributors to the prediction. Key Points ProtFlap is a graph neural network that predicts intrinsic residue-level protein flexibility. The framework evaluates single, static structures, bypassing computationally expensive molecular dynamics simulations. Predictions are physically grounded by integrating structural descriptors with empirical atomic energy terms. Feature analysis reveals that local thermodynamic constraints, primarily Van der Waals forces, dominate flexibility prediction. 蛋白质柔性是分子识别、催化和调控的关键决定因素，然而在大规模尺度上对其进行表征仍然困难。分子动力学 (molecular dynamics, MD) 模拟提供了时间依赖性动力学的详细描述，但计算成本高昂。尽管近期基于人工智能的结构预测方法显著提升了对高质量静态蛋白质结构的获取能力，但这些方法本质上缺乏对功能理解至关重要的动态波动信息。因此，需要可扩展的、基于结构的计算方法，无需显式动力学采样即可推断蛋白质的内在柔性。我们提出了ProtFlap，一种图神经网络框架，可直接从静态蛋白质结构预测残基级别的相对柔性。ProtFlap将蛋白质表示为残基相互作用图，并整合从单一能量最小化快照中提取的经验原子能量特征，以及结构和序列衍生描述符。我们方法的核心假设是，冻结蛋白质结构中编码的局部原子能量网络包含足够的信息来估计结构柔性。利用原子迁移率标签（通过短时MD模拟导出的归一化均方根波动 (normalized root-mean-square fluctuation, RMSF) 量化）进行训练，ProtFlap在多种蛋白质结构域上实现了稳健且准确的柔性预测。特征归因分析揭示，范德华相关能量项是预测的主要贡献因素。要点 ProtFlap是一种预测残基级别内在蛋白质柔性的图神经网络。该框架评估单一静态结构，绕过了计算成本高昂的分子动力学模拟。通过整合结构描述符与经验原子能量项，预测具有物理基础。特征分析表明，局部热力学约束（主要是范德华力）主导柔性预测。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "pubmed:43035223",
+      "title": "Electrospun potato protein-based composite nanofibers with core-shell structure for curcumin delivery and fruit preservation.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43035223/index.html",
+      "meta": [
+        "Wang, Xingzhi; Zou, Youning; Chen, Ni; Ye, Yuanping; Liao, Shujin; Zhen, Yadong; Chen, Zicong; Jiang, Lu; Zhao, Suqing",
+        "International journal of biological macromolecules",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文研究马铃薯蛋白基复合纳米纤维用于姜黄素递送和水果保鲜，虽涉及分子对接和MD模拟，但核心对象是食品包装材料而非蛋白质结构计算，方法仅作为辅助验证，与课题关系较弱。",
+      "abstract": "Low-molecular-weight proteins offer great promise in the field of sustainable food packaging but suffer from poor mechanical and water stability. This study proposes a multi-level synergistic strategy that utilizes composition, cross-linking, and core-shell structure design to transform low-cost potato protein (PP), a byproduct, into high-performance functional nanofibers. By optimizing the PP: Pul mass ratio (2:8) and applying glutaraldehyde (GA) cross-linking treatment, the performance of the PP-based nanofibers was significantly improved, with the best tensile strength of 0.269 MPa, an elongation at break of 6.5%, a higher water contact angle, and enhanced water stability. Molecular docking and molecular dynamics simulations suggested the presence of a dense hydrogen-bond network between PP and Pul, which may contribute to the enhanced mechanical properties of PP/Pul nanofibers. Furthermore, PP/Pul composite nanofibers with a core-shell structure were prepared via coaxial electrospinning to achieve the efficient encapsulation and controlled release of photosensitive curcumin. The curcumin retention rate of core-shell nanofibers (PP-2:8 Cur) reached 46.2% after 24 h of UV irradiation, with release behavior conforming to first-order diffusion and sustained release, with significantly reduced burst release. Strawberry preservation experiments demonstrated that curcumin-loaded core-shell-structured nanofibers could significantly inhibit water loss, color deterioration, and organic acid depletion in strawberries, and effectively extend their shelf life from 3 to 7 days at room temperature. This study provides a paradigm for upgrading low-molecular-weight plant proteins into functional food packaging materials through a multi-level synergistic strategy. 低分子量蛋白质在可持续食品包装领域展现出巨大潜力，但其机械性能和水稳定性较差。本研究提出一种多层级协同策略，利用组成、交联和核壳结构设计，将低成本马铃薯蛋白（PP）——一种副产物——转化为高性能功能性纳米纤维。通过优化PP：普鲁兰多糖（Pul）质量比（2:8）并应用戊二醛（GA）交联处理，PP基纳米纤维的性能显著提升，最佳拉伸强度为0.269 MPa，断裂伸长率为6.5%，水接触角更高，水稳定性增强。分子对接和分子动力学模拟表明，PP与Pul之间存在致密的氢键网络，这可能有助于增强PP/Pul纳米纤维的机械性能。此外，通过同轴静电纺丝制备了具有核壳结构的PP/Pul复合纳米纤维，以实现光敏性姜黄素的高效封装和控释。核壳纳米纤维（PP-2:8 Cur）在紫外照射24小时后的姜黄素保留率达到46.2%，释放行为符合一级扩散和持续释放，且突释显著减少。草莓保鲜实验表明，负载姜黄素的核壳结构纳米纤维能显著抑制草莓的水分流失、色泽劣变和有机酸消耗，并在室温下有效将其货架期从3天延长至7天。本研究为通过多层级协同策略将低分子量植物蛋白升级为功能性食品包装材料提供了范例。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "pubmed:43035514",
+      "title": "MxB N-terminus adopts a stable alpha-helix to engage the HIV-1 capsid trimer interface.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43035514/index.html",
+      "meta": [
+        "Zhu, Yanan; Rey, Juan S; Shen, Juan; Perilla, Juan R; Zhang, Peijun",
+        "Nature communications",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文通过冷冻电镜和全原子分子动力学模拟解析了MxB N端与HIV-1衣壳三聚体界面的结合结构，属于蛋白质结构计算与实验结合的研究，方法上使用MD模拟，对象和问题均聚焦于蛋白质结构相互作用。",
+      "abstract": "The HIV-1 capsid, composed of capsid (CA) proteins arranged into a conical surface lattice, serves as a critical platform for host-pathogen interactions. Many host cofactors regulate HIV-1 infection by selectively recognizing the higher-order CA lattice rather than individual monomers or capsomers. Among these, Myxovirus resistance protein B (MxB) is a key cellular restriction factor that binds the capsid via its N-terminal fragment containing an arginine-rich motif (RRR), blocking HIV-1 infection at early infection stages. However, the structural basis of this interaction has remained elusive. Here, we present a structural characterization of the CA lattice in complex with the MxB N-terminal fragment using cryo-electron tomography and subtomogram averaging. Combining cryoEM structures with EM-guided all-atom molecular dynamics simulations, we identify residue-specific interactions between MxB and the CA trimer interfaces. Notably, residues 10-20 of the MxB N-terminus adopt an alpha-helical conformation that stabilizes binding at the CA trimer interface, revealing a distinct mode of capsid engagement. These findings provide insight into arginine-rich motif-mediated recognition by MxB and other host factors and establish a structural framework for the development of capsid-targeting antiviral therapeutics. HIV-1衣壳由衣壳（CA）蛋白排列成锥形表面晶格构成，是宿主-病原体相互作用的关键平台。许多宿主辅因子通过选择性识别高阶CA晶格而非单个单体或衣壳体来调控HIV-1感染。其中，黏病毒抗性蛋白B（MxB）是一种关键的细胞限制因子，通过其含有精氨酸富集基序（RRR）的N端片段结合衣壳，在感染早期阶段阻断HIV-1感染。然而，这种相互作用的结构基础至今仍不明确。在此，我们利用冷冻电子断层扫描和亚断层图平均，呈现了CA晶格与MxB N端片段复合物的结构表征。结合冷冻电镜结构与电镜引导的全原子分子动力学模拟，我们鉴定了MxB与CA三聚体界面之间的残基特异性相互作用。值得注意的是，MxB N端的第10-20位残基采用α-螺旋构象，稳定了在CA三聚体界面处的结合，揭示了一种独特的衣壳结合模式。这些发现为精氨酸富集基序介导的MxB及其他宿主因子的识别提供了见解，并为开发靶向衣壳的抗病毒治疗药物建立了结构框架。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "pubmed:43036125",
+      "title": "Liver T1, T2, T2*, and PDFF Mapping at 0.55 T Using Rosette MRF With Optimized Sequence Design and Deep Image Reconstruction.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43036125/index.html",
+      "meta": [
+        "Griesler, Tom; Hamilton, Jesse; Cummings, Evan; Richardson, Jacob; Whiteman, Andrew; Gram, Maximilian; Cruz, Gastao; Hussain, Hero; Seiberlich, Nicole",
+        "Magnetic resonance in medicine",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文研究肝脏MRI定量成像的MRF序列优化与深度学习重建，不涉及蛋白质结构计算，与本课题无关。",
+      "abstract": "PURPOSE: Quantitative imaging on mid-field (0.55 T) MRI systems can suffer from poor precision due to low SNR. This work presents an MRF pulse sequence optimized with Cramer-Rao lower bound (CRLB) and combined with a multi-echo deep image prior (DIP) reconstruction for co-registered T1/T2/T2*/PDFF mapping in the liver at 0.55 T within a single breath-hold. METHODS: A 20 s 2D multi-echo rosette MRF breath-hold acquisition was implemented on a 0.55 T wide-bore system. The sequence design was optimized via pseudorandom search using a CRLB-based objective for T1/T2 encoding and compared with reference designs. Data were reconstructed using (i) an iterative low-rank (LR) reconstruction and (ii) a multi-echo DIP jointly modeling TR- and echo-domain dynamics including B0 effects. Water/fat separation preceded dictionary matching for T1/T2; curve fitting was used to calculate T2* and PDFF was derived from M0 with noise-bias correction. The method was evaluated in numerical simulations, NIST and fat-fraction phantom scans, and in vivo acquisitions in 10 healthy subjects. A linear mixed-effects model was used to evaluate the effects of sequence design and reconstruction method on mapping accuracy and precision. RESULTS: Optimized sequences achieved lower CRLB cost than reference designs and, in simulations, CRLB cost was correlated with T1/T2 ROI variability (R(2) = 0.76 LR; R(2) = 0.83 DIP). Phantom experiments showed agreement with reference values. In vivo, both sequence optimization and DIP reconstruction significantly reduced the standard deviation of all four parameters in liver ROIs. CONCLUSION: CRLB-guided acquisition and multi-echo DIP reconstruction enable accurate and precise liver MRF T1/T2/T2*/PDFF mapping at 0.55 T in a single breath-hold. 目的：中场（0.55 T）MRI系统上的定量成像可能因低信噪比（SNR）而精度较差。本研究提出了一种利用Cramer-Rao下界（CRLB）优化并联合多回波深度图像先验（DIP）重建的MRF脉冲序列，用于在0.55 T下单次屏气内进行肝脏T1/T2/T2*/PDFF共配准成像。方法：在0.55 T宽孔径系统上实现了20秒二维多回波rosette MRF屏气采集。序列设计通过基于CRLB的目标函数进行伪随机搜索优化，用于T1/T2编码，并与参考设计进行比较。数据采用（i）迭代低秩（LR）重建和（ii）多回波DIP重建，后者联合建模TR域和回波域动态，包括B0效应。水/脂肪分离在字典匹配前进行以获取T1/T2；曲线拟合用于计算T2*，PDFF从M0推导并校正噪声偏差。该方法在数值模拟、NIST和脂肪分数体模扫描以及10名健康受试者的体内采集中进行了评估。采用线性混合效应模型评估序列设计和重建方法对成像准确性和精度的影响。结果：优化序列实现了比参考设计更低的CRLB成本，在模拟中，CRLB成本与T1/T2感兴趣区（ROI）变异性相关（R(2) = 0.76 LR；R(2) = 0.83 DIP）。体模实验显示与参考值一致。在体内，序列优化和DIP重建均显著降低了肝脏ROI中所有四个参数的标准差。结论：CRLB引导的采集和多回波DIP重建能够在0.55 T下单次屏气内实现准确且精确的肝脏MRF T1/T2/T2*/PDFF成像。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "pubmed:43036292",
+      "title": "Redesigning photoprotection: nature-inspired and synthetic biology strategies to enhance crop productivity.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43036292/index.html",
+      "meta": [
+        "Guardini, Zeno; Barera, Simone; Pinnola, Alberta",
+        "Biochemical Society transactions",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该综述聚焦作物光保护NPQ工程以提高产量，虽提及AI和蛋白设计，但核心是植物生理与生物技术，不涉及蛋白质结构计算建模。",
+      "abstract": "Photosynthesis captures solar energy and carbon dioxide to fuel life on Earth by providing food and oxygen. When light intensity exceeds photosynthetic capacity, resulting in the saturation of the electron transport chain, photosynthetic organisms protect themselves by activating photoprotective non-photochemical quenching (NPQ), which dissipates excess energy as heat. Despite the importance of NPQ in plant physiology, its slow activation and relaxation may cause substantial yield losses in field-grown crops. For this reason, qE, the fastest component of NPQ, has become a central biotechnological target for crop engineering. While pioneering approaches, such as the \"VPZ strategy\" involving the overexpression of both xanthophyll cycle and PSBS proteins, have successfully enhanced field productivity, their efficacy varies across species, highlighting current biotechnological bottlenecks. This review discusses the molecular bases and activation models of qE in different clades, describing the transition from LHCSR- to PSBS-dependent strategies and the central role of the xanthophyll cycle, while highlighting open debates and unresolved questions. Further, it outlines the future of NPQ engineering, exploring nature-inspired solutions, including the heterologous expression of LHCSR or alternative xanthophyll cycles in crops. Finally, this review discusses how CRISPR-Cas9-driven precision breeding and the application of Artificial Intelligence, and de novo protein design will guide future biotechnological intervention toward developing high-yielding, better resource-efficient crops. 光合作用捕获太阳能和二氧化碳，通过提供食物和氧气来维持地球上的生命。当光强度超过光合能力，导致电子传递链饱和时，光合生物通过激活光保护性的非光化学淬灭（NPQ）来保护自身，以热的形式耗散多余能量。尽管NPQ在植物生理学中具有重要意义，但其缓慢的激活和松弛可能导致田间作物产量大幅损失。因此，NPQ中最快的组分qE已成为作物工程的核心生物技术靶标。虽然开创性方法，如涉及同时过表达叶黄素循环和PSBS蛋白的“VPZ策略”，已成功提高田间生产力，但其效果在不同物种间存在差异，凸显了当前的生物技术瓶颈。本综述讨论了不同分支中qE的分子基础和激活模型，描述了从LHCSR依赖型向PSBS依赖型策略的转变以及叶黄素循环的核心作用，同时强调了公开的争论和未解问题。此外，它概述了NPQ工程的未来，探索了受自然启发的解决方案，包括在作物中异源表达LHCSR或替代性叶黄素循环。最后，本综述讨论了CRISPR-Cas9驱动的精准育种、人工智能的应用以及从头蛋白质设计将如何引导未来的生物技术干预，以开发高产、资源利用效率更高的作物。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "pubmed:43037143",
+      "title": "COQ4 variants disrupt enzyme function by altering the structural framework of the catalytic channel.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43037143/index.html",
+      "meta": [
+        "Calderan, Cristina; Marchi, Marco; Morbiato, Laura; Fonseca, Luis Vazquez; Di Palma, Michele; Cerqua, Cristina; Doimo, Mara; Steiner, Roberto A; Sartori, Geppo; Lopreiato, Raffaele; Agosto, Caterina; Bruno, Irene; Sturlese, Mattia; de Laureto, Patrizia Polverino; Palazzi, Luana; Ongaro, Alberto; Mattarei, Andrea; Trevisson, Eva; Viola, Giampietro; Cozza, Giorgio; Salviati, Leonardo; Tonello, Fiorella; Desbats, Maria Andrea",
+        "Protein science : a publication of the Protein Society",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文结合生化实验、同源建模和分子对接研究COQ4错义突变对催化通道结构框架的影响，虽以蛋白质结构为核心且使用计算模拟，但方法偏应用且对象非AI/物理模拟前沿，故评6分。",
+      "abstract": "Coenzyme Q is an essential redox-active lipid involved in key cellular pathways, with COQ4 playing a critical role in its synthesis. Here we have employed biochemical, structural, and functional approaches to investigate the molecular impact of missense variants and the role of the conserved HDxxH(x)11E motif of human COQ4. Far-UV circular dichroism spectra indicated that these variants largely preserve their native alpha-helical structure, suggesting that zinc binding is not required for maintaining the secondary structure of human COQ4. However, atomic absorption spectroscopy revealed that zinc-binding capacity is impaired by variants located both within and outside the metal-binding site, demonstrating that zinc coordination is sensitive to structural changes throughout the COQ4 protein. Functional complementation in yeast showed that most COQ4 variants impaired respiratory growth. Furthermore, homology modeling and molecular docking with the polyprenyl-4-hydroxybenzoic acid substrate identified that most pathogenic mutations affect residues essential for shaping the catalytic channel or for the correct positioning of alpha helices. Ultimately, our data provide evidence that COQ4 function depends on the integrity of its overall structural architecture rather than on metal binding alone. 辅酶Q是一种关键的氧化还原活性脂质，参与细胞核心通路，其中COQ4在其合成中发挥关键作用。在此，我们采用生化、结构和功能方法研究了错义变异的分子影响以及人COQ4保守HDxxH(x)11E基序的作用。远紫外圆二色谱表明，这些变异大体上保留了其天然α-螺旋结构，提示锌结合并非维持人COQ4二级结构所必需。然而，原子吸收光谱显示，位于金属结合位点内外的变异均损害了锌结合能力，表明锌配位对COQ4蛋白整体结构变化敏感。酵母中的功能互补实验显示，大多数COQ4变异损害了呼吸生长。此外，同源建模和与多异戊烯基-4-羟基苯甲酸底物的分子对接表明，大多数致病突变影响对塑造催化通道或正确排列α-螺旋至关重要的残基。最终，我们的数据提供证据表明，COQ4功能依赖于其整体结构架构的完整性，而非仅依赖金属结合。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "pubmed:43038129",
+      "title": "Impedance Matching Optimization and Meta-Structure Design of 3D-Printed Ion-Enhanced Hydrogels for Broadband and Strong Absorption of the Electromagnetic Wave.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43038129/index.html",
+      "meta": [
+        "Liu, Yuhao; Lv, Qingtao; Zhang, Teng; Wu, Tao; Zhang, Chunhong; Wang, Xiaolong",
+        "ACS applied materials & interfaces",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文研究3D打印离子增强水凝胶的电磁波吸收性能，属于材料与电磁学领域，不涉及蛋白质结构计算或AI/物理模拟方法，与本课题无关。",
+      "abstract": "Flexible hydrogels endowed with highly tunable 3D network architectures and multiple dielectric loss mechanisms hold tremendous application potential in electromagnetic wave (EMW) protection for wearable devices and conformally curved surfaces. Compared with conventional mold-casting fabrication, photocuring-based 3D printing enables the precise construction of complex macroscopic hydrogel geometries, including periodic arrays, lattice configurations, and gradient structures, thereby facilitating the synergistic optimization of structural design and microwave absorption performance. Herein, a series of ion-enhanced hydrogels were fabricated via digital light processing (DLP) 3D printing. The incorporation of metal cations simultaneously enhanced the dielectric response and optimized impedance matching, while markedly improving the elastic modulus by 215.2% and the volumetric toughness by 305.5%. Among these, the glycerol-modified hydrogel achieved an effective absorption bandwidth (EAB) of 8.17 GHz at a thickness of only 2.39 mm, and at the same thickness, the pure hydrogel failed to achieve effective absorption across the entire frequency range. Furthermore, after meta-structure design, the CST simulation results show that the ion-enhanced hydrogel delivered dual intense absorption peaks of -27.68 and -26.37 dB, with the EAB broadened to 14.0 GHz, fully covering both X and Ku-bands. Overall, this work provides a novel design strategy for developing high-performance flexible microwave absorbers that simultaneously possess printability and broadband absorption capability. 具有高度可调三维网络结构和多重介电损耗机制的柔性水凝胶，在可穿戴设备和共形曲面电磁波（EMW）防护中展现出巨大的应用潜力。与传统模铸制造相比，基于光固化的3D打印能够精确构建复杂宏观水凝胶几何结构，包括周期阵列、晶格构型和梯度结构，从而促进结构设计与微波吸收性能的协同优化。本文通过数字光处理（DLP）3D打印制备了一系列离子增强水凝胶。金属阳离子的引入同时增强了介电响应并优化了阻抗匹配，同时显著提高了弹性模量215.2%和体积韧性305.5%。其中，甘油改性水凝胶在仅2.39 mm厚度下实现了8.17 GHz的有效吸收带宽（EAB），而在相同厚度下，纯水凝胶在整个频率范围内未能实现有效吸收。此外，经过超结构设计后，CST仿真结果表明，离子增强水凝胶呈现出-27.68和-26.37 dB的双重强吸收峰，EAB拓宽至14.0 GHz，完全覆盖X和Ku波段。总体而言，本研究为开发同时具备可打印性和宽带吸收能力的高性能柔性微波吸收体提供了一种新颖的设计策略。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "pubmed:43038465",
+      "title": "Calculated residue protonation states find functional, conserved E-channel proton-loading sites in Complex I from bacteria to mammals.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43038465/index.html",
+      "meta": [
+        "Uddin, Md Raihan; Sookhai, Koreena; Mao, Junjun; Ranepura, Gehan; Chenal, Cat; Wei, Rongmei; Ortiz-Soto, Jose; Ibrahim, Hagar; Burnap, Robert L; Gunner, M R",
+        "Proceedings of the National Academy of Sciences of the United States of America",
+        "2026-11-16"
+      ],
+      "tags": [],
+      "summary": "该文用MCCE连续静电计算和蒙特卡洛采样研究Complex I E通道的质子加载位点，虽非直接蛋白质结构预测/生成，但聚焦蛋白结构内功能位点的静电计算与构象状态分析，方法可迁移至蛋白质结构计算研究。",
+      "abstract": "Bioenergetic proton pumps take protons from one side of a membrane, transiently binding them at a loading site within the protein matrix, and then release them to the other side against an electrochemical gradient. The E channel of Complex I, from bacteria to mammals, contains a conserved proton-loading region whose function is distributed among several interacting residues. Noting extensive sequence divergence across homologous Complex I structures, we asked how this function is conserved during evolution despite many amino acid changes. Multi-Conformation Continuum Electrostatics (MCCE) calculations were performed on the five E-channel subunits from 41 experimental structures from bacteria, cyanobacteria, insects, and mammals. A Monte Carlo sampling identified five to seven residues in each species that function as a proton-loading cluster. Structures with a closed E-channel have ~1 more proton in the cluster than those with open conformations. Proton binding represents ensemble averages across thousands of accessible microstates, each with an integer protonation state. A mean-field analysis showed that the proton affinity depends on both titrating residues and the surrounding protein electrostatic environment. Closely related proteins use nearly the same cluster of residues, whereas more divergent proteins substitute alternative proton-handling residues and modify electrostatically important fixed-charge groups to preserve cluster proton affinity. Thus, E-channel reversible proton-loading is preserved during sequence evolution by maintaining a local \"electrostatic architecture,\" often involving quite different evolutionary solutions. Thus, conservation of E-channel proton loading depends more strongly on the local electrostatic environment than on conservation of the individual residues that create it. 生物能质子泵将质子从膜的一侧摄取，在蛋白质基质内的装载位点瞬时结合，然后逆电化学梯度将其释放到另一侧。从细菌到哺乳动物，复合物I的E通道含有一个保守的质子装载区域，其功能分布在多个相互作用的残基之间。注意到同源复合物I结构间广泛的序列差异，我们探究了在众多氨基酸变化的情况下，这一功能如何在进化中得以保守。对来自细菌、蓝藻、昆虫和哺乳动物的41个实验结构中的五个E通道亚基进行了多构象连续静电学（MCCE）计算。蒙特卡洛采样识别出每个物种中5至7个残基作为质子装载簇发挥作用。具有封闭E通道的结构比开放构象的结构在簇中多约1个质子。质子结合代表了对数千个可及微态的系综平均，每个微态具有整数质子化状态。平均场分析表明，质子亲和力既取决于滴定残基，也取决于周围蛋白质静电环境。亲缘关系近的蛋白质使用几乎相同的残基簇，而差异较大的蛋白质则替换替代性的质子处理残基，并修饰静电上重要的固定电荷基团以保持簇的质子亲和力。因此，E通道的可逆质子装载在序列进化过程中通过维持局部的“静电架构”得以保存，这通常涉及相当不同的进化解决方案。因此，E通道质子装载的保守性更强烈地依赖于局部静电环境，而非创造该环境的单个残基的保守性。",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "biorxiv:10.64898/2026.11.12.766037",
+      "title": "Biomolecular design through latent reasoning with RFD4-Proteina",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/biorxiv/10.64898_2026.11.12.766037/index.html",
+      "meta": [
+        "Corley N; Didi K; Kazman MW; Brent RI; Bauer MS; Biswas R; Bonzanini JE; Chazin-Gray AM; Chen J; Favor A; Gantz M; Jones HA; Kim P; Lunn-Halbert MC; McNamara-Bordewick NK; Salike S; See DL; Sharma S; Sun E; Venkatesh P; Woodbury SM; Wu K; Zhang Y; Allen JD; Butcher J; Chang L; Cho Y; Courbet A; Coventry B; Dallago C; Delfosse ES; Eisenach HE; Garcia Sanchez M; Geffner T; Goreshnik I; Greisen P; Hunt AC; Kim DE; Kim D; King BR; Krishna R; Li Y; Li ZM; Muraishi A; Muratspahíc E; Nagl O; Rangel GH; Ruder A; Shin H; Xu Z; Yang Y; Crispin M; King NP; DiMaio F; Bhardwaj G; Bronstein M; Kreis K; Hilvert D; Green AP; Vahdat A; Baker D",
+        "bioRxiv",
+        "2026-11-15"
+      ],
+      "tags": [],
+      "summary": "该文提出RFD4-Proteina，在统一化学与构象潜空间中进行内在与外在推理，实现蛋白质结构设计、序列设计、构象采样和设计精修，方法创新且实验验证充分，与蛋白质结构计算课题高度相关。",
+      "abstract": "Biomolecular design requires finding chemically and geometrically compatible arrangements of interacting atoms and molecules. The complexity of problems which can be tackled by deep learning design models is limited by both the molecular landscape they encompass and their ability to explore that landscape effectively. Here we introduce RFD4-Proteina, which addresses these limitations through intrinsic and extrinsic reasoning within a shared chemical and conformational latent space. The latent space encompasses standard and modified amino acids, sugars, DNA, and RNA, with force-field supervision favoring physically plausible atomic reconstructions. Within this space, intrinsic reasoning uses recurrent refinement to adaptively allocate computation, while extrinsic reasoning guides search with arbitrary constraints such as energetic or geometric criteria. Across in silico protein design benchmarks, RFD4-Proteina achieves higher design success rates at greater generation throughput than all previous methods evaluated, with further gains from conformational flexibility, recurrent refinement, and search. The same model performs equivalently to or better than state-of-the-art specialist methods for side-chain packing, sequence design, conformational sampling, and design refinement. We demonstrate the power and versatility of RFD4-Proteina experimentally by designing specific and cross-reactive binders to therapeutically relevant targets, recognizing phosphorylations, controlling glycosylation, and creating enzymes that catalyze both bond-breaking and bond-forming reactions, including a first proof-of-concept demonstration of a de novo designed enzyme for active pharmaceutical ingredient synthesis. By unifying diverse chemistry, conformational flexibility, and scalable reasoning in a single physically grounded latent space, RFD4-Proteina expands the frontier of biomolecular design. 生物分子设计需要寻找相互作用的原子和分子在化学和几何上兼容的排列方式。深度学习设计模型所能处理的问题复杂性，受限于其所涵盖的分子景观以及在该景观中有效探索的能力。在此，我们引入RFD4-Proteina，它通过在共享的化学和构象潜在空间中进行内在和外在推理来解决这些限制。该潜在空间涵盖标准及修饰氨基酸、糖类、DNA和RNA，并通过力场监督偏向于物理上合理的原子重建。在此空间内，内在推理使用循环细化来自适应分配计算，而外在推理则通过任意约束（如能量或几何标准）引导搜索。在计算机模拟蛋白质设计基准测试中，RFD4-Proteina在所有评估的先前方法中实现了更高的设计成功率和更大的生成吞吐量，并进一步通过构象灵活性、循环细化和搜索获得增益。同一模型在侧链堆积、序列设计、构象采样和设计细化方面，其表现等同于或优于最先进的专精方法。我们通过实验证明了RFD4-Proteina的强大功能和多功能性，包括设计针对治疗相关靶点的特异性和交叉反应性结合物、识别磷酸化、控制糖基化，以及创建催化断键和成键反应的酶，其中首次概念验证展示了从头设计酶用于活性药物成分合成。通过在一个物理基础的潜在空间中统一多样化化学、构象灵活性和可扩展推理，RFD4-Proteina扩展了生物分子设计的边界。",
+      "date": "2026-11-15"
+    },
+    {
+      "id": "pubmed:43032223",
+      "title": "PRIZM: combining low-N data and zero-shot models to design enhanced protein variants.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43032223/index.html",
+      "meta": [
+        "Harding-Larsen, David; Lax, Brianna M; Escorial Garcia, Martina; Mendonca, Catarina; Mejia-Otalvaro, Felipe; Welner, Ditte Hededam; Mazurenko, Stanislav",
+        "Bioinformatics advances",
+        "2026-11-15"
+      ],
+      "tags": [],
+      "summary": "该文提出PRIZM工作流，利用少量标记数据选择最优零样本模型来排序和设计蛋白变体，属于蛋白质序列设计计算研究，但方法创新性一般，偏工程应用。",
+      "abstract": "MOTIVATION: Machine learning has repeatedly shown the ability to accelerate protein engineering, but many approaches demand large amounts of robust, high-quality training data as well as substantial computational expertise. While large pre-trained models can function as zero-shot proxies for predicting variant effects, selecting the best model for a given protein property is often non-trivial. RESULTS: Here, we introduce Protein Ranking using Informed Zero-shot Modelling (PRIZM), a two-phase workflow that first uses a high-quality low-N dataset to identify the most suitable pre-trained zero-shot model for a target protein property and then applies that model to rank and prioritize an in silico variant library for experimental testing. Across diverse benchmark datasets spanning multiple protein properties, PRIZM reliably separated low- from high-performing models using datasets of  approximately 20 labelled variants. We further demonstrate PRIZM in enzyme engineering case studies targeting sucrose synthase thermostability and glycosyltransferase activity, where PRIZM-guided selection identified improved variants, including gains of  approximately 3 degrees C in apparent melting temperature and  approximately 20% higher relative activity. PRIZM provides an accessible, data-efficient route to leverage foundation models for protein design while requiring minimal experimental data. AVAILABILITY AND IMPLEMENTATION: PRIZM is publicly available via Zenodo, DOI: 10.5281/zenodo.23035983, and the PRIZM GitHub repository https://github.com/daha-la/PRIZM. 动机：机器学习已多次展现出加速蛋白质工程的能力，但许多方法需要大量稳健、高质量的训练数据以及大量的计算专业知识。虽然大型预训练模型可以作为预测变异效应的零样本代理，但为特定蛋白质特性选择最佳模型往往并非易事。结果：在此，我们介绍一种名为“基于信息零样本建模的蛋白质排序 (Protein Ranking using Informed Zero-shot Modelling, PRIZM)”的两阶段工作流程，该流程首先使用高质量的低N数据集为目标蛋白质特性识别最合适的预训练零样本模型，然后应用该模型对计算机模拟变异文库进行排序和优先级划分，以供实验测试。在涵盖多种蛋白质特性的多样化基准数据集中，PRIZM使用约20个标记变异的数据集可靠地区分了低性能和高性能模型。我们还在针对蔗糖合酶热稳定性和糖基转移酶活性的酶工程案例研究中进一步展示了PRIZM，其中PRIZM引导的选择识别出改进的变异体，包括表观熔解温度提高约3摄氏度，相对活性提高约20%。PRIZM提供了一种可访问、数据高效的途径，利用基础模型进行蛋白质设计，同时仅需最少的实验数据。可用性和实现：PRIZM通过Zenodo公开可用，DOI：10.5281/zenodo.23035983，以及PRIZM GitHub仓库 https://github.com/daha-la/PRIZM。",
+      "date": "2026-11-15"
+    },
+    {
+      "id": "pubmed:43032921",
+      "title": "Cerebra: A computationally efficient framework for accurate protein structure prediction.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43032921/index.html",
+      "meta": [
+        "Hu, Jian; Wang, Weizhe; Zhang, Bo; Cao, Yike; Gong, Haipeng",
+        "Protein science : a publication of the Protein Society",
+        "2026-11-15"
+      ],
+      "tags": [],
+      "summary": "该文提出高效蛋白质结构预测框架Cerebra，通过并行坐标预测和路径合成注意力加速训练与推理，并辅助幻觉式从头蛋白骨架设计，核心贡献在蛋白质结构预测与设计计算建模。",
+      "abstract": "Remarkable progress has been made in the field of protein structure prediction. Representative methods like AlphaFold and RoseTTAFold achieve prediction accuracy close to experimental structural determination, but at the cost of heavy computational consumption for model training. In this work, we propose a new framework, Cerebra, for improving the computational efficiency of protein structure prediction. In this network architecture, multiple sets of atomic coordinates are predicted parallelly and their mutual complementarity is leveraged to rapidly improve the quality of predicted structures through a new attention mechanism named path synthesis attention (PSA). Consequently, Cerebra markedly reduces the computational consumption, achieving evident acceleration on both model training and inference, in comparison to OpenFold, the academic version of AlphaFold2. When evaluated on the CAMEO 2025 dataset, the Cerebra model trained on a limited number of GPUs shows comparable performance to the published OpenFold model that has been thoroughly optimized using a plethora of computational resources. Moreover, ablation studies confirm that the PSA mechanism efficiently accelerates the network convergence, suggesting its potential in handling the many-body effects of protein geometries in graph-based models. Finally, the fast inference of Cerebra effectively assists hallucination-based de novo protein backbone design, allowing the production of abundant backbone structures with sufficient designability and novelty. 蛋白质结构预测领域已取得显著进展。代表性方法如AlphaFold和RoseTTAFold实现了接近实验结构测定的预测精度，但代价是模型训练过程中巨大的计算消耗。在本工作中，我们提出了一种新框架Cerebra，旨在提高蛋白质结构预测的计算效率。在该网络架构中，多组原子坐标被并行预测，并通过一种名为路径合成注意力（path synthesis attention, PSA）的新注意力机制，利用它们之间的互补性快速提升预测结构质量。因此，与AlphaFold2的学术版本OpenFold相比，Cerebra显著降低了计算消耗，在模型训练和推理上均实现了明显加速。在CAMEO 2025数据集上评估时，使用有限数量GPU训练的Cerebra模型表现出与已发布、经过大量计算资源充分优化的OpenFold模型相当的性能。此外，消融研究证实PSA机制能有效加速网络收敛，表明其在处理基于图模型中蛋白质几何多体效应方面的潜力。最后，Cerebra的快速推理有效辅助了基于幻觉的从头蛋白质骨架设计，能够生成大量具有足够可设计性和新颖性的骨架结构。",
+      "date": "2026-11-15"
+    },
+    {
+      "id": "pubmed:43033664",
+      "title": "Tuda: Tucker-parameterized unified dual-stream asymmetric architecture for label-free 3D subcellular structure prediction.",
+      "subtitle": "",
+      "url": "/Daily-Paper-Agent-protein-structure-ai/papers/pubmed/43033664/index.html",
+      "meta": [
+        "Xu, Huangxin; Liu, Qizhe; Hou, Jue; Ding, Yi; Lei, Long; Hu, Ying; Wang, Zenan",
+        "Medical image analysis",
+        "2026-11-15"
+      ],
+      "tags": [],
+      "summary": "该文研究亚细胞结构荧光预测，对象为细胞器而非蛋白质结构，且方法为图像预测，不涉及蛋白质结构计算建模，与本课题关系微弱。",
+      "abstract": "Label-free prediction of three-dimensional subcellular fluorescence from transmitted-light microscopy enables scalable and less invasive live-cell analysis. However, building a unified subcellular structure prediction (SSP) model remains difficult: each training volume is only partially labeled, target organelles exhibit highly heterogeneous morphologies, and many structures require long-range topological coherence beyond local appearance. We propose TUDA, a unified dual-stream framework in which all components are conditioned on a shared learnable task embedding, enabling organelle-specific specialization throughout the network. The local stream uses a Tucker decomposition-based hypernetwork to synthesize organelle-specific convolutional kernels from the task embedding, achieving compact yet diverse feature extraction within a single shared model. Complementing this, the global stream introduces Flash-TAS (Flash Transformer with Topology-Aware Shift), a Transformer branch that captures long-range structural dependencies while preserving voxel-level spatial correspondence. A Fusion Bridge adaptively integrates both streams for voxel-wise fluorescence regression. On a public benchmark covering 12 subcellular structures, TUDA achieves state-of-the-art SSP performance, improving relative R(2) over RepMode by 3.9% while using 75% fewer parameters, with notable gains on topologically complex targets such as actin filaments and tight junctions. 无标记预测三维亚细胞荧光从透射光显微镜图像中实现，使得可扩展且侵入性更小的活细胞分析成为可能。然而，构建统一的亚细胞结构预测（SSP）模型仍然困难：每个训练体积仅部分标注，目标细胞器表现出高度异质的形态，且许多结构需要超出局部外观的长程拓扑连贯性。我们提出TUDA，一种统一的双流框架，其中所有组件均以共享的可学习任务嵌入为条件，使网络各层能够实现细胞器特异性特化。局部流采用基于Tucker分解的超网络，从任务嵌入合成细胞器特异性卷积核，在单一共享模型内实现紧凑而多样的特征提取。与此互补，全局流引入Flash-TAS（Flash Transformer with Topology-Aware Shift），一种Transformer分支，捕获长程结构依赖性，同时保留体素级空间对应关系。融合桥接模块自适应地整合两个流，用于体素级荧光回归。在覆盖12种亚细胞结构的公共基准上，TUDA实现了最先进的SSP性能，相对R(2)较RepMode提升3.9%，同时参数减少75%，在拓扑复杂目标（如肌动蛋白丝和紧密连接）上取得显著增益。",
+      "date": "2026-11-15"
+    },
+    {
       "id": "pubmed:43026274",
       "title": "Structure-based virtual screening with AlphaFold identifies CLIP1-LTK inhibitors.",
       "subtitle": "",

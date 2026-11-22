@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tuda: Tucker-parameterized unified dual-stream asymmetric architecture for label-free 3D subcellular structure prediction. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-low">2</span>
+    <div>
+      <h1>Tuda: Tucker-parameterized unified dual-stream asymmetric architecture for label-free 3D subcellular structure prediction.</h1>
+      <div class="meta">Xu, Huangxin; Liu, Qizhe; Hou, Jue; Ding, Yi; Lei, Long; Hu, Ying; Wang, Zenan</div>
+      <div class="meta muted">
+        
+        <span class="journal">Medical image analysis</span>
+        · 2026-11-15
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43033664/">原文</a>
+      </div>
+      <p class="one-liner">该文研究亚细胞结构荧光预测，对象为细胞器而非蛋白质结构，且方法为图像预测，不涉及蛋白质结构计算建模，与本课题关系微弱。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Label-free prediction of three-dimensional subcellular fluorescence from transmitted-light microscopy enables scalable and less invasive live-cell analysis. However, building a unified subcellular structure prediction (SSP) model remains difficult: each training volume is only partially labeled, target organelles exhibit highly heterogeneous morphologies, and many structures require long-range topological coherence beyond local appearance. We propose TUDA, a unified dual-stream framework in which all components are conditioned on a shared learnable task embedding, enabling organelle-specific specialization throughout the network. The local stream uses a Tucker decomposition-based hypernetwork to synthesize organelle-specific convolutional kernels from the task embedding, achieving compact yet diverse feature extraction within a single shared model. Complementing this, the global stream introduces Flash-TAS (Flash Transformer with Topology-Aware Shift), a Transformer branch that captures long-range structural dependencies while preserving voxel-level spatial correspondence. A Fusion Bridge adaptively integrates both streams for voxel-wise fluorescence regression. On a public benchmark covering 12 subcellular structures, TUDA achieves state-of-the-art SSP performance, improving relative R(2) over RepMode by 3.9% while using 75% fewer parameters, with notable gains on topologically complex targets such as actin filaments and tight junctions.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">无标记预测三维亚细胞荧光从透射光显微镜图像中实现，使得可扩展且侵入性更小的活细胞分析成为可能。然而，构建统一的亚细胞结构预测（SSP）模型仍然困难：每个训练体积仅部分标注，目标细胞器表现出高度异质的形态，且许多结构需要超出局部外观的长程拓扑连贯性。我们提出TUDA，一种统一的双流框架，其中所有组件均以共享的可学习任务嵌入为条件，使网络各层能够实现细胞器特异性特化。局部流采用基于Tucker分解的超网络，从任务嵌入合成细胞器特异性卷积核，在单一共享模型内实现紧凑而多样的特征提取。与此互补，全局流引入Flash-TAS（Flash Transformer with Topology-Aware Shift），一种Transformer分支，捕获长程结构依赖性，同时保留体素级空间对应关系。融合桥接模块自适应地整合两个流，用于体素级荧光回归。在覆盖12种亚细胞结构的公共基准上，TUDA实现了最先进的SSP性能，相对R(2)较RepMode提升3.9%，同时参数减少75%，在拓扑复杂目标（如肌动蛋白丝和紧密连接）上取得显著增益。</div>
+  </section>
+  
+  
+  
+</article>
+</main>
+</body>
+</html>

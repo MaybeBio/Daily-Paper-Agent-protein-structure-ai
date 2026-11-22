@@ -1,0 +1,93 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no methods, figures, or supplementary data were available for evaluation
+- **Shared manuscript claim summary** The authors report a structure-guided redesign of the TonB-dependent transporter BtuB into a functional beta-barrel nanopore by deleting the internal plug domain and selected extracellular loops while preserving the 22-stranded beta-barrel scaffold. They report single-channel conductance of approximately 1.2 nS, an apparent PEG-accessible diameter of approximately 4 nm, and loop-dependent noise behavior, concluding that geometric pore accessibility and functional ion-conducting pathways are distinct and that TonB-dependent transporters are useful scaffolds for nanopore engineering.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary information provided
+- **Missing materials affecting confidence** Full manuscript, methods details, all experimental data (electrophysiology traces, PEG exclusion data, noise analysis), protein structure prediction and MD simulation details, construct validation data, and any statistical analyses
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting approach to nanopore engineering by repurposing a TonB-dependent transporter. The central idea, that geometric pore size and functional conductance are decoupled in redesigned beta-barrel pores, is potentially valuable. However, the abstract alone provides insufficient evidence to evaluate the robustness of the redesign strategy, the quality of the electrophysiological characterization, or the validity of the structural claims. Several quantitative claims are made without supporting data or statistical context. The work may be of interest to the nanopore sensing and membrane protein engineering communities, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in single-molecule sensing and nanopore technology would be interested in a new scaffold for beta-barrel nanopores with a large pore diameter. Membrane protein engineers and structural biologists studying TonB-dependent transporters or beta-barrel proteins would also find the redesign strategy relevant. The distinction between geometric accessibility and functional conductance is a conceptual point that could inform future nanopore design.
+- **Major strengths** The approach of repurposing a TonB-dependent transporter, which has not been previously exploited for nanopore applications, is original. The stated design logic, using structure prediction and MD to guide deletions, is rational and potentially generalizable. The reported pore diameter of approximately 4 nm, if confirmed, would be larger than many existing beta-barrel nanopores and could be useful for sensing larger analytes.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The claim that BtuBDelta1-136_Deltaloops forms a functional beta-barrel nanopore with a single-channel conductance of approximately 1.2 nS and a PEG-accessible diameter of approximately 4 nm  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract reports key quantitative results, including conductance, pore diameter, and noise behavior, but provides no experimental details, representative traces, sample sizes, error estimates, or statistical comparisons. Without these, the reliability and reproducibility of the measurements cannot be assessed.  
+  - **Why it matters** The central conclusion that this construct is a functional nanopore rests entirely on these electrophysiological and exclusion measurements. If the data are not robust, the core claim fails.  
+  - **Resolution test** Provide full electrophysiological recordings, at minimum three independent experiments, with error bars and statistical tests, plus PEG exclusion calibration data and a clear description of how the diameter was derived.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Structural validation  
+  - **Claim pointer** The claim that the 22-stranded beta-barrel scaffold is preserved after deletion of the plug domain and selected loops  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract states that structure prediction and MD were used to guide the design, but no evidence is presented that the final construct actually adopts the predicted 22-stranded beta-barrel fold. Experimental validation, such as circular dichroism, SDS-PAGE under denaturing conditions, or high-resolution structure determination, is not mentioned.  
+  - **Why it matters** If the scaffold is not preserved, the interpretation of the conductance and pore size data, and the generalizability of the design strategy, are undermined.  
+  - **Resolution test** Provide experimental evidence of the beta-barrel fold, such as CD spectra, or a high-resolution structure, or at minimum a rigorous biophysical characterization supporting the predicted fold.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Conceptual claim support  
+  - **Claim pointer** The claim that geometric pore accessibility and functional ion-conducting pathways are distinct in redesigned beta-barrel nanopores  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract presents this as a key finding, but the evidence for the distinction is indirect. The PEG exclusion data suggest a large geometric opening, while the conductance and noise data reflect ion transport. The abstract does not explain how these two measurements diverge mechanistically or whether the difference is statistically significant.  
+  - **Why it matters** This conceptual claim is the main intellectual contribution beyond the specific construct. If not clearly supported, the paper becomes a single-construct report rather than a generalizable insight.  
+  - **Resolution test** Provide a direct comparison of geometric accessibility and conductance across multiple constructs or conditions, with quantitative analysis showing the decoupling.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Generalizability  
+  - **Claim pointer** The claim that TonB-dependent transporters may serve as useful scaffolds for beta-barrel nanopore engineering  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** This is a forward-looking claim based on a single construct from a single transporter. No evidence is presented that the strategy is transferable to other TonB-dependent transporters or that the design rules are general.  
+  - **Why it matters** The broader significance of the work depends on the generality of the approach. Without demonstration on at least one additional system, this claim is speculative.  
+  - **Resolution test** Show applicability to a second TonB-dependent transporter or provide a clear rationale, supported by sequence or structural analysis, for why the approach should generalize.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Construct nomenclature  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The construct name BtuBDelta1-136_Deltaloops is not fully defined. The extent of the loop deletions is not specified.  
+  - **Required correction** Define the exact residues deleted for both the plug domain and the loops, either in the abstract or in a methods section.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Quantitative reporting  
+  - **Affected element** Conductance value  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The conductance is reported as approximately 1.2 nS without a standard deviation or number of measurements.  
+  - **Required correction** Report the mean with standard deviation and sample size.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Terminology  
+  - **Affected element** "Functional beta-barrel nanopore"  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The term "functional" is used without a clear operational definition. It is unclear whether functionality refers to stable channel formation, ion selectivity, or analyte sensing capability.  
+  - **Required correction** Define what constitutes "functional" in this context, for example, stable open-channel behavior over a defined time period.  
+  - **Concern ID** R1-m4  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Noise analysis  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The noise analysis is mentioned as showing that loop architecture influences ion transport stability, but no quantitative noise metrics are provided.  
+  - **Required correction** Report the noise parameters measured, such as power spectral density or open-channel noise amplitude, and the comparison across constructs.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The functional nanopore claim requires full electrophysiological evidence, and the structural preservation claim requires experimental validation of the beta-barrel fold. Without these, the core conclusions are not supported by the supplied material.
+- **Assessment against Nature-style criteria**  
+  - Originality: The use of a TonB-dependent transporter as a nanopore scaffold is novel and not previously reported to my knowledge. This is a genuine point of originality.  
+  - Scientific importance: The potential to create large-diameter beta-barrel nanopores is important for single-molecule sensing applications. However, the importance is contingent on the robustness of the data and the generalizability of the approach.  
+  - Interdisciplinary readership: The work bridges structural biology, biophysics, and nanotechnology. It could appeal to readers across these fields, but the abstract is written in a way that assumes familiarity with nanopore electrophysiology.  
+  - Technical soundness: Cannot be assessed from the abstract alone. The absence of methods and raw data prevents evaluation of the experimental quality.  
+  - Readability for nonspecialists: The abstract is concise and mostly clear, but terms such as "plug domain," "PEG-accessible diameter," and "noise analysis" are used without explanation. A nonspecialist would struggle to understand the significance of these measurements.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual idea is promising and the work could be suitable for a high-impact venue if the full data support the claims. I would be supportive if the technical concerns, particularly the electrophysiological evidence and structural validation, are resolved in the full manuscript.
+
+## Risk / unsupported claims
+- The claim that BtuBDelta1-136_Deltaloops forms a functional nanopore with a conductance of approximately 1.2 nS is unsupported without raw electrophysiology data.
+- The claim that the 22-stranded beta-barrel scaffold is preserved is unsupported without experimental structural validation.
+- The claim that the PEG-accessible diameter is approximately 4 nm is unsupported without calibration details and raw exclusion data.
+- The claim that loop architecture influences ion transport stability is unsupported without quantitative noise analysis.
+- The claim that geometric pore accessibility and functional ion-conducting pathways are distinct is a conceptual interpretation that is not directly evidenced in the abstract.
+- The claim that TonB-dependent transporters are useful scaffolds for nanopore engineering is speculative based on a single construct.

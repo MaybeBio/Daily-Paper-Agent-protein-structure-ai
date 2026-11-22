@@ -1,0 +1,51 @@
+## Review setup
+- **Input scope** Title, author list, arXiv metadata, and abstract page text only. No full manuscript, figures, tables, or supplementary materials were provided.
+- **Assessment boundary** This review is limited to the claims and evidence that can be inferred from the title and the abstract page. No methodological details, experimental results, or validation data are available for assessment.
+- **Shared manuscript claim summary** The work presents "Calpha," a general-purpose language model claimed to achieve "native biomolecular intelligence," implying that the model can process and reason over biomolecular data (likely sequences or structures) in a manner integrated with general language understanding.
+- **Visible evidence base** Title, author list, submission date, arXiv identifier, and the abstract page structure. No abstract text, figures, tables, or results sections were provided.
+- **Missing materials affecting confidence** The abstract text itself, the full manuscript, all figures, tables, methods descriptions, datasets, benchmark results, and any code or model release information. Without these, the core claims cannot be evaluated.
+
+## Reviewer
+- **Overall assessment** The provided material is insufficient to evaluate the scientific contribution of this work. The title suggests an ambitious integration of biomolecular understanding into a general-purpose language model, but no evidence is available to assess the validity, novelty, or significance of this claim. The review must therefore focus on what can be inferred from the title and metadata, and flag the absence of substantive content as the primary limitation.
+- **Who would be interested in the results, and why** Based on the title, researchers in computational biology, bioinformatics, and machine learning applied to biomolecular data would likely be interested. The promise of a general-purpose language model with native biomolecular intelligence could appeal to those seeking unified models for sequence analysis, structure prediction, or biomolecular reasoning. However, without evidence, this remains speculative.
+- **Major strengths** From the supplied material, no strengths can be identified. The title is ambitious and potentially relevant to a broad audience, but this is not a scientific strength in the absence of supporting evidence.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The title claims "native biomolecular intelligence" in a general-purpose language model.
+  - **Evidence pointer** Abstract page only; no abstract text, figures, or tables provided.
+  - **Concern** The core claim of the work cannot be assessed because no substantive content was provided. The abstract text, which would normally state the problem, approach, and key results, is absent from the supplied material.
+  - **Why it matters** Without the abstract or full text, there is no basis to evaluate whether the model achieves the claimed capability, how it was developed, or how it was validated. The review cannot determine if the work is original, technically sound, or significant.
+  - **Resolution test** Provide the full manuscript or at minimum the abstract text, including methodological details and quantitative results, to enable assessment of the claims.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Completeness of submission
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract page; location not provided
+  - **Issue** The abstract text is missing from the supplied material, which is unusual for a manuscript submission and prevents even a preliminary understanding of the work.
+  - **Required correction** Supply the complete abstract text as part of the submission materials.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility information
+  - **Affected element** Code and data availability
+  - **Evidence pointer** Abstract page; location not provided
+  - **Issue** No information is provided about code, data, or model availability, which is critical for a machine learning manuscript.
+  - **Required correction** Include statements on code and data availability in the manuscript or abstract.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Citation and context
+  - **Affected element** Related work
+  - **Evidence pointer** Abstract page; location not provided
+  - **Issue** No references or context are visible, so the novelty relative to existing biomolecular language models cannot be assessed.
+  - **Required correction** Provide a references section and a clear statement of how this work differs from prior models.
+- **Technical failings that need to be addressed before the case is established** R1-M1 is the sole blocking concern. The absence of any technical content means the case is not established from the provided evidence.
+- **Assessment against Nature-style criteria** Originality: Not assessable. No content is available to compare against existing work. Scientific importance: Not assessable. The potential importance is suggested by the title but cannot be confirmed. Interdisciplinary readership: Not assessable. The title suggests appeal across biology and machine learning, but no evidence supports this. Technical soundness: Not assessable. No methods or results are provided. Readability for nonspecialists: Not assessable. No text is available to evaluate.
+- **Recommendation posture** Currently not established from the provided evidence. The submission is incomplete as supplied, and the core claims cannot be evaluated. A revised submission with the full manuscript, including abstract, methods, results, and data availability statements, is required before any meaningful assessment can be made.
+
+## Risk / unsupported claims
+- The claim of "native biomolecular intelligence" is entirely unsupported by the supplied material.
+- Any inference about the model's capabilities, performance, or novelty is not possible from the provided content.
+- The relevance and significance of the work to the target audience cannot be evaluated.

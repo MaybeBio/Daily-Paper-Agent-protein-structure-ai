@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning inhibitor interactions from protein deep mutational scanning data and deep learning models. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Learning inhibitor interactions from protein deep mutational scanning data and deep learning models.</h1>
+      <div class="meta">Zou, Ziyue; Hazelwood, Isaiah; Estevam, Gabriella; Rao, Jingyou; Chrispens, Karson; Howard, Matthew K; Coyote-Maestas, Willow; Fraser, James S</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv : the preprint server for biology</span>
+        · 2026-11-20
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43059715/">原文</a>
+      </div>
+      <p class="one-liner">该文利用深度突变扫描数据系统评估AI模型在激酶-抑制剂相互作用中的突变效应预测与亲和力预测能力，揭示当前模型对配体不敏感及结构先验的局限，核心聚焦蛋白质-配体结构计算建模，方法涉及蛋白语言模型、几何深度学习与结构预测，与课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Recent advances in protein language models, geometric deep learning, and structure prediction frameworks have the potential to accelerate computational drug discovery. However, it remains unclear how well these methods generalize beyond their training sets. Mutation-dependent drug responses present a challenge to these methods because there are often large effects from relatively small perturbations. Here, we systematically benchmark diverse mutational effect and drug-target affinity prediction models using deep mutational scanning datasets spanning 11 inhibitor conditions for the MET kinase domain. Across both mutational effect prediction and drug-target affinity tasks, current AI models produce largely ligand-invariant predictions despite experimentally distinct inhibitor-dependent fitness landscapes. Ligand-aware geometric models, including LigandMPNN and LASErMPNN, partially recover experimentally validated resistance-associated hotspots, highlighting the importance of explicitly modeling protein-ligand interactions and local structural flexibility. In contrast, deep learning affinity prediction models underestimate mutation-induced changes in binding affinity. This deficiency likely reflects mutation-invariant structural priors derived from co-folded structure prediction frameworks and the absence of mutation-conditioned supervision in current affinity datasets. Finally, we further extended our analysis to several kinase-inhibitor deep mutational scanning datasets and confirm the overall trends. Our findings suggest that a primary limitation in improving performance on this task lies in the scarcity of mutation-conditioned protein-ligand training data rather than model architecture alone.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质语言模型、几何深度学习和结构预测框架的最新进展有望加速计算药物发现。然而，这些方法在其训练集之外的泛化能力仍不明确。突变依赖性药物反应对这些方法构成挑战，因为相对较小的扰动往往会产生显著效应。在此，我们利用涵盖MET激酶结构域11种抑制剂条件的深度突变扫描数据集，系统性地基准测试了多种突变效应和药物-靶点亲和力预测模型。在突变效应预测和药物-靶点亲和力任务中，尽管实验上存在抑制剂依赖的显著不同适应度景观，当前AI模型仍产生大致配体不变的预测。配体感知的几何模型，包括LigandMPNN和LASErMPNN，部分恢复了实验验证的耐药相关热点，凸显了显式建模蛋白质-配体相互作用和局部结构灵活性的重要性。相比之下，深度学习亲和力预测模型低估了突变诱导的结合亲和力变化。这一缺陷可能反映了来自共折叠结构预测框架的突变不变结构先验，以及当前亲和力数据集中缺乏突变条件监督。最后，我们进一步将分析扩展到多个激酶-抑制剂深度突变扫描数据集，并确认了总体趋势。我们的发现表明，提升此任务性能的主要限制在于突变条件蛋白质-配体训练数据的稀缺，而非仅模型架构本身。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Learning inhibitor interactions from protein deep mutational scanning data and deep learning models</li>
+<li><strong>作者</strong>：Zou, Ziyue; Hazelwood, Isaiah; Estevam, Gabriella; Rao, Jingyou; Chrispens, Karson; Howard, Matthew K; Coyote-Maestas, Willow; Fraser, James S</li>
+<li><strong>单位</strong>：未提供（bioRxiv 预印本，作者所属机构未在摘要中列出）</li>
+<li><strong>期刊/平台</strong>：bioRxiv : the preprint server for biology</li>
+<li><strong>年份</strong>：2026（预印本日期 2026-11-20）</li>
+<li><strong>论文类型</strong>：预印本（系统基准测试/benchmark 研究）</li>
+<li><strong>领域</strong>：蛋白质结构相关计算研究 × AI/深度学习（蛋白语言模型、几何深度学习、结构预测、药物-靶标亲和力预测、深度突变扫描）</li>
+<li><strong>关键词</strong>：deep mutational scanning (DMS)、protein language models、geometric deep learning、drug-target affinity、MET kinase、inhibitor resistance、mutation effects</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.01.763444</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：MET 激酶结构域 11 种抑制剂条件下的 DMS 数据集；多个激酶-抑制剂 DMS 数据集（扩展分析）</li>
+<li><strong>阅读日期</strong>：2026-11-20（预印本发布日）</li>
+<li><strong>在该方向中的位置</strong>：本文系统评估了当前主流 AI 模型（蛋白语言模型、几何深度学习、结构预测框架、亲和力预测模型）在「突变依赖性药物响应」这一任务上的泛化能力，揭示了模型对配体信息的忽略和突变不变的结构先验问题，属于「AI 方法在蛋白质-配体相互作用预测中的基准测试与局限性分析」类工作。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过 MET 激酶结构域 11 种抑制剂条件下的深度突变扫描数据，系统基准测试多种突变效应和药物-靶标亲和力预测模型，发现当前 AI 模型产生配体不变的预测，无法捕捉实验上不同的抑制剂依赖性适应度景观，而配体感知的几何模型（LigandMPNN、LASErMPNN）能部分恢复耐药相关热点，表明主要瓶颈是突变条件化蛋白-配体训练数据的稀缺而非模型架构。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：当前 AI 模型（蛋白语言模型、几何深度学习、结构预测、亲和力预测）能否泛化到训练集之外的突变依赖性药物响应场景？具体而言，这些模型能否从蛋白质序列/结构预测突变对抑制剂结合的影响？</li>
+<li><strong>为什么重要</strong>：突变导致的耐药性是靶向治疗（如激酶抑制剂）失败的主要原因。如果 AI 模型能准确预测突变如何改变药物敏感性，将极大加速耐药监测和药物设计。</li>
+<li><strong>现有方法为何不足</strong>：现有模型主要在野生型或有限突变数据上训练，缺乏突变条件化的蛋白-配体监督信号；结构预测框架（如 AlphaFold 类）产生突变不变的结构先验；亲和力预测模型未在突变条件下校准。</li>
+<li><strong>精确研究问题</strong>：Can current deep learning models predict mutation-dependent inhibitor responses (fitness landscapes) from protein sequence/structure alone, and if not, what is the primary bottleneck—model architecture or training data?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>标注：此脉络为「仅本文框架」——基于摘要中作者对领域现状的叙述，未经外部文献核验。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>蛋白语言模型（PLM）</td>
+<td>ESM 系列等</td>
+<td>从序列捕获进化信息，零样本突变效应预测</td>
+<td>对配体信息不敏感，预测配体不变</td>
+<td>被基准测试的对象</td>
+</tr>
+<tr>
+<td>几何深度学习</td>
+<td>GNN、结构编码器</td>
+<td>利用 3D 结构信息</td>
+<td>通常忽略配体身份或仅用简单编码</td>
+<td>被基准测试的对象</td>
+</tr>
+<tr>
+<td>结构预测框架</td>
+<td>AlphaFold 等</td>
+<td>高精度结构预测</td>
+<td>共折叠结构先验对突变不敏感</td>
+<td>被指出为缺陷来源</td>
+</tr>
+<tr>
+<td>配体感知几何模型</td>
+<td>LigandMPNN、LASErMPNN</td>
+<td>显式建模蛋白-配体相互作用</td>
+<td>主要面向设计而非亲和力预测</td>
+<td>部分恢复耐药热点，表现优于其他</td>
+</tr>
+<tr>
+<td>亲和力预测模型</td>
+<td>各类深度学习亲和力预测器</td>
+<td>直接预测结合亲和力</td>
+<td>低估突变诱导的亲和力变化</td>
+<td>被指出缺陷</td>
+</tr>
+<tr>
+<td>深度突变扫描（DMS）</td>
+<td>大规模平行突变功能测定</td>
+<td>提供突变-功能景观的实验数据</td>
+<td>覆盖有限（蛋白×配体组合少）</td>
+<td>本文的核心数据来源</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>配体不变的预测</td>
+<td>不同抑制剂条件下，模型预测的突变效应几乎相同，与实验上不同的适应度景观不符</td>
+<td>模型未显式编码配体身份或配体-蛋白相互作用</td>
+<td>摘要：「current AI models produce largely ligand-invariant predictions despite experimentally distinct inhibitor-dependent fitness landscapes」</td>
+</tr>
+<tr>
+<td>突变诱导的亲和力变化被低估</td>
+<td>深度学习亲和力预测模型对突变引起的结合亲和力变化预测值远小于实验值</td>
+<td>突变不变的结构先验（来自共折叠结构预测框架）+ 亲和力数据集缺乏突变条件化监督</td>
+<td>摘要：「deep learning affinity prediction models underestimate mutation-induced changes in binding affinity」</td>
+</tr>
+<tr>
+<td>训练数据稀缺</td>
+<td>突变条件化的蛋白-配体数据不足</td>
+<td>现有 DMS 数据覆盖有限，亲和力数据集多为野生型</td>
+<td>摘要：「the scarcity of mutation-conditioned protein-ligand training data rather than model architecture alone」</td>
+</tr>
+<tr>
+<td>结构先验对突变不敏感</td>
+<td>结构预测框架对突变的结构变化预测不足</td>
+<td>共折叠结构预测的训练目标不包含突变条件化</td>
+<td>摘要：「mutation-invariant structural priors derived from co-folded structure prediction frameworks」</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：系统基准测试——收集 MET 激酶结构域 11 种抑制剂条件下的 DMS 数据，将多种 AI 模型（突变效应预测模型 + 药物-靶标亲和力预测模型）在这些数据上进行评估，比较预测与实验的一致性。</p>
+<p><strong>2) 核心洞察</strong>：当前 AI 模型的预测本质上是「配体不变的」——它们对同一蛋白的不同抑制剂突变响应给出几乎相同的预测，而实验数据显示不同抑制剂有不同的耐药突变谱。配体感知的几何模型（LigandMPNN、LASErMPNN）能部分恢复实验验证的耐药相关热点，说明显式建模蛋白-配体相互作用和局部结构柔性是关键。亲和力预测模型的缺陷源于突变不变的结构先验和缺乏突变条件化监督，而非模型架构本身。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：对于蛋白质-配体相互作用预测任务，模型必须显式编码配体信息；仅依赖序列或结构先验无法捕捉突变-配体之间的高阶交互。数据瓶颈（突变条件化的蛋白-配体数据）可能比架构创新更关键——这提示该领域应优先投资于生成突变-配体配对的功能数据，而非仅改进模型架构。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：MET 激酶结构域的 DMS 数据（11 种抑制剂条件下的突变适应度）；蛋白序列/结构；配体（抑制剂）信息</li>
+<li><strong>输出</strong>：突变效应预测（适应度/功能分数）；药物-靶标亲和力变化预测</li>
+<li><strong>模块</strong>：
+  1. DMS 数据收集与处理（MET 激酶结构域，11 种抑制剂条件）
+  2. 突变效应预测模型（蛋白语言模型、几何深度学习等）
+  3. 药物-靶标亲和力预测模型（深度学习亲和力预测器）
+  4. 配体感知几何模型（LigandMPNN、LASErMPNN）
+  5. 基准测试评估框架（预测 vs 实验比较）
+  6. 扩展验证（其他激酶-抑制剂 DMS 数据集）</li>
+<li><strong>训练</strong>：各模型使用其原有训练权重（预训练模型），未针对 DMS 数据进行微调（推断）</li>
+<li><strong>工具</strong>：未提供具体工具列表</li>
+<li><strong>反馈回路</strong>：无（纯评估，无训练循环）</li>
+<li><strong>假设</strong>：DMS 数据中的适应度分数可反映突变对抑制剂敏感性的影响；模型预测应与实验适应度景观一致</li>
+<li><strong>流程</strong>：收集 MET DMS 数据 → 将各模型应用于突变效应预测和亲和力预测 → 比较预测与实验适应度景观 → 评估配体不变性 → 识别耐药热点恢复能力 → 在额外激酶-抑制剂 DMS 数据上验证趋势</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MET DMS 数据集</td>
+<td>提供突变-抑制剂适应度景观的实验基准</td>
+<td>评估模型泛化能力的金标准</td>
+<td>输入：MET 激酶结构域突变体；输出：11 种抑制剂条件下的适应度分数</td>
+<td>摘要：「deep mutational scanning datasets spanning 11 inhibitor conditions for the MET kinase domain」</td>
+<td>无此数据则无法评估突变依赖性药物响应</td>
+</tr>
+<tr>
+<td>突变效应预测模型</td>
+<td>预测单点突变对蛋白功能的影响</td>
+<td>评估序列/结构模型对突变效应的捕捉能力</td>
+<td>输入：蛋白序列/结构；输出：突变效应分数</td>
+<td>摘要：「diverse mutational effect...prediction models」</td>
+<td>移除则无法评估序列/结构模型的基线能力</td>
+</tr>
+<tr>
+<td>药物-靶标亲和力预测模型</td>
+<td>预测药物与靶标的结合亲和力</td>
+<td>评估亲和力模型对突变诱导变化的敏感性</td>
+<td>输入：蛋白-配体对；输出：亲和力/结合分数</td>
+<td>摘要：「deep learning affinity prediction models underestimate mutation-induced changes」</td>
+<td>移除则无法揭示亲和力模型的缺陷</td>
+</tr>
+<tr>
+<td>配体感知几何模型（LigandMPNN、LASErMPNN）</td>
+<td>显式建模蛋白-配体相互作用</td>
+<td>测试配体信息对突变效应预测的贡献</td>
+<td>输入：蛋白-配体复合物结构；输出：突变效应/序列设计分数</td>
+<td>摘要：「Ligand-aware geometric models...partially recover experimentally validated resistance-associated hotspots」</td>
+<td>移除则无法验证配体建模的重要性</td>
+</tr>
+<tr>
+<td>扩展验证（其他激酶-抑制剂 DMS）</td>
+<td>验证 MET 上发现的趋势是否泛化</td>
+<td>确认结论的普适性</td>
+<td>输入：多个激酶-抑制剂 DMS 数据集；输出：趋势一致性</td>
+<td>摘要：「extended our analysis to several kinase-inhibitor deep mutational scanning datasets and confirm the overall trends」</td>
+<td>移除则结论仅限于 MET 激酶</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用——摘要中未提供具体公式或数学模型。方法细节（如模型架构、损失函数、评估指标）在摘要中未展开。</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：MET 激酶结构域 DMS 数据，11 种抑制剂条件；扩展分析使用多个激酶-抑制剂 DMS 数据集
+<strong>规模</strong>：未提供具体突变体数量
+<strong>指标</strong>：未提供具体指标（推测为预测-实验相关性、AUC 等，但摘要未说明）
+<strong>基线</strong>：未提供具体基线模型列表
+<strong>预算</strong>：未提供
+<strong>骨干/仪器</strong>：未提供
+<strong>Oracle 输入</strong>：未提供
+<strong>评测协议</strong>：未提供</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>突变效应预测模型基准测试</td>
+<td>序列/结构模型能否预测突变依赖性药物响应</td>
+<td>多种突变效应预测模型 vs MET DMS 数据</td>
+<td>模型产生配体不变的预测</td>
+<td>当前模型无法捕捉抑制剂依赖的适应度景观</td>
+<td>无法确定具体哪些模型表现最好/最差</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>药物-靶标亲和力预测模型评估</td>
+<td>亲和力模型能否预测突变诱导的亲和力变化</td>
+<td>深度学习亲和力模型 vs MET DMS 数据</td>
+<td>低估突变诱导的亲和力变化</td>
+<td>亲和力模型对突变不敏感</td>
+<td>无法量化低估程度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>配体感知几何模型评估</td>
+<td>显式配体建模能否改善突变效应预测</td>
+<td>LigandMPNN、LASERMPNN vs MET DMS 数据</td>
+<td>部分恢复耐药相关热点</td>
+<td>配体建模和局部结构柔性对预测耐药性重要</td>
+<td>仅「部分恢复」，非完全一致</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>扩展验证</td>
+<td>MET 上的发现是否泛化到其他激酶</td>
+<td>多个激酶-抑制剂 DMS 数据集</td>
+<td>确认总体趋势</td>
+<td>结论具有跨激酶泛化性</td>
+<td>未提供具体哪些激酶/抑制剂</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限 MET 激酶结构域（11 种抑制剂）及扩展的激酶-抑制剂 DMS 数据集；不涵盖其他蛋白家族或非激酶靶标</li>
+<li><strong>Oracle/真值输入</strong>：DMS 实验测得的适应度分数作为真值；模型输入为蛋白序列/结构（可能包含配体结构，但摘要未明确）</li>
+<li><strong>端到端状态</strong>：非端到端——各模型独立评估，无联合优化或微调</li>
+<li><strong>算力成本</strong>：未提供</li>
+<li><strong>历史数据依赖</strong>：模型为预训练权重，依赖其原始训练数据分布</li>
+<li><strong>模型依赖</strong>：结论基于当前代表性模型，不排除未来新架构突破</li>
+<li><strong>最难情形</strong>：突变-配体高阶交互（即突变对一种抑制剂敏感但对另一种不敏感）是模型最难捕捉的情形</li>
+<li><strong>群体/领域边界</strong>：激酶抑制剂领域；结论可能不直接推广到其他靶标类型</li>
+<li><strong>不确定性</strong>：未提供统计显著性、置信区间或效应量</li>
+<li><strong>有边界的复述</strong>：在 MET 激酶结构域 11 种抑制剂条件下，当前主流 AI 模型（包括蛋白语言模型、几何深度学习、亲和力预测模型）无法准确预测突变依赖性的抑制剂响应，预测结果基本不随配体变化；配体感知的几何模型能部分恢复耐药热点；主要瓶颈是突变条件化蛋白-配体训练数据的稀缺，而非模型架构。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限，来自摘要叙述）：
+- 模型预测「largely ligand-invariant」——作者将此归因于数据而非模型，但未排除其他因素
+- 配体感知模型仅「partially recover」耐药热点，非完全一致
+- 扩展分析「confirm the overall trends」——未说明趋势的强度或例外情况</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结论「数据稀缺是主要瓶颈」可能过度简化</td>
+<td>模型架构也可能存在表达力上限；数据稀缺和架构限制可能共同作用</td>
+<td>若仅归因于数据，可能误导资源分配（只投数据不投架构）</td>
+<td>在相同数据下比较不同架构的泛化差距；或在数据增强后观察架构间性能差异是否缩小</td>
+<td>摘要：「a primary limitation...lies in the scarcity of mutation-conditioned protein-ligand training data rather than model architecture alone」——「rather than」是强断言</td>
+</tr>
+<tr>
+<td>配体感知模型「部分恢复」耐药热点</td>
+<td>「部分」的程度未量化；可能仅恢复少数热点，且可能受 DMS 数据噪声影响</td>
+<td>若恢复率很低，则「配体建模重要」的结论需弱化</td>
+<td>报告热点恢复的精确率/召回率，与随机基线比较</td>
+<td>摘要：「partially recover experimentally validated resistance-associated hotspots」</td>
+</tr>
+<tr>
+<td>基准测试的模型选择可能不全面</td>
+<td>未提供具体模型列表；可能遗漏某些表现更好的模型</td>
+<td>影响结论的普适性</td>
+<td>公开完整模型清单和版本</td>
+<td>摘要未提供模型细节</td>
+</tr>
+<tr>
+<td>DMS 数据本身的局限性未讨论</td>
+<td>DMS 适应度可能受表达、稳定性等非结合因素影响，与药物响应不完全等价</td>
+<td>若 DMS 数据不能纯化反映抑制剂敏感性，则模型预测与 DMS 的不一致可能部分源于数据本身</td>
+<td>使用正交实验（如热位移、结合亲和力直接测量）验证 DMS 数据</td>
+<td>摘要未讨论 DMS 数据的混杂因素</td>
+</tr>
+<tr>
+<td>预印本状态</td>
+<td>未经同行评审，方法细节和统计分析可能不完整</td>
+<td>结论可能随评审修改而变化</td>
+<td>关注后续正式发表版本</td>
+<td>期刊标注为 bioRxiv 预印本</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>配体感知建模的必要性</strong>：对于蛋白质-配体相互作用相关的突变效应预测，模型必须显式编码配体身份和蛋白-配体相互作用，而非仅依赖序列或结构。可迁移到本课题：在设计结构预测或构象采样流程时，若目标涉及配体结合，应引入配体条件化模块。</p>
+</li>
+<li>
+<p><strong>突变不变结构先验的陷阱</strong>：共折叠结构预测框架（如 AlphaFold 类）产生的结构先验对突变不敏感，这可能是亲和力预测失败的关键。可迁移到本课题：在使用 AlphaFold 结构作为下游任务的输入时，需注意其对突变的结构响应可能不足，可考虑结合多构象采样或突变条件化结构预测。</p>
+</li>
+<li>
+<p><strong>DMS 数据作为基准的价值</strong>：DMS 提供了高密度的突变-功能景观，是评估模型泛化能力的理想基准。可迁移到本课题：在开发新的结构预测或对接方法时，可用 DMS 数据作为零样本/少样本评估集，检验模型对突变-配体交互的捕捉能力。</p>
+</li>
+<li>
+<p><strong>数据瓶颈优先于架构创新</strong>：作者主张当前主要瓶颈是突变条件化蛋白-配体训练数据的稀缺，而非模型架构。可迁移到本课题：在资源有限时，优先投资于生成突变-配体配对的功能数据（如 DMS 实验、高通量结合测定），而非仅追求模型架构创新。</p>
+</li>
+<li>
+<p><strong>局部结构柔性的重要性</strong>：配体感知模型能部分恢复耐药热点，部分归因于对局部结构柔性的建模。可迁移到本课题：在构象采样或 MD 模拟中，应关注配体结合位点的局部柔性，而非仅全局结构变化。</p>
+</li>
+<li>
+<p><strong>基准测试的系统性</strong>：本文的系统基准测试框架（多模型 × 多配体条件 × 统一评估协议）值得借鉴。可迁移到本课题：在评估新方法时，应覆盖多种配体条件和多种基线模型，避免单一场景下的过拟合结论。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold 系列</strong>（Jumper et al., Nature 2021）：本文指出的「突变不变结构先验」与 AlphaFold 对单点突变结构预测的已知局限性一致——AlphaFold 对突变的结构响应通常很小，这已被多项独立研究观察到。</li>
+<li><strong>ESM 系列蛋白语言模型</strong>（Lin et al., Science 2023）：PLM 的零样本突变效应预测能力已被广泛验证，但本文揭示其在配体依赖性任务上的不足，与「PLM 主要捕获进化保守性而非配体特异性」的认知一致。</li>
+<li><strong>LigandMPNN</strong>（Dauparas et al., Protein Science 2023）：原为配体感知的蛋白设计模型，本文将其用于突变效应预测，展示了设计模型在预测任务中的迁移潜力。</li>
+<li><strong>深度突变扫描（DMS）</strong>（Fowler &amp; Fields, Nat Methods 2014）：DMS 作为系统突变功能测定的标准方法，本文将其扩展到多配体条件下的药物响应景观，是 DMS 应用的新方向。</li>
+<li><strong>药物-靶标亲和力预测</strong>（如 DeepDTA、GraphDTA 等）：本文揭示这些模型对突变不敏感的问题，与文献中「亲和力预测模型主要针对野生型」的批评一致。</li>
+<li><strong>候选方向 [Analysis]</strong>：本文与「突变条件化的蛋白-配体共折叠预测」相关——目前尚无成熟方法能同时预测突变对结构和配体结合的影响，这是本课题可探索的空白。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<p><strong>候选 1：突变条件化的蛋白-配体共折叠预测模型</strong>
+- <strong>来源局限/观察</strong>：本文揭示现有结构预测框架产生突变不变的结构先验，导致亲和力预测失败
+- <strong>核心假设</strong>：在结构预测或构象采样流程中显式引入突变和配体条件化，可改善突变依赖性结合亲和力的预测
+- <strong>相对本文的增量</strong>：本文仅诊断问题，未提出解决方案；本候选提出具体方法路径
+- <strong>初步方法</strong>：在 AlphaFold 类框架中增加配体编码器和突变条件化模块，或在 MD 模拟中引入配体约束的突变扰动采样
+- <strong>验证方式</strong>：在 MET DMS 数据及扩展激酶数据集上评估突变-配体亲和力预测精度
+- <strong>可能的失败模式</strong>：数据稀缺导致过拟合；突变-配体交互过于高阶难以参数化
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 2：基于 DMS 数据的配体感知模型微调策略</strong>
+- <strong>来源局限/观察</strong>：作者主张数据稀缺是主要瓶颈，但未验证数据增强是否有效
+- <strong>核心假设</strong>：用 DMS 数据微调配体感知模型（如 LigandMPNN）可显著提升突变依赖性预测能力
+- <strong>相对本文的增量</strong>：本文仅评估零样本性能；本候选探索少样本微调的上限
+- <strong>初步方法</strong>：将 MET DMS 数据作为监督信号，对 LigandMPNN 或 LASERMPNN 进行微调，评估数据量-性能曲线
+- <strong>验证方式</strong>：在未参与微调的抑制剂条件上评估泛化能力
+- <strong>可能的失败模式</strong>：DMS 数据噪声大，微调可能过拟合实验噪声；不同抑制剂间的迁移有限
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 3：多配体条件 DMS 数据的主动学习框架</strong>
+- <strong>来源局限/观察</strong>：DMS 实验成本高，11 种抑制剂条件已属大规模，但覆盖仍有限
+- <strong>核心假设</strong>：通过主动学习选择信息量最大的突变-配体组合进行实验，可最大化数据效率
+- <strong>相对本文的增量</strong>：本文使用现有 DMS 数据；本候选提出数据生成策略
+- <strong>初步方法</strong>：用模型不确定性或预测分歧作为采集函数，迭代选择突变-配体对进行 DMS 实验
+- <strong>验证方式</strong>：模拟主动学习流程，比较随机采样与主动采样的性能提升曲线
+- <strong>可能的失败模式</strong>：模型不确定性估计不可靠；实验通量限制使主动学习收益有限
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 4：配体条件化的蛋白语言模型</strong>
+- <strong>来源局限/观察</strong>：PLM 产生配体不变的预测，因其训练数据中缺乏配体信息
+- <strong>核心假设</strong>：在 PLM 的预训练或微调阶段引入配体序列/结构信息，可使其捕获配体依赖性突变效应
+- <strong>相对本文的增量</strong>：本文仅诊断 PLM 的缺陷；本候选提出模型改进方向
+- <strong>初步方法</strong>：在 ESM 类模型的输入中拼接配体编码，或在注意力机制中引入配体-残基交叉注意力
+- <strong>验证方式</strong>：在 MET DMS 及扩展数据集上比较配体条件化 PLM 与基线 PLM 的突变效应预测精度
+- <strong>可能的失败模式</strong>：配体编码方式不当引入噪声；预训练数据中缺乏突变-配体配对导致微调困难
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 5：结构柔性感知的耐药热点预测</strong>
+- <strong>来源局限/观察</strong>：配体感知模型「部分恢复」耐药热点，作者归因于局部结构柔性建模
+- <strong>核心假设</strong>：结合 MD 模拟或构象系综信息，可提升耐药热点的预测精度
+- <strong>相对本文的增量</strong>：本文使用静态结构；本候选引入动态构象信息
+- <strong>初步方法</strong>：对 MET 激酶-抑制剂复合物进行 MD 模拟，提取结合位点残基的柔性特征，与突变效应预测模型结合
+- <strong>验证方式</strong>：比较静态结构特征与动态柔性特征对耐药热点的预测能力
+- <strong>可能的失败模式</strong>：MD 模拟成本高，难以覆盖大量突变；柔性特征与耐药性的因果关系不明确
+- <strong>创新状态</strong>：unverified</p></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors benchmark diverse mutational effect and drug-target affinity prediction models using deep mutational scanning datasets for the MET kinase domain across 11 inhibitor conditions. They report that current AI models produce largely ligand-invariant predictions despite experimentally distinct inhibitor-dependent fitness landscapes. Ligand-aware geometric models partially recover resistance-associated hotspots, while deep learning affinity prediction models underestimate mutation-induced changes in binding affinity. The authors attribute this deficiency to mutation-invariant structural priors and the absence of mutation-conditioned supervision in affinity datasets. They extend the analysis to additional kinase-inhibitor datasets and conclude that the primary limitation is scarcity of mutation-conditioned protein-ligand training data rather than model architecture alone.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no datasets, benchmark protocols, model specifications, or quantitative results are visible</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, dataset descriptions, model implementation details, baseline definitions, statistical analyses, and extended kinase-inhibitor dataset results</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a timely and potentially important benchmarking study addressing generalization of AI models to mutation-dependent drug responses. The central observation that current models produce ligand-invariant predictions despite distinct experimental fitness landscapes is compelling and clinically relevant. However, the abstract alone provides insufficient detail to evaluate the rigor of the benchmarking protocol, the statistical robustness of the claims, or the validity of the causal attribution to training data scarcity. The conclusion that data scarcity rather than model architecture is the primary limitation is a strong claim that requires substantial evidence not visible here.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational drug discovery researchers, protein language model developers, structural biology groups working on kinase inhibitors, and clinicians or translational scientists interested in resistance mechanisms. The work directly addresses a practical gap between AI-driven drug discovery tools and their applicability to mutation-dependent therapeutic responses, which is relevant to personalized medicine and resistance prediction.</li>
+<li><strong>Major strengths</strong> The study addresses a clinically meaningful and technically underexplored problem. The use of deep mutational scanning data as a benchmark ground truth is appropriate and rigorous. The comparison across multiple model classes, including ligand-aware geometric models, provides a useful landscape of current capabilities. The extension to multiple kinase-inhibitor datasets strengthens the generalizability of the findings.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The authors claim that "current AI models produce largely ligand-invariant predictions despite experimentally distinct inhibitor-dependent fitness landscapes."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract states this as a central finding but provides no quantitative metrics, no definition of "ligand-invariant," no statistical comparison between model predictions and experimental data, and no description of how invariance was measured. Without visible effect sizes, confidence intervals, or baseline comparisons, the strength of this claim cannot be assessed.</li>
+<li><strong>Why it matters</strong> This is the foundational observation of the paper. If the invariance claim is overstated or based on a narrow metric, the entire narrative about model limitations and data scarcity is weakened.</li>
+<li><strong>Resolution test</strong> Provide quantitative metrics (e.g., correlation coefficients, error distributions) comparing model predictions across inhibitor conditions, with statistical significance tests and effect sizes. Define the invariance threshold and show that it is not an artifact of the specific benchmark or metric chosen.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Causal attribution</li>
+<li><strong>Claim pointer</strong> The authors claim that "a primary limitation in improving performance on this task lies in the scarcity of mutation-conditioned protein-ligand training data rather than model architecture alone."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> This is a causal claim about the source of model failure. The abstract provides no ablation studies, no controlled comparisons where training data volume is varied, and no evidence that model architecture improvements would not overcome the data limitation. The claim conflates correlation (models trained on limited data perform poorly) with causation (data scarcity is the primary bottleneck).</li>
+<li><strong>Why it matters</strong> The conclusion directly informs future research directions in the field. If the causal attribution is incorrect, the community may misallocate resources toward data collection rather than architectural innovation.</li>
+<li><strong>Resolution test</strong> Include ablation experiments where models are trained on varying amounts of mutation-conditioned data, or where architectures are systematically varied while holding data constant. Show that performance plateaus with architecture improvements but scales with data volume.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> The authors claim that "we further extended our analysis to several kinase-inhibitor deep mutational scanning datasets and confirm the overall trends."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify which kinase-inhibitor datasets were used, how many were analyzed, whether they cover diverse kinase families or inhibitor mechanisms, or what statistical methods were used to confirm the trends. Without this information, the generalizability claim is unverifiable.</li>
+<li><strong>Why it matters</strong> The extension is presented as a key validation of the findings beyond MET. If the additional datasets are limited in scope or analyzed with insufficient rigor, the broader conclusions about model limitations may not hold.</li>
+<li><strong>Resolution test</strong> List the specific datasets, their sizes, inhibitor conditions, and kinase families. Provide quantitative confirmation of the main trends across all datasets, with appropriate statistical tests accounting for multiple comparisons.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The term "ligand-invariant predictions" is used without a precise operational definition. It is unclear whether this refers to identical predictions across ligands, low variance, or lack of correlation with ligand-specific experimental effects.</li>
+<li><strong>Required correction</strong> Define the term explicitly in the abstract or methods, specifying the metric used to quantify invariance.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Model coverage</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract mentions "diverse mutational effect and drug-target affinity prediction models" but does not enumerate the model classes beyond LigandMPNN and LASErMPNN. The scope of the benchmark is unclear.</li>
+<li><strong>Required correction</strong> Provide a brief enumeration of model categories in the abstract or refer to a table listing all models and their types.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Data availability</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract does not state whether the deep mutational scanning datasets and benchmark code will be made publicly available, which is critical for reproducibility.</li>
+<li><strong>Required correction</strong> Add a data and code availability statement in the abstract or main text.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (quantitative evidence for ligand invariance), R1-M2 (causal evidence for data scarcity), R1-M3 (details on extended datasets)</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The work addresses a novel question about generalization of AI models to mutation-dependent drug responses, which is underexplored. The use of deep mutational scanning as a benchmark is a creative approach.</li>
+<li>Scientific importance: The findings have direct implications for computational drug discovery and resistance prediction, which are clinically relevant. The potential conclusion about data scarcity could influence research priorities.</li>
+<li>Interdisciplinary readership: The topic bridges machine learning, structural biology, and pharmacology, making it relevant to multiple communities. However, the abstract assumes familiarity with both deep mutational scanning and protein language models, which may limit accessibility.</li>
+<li>Technical soundness: Cannot be fully assessed from the abstract. The benchmarking protocol, statistical methods, and model implementations are not visible. The causal claim about data scarcity is not supported by the evidence presented.</li>
+<li>Readability for nonspecialists: The abstract is reasonably clear but uses field-specific jargon (e.g., "co-folded structure prediction frameworks") without sufficient context. The logical flow from observation to conclusion is understandable.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a promising study with potentially important findings, but the central claims require quantitative support and causal evidence that are not visible. A full manuscript review is necessary to determine whether the case is established.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that current AI models produce "largely ligand-invariant predictions" is unsupported without quantitative metrics and statistical comparisons.</li>
+<li>The claim that the primary limitation is "scarcity of mutation-conditioned protein-ligand training data rather than model architecture alone" is a causal assertion not supported by the abstract evidence.</li>
+<li>The claim that "ligand-aware geometric models... partially recover experimentally validated resistance-associated hotspots" is unquantified and cannot be evaluated.</li>
+<li>The claim that "deep learning affinity prediction models underestimate mutation-induced changes in binding affinity" lacks effect sizes or error metrics.</li>
+<li>The generalizability claim based on "several kinase-inhibitor deep mutational scanning datasets" is unverifiable without dataset details and statistical confirmation.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>
