@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prot2motif: Prediction of Transcription Factor DNA-Binding Motifs from Amino Acid Sequences Using a Generative LSTM Model with Attention. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Prot2motif: Prediction of Transcription Factor DNA-Binding Motifs from Amino Acid Sequences Using a Generative LSTM Model with Attention.</h1>
+      <div class="meta">Sheludyakov, Nikita A; Ivanisenko, Vladimir A; Demenkov, Pavel S</div>
+      <div class="meta muted">
+        
+        <span class="journal">International journal of molecular sciences</span>
+        · 2026-11-26
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43091949/">原文</a>
+      </div>
+      <p class="one-liner">该文用生成式LSTM模型从氨基酸序列直接预测转录因子DNA结合基序，虽涉及蛋白序列到结构/功能关系的计算建模，但核心对象是DNA结合基序而非蛋白质三维结构，方法可迁移但问题轴偏弱。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The binding of transcription factors (TFs) to specific DNA sites plays a key role in regulating gene expression. Although experimental methods characterize binding motifs, their computational prediction directly from protein amino acid sequences remains an underexplored challenge. We developed prot2motif, a generative LSTM encoder-decoder model with additive attention that predicts a position probability matrix of the TF binding motif directly from the amino acid sequence and also generates an explicit &#34;no motif&#34; signal for non-TF proteins. The model was trained and evaluated on 3110 protein-motif pairs (1518 HOCOMOCO v13 TFs and 1592 length-matched non-TF proteins) partitioned using MMseqs2 clustering. Prot2motif successfully reconstructs binding motifs, substantially outperforming uniform baselines (SWscore 0.832 versus 0.625 on the TF subset); its generated output also enables reliable discrimination between TFs and non-TF proteins (F1 = 0.924), while shuffling amino acid residues within protein sequences reduced the classification F1-score to 0.647. Negative-control experiments confirmed that the model relies on the linear order of amino acid residues rather than composition alone, and that the learned motif signal strictly depends on correct protein-motif associations. Ablation analysis showed that the attention mechanism makes an important contribution to prediction quality, while non-autoregressive decoding is a viable alternative. Thus, in its current form, prot2motif provides reliable TF detection and motif generation for TFs.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">转录因子（TFs）与特定DNA位点的结合在调控基因表达中起着关键作用。尽管实验方法能够表征结合基序，但直接从蛋白质氨基酸序列进行计算预测仍是一个探索不足的挑战。我们开发了prot2motif，一种带有加性注意力的生成式LSTM编码器-解码器模型，它直接从氨基酸序列预测转录因子结合基序的位置概率矩阵，并为非转录因子蛋白质生成明确的“无基序”信号。该模型在3110个蛋白质-基序对（1518个HOCOMOCO v13转录因子和1592个长度匹配的非转录因子蛋白质）上进行了训练和评估，这些数据通过MMseqs2聚类进行划分。Prot2motif成功重建了结合基序，显著优于均匀基线（在转录因子子集上SWscore为0.832对比0.625）；其生成输出还能可靠地区分转录因子和非转录因子蛋白质（F1 = 0.924），而将蛋白质序列中的氨基酸残基打乱后，分类F1分数降至0.647。阴性对照实验证实，该模型依赖于氨基酸残基的线性顺序而非仅组成成分，并且学习到的基序信号严格依赖于正确的蛋白质-基序关联。消融分析表明，注意力机制对预测质量有重要贡献，而非自回归解码是一种可行的替代方案。因此，在当前形式下，prot2motif为转录因子提供了可靠的检测和基序生成功能。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Prot2motif: Prediction of Transcription Factor DNA-Binding Motifs from Amino Acid Sequences Using a Generative LSTM Model with Attention</li>
+<li><strong>作者与单位</strong>: Sheludyakov, Nikita A; Ivanisenko, Vladimir A; Demenkov, Pavel S（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: International Journal of Molecular Sciences (IJMS)</li>
+<li><strong>年份</strong>: 2026（在线日期 2026-11-26）</li>
+<li><strong>论文类型</strong>: 方法学研究（含模型开发、消融实验、负对照、应用示范）</li>
+<li><strong>领域</strong>: 蛋白质序列 → DNA 结合基序（motif）预测；转录因子识别；生成式深度学习</li>
+<li><strong>关键词</strong>: 转录因子；DNA 结合基序；LSTM；注意力机制；生成模型；位置权重矩阵</li>
+<li><strong>DOI/arXiv 号</strong>: 10.3390/ijms272210326</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: HOCOMOCO v13、UniProt、EPDnew H. sapiens v006（均为公开数据库）</li>
+<li><strong>阅读日期</strong>: 未提供</li>
+<li><strong>在课题方向中的位置</strong>: 本文属于「蛋白质序列 → DNA 结合特异性」的直接映射任务，与结构预测（AlphaFold 类）不同，不预测 3D 结构，而是预测 1D 序列基序（PWM）。与分子对接/MD 模拟无直接关联，但属于「序列 → 功能/相互作用」的 AI 预测范畴，其生成式 LSTM+Attention 架构、负样本设计、消融策略和 latent space 分析对蛋白质结构相关计算研究具有方法迁移价值。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文开发了一个基于 LSTM encoder-decoder 与 additive attention 的生成模型 prot2motif，直接从转录因子氨基酸序列预测其 DNA 结合基序的位置概率矩阵（PWM），并通过显式"无基序"通道实现对非转录因子蛋白的识别，在 1518 个 TF 和 1592 个非 TF 蛋白上验证了模型的有效性。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 能否仅从转录因子的氨基酸序列直接预测其 DNA 结合基序（PWM），并同时判断该蛋白是否为转录因子？</li>
+<li><strong>为什么重要</strong>: 实验测定 TF 结合基序成本高、覆盖不全；大量预测的 TF 缺乏实验基序注释。直接从序列预测基序可加速调控注释，且不依赖结构信息，适用于无结构数据的蛋白。</li>
+<li><strong>现有方法不足</strong>: 多数方法依赖 DNA 序列数据（如 ChIP-seq）或需要蛋白-DNA 复合物结构；基于序列的方法多聚焦于结合位点分类而非基序生成；缺乏对非 TF 蛋白的显式处理。</li>
+<li><strong>精确研究问题</strong>: "Can a generative LSTM encoder-decoder with attention predict TF DNA-binding motifs (as PWM matrices) directly from amino acid sequences, while explicitly signaling the absence of a motif for non-TF proteins?"</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」+「本文框架」混合，基于引言与讨论内容）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验基序测定</td>
+<td>ChIP-seq、HT-SELEX、PBM</td>
+<td>高可信度</td>
+<td>成本高、覆盖不全、部分 TF 无法获得可靠基序</td>
+</tr>
+<tr>
+<td>统计基序发现</td>
+<td>MEME 等</td>
+<td>从序列集发现保守基序</td>
+<td>需要结合位点集，不适用于单序列预测</td>
+</tr>
+<tr>
+<td>深度学习结合位点预测</td>
+<td>DeepBind 等</td>
+<td>直接从实验数据学习结合特异性</td>
+<td>预测的是"某 DNA 序列是否被结合"，而非生成基序矩阵</td>
+</tr>
+<tr>
+<td>序列-基序直接预测</td>
+<td>prot2motif（本文）</td>
+<td>直接从氨基酸序列生成 PWM；显式处理非 TF；不依赖结构</td>
+<td>依赖已表征 TF 家族；对新型 DBD 泛化有限</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>: 填补"从氨基酸序列直接生成 PWM 基序"这一空白，区别于分类任务（是否结合某 DNA 序列）和结构依赖方法。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验基序覆盖不全</td>
+<td>大量 TF 缺乏实验验证的基序</td>
+<td>实验成本高、部分 TF 难以体外表达或结合条件复杂</td>
+<td>引言部分（未提供具体数字）</td>
+</tr>
+<tr>
+<td>现有计算方法依赖 DNA 或结构数据</td>
+<td>DeepBind 等需要实验结合数据；结构方法需要蛋白-DNA 复合物结构</td>
+<td>结合数据与结构数据本身覆盖有限</td>
+<td>引言部分</td>
+</tr>
+<tr>
+<td>非 TF 蛋白缺乏显式处理</td>
+<td>多数模型只对 TF 输出基序，无法判断"无基序"情况</td>
+<td>任务定义中未包含负类</td>
+<td>方法 4.9 节：非 TF 目标矩阵为全 Q 列</td>
+</tr>
+<tr>
+<td>序列组成 vs 线性顺序混淆</td>
+<td>模型可能仅依赖氨基酸组成而非顺序</td>
+<td>组成特征（如富含碱性残基）与 DNA 结合相关</td>
+<td>2.2 节 shuffling 实验：shuffle 后 F1 从 0.924 降至 0.647</td>
+</tr>
+<tr>
+<td>基序边界确定困难</td>
+<td>SWscore 对 padding 位置敏感</td>
+<td>基序长度可变，padding 策略影响评分</td>
+<td>2.1 节：SWscore 对 padding 敏感；Motif Similarity 允许局部对齐</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<ul>
+<li>用 LSTM encoder 读取氨基酸序列（tokenized，padding 至 1024），用 LSTM decoder 逐步生成 26×5 的 PWM 矩阵（4 个核苷酸 + 1 个终止符 Q）。</li>
+<li>使用 Bahdanau additive attention 在每一步解码时对编码器各位置加权，形成 context vector。</li>
+<li>训练时最小化参考 PWM 与预测 PWM 的 KL 散度。</li>
+<li>非 TF 蛋白的目标矩阵为全 Q 列（即"无基序"信号）。</li>
+<li>在 decoder hidden state 上训练 LogisticRegression 分类器区分 TF/非 TF。</li>
+</ul>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>将"无基序"编码为显式输出通道</strong>：通过 Q 符号，模型同时学习"是否有基序"和"基序是什么"，使生成任务与分类任务统一。</li>
+<li><strong>注意力机制是信息传递的关键通道</strong>：消融实验显示去除 attention 后性能显著下降，说明 decoder 需要从整个序列中聚合分散的结合相关残基信息，而非仅依赖压缩的 final hidden state。</li>
+<li><strong>latent space 自发形成功能分类</strong>：decoder hidden state 中 TF/非 TF 的分离（silhouette 0.6253）表明，生成任务迫使模型学习与 DNA 结合功能相关的表征。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>生成式目标可作为隐式特征学习器</strong>：即使最终任务是分类，用生成式目标（如预测 PWM）训练得到的中间表征可能比直接分类训练更具判别力。</li>
+<li><strong>显式"无目标"通道可统一分类与生成</strong>：在生成模型中引入"空输出"符号，可同时处理正负样本，避免两阶段 pipeline。</li>
+<li><strong>消融实验应区分"必要组件"与"性能增强组件"</strong>：本文显示 attention 是必要组件，而自回归解码并非严格必要（非自回归版本性能相当），这为简化模型提供了依据。</li>
+</ul>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>: 氨基酸序列（tokenized 为 20 种标准氨基酸 + unknown + padding，固定长度 1024）</p>
+<p><strong>输出</strong>: 
+- 26×5 的 PWM 矩阵（每行是 A/C/G/T/Q 的概率分布）
+- 二分类标签（TF/非 TF，来自 decoder hidden state 上的 LogisticRegression）</p>
+<p><strong>模块</strong>:
+1. <strong>Embedding layer</strong>: 将 token 映射为 256 维向量
+2. <strong>Encoder</strong>: 单层单向 LSTM（256 hidden units），处理整个序列
+3. <strong>Attention</strong>: Bahdanau additive attention，在每步解码时计算 encoder 各位置的权重
+4. <strong>Decoder</strong>: 单层单向 LSTM（256 hidden units），26 步生成 PWM
+5. <strong>分类头</strong>: LogisticRegression（非神经网络，训练于 decoder hidden state 上）</p>
+<p><strong>训练</strong>:
+- 优化器: AdamW（lr=0.005, weight decay=0.01）
+- 梯度裁剪: 1.0
+- Batch size: 32
+- 学习率调度: ReduceLROnPlateau（patience=3, factor=0.5, min_lr=1e-6）
+- 早停: patience=5（验证 loss 未改善超过 0.005 时计数）
+- 硬件: NVIDIA Tesla T4 GPU
+- 损失函数: KL 散度（逐位置、逐核苷酸）</p>
+<p><strong>数据划分</strong>:
+- 正类: 1518 个 TF–motif 对（HOCOMOCO v13，motif 长度 ≤ 26）
+- 负类: 1592 个非 TF 蛋白（UniProt，长度匹配）
+- 划分: 基于 MMseqs2 序列聚类（85% 同一性阈值），确保同簇序列不跨划分</p>
+<p><strong>文字流程</strong>:
+1. 从 HOCOMOCO v13 获取 TF–motif 对，过滤 motif 长度 ≤ 26
+2. 从 UniProt 获取非 TF 蛋白，按长度分层采样匹配 TF 长度分布
+3. MMseqs2 聚类（85% 同一性）划分 train/val/test
+4. 将 motif PWM 填充至 26×5，非 TF 目标为全 Q 列
+5. 训练 LSTM encoder-decoder + attention，最小化 KL 散度
+6. 在 decoder hidden state 上训练 LogisticRegression 分类器
+7. 评估：PWM 生成质量（SWscore, KLdiv_sym, Motif Similarity, Normalized SW）和分类质量（F1, ROC AUC）
+8. 负对照：shuffle 氨基酸序列、打乱 TF–motif 配对
+9. 消融：去除 attention、非自回归解码
+10. 应用：人类蛋白质组筛选 + FIMO 基序扫描</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Embedding layer</td>
+<td>将氨基酸 token 映射为稠密向量</td>
+<td>将离散符号转为连续表示</td>
+<td>输入: token indices; 输出: 256-d vectors</td>
+<td>标准组件，未单独消融</td>
+<td>预期：无法学习氨基酸间相似性 [预期]</td>
+</tr>
+<tr>
+<td>Encoder LSTM</td>
+<td>读取整个序列，生成逐位置 hidden states</td>
+<td>捕获序列上下文信息</td>
+<td>输入: embedding 序列; 输出: 1024 个 hidden states</td>
+<td>标准组件</td>
+<td>预期：无法建模长程依赖 [预期]</td>
+</tr>
+<tr>
+<td>Attention mechanism</td>
+<td>在每步解码时对 encoder 各位置加权</td>
+<td>使 decoder 能聚焦于与当前基序位置相关的残基</td>
+<td>输入: decoder hidden state + encoder hidden states; 输出: context vector</td>
+<td>消融实验：去除 attention 后 SWscore 从 0.832 降至 0.745，KLdiv_sym 从 2.997 增至 5.205（表 4）</td>
+<td><strong>实测</strong>：显著降低生成质量</td>
+</tr>
+<tr>
+<td>Decoder LSTM</td>
+<td>逐步生成 26 个位置的 PWM 分布</td>
+<td>将编码信息解码为基序矩阵</td>
+<td>输入: 上一步输出 + context vector; 输出: 每步 5-d 分布</td>
+<td>标准组件</td>
+<td>预期：无法生成序列化输出 [预期]</td>
+</tr>
+<tr>
+<td>Q 通道（终止符）</td>
+<td>表示"无基序"位置</td>
+<td>统一处理变长基序和非 TF 蛋白</td>
+<td>输入: 无; 输出: 每位置 Q 概率</td>
+<td>非 TF 目标矩阵设计（4.9 节）</td>
+<td>预期：无法区分 TF/非 TF [预期]</td>
+</tr>
+<tr>
+<td>LogisticRegression 分类器</td>
+<td>从 decoder hidden state 区分 TF/非 TF</td>
+<td>利用生成模型学到的表征进行分类</td>
+<td>输入: decoder hidden state; 输出: 二分类</td>
+<td>F1=0.924（表 2）</td>
+<td>预期：分类能力下降 [预期]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1. Attention score（Bahdanau et al.）</strong>:</p>
+<pre><code>score(i,j) = Va^T · tanh(Wa · s_{i-1} + Ua · h_j)
+</code></pre>
+<ul>
+<li><code>s_{i-1}</code>: decoder 在步骤 i-1 的 hidden state</li>
+<li><code>h_j</code>: encoder 第 j 个位置的 hidden state</li>
+<li><code>Va, Wa, Ua</code>: 可训练权重矩阵</li>
+<li>用途: 计算 decoder 当前状态与 encoder 各位置的兼容性得分</li>
+</ul>
+<p><strong>2. Attention 权重归一化</strong>:</p>
+<pre><code>α_ij = exp(score(i,j)) / Σ_{k=1}^{d} exp(score(i,k))
+</code></pre>
+<ul>
+<li><code>d</code>: 序列长度（1024）</li>
+<li>用途: 将得分转为概率分布</li>
+</ul>
+<p><strong>3. Context vector</strong>:</p>
+<pre><code>context_i = Σ_{j=1}^{d} α_ij · h_j
+</code></pre>
+<ul>
+<li>用途: 加权汇总 encoder 信息，作为 decoder 输入的一部分</li>
+</ul>
+<p><strong>4. KL 散度损失</strong>:</p>
+<pre><code>L = (1/L) Σ_{i=1}^{L} Σ_{b∈A} p_i(b) · log(p_i(b) / q_i(b))
+</code></pre>
+<ul>
+<li><code>L</code>: motif 长度（26）</li>
+<li><code>A = {A, C, G, T, Q}</code>: 字母表</li>
+<li><code>p_i(b)</code>: 参考 PWM 中位置 i 核苷酸 b 的概率</li>
+<li><code>q_i(b)</code>: 预测 PWM 中位置 i 核苷酸 b 的概率</li>
+<li>用途: 训练损失，衡量预测分布与参考分布的差异</li>
+</ul>
+<p><strong>5. SWscore</strong>:</p>
+<pre><code>SWscore = (1/(2N)) Σ_{i=1}^{N} (1 - (1/2) Σ_{j=1}^{m} (P_ij - Q_ij)^2)
+</code></pre>
+<ul>
+<li><code>N = 26</code>, <code>m = 5</code></li>
+<li>用途: 评估预测 PWM 与参考 PWM 的相似度，1 为完全一致</li>
+</ul>
+<p><strong>6. Normalized SW</strong>:</p>
+<pre><code>Normalized SW(δ) = Σ_{k∈O_δ} R(k) · s_k / Σ_{k∈O_δ} R(k)
+</code></pre>
+<ul>
+<li><code>R(k) = 1 - H_k / H_max</code>: 位置 k 的归一化信息含量</li>
+<li><code>H_k = -Σ_j P_kj · log2(P_kj + ε)</code>: 位置 k 的熵</li>
+<li><code>H_max = log2(4) = 2</code>: 最大熵</li>
+<li><code>s_k</code>: 位置 k 的相似度得分</li>
+<li><code>O_δ</code>: 偏移 δ 下的重叠位置集合</li>
+<li>用途: 按信息含量加权评估基序相似度，减少低保守位置的影响</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>:
+- 正类: 1518 个 TF–motif 对（HOCOMOCO v13，人类和小鼠 TF，motif 长度 ≤ 26）
+- 负类: 1592 个非 TF 蛋白（UniProt，长度匹配）
+- 划分: MMseqs2 聚类（85% 同一性），80/10/10 训练/验证/测试
+- 测试集: 包含 TF 和非 TF 蛋白的统一测试集</p>
+<p><strong>指标</strong>:
+- PWM 生成: SWscore, KLdiv_sym, Motif Similarity, Normalized SW
+- 分类: F1-score, ROC AUC</p>
+<p><strong>基线</strong>:
+- baseline_1: 所有位置输出均匀分布（0.25/0.25/0.25/0.25/0）
+- baseline_2: 所有位置输出人类启动子背景频率（A/T: 0.186, C/G: 0.314, Q: 0）</p>
+<p><strong>负对照</strong>:
+1. 氨基酸序列随机置换（保留组成，破坏顺序）
+2. 完全打乱 TF–motif 配对（破坏关联）</p>
+<p><strong>消融</strong>:
+1. 去除 attention（abl_no_attn）
+2. 非自回归解码（abl_nonar）</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主模型 vs 基线</td>
+<td>模型利用序列信息生成基序</td>
+<td>prot2motif_small/big vs baseline_1/2，统一测试集</td>
+<td>TF 子集 SWscore: 0.839/0.832 vs 0.625/0.616；KLdiv_sym: 2.877/2.997 vs 10.663/10.703</td>
+<td>模型显著优于均匀/背景基线</td>
+<td>未与 SOTA 方法比较</td>
+<td>表 1</td>
+</tr>
+<tr>
+<td>负对照: 序列 shuffle</td>
+<td>模型依赖氨基酸顺序而非组成</td>
+<td>测试序列随机置换 vs 原始序列</td>
+<td>分类 F1 从 0.924 降至 0.647</td>
+<td>线性顺序是关键信息</td>
+<td>组成仍有部分预测力（0.647 &gt; 0）</td>
+<td>表 2</td>
+</tr>
+<tr>
+<td>负对照: pair shuffle</td>
+<td>模型依赖正确的序列-motif 关联</td>
+<td>训练时打乱配对 vs 正常训练</td>
+<td>ROC AUC 降至 chance 水平，F1 降至 0</td>
+<td>模型学到的是真实关联而非伪相关</td>
+<td>—</td>
+<td>表 3</td>
+</tr>
+<tr>
+<td>消融: 去除 attention</td>
+<td>attention 是必要组件</td>
+<td>abl_no_attn vs prot2motif_big</td>
+<td>SWscore 从 0.832 降至 0.745，KLdiv_sym 从 2.997 增至 5.205（p&lt;0.001）</td>
+<td>attention 对生成质量至关重要</td>
+<td>未报告分类指标变化</td>
+<td>表 4</td>
+</tr>
+<tr>
+<td>消融: 非自回归</td>
+<td>自回归解码非必要</td>
+<td>abl_nonar vs prot2motif_big</td>
+<td>SWscore 0.815 vs 0.832（p&lt;0.001），但 Motif Similarity 相当（0.822 vs 0.828）</td>
+<td>非自回归是可行替代</td>
+<td>自回归仍有轻微优势</td>
+<td>表 4</td>
+</tr>
+<tr>
+<td>分类器评估</td>
+<td>latent space 可区分 TF/非 TF</td>
+<td>LogisticRegression on decoder hidden states</td>
+<td>F1=0.924</td>
+<td>生成任务隐式学习功能分类</td>
+<td>未与其他分类方法比较</td>
+<td>表 2</td>
+</tr>
+<tr>
+<td>人类蛋白质组筛选</td>
+<td>模型可泛化到新蛋白</td>
+<td>192,559 个人类蛋白序列</td>
+<td>5,156 个被分类为潜在 TF；634 个有显著基序匹配</td>
+<td>可用于全蛋白质组筛选</td>
+<td>预测需实验验证</td>
+<td>2.5 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文解决的是"从氨基酸序列预测 PWM 基序 + TF/非TF 分类"，而非预测蛋白-DNA 3D 结构或结合亲和力。</li>
+<li><strong>数据边界</strong>: 训练数据来自 HOCOMOCO v13，覆盖已知 TF 家族；对新型 DBD 折叠或非经典 TF 的泛化能力未验证。</li>
+<li><strong>真值输入</strong>: 训练目标为 HOCOMOCO 实验导出的 PWM，本身是近似模型，预测质量受参考 PWM 质量限制。</li>
+<li><strong>端到端状态</strong>: 模型直接从序列到 PWM，无需中间结构预测或对接步骤；但未与结构基方法（如 AlphaFold 辅助对接）比较。</li>
+<li><strong>算力成本</strong>: 单 Tesla T4 GPU 训练，模型参数量 1.71M，计算成本较低。</li>
+<li><strong>历史数据依赖</strong>: 依赖 HOCOMOCO 的 TF-motif 注释质量；对注释错误的 TF 可能学习到错误映射。</li>
+<li><strong>最难情形</strong>: 基序长度接近 26 的 TF、低复杂度序列、与已知 TF 家族同源性低的蛋白。</li>
+<li><strong>群体/领域边界</strong>: 仅覆盖人类和小鼠 TF；非 TF 负样本来自 UniProt 关键词过滤，可能存在未注释的 TF 混入负类。</li>
+<li><strong>不确定性</strong>: 预测的 PWM 未经过湿实验验证；FIMO 筛选的位点仅为计算预测。</li>
+<li><strong>有边界的复述</strong>: prot2motif 在已注释 TF 家族内能可靠生成 PWM 基序并区分 TF/非 TF，其性能依赖于序列顺序信息，且对非 TF 的"无基序"输出具有判别力；但泛化到新家族和实验验证仍需后续工作。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同源家族内泛化</td>
+<td>85% 聚类阈值下，测试集 TF 与训练集共享较高 DBD 相似性（中位 73%）</td>
+<td>使用更严格的聚类阈值或跨家族测试</td>
+<td>2.1 节、4.1 节</td>
+</tr>
+<tr>
+<td>未整合结构信息</td>
+<td>模型仅使用序列，未利用蛋白-DNA 复合物结构</td>
+<td>整合结构信息（如 cryo-EM 建模工具）指导基序预测</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>未使用蛋白语言模型嵌入</td>
+<td>当前使用 one-hot 式 token embedding</td>
+<td>探索 ESM 等预训练嵌入</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>非 TF 负样本可能不纯</td>
+<td>UniProt 关键词过滤可能遗漏未注释的 TF</td>
+<td>更严格的负样本筛选</td>
+<td>4.1 节</td>
+</tr>
+<tr>
+<td>预测需实验验证</td>
+<td>人类蛋白质组筛选结果仅为计算假设</td>
+<td>湿实验验证预测的 TF 和结合位点</td>
+<td>2.5 节、Discussion</td>
+</tr>
+<tr>
+<td>非自回归解码的潜力未充分探索</td>
+<td>abl_nonar 显示可行但未深入优化</td>
+<td>专门研究非自回归架构</td>
+<td>2.3 节</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>85% 聚类阈值可能过松</td>
+<td>测试集 TF 与训练集 DBD 中位相似性 73%，模型可能主要记忆已知家族模式而非学习通用序列-基序映射</td>
+<td>高估泛化能力</td>
+<td>用 50% 或 30% 阈值聚类重新划分，评估性能下降幅度</td>
+<td>4.1 节、图 4</td>
+</tr>
+<tr>
+<td>未与现有方法比较</td>
+<td>仅对比均匀/背景基线，未与 DeepBind、BTFBS 等序列基方法或结构基方法比较</td>
+<td>无法判断相对优势</td>
+<td>在相同数据划分下实现并比较多种方法</td>
+<td>表 1</td>
+</tr>
+<tr>
+<td>负对照 shuffle 后 F1=0.647 仍较高</td>
+<td>组成特征（如碱性残基含量）本身可部分区分 TF/非 TF，模型可能同时利用组成和顺序</td>
+<td>无法分离两种信息贡献</td>
+<td>使用仅含组成特征（如 k-mer 频率）的基线模型对比</td>
+<td>表 2</td>
+</tr>
+<tr>
+<td>分类器与生成器共享参数</td>
+<td>LogisticRegression 训练于 decoder hidden state，该状态同时用于生成 PWM，可能存在信息泄漏</td>
+<td>分类性能可能依赖生成任务中的偶然特征</td>
+<td>用独立编码器训练分类器，比较性能</td>
+<td>4.9 节</td>
+</tr>
+<tr>
+<td>人类蛋白质组筛选缺乏验证</td>
+<td>5156 个预测 TF 中仅 634 个有显著基序匹配，其余可能为假阳性</td>
+<td>实际应用价值存疑</td>
+<td>随机抽样预测的 TF 进行实验验证（如 HT-SELEX）</td>
+<td>2.5 节</td>
+</tr>
+<tr>
+<td>未报告不确定性估计</td>
+<td>模型输出为点估计 PWM，无置信区间</td>
+<td>下游应用无法判断预测可靠性</td>
+<td>添加 Bayesian 或 ensemble 方法估计不确定性</td>
+<td>全文未提及</td>
+</tr>
+<tr>
+<td>基序长度固定为 26</td>
+<td>实际 TF 基序长度差异大，padding 策略可能引入偏差</td>
+<td>对短基序 TF 预测不准确</td>
+<td>使用可变长度输出或长度预测模块</td>
+<td>4.2 节</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:</p>
+<ol>
+<li>
+<p><strong>显式"无目标"通道设计</strong>（可迁移性: 高）
+   - 在生成模型中引入"空输出"符号（Q），将分类和生成统一为单一框架。可迁移到蛋白质结构预测中"是否折叠"或"是否结合"的判断，或在构象生成中表示"无稳定构象"。</p>
+</li>
+<li>
+<p><strong>生成式目标作为特征学习器</strong>（可迁移性: 高）
+   - 用生成任务（预测 PWM）训练得到的 latent representation 比直接分类训练更具判别力（silhouette 0.6253）。可迁移到蛋白质结构预测中，用"预测结构"作为辅助任务学习更好的序列表征。</p>
+</li>
+<li>
+<p><strong>负对照实验设计</strong>（可迁移性: 高）
+   - 序列 shuffle（破坏顺序保留组成）和 pair shuffle（破坏关联）是验证模型是否学到真实生物信号的标准方法。可迁移到任何序列-属性预测任务中，作为论文审稿的必备实验。</p>
+</li>
+<li>
+<p><strong>注意力机制的必要性验证</strong>（可迁移性: 中）
+   - 通过消融实验证明 attention 是必要组件（去除后 SWscore 显著下降），而非可有可无的增强。可迁移到其他 encoder-decoder 架构设计中，强调 attention 在长序列信息聚合中的作用。</p>
+</li>
+<li>
+<p><strong>基序边界处理策略</strong>（可迁移性: 中）
+   - 使用 Q 通道隐式学习基序边界，而非显式预测长度。可迁移到蛋白质结构预测中"无序区域"或"柔性区域"的识别。</p>
+</li>
+<li>
+<p><strong>长度匹配的负样本采样</strong>（可迁移性: 中）
+   - 非 TF 蛋白按长度分层采样匹配 TF 长度分布，避免长度作为混淆变量。可迁移到蛋白质性质预测中，确保正负样本在无关属性上匹配。</p>
+</li>
+<li>
+<p><strong>多指标评估体系</strong>（可迁移性: 中）
+   - 使用 SWscore（对 padding 敏感）、KLdiv_sym（分布差异）、Motif Similarity（允许局部对齐）、Normalized SW（信息含量加权）四种互补指标。可迁移到结构预测评估中，使用多种指标捕捉不同方面。</p>
+</li>
+<li>
+<p><strong>聚类划分数据</strong>（可迁移性: 高）
+   - 使用 MMseqs2 序列聚类（85% 同一性）划分数据，防止同源序列跨集泄漏。可迁移到蛋白质结构预测中，确保训练/测试集在序列相似性上独立。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>HOCOMOCO v13</strong> (Kulakovskiy et al.): 本文使用的 TF-motif 数据库，与 JASPAR 并列为主要基序数据库。可用于交叉验证或扩展训练数据。</li>
+<li><strong>Bahdanau attention</strong> (Bahdanau et al., 2015): 本文使用的注意力机制，最初用于机器翻译，现广泛用于序列到序列任务。与 Transformer 的 self-attention 不同，这是 encoder-decoder 间的 additive attention。</li>
+<li><strong>DeepBind</strong> (Alipanahi et al., 2015): 本文引用的深度学习结合位点预测方法，但任务不同（分类 vs 生成）。</li>
+<li><strong>BTFBS</strong> (Zhang et al., 2022): 联合使用 TF 序列和 DNA 序列预测结合，本文未直接比较但属于同一任务族。</li>
+<li><strong>CLAPE-DB</strong> (Zhang et al., 2024): 使用 ProtBert 和对比学习预测 DNA 结合残基，本文讨论中提及可作为未来方向整合。</li>
+<li><strong>ProSiteHunter</strong> (Ivanisenko et al., 2024): 预测蛋白-核酸相互作用界面，本文讨论中提及可用于聚焦 encoder 输入。</li>
+<li><strong>FIMO</strong> (Grant et al., 2011): MEME Suite 中的基序扫描工具，本文用于在启动子中搜索预测基序的位点。</li>
+<li><strong>MMseqs2</strong> (Steinegger &amp; Söding, 2017): 序列聚类工具，本文用于数据划分。</li>
+<li><strong>AlphaFold 相关</strong>: 本文未使用结构预测，但讨论中提及结构信息（如 cryo-EM 建模）可作为未来整合方向，与结构预测课题直接相关。</li>
+<li><strong>MD 模拟/对接</strong>: 本文与 MD/对接无直接关联，但其"序列 → 相互作用特异性"的预测思路可类比到蛋白-蛋白对接中的序列特征编码。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 结构感知的基序预测（Structure-Aware Motif Prediction）
+   - <strong>来源局限/观察</strong>: prot2motif 仅用序列，未利用结构信息；讨论中作者也承认这一点
+   - <strong>核心假设</strong>: 将 AlphaFold 预测的结构或 DBD 结构特征（如表面静电势、DNA 结合残基空间排列）作为辅助输入，可提升基序预测精度，尤其是对低序列相似性但结构保守的 TF
+   - <strong>初步方法</strong>: 在 prot2motif 的 encoder 中引入 ESM-IF 或 AlphaFold 的结构编码，与序列编码拼接；或在 attention 计算中引入结构邻近性约束
+   - <strong>验证方式</strong>: 在 HOCOMOCO 上比较序列-only vs 序列+结构；重点测试跨 DBD 家族的泛化
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 基序-构象联合生成（Joint Motif-Conformation Generation）
+   - <strong>来源局限/观察</strong>: 基序预测与蛋白-DNA 复合物构象生成是分离的任务；但基序本质上编码了 DNA 结合特异性，与构象互补
+   - <strong>核心假设</strong>: 联合生成 PWM 和 DNA 结合构象（如二面角或接触图）可互相约束，提升两者精度
+   - <strong>初步方法</strong>: 扩展 prot2motif 为多任务输出，同时预测 PWM 和 DNA 结合界面残基的几何特征；用扩散模型或 flow matching 生成构象
+   - <strong>验证方式</strong>: 在已知复合物结构上评估构象生成质量，并与单独训练比较
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 跨物种 TF 基序迁移（Cross-Species TF Motif Transfer）
+   - <strong>来源局限/观察</strong>: prot2motif 训练数据来自人类和小鼠；对远缘物种 TF 的泛化未验证
+   - <strong>核心假设</strong>: 结合系统发育信息的序列编码可提升跨物种基序预测
+   - <strong>初步方法</strong>: 在 encoder 中引入进化保守性特征（如 phyloP 分数）或使用多序列比对（MSA）作为额外输入
+   - <strong>验证方式</strong>: 在果蝇、线虫等模式生物 TF 上测试，与人类训练的模型比较
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 不确定性感知的基序预测（Uncertainty-Aware Motif Prediction）
+   - <strong>来源局限/观察</strong>: prot2motif 输出点估计 PWM，无置信度；对低置信度预测无法判断
+   - <strong>核心假设</strong>: 引入 Bayesian 或 ensemble 方法估计预测不确定性，可帮助下游筛选可靠预测
+   - <strong>初步方法</strong>: 使用 MC-dropout 或 deep ensemble 估计每个位置的预测方差；将不确定性作为 FIMO 筛选的权重
+   - <strong>验证方式</strong>: 在已知基序上评估不确定性校准度（如 reliability diagram）
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 基序预测与 DNA 语言模型融合（Motif Prediction with DNA Language Models）
+   - <strong>来源局限/观察</strong>: prot2motif 仅从蛋白序列预测基序，未利用 DNA 序列上下文信息
+   - <strong>核心假设</strong>: 将 DNA 语言模型（如 Nucleotide Transformer）的嵌入作为先验，可提升基序预测的生物学相关性
+   - <strong>初步方法</strong>: 在 decoder 输出层引入 DNA 语言模型的嵌入作为正则化或先验分布
+   - <strong>验证方式</strong>: 在启动子区域实际结合位点预测上评估
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, results, discussion, methods, conclusions)</li>
+<li><strong>Assessment boundary</strong> Scientific validity, methodological soundness, claims versus evidence, and suitability for a general biomedical audience</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present prot2motif, a generative LSTM encoder–decoder with additive attention, that predicts transcription factor DNA-binding motif position probability matrices directly from amino acid sequences, and simultaneously classifies proteins as TFs or non-TFs. They report performance exceeding uniform baselines, robustness to sequence shuffling, dependence on correct protein–motif pairings, and utility in human proteome screening.</li>
+<li><strong>Visible evidence base</strong> Tables 1–7, Figures 1–6, equations 1–17, and descriptive results in Sections 2.1–2.5 and 4.1–4.11</li>
+<li><strong>Missing materials affecting confidence</strong> No code repository, no trained model weights, no hyperparameter search details beyond final values, no confidence intervals or variance estimates for reported metrics, no comparison to existing sequence-based motif predictors, no external validation dataset, and no statistical test details for the classification results beyond the F1 score.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript addresses a genuinely underexplored problem: predicting TF DNA-binding motifs directly from amino acid sequences, rather than from DNA sequences or structures. The architecture is reasonable, and the negative controls are well conceived. However, the evidence as presented does not fully establish the central claims. The most significant weaknesses are the absence of comparisons to existing computational predictors, the lack of variance estimates for all reported metrics, and the unclear biological significance of the proteome screening results. The paper is readable and the methods are described in sufficient detail to be reproducible in principle, but the current evidence base is insufficient to support the strong conclusions drawn.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists working on TF–DNA interaction prediction, regulatory genomics researchers interested in sequence-based functional annotation of proteins, and developers of deep learning methods for biological sequence-to-matrix prediction. The approach could also interest experimentalists seeking hypotheses about uncharacterized TFs.</li>
+<li><strong>Major strengths</strong> The problem is well motivated and underexplored. The negative controls (sequence shuffling and pair permutation) are appropriate and informative. The inclusion of a "no motif" channel for non-TFs is a thoughtful design choice. The latent space analysis adds a useful interpretability dimension. The writing is clear and the methods are described in adequate detail for reproduction.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Comparative benchmarking</li>
+<li><strong>Claim pointer</strong> The authors claim prot2motif "substantially outperforms" baselines and provides reliable motif generation, but no comparison is made to any existing computational method for predicting TF binding motifs from sequence or structure.</li>
+<li><strong>Evidence pointer</strong> Section 2.1, Table 1</li>
+<li><strong>Concern</strong> The only comparators are two trivial baselines (uniform distribution and background nucleotide frequencies). There are existing methods that predict TF specificity from sequence or structural features, and the absence of any such comparison leaves the practical utility of prot2motif unestablished. The claim of "reliable" motif generation is therefore not supported by the evidence presented.</li>
+<li><strong>Why it matters</strong> Without benchmarking against state-of-the-art methods, a reader cannot assess whether prot2motif offers any advantage over existing tools. The claim of "reliable" prediction is relative to trivial baselines only.</li>
+<li><strong>Resolution test</strong> Add comparisons to at least one or two existing sequence-based or structure-based TF motif predictors on a common benchmark dataset, and report the same metrics for all methods.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Claim pointer</strong> All reported metrics (SWscore, KLdiv_sym, Motif Similarity, Normalized SW, F1, ROC AUC) are presented as single point estimates with no variance, confidence intervals, or significance tests, except for one pairwise Wilcoxon test in the ablation analysis.</li>
+<li><strong>Evidence pointer</strong> Tables 1–5, Section 2.1–2.4</li>
+<li><strong>Concern</strong> No standard deviations, confidence intervals, or repeated runs with different seeds are reported. The single seed (42) used for training means that the reader cannot assess the stability of the results. The one reported p-value is for a single comparison and does not address the overall uncertainty in the results.</li>
+<li><strong>Why it matters</strong> Deep learning models are sensitive to initialization and data sampling. Without variance estimates, the reported differences between models and controls cannot be distinguished from noise.</li>
+<li><strong>Resolution test</strong> Report metrics across multiple training runs with different seeds (e.g., 5–10 runs) and provide means with standard deviations or confidence intervals. Apply appropriate statistical tests for all key comparisons.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> External validation</li>
+<li><strong>Claim pointer</strong> The authors claim the model "provides reliable TF detection and motif generation for TFs" and that proteome screening "highlights its potential," but no external validation is performed.</li>
+<li><strong>Evidence point</strong> Section 2.5, Section 3</li>
+<li><strong>Concern</strong> The model is trained and evaluated on the same source of TF–motif pairs (HOCOMOCO v13). The proteome screening produces predictions for 5156 potential TFs and 634 with significant motif hits, but none of these predictions are validated experimentally or against independent databases. The HLA-DRA example is presented as a case study but is explicitly acknowledged as a computational hypothesis.</li>
+<li><strong>Why it matters</strong> The central claim of generalizability to uncharacterized TFs cannot be assessed without some form of external validation, whether against held-out experimental data, independent databases, or literature evidence.</li>
+<li><strong>Resolution test</strong> Validate a subset of novel predictions against independent experimental data or databases, or at minimum perform a literature-based assessment of a sample of predicted TF–motif pairs.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Metric interpretation</li>
+<li><strong>Claim pointer</strong> The authors state that Motif Similarity and Normalized SW are "less sensitive" to model degradation and that "the true capacity of the model... is reliably assessed only through the SWscore and KLdiv_sym metrics."</li>
+<li><strong>Evidence pointer</strong> Section 2.2, Tables 2–3</li>
+<li><strong>Concern</strong> The authors acknowledge that two of their four motif quality metrics fail to distinguish the model from negative controls, yet they do not discuss whether this indicates a fundamental limitation of the model or of the metrics. The dismissal of these metrics as "less sensitive" is not fully justified, and the possibility that the model is not actually learning motif structure beyond trivial features is not adequately addressed.</li>
+<li><strong>Why it matters</strong> If two metrics cannot distinguish the model from a shuffled-sequence control, this raises questions about what the model is actually learning. The authors' interpretation may be correct, but the alternative explanation (that the model is not learning meaningful motif structure) is not ruled out.</li>
+<li><strong>Resolution test</strong> Provide a more detailed analysis of why Motif Similarity and Normalized SW fail to discriminate, including examination of specific predictions from the model versus controls, and discuss the implications for what the model has learned.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Section 2.1, Table 1</li>
+<li><strong>Evidence pointer</strong> Table 1</li>
+<li><strong>Issue</strong> The table reports metrics for "full test set" and "TF subset" but the reader is not told how many samples are in each, nor how the negative examples are distributed across splits.</li>
+<li><strong>Required correction</strong> Add sample sizes to Table 1 and specify the number of TFs and non-TFs in each split.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Section 4.5</li>
+<li><strong>Evidence pointer</strong> Section 4.5, Table 7</li>
+<li><strong>Issue</strong> The hyperparameters are listed, but no information is given about the total training time, the number of epochs actually run, or the computational cost of inference.</li>
+<li><strong>Required correction</strong> Add training time and epoch counts, and state the inference time per protein.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation</li>
+<li><strong>Affected element</strong> Figure 1</li>
+<li><strong>Evidence pointer</strong> Figure 1</li>
+<li><strong>Issue</strong> The PCA visualization is described but the figure itself is not visible in the manuscript text provided. The reader cannot assess the claimed separation.</li>
+<li><strong>Required correction</strong> Ensure the figure is included and referenced clearly, and add a brief description of what is visible in the plot.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Section 4.10</li>
+<li><strong>Evidence pointer</strong> Section 4.10</li>
+<li><strong>Issue</strong> The proteome screening uses 192,559 sequences including TrEMBL entries, but the filtering criteria beyond length are not described. It is unclear how many sequences were excluded for being fragments, isoforms, or containing non-standard residues.</li>
+<li><strong>Required correction</strong> Describe the filtering steps applied to the initial proteome set.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Section 2.4</li>
+<li><strong>Evidence pointer</strong> Section 2.4, Table 5</li>
+<li><strong>Issue</strong> The silhouette coefficient is reported for three layers but no confidence intervals or significance tests are provided, and the reader cannot tell whether the increase from 0.1242 to 0.6253 is meaningful.</li>
+<li><strong>Required correction</strong> Report variance across bootstrap samples or multiple runs, and state whether the differences are statistically significant.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (no comparison to existing methods), R1-M2 (no variance estimates), R1-M3 (no external validation). These are the primary blockers. R1-M4 is important but not necessarily blocking if the other concerns are addressed.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The problem formulation is original and addresses a genuine gap. Scientific importance: Potentially high, as direct sequence-to-motif prediction could accelerate TF characterization, but the current evidence does not yet demonstrate practical utility. Interdisciplinary readership: The topic is relevant to computational biology, genomics, and molecular biology, but the presentation is somewhat narrow and would benefit from clearer framing for a broader audience. Technical soundness: The architecture is reasonable and the controls are well designed, but the lack of benchmarking and variance estimates undermines confidence. Readability for nonspecialists: The manuscript is clearly written and the concepts are explained adequately, though the metric definitions could be more accessible.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The core idea is promising and the experimental design is thoughtful, but the absence of comparative benchmarking, variance estimates, and external validation prevents the claims from being supported. I would be supportive if these concerns are addressed.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that prot2motif "substantially outperforms" baselines is unsupported because the baselines are trivial and no existing methods are compared.</li>
+<li>The claim of "reliable TF detection and motif generation" is unsupported without external validation or variance estimates.</li>
+<li>The claim that the model "relies on the linear order of amino acid residues rather than composition alone" is only partially supported: the shuffling control shows a performance drop, but the residual ROC AUC above chance indicates composition still contributes, and the interpretation of this residual is not fully explored.</li>
+<li>The claim that the latent space "reliably separates" TFs and non-TFs is based on a single F1 score and silhouette coefficient without variance or comparison to simpler baselines.</li>
+<li>The proteome screening results (5156 potential TFs, 634 with significant hits) are presented without any validation or comparison to known TF databases, so their significance is unassessable.</li>
+<li>The HLA-DRA/Q8N718 example is appropriately framed as a hypothesis, but its inclusion in the results section without experimental validation is potentially misleading.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

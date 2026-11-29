@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as stated in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose that eigenfunctions and eigenvalues of the dynamical operator provide a transparent framework for analyzing ensemble folding and unfolding dynamics of Trp-cage. They report that simulation data projected onto the lowest eigenfunctions lie on a low-dimensional manifold, enabling visual identification of intermediate states. They estimate folding and unfolding times consistent with experimental data. They describe two transition pathways, foldon mechanism and hydrophobic collapse. They further claim that generator eigenfunctions serve as a common basis for committors, mean first-passage times, and reactive currents, and that these tools yield a unified description of the underlying dynamics.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or numerical results were supplied
+- **Missing materials affecting confidence** Full manuscript, methods description, simulation details, eigenfunction definitions, convergence criteria, numerical results, comparison data, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract presents an ambitious and potentially valuable framework for analyzing protein folding dynamics using spectral methods applied to the dynamical operator. The conceptual approach is interesting and could appeal to a broad biophysical audience. However, the abstract alone provides insufficient evidence to evaluate the technical soundness, the validity of the reported timescales, or the robustness of the claimed pathway identification. The central claims, while plausible, are not verifiable from the supplied material. The work may be of interest to computational biophysicists and statistical mechanicians, but the current evidence base is too limited to establish the case.
+- **Who would be interested in the results, and why** Computational biophysicists studying protein folding, researchers in Markov state models and spectral analysis of dynamical systems, and method developers in molecular dynamics analysis. The proposed framework could offer a unified approach to extracting multiple kinetic observables from a single learned operator, which would be of practical value to the simulation community.
+- **Major strengths** The conceptual framing is clear and potentially powerful. The idea of using eigenfunctions of the dynamical operator as a common basis for multiple analysis tools is elegant and could simplify the analysis workflow. The claim of agreement with experimental folding and unfolding times, if substantiated, would be a strong validation. The identification of two distinct transition pathways adds mechanistic insight.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that folding and unfolding times estimated from eigenvalues agree with experimental data.
+  - **Evidence pointer** Location not provided
+  - **Concern** The abstract states that folding and unfolding times are estimated from eigenvalues and agree with experimental data, but no numerical values, error estimates, or comparison details are provided. It is unclear which experimental data were used, how the comparison was performed, and whether the agreement is quantitative or qualitative.
+  - **Why it matters** This is a central validation claim. Without specific numbers and a clear comparison protocol, the reader cannot assess whether the agreement is meaningful or coincidental. The credibility of the entire framework rests substantially on this validation.
+  - **Resolution test** Provide the estimated folding and unfolding times with uncertainties, the experimental values used for comparison, and a statistical measure of agreement. Specify the temperature and conditions under which the comparison was made.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that simulation data projected onto the lowest eigenfunctions lie on a low-dimensional manifold, and that intermediate states can be identified from visual inspection.
+  - **Evidence pointer** Location not provided
+  - **Concern** The claim of a low-dimensional manifold and visual identification of intermediates is presented without any supporting visualization or quantitative metric. It is unclear how many eigenfunctions were used, how the manifold was defined, and how the intermediates were validated against known Trp-cage states.
+  - **Why it matters** The identification of intermediate states is a key mechanistic finding. Without a clear definition of the manifold and a validation of the identified states, the claim is subjective and not reproducible.
+  - **Resolution test** Provide the projection plots, specify the number of eigenfunctions used, and validate the identified intermediates against known structural states or experimental evidence. Include a quantitative measure of manifold dimensionality.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that the transition from unfolded to folded state can occur via a foldon mechanism or via hydrophobic collapse.
+  - **Evidence pointer** Location not provided
+  - **Concern** The two pathways are described qualitatively without any quantitative characterization. It is unclear how the pathways were distinguished, what fraction of transitions followed each mechanism, and whether the distinction is statistically robust.
+  - **Why it matters** The pathway analysis is a central mechanistic contribution. Without quantitative support, the claim of two distinct mechanisms is not established.
+  - **Resolution test** Provide the fraction of transitions following each pathway, the criteria used to classify them, and statistical uncertainties. Show that the two pathways are distinct in terms of structural or kinetic descriptors.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that generator eigenfunctions serve as a common basis for committors, mean first-passage times, and reactive currents, providing a unified description.
+  - **Evidence pointer** Location not provided
+  - **Concern** The abstract states that these tools are used but provides no details on how they were derived from the eigenfunctions, how they were validated, or what new insights they provided beyond standard approaches.
+  - **Why it matters** The claim of a unified framework is a major methodological contribution. Without demonstration of the derivations and validation of the resulting quantities, the claim is not assessable.
+  - **Resolution test** Provide the mathematical derivations linking eigenfunctions to each tool, validation against known results or direct calculations, and a demonstration of the added value over existing methods.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract
+  - **Issue** The term "dynamic operator" is used without definition. It is unclear whether this refers to the transfer operator, the generator of the Markov process, or another object.
+  - **Required correction** Define the operator explicitly and state its relationship to the underlying stochastic dynamics.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Simulation details
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract mentions "extensive unbiased molecular dynamics simulations" but does not specify the source, length, force field, or temperature of these simulations.
+  - **Required correction** Provide the simulation source and key parameters in the methods section.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Pathway description
+  - **Evidence pointer** Abstract
+  - **Issue** The terms "foldon mechanism" and "hydrophobic collapse" are used without definition or context specific to Trp-cage.
+  - **Required correction** Define these mechanisms in the context of Trp-cage and describe the structural features that distinguish them.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The central claims of timescale agreement, manifold structure, pathway identification, and unified framework are all unverifiable from the abstract alone. Each requires detailed methodological and numerical support.
+- **Assessment against Nature-style criteria** 
+  - Originality: The approach of using eigenfunctions of the dynamical operator as a common basis for multiple analysis tools appears novel and potentially original. However, the abstract does not clearly differentiate this from existing spectral methods such as Markov state models or time-lagged independent component analysis.
+  - Scientific importance: If validated, the framework could provide a unified and efficient way to extract multiple kinetic observables from simulations, which would be of significant value. The application to Trp-cage, a well-studied system, is appropriate for demonstration.
+  - Interdisciplinary readership: The topic is of interest to biophysicists, computational chemists, and statistical physicists. The abstract is written in a way that is largely accessible to these groups, though some terms require definition.
+  - Technical soundness: Not assessable from the abstract. The lack of methodological detail and numerical results prevents evaluation of the technical correctness.
+  - Readability for nonspecialists: The abstract is reasonably clear but uses specialized terminology without definition. The conceptual framing is accessible, but the technical claims are not.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framework is promising and the work could be of interest, but the abstract alone does not provide sufficient evidence to support the central claims. A full manuscript with detailed methods, numerical results, and validation would be required to assess the case.
+
+## Risk / unsupported claims
+- The claim of agreement between estimated and experimental folding and unfolding times is unsupported without numerical values and comparison details.
+- The claim of a low-dimensional manifold and visual identification of intermediates is unsupported without figures or quantitative metrics.
+- The claim of two distinct transition pathways is unsupported without quantitative characterization.
+- The claim of a unified framework for committors, mean first-passage times, and reactive currents is unsupported without derivations and validation.
+- The general applicability of the method beyond Trp-cage is not established from the supplied material.

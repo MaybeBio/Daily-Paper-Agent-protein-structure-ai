@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2611.32168v1",
+  "title": "Benchmarking Protein Structure Tokenizers as Generation Targets for Language Models",
+  "authors": "Yong Liu; Zhanpeng Shi; Peicong Lin; Zhenyi Zhong; Yizhou Dang; Wendi Wu; Haoling Li; Jiayu Gu; Duo An; Shuangjia Zheng",
+  "journal": "",
+  "published_date": "2026-11-24",
+  "window": {
+    "start": "2026-11-22",
+    "end": "2026-11-28"
+  },
+  "score": 9,
+  "one_liner_zh": "该文系统评测了八种蛋白质结构tokenizer作为语言模型生成目标的‘可写性’，发现码空间局部结构保持是决定生成质量的关键，为蛋白质结构生成模型的设计提供了重要基准与机制洞见。",
+  "abstract": "Discrete structure tokenizers are the standard way to give a language model access to protein three-dimensional structure, yet they are selected on how accurately they can be read, their reconstruction fidelity, while the property that governs generation is how well a model can write them. We measure this property, writability, directly: holding the base model, data, recipe and compute fixed, we swap only the tokenizer and train the same 9B model to emit structure tokens residue by residue, over eight tokenizers, four compute budgets and three evaluation sets (96 cells). At 2B tokens final writability runs from TM 0.662 down to 0.378 under identical conditions, with five of the eight arms clearing the TM 0.5 mark at which a fold is usually called correct and three falling short of it. Neither codebook size nor reconstruction ceiling explains where an arm lands; the best and worst both use 8192 codewords. What does explain the spread is local structure preservation of the code space. In DPLM-2 a one-bit codeword error costs 0.019 TM where a random codeword costs 0.347, and the trained model's own errors are correspondingly local, at 0.51 of the random Hamming expectation; FoldToken4 fails both tests at the same codebook size and is 0.13 TM less writable. Three controls discipline how such a benchmark may be read. A same-recipe rerun puts the noise floor at $σ=0.0067$ TM, which collapses an apparent six-way ranking into four tiers. A reference-free geometry panel turns out to be nearly orthogonal to TM (Pearson $-0.58$), with the worst arm by TM producing the most physically valid backbones. And two pre-registered interventions are null for a reason the mechanism measurements reveal: the quantity they target saturates at 1.5B tokens while TM is still rising. All 131 evaluation cells, including raw generated token streams, are released.",
+  "abstract_zh": "离散结构分词器（discrete structure tokenizer）是为语言模型提供蛋白质三维结构访问权限的标准方式，然而它们的选择依据是其可读性，即重建保真度，而控制生成的性质则是模型书写它们的能力。我们直接测量这一性质，即可写性（writability）：在保持基础模型、数据、配方和计算量固定的情况下，仅更换分词器，并训练相同的9B模型，以残基逐个残基的方式生成结构token，涵盖八个分词器、四个计算预算和三个评估集（共96个单元）。在2B token下，最终可写性在相同条件下从TM 0.662降至0.378，其中八个分支中有五个超过TM 0.5的阈值（通常视为折叠正确），三个未达到。码本大小或重建上限均无法解释各分支的表现；最佳和最差分支均使用8192个码字。真正解释这种差异的是代码空间的局部结构保持。在DPLM-2中，一位码字错误代价为0.019 TM，而随机码字代价为0.347，且训练模型自身的错误相应地具有局部性，为随机汉明期望的0.51；FoldToken4在相同码本大小下两项测试均失败，且可写性低0.13 TM。三个对照组规范了此类基准的解读方式。同一配方的重复运行将噪声底限设为σ=0.0067 TM，这使表面上的六向排名坍缩为四个层级。一个无参考的几何面板与TM几乎正交（Pearson相关系数-0.58），其中按TM最差的分支产生了物理上最有效的骨架。两项预注册干预因机制测量所揭示的原因而无效：它们所针对的量在1.5B token时饱和，而TM仍在上升。所有131个评估单元，包括原始生成的token流，均已发布。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2611.32168v1",
+  "source_url": "https://arxiv.org/abs/2611.32168v1",
+  "paper_page_path": "papers/arxiv/2611.32168v1/index.html"
+}

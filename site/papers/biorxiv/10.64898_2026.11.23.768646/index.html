@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Structural Landscape of MHC Complexes through Fold Mining · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Structural Landscape of MHC Complexes through Fold Mining</h1>
+      <div class="meta">de Lima GS; dos Santos PHA; de Assis SC; Nazare PGBdS; Simões CDMS; Chaves EJF; Jara GE; Maidana RLBR; Ribeiro-Filho HV</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-24
+         · 全文(europepmc)
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.23.768646">原文</a>
+      </div>
+      <p class="one-liner">该文通过Foldseek对MHC蛋白α1-α2结构域进行系统结构挖掘与比较分析，虽非直接提出新算法，但为蛋白质结构计算与结合伴侣识别提供了可借鉴的框架。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Major histocompatibility complex (MHC) proteins share a characteristic structural platform formed by two α-helices positioned above a β-sheet (α1–α2 domain), which can accommodate ligands and provide an exposed surface for recognition by protein binding partners. This interaction system is best characterized for classical MHC-I molecules presenting peptides to T-cell receptors (TCRs), one of the most extensively studied mechanisms of immune recognition. However, non-classical MHC and MHC-like proteins reveal that the α1–α2 platform is considerably more versatile, supporting a remarkably diverse range of biological functions. Related architectures are also exploited by pathogens, further expanding the diversity of molecular interactions associated with this fold. Yet how this functional diversity relates to structural variation within the shared α1–α2 platform and to the diverse modes of recognition employed by natural and engineered binding partners has not been systematically examined across the broader MHC fold. Here, we systematically mapped MHC α1–α2-like domains across experimentally determined structures in the Protein Data Bank and predicted structures in the AlphaFold Protein Structure Database using Foldseek, and compiled their natural and engineered binding partners. Our comparative analyses revealed substantial heterogeneity across multiple structural layers, including α1–α2 geometry, ligand-binding cavity architecture, and the physicochemical properties and spatial conservation of exposed recognition surfaces, despite the overall conservation of the fold. We further characterized a diverse repertoire of natural and engineered binding partners, revealing distinct structural architectures, interface compositions, and recognition geometries. Together, these findings provide an integrated structural landscape connecting the diversity of the MHC fold with the multiple modes of molecular recognition it supports, offering a comparative framework for understanding these interactions and guiding the engineering of novel MHC-targeting proteins.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">主要组织相容性复合体（MHC）蛋白共享一个特征性结构平台，由位于β-折叠上方的两个α-螺旋（α1–α2结构域）构成，该平台可容纳配体，并为蛋白结合伴侣的识别提供暴露表面。这一相互作用系统在经典MHC-I分子向T细胞受体（TCRs）呈递肽段方面得到了最充分的表征，是免疫识别中研究最深入的机制之一。然而，非经典MHC和MHC样蛋白揭示，α1–α2平台具有显著更高的多功能性，支持多种多样的生物学功能。相关架构也被病原体利用，进一步扩展了与该折叠相关的分子相互作用多样性。然而，这种功能多样性如何与共享α1–α2平台内的结构变异以及天然和工程化结合伴侣所采用的不同识别模式相关联，尚未在更广泛的MHC折叠范围内得到系统研究。在此，我们使用Foldseek系统性地映射了蛋白质数据银行（Protein Data Bank）中实验确定结构和AlphaFold蛋白质结构数据库（AlphaFold Protein Structure Database）中预测结构中的MHC α1–α2样结构域，并汇编了其天然和工程化结合伴侣。我们的比较分析揭示了多个结构层面的显著异质性，包括α1–α2几何结构、配体结合腔架构，以及暴露识别表面的理化性质和空间保守性，尽管折叠整体具有保守性。我们进一步表征了多样化的天然和工程化结合伴侣库，揭示了不同的结构架构、界面组成和识别几何结构。综合来看，这些发现提供了一个整合的结构景观，将MHC折叠的多样性与其所支持的多重分子识别模式联系起来，为理解这些相互作用提供了比较框架，并指导新型MHC靶向蛋白的工程化设计。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Structural Landscape of MHC Complexes through Fold Mining</li>
+<li><strong>作者与单位</strong>：de Lima GS; dos Santos PHA; de Assis SC; Nazare PGBdS; Simões CDMS; Chaves EJF; Jara GE; Maidana RLBR; Ribeiro-Filho HV（单位未在提供材料中列出）</li>
+<li><strong>期刊/预印本平台</strong>：bioRxiv</li>
+<li><strong>年份</strong>：2026-11-24</li>
+<li><strong>论文类型</strong>：预印本（系统结构比较分析）</li>
+<li><strong>领域</strong>：结构生物学、免疫学、蛋白质结构比较</li>
+<li><strong>关键词</strong>：MHC、α1-α2 结构域、Fold Mining、Foldseek、AlphaFold、蛋白质-蛋白质相互作用</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.23.768646</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：PDB（实验结构）、AlphaFold Protein Structure Database（预测结构）</li>
+<li><strong>阅读日期</strong>：2026-11-24</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的结构比较与构象分析类别。核心方法为基于 Foldseek 的结构挖掘，系统比较 MHC 折叠家族的结构多样性、配体结合腔特征及与不同结合伙伴的互作模式。对课题的可迁移价值在于：展示了如何利用大规模结构数据库（实验+预测）进行折叠家族的系统性比较分析，以及如何将结构相似性、几何特征（腔体积、螺旋间距）与功能（配体结合、互作模式）关联起来。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>通过 Foldseek 对 PDB 和 AlphaFold 数据库进行结构挖掘，系统比较了 MHC α1-α2 折叠家族的结构多样性、配体结合腔特征及结合伙伴的互作模式，揭示了该折叠在保持整体架构的同时支持多种配体类型和识别方式的结构基础。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：MHC α1-α2 折叠家族在保持共同结构架构的同时，如何通过结构变异支持如此多样的配体类型（肽、脂质、小分子）和结合伙伴（TCR、NKG2D、LILR、FcRn 配体等）？</li>
+<li><strong>为什么重要</strong>：MHC 是免疫识别核心分子，理解其结构-功能关系对疫苗设计、自身免疫病研究和免疫治疗靶向开发具有重要意义。系统性的结构比较框架有助于揭示该折叠家族的进化与功能分化规律。</li>
+<li><strong>现有方法为何不足</strong>：以往研究多聚焦于单个 MHC 家族（如经典 MHC-I 的肽呈递），缺乏跨家族、跨物种的系统性结构比较；未充分利用 AlphaFold 预测结构扩展搜索空间；未将结构几何特征（腔体积、螺旋间距）与配体类型、结合伙伴的互作模式进行系统关联。</li>
+<li><strong>精确研究问题</strong>：Can a systematic structure-based mining of experimental and predicted structures reveal the structural determinants that allow the MHC α1-α2 fold to support diverse ligand types and binding modes?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>注：此脉络基于本文框架，未经外部核验。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法/事件</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典 MHC-I 结构解析</td>
+<td>X 射线晶体学（如 HLA-A2 肽复合物）</td>
+<td>高分辨率揭示肽呈递机制</td>
+<td>聚焦单一家族，缺乏系统比较</td>
+<td>本文以此为起点</td>
+</tr>
+<tr>
+<td>MHC 家族扩展</td>
+<td>非经典 MHC-I（HLA-E/F/G）、MHC-I 样分子（CD1、MR1、FcRn、MIC）结构解析</td>
+<td>揭示折叠家族功能多样性</td>
+<td>各家族独立研究，缺乏统一框架</td>
+<td>本文整合这些家族</td>
+</tr>
+<tr>
+<td>结构数据库积累</td>
+<td>PDB 大规模增长</td>
+<td>提供系统比较的数据基础</td>
+<td>实验结构偏向高丰度/易结晶蛋白</td>
+<td>本文利用 PDB 全库</td>
+</tr>
+<tr>
+<td>结构搜索工具</td>
+<td>Foldseek（2023）</td>
+<td>超快结构比对，支持大规模搜索</td>
+<td>依赖比对统计显著性，可能遗漏远缘同源</td>
+<td>本文核心工具</td>
+</tr>
+<tr>
+<td>AlphaFold 预测</td>
+<td>AlphaFold DB 发布</td>
+<td>覆盖全蛋白质组，扩展搜索空间</td>
+<td>预测结构缺乏配体/互作信息</td>
+<td>本文用于扩展搜索</td>
+</tr>
+<tr>
+<td>系统结构比较</td>
+<td>本文的 Fold Mining 框架</td>
+<td>整合实验+预测结构，多维度比较</td>
+<td>依赖已有结构/预测质量</td>
+<td>本文贡献</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MHC 家族结构数据分散</td>
+<td>各家族独立研究，缺乏统一比较框架</td>
+<td>研究传统上按家族/功能划分，缺乏跨家族系统分析</td>
+<td>Introduction 节：缺乏 integrated comparative characterization</td>
+</tr>
+<tr>
+<td>实验结构覆盖不均</td>
+<td>经典 MHC-I 占 79%，其他家族代表性不足</td>
+<td>研究热点和结晶可行性差异</td>
+<td>Results 2.1 节：classical MHC 占 79%</td>
+</tr>
+<tr>
+<td>配体多样性难以系统比较</td>
+<td>肽、脂质、小分子配体结构差异大</td>
+<td>缺乏统一的几何/化学比较框架</td>
+<td>Results 2.2 节：不同配体类型的腔特征比较</td>
+</tr>
+<tr>
+<td>结合伙伴结构差异大</td>
+<td>TCR、NKG2D、LILR、病毒蛋白等结构迥异</td>
+<td>不同免疫受体家族采用不同识别策略</td>
+<td>Results 2.4 节：结合伙伴结构分类</td>
+</tr>
+<tr>
+<td>预测结构缺乏互作信息</td>
+<td>AlphaFold 模型无配体/结合伙伴</td>
+<td>预测方法本身不包含配体建模</td>
+<td>Methods 4.3 节：AFDB 仅用于结构比较</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>利用 Foldseek 对 PDB 和 AlphaFold 数据库进行结构挖掘，识别所有含 MHC α1-α2 同源结构域的蛋白，然后从多个维度（整体结构相似性、α1-α2 几何特征、配体结合腔、表面理化性质、结合伙伴互作模式）进行系统比较。</p>
+<h3>2) 核心洞察</h3>
+<p>MHC α1-α2 折叠是一个高度可塑的结构平台：整体架构（两螺旋+β片层）高度保守，但通过以下机制实现功能多样化：
+- 螺旋间距和相对取向的可调性（决定腔体积和形状）
+- 腔的深度和体积可适应不同配体类型（肽、脂质、小分子）
+- 表面理化性质的空间分布差异支持不同结合伙伴的识别
+- 结合伙伴通过不同的二级结构元素（loop、螺旋、β链）和结合几何（中心 vs 外周）实现识别</p>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>结构折叠家族的功能多样性可以通过系统性的结构比较来揭示，而不需要逐一进行功能实验</li>
+<li>将结构几何特征（如腔体积、螺旋间距）与功能（配体类型、结合模式）关联，可以建立预测性框架</li>
+<li>实验结构和预测结构的结合使用可以显著扩展结构比较的覆盖范围，但需注意预测结构的局限性</li>
+<li>结合伙伴的结构分类（而非仅序列分类）可以揭示趋同的识别策略</li>
+</ul>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：
+- PDB 全部实验结构（生物组装文件，mmCIF 格式）
+- AlphaFold Protein Structure Database（约 2.4 亿预测结构）
+- 923 个人类 MHC-I 结构作为查询集（来自 TCR3D）</p>
+<p><strong>输出</strong>：
+- 1,267 个 PDB 条目（含 MHC α1-α2 同源结构域）
+- 526 个 AFDB 条目（过滤后）
+- 多维度比较分析结果（结构相似性、腔特征、表面理化性质、互作模式）</p>
+<p><strong>模块</strong>：
+1. <strong>结构搜索模块</strong>：Foldseek 搜索 PDB 和 AFDB
+2. <strong>结构处理模块</strong>：生物组装选择、MHC-only 提取、TM-align 对齐、缺失区域建模（Rosetta）
+3. <strong>配体/结合伙伴识别模块</strong>：pyKVFinder 腔检测、距离筛选
+4. <strong>结构比较模块</strong>：TM-score 矩阵、UMAP 降维、层次聚类
+5. <strong>腔特征分析模块</strong>：体积、深度、螺旋间距
+6. <strong>表面理化分析模块</strong>：氨基酸组成、静电势
+7. <strong>界面分析模块</strong>：Rosetta InterfaceAnalyzerMover</p>
+<p><strong>流程</strong>：
+1. 用 923 个人类 MHC-I 结构作为查询，Foldseek 搜索 PDB → 获得 1,267 个条目
+2. 对每个条目进行结构处理：选择生物组装、提取 MHC 链、TM-align 对齐到参考结构
+3. 用 pyKVFinder 检测配体结合腔，识别配体和结合伙伴
+4. 对 AFDB 进行类似搜索，获得 526 个预测结构
+5. 计算 pairwise TM-score 矩阵 → UMAP 降维 → 识别结构聚类
+6. 对每个聚类/家族进行腔特征、表面理化、互作模式比较
+7. 用 Rosetta 计算界面能量学特征</p>
+<p><strong>假设</strong>：
+- Foldseek E-value ≤ 0.01 且比对长度 ≥ 90 残基为有效同源
+- 参考结构（1AO7）的 α1-α2 区域可作为统一比较框架
+- 实验结构中的配体和结合伙伴代表生理相关互作</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foldseek 结构搜索</td>
+<td>识别含 MHC α1-α2 同源结构域的蛋白</td>
+<td>系统覆盖 PDB 和 AFDB 中的 MHC 折叠家族</td>
+<td>输入：923 个查询结构；输出：1,267 PDB + 526 AFDB 条目</td>
+<td>Results 2.1 节</td>
+<td>无法系统识别 MHC 折叠家族成员</td>
+</tr>
+<tr>
+<td>结构处理与标准化</td>
+<td>统一结构表示，便于比较</td>
+<td>不同来源结构格式/组装不一致</td>
+<td>输入：原始结构；输出：对齐的 MHC-only 结构</td>
+<td>Methods 4.3 节</td>
+<td>比较结果受原始结构差异影响</td>
+</tr>
+<tr>
+<td>配体/结合伙伴识别</td>
+<td>确定功能互作状态</td>
+<td>区分配体结合/未结合状态，识别互作伙伴</td>
+<td>输入：处理后的结构；输出：配体/结合伙伴注释</td>
+<td>Methods 4.4 节</td>
+<td>无法关联结构与功能状态</td>
+</tr>
+<tr>
+<td>腔检测（pyKVFinder）</td>
+<td>量化配体结合腔特征</td>
+<td>比较不同家族的腔体积、深度</td>
+<td>输入：MHC-only 结构；输出：腔体积、深度等</td>
+<td>Results 2.2 节</td>
+<td>无法比较配体结合能力</td>
+</tr>
+<tr>
+<td>TM-score 矩阵与 UMAP</td>
+<td>全局结构相似性可视化</td>
+<td>识别结构聚类和家族关系</td>
+<td>输入：pairwise TM-score；输出：2D 嵌入</td>
+<td>Results 2.1 节，图 1</td>
+<td>无法直观理解结构关系</td>
+</tr>
+<tr>
+<td>表面理化分析</td>
+<td>比较暴露表面化学性质</td>
+<td>理解不同结合伙伴的识别基础</td>
+<td>输入：对齐结构；输出：氨基酸组成、静电势</td>
+<td>Results 2.3 节</td>
+<td>无法解释结合特异性</td>
+</tr>
+<tr>
+<td>Rosetta 界面分析</td>
+<td>量化互作能量学</td>
+<td>比较不同互作模式的能量特征</td>
+<td>输入：复合物结构；输出：ΔG、ΔSASA、氢键等</td>
+<td>Results 2.4 节</td>
+<td>无法评估互作强度与性质</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1. 结构相似性距离</strong>
+- d_ij = 1 − TM_ij
+- 含义：结构 i 和 j 之间的结构距离
+- 用途：构建 pairwise 距离矩阵，用于 UMAP 降维和层次聚类
+- 直觉：TM-score 越高（越接近 1），结构越相似，距离越小</p>
+<p><strong>2. 残基溶剂可及性（RSA）</strong>
+- RSA = ASA_residue / ASA_max
+- 含义：残基在蛋白结构中的溶剂暴露程度
+- 用途：定义溶剂暴露残基（RSA &gt; 0.2），用于表面组成分析
+- 直觉：RSA 越高，残基越暴露在表面</p>
+<p><strong>3. 腔体积（pyKVFinder）</strong>
+- V_cavity = Σ V_voxel（所有属于腔的体素体积之和）
+- 含义：配体结合腔的体积
+- 用途：比较不同 MHC 家族的腔大小
+- 直觉：腔体积越大，可容纳的配体越大</p>
+<p><strong>4. 残基接触距离</strong>
+- d_atom ≤ 4 Å（重原子间距离）
+- 含义：定义界面接触残基
+- 用途：识别 MHC-结合伙伴界面残基
+- 直觉：距离小于 4 Å 的重原子对构成接触</p>
+<p><strong>5. 氢键密度</strong>
+- ρ_HB = N_HB / (ΔSASA / 1000)
+- 含义：每 1000 Å² 埋藏表面积中的氢键数
+- 用途：比较不同界面的极性互作密度
+- 直觉：氢键密度越高，界面极性互作越密集</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：
+- PDB：1,267 个条目（含 MHC α1-α2 同源结构域），过滤后用于定量分析
+- AFDB：526 个条目（过滤后），仅用于结构比较
+- 查询集：923 个人类 MHC-I 结构（来自 TCR3D）</p>
+<p><strong>指标</strong>：
+- TM-score（结构相似性）
+- RMSD（结构偏差）
+- 腔体积、深度（配体结合腔特征）
+- ΔSASA、ΔG、氢键数（界面特征）
+- RSA（残基暴露）
+- pLDDT（AlphaFold 置信度）</p>
+<p><strong>基线/参考</strong>：
+- 参考结构：HLA-A*02:01（PDB ID: 1AO7），用于统一对齐框架
+- 参考 α1-α2 螺旋区域：残基 51-85（α1）和 136-180（α2）</p>
+<p><strong>评测协议</strong>：
+- 冗余去除：基于序列和结构相似性
+- 手动 curation：排除组装错误、非生物相关结构
+- 排除标准：单链融合构建体、嵌合构建体（部分分析中）</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foldseek 搜索 PDB</td>
+<td>MHC α1-α2 折叠家族在 PDB 中有广泛代表</td>
+<td>923 个查询 vs 全 PDB</td>
+<td>1,267 个条目，覆盖所有已知家族</td>
+<td>折叠家族在实验结构库中充分代表</td>
+<td>不能证明覆盖所有可能的 MHC 折叠蛋白</td>
+<td>Results 2.1 节</td>
+</tr>
+<tr>
+<td>Foldseek 搜索 AFDB</td>
+<td>AlphaFold 预测结构可扩展 MHC 折叠搜索</td>
+<td>PDB 查询 vs AFDB</td>
+<td>526 个条目，未发现新家族</td>
+<td>已知家族覆盖完整，无新折叠类型</td>
+<td>不能排除 AFDB 中未识别的新家族</td>
+<td>Results 2.1 节</td>
+</tr>
+<tr>
+<td>UMAP 聚类分析</td>
+<td>结构相似性反映家族关系</td>
+<td>所有 PDB 结构 pairwise TM-score</td>
+<td>聚类对应已知家族</td>
+<td>结构比较可重现家族分类</td>
+<td>不能证明聚类反映进化关系</td>
+<td>图 1A</td>
+</tr>
+<tr>
+<td>腔体积比较</td>
+<td>不同家族腔特征不同</td>
+<td>各家族腔体积分布</td>
+<td>经典 MHC-I 腔体积约 870 Å³，CD1 更大</td>
+<td>腔特征与配体类型相关</td>
+<td>不能证明腔体积决定配体特异性</td>
+<td>Results 2.2 节，图 2</td>
+</tr>
+<tr>
+<td>螺旋间距分析</td>
+<td>螺旋几何与腔特征相关</td>
+<td>各家族螺旋间距</td>
+<td>经典 MHC-I 约 12.7 Å，FcRn 等更紧凑</td>
+<td>螺旋间距反映腔的开放程度</td>
+<td>不能证明螺旋间距是唯一决定因素</td>
+<td>Results 2.2 节</td>
+</tr>
+<tr>
+<td>表面组成分析</td>
+<td>不同家族表面理化性质不同</td>
+<td>各家族氨基酸组成</td>
+<td>组成谱系差异显著</td>
+<td>表面化学与结合伙伴相关</td>
+<td>不能证明表面组成决定结合特异性</td>
+<td>Results 2.3 节</td>
+</tr>
+<tr>
+<td>界面特征分析</td>
+<td>不同结合伙伴采用不同互作模式</td>
+<td>各结合伙伴类别界面特征</td>
+<td>TCR 界面约 2000 Å²，氢键密度约 6.3/1000 Å²</td>
+<td>不同结合伙伴有不同界面特征</td>
+<td>不能证明这些特征决定功能</td>
+<td>Results 2.4 节</td>
+</tr>
+<tr>
+<td>AlphaFold 结构验证</td>
+<td>预测结构可重现实验结构</td>
+<td>AFDB vs PDB 同家族结构</td>
+<td>RMSD 小，pLDDT &gt; 90</td>
+<td>预测结构可靠用于比较</td>
+<td>不能证明预测结构可替代实验结构</td>
+<td>Results 2.1 节，图 S5-S6</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>：
+- 本文仅覆盖人类 MHC 蛋白和与人类蛋白互作的病毒 MHC 类似物
+- 仅分析 PDB 和 AFDB 中已有的结构，不包含未解析/未预测的蛋白
+- 结构比较限于 α1-α2 结构域，不涉及全长蛋白的其他区域</p>
+<p><strong>oracle/真值输入</strong>：
+- 查询结构来自 TCR3D 数据库（923 个人类 MHC-I）
+- 参考结构 1AO7 用于统一对齐
+- 配体和结合伙伴的识别基于结构中的实际坐标</p>
+<p><strong>端到端状态</strong>：
+- 本文是描述性/比较性分析，不涉及预测或生成任务
+- 结论基于已有结构的统计分析，不包含功能实验验证</p>
+<p><strong>算力成本</strong>：
+- Foldseek 搜索为高效算法，但全 PDB 搜索仍需显著计算资源
+- Rosetta 建模和界面分析为计算密集型步骤</p>
+<p><strong>历史数据依赖</strong>：
+- 依赖 PDB 中已有的实验结构，受实验结构偏向性影响（如 HLA-A*02 过度代表）
+- 依赖 AlphaFold 预测质量，可能受训练数据偏差影响</p>
+<p><strong>模型依赖</strong>：
+- 依赖 Foldseek 的比对算法和 E-value 阈值
+- 依赖 TM-align 的结构对齐质量
+- 依赖 pyKVFinder 的腔检测参数</p>
+<p><strong>最难情形</strong>：
+- 高度分化的病毒 MHC 类似物（如 2L、OMCP）结构比较
+- 无配体结合状态的 MHC 分子的腔特征分析
+- 预测结构中低置信度区域的比较</p>
+<p><strong>群体/领域边界</strong>：
+- 仅限人类和与人类互作的病毒蛋白
+- 不包含非人类物种的 MHC 同源物
+- 不包含 MHC-II 的 α-β 异源二聚体结构域</p>
+<p><strong>不确定性</strong>：
+- 腔体积和螺旋间距的计算依赖结构质量和对齐精度
+- 界面特征分析依赖 Rosetta 能量函数的准确性
+- 静电势计算依赖 PDB2PQR 的质子化状态预测</p>
+<p><strong>有边界的复述</strong>：
+本文基于 PDB 和 AlphaFold 数据库中现有的人类 MHC 及病毒 MHC 类似物结构，通过 Foldseek 系统识别和比较，揭示了 MHC α1-α2 折叠家族在保持整体结构架构的同时，通过螺旋几何、腔体积、表面理化性质和结合伙伴互作模式的差异实现功能多样化。该结论限于已有结构覆盖的蛋白家族，不涉及未解析蛋白或非人类物种。</p>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- Results 2.1 节：PDB 数据集偏向经典 MHC-I（79%），可能影响跨家族比较的均衡性
+- Results 2.1 节：AFDB 搜索未发现新家族，但受搜索标准和过滤条件限制
+- Methods 4.3 节：单链融合构建体和嵌合构建体被排除在部分分析之外
+- Methods 4.4 节：结合伙伴识别依赖距离标准，可能遗漏远程互作
+- Discussion 节：ZAG 和 UL18 缺乏结合 α1-α2 上表面的生理伙伴，限制了对这些蛋白互作模式的分析</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDB 数据集高度偏向经典 MHC-I（79%）</td>
+<td>结构比较可能反映实验结构偏向而非生物学多样性</td>
+<td>影响跨家族比较的结论可靠性</td>
+<td>对每个家族进行等量抽样后重新分析</td>
+<td>Results 2.1 节：79% 为经典 MHC</td>
+</tr>
+<tr>
+<td>AFDB 搜索未发现新家族</td>
+<td>可能因搜索阈值过严或 AFDB 覆盖不足</td>
+<td>影响对折叠家族完整性的判断</td>
+<td>降低 E-value 阈值或使用不同搜索算法验证</td>
+<td>Results 2.1 节：526 个 AFDB 条目</td>
+</tr>
+<tr>
+<td>腔体积分析依赖计算去除配体</td>
+<td>配体去除可能改变腔构象</td>
+<td>影响腔体积比较的准确性</td>
+<td>比较配体结合/未结合状态的腔体积差异</td>
+<td>Methods 4.13 节</td>
+</tr>
+<tr>
+<td>界面分析使用 Rosetta 能量函数</td>
+<td>能量函数可能对某些互作类型有偏差</td>
+<td>影响界面特征比较的可靠性</td>
+<td>使用多种能量函数交叉验证</td>
+<td>Methods 4.16 节</td>
+</tr>
+<tr>
+<td>静电势计算基于单一构象</td>
+<td>构象动态可能改变表面静电分布</td>
+<td>影响对静电互补性的判断</td>
+<td>使用 MD 模拟采样构象系综</td>
+<td>Methods 4.15 节</td>
+</tr>
+<tr>
+<td>结合伙伴分类基于结构域类型</td>
+<td>可能忽略非结构域级别的识别特征</td>
+<td>影响对识别机制的理解</td>
+<td>增加序列和进化保守性分析</td>
+<td>Results 2.4 节</td>
+</tr>
+<tr>
+<td>未包含 MHC-II 分子</td>
+<td>MHC-II 的 α-β 异源二聚体可能具有不同的结构-功能关系</td>
+<td>限制结论的普适性</td>
+<td>将分析扩展到 MHC-II 结构域</td>
+<td>Introduction 节：仅提及 MHC-I 样结构</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>Foldseek 大规模结构挖掘方法</strong>：以已知结构域为查询，对 PDB 和 AFDB 进行系统搜索，可快速识别同源折叠家族的全部成员。可迁移到本课题：用于识别其他免疫受体家族（如 NK 受体、细胞因子受体）的折叠同源物，或用于发现具有特定折叠的新蛋白。</p>
+</li>
+<li>
+<p><strong>多维度结构比较框架</strong>：从整体相似性（TM-score/UMAP）、局部几何（螺旋间距、腔体积）、表面化学（氨基酸组成、静电势）、互作模式（结合伙伴结构分类）四个层面系统比较蛋白家族。可迁移到本课题：用于比较不同构象状态（如 AlphaFold 预测的多种构象）或不同设计蛋白的结构特征。</p>
+</li>
+<li>
+<p><strong>腔特征与配体类型关联</strong>：腔体积、深度、螺旋间距与配体类型（肽 vs 脂质 vs 小分子）存在关联，可用于预测未表征蛋白的配体类型。可迁移到本课题：用于评估设计蛋白的配体结合腔是否与目标配体匹配。</p>
+</li>
+<li>
+<p><strong>结合伙伴结构分类方法</strong>：根据结合伙伴的结构域类型和二级结构元素（loop、螺旋、β链）分类互作模式，而非仅按序列分类。可迁移到本课题：用于分析设计蛋白与目标结合伙伴的互作模式是否与天然蛋白一致。</p>
+</li>
+<li>
+<p><strong>AlphaFold 预测结构的验证策略</strong>：将 AFDB 预测结构与 PDB 实验结构进行系统比较，评估预测结构在家族比较中的可靠性。可迁移到本课题：用于验证 AlphaFold 预测的蛋白构象是否可用于下游设计任务。</p>
+</li>
+<li>
+<p><strong>冗余去除策略</strong>：基于序列和结构相似性的多标准冗余去除，避免高丰度蛋白（如 HLA-A*02）对比较分析的偏向。可迁移到本课题：用于设计蛋白筛选时的多样性保持。</p>
+</li>
+<li>
+<p><strong>界面能量学标准化分析</strong>：使用 Rosetta InterfaceAnalyzerMover 统一计算界面特征（ΔG、ΔSASA、氢键密度），便于跨家族比较。可迁移到本课题：用于评估设计蛋白与靶标的结合强度和质量。</p>
+</li>
+<li>
+<p><strong>糖基化位点与互作界面关系</strong>：N-糖基化位点主要位于螺旋外区域，但可影响结合伙伴的识别。可迁移到本课题：在设计蛋白时考虑糖基化对结合界面可及性的影响。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (Abstract, Introduction, Results, Discussion, Methods, Funding, Acknowledgements)</li>
+<li><strong>Assessment boundary</strong> Scientific content, methodological soundness, and claims as presented in the provided text; no external data or figures were available for inspection</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a systematic structural analysis of MHC class I α1–α2 domains across experimentally determined (PDB) and predicted (AlphaFold) structures, integrating analyses of structural diversity, ligand-binding cavity architecture, surface physicochemical properties, and the recognition modes of natural and engineered binding partners, to provide a comparative framework for understanding the versatility of the MHC fold.</li>
+<li><strong>Visible evidence base</strong> Text descriptions of results and methods; figure and table references are cited but their content was not provided</li>
+<li><strong>Missing materials affecting confidence</strong> All figures, supplementary figures, supplementary tables, and the full Results section (Section 2) were not provided; specific numerical results, statistical analyses, and data visualizations could not be independently assessed</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> This manuscript presents a potentially valuable systematic survey of MHC class I α1–α2 domain structures and their binding partners, addressing a gap in comparative structural analyses across the broader MHC fold. The methodological approach combining Foldseek-based mining of PDB and AlphaFold databases with multi-dimensional structural characterization is appropriate and timely. However, the absence of the Results section and all figures in the provided material prevents a full evaluation of the evidence supporting the central claims. The conceptual framing is sound, but the novelty relative to existing structural analyses of MHC proteins needs to be more clearly articulated, and several methodological details require clarification to establish the robustness of the conclusions.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Structural biologists studying MHC and MHC-like proteins, immunologists interested in the diversity of immune recognition mechanisms, and protein engineers developing MHC-targeting binders would find this work relevant. The systematic comparison of structural features across classical MHC, non-classical MHC, and MHC-like proteins, together with the characterization of diverse binding partner recognition modes, provides a useful resource for understanding how a conserved fold supports functional diversity. The analysis of engineered binders in the context of natural recognition strategies may inform future protein design efforts.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong> The manuscript addresses a well-defined gap in the field by providing a systematic, structure-based comparison of the broader MHC fold family rather than focusing on individual proteins or complexes. The use of Foldseek for structure-based mining is appropriate for detecting remote homologs that might be missed by sequence-based approaches. The multi-dimensional characterization, including global structural similarity, cavity architecture, surface physicochemical properties, and interface properties, provides a comprehensive framework. The inclusion of both natural and engineered binding partners is a valuable perspective that connects basic structural biology with protein engineering applications.</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The manuscript claims to provide "an integrated structural landscape connecting the diversity of the MHC fold with the multiple modes of molecular recognition it supports" based on systematic comparative analyses.</li>
+<li><strong>Evidence pointer</strong> Section 2 (Results); Figures 1–5; Supplementary Figures S1–S12; location not provided</li>
+<li><strong>Concern</strong> The complete Results section and all figures were not provided for review. The central claims of the manuscript, including the identification of structural clusters, the characterization of cavity architecture, the analysis of surface physicochemical properties, and the classification of binding partner recognition modes, cannot be evaluated without access to the actual data, analyses, and visualizations. The abstract and introduction describe what was done, but the evidence base for the conclusions is not assessable.</li>
+<li><strong>Why it matters</strong> The scientific validity of the manuscript rests entirely on the results presented in Section 2 and the associated figures. Without these materials, it is impossible to determine whether the claims are supported by the data, whether the analyses are appropriately performed, or whether the interpretations are justified.</li>
+<li>
+<p><strong>Resolution test</strong> Provide the full Results section and all figures with appropriate legends. The reviewer must be able to examine the UMAP embeddings, cavity volume distributions, surface composition analyses, interface property comparisons, and structural overlays to assess the validity of the claims.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Methodological rigor</li>
+<li><strong>Claim pointer</strong> The authors state that Foldseek searches with an E-value threshold of ≤ 0.01 and alignment length ≥ 90 residues were used to identify MHC-fold proteins, and that this threshold was "broadly consistent with the identification of structurally similar proteins" based on comparison with qTM-scores.</li>
+<li><strong>Evidence pointer</strong> Section 4.2; Supplementary Figure S12; location not provided</li>
+<li><strong>Concern</strong> The validation of the E-value threshold relies on a comparison with qTM-scores using a reference value of 0.5, but the details of this comparison are not described in the Methods. It is unclear how many structures were used for this validation, what the distribution of qTM-scores was relative to the E-value threshold, and whether the 0.5 qTM-score reference is appropriate for defining fold-level homology for this specific application. The statement that the threshold was "broadly consistent" is vague and does not provide quantitative evidence of the sensitivity and specificity of the filtering criteria.</li>
+<li><strong>Why it matters</strong> The composition of the final dataset depends critically on the filtering thresholds. If the thresholds are too permissive, unrelated structures may be included; if too stringent, genuine MHC-fold proteins may be excluded. The validity of all downstream analyses depends on the quality and completeness of the dataset.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed description of the threshold validation, including the number of structures analyzed, the distribution of qTM-scores as a function of E-value, and a quantitative assessment of sensitivity and specificity. Consider reporting the number of true positive, false positive, and false negative identifications at the chosen threshold.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Methodological rigor</li>
+<li><strong>Claim pointer</strong> The authors state that "unresolved internal regions were reconstructed with Rosetta" and that "the lowest-energy model was selected for subsequent refinement" using a two-step protocol.</li>
+<li><strong>Evidence pointer</strong> Section 4.3; Section 4.5; location not provided</li>
+<li><strong>Concern</strong> The description of the Rosetta-based reconstruction of unresolved regions lacks critical details. The number of structures requiring reconstruction, the length distribution of the reconstructed regions, the convergence criteria for the modeling, and the quality assessment of the resulting models are not reported. The choice of 50 trajectories as the standard procedure is not justified, and it is unclear whether this number is sufficient for convergence across diverse structures. The potential impact of modeled regions on downstream cavity and interface analyses is not discussed.</li>
+<li><strong>Why it matters</strong> The reliability of structural analyses depends on the quality of the input structures. If unresolved regions are modeled with insufficient sampling or without adequate quality control, the resulting cavity volumes, surface properties, and interface characteristics could be inaccurate, potentially affecting the conclusions drawn from these analyses.</li>
+<li>
+<p><strong>Resolution test</strong> Provide details on the number and length of reconstructed regions, the distribution of Rosetta scores for the modeled regions, and a comparison of key structural properties (e.g., cavity volumes, surface properties) between structures with and without modeled regions. Justify the choice of 50 trajectories and describe any convergence assessment.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Conceptual novelty</li>
+<li><strong>Claim pointer</strong> The authors state that "how this functional diversity relates to structural variation within the shared α1–α2 platform and to the diverse modes of recognition employed by natural and engineered binding partners has not been systematically examined across the broader MHC fold."</li>
+<li><strong>Evidence pointer</strong> Section 1 (Introduction); location not provided</li>
+<li><strong>Concern</strong> The introduction does not provide a sufficiently detailed comparison with prior structural analyses of MHC and MHC-like proteins to establish the novelty of the current study. While the authors cite individual examples of structural studies, they do not systematically discuss what is already known about structural variation within the MHC fold or what comparative analyses have been performed previously. The claim that this has "not been systematically examined" requires a more thorough literature review to support.</li>
+<li><strong>Why it matters</strong> The scientific contribution of the manuscript depends on the extent to which it provides new insights beyond what is already known. Without a clear articulation of the gaps in existing knowledge and how this study addresses them, the novelty and significance of the work are difficult to assess.</li>
+<li>
+<p><strong>Resolution test</strong> Expand the introduction to include a more comprehensive review of prior structural analyses of MHC and MHC-like proteins, explicitly identifying what is known and what remains unexplored. Clearly state the specific new contributions of this study relative to existing literature.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity and presentation</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract states that the study "compiled their natural and engineered binding partners" but does not provide any quantitative summary of the dataset size, such as the number of structures analyzed or the number of binding partners identified. This makes it difficult for readers to gauge the scope of the study from the abstract alone.</li>
+<li>
+<p><strong>Required correction</strong> Consider including key quantitative details in the abstract, such as the number of MHC-fold structures identified in PDB and AlphaFold databases, and the number of distinct binding partners characterized.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Methodological clarity</li>
+<li><strong>Affected element</strong> Section 4.1</li>
+<li><strong>Evidence pointer</strong> Section 4.1; location not provided</li>
+<li><strong>Issue</strong> The description of the Foldseek search states that the query dataset consisted of "923 human MHC class I structures obtained from TCR3D, each containing only the α1-α2 domain." It is unclear how the α1-α2 domain was defined and extracted from these structures, and whether all 923 structures were used as individual queries or whether redundancy reduction was applied to the query set.</li>
+<li>
+<p><strong>Required correction</strong> Clarify the definition and extraction of the α1-α2 domain from the TCR3D structures, and describe whether the query set was redundancy-reduced or used in its entirety.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Data availability</li>
+<li><strong>Affected element</strong> Section 4.6</li>
+<li><strong>Evidence pointer</strong> Section 4.6; location not provided</li>
+<li><strong>Issue</strong> The authors state that the dataset was filtered to retain "proteins from Homo sapiens and pathogen-derived MHC-fold proteins associated with human infections and interactions with human proteins." The criteria for determining "associated with human infections and interactions with human proteins" are not described, and it is unclear how this filtering was applied to the AlphaFold database entries.</li>
+<li>
+<p><strong>Required correction</strong> Provide explicit criteria for the inclusion of pathogen-derived proteins, and describe how these criteria were applied to both PDB and AlphaFold entries.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Section 2.4</li>
+<li><strong>Evidence pointer</strong> Section 2.4; location not provided</li>
+<li><strong>Issue</strong> The text reports a Pearson correlation coefficient of r = 0.03 between interface size and geometric complementarity, but no confidence interval or p-value is provided. Given the large number of structures analyzed, even a very small correlation could be statistically significant, and the interpretation of "little linear association" would benefit from a formal statistical assessment.</li>
+<li>
+<p><strong>Required correction</strong> Report the p-value and confidence interval for the correlation coefficient, and consider whether the lack of association is meaningful given the sample size.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> Section 2.1</li>
+<li><strong>Evidence pointer</strong> Section 2.1; location not provided</li>
+<li><strong>Issue</strong> The term "fold mining" is used in the title and throughout the manuscript, but it is not formally defined. While the meaning is reasonably clear in context, a brief definition or explanation of what constitutes "fold mining" as opposed to more conventional structure-based searching would improve clarity.</li>
+<li>
+<p><strong>Required correction</strong> Provide a brief definition or explanation of "fold mining" in the introduction or methods section.</p>
+</li>
+<li>
+<p><strong>Technical failings that need to be addressed before the case is established</strong></p>
+</li>
+<li>R1-M1: The complete Results section and all figures are missing from the provided material, making the evidence base for the central claims inaccessible.</li>
+<li>R1-M2: The validation of the Foldseek filtering thresholds is described only qualitatively, without quantitative assessment of sensitivity and specificity.</li>
+<li>R1-M3: The Rosetta-based reconstruction of unresolved regions lacks details on sampling convergence, quality assessment, and potential impact on downstream analyses.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of providing "an integrated structural landscape" of the MHC fold cannot be evaluated without access to the Results section and figures.</li>
+<li>The claim that no additional human MHC-fold protein families were identified in the AlphaFold database beyond those in the PDB is presented as a result but cannot be verified without the corresponding data.</li>
+<li>The statement that "most ligand-free structures corresponded to MHC-fold proteins for which no natural groove-binding ligand is known" is presented without supporting data.</li>
+<li>The claim that engineered binders show "relatively high peptide-contact ratios, overlapping with rather than exceeding the distribution observed for conventional TCRαβ complexes" cannot be assessed without the underlying data.</li>
+<li>The assertion that glycosylation sites are "predominantly located along peripheral regions of the α1–α2 platform" is presented without quantitative support in the provided text.</li>
+<li>The conclusion that "geometric and physicochemical similarity of the α1–α2 platform does not necessarily imply equivalent recognition mechanisms" is reasonable but requires the supporting comparative data to be fully evaluated.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "source": "biorxiv",
+  "id": "10.64898/2026.11.17.766760",
+  "title": "Deep Learning Prediction of DNA Damage Response Protein Signaling from H&amp;E Histopathology and Reverse-Phase Protein Arrays in Pan-Gynecologic and Breast Cancers",
+  "authors": "Samantha P Lane; Ying S. Zou",
+  "journal": "bioRxiv",
+  "published_date": "2026-11-25",
+  "window": {
+    "start": "2026-11-22",
+    "end": "2026-11-28"
+  },
+  "score": 2,
+  "one_liner_zh": "该文用深度学习从H&E病理图像预测DNA损伤修复蛋白信号，对象是组织病理图像而非蛋白质结构，不涉及结构预测、构象采样或MD等蛋白质结构计算问题，仅与蛋白表达相关，与本课题关系微弱。",
+  "abstract": "Defects in homologous recombination and the DNA damage response (DDR) make gynecologic and breast tumors sensitive to platinum chemotherapy and PARP inhibitors, but identifying them requires costly genomic testing that reads permanent genomic scars rather than current pathway activity. Routine hematoxylin and eosin (H&E) slides are available for nearly every patient. This project asked whether H&E morphology carries information about functional DDR protein signaling across five cancer types in a single model. We matched 1,673 diagnostic whole-slide images from The Cancer Genome Atlas (TCGA) to Level 4 reverse-phase protein array (RPPA) data for 1,527 patients with breast (BRCA, n = 858), endometrial (UCEC, n = 403), cervical (CESC, n = 146), ovarian (OV, n = 72), and uterine carcinosarcoma (UCS, n = 48) tumors. Slides were tiled at 0.5 μm/px and Macenko-normalized, yielding 20.4 million tiles. Tiles were embedded with two frozen pathology foundation models, UNI2-h and Virchow2. A gated attention-based multiple instance learning (ABMIL) network jointly regressed six RPPA pathway scores, including a DNA_damage composite of 11 DDR proteins. Performance was assessed by out-of-fold Spearman correlation under 5-fold, cancer-type-stratified, site-grouped cross-validation and compared against a baseline that predicts each patient's cancer-type mean. Predicted DNA_damage correlated with measured values (ρ = 0.43 for both encoders) and exceeded the cancer-type baseline (ρ = 0.31; Δ ρ = +0.13). The signal held within cancer types (within-type ρ = 0.29 for UNI2-h, 0.30 for Virchow2). With the original UNI encoder, it survived site-held-out folds with residualized targets (within-type ρ = 0.26), and it vanished when targets were shuffled within cancer type (within-type ρ ≤ 0.00 for all three encoders). All six pathway scores were predicted above baseline; Cell_cycle was strongest (ρ ≈ 0.59). In interpretability analyses, the top 10 attention tiles per slide contained more tumor (+1.8 SD), larger tumor nuclei (+1.0 to +1.3 SD), and fewer lymphocytes (-0.6 SD) than the bottom 10 tiles; 13 of 14 morphometric features differed (q < 0.05). Attention agreed with Integrated Gradients (median ρ ≈ 0.70). Routine H&E contains a moderate, reproducible signal of DDR protein abundance beyond cancer type, concentrated in tumor-dense regions with enlarged nuclei. Separating this signal from proliferation and predicting phosphorylated CHK1 and CHK2 directly are the next steps toward a functional, slide-based DDR biomarker.",
+  "abstract_zh": "同源重组和DNA损伤应答（DDR）中的缺陷使妇科和乳腺肿瘤对铂类化疗和PARP抑制剂敏感，但识别这些缺陷需要昂贵的基因组检测，而这类检测读取的是永久性基因组疤痕，而非当前通路活性。常规苏木精-伊红（H&E）切片几乎每位患者都有。本项目探究了H&E形态是否在单一模型中携带关于五种癌症类型功能性DDR蛋白信号的信息。我们将来自癌症基因组图谱（TCGA）的1,673张诊断性全切片图像与1,527例患者的Level 4反相蛋白阵列（RPPA）数据匹配，这些患者包括乳腺（BRCA，n = 858）、子宫内膜（UCEC，n = 403）、宫颈（CESC，n = 146）、卵巢（OV，n = 72）和子宫癌肉瘤（UCS，n = 48）肿瘤。切片以0.5 μm/px平铺并经Macenko归一化，产生2,040万张图块。图块使用两个冻结病理学基础模型UNI2-h和Virchow2进行嵌入。一个基于门控注意力的多实例学习（ABMIL）网络联合回归六个RPPA通路评分，包括一个由11个DDR蛋白组成的DNA_damage复合评分。性能通过5折、癌症类型分层、位点分组的交叉验证下的折外Spearman相关性评估，并与预测每位患者癌症类型均值的基线进行比较。预测的DNA_damage与测量值相关（两种编码器均为ρ = 0.43），并超过癌症类型基线（ρ = 0.31；Δ ρ = +0.13）。该信号在癌症类型内保持（类型内ρ = 0.29（UNI2-h），0.30（Virchow2））。使用原始UNI编码器时，在保留位点的折中，该信号在残差化目标下存活（类型内ρ = 0.26），而当目标在癌症类型内打乱时，该信号消失（三种编码器的类型内ρ ≤ 0.00）。所有六个通路评分均预测高于基线；Cell_cycle最强（ρ ≈ 0.59）。在可解释性分析中，每张切片的前10个注意力图块比后10个图块包含更多肿瘤（+1.8 SD）、更大的肿瘤核（+1.0至+1.3 SD）和更少的淋巴细胞（-0.6 SD）；14个形态学特征中有13个存在差异（q < 0.05）。注意力与Integrated Gradients一致（中位ρ ≈ 0.70）。常规H&E包含一个中等强度、可复现的DDR蛋白丰度信号，该信号超越癌症类型，集中在肿瘤密集且核增大的区域。将该信号与增殖分离并直接预测磷酸化CHK1和CHK2，是迈向基于切片的DDR功能生物标志物的下一步。",
+  "has_fulltext": true,
+  "fulltext_source": "europepmc",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "",
+  "review_path": "",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.11.17.766760",
+  "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.17.766760",
+  "paper_page_path": "papers/biorxiv/10.64898_2026.11.17.766760/index.html"
+}

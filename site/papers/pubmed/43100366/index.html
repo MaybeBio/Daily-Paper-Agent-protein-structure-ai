@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accurate and interpretable protein complex stoichiometry prediction through agentic AI with StoiAgent. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Accurate and interpretable protein complex stoichiometry prediction through agentic AI with StoiAgent.</h1>
+      <div class="meta">Liu, Jian; Neupane, Pawan; Cheng, Jianlin</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv : the preprint server for biology</span>
+        · 2026-11-27
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43100366/">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于大语言模型智能体StoiAgent，自动整合序列、结构模板、AlphaFold3预测及文献证据来预测蛋白质复合物化学计量比，并保留可解释推理链，显著提升CASP17靶标预测精度，直接服务于蛋白质复合物结构建模。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Accurate protein complex structure modeling requires knowledge of complex stoichiometry, yet the copy numbers of individual subunits are often unknown. Consequently, predicting protein complex stoichiometry has emerged as a major challenge in recent years. Here, we present StoiAgent, a large language model (LLM)-powered AI agent that automates the retrieval and integration of sequence, structural, and literature evidence to predict stoichiometry while preserving interpretable reasoning traces (chain of thoughts) of its evidence assessment and ranking decision. An open-weight LLM model, Qwen3.6-27B, is used by StoiAgent as the LLM backbone to combine sequences, structural templates, AlphaFold3 structure predictions, and literature evidence, and perform stoichiometry candidate generation and ranking. On 56 CASP17 protein complex targets, it achieves top-1 accuracy of 75.0%, which represents a 23.2 percentage-point improvement over PreStoi with AlphaFold3 ranking (51.8%) and matches the top-1 accuracy of StoPred. Moreover, StoiAgent has a higher top-3 and top-5 accuracy than StoPred (85.7% versus 80.4% and 87.5% versus 85.7%, respectively). Furthermore, it outperforms general-purpose frontier LLMs, including ChatGPT and Gemini, in stoichiometry prediction. Case studies further illustrate how StoiAgent evaluates competing assembly hypotheses by integrating complementary evidence, with recorded reasoning traces documenting its decision-making process. Overall, StoiAgent demonstrates the potential of LLM-powered AI agents to improve protein complex stoichiometry prediction through the automated integration of diverse sources of evidence while providing interpretable explanations to guide downstream structure modeling.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">准确的蛋白质复合物结构建模需要了解复合物的化学计量，然而各个亚基的拷贝数往往未知。因此，预测蛋白质复合物化学计量已成为近年来的重大挑战。在此，我们提出StoiAgent，一种由大语言模型（LLM）驱动的AI代理，它自动化检索和整合序列、结构及文献证据以预测化学计量，同时保留其证据评估和排序决策的可解释推理轨迹（思维链）。StoiAgent使用开放权重LLM模型Qwen3.6-27B作为LLM骨干，结合序列、结构模板、AlphaFold3结构预测和文献证据，并执行化学计量候选生成和排序。在56个CASP17蛋白质复合物靶标上，它实现了75.0%的top-1准确率，较PreStoi结合AlphaFold3排序（51.8%）提高了23.2个百分点，并与StoPred的top-1准确率持平。此外，StoiAgent的top-3和top-5准确率高于StoPred（分别为85.7%对80.4%和87.5%对85.7%）。进一步地，它在化学计量预测方面优于通用前沿LLM，包括ChatGPT和Gemini。案例研究进一步展示了StoiAgent如何通过整合互补证据来评估竞争性组装假设，其记录的推理轨迹记录了决策过程。总体而言，StoiAgent展示了LLM驱动的AI代理通过自动化整合多种证据来源来改进蛋白质复合物化学计量预测的潜力，同时提供可解释的解释以指导下游结构建模。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Accurate and interpretable protein complex stoichiometry prediction through agentic AI with StoiAgent</li>
+<li><strong>作者</strong>：Liu, Jian; Neupane, Pawan; Cheng, Jianlin</li>
+<li><strong>单位</strong>：未提供（根据作者领域推测为计算生物学方向，但原文未列）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本服务器）</li>
+<li><strong>年份</strong>：2026（预印本日期 2026-11-27）</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 基准评测）</li>
+<li><strong>领域</strong>：蛋白质复合物化学计量学预测 × LLM agentic AI × 结构预测</li>
+<li><strong>关键词</strong>：stoichiometry prediction, protein complex, large language model, AI agent, AlphaFold3, interpretability</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.17.767325</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：CASP17 蛋白复合物靶标（56 个），具体数据链接未提供</li>
+<li><strong>阅读日期</strong>：2026-12-01（假设）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的复合物化学计量学预测子方向，核心创新在于用 LLM agent 自动整合序列、结构模板、AlphaFold3 预测和文献证据，实现可解释的化学计量学候选生成与排序，与 PreStoi、StoPred 等方法形成直接对比。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 StoiAgent，一个基于开源 LLM（Qwen3.6-27B）的 AI agent，通过自动检索和整合序列、结构模板、AlphaFold3 预测及文献证据，在 56 个 CASP17 蛋白复合物靶标上实现 75.0% 的 top-1 化学计量学预测准确率，较 PreStoi+AlphaFold3 提升 23.2 个百分点，并匹配 StoPred 的 top-1 性能，同时保留可解释的推理轨迹。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：蛋白复合物的化学计量学（即各亚基的拷贝数）未知时，如何准确预测？这是结构建模的前置条件，但现有方法要么依赖单一证据源（如仅序列或仅结构），要么缺乏可解释性。</li>
+<li><strong>为什么重要</strong>：准确的化学计量学是蛋白复合物结构预测（如 AlphaFold3 多聚体建模）的必要输入；错误拷贝数会导致结构模型错误，影响下游功能解读。</li>
+<li><strong>现有方法不足</strong>：PreStoi 依赖序列特征和 AlphaFold3 排序，但 top-1 准确率仅 51.8%；StoPred 虽性能较好，但缺乏可解释的决策过程，且可能依赖专有模型或大规模训练数据。</li>
+<li><strong>精确研究问题</strong>：Can an LLM-powered agent that integrates diverse evidence sources (sequence, structure, literature) achieve higher top-1 stoichiometry prediction accuracy than existing methods while providing interpretable reasoning traces?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络为「仅本文框架」，基于摘要中提及的方法对比，未做外部文献核验）
+- <strong>阶段 1：基于序列特征的方法</strong>（如 PreStoi 的前身）——利用序列保守性、共进化信息预测拷贝数；优点：计算轻量；局限：忽略结构上下文，准确率有限。
+- <strong>阶段 2：结合结构预测的方法</strong>（如 PreStoi + AlphaFold3）——用 AlphaFold3 预测多聚体结构，通过结构置信度排序候选化学计量学；优点：利用结构信息；局限：top-1 准确率仍低（51.8%），且对错误结构预测敏感。
+- <strong>阶段 3：专用化学计量学预测器</strong>（如 StoPred）——可能整合多源特征或训练专用模型；优点：性能较高（top-1 与 StoiAgent 相当）；局限：缺乏可解释性，决策过程不透明。
+- <strong>阶段 4（本文位置）</strong>：LLM agent 方法（StoiAgent）——用通用 LLM 作为推理引擎，自动检索和整合多源证据，生成候选并排序，同时输出 chain-of-thought 推理轨迹；优点：性能高且可解释；局限：依赖 LLM 推理质量，计算成本较高。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>化学计量学未知</td>
+<td>蛋白复合物各亚基拷贝数未知，无法直接进行结构建模</td>
+<td>实验测定拷贝数耗时费力，且并非所有复合物都有实验数据</td>
+<td>摘要首句 "copy numbers of individual subunits are often unknown"</td>
+</tr>
+<tr>
+<td>现有方法准确率不足</td>
+<td>PreStoi+AlphaFold3 top-1 仅 51.8%</td>
+<td>单一证据源（序列或结构）不足以区分竞争性组装假说</td>
+<td>摘要中对比数据 "23.2 percentage-point improvement over PreStoi"</td>
+</tr>
+<tr>
+<td>缺乏可解释性</td>
+<td>StoPred 等高性能方法不提供决策依据</td>
+<td>黑盒模型或端到端训练，未设计推理输出</td>
+<td>摘要强调 StoiAgent "preserving interpretable reasoning traces"</td>
+</tr>
+<tr>
+<td>证据整合困难</td>
+<td>序列、结构、文献信息分散，难以自动融合</td>
+<td>不同证据类型格式异构，需要人工判断权重</td>
+<td>摘要描述 StoiAgent "automates the retrieval and integration"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建一个 LLM-powered agent（StoiAgent），以 Qwen3.6-27B 为 backbone，输入蛋白复合物亚基序列，自动检索结构模板、运行 AlphaFold3 预测、搜索文献证据，然后生成化学计量学候选并排序，输出 top-k 预测及推理轨迹。</li>
+<li><strong>核心洞察</strong>：化学计量学预测本质上是一个多证据推理问题，而非单一特征分类问题；LLM 的上下文学习和工具调用能力可以天然地将异构证据（序列、结构、文本）统一到同一推理框架中，并通过 chain-of-thought 保留决策过程。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：对于结构生物学中的「组合搜索」类问题（如化学计量学、复合物组装模式），将领域工具（如 AlphaFold3）包装为 LLM 可调用的工具，并让 LLM 做证据整合与决策，可能比端到端训练专用模型更高效、更可解释。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白复合物各亚基的氨基酸序列（可能含亚基标识）。</li>
+<li><strong>输出</strong>：化学计量学预测（各亚基拷贝数组合），top-1/top-3/top-5 候选，以及每个候选的推理轨迹（chain-of-thought）。</li>
+<li><strong>模块</strong>：
+  1. 检索模块：从数据库中获取结构模板（如 PDB）和文献证据（如 PubMed 摘要）。
+  2. 结构预测模块：调用 AlphaFold3 生成多聚体结构预测，提取结构置信度特征。
+  3. 推理模块：Qwen3.6-27B 整合上述证据，生成候选化学计量学并排序。
+  4. 解释模块：记录 LLM 的推理过程，输出可读的决策依据。</li>
+<li><strong>训练</strong>：未明确说明是否微调；摘要暗示使用开源权重模型（Qwen3.6-27B），可能为 zero-shot 或 few-shot 提示，未提供训练细节。</li>
+<li><strong>工具</strong>：AlphaFold3（结构预测）、LLM（Qwen3.6-27B）、检索工具（文献/模板数据库）。</li>
+<li><strong>假设</strong>：LLM 能有效整合异构证据；AlphaFold3 的结构预测对化学计量学排序有判别力；文献证据可补充序列/结构信息的不足。</li>
+<li><strong>流程</strong>：输入亚基序列 → 检索结构模板和文献 → 运行 AlphaFold3 预测候选组装 → 将序列、结构特征、文献摘要输入 LLM → LLM 生成候选化学计量学并排序 → 输出 top-k 预测及推理轨迹。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构模板检索</td>
+<td>获取已知同源复合物结构</td>
+<td>提供结构先验，辅助组装模式判断</td>
+<td>输入：亚基序列；输出：PDB 模板列表</td>
+<td>摘要提及 "structural templates" 作为证据源</td>
+<td>预期影响：失去结构先验，可能降低对已知折叠模式的识别能力 [Analysis]</td>
+</tr>
+<tr>
+<td>AlphaFold3 结构预测</td>
+<td>生成候选多聚体结构并评估置信度</td>
+<td>提供无模板条件下的结构证据</td>
+<td>输入：亚基序列+候选化学计量学；输出：pLDDT/pAE 等置信度分数</td>
+<td>摘要明确 "AlphaFold3 structure predictions" 为证据之一</td>
+<td>预期影响：失去结构置信度信号，top-1 准确率可能下降（类似 PreStoi 的局限）</td>
+</tr>
+<tr>
+<td>文献证据检索</td>
+<td>获取实验或已有研究中的化学计量学信息</td>
+<td>补充序列/结构无法覆盖的生物学知识</td>
+<td>输入：复合物名称/亚基；输出：相关文献摘要</td>
+<td>摘要提及 "literature evidence" 为证据源</td>
+<td>预期影响：失去文献线索，对已知复合物的预测可能退化 [Analysis]</td>
+</tr>
+<tr>
+<td>LLM 推理引擎（Qwen3.6-27B）</td>
+<td>整合多源证据，生成候选并排序</td>
+<td>核心决策模块，实现可解释推理</td>
+<td>输入：序列+结构特征+文献文本；输出：候选排序+推理轨迹</td>
+<td>摘要核心主张 "LLM-powered AI agent"</td>
+<td>预期影响：替换为规则方法将失去灵活性和可解释性 [Analysis]</td>
+</tr>
+<tr>
+<td>解释模块</td>
+<td>记录并输出 chain-of-thought</td>
+<td>提供可解释性，便于人工审查</td>
+<td>输入：LLM 推理过程；输出：文本轨迹</td>
+<td>摘要强调 "interpretable reasoning traces"</td>
+<td>预期影响：移除后仍可预测但失去可解释性，降低可信度</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用。摘要中未提供任何数学公式或符号定义。方法核心为 LLM 推理和证据整合，不涉及显式数学建模。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：CASP17 蛋白复合物靶标，共 56 个。</li>
+<li><strong>规模</strong>：56 个靶标（小规模基准）。</li>
+<li><strong>指标</strong>：top-1、top-3、top-5 准确率。</li>
+<li><strong>基线</strong>：PreStoi（+AlphaFold3 排序）、StoPred、通用 LLM（ChatGPT、Gemini）。</li>
+<li><strong>预算</strong>：未提供计算资源细节。</li>
+<li><strong>骨干/仪器</strong>：Qwen3.6-27B（LLM backbone）、AlphaFold3（结构预测工具）。</li>
+<li><strong>Oracle 输入</strong>：未明确；推测使用真实亚基序列，无 oracle 化学计量学输入。</li>
+<li><strong>评测协议</strong>：在 CASP17 靶标上比较 top-1/top-3/top-5 准确率，与 PreStoi、StoPred 及通用 LLM 对比。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CASP17 基准评测</td>
+<td>StoiAgent top-1 准确率优于 PreStoi</td>
+<td>56 靶标，StoiAgent vs PreStoi+AF3</td>
+<td>75.0% vs 51.8%</td>
+<td>StoiAgent 显著提升 top-1 准确率</td>
+<td>未证明在所有复合物类型上均优</td>
+<td>摘要 "achieves top-1 accuracy of 75.0%"</td>
+</tr>
+<tr>
+<td>与 StoPred 对比</td>
+<td>StoiAgent top-1 与 StoPred 相当</td>
+<td>56 靶标，StoiAgent vs StoPred</td>
+<td>75.0% vs 75.0%（匹配）</td>
+<td>StoiAgent 达到 StoPred 水平</td>
+<td>未证明超越 StoPred</td>
+<td>摘要 "matches the top-1 accuracy of StoPred"</td>
+</tr>
+<tr>
+<td>top-3/top-5 对比</td>
+<td>StoiAgent 优于 StoPred</td>
+<td>56 靶标</td>
+<td>85.7% vs 80.4%（top-3）；87.5% vs 85.7%（top-5）</td>
+<td>StoiAgent 在 top-3/top-5 上更优</td>
+<td>差异未做显著性检验</td>
+<td>摘要 "higher top-3 and top-5 accuracy"</td>
+</tr>
+<tr>
+<td>通用 LLM 对比</td>
+<td>StoiAgent 优于 ChatGPT/Gemini</td>
+<td>未提供具体数值</td>
+<td>未提供</td>
+<td>StoiAgent 优于通用 LLM</td>
+<td>缺乏量化数据</td>
+<td>摘要 "outperforms general-purpose frontier LLMs"</td>
+</tr>
+<tr>
+<td>案例研究</td>
+<td>StoiAgent 可解释性</td>
+<td>具体案例展示推理轨迹</td>
+<td>未提供细节</td>
+<td>能记录决策过程</td>
+<td>未系统评估解释质量</td>
+<td>摘要 "Case studies further illustrate"</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限 CASP17 的 56 个蛋白复合物靶标，不涵盖所有已知复合物类型或难度分布。</li>
+<li><strong>Oracle/真值输入</strong>：使用真实亚基序列，无 oracle 化学计量学；但 AlphaFold3 预测可能依赖序列长度和复合物大小，存在偏差风险。</li>
+<li><strong>端到端状态</strong>：StoiAgent 是端到端可运行的 agent，但依赖外部工具（AlphaFold3、文献数据库），非完全自包含。</li>
+<li><strong>算力成本</strong>：未提供；LLM 推理 + AlphaFold3 预测的计算开销可能显著高于传统方法。</li>
+<li><strong>历史数据依赖</strong>：文献证据检索依赖已有知识，对新发现或未研究复合物可能失效。</li>
+<li><strong>模型依赖</strong>：依赖 Qwen3.6-27B 的推理能力，换用其他 LLM 可能性能变化。</li>
+<li><strong>最难情形</strong>：无结构模板、无文献报道的全新复合物，可能退化为纯序列/结构预测，性能未知。</li>
+<li><strong>不确定性</strong>：top-1 75.0% 意味着 25% 靶标预测错误；top-5 87.5% 表明仍有 12.5% 靶标无法在 5 个候选内命中。</li>
+<li><strong>有边界的复述</strong>：StoiAgent 在 CASP17 的 56 个靶标上，通过整合多源证据，达到 75.0% 的 top-1 准确率，优于 PreStoi 且匹配 StoPred，同时提供可解释推理；但该结论仅适用于此基准，不推广至所有复合物。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。摘要未列出 limitations 或 future work 部分。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 依赖 AlphaFold3 结构预测质量（摘要中作为证据源之一，暗示其重要性）。
+- 依赖文献证据的可用性（"literature evidence" 的检索可能受限于数据库覆盖）。
+- 使用单一 LLM backbone（Qwen3.6-27B），未测试其他模型。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准规模小（56 靶标）</td>
+<td>统计功效低，75.0% vs 51.8% 的差异可能受特定靶标影响</td>
+<td>小样本下结论可能不稳定</td>
+<td>在更大基准（如 CASP15/16 或自建集）上重复评测</td>
+<td>摘要 "56 CASP17 protein complex targets"</td>
+</tr>
+<tr>
+<td>未提供与 StoPred 的显著性检验</td>
+<td>75.0% vs 75.0% 的匹配可能掩盖分布差异</td>
+<td>无法判断是否真正等价</td>
+<td>报告置信区间或配对检验</td>
+<td>摘要 "matches the top-1 accuracy"</td>
+</tr>
+<tr>
+<td>通用 LLM 对比缺乏数值</td>
+<td>"outperforms" 无具体数据支撑</td>
+<td>无法量化优势</td>
+<td>补充 ChatGPT/Gemini 的准确率数据</td>
+<td>摘要 "outperforms general-purpose frontier LLMs"</td>
+</tr>
+<tr>
+<td>文献证据可能引入泄漏</td>
+<td>若文献中已含 CASP17 靶标的化学计量学答案，则评测不公正</td>
+<td>影响结论有效性</td>
+<td>检查文献检索时间戳和内容过滤</td>
+<td>摘要 "literature evidence" 作为证据源</td>
+</tr>
+<tr>
+<td>可解释性未系统评估</td>
+<td>推理轨迹可能只是事后合理化，而非真实决策依据</td>
+<td>可解释性主张需验证</td>
+<td>人工评估推理轨迹与预测的相关性</td>
+<td>摘要 "interpretable reasoning traces"</td>
+</tr>
+<tr>
+<td>AlphaFold3 依赖未消融</td>
+<td>未报告无 AlphaFold3 时的性能</td>
+<td>无法判断结构预测的贡献</td>
+<td>消融实验：仅序列+文献 vs 全模块</td>
+<td>摘要 "AlphaFold3 structure predictions" 为证据之一</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>LLM 作为多源证据整合器</strong>：将结构预测工具（如 AlphaFold3）和文献检索包装为 LLM 可调用的工具，让 LLM 做最终决策，这一范式可迁移到其他结构生物学任务（如复合物组装模式预测、蛋白-蛋白相互作用界面预测）。
+2. <strong>Chain-of-thought 作为可解释性输出</strong>：在预测结果旁附带推理轨迹，不仅提升可信度，还可用于事后错误分析——迁移到 MD 模拟或对接任务中，可记录决策依据。
+3. <strong>候选生成 + 排序的两阶段设计</strong>：先生成多个化学计量学候选，再排序，而非直接预测单一答案——这种设计可迁移到构象采样（先生成多样构象，再排序）或序列设计（先生成候选序列，再筛选）。
+4. <strong>开源 LLM 的可行性</strong>：使用 Qwen3.6-27B 而非专有模型，说明中等规模开源模型足以处理结构生物学推理任务，降低复现门槛。
+5. <strong>多证据互补性</strong>：结构模板、AlphaFold3 置信度、文献证据各有优劣，LLM 能自动权衡——迁移到 MD 模拟中，可整合实验约束、力场能量和已知结构信息。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>PreStoi</strong>（摘要中对比）：基于序列特征和 AlphaFold3 排序的化学计量学预测方法，StoiAgent 的 direct baseline。</li>
+<li><strong>StoPred</strong>（摘要中对比）：高性能化学计量学预测器，StoiAgent 在 top-1 上与其匹配，在 top-3/top-5 上更优。</li>
+<li><strong>AlphaFold3</strong>：多聚体结构预测工具，StoiAgent 将其作为证据源之一，说明 AF3 的置信度分数可用于化学计量学判别。</li>
+<li><strong>CASP17</strong>：蛋白质结构预测关键评估实验，本文使用其复合物靶标作为基准。</li>
+<li><strong>Qwen3.6-27B</strong>：开源 LLM，代表 LLM 在科学推理中的应用趋势。</li>
+<li><strong>候选方向</strong> [Analysis]：与「LLM agent for scientific discovery」领域相关（如 ChemCrow、Coscientist 等），但本文聚焦结构生物学特定任务；与「protein complex assembly prediction」方向（如 CombFold、AlphaFold-Multimer）互补，StoiAgent 可作为前置模块。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：StoiAgent-Transfer：将 agentic LLM 框架迁移到蛋白-蛋白相互作用（PPI）界面预测
+   - <strong>来源局限/观察</strong>：StoiAgent 证明 LLM 能整合多源证据做化学计量学决策；PPI 界面预测同样需要整合序列、结构和文献证据。
+   - <strong>核心假设</strong>：LLM agent 能通过整合 AlphaFold3 界面置信度、共进化信息和文献报道的界面残基，提升 PPI 界面预测准确率。
+   - <strong>相对本文的增量</strong>：任务从化学计量学扩展到界面残基级预测，需设计新的候选生成策略。
+   - <strong>初步方法</strong>：以 StoiAgent 为模板，将输出改为界面残基对，用 LLM 生成候选界面并排序。
+   - <strong>验证方式</strong>：在 Docking Benchmark 5.5 上比较 top-1 界面预测准确率 vs 现有方法。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：StoiAgent-MD：用 LLM agent 指导 MD 模拟的构象采样策略
+   - <strong>来源局限/观察</strong>：StoiAgent 的「候选生成 + 排序」范式可迁移到构象采样；MD 模拟常陷入局部极小，需智能选择初始构象。
+   - <strong>核心假设</strong>：LLM 能根据实验约束和结构预测，生成多样化的初始构象候选，并用能量排序指导 MD 模拟起点。
+   - <strong>相对本文的增量</strong>：从静态预测扩展到动态模拟，需整合 MD 能量函数。
+   - <strong>初步方法</strong>：将 StoiAgent 的推理引擎与 MD 模拟器（如 OpenMM）耦合，LLM 生成候选构象，MD 评估稳定性。
+   - <strong>验证方式</strong>：在已知构象变化的蛋白（如激酶）上比较采样效率。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：StoiAgent-Ablation：系统评估各证据源对化学计量学预测的贡献
+   - <strong>来源局限/观察</strong>：摘要未提供消融实验，无法判断序列、结构、文献各贡献多少。
+   - <strong>核心假设</strong>：文献证据贡献最大，结构预测次之，序列最弱。
+   - <strong>相对本文的增量</strong>：提供可复现的消融协议，指导未来 agent 设计。
+   - <strong>初步方法</strong>：在 CASP17 上分别移除各证据源，比较 top-1 准确率。
+   - <strong>验证方式</strong>：报告消融后准确率变化。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：StoiAgent-Explain：用 LLM 推理轨迹训练小型可解释模型
+   - <strong>来源局限/观察</strong>：StoiAgent 的 chain-of-thought 是宝贵训练数据，但 LLM 推理成本高。
+   - <strong>核心假设</strong>：用 StoiAgent 生成的推理轨迹微调小型模型（如 7B），可在保持可解释性的同时降低推理成本。
+   - <strong>相对本文的增量</strong>：从推理到蒸馏，提升实用性。
+   - <strong>初步方法</strong>：收集 StoiAgent 在 CASP17 上的推理轨迹，微调小型 LLM。
+   - <strong>验证方式</strong>：比较蒸馏模型 vs 原模型的 top-1 准确率和推理质量。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present StoiAgent, an LLM-powered AI agent that integrates sequence, structural, and literature evidence to predict protein complex stoichiometry with interpretable reasoning traces. On 56 CASP17 targets, it reports top-1 accuracy of 75.0%, outperforming PreStoi with AlphaFold3 ranking (51.8%) and matching StoPred, while exceeding StoPred on top-3 and top-5 accuracy. It also claims superiority over general-purpose frontier LLMs and provides case studies with recorded reasoning traces.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no methodological details, benchmark definitions, statistical analyses, or case study descriptions are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, benchmark target list, baseline implementation details, statistical significance tests, case study figures, reasoning trace examples, and model configuration details</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially valuable contribution to protein complex stoichiometry prediction, addressing a recognized gap in structural biology. The reported performance improvements are notable, particularly the 23.2 percentage-point gain over PreStoi with AlphaFold3 ranking. However, the abstract alone provides insufficient evidence to evaluate the robustness of the claims. Key methodological details, such as how the LLM agent retrieves and integrates evidence, how stoichiometry candidates are generated and ranked, and how baselines were configured, are absent. The lack of statistical significance testing and the absence of any error analysis or failure case discussion further limit the current assessment. The interpretability claim, while interesting, cannot be verified without access to the reasoning traces.</li>
+<li><strong>Who would be interested in the results, and why</strong> Structural biologists and computational biologists working on protein complex modeling would be the primary audience. Researchers developing AI-driven tools for biomolecular structure prediction, particularly those using LLM-based agents, would also find the approach relevant. The interpretability aspect may appeal to those seeking to understand and trust AI predictions in biological contexts.</li>
+<li><strong>Major strengths</strong> The problem addressed is timely and important, as stoichiometry is a known bottleneck in protein complex structure prediction. The use of an open-weight LLM backbone (Qwen3.6-27B) is commendable for reproducibility and accessibility. The reported performance improvements over existing methods are substantial, and the emphasis on interpretable reasoning traces addresses a growing demand for explainable AI in biology.</li>
+<li><strong>Major Concerns</strong> The following concerns are identified from the abstract.</li>
+<li><strong>Minor Comments</strong> The following comments are identified from the abstract.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The concept of using an LLM-powered agent for stoichiometry prediction appears novel, though the abstract does not clarify how it differs fundamentally from existing LLM-based approaches. Scientific importance: The problem is significant, and the reported gains are potentially impactful, but the evidence base is too thin to confirm. Interdisciplinary readership: The work bridges AI and structural biology, which could attract a broad audience, but the abstract assumes familiarity with both fields. Technical soundness: Cannot be assessed from the abstract alone; key methodological details and statistical rigor are missing. Readability for nonspecialists: The abstract is reasonably clear but uses field-specific terms (e.g., CASP17, AlphaFold3) without sufficient context for a general scientific audience.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "On 56 CASP17 protein complex targets, it achieves top-1 accuracy of 75.0%, which represents a 23.2 percentage-point improvement over PreStoi with AlphaFold3 ranking (51.8%) and matches the top-1 accuracy of StoPred."</li>
+<li><strong>Evidence pointer</strong> Abstract, performance comparison section; location not provided</li>
+<li><strong>Concern</strong> The abstract reports performance metrics without any indication of statistical significance, variance, or confidence intervals. The comparison to PreStoi and StoPred lacks details on whether the same targets, same evaluation protocol, and same computational resources were used. The 23.2 percentage-point improvement could be driven by a few favorable cases or by differences in baseline configuration.</li>
+<li><strong>Why it matters</strong> Without statistical rigor, the reported improvements cannot be distinguished from random variation or methodological artifacts. This is critical for establishing that StoiAgent genuinely outperforms existing methods.</li>
+<li>
+<p><strong>Resolution test</strong> Provide per-target results, statistical tests (e.g., paired bootstrap or McNemar's test), and a detailed description of baseline configurations to confirm the improvement is robust and not due to evaluation differences.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "StoiAgent has a higher top-3 and top-5 accuracy than StoPred (85.7% versus 80.4% and 87.5% versus 85.7%, respectively)."</li>
+<li><strong>Evidence pointer</strong> Abstract, performance comparison section; location not provided</li>
+<li><strong>Concern</strong> The top-3 and top-5 accuracy differences are reported as absolute percentages, but the abstract does not indicate whether these differences are statistically significant. The margins are relatively small (5.3 and 1.8 percentage points), and without error bars or significance testing, these differences may not be meaningful.</li>
+<li><strong>Why it matters</strong> Overstating small performance gaps could mislead readers about the practical advantage of StoiAgent over StoPred, particularly for top-5 accuracy where the difference is minimal.</li>
+<li>
+<p><strong>Resolution test</strong> Provide statistical significance tests for top-3 and top-5 comparisons, and report confidence intervals or per-target breakdowns to demonstrate the reliability of these differences.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> "An open-weight LLM model, Qwen3.6-27B, is used by StoiAgent as the LLM backbone to combine sequences, structural templates, AlphaFold3 structure predictions, and literature evidence, and perform stoichiometry candidate generation and ranking."</li>
+<li><strong>Evidence pointer</strong> Abstract, methods description; location not provided</li>
+<li><strong>Concern</strong> The abstract does not describe how the LLM agent retrieves and integrates the various evidence types, how the candidate generation and ranking are implemented, or how the reasoning traces are produced. Without these details, the method cannot be reproduced or independently validated.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for scientific claims. The lack of methodological detail prevents other researchers from implementing or testing StoiAgent, undermining the contribution's utility.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed methods section, including prompt design, evidence retrieval mechanisms, candidate generation strategy, ranking algorithm, and the exact role of AlphaFold3 predictions.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Interpretability</li>
+<li><strong>Claim pointer</strong> "Case studies further illustrate how StoiAgent evaluates competing assembly hypotheses by integrating complementary evidence, with recorded reasoning traces documenting its decision-making process."</li>
+<li><strong>Evidence pointer</strong> Abstract, case studies section; location not provided</li>
+<li><strong>Concern</strong> The claim of interpretability is central to the paper's value proposition, but the abstract provides no examples of reasoning traces or any analysis of their quality, correctness, or utility. It is unclear whether the reasoning traces are genuinely informative or merely post-hoc rationalizations.</li>
+<li><strong>Why it matters</strong> If the interpretability claim is not substantiated, the paper's distinct advantage over black-box methods is weakened. Readers need to see concrete evidence that the reasoning traces are accurate and useful for guiding downstream modeling.</li>
+<li><strong>Resolution test</strong> Include at least one detailed case study with the full reasoning trace, an analysis of how the evidence was weighted, and a comparison of the final prediction against experimental or structural validation.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract, performance comparison</li>
+<li><strong>Evidence pointer</strong> Abstract, performance comparison section; location not provided</li>
+<li><strong>Issue</strong> The abstract states that StoiAgent "matches the top-1 accuracy of StoPred" but does not specify the exact StoPred top-1 accuracy value. This makes the comparison incomplete.</li>
+<li>
+<p><strong>Required correction</strong> Provide the exact top-1 accuracy for StoPred to allow readers to assess the claim directly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scope</li>
+<li><strong>Affected element</strong> Abstract, benchmark description</li>
+<li><strong>Evidence pointer</strong> Abstract, performance comparison section; location not provided</li>
+<li><strong>Issue</strong> The abstract mentions "56 CASP17 protein complex targets" but does not describe the diversity of these targets (e.g., size, complexity, number of subunits). This limits the generalizability assessment.</li>
+<li>
+<p><strong>Required correction</strong> Briefly describe the target set characteristics or refer to a supplementary table that lists them.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Abstract, comparison with frontier LLMs</li>
+<li><strong>Evidence pointer</strong> Abstract, performance comparison section; location not provided</li>
+<li><strong>Issue</strong> The claim that StoiAgent "outperforms general-purpose frontier LLMs, including ChatGPT and Gemini" lacks specific metrics or a description of how these LLMs were prompted or evaluated.</li>
+<li>
+<p><strong>Required correction</strong> Provide the comparison metrics and a brief description of the evaluation protocol for ChatGPT and Gemini.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability</li>
+<li><strong>Affected element</strong> Abstract, terminology</li>
+<li><strong>Evidence pointer</strong> Abstract, overall text; location not provided</li>
+<li><strong>Issue</strong> Terms like "agentic AI" and "chain of thoughts" are used without definition, which may confuse nonspecialist readers.</li>
+<li><strong>Required correction</strong> Add brief definitions or contextual explanations for these terms in the abstract.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of a 23.2 percentage-point improvement over PreStoi with AlphaFold3 ranking is unsupported without statistical significance testing and baseline configuration details.</li>
+<li>The claim of higher top-3 and top-5 accuracy than StoPred is unsupported without significance testing or confidence intervals.</li>
+<li>The claim of outperforming ChatGPT and Gemini is unsupported without specific metrics or evaluation details.</li>
+<li>The interpretability claim, including reasoning traces, is unverifiable from the abstract alone.</li>
+<li>The generalizability of the method beyond CASP17 targets is not assessable from the provided information.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

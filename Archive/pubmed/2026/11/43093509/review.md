@@ -1,0 +1,98 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, results, methods, conclusions) for the article by Pancino et al., as provided by the requester.
+- **Assessment boundary** Scientific and technical soundness of the proposed method, validity of the experimental comparison, and support for the stated claims, based solely on the provided manuscript text.
+- **Shared manuscript claim summary** The authors propose a hybrid BiLSTM-GNN architecture that learns task-specific embeddings of secondary structure elements (SSEs) from residue-level physicochemical descriptors for protein-protein interface (PPI) prediction. They claim this approach achieves predictive performance competitive with a pretrained ESM2-based pipeline (ESM2-T6-8M) while requiring lower computational effort, and that end-to-end task-specific representation learning is an effective and efficient alternative to pretrained protein language models for this task.
+- **Visible evidence base** Results and Discussion (Section 2), including Tables 1-6 and Figures 1-2; Methods (Section 3), including dataset descriptions, model architecture, and evaluation metrics; a single use case on citrate synthase (PDB 1AJ8).
+- **Missing materials affecting confidence** Dataset construction details (e.g., source of structures, filtering criteria, train/validation/test splits) are referenced but not fully described. Hyperparameter search details (e.g., ranges, number of trials) are incomplete. Statistical significance testing for performance differences is not reported. Code and data availability are not stated. The manuscript text does not include full figure captions or table contents, limiting verification of specific numerical values.
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a relevant problem in structural bioinformatics and presents a reasonable, well-motivated approach. The idea of learning task-specific SSE embeddings with a lightweight encoder as an alternative to heavy pretrained language models is sensible and of practical interest. However, the evidence provided is insufficient to fully establish the central claims. The comparison with ESM2 is limited to a single lightweight variant, lacks statistical rigor, and the reported computational advantage is modest. Several methodological details are missing, and the analysis of failure modes, while thoughtful, is based on a single use case. The work is potentially publishable after major revisions that strengthen the experimental validation and clarify the scope of the claims.
+- **Who would be interested in the results, and why** Researchers in computational biology and bioinformatics, particularly those working on protein-protein interaction prediction, protein structure representation learning, and efficient deep learning methods for biological sequences. The work may also interest developers of lightweight models for resource-constrained or large-scale screening applications.
+- **Major strengths**
+  - The problem is well-motivated and practically relevant.
+  - The graph-of-sequences representation is a sensible and potentially useful abstraction.
+  - The comparison between task-specific and pretrained representations is a timely and important question.
+  - The use case analysis provides some biological insight into model behavior.
+  - The writing is generally clear and the structure is logical.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Experimental rigor / statistical validity
+  - **Claim pointer** The claim that the BiLSTM-GNN achieves "competitive predictive performance" with ESM2 is based on a single comparison without statistical significance testing.
+  - **Evidence pointer** Section 2.2, Table 5
+  - **Concern** The performance comparison between the BiLSTM-GNN and the ESM2-based pipeline is presented as a single run or a single aggregated result. No standard deviation, confidence intervals, or statistical tests (e.g., paired t-test, Wilcoxon) are reported. Given the stochastic nature of neural network training, it is impossible to assess whether the observed differences are meaningful or within the noise of the training process.
+  - **Why it matters** Without statistical validation, the central claim of "competitive performance" is not rigorously supported. The observed differences could be due to random seed variation rather than a systematic effect of the representation learning strategy.
+  - **Resolution test** The authors should perform multiple independent runs (e.g., 5-10 seeds) for both pipelines and report mean and standard deviation for all metrics. A paired statistical test should be applied to determine if the differences are significant. If the differences are not significant, the claim should be softened to "no statistically significant difference was observed."
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability of the comparison
+  - **Claim pointer** The conclusion that task-specific representation learning is an effective alternative to pretrained protein language models is based on a comparison with a single, lightweight ESM2 variant (ESM2-T6-8M).
+  - **Evidence pointer** Section 2.2, Section 3.3.2
+  - **Concern** The comparison is limited to one specific ESM2 model. The authors justify this choice by computational efficiency, but this limits the generalizability of the claim. Larger ESM2 models (e.g., ESM2-150M, ESM2-650M) or other protein language models (e.g., ProtBERT, ProtT5) may yield different results. The claim as stated is too broad for the evidence provided.
+  - **Why it matters** The conclusion that task-specific learning is competitive with pretrained models is only valid for the specific models compared. A reader may incorrectly generalize this to all protein language models.
+  - **Resolution test** The authors should either (a) include at least one additional, larger pretrained model in the comparison, or (b) explicitly limit their claim to lightweight pretrained models and adjust the title, abstract, and conclusions accordingly. If additional models are computationally prohibitive, the claim must be carefully scoped.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological completeness / reproducibility
+  - **Claim pointer** The manuscript describes a new method and compares it to a baseline, but lacks sufficient detail for reproduction.
+  - **Evidence pointer** Section 3 (Methods), particularly Sections 3.2, 3.5, 3.6
+  - **Concern** Several critical methodological details are missing. (1) The dataset construction is described as "revised versions" of those in [11], but the exact revision process, filtering criteria, and the number of proteins/complexes in each split are not specified. (2) The hyperparameter search space is not fully described (e.g., number of layers, hidden dimensions, learning rate range, number of trials). (3) The GNN architecture is referenced as "shared" but its specific layers, message-passing scheme, and readout functions are not detailed. (4) The computational environment (hardware, software versions) is not specified.
+  - **Why it matters** Reproducibility is a cornerstone of scientific publication. Without these details, other researchers cannot replicate the experiments or build upon the method.
+  - **Resolution test** The authors should provide a complete description of the dataset construction, including the number of proteins, complexes, and SSEs in each split. The hyperparameter search space and the final best configuration should be fully specified. The GNN architecture should be described in sufficient detail (or a reference to a public implementation provided). Computational resources should be stated.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Significance of the computational advantage
+  - **Claim pointer** The claim of "lower computational effort" is based on a single comparison showing a 1.4x difference in total time.
+  - **Evidence pointer** Section 2.3, Table 6
+  - **Concern** The reported computational advantage (1.4x) is modest and is presented as a single measurement. It is unclear whether this includes the time for ESM2 feature extraction (which is a one-time cost) versus the BiLSTM training (which is per-training-run). The comparison may not be entirely fair if the ESM2 feature extraction is amortized over multiple downstream tasks, while the BiLSTM cost is incurred for each new task. Additionally, the hardware and software environment for the timing comparison is not specified.
+  - **Why it matters** The computational efficiency claim is a key part of the paper's motivation. If the advantage is small or context-dependent, the practical significance is reduced.
+  - **Resolution test** The authors should clarify the exact components of the timing measurement, specify the hardware/software environment, and discuss the amortization of one-time feature extraction costs. If possible, report memory usage as well as time. If the advantage is not robust, the claim should be moderated.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of terminology
+  - **Affected element** Abstract and Introduction
+  - **Evidence pointer** Abstract, Section 1
+  - **Issue** The term "prediction" is used in the machine learning sense, but the authors themselves note a distinction between "annotation" and "prediction" in the Introduction. This distinction is important and should be reflected more clearly in the abstract and title, or the terminology should be consistently defined early on.
+  - **Required correction** Define the scope of "prediction" in the abstract or at the start of the Introduction, and ensure the term is used consistently throughout.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Presentation of results
+  - **Affected element** Section 2.1, Table 1
+  - **Evidence pointer** Section 2.1, Table 1
+  - **Issue** The text describes results for the Whole, Interface, and Chain datasets but does not provide a clear comparison of the relative difficulty or the key differences in performance across these settings beyond the reported numbers. A brief qualitative summary of why the Chain setting is hardest would help the reader.
+  - **Required correction** Add a sentence or two explicitly comparing the three settings and interpreting the performance drop in terms of the information available to the model.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Use case interpretation
+  - **Affected element** Section 3.8, Figure 2
+  - **Evidence pointer** Section 3.8
+  - **Issue** The use case is described as illustrative, but the interpretation of the results (e.g., why the model misses certain SSEs) is somewhat speculative. The link between the model's behavior and the biological properties of the interface could be strengthened.
+  - **Required correction** Either provide a more quantitative analysis of the use case (e.g., comparison to other predictors) or clearly frame it as a qualitative illustration with appropriate caveats.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Related work
+  - **Affected element** Section 1
+  - **Evidence pointer** Section 1
+  - **Issue** The Introduction mentions recent protein language models but does not cite or discuss specific recent works on PPI prediction using language models or graph-based methods beyond the authors' previous work. A brief survey of the current state of the art would help position the contribution.
+  - **Required correction** Add a few sentences and citations to recent relevant work on PPI prediction, particularly those using protein language models and graph neural networks.
+- **Technical failings that need to be addressed before the case is established**
+  - R1-M1 (lack of statistical testing) and R1-M3 (incomplete methodological details) are the most critical. Without these, the central claims of competitive performance and the utility of the method cannot be fully assessed. R1-M2 (limited comparison) also needs to be addressed by either expanding the comparison or scoping the claim.
+- **Assessment against Nature-style criteria**
+  - **Originality** Moderate. The combination of BiLSTM and GNN for SSE-level representation learning is not entirely novel, but the specific application and the systematic comparison with a pretrained language model are of interest. The idea of task-specific learning as a lightweight alternative is timely.
+  - **Scientific importance** Moderate. PPI prediction is an important problem, and efficient methods are valuable. However, the reported performance is not state-of-the-art, and the practical impact of the computational savings is modest. The work is more incremental than transformative.
+  - **Interdisciplinary readership** Limited. The work is primarily of interest to computational biologists and bioinformaticians. The methods and evaluation are technical and may not appeal to a broader biological or clinical audience.
+  - **Technical soundness** Currently insufficient. The lack of statistical validation and incomplete methodological details prevent a full assessment of the technical soundness. The experimental design is reasonable but needs to be strengthened.
+  - **Readability for nonspecialists** Acceptable. The paper is generally well-written and the concepts are explained clearly. However, the distinction between annotation and prediction, and the technical details of the graph representation, may be challenging for a general reader. The abstract is accessible.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript addresses a relevant problem and presents a reasonable approach, but the central claims are not rigorously supported due to the lack of statistical testing, the limited scope of the comparison, and incomplete methodological details. Major revisions are required to address these issues. I would be supportive if the technical concerns are resolved and the claims are appropriately scoped.
+
+## Risk / unsupported claims
+- The claim that the BiLSTM-GNN achieves "competitive predictive performance" with ESM2 is not statistically supported (single run, no variance or significance testing).
+- The claim of "lower computational effort" is based on a single, modest (1.4x) measurement without specification of the hardware/software environment or amortization of one-time costs.
+- The general conclusion that task-specific representation learning is an effective alternative to pretrained protein language models is not supported by the evidence, as only one lightweight ESM2 variant was tested.
+- The use case analysis, while illustrative, is based on a single protein and should not be over-interpreted.
+- The statement that "the model captures the core of the interface" is based on a single example and is not a generalizable claim.

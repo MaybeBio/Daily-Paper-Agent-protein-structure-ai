@@ -1,0 +1,95 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, results, discussion, methods, conclusions)
+- **Assessment boundary** Scientific validity, methodological soundness, claims versus evidence, and suitability for a general biomedical audience
+- **Shared manuscript claim summary** The authors present prot2motif, a generative LSTM encoder–decoder with additive attention, that predicts transcription factor DNA-binding motif position probability matrices directly from amino acid sequences, and simultaneously classifies proteins as TFs or non-TFs. They report performance exceeding uniform baselines, robustness to sequence shuffling, dependence on correct protein–motif pairings, and utility in human proteome screening.
+- **Visible evidence base** Tables 1–7, Figures 1–6, equations 1–17, and descriptive results in Sections 2.1–2.5 and 4.1–4.11
+- **Missing materials affecting confidence** No code repository, no trained model weights, no hyperparameter search details beyond final values, no confidence intervals or variance estimates for reported metrics, no comparison to existing sequence-based motif predictors, no external validation dataset, and no statistical test details for the classification results beyond the F1 score.
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a genuinely underexplored problem: predicting TF DNA-binding motifs directly from amino acid sequences, rather than from DNA sequences or structures. The architecture is reasonable, and the negative controls are well conceived. However, the evidence as presented does not fully establish the central claims. The most significant weaknesses are the absence of comparisons to existing computational predictors, the lack of variance estimates for all reported metrics, and the unclear biological significance of the proteome screening results. The paper is readable and the methods are described in sufficient detail to be reproducible in principle, but the current evidence base is insufficient to support the strong conclusions drawn.
+- **Who would be interested in the results, and why** Computational biologists working on TF–DNA interaction prediction, regulatory genomics researchers interested in sequence-based functional annotation of proteins, and developers of deep learning methods for biological sequence-to-matrix prediction. The approach could also interest experimentalists seeking hypotheses about uncharacterized TFs.
+- **Major strengths** The problem is well motivated and underexplored. The negative controls (sequence shuffling and pair permutation) are appropriate and informative. The inclusion of a "no motif" channel for non-TFs is a thoughtful design choice. The latent space analysis adds a useful interpretability dimension. The writing is clear and the methods are described in adequate detail for reproduction.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Comparative benchmarking
+  - **Claim pointer** The authors claim prot2motif "substantially outperforms" baselines and provides reliable motif generation, but no comparison is made to any existing computational method for predicting TF binding motifs from sequence or structure.
+  - **Evidence pointer** Section 2.1, Table 1
+  - **Concern** The only comparators are two trivial baselines (uniform distribution and background nucleotide frequencies). There are existing methods that predict TF specificity from sequence or structural features, and the absence of any such comparison leaves the practical utility of prot2motif unestablished. The claim of "reliable" motif generation is therefore not supported by the evidence presented.
+  - **Why it matters** Without benchmarking against state-of-the-art methods, a reader cannot assess whether prot2motif offers any advantage over existing tools. The claim of "reliable" prediction is relative to trivial baselines only.
+  - **Resolution test** Add comparisons to at least one or two existing sequence-based or structure-based TF motif predictors on a common benchmark dataset, and report the same metrics for all methods.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical rigor
+  - **Claim pointer** All reported metrics (SWscore, KLdiv_sym, Motif Similarity, Normalized SW, F1, ROC AUC) are presented as single point estimates with no variance, confidence intervals, or significance tests, except for one pairwise Wilcoxon test in the ablation analysis.
+  - **Evidence pointer** Tables 1–5, Section 2.1–2.4
+  - **Concern** No standard deviations, confidence intervals, or repeated runs with different seeds are reported. The single seed (42) used for training means that the reader cannot assess the stability of the results. The one reported p-value is for a single comparison and does not address the overall uncertainty in the results.
+  - **Why it matters** Deep learning models are sensitive to initialization and data sampling. Without variance estimates, the reported differences between models and controls cannot be distinguished from noise.
+  - **Resolution test** Report metrics across multiple training runs with different seeds (e.g., 5–10 runs) and provide means with standard deviations or confidence intervals. Apply appropriate statistical tests for all key comparisons.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** External validation
+  - **Claim pointer** The authors claim the model "provides reliable TF detection and motif generation for TFs" and that proteome screening "highlights its potential," but no external validation is performed.
+  - **Evidence point** Section 2.5, Section 3
+  - **Concern** The model is trained and evaluated on the same source of TF–motif pairs (HOCOMOCO v13). The proteome screening produces predictions for 5156 potential TFs and 634 with significant motif hits, but none of these predictions are validated experimentally or against independent databases. The HLA-DRA example is presented as a case study but is explicitly acknowledged as a computational hypothesis.
+  - **Why it matters** The central claim of generalizability to uncharacterized TFs cannot be assessed without some form of external validation, whether against held-out experimental data, independent databases, or literature evidence.
+  - **Resolution test** Validate a subset of novel predictions against independent experimental data or databases, or at minimum perform a literature-based assessment of a sample of predicted TF–motif pairs.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Metric interpretation
+  - **Claim pointer** The authors state that Motif Similarity and Normalized SW are "less sensitive" to model degradation and that "the true capacity of the model... is reliably assessed only through the SWscore and KLdiv_sym metrics."
+  - **Evidence pointer** Section 2.2, Tables 2–3
+  - **Concern** The authors acknowledge that two of their four motif quality metrics fail to distinguish the model from negative controls, yet they do not discuss whether this indicates a fundamental limitation of the model or of the metrics. The dismissal of these metrics as "less sensitive" is not fully justified, and the possibility that the model is not actually learning motif structure beyond trivial features is not adequately addressed.
+  - **Why it matters** If two metrics cannot distinguish the model from a shuffled-sequence control, this raises questions about what the model is actually learning. The authors' interpretation may be correct, but the alternative explanation (that the model is not learning meaningful motif structure) is not ruled out.
+  - **Resolution test** Provide a more detailed analysis of why Motif Similarity and Normalized SW fail to discriminate, including examination of specific predictions from the model versus controls, and discuss the implications for what the model has learned.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Section 2.1, Table 1
+  - **Evidence pointer** Table 1
+  - **Issue** The table reports metrics for "full test set" and "TF subset" but the reader is not told how many samples are in each, nor how the negative examples are distributed across splits.
+  - **Required correction** Add sample sizes to Table 1 and specify the number of TFs and non-TFs in each split.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Section 4.5
+  - **Evidence pointer** Section 4.5, Table 7
+  - **Issue** The hyperparameters are listed, but no information is given about the total training time, the number of epochs actually run, or the computational cost of inference.
+  - **Required correction** Add training time and epoch counts, and state the inference time per protein.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Presentation
+  - **Affected element** Figure 1
+  - **Evidence pointer** Figure 1
+  - **Issue** The PCA visualization is described but the figure itself is not visible in the manuscript text provided. The reader cannot assess the claimed separation.
+  - **Required correction** Ensure the figure is included and referenced clearly, and add a brief description of what is visible in the plot.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Section 4.10
+  - **Evidence pointer** Section 4.10
+  - **Issue** The proteome screening uses 192,559 sequences including TrEMBL entries, but the filtering criteria beyond length are not described. It is unclear how many sequences were excluded for being fragments, isoforms, or containing non-standard residues.
+  - **Required correction** Describe the filtering steps applied to the initial proteome set.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Section 2.4
+  - **Evidence pointer** Section 2.4, Table 5
+  - **Issue** The silhouette coefficient is reported for three layers but no confidence intervals or significance tests are provided, and the reader cannot tell whether the increase from 0.1242 to 0.6253 is meaningful.
+  - **Required correction** Report variance across bootstrap samples or multiple runs, and state whether the differences are statistically significant.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (no comparison to existing methods), R1-M2 (no variance estimates), R1-M3 (no external validation). These are the primary blockers. R1-M4 is important but not necessarily blocking if the other concerns are addressed.
+- **Assessment against Nature-style criteria** Originality: The problem formulation is original and addresses a genuine gap. Scientific importance: Potentially high, as direct sequence-to-motif prediction could accelerate TF characterization, but the current evidence does not yet demonstrate practical utility. Interdisciplinary readership: The topic is relevant to computational biology, genomics, and molecular biology, but the presentation is somewhat narrow and would benefit from clearer framing for a broader audience. Technical soundness: The architecture is reasonable and the controls are well designed, but the lack of benchmarking and variance estimates undermines confidence. Readability for nonspecialists: The manuscript is clearly written and the concepts are explained adequately, though the metric definitions could be more accessible.
+- **Recommendation posture** Currently not established from the provided evidence. The core idea is promising and the experimental design is thoughtful, but the absence of comparative benchmarking, variance estimates, and external validation prevents the claims from being supported. I would be supportive if these concerns are addressed.
+
+## Risk / unsupported claims
+- The claim that prot2motif "substantially outperforms" baselines is unsupported because the baselines are trivial and no existing methods are compared.
+- The claim of "reliable TF detection and motif generation" is unsupported without external validation or variance estimates.
+- The claim that the model "relies on the linear order of amino acid residues rather than composition alone" is only partially supported: the shuffling control shows a performance drop, but the residual ROC AUC above chance indicates composition still contributes, and the interpretation of this residual is not fully explored.
+- The claim that the latent space "reliably separates" TFs and non-TFs is based on a single F1 score and silhouette coefficient without variance or comparison to simpler baselines.
+- The proteome screening results (5156 potential TFs, 634 with significant hits) are presented without any validation or comparison to known TF databases, so their significance is unassessable.
+- The HLA-DRA/Q8N718 example is appropriately framed as a hypothesis, but its inclusion in the results section without experimental validation is potentially misleading.

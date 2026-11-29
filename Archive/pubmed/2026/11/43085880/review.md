@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report that non-covalent complexation of soy protein isolate fibrils (SPF) with carboxymethyl cellulose (CMC) at varying mass ratios modulates the spatial conformation and functional properties of the fibrils. They identify electrostatic attraction and hydrogen bonding as the primary driving forces, supported by molecular docking. At a SPF/CMC mass ratio of 10:6, the system reaches an electrostatic saturation point, yielding optimal dispersibility, minimal surface hydrophobicity, and a dense fibrillar network, which is associated with enhanced thermal stability (Tp = 162.16 °C). The authors propose a general strategy for designing protein fibril-polysaccharide composites.
+- **Visible evidence base** Abstract text only; no experimental methods, numerical data beyond Tp, statistical analyses, or visual data are provided
+- **Missing materials affecting confidence** Full methods, all figures and tables, molecular docking details, characterization data (particle size, zeta potential, turbidity, surface hydrophobicity, thermal analysis), statistical treatment, and any control experiments
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and potentially interesting study on polysaccharide-mediated regulation of plant protein fibril conformation. The central hypothesis is clear, and the reported outcomes are internally consistent. However, the abstract alone provides insufficient evidence to evaluate the robustness of the claims. Key quantitative data are mentioned but not shown, the molecular docking results are described only qualitatively, and the mechanistic interpretation is not supported by direct experimental evidence in the provided material. The work may be of interest to the food science and biopolymer communities, but the case is not established from the abstract alone.
+- **Who would be interested in the results, and why** Researchers in food colloid science, plant protein processing, and biopolymer composite design would be interested. The study addresses a practical challenge in improving the thermal stability of plant protein fibrils, which is relevant for high-protein food formulations and encapsulation applications. The proposed mechanism of polysaccharide-mediated conformational regulation could inform broader efforts in protein-polysaccharide co-assembly.
+- **Major strengths** The study addresses a relevant and timely topic in sustainable food ingredient design. The use of a mass ratio series to probe a critical electrostatic saturation point is a logical experimental approach. The combination of experimental characterization with molecular docking to propose a molecular-level mechanism is commendable. The reported thermal stability enhancement is a practically meaningful outcome.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The claim that the SPF/CMC complex at a 10:6 ratio exhibits optimal dispersibility, minimal surface hydrophobicity, and the densest fibrillar network structure
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract states these outcomes but provides no numerical data, representative images, or statistical comparisons. It is unclear how "optimal," "minimal," and "densest" were defined and quantified, and whether these differences were statistically significant across the mass ratio series.
+  - **Why it matters** Without quantitative evidence and appropriate statistical analysis, the reader cannot assess whether the reported optimal ratio is a robust finding or an artifact of a single measurement. This claim is central to the study's conclusion that a specific ratio confers enhanced thermal stability.
+  - **Resolution test** Provide the full dataset for particle size, zeta potential, turbidity, surface hydrophobicity, and network density across all tested ratios, with error bars and statistical significance indicators. Show representative microscopy images for the network structure.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Mechanistic support
+  - **Claim pointer** The claim that the composite modification is primarily driven by synergistic electrostatic attraction and hydrogen bonding, and that molecular docking confirmed key residues involved in the hydrogen bond network
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract asserts a mechanistic model but does not present the experimental evidence that distinguishes electrostatic attraction and hydrogen bonding from other possible interactions, such as hydrophobic interactions or steric effects. The molecular docking results are described only as "confirmed," with no mention of the docking scores, the specific residues identified, or how the docking model relates to the experimental conditions.
+  - **Why it matters** The mechanistic interpretation is a core contribution of the study. If the evidence for the proposed interactions is not clearly presented, the mechanistic claim cannot be evaluated or reproduced. The lack of detail on docking methodology and results weakens the molecular-level interpretation.
+  - **Resolution test** Provide experimental evidence such as ionic strength dependence, pH-dependent binding studies, or competitive binding assays that isolate electrostatic and hydrogen bonding contributions. Present the docking results in detail, including the protein structures used, the docking software and scoring function, the identified residues, and the predicted binding energies.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Outcome validation
+  - **Claim pointer** The claim that the optimal configuration conferred significantly enhanced thermal stability, with Tp increasing to 162.16 °C
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract reports a single Tp value without a comparator. It is unclear what the Tp of the unmodified SPF was, what the Tp values were for other mass ratios, and whether the increase is statistically significant. The term "significantly" is used without any statistical context.
+  - **Why it matters** The thermal stability enhancement is the key functional outcome and the basis for the proposed application. Without a baseline and a full comparison across the ratio series, the reader cannot judge the magnitude or significance of the effect.
+  - **Resolution test** Provide the full thermal analysis data, including Tp values for unmodified SPF and all tested SPF/CMC ratios, with standard deviations and statistical tests. Include thermograms or a summary table.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The phrase "At the SPF/CMC mass ratio was 10:6" contains a grammatical error. The sentence should read "At a SPF/CMC mass ratio of 10:6."
+  - **Required correction** Revise the sentence for grammatical accuracy.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract scope
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract mentions "functional properties" in the introduction but only reports thermal stability as a functional outcome. It is unclear whether other functional properties, such as emulsifying or foaming properties, were measured.
+  - **Required correction** Either specify which functional properties were assessed or adjust the abstract wording to match the reported outcomes.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Experimental conditions
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract does not specify the pH, ionic strength, or temperature conditions under which the complexes were formed. These parameters are critical for the electrostatic interactions that the authors claim to be the primary driving force.
+  - **Required correction** Include the key experimental conditions in the abstract or refer to the methods section for these details.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract does not provide sufficient quantitative or mechanistic evidence to support the central claims of optimal ratio, interaction mechanism, and thermal stability enhancement.
+- **Assessment against Nature-style criteria** Originality: The concept of using polysaccharide complexation to tune protein fibril conformation is not entirely new, but the specific focus on a critical electrostatic saturation point and the combination with molecular docking may offer a fresh perspective. Scientific importance: The study addresses a practical problem in food ingredient design, but the significance of the findings cannot be fully assessed without the full dataset. Interdisciplinary readership: The topic is relevant to food science, colloid chemistry, and biopolymer physics, but the abstract is written in a specialized manner that may limit broader appeal. Technical soundness: The experimental approach is reasonable in principle, but the abstract does not provide enough detail to evaluate the technical execution. Readability for nonspecialists: The abstract is accessible to a specialist audience but uses field-specific terminology without sufficient context for a general scientific reader.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a coherent narrative, but the absence of quantitative data, statistical analysis, and mechanistic detail prevents a fair assessment of the claims. The study may be supportable if the full manuscript provides the missing evidence.
+
+## Risk / unsupported claims
+- The claim of a critical electrostatic saturation point at a 10:6 ratio is unsupported without the full dataset across the ratio series.
+- The claim that electrostatic attraction and hydrogen bonding are the primary driving forces is unsupported without experimental evidence that isolates these interactions.
+- The claim that molecular docking confirmed key residues is unverifiable without docking details and results.
+- The claim of significantly enhanced thermal stability is unsupported without a baseline Tp value and statistical comparison.
+- The general strategy proposed for designing protein fibril-polysaccharide composites is an extrapolation that cannot be evaluated from the abstract alone.

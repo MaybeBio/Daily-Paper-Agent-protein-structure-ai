@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors propose EscalNet, a neural network combined with Fourier analysis of biomolecular trajectory data, designed to preserve low-frequency motion components and construct an isotropic representation space for Markov state modeling. Applied to two Chignolin folding trajectories, the method reportedly yields improved clustering, a Markov transition matrix passing a Chapman-Kolmogorov test, and saliency scores identifying structural determinants of the effective-energy landscape.
+- **Visible evidence base** Abstract text only; no quantitative results, methodological details, or validation data are available
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, trajectory details, hyperparameters, baseline comparisons, and code or data availability statements
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting combination of neural network representation learning with Fourier-based frequency filtering for biomolecular dynamics. However, the evidence provided is insufficient to evaluate the technical soundness, novelty relative to existing representation learning methods, or the robustness of the reported results. The core claims regarding clustering improvement, Markov model validity, and saliency-based interpretation are stated without quantitative support. The manuscript may have merit, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational biophysicists and researchers in molecular simulation analysis would be interested if the method demonstrably improves upon existing dimensionality reduction and Markov state model pipelines. Machine learning practitioners working on scientific representation learning might also find the isotropic representation concept appealing, provided the technical contributions are clearly differentiated from prior work.
+- **Major strengths** The conceptual framing of combining frequency-domain filtering with neural network representations is potentially valuable. The explicit goal of constructing an isotropic representation space for Markov modeling is a well-motivated objective. The use of saliency scores to link representations back to physical structural determinants is a sensible interpretability strategy.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The EscalNet representation space "consistently gives better clustering" and produces a Markov transition matrix that passes a Chapman-Kolmogorov test.
+  - **Evidence pointer** Abstract only; no figures or tables provided
+  - **Concern** The abstract reports qualitative outcomes ("better clustering", "passes a test") without any quantitative metrics, error bars, or statistical significance assessments. No comparison baselines are named, and the criteria for "better" are undefined. The Chapman-Kolmogorov test is mentioned but no test statistics, lag times, or acceptance thresholds are given.
+  - **Why it matters** Without quantitative evidence, the core performance claims cannot be verified or reproduced. The absence of baseline comparisons leaves open the possibility that standard methods perform equally well or better.
+  - **Resolution test** Provide clustering metrics (e.g., V-measure, adjusted Rand index) with uncertainties, define the comparison baselines, and report Chapman-Kolmogorov test statistics with clear pass/fail criteria across multiple lag times.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The method combines a neural network with Fourier analysis of trajectory data to preserve low-frequency components and construct an isotropic representation space.
+  - **Evidence pointer** Abstract only; no methods section provided
+  - **Concern** The abstract provides no architectural details, training procedure, loss function formulation, or definition of "effective energy" and "isotropic representation space". The Fourier analysis integration is described only at a conceptual level. The two Chignolin trajectories are not characterized in terms of length, simulation conditions, or preprocessing.
+  - **Why it matters** Reproducibility is a foundational requirement for computational methods. Without these details, other researchers cannot implement or evaluate the method, and reviewers cannot assess whether the approach is technically sound.
+  - **Resolution test** Include a complete methods section with network architecture, loss function, training hyperparameters, Fourier filtering procedure, and trajectory metadata. Provide code or a detailed pseudocode description.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance and novelty
+  - **Claim pointer** The framework "offers a promising framework for biomolecular trajectory analysis" by coupling neural-network representations with physical order parameters.
+  - **Evidence pointer** Abstract only; no related work discussion provided
+  - **Concern** The abstract does not situate EscalNet within the existing literature on representation learning for molecular dynamics, such as VAMPnets, time-lagged autoencoders, or other Markov state model-oriented approaches. The specific novelty of the isotropic representation objective and the Fourier-based filtering is not articulated against these prior methods.
+  - **Why it matters** Without a clear differentiation from established methods, the scientific contribution and importance of the work cannot be assessed. The claim of novelty is unverifiable from the supplied material.
+  - **Resolution test** Add a related work section that explicitly compares EscalNet to existing representation learning methods for molecular dynamics, highlighting specific methodological differences and advantages.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, title
+  - **Issue** The term "Effective Energy" in the title and "effective-energy landscape" in the abstract are not defined. It is unclear whether this refers to a physical potential, a learned quantity, or a conceptual abstraction.
+  - **Required correction** Define "effective energy" explicitly in the abstract or introduction, and clarify its relationship to the neural network's loss function or output.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** Scope of validation
+  - **Evidence pointer** Abstract, application to two Chignolin trajectories
+  - **Issue** The method is validated on only two trajectories of a single small protein. This is a very limited test bed for a general-purpose trajectory analysis framework.
+  - **Required correction** Acknowledge this limitation explicitly and discuss plans for validation on larger systems or more diverse datasets, or provide additional validation results if available.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretability
+  - **Affected element** Saliency analysis
+  - **Evidence pointer** Abstract, saliency scores
+  - **Issue** The abstract states that saliency scores identify structural determinants but does not specify how these scores are computed or validated against known physical features of Chignolin folding.
+  - **Required correction** Briefly describe the saliency computation method and, if possible, mention whether the identified determinants align with known folding mechanisms.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (lack of quantitative evidence), R1-M2 (insufficient methodological detail), R1-M3 (unestablished novelty relative to prior work)
+- **Assessment against Nature-style criteria** Originality: Not assessable from the abstract alone; the combination of Fourier filtering with neural representations is potentially novel but not demonstrated against existing methods. Scientific importance: Potentially relevant to the molecular simulation community, but the limited validation on two trajectories of one system does not establish broad significance. Interdisciplinary readership: The abstract is written in a way that is accessible to computational scientists, but the lack of quantitative results limits its appeal to a broader biophysics audience. Technical soundness: Cannot be evaluated without methodological details and quantitative validation. Readability for nonspecialists: The abstract is reasonably clear conceptually, but terms like "isotropic representation space" and "effective energy" require more precise definition for a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual direction is interesting, and the authors may have a valid contribution, but the abstract alone does not provide sufficient quantitative or methodological support to assess the claims. A full manuscript with detailed methods, baseline comparisons, and robust validation would be required to evaluate the work fairly.
+
+## Risk / unsupported claims
+- The claim that EscalNet "consistently gives better clustering" is unsupported without quantitative metrics or baselines.
+- The claim that the Markov transition matrix "passes a Chapman-Kolmogorov test" is unverifiable without test statistics and criteria.
+- The claim that saliency scores "identify the structural determinants" is unsupported without details on the saliency method or validation against known physics.
+- The general promise of the framework as "promising" is an assertion that cannot be evaluated from the supplied material.
+- The novelty of the approach relative to existing representation learning methods for molecular dynamics is unassessable without a related work discussion.

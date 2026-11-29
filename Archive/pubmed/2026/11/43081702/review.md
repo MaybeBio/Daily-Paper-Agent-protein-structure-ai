@@ -1,0 +1,82 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were available for evaluation
+- **Shared manuscript claim summary** The authors propose that a conserved high-frustration residue, Trp95, in the P-loop of Class D beta-lactamases (OXA enzymes) mediates an allosteric pathway linking loop dynamics to active-site architecture, based on local frustration analysis, molecular dynamics simulations, and pocket characterization across 33 structures and three OXA variants.
+- **Visible evidence base** Abstract text only; no quantitative results, statistical measures, simulation details, or structural validation data are provided
+- **Missing materials affecting confidence** Full methods, simulation parameters, force fields, trajectory lengths, convergence criteria, structural alignments, frustration calculation details, pocket detection algorithms, and all figures/tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting hypothesis regarding allosteric regulation in OXA beta-lactamases, centered on a conserved frustrated residue. However, the evidence base is entirely descriptive at this stage. The claim of a "mechanical allosteric pathway" is not substantiated by any quantitative data in the abstract, and the functional relevance of Trp95 remains speculative without experimental validation. The work may appeal to a specialized computational biology audience, but the current presentation does not establish the case at the level expected for a high-impact journal.
+- **Who would be interested in the results, and why** Computational enzymologists and researchers studying allosteric regulation in beta-lactamases may find the approach of combining frustration analysis with molecular dynamics of interest. Structural biologists working on antibiotic resistance mechanisms could also be interested in the identification of a potential targetable pocket near Trp95. However, the narrow focus on three OXA variants and the absence of experimental follow-up limits the breadth of appeal.
+- **Major strengths** The study addresses a genuine gap in understanding allosteric regulation in OXA enzymes, which is clinically relevant given their role in carbapenem resistance. The combination of three computational methods (frustration analysis, MD, pocket detection) is methodologically integrative. The identification of a conserved position across 33 structures provides a reasonable basis for prioritizing Trp95 as a candidate allosteric element.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "These findings establish that conserved energetic frustration at a single P-loop position encodes a mechanical allosteric pathway linking loop dynamics to active-site architecture"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract claims that the results "establish" a mechanical allosteric pathway, but no quantitative evidence is presented to support this causal claim. The observed correlation between Trp95 mutation and changes in P-loop flexibility or catalytic geometry does not demonstrate a pathway, nor does it establish that frustration at this position "encodes" allosteric communication. The term "mechanical" implies a specific physical mechanism that is not described or evidenced.
+  - **Why it matters** The central conclusion of the paper rests on this claim. Without evidence of a defined communication pathway (e.g., correlated motion analysis, perturbation propagation, or mutational scanning), the conclusion overreaches the data. Overstating correlative computational findings as established mechanisms undermines the scientific credibility of the work.
+  - **Resolution test** Provide quantitative evidence of allosteric coupling, such as dynamic network analysis, mutual information metrics, or perturbation response calculations, demonstrating a statistically significant pathway from Trp95 to the active site. Alternatively, temper the claim to reflect that the data "suggest" a potential pathway, pending further validation.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Experimental validation
+  - **Claim pointer** "mutation disrupts these interactions, increases P-loop flexibility, alters catalytic geometry and weakens protein-ligand interactions"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** All functional consequences of the Trp95 mutation are derived from molecular dynamics simulations. No experimental data (e.g., kinetic assays, binding measurements, or structural characterization of mutants) are presented to validate these computational predictions. The abstract does not report any quantitative metrics (e.g., RMSF values, binding free energies, or geometric parameters) to support the qualitative statements.
+  - **Why it matters** Computational predictions of mutation effects are notoriously sensitive to force field parameters, sampling length, and analysis choices. Without experimental corroboration, the biological relevance of the observed changes remains uncertain. The claim that Trp95 is a "conserved allosteric element" with potential therapeutic relevance requires at least some experimental support to be credible.
+  - **Resolution test** Include experimental validation, such as enzyme kinetics of Trp95 mutants, thermal stability assays, or binding affinity measurements. If experimental data are not available, clearly frame the findings as computational predictions requiring validation and soften the language accordingly.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability
+  - **Claim pointer** "identify conserved allosteric features across the OXA family" and "targetable Trp95-associated pockets in clinically relevant carbapenemases"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states that analysis of 33 structures revealed conserved features, but the molecular dynamics simulations were performed on only three variants (OXA-48, OXA-24/40, OXA-13). The claim of family-wide conservation is based on static structures, while the dynamic and functional claims are based on a small subset. The generalizability of the allosteric mechanism to the broader OXA family is therefore not established.
+  - **Why it matters** The title and abstract imply a family-wide conclusion, but the dynamic evidence covers only three enzymes. If the allosteric mechanism is not conserved across a broader set of variants, the clinical relevance and the "transferable strategy" claim are weakened.
+  - **Resolution test** Expand MD simulations to a larger, phylogenetically diverse set of OXA enzymes, or provide structural and sequence-based arguments demonstrating that the three studied variants are representative of the family. Alternatively, limit the generalizability claims to the studied variants.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** "highly conserved high-frustration state"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "highly conserved high-frustration state" is ambiguous. It is unclear whether the conservation refers to the sequence position, the frustration state, or both. Additionally, the threshold for "highly conserved" is not defined.
+  - **Required correction** Clarify the definition of conservation in this context and specify the criteria used to classify a position as highly conserved in its frustration state.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "mechanical allosteric pathway"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "mechanical" is used without definition. It is unclear whether this refers to a specific physical mechanism (e.g., conformational change propagation) or is used loosely to describe any allosteric effect.
+  - **Required correction** Define what is meant by "mechanical" in this context, or use more standard terminology such as "conformational" or "dynamic" allosteric pathway.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** "Druggability analysis identified targetable Trp95-associated pockets"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not provide any information on the druggability metrics used (e.g., pocket volume, hydrophobicity, or ligandability scores) or the criteria for classifying a pocket as "targetable."
+  - **Required correction** Briefly describe the druggability assessment criteria or refer to specific methods in the full manuscript.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Statistical rigor
+  - **Affected element** "only three positions with a highly conserved high-frustration state"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** No statistical measure is provided to support the claim of conservation across 33 structures. It is unclear how sequence diversity was handled in the alignment and whether the three positions are conserved across all 33 or only a subset.
+  - **Required correction** Report the percentage of structures showing the conserved frustration state and the sequence identity range of the dataset.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (overstated causal claim without quantitative support), R1-M2 (no experimental validation of computational predictions), R1-M3 (limited dynamic sampling relative to family-wide claims)
+- **Assessment against Nature-style criteria** 
+  - Originality: Moderate. The combination of frustration analysis with MD is not entirely novel, but its application to OXA allosteric regulation appears to be a new angle.
+  - Scientific importance: Potentially relevant to antibiotic resistance research, but the clinical significance of targeting an allosteric site in OXA enzymes is not demonstrated.
+  - Interdisciplinary readership: Limited. The work is primarily of interest to computational biophysicists and structural biologists; the abstract does not frame the findings in a way that would attract a broader readership.
+  - Technical soundness: Cannot be fully assessed from the abstract. The methods are not described in sufficient detail to evaluate their rigor.
+  - Readability for nonspecialists: The abstract is reasonably clear but relies on specialized terminology (e.g., "local frustration," "druggability") without sufficient explanation for a general audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting hypothesis but lacks the quantitative and experimental support needed to substantiate the central claims. The authors should either provide additional computational evidence (e.g., pathway analysis, convergence metrics) and experimental validation, or substantially temper the conclusions to match the descriptive nature of the current findings.
+
+## Risk / unsupported claims
+- The claim that Trp95 "encodes a mechanical allosteric pathway" is unsupported by the abstract evidence, which shows only correlative changes upon mutation.
+- The claim that the findings "establish" a conserved allosteric mechanism across the OXA family is unsupported, given that dynamic simulations cover only three variants.
+- The claim that Trp95-associated pockets are "targetable" is not substantiated by any druggability metrics or comparison with known allosteric sites.
+- The functional significance of the observed changes (e.g., "alters catalytic geometry") is stated without quantitative descriptors or statistical significance.

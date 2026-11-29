@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvoSeq: A Eukaryotic Sequence-Function Profiling Platform for AI-Guided Engineering of Genome-Editing Enzymes. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">5</span>
+    <div>
+      <h1>EvoSeq: A Eukaryotic Sequence-Function Profiling Platform for AI-Guided Engineering of Genome-Editing Enzymes.</h1>
+      <div class="meta">Shen, Jiaqi; Sun, Yuhong; Han, Peijin; Zhu, Tong; Gu, Meijiao; Lu, Yuming</div>
+      <div class="meta muted">
+        
+        <span class="journal">Advanced science (Weinheim, Baden-Wurttemberg, Germany)</span>
+        · 2026-11-26
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43098935/">原文</a>
+      </div>
+      <p class="one-liner">该文开发了真核酵母系统中的序列-活性 profiling 平台 EvoSeq，用于基因组编辑酶的定向进化，虽涉及蛋白质工程和 AI 指导设计，但核心是实验平台而非蛋白质结构计算建模，方法上缺乏结构层面的 AI 或物理模拟贡献。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Artificial intelligence is reshaping protein engineering, yet progress remains constrained by the limited availability of scalable, normalized sequence-activity datasets and experimental benchmarks. Reported here is Evolution by Sequencing (EvoSeq), a sequencing-based profiling platform for genome-editing enzymes that links each variant to a reporter sequence change, enabling activity and variant sequence to be quantified together by next-generation sequencing. Representative sequencing-assisted workflows either require separate functional assays or were performed in bacteria. EvoSeq performs sequence-activity profiling in eukaryotic yeast system with reduced background by up to 95-fold compared to bacterial system, positioning EvoSeq as a pooled eukaryotic alternative to workflows that require separate functional assays and to approaches demonstrated primarily in bacteria. Application to adenine base editor evolution identifies variants with 1.4-fold higher on-target activity at a HBG gene target and threefold lower off-target editing at PCSK9 after mRNA-lipid nanoparticle validation in HepG2 cells. An intron-embedded homologous-recombination recording strategy further enables direct evolution of the large Cas12i nuclease CasY7 and supports active learning, increasing the hit rate of model-nominated mutational windows compared with manual selection. EvoSeq therefore provides an experimental benchmarking method for AI-guided protein-design algorithms and AI-compatible sequence-activity profiling platform for engineering genome editors in eukaryotic cells.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">人工智能正在重塑蛋白质工程，但进展仍受限于可扩展、标准化的序列-活性数据集和实验基准的稀缺。本文报道了“通过测序进行进化 (Evolution by Sequencing, EvoSeq)”，这是一种基于测序的基因组编辑酶分析平台，将每个变体与报告基因序列变化相关联，从而能够通过下一代测序同时量化活性和变体序列。代表性的测序辅助工作流要么需要单独的功能测定，要么在细菌中进行。EvoSeq在真核酵母系统中进行序列-活性分析，与细菌系统相比，背景信号降低高达95倍，使EvoSeq成为需要单独功能测定的工作流及主要在细菌中展示的方法的汇集真核替代方案。应用于腺嘌呤碱基编辑器进化，在HBG基因靶点识别出靶上活性提高1.4倍的变体，并在HepG2细胞中经mRNA-脂质纳米颗粒验证后，在PCSK9位点脱靶编辑降低三倍。一种内含子嵌入的同源重组记录策略进一步实现了大型Cas12i核酸酶CasY7的直接进化，并支持主动学习，与手动选择相比，提高了模型提名的突变窗口的命中率。因此，EvoSeq为AI引导的蛋白质设计算法提供了实验基准方法，并为在真核细胞中工程化基因组编辑器提供了AI兼容的序列-活性分析平台。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: EvoSeq: A Eukaryotic Sequence-Function Profiling Platform for AI-Guided Engineering of Genome-Editing Enzymes</li>
+<li><strong>作者与单位</strong>: Shen, Jiaqi; Sun, Yuhong; Han, Peijin; Zhu, Jiaqi; Lu, Yuming（通讯作者 Lu Yuming，单位未在摘要中提供）</li>
+<li><strong>期刊/预印本平台</strong>: Advanced Science (Weinheim, Baden-Wurttemberg, Germany)</li>
+<li><strong>年份</strong>: 2026-11-26（在线发表日期）</li>
+<li><strong>论文类型</strong>: 研究论文（Research Article）</li>
+<li><strong>领域</strong>: 蛋白质工程 × AI 引导的定向进化；基因组编辑酶（碱基编辑器、Cas 核酸酶）的序列-功能图谱</li>
+<li><strong>关键词</strong>: EvoSeq; sequence-activity profiling; AI-guided protein engineering; base editor; Cas12i; active learning; yeast; directed evolution</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1002/advs.78685</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 补充材料（Data S1–S6）</li>
+<li><strong>阅读日期</strong>: 2026-11-26</li>
+<li><strong>在课题方向中的位置</strong>: 本文属于「蛋白质结构相关计算研究 × AI/深度学习」中的<strong>序列-功能数据生成与 AI 引导定向进化</strong>分支。其核心贡献是提供一个可扩展的真核（酵母）序列-活性 profiling 平台，将蛋白活性直接编码为 DNA 序列变化，从而为 AI 模型（如 ESM-2）提供大规模、标准化的训练与基准测试数据。与 AlphaFold 等结构预测方法不同，本文聚焦于<strong>功能活性</strong>而非结构，但其数据生成思路可迁移至结构-功能联合建模。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 EvoSeq 平台，通过将基因组编辑酶的活性转化为可测序的 DNA 报告序列变化，在酵母真核系统中实现大规模序列-功能 profiling，并证明其可用于 AI 引导的碱基编辑器进化（HBG 靶点活性提升 1.4 倍、PCSK9 脱靶降低 3 倍）及 Cas12i 核酸酶的直接进化，同时为 pLM（ESM-2）提供可微调的训练数据以提升文库设计效率。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 如何在大规模、可扩展、标准化的条件下，生成高质量的序列-活性数据集，以支持 AI 引导的基因组编辑酶工程？</li>
+<li><strong>为什么重要</strong>: AI 引导的蛋白质工程（如 pLM 引导的定向进化）高度依赖高质量湿实验数据，但现有数据生成方法受限于：(1) 富集法只能读取活性变体，丢失弱活性/无活性信息；(2) 需要独立功能实验，通量低；(3) 主要在细菌中进行，与真核治疗环境差异大。</li>
+<li><strong>现有方法不足</strong>: </li>
+<li>富集/生存选择法（PACE、ccdB）无法定量每个变体的活性，且目标序列受电路约束。</li>
+<li>evSeq/LevSeq 需要独立功能实验，通量受限于实验规模。</li>
+<li>细菌系统存在高背景表达（启动子泄漏），压缩了活性动态范围。</li>
+<li><strong>精确研究问题</strong>: Can a sequencing-based profiling platform in eukaryotic yeast cells generate unbiased, quantitative sequence-activity datasets that enable AI-guided evolution of genome-editing enzymes with improved on-target activity and reduced off-target activity?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」的领域通用框架，结合本文引用与领域常识）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 富集/选择法</td>
+<td>PACE ( phage-assisted continuous evolution), ccdB 负选</td>
+<td>连续进化、高通量</td>
+<td>仅富集活性变体，无定量活性；目标序列受电路约束；主要在细菌</td>
+</tr>
+<tr>
+<td>2. 表面展示 + FACS</td>
+<td>酵母表面展示、核糖体展示</td>
+<td>可定量结合/活性</td>
+<td>需要荧光底物或抗体，不适用于所有酶类；通量中等</td>
+</tr>
+<tr>
+<td>3. 测序辅助法</td>
+<td>evSeq, LevSeq</td>
+<td>序列-活性关联、成本低</td>
+<td>需要独立功能实验（如荧光报告），通量受限于实验规模</td>
+</tr>
+<tr>
+<td>4. 序列-功能直接耦联</td>
+<td>Sequence Display (同期工作), <strong>EvoSeq (本文)</strong></td>
+<td>活性直接编码为 DNA 变化，单次测序同时读取序列与活性；真核系统</td>
+<td>仅适用于能产生可测序 DNA 变化的酶类（碱基编辑器、核酸酶等）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>: EvoSeq 是首个在真核（酵母）系统中实现序列-活性直接耦联的 profiling 平台，同时解决了细菌系统背景高、真核环境缺失、通量受限三大问题，并首次将 pLM 引导的主动学习与 Cas 核酸酶进化结合。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据规模不足</td>
+<td>AI 模型训练需要大量序列-活性对，现有方法仅能提供 10³–10⁴ 量级</td>
+<td>富集法丢失弱活性信息；独立功能实验通量受限</td>
+<td>Introduction: "current data-generation methods are constrained by three systematic limitations"</td>
+</tr>
+<tr>
+<td>活性定量困难</td>
+<td>富集法只能排序，无法给出每个变体的绝对活性值</td>
+<td>生存/富集选择只保留通过阈值的变体</td>
+<td>Introduction: "per-variant activity is read only through abundance and is difficult to normalize"</td>
+</tr>
+<tr>
+<td>细菌背景高</td>
+<td>非诱导条件下仍有 14% 编辑活性（A5 位点）</td>
+<td>启动子泄漏（pBAD 在无阿拉伯糖时仍有基础表达）</td>
+<td>Results 图 1G: "non-inducing condition showed 14% editing efficiency at the A5 site"</td>
+</tr>
+<tr>
+<td>真核环境缺失</td>
+<td>细菌中筛选的变体在哺乳动物细胞中表现可能不同</td>
+<td>蛋白折叠、翻译后修饰、辅因子环境差异</td>
+<td>Discussion: "directed evolution in eukaryotic systems more closely mimics the mammalian context"</td>
+</tr>
+<tr>
+<td>大蛋白进化困难</td>
+<td>Cas 核酸酶（&gt;1000 aa）难以用传统方法进化</td>
+<td>基因太大，难以用噬菌体包装或表面展示</td>
+<td>Results 图 5: 使用内含子嵌入报告策略解决长读长问题</td>
+</tr>
+<tr>
+<td>脱靶活性难以优化</td>
+<td>高活性变体常伴随脱靶活性升高</td>
+<td>活性与特异性之间的权衡</td>
+<td>Results 图 4: 双靶点布局同时筛选 on-target 和 off-target</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>EvoSeq 是一个质粒-based 平台：每个变体的编码序列（CDS）与一个报告序列（含靶位点）以顺式（cis）方式构建在同一质粒上。变体表达后，其编辑活性在报告序列上产生可测序的 DNA 变化（如 A→G 碱基替换或 SSA 修复连接）。通过 NGS 同时读取 CDS 和报告序列，即可将每个变体的序列与其活性一一对应。</p>
+<h3>2) 核心洞察</h3>
+<p><strong>将蛋白活性转化为 DNA 序列变化，使活性与基因型在同一分子上物理耦联</strong>，从而绕过了传统方法中「活性测定」与「序列读取」分离的瓶颈。这一设计的关键优势：
+- 活性信息以 DNA 形式存在，可随质粒一起扩增、测序，无需额外功能实验。
+- 单次 NGS 运行即可获得数万个变体的定量活性数据。
+- 真核酵母系统提供更接近哺乳动物的蛋白表达环境，且 GAL1/10 启动子泄漏极低（&lt;1.5% vs 细菌 14%）。</p>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>「活性编码为可测序信号」是通用范式</strong>：任何能产生 DNA 序列变化的酶（碱基编辑器、引物编辑器、重组酶、整合酶）都可适配 EvoSeq，只需设计合适的报告序列。</li>
+<li><strong>真核系统并非只是「更好的细菌」</strong>：酵母的 GAL 启动子系统提供了数量级更低的背景，这不仅是工程优化，而是从根本上改变了数据质量——低背景使弱活性变体也能被准确定量，这对 AI 模型训练至关重要。</li>
+<li><strong>主动学习与湿实验的闭环</strong>：本文展示了 pLM 引导的文库设计 + EvoSeq 定量反馈 + 模型微调的迭代流程，这可能是 AI 蛋白质工程的通用工作流。</li>
+</ul>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>: 
+- 目标蛋白（如 TadA8e 脱氨酶或 Cas12i 核酸酶 CasY7）的编码序列
+- 靶位点报告序列（含编辑目标位点）
+- 突变文库（通过简并密码子或定点突变构建）</p>
+<p><strong>输出</strong>:
+- 每个变体的定量活性值（编辑效率 %）
+- 序列-活性数据集（用于 AI 模型训练）
+- 进化后的高活性/高特异性变体</p>
+<p><strong>模块</strong>:
+1. <strong>质粒构建模块</strong>: 将 CDS 与报告序列顺式组装，使用 Golden Gate 克隆（BsaI 位点）
+2. <strong>文库生成模块</strong>: 简并密码子（NNK 或 ESM-2 引导的定制简并密码子）引入突变
+3. <strong>细胞转化与诱导模块</strong>: 细菌（DH5α/BL21）或酵母（EBY100）转化，阿拉伯糖或半乳糖诱导表达
+4. <strong>NGS 测序模块</strong>: 两轮 PCR 扩增（第一轮位点特异性，第二轮加接头），DNBSEQ-T7 双端 150 bp 测序
+5. <strong>数据处理模块</strong>: 质量过滤（Q20）、变异识别、编辑状态判定、活性计算（编辑 reads / 总 reads）
+6. <strong>AI 引导模块</strong>: ESM-2 零样本打分 → 主动学习微调 → 文库设计</p>
+<p><strong>文字流程</strong>:
+1. 设计目标蛋白的突变文库（ESM-2 打分或随机）
+2. 将文库克隆到 EvoSeq 质粒（CDS + 报告序列顺式）
+3. 转化酵母/细菌，诱导表达
+4. 提取质粒，两轮 PCR 扩增目标区域
+5. NGS 测序，按 CDS 序列分组，计算每个变体的编辑效率
+6. 将序列-活性数据用于模型训练或变体筛选
+7. 对候选变体进行 mRNA-LNP 包装，在哺乳动物细胞中验证</p>
+<p><strong>假设</strong>:
+- 报告序列的编辑效率能反映蛋白在目标基因组位点的活性
+- 质粒上的编辑事件与染色体上的编辑事件具有相关性
+- 酵母中的相对活性排序能预测哺乳动物细胞中的表现</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>顺式报告质粒</td>
+<td>将 CDS 与报告序列物理耦联</td>
+<td>使活性与基因型在同一分子上可测</td>
+<td>输入：CDS + 报告序列；输出：编辑后的质粒</td>
+<td>Results 图 1B</td>
+<td>无法将活性与序列关联（核心设计，移除则平台失效）</td>
+</tr>
+<tr>
+<td>酵母 GAL1/10 表达系统</td>
+<td>严格调控的蛋白表达</td>
+<td>降低背景编辑，提高弱活性变体的可检测性</td>
+<td>输入：半乳糖诱导；输出：受控表达</td>
+<td>Results 图 3C: 非诱导条件 &lt;1.5% vs 细菌 14%</td>
+<td>背景升高，弱活性变体被淹没，数据动态范围压缩</td>
+</tr>
+<tr>
+<td>双靶点布局</td>
+<td>同时测量 on-target 和 off-target 活性</td>
+<td>筛选高特异性变体</td>
+<td>输入：两个报告序列；输出：双活性值</td>
+<td>Results 图 4A-B</td>
+<td>无法同时优化活性和特异性</td>
+</tr>
+<tr>
+<td>内含子嵌入报告</td>
+<td>将报告序列置于内含子中</td>
+<td>避免破坏 Cas 蛋白编码序列，缩短扩增子</td>
+<td>输入：含内含子的 Cas 基因；输出：剪接后的成熟 mRNA</td>
+<td>Results 图 5A</td>
+<td>大基因（&gt;4 kb）无法用短扩增子测序，NGS 质量下降</td>
+</tr>
+<tr>
+<td>ESM-2 引导文库设计</td>
+<td>用 pLM 预测有益突变</td>
+<td>提高文库中活性变体比例</td>
+<td>输入：蛋白序列；输出：突变位点/氨基酸优先级</td>
+<td>Results 图 5E-H</td>
+<td>随机文库效率低，需要更多轮次筛选</td>
+</tr>
+<tr>
+<td>主动学习循环</td>
+<td>迭代微调模型</td>
+<td>逐步提升文库设计质量</td>
+<td>输入：上一轮序列-活性数据；输出：下一轮文库设计</td>
+<td>Results 图 5F: 第二轮文库活性 &gt; 第一轮</td>
+<td>无主动学习则无法利用累积数据改进设计</td>
+</tr>
+<tr>
+<td>深度加权</td>
+<td>按 read count 加权训练</td>
+<td>高置信度数据点贡献更大</td>
+<td>输入：read count；输出：损失函数权重</td>
+<td>Methods: "confidence-weighted mean-squared-error loss"</td>
+<td>低深度变体的噪声数据干扰模型训练</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1. ESM-2 突变效应打分</strong>（Methods 节）:
+$$\Delta_{i,a} = \log P(a) - \log P(\text{WT})$$
+- $\Delta_{i,a}$: 在位置 $i$ 将野生型氨基酸替换为 $a$ 的对数似然比
+- $P(a)$: ESM-2 预测位置 $i$ 为氨基酸 $a$ 的概率
+- $P(\text{WT})$: ESM-2 预测位置 $i$ 为野生型氨基酸的概率
+- 用途: 零样本预测突变效应，用于文库设计中的位点优先级排序</p>
+<p><strong>2. 复合重要性评分</strong>（Methods 节）:
+$$\text{Score}<em>i = \text{mean}<em>a(\Delta</em>{i,a}) + \text{max}<em>a(\Delta</em>{i,a}) + \text{frac}(\Delta</em>{i,a} &gt; 0)$$
+- $\text{mean}<em>a(\Delta</em>{i,a})$: 位置 $i$ 所有 19 种替换的平均效应
+- $\text{max}<em>a(\Delta</em>{i,a})$: 最大正效应
+- $\text{frac}(\Delta_{i,a} &gt; 0)$: 有益替换的比例
+- 用途: 综合三个维度排序位点突变潜力</p>
+<p><strong>3. 活性计算</strong>（Results 图 1F）:
+$$\text{Activity}<em>v = \frac{N</em>{\text{edited}, v}}{N_{\text{total}, v}}$$
+- $N_{\text{edited}, v}$: 变体 $v$ 中报告序列被编辑的 reads 数
+- $N_{\text{total}, v}$: 变体 $v$ 的总 reads 数
+- 用途: 每个变体的定量编辑效率</p>
+<p><strong>4. 置信加权损失</strong>（Methods 节）:
+$$\mathcal{L} = \sum_v w_v \cdot (\hat{y}_v - y_v)^2, \quad w_v = \min(1, \frac{N_v}{1000})$$
+- $w_v$: 变体 $v$ 的权重，随 read count 增加至饱和
+- $N_v$: 变体 $v$ 的 read count
+- 用途: 训练回归模型时降低低深度变体的影响</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>:
+- 细菌系统: 14,372 个 ABE8e 变体（10 Gb 测序数据）
+- 酵母系统: 7,873 个配对序列-活性数据点（5 个文库合并，read count ≥ 100）
+- 酵母 Cas12i 系统: 11,013 个 CasY7 变体（30 Gb 测序数据）
+- 验证系统: HepG2 细胞（mRNA-LNP 递送）</p>
+<p><strong>指标</strong>:
+- 编辑效率（% edited reads）
+- 动态范围（on/off 比）
+- 文库活性分布（&gt;5%, &gt;10%, &gt;50% 阈值比例）</p>
+<p><strong>基线/对照</strong>:
+- 野生型 TadA8e（活性比较基线）
+- 随机突变文库（NNK 对照）
+- 第一轮理性设计文库（与第二轮主动学习文库比较）</p>
+<p><strong>评测协议</strong>:
+- 细菌: 阿拉伯糖诱导 2h，质粒提取后 NGS
+- 酵母: 半乳糖诱导 24h，质粒提取后 NGS
+- 哺乳动物验证: mRNA-LNP 转染 HepG2，48h 后基因组 DNA 测序</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>细菌 EvoSeq 建立</td>
+<td>平台可在原核系统中工作</td>
+<td>DH5α vs BL21，不同诱导时间</td>
+<td>2h 诱导为线性范围中点；DH5α 与 BL21 表现相似</td>
+<td>平台在细菌中可行</td>
+<td>未证明细菌系统适合所有编辑器类型</td>
+<td>Results 图 1D-E</td>
+</tr>
+<tr>
+<td>深度-活性收敛</td>
+<td>read count &gt; 1000 时活性测量稳定</td>
+<td>10–5000 reads 的变体</td>
+<td>差异 &lt; 5%</td>
+<td>深度阈值可作置信度权重</td>
+<td>未测试 &gt; 5000 reads 的饱和效应</td>
+<td>Results 图 1F</td>
+</tr>
+<tr>
+<td>AI vs 随机文库</td>
+<td>ESM-2 引导文库活性更高</td>
+<td>4 个 AI 文库 vs 1 个 NNK 对照</td>
+<td>AI 文库平均活性 21.65% vs 随机 11.23%</td>
+<td>pLM 引导设计优于随机突变</td>
+<td>未与理性设计（如结构引导）比较</td>
+<td>Results 图 2C-D</td>
+</tr>
+<tr>
+<td>酵母 vs 细菌背景</td>
+<td>酵母系统背景更低</td>
+<td>非诱导条件，酵母 vs 细菌</td>
+<td>酵母 &lt;1.5% vs 细菌 14%</td>
+<td>酵母系统动态范围更大</td>
+<td>未直接比较同一变体在两个系统中的活性</td>
+<td>Results 图 3C, 图 S6</td>
+</tr>
+<tr>
+<td>双靶点筛选</td>
+<td>可同时优化 on/off 活性</td>
+<td>34 个变体满足 on ≥ 50%, off ≤ 3%</td>
+<td>9/16 验证变体在 HepG2 中优于 TadA8e</td>
+<td>双靶点布局有效</td>
+<td>未在动物模型中验证</td>
+<td>Results 图 4B-F</td>
+</tr>
+<tr>
+<td>内含子报告</td>
+<td>大 Cas 基因可被 profiling</td>
+<td>CasY7（~1300 aa）</td>
+<td>11,013 个变体获得活性数据</td>
+<td>内含子策略解决大基因问题</td>
+<td>未测试其他大酶（如 Cas9）</td>
+<td>Results 图 5A-F</td>
+</tr>
+<tr>
+<td>主动学习迭代</td>
+<td>第二轮文库优于第一轮</td>
+<td>第一轮理性选择 vs 第二轮模型引导</td>
+<td>第二轮 &gt;5%, &gt;10%, &gt;50% 阈值比例均更高</td>
+<td>主动学习提升文库质量</td>
+<td>仅一轮迭代，未测试多轮收敛</td>
+<td>Results 图 5F-H</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>: 本文的 EvoSeq 平台适用于<strong>能产生可测序 DNA 变化的酶</strong>，包括碱基编辑器（ABE8e）、Cas 核酸酶（CasY7）等。不适用于不能将活性转化为 DNA 序列变化的蛋白类别（如结合蛋白、激酶等）。</p>
+<p><strong>oracle/真值输入</strong>: 编辑效率由 NGS reads 中报告序列的变化频率计算，是<strong>质粒上的编辑事件</strong>，而非基因组位点的编辑。作者在 HepG2 细胞中通过 mRNA-LNP 递送验证了部分变体，但验证规模有限（16 个变体）。</p>
+<p><strong>端到端状态</strong>: 本文展示了从文库设计 → EvoSeq profiling → 模型微调 → 下一轮设计的完整闭环，但<strong>未展示最终进化变体在动物模型或临床前环境中的效果</strong>。</p>
+<p><strong>算力成本</strong>: 未提供具体训练算力需求。ESM-2 (650M) 微调在单 GPU 上可行，但未报告具体时间。</p>
+<p><strong>历史数据依赖</strong>: 第一轮文库设计依赖 ESM-2 的零样本预测（基于大规模蛋白质序列预训练），后续轮次依赖 EvoSeq 产生的自有数据。模型性能受预训练数据分布影响。</p>
+<p><strong>最难情形</strong>: 低活性变体的准确定量（read count 低时噪声大）；高特异性变体的筛选（需要双靶点布局）；大基因（&gt;4 kb）的扩增和测序。</p>
+<p><strong>群体/领域边界</strong>: 结果基于 ABE8e（碱基编辑器）和 CasY7（Cas12i 核酸酶）两个系统。其他编辑器（如先导编辑器、碱基编辑器变体）的适用性未验证。酵母中的活性排序与哺乳动物细胞中的相关性仅通过 16 个变体验证。</p>
+<p><strong>有边界的复述</strong>: EvoSeq 在酵母系统中实现了碱基编辑器和 Cas 核酸酶的大规模序列-活性 profiling，生成的定量数据可有效训练 pLM 模型以改进文库设计，并在 HepG2 细胞中验证了部分变体的活性提升和脱靶降低。该平台适用于能将活性编码为 DNA 序列变化的编辑器类型，其跨系统可迁移性需进一步验证。</p>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证周期长</td>
+<td>每轮筛选后需将候选变体克隆到新载体进行下游验证，增加 4-5 天</td>
+<td>未明确提及</td>
+<td>Discussion: "top variants must be cloned individually into a new construct for downstream validation, adding 4-5 days to each iterative cycle"</td>
+</tr>
+<tr>
+<td>酵母与哺乳动物差异</td>
+<td>酵母中的变体排序可能与最终治疗系统不同</td>
+<td>应在目标细胞类型中验证多个候选变体</td>
+<td>Discussion: "the ranking of variants can still differ between yeast and the final therapeutic system"</td>
+</tr>
+<tr>
+<td>文库均匀性要求</td>
+<td>优势克隆会消耗过多测序 reads，影响稀有变体的检测</td>
+<td>未明确提及</td>
+<td>Discussion: "EvoSeq requires homogeneous library distributions: dominant clones consume a disproportionate share of sequencing reads"</td>
+</tr>
+<tr>
+<td>适用范围有限</td>
+<td>目前仅适用于基因组编辑酶</td>
+<td>扩展到其他蛋白类别需进一步开发</td>
+<td>Discussion: "EvoSeq is currently limited to the profiling of genome editors"</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>质粒编辑 vs 基因组编辑的相关性</td>
+<td>质粒上的编辑效率可能高估或低估基因组位点的编辑效率，因为染色质状态、DNA 甲基化等影响</td>
+<td>如果相关性弱，EvoSeq 筛选出的变体在治疗场景中可能无效</td>
+<td>对同一组变体，比较质粒报告与基因组位点的编辑效率相关性</td>
+<td>Results 图 3J: 仅 16 个变体验证，样本量小</td>
+</tr>
+<tr>
+<td>ESM-2 零样本打分的偏差</td>
+<td>ESM-2 训练数据可能偏向某些蛋白家族，对 TadA 等编辑器可能不是最优先验</td>
+<td>如果先验偏差大，第一轮文库可能错过关键有益突变</td>
+<td>比较 ESM-2 打分与随机突变在相同位点的实际活性分布</td>
+<td>Results 图 2C: AI 文库优于随机，但未与结构引导方法比较</td>
+</tr>
+<tr>
+<td>双靶点布局的权衡</td>
+<td>同时优化 on/off 可能牺牲 on-target 活性的上限</td>
+<td>治疗应用需要同时满足活性和特异性，但权衡曲线未知</td>
+<td>系统扫描 on/off 权重，绘制 Pareto 前沿</td>
+<td>Results 图 4B: 34 个变体满足阈值，但未展示权衡边界</td>
+</tr>
+<tr>
+<td>内含子报告策略的普适性</td>
+<td>内含子剪接效率可能受突变影响，导致活性读数偏差</td>
+<td>如果剪接效率与蛋白活性混淆，数据质量下降</td>
+<td>对同一变体，比较内含子报告与 cDNA 报告的活性读数</td>
+<td>Results 图 5A: 未提供剪接效率的对照实验</td>
+</tr>
+<tr>
+<td>主动学习的增益来源</td>
+<td>第二轮文库改进可能来自文库构建技术优化而非模型学习</td>
+<td>如果增益主要来自技术因素，主动学习的价值被高估</td>
+<td>用相同技术构建随机文库作为第二轮对照</td>
+<td>Results 图 5F: 未设置非模型对照</td>
+</tr>
+<tr>
+<td>未报告阴性结果</td>
+<td>未展示 EvoSeq 无法有效 profiling 的编辑器类型或条件</td>
+<td>了解失败模式对方法适用范围至关重要</td>
+<td>测试多种编辑器类型（如先导编辑器、CBE）</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:</p>
+<ol>
+<li>
+<p><strong>「活性→DNA 信号」直接编码范式</strong>：将蛋白活性转化为可测序的 DNA 变化，是连接湿实验与 AI 模型的高效桥梁。可迁移至其他编辑器类型（先导编辑器、CBE、Cas9 变体）的 profiling。</p>
+</li>
+<li>
+<p><strong>真核系统（酵母）作为 AI 数据生成平台</strong>：酵母的严格调控启动子（GAL1/10）将背景编辑降低 95 倍，显著提升数据动态范围。对于需要真核辅因子或翻译后修饰的蛋白，酵母是优于细菌的数据生成平台。</p>
+</li>
+<li>
+<p><strong>pLM 引导文库设计的量化框架</strong>：ESM-2 零样本打分 + 复合重要性评分（均值、最大值、有益比例）为文库设计提供了可复现的计算流程。可迁移至其他蛋白工程任务。</p>
+</li>
+<li>
+<p><strong>主动学习闭环的工程实现</strong>：每轮 EvoSeq 数据 → 微调 ESM-2 → 下一轮文库设计，展示了 AI 引导进化的迭代工作流。关键设计选择包括：置信度加权损失、窗口重叠排除、集成模型不确定性。</p>
+</li>
+<li>
+<p><strong>双靶点（on/off）同时优化的实验设计</strong>：通过双报告序列布局，可在单次实验中同时测量活性和特异性，为其他需要多目标优化的蛋白工程提供参考。</p>
+</li>
+<li>
+<p><strong>深度-活性收敛阈值</strong>：read count &gt; 1000 时活性测量稳定（差异 &lt; 5%），可作为数据质量控制的通用标准。</p>
+</li>
+<li>
+<p><strong>内含子嵌入报告策略</strong>：将报告序列置于内含子中，避免破坏编码序列，同时缩短扩增子长度。这一策略可推广至其他大基因的 profiling。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li>
+<p><strong>与 ESM-2 / pLM 的关系</strong>: 本文使用 ESM-2 (facebook/esm2_t33_650M_UR50D) 作为零样本突变效应预测器，与 Meier et al. (2021) 的 ESM-1v 和 Lin et al. (2023) 的 ESM-2 工作直接相关。本文的贡献在于将 pLM 预测与高通量湿实验数据结合，形成闭环。</p>
+</li>
+<li>
+<p><strong>与定向进化方法的关系</strong>: 本文与 PACE (Esvelt et al., 2011)、ccdB 负选 (Chen &amp; Zhao, 2005) 等传统定向进化方法形成对比。EvoSeq 的优势在于定量、无偏、真核环境，但牺牲了连续进化的自动化能力。</p>
+</li>
+<li>
+<p><strong>与 Sequence Display 的关系</strong>: 本文明确提及同期工作 Sequence Display (2024)，两者共享「活性→DNA 信号」的核心思路，但 EvoSeq 在真核系统、内含子报告、双靶点布局三方面有差异化贡献。</p>
+</li>
+<li>
+<p><strong>与碱基编辑器工程的关系</strong>: 本文的 ABE8e 进化结果与 Gaudelli et al. (2017) 的 ABE 原始工作、Richter et al. (2020) 的 ABE8e 工作直接相关。EvoSeq 提供了一种在特定治疗靶点（HBG、PCSK9）上优化编辑器的新路径。</p>
+</li>
+<li>
+<p><strong>与 AI 蛋白质设计基准的关系</strong>: 本文提出的「实验基准测试」思路与 TAPE (Rao et al., 2019)、PEER (Xu et al., 2022) 等计算基准互补——后者是计算预测，前者是湿实验验证。</p>
+</li>
+<li>
+<p><strong>与结构预测的关系</strong>: 本文未使用结构信息，但其序列-活性数据可用于训练结构-功能联合模型（如将 ESM-2 嵌入与 AlphaFold 结构预测结合），这是一个潜在的交叉方向。</p>
+</li>
+<li>
+<p><strong>候选方向</strong>: EvoSeq 数据 + 结构预测（如 AlphaFold 对突变体的结构影响预测）→ 建立序列-结构-活性三者的联合模型，可能比单独使用序列或结构信息更准确。</p>
+</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<h3>候选 1: EvoSeq-结构联合建模框架</h3>
+<ul>
+<li><strong>名称</strong>: StructEvo: Integrating EvoSeq Activity Data with AlphaFold Structure Predictions for Editor Engineering</li>
+<li><strong>来源局限/观察</strong>: EvoSeq 提供序列-活性数据，但未利用结构信息；AlphaFold 可预测突变体结构，但缺乏功能验证。两者结合可能提升预测精度。</li>
+<li><strong>核心假设</strong>: 将 EvoSeq 的活性数据与 AlphaFold 预测的结构变化（如局部折叠能、活性位点构象变化）联合建模，可更准确预测编辑器变体的活性。</li>
+<li><strong>初步方法</strong>: 对 EvoSeq 筛选出的变体进行 AlphaFold 结构预测，提取结构特征（如 pLDDT 变化、活性位点 RMSD），与序列特征（ESM-2 嵌入）拼接，训练多模态回归模型。</li>
+<li><strong>验证方式</strong>: 在 EvoSeq 数据集上交叉验证，比较序列-only vs 序列+结构模型的预测精度；对 top 预测变体进行湿实验验证。</li>
+<li><strong>创新状态</strong>: unverified</li>
+</ul>
+<h3>候选 2: 多靶点 Pareto 优化框架</h3>
+<ul>
+<li><strong>名称</strong>: ParetoEvo: Multi-Objective Active Learning for On-Target/Off-Target Trade-off Optimization</li>
+<li><strong>来源局限/观察</strong>: EvoSeq 的双靶点布局可同时测量 on/off 活性，但本文仅用阈值筛选（on ≥ 50%, off ≤ 3%），未系统探索 Pareto 前沿。</li>
+<li><strong>核心假设</strong>: 通过多目标贝叶斯优化，可更高效地发现 Pareto 最优的编辑器变体，而非依赖固定阈值。</li>
+<li><strong>初步方法</strong>: 将 on-target 和 off-target 活性作为两个优化目标，使用多目标贝叶斯优化（如 EHVI, ParEGO）指导文库设计，每轮 EvoSeq 数据更新代理模型。</li>
+<li><strong>验证方式</strong>: 与固定阈值方法比较，在相同实验预算下，Pareto 方法是否能发现更多「非支配」变体。</li>
+<li><strong>创新状态</strong>: unverified</li>
+</ul>
+<h3>候选 3: 内含子报告策略的普适性验证</h3>
+<ul>
+<li><strong>名称</strong>: IntronEvo: Generalizing Intron-Embedded Reporter for Diverse Genome Editors</li>
+<li><strong>来源局限/观察</strong>: 内含子嵌入报告策略仅在 CasY7（Cas12i）上验证，其普适性未知。</li>
+<li><strong>核心假设</strong>: 内含子报告策略可推广至 Cas9、Cas12a、先导编辑器等，但不同编辑器的修复通路偏好可能影响报告信号。</li>
+<li><strong>初步方法</strong>: 在多种编辑器上测试内含子报告策略，比较 SSA 修复频率与编辑器活性的相关性；优化内含子位置和同源臂长度。</li>
+<li><strong>验证方式</strong>: 对每种编辑器，比较内含子报告与金标准（如 GFP 报告或基因组编辑）的活性相关性。</li>
+<li><strong>创新状态</strong>: unverified</li>
+</ul>
+<h3>候选 4: EvoSeq 数据增强 pLM 微调策略</h3>
+<ul>
+<li><strong>名称</strong>: EvoTune: Fine-Tuning pLMs on EvoSeq Data for Improved Zero-Shot Prediction</li>
+<li><strong>来源局限/观察</strong>: 本文使用 ESM-2 零样本预测 + 主动学习微调，但未系统比较不同微调策略（全参数 vs LoRA vs 适配器）的效果。</li>
+<li><strong>核心假设</strong>: 在 EvoSeq 数据上微调 pLM 可显著提升突变效应预测精度，且 LoRA 微调在数据量有限时优于全参数微调。</li>
+<li><strong>初步方法</strong>: 比较 ESM-2 零样本、LoRA 微调、全参数微调在 EvoSeq 数据集上的预测精度；评估不同数据量下的学习曲线。</li>
+<li><strong>验证方式</strong>: 在 EvoSeq 数据集上交叉验证，比较 Spearman 相关性和 top-K 富集率。</li>
+<li><strong>创新状态</strong>: unverified</li>
+</ul>
+<h3>候选 5: 跨物种 EvoSeq 平台</h3>
+<ul>
+<li><strong>名称</strong>: CrossEvo: Extending EvoSeq to Mammalian Cells for Direct Therapeutic Context Profiling</li>
+<li><strong>来源局限/观察</strong>: 酵母系统虽优于细菌，但仍与哺乳动物环境有差异；作者也承认需在目标细胞类型中验证。</li>
+<li><strong>核心假设</strong>: 将 EvoSeq 平台直接部署到哺乳动物细胞（如 HEK293T、HepG2），可消除物种间差异，提供更直接的治疗相关数据。</li>
+<li><strong>初步方法</strong>: 改造 EvoSeq 质粒以支持哺乳动物表达（如 CMV 启动子），优化转染和编辑条件；比较酵母与哺乳动物 EvoSeq 数据的相关性。</li>
+<li><strong>验证方式</strong>: 对同一组变体，比较酵母和哺乳动物 EvoSeq 的活性排序一致性；评估哺乳动物 EvoSeq 数据对 AI 模型训练的增益。</li>
+<li><strong>创新状态</strong>: unverified</li>
+</ul></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, results, discussion, methods) as provided</li>
+<li><strong>Assessment boundary</strong> Scientific and technical evaluation of the claims, evidence, and methodology as presented in the supplied text</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present EvoSeq, a sequencing-based platform for profiling sequence-activity relationships of genome-editing enzymes in bacterial and eukaryotic (yeast) systems. They claim reduced background activity in yeast, improved on-target and reduced off-target editing of evolved ABE8e variants validated in human cells, and an intron-embedded reporter strategy enabling direct evolution of a large Cas nuclease (CasY7) with active learning improving library design.</li>
+<li><strong>Visible evidence base</strong> Main text figures referenced (Figures 1-5), supplementary figures (S1-S12), supplementary data (S1-S5), methods section</li>
+<li><strong>Missing materials affecting confidence</strong> Figures and supplementary materials not provided; raw sequencing data not provided; detailed statistical outputs not provided; plasmid maps and primer sequences referenced but not included</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript describes a technically sophisticated platform with clear potential utility for AI-guided protein engineering. The core concept of linking variant sequence to activity via a cis-encoded reporter is sound and the demonstration in both bacterial and yeast systems is commendable. However, several claims regarding the magnitude of improvement, the generalizability of the platform, and the effectiveness of the active-learning loop are not fully supported by the evidence presented in the text alone. The absence of key figures and supplementary data limits a complete assessment of data quality and statistical rigor.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in protein engineering, genome editing, directed evolution, and AI-guided design. The platform addresses a critical bottleneck in generating large-scale, normalized sequence-activity datasets for training and benchmarking AI models. The yeast-based system with reduced background and the intron-embedded reporter for large nucleases are of particular interest to those working on therapeutic genome editing enzymes.</li>
+<li><strong>Major strengths</strong> 1) The platform design is conceptually elegant, directly coupling enzymatic activity to a DNA sequence readout in a single amplicon. 2) Demonstration in both prokaryotic and eukaryotic systems, with a clear improvement in background reduction in yeast. 3) The intron-embedded reporter strategy for large nucleases is a novel and practical solution to a significant technical challenge. 4) The integration of EvoSeq with an active-learning loop demonstrates a concrete path toward iterative AI-guided evolution.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "EvoSeq performs sequence-activity profiling in eukaryotic yeast system with reduced background by up to 95-fold compared to bacterial system"</li>
+<li><strong>Evidence pointer</strong> Figure 1G, Figure 3C, Figure S6</li>
+<li><strong>Concern</strong> The claim of reduced background is based on a comparison between the optimized yeast system and the bacterial system. However, the bacterial system used a pBAD promoter with leaky expression, while the yeast system used a tightly regulated GAL1/10 promoter. The comparison is therefore between two different promoter systems, not a direct head-to-head comparison of the same promoter in different hosts. The 95-fold reduction may be primarily attributable to promoter choice rather than the host organism.</li>
+<li><strong>Why it matters</strong> The claim of a eukaryotic advantage is central to the platform's novelty and utility. If the improvement is solely due to promoter choice, the advantage of the yeast system over an optimized bacterial system with a tighter promoter is not established.</li>
+<li><strong>Resolution test</strong> Provide a direct comparison of the same promoter system (e.g., an inducible promoter with comparable tightness) in both E. coli and S. cerevisiae, or demonstrate that the pBAD promoter is the tightest available option in bacteria and that the comparison is therefore representative of the best-case bacterial scenario.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "Application to adenine base editor evolution identifies variants with 1.4-fold higher on-target activity at a HBG gene target and threefold lower off-target editing at PCSK9 after mRNA-lipid nanoparticle validation in HepG2 cells."</li>
+<li><strong>Evidence pointer</strong> Figure 3E-J, Figure 4B-F, Figure S7, S8</li>
+<li><strong>Concern</strong> The validation in HepG2 cells is performed with a low dose of 5 ng/well. The authors report improvements in on-target and off-target editing for selected variants, but the text does not provide the number of biological replicates, the statistical significance of the differences, or the variability across experiments. The claim of "threefold lower off-target editing" for TadA-V13 is presented as a single value without confidence intervals or statistical testing. Furthermore, the criteria for selecting the sixteen variants for validation are not clearly defined.</li>
+<li><strong>Why it matters</strong> The therapeutic relevance of the evolved variants is a key claim. Without proper statistical reporting, the robustness of the observed improvements cannot be assessed, and the possibility of batch effects or technical variability cannot be excluded.</li>
+<li><strong>Resolution test</strong> Provide the number of independent biological replicates, the mean and standard deviation or confidence intervals for each measurement, and the results of appropriate statistical tests (e.g., t-test or ANOVA) comparing evolved variants to the parental ABE8e.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "An intron-embedded homologous-recombination recording strategy further enables direct evolution of the large Cas12i nuclease CasY7 and supports active learning, increasing the hit rate of model-nominated mutational windows compared with manual selection."</li>
+<li><strong>Evidence pointer</strong> Figure 5A-H, Figure S9-S12</li>
+<li><strong>Concern</strong> The claim that active learning increases the hit rate is based on a comparison between round 1 (rational selection) and round 2 (model-nominated) libraries. However, the text does not provide a clear definition of "hit rate" (e.g., fraction of variants above a threshold, or enrichment of specific beneficial mutations). The comparison is also confounded by the fact that round 2 libraries were designed using data from round 1, which could lead to a natural improvement regardless of the AI model. A control experiment where round 2 libraries are designed by an alternative method (e.g., random selection or a different heuristic) is not described.</li>
+<li><strong>Why it matters</strong> The demonstration that EvoSeq data can improve AI-guided design is a central claim of the manuscript. Without a proper control, the specific contribution of the active-learning loop over simple iterative improvement cannot be isolated.</li>
+<li><strong>Resolution test</strong> Provide a clear definition of hit rate and a control experiment comparing the active-learning-nominated libraries to libraries designed by an alternative non-AI method (e.g., random mutagenesis or manual selection based on round 1 data) in the same round.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "EvoSeq generates the exhaustive sequence-activity datasets required to power an active-learning framework driven by ESM-2"</li>
+<li><strong>Evidence pointer</strong> Methods section, Figure 5D</li>
+<li><strong>Concern</strong> The description of the ESM-2 fine-tuning and active-learning procedure is brief. Key details such as the number of training epochs, learning rate, batch size, and the specific implementation of the LoRA adaptation are not provided. The criteria for combining the three ranking scores (predicted activity, ensemble disagreement, proximity to known regions) are described but the weights (0.4, 0.4, 0.2) are stated without justification. The robustness of the model to hyperparameter choices is not discussed.</li>
+<li><strong>Why it matters</strong> For a platform that is positioned as a benchmarking tool for AI algorithms, the reproducibility of the AI component is critical. Insufficient methodological detail prevents other groups from implementing or benchmarking against the described workflow.</li>
+<li><strong>Resolution test</strong> Provide a complete description of the model architecture, training procedure, hyperparameters, and the code or a link to a public repository.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The abstract states "reduced background by up to 95-fold compared to bacterial system" without specifying that this is a comparison of promoter systems, not just host organisms. This could be misleading to readers.</li>
+<li><strong>Required correction</strong> Rephrase to clarify that the comparison is between the optimized yeast system and the bacterial system, and that the reduction is attributed to the combination of host and promoter.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Results section</li>
+<li><strong>Evidence pointer</strong> Figure 2E, Figure S5</li>
+<li><strong>Issue</strong> The mutation-level analysis is described, but the text does not specify how many variants were used for each substitution's effect estimate, nor the minimum number of variants required for a substitution to be included.</li>
+<li><strong>Required correction</strong> Add a sentence in the methods or results specifying the minimum variant count threshold for substitution-level analysis.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Discussion</li>
+<li><strong>Evidence pointer</strong> Discussion section</li>
+<li><strong>Issue</strong> The discussion mentions that EvoSeq "requires homogeneous library distributions" as a limitation, but does not provide any quantitative data on the distribution uniformity achieved in the presented experiments.</li>
+<li><strong>Required correction</strong> Provide a measure of library distribution uniformity (e.g., Lorenz curve or Gini coefficient) for the presented libraries, or state that this was not assessed.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Methods</li>
+<li><strong>Evidence pointer</strong> Experimental Methods</li>
+<li><strong>Issue</strong> The proprietary lipid mix used for LNP formulation is described as "proprietary" without specifying the exact composition. This limits the reproducibility of the mRNA-LNP validation experiments.</li>
+<li><strong>Required correction</strong> Provide the full composition of the lipid mix or a reference to a published formulation.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> 1) The comparison of background activity between bacterial and yeast systems is confounded by the use of different promoters (R1-M1). 2) The statistical reporting of the HepG2 validation data is insufficient to support the claims of improved on-target and reduced off-target activity (R1-M2). 3) The claim of active learning improving hit rate lacks a proper control experiment (R1-M3). 4) The AI model description is insufficient for reproducibility (R1-M4).</li>
+<li><strong>Assessment against Nature-style criteria</strong> <strong>Originality:</strong> The concept of directly coupling enzymatic activity to a DNA sequence readout in a single amplicon is not entirely new, but the specific combination of features (eukaryotic system, intron-embedded reporter for large nucleases, integration with active learning) is a novel contribution. <strong>Scientific importance:</strong> The platform addresses a critical bottleneck in AI-guided protein engineering by providing a scalable method for generating high-quality sequence-activity datasets. The demonstration of improved on-target and reduced off-target editing on a therapeutic target is of high importance. <strong>Interdisciplinary readership:</strong> The work bridges protein engineering, genome editing, and AI, and will be of interest to researchers in all three fields. <strong>Technical soundness:</strong> The core experimental design is sound, but the statistical reporting and the lack of a control for the active-learning claim are significant weaknesses. <strong>Readability for nonspecialists:</strong> The manuscript is generally well-written and accessible, but the methods section is dense and assumes familiarity with both directed evolution and machine learning concepts.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The platform has clear potential, but the claims of reduced background, improved variants, and active-learning effectiveness need to be supported by more rigorous evidence, including proper controls and statistical analysis.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

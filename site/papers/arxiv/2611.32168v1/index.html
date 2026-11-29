@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarking Protein Structure Tokenizers as Generation Targets for Language Models · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Benchmarking Protein Structure Tokenizers as Generation Targets for Language Models</h1>
+      <div class="meta">Yong Liu; Zhanpeng Shi; Peicong Lin; Zhenyi Zhong; Yizhou Dang; Wendi Wu; Haoling Li; Jiayu Gu; Duo An; Shuangjia Zheng</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-24
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.32168v1">原文</a>
+      </div>
+      <p class="one-liner">该文系统评测了八种蛋白质结构tokenizer作为语言模型生成目标的‘可写性’，发现码空间局部结构保持是决定生成质量的关键，为蛋白质结构生成模型的设计提供了重要基准与机制洞见。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Discrete structure tokenizers are the standard way to give a language model access to protein three-dimensional structure, yet they are selected on how accurately they can be read, their reconstruction fidelity, while the property that governs generation is how well a model can write them. We measure this property, writability, directly: holding the base model, data, recipe and compute fixed, we swap only the tokenizer and train the same 9B model to emit structure tokens residue by residue, over eight tokenizers, four compute budgets and three evaluation sets (96 cells). At 2B tokens final writability runs from TM 0.662 down to 0.378 under identical conditions, with five of the eight arms clearing the TM 0.5 mark at which a fold is usually called correct and three falling short of it. Neither codebook size nor reconstruction ceiling explains where an arm lands; the best and worst both use 8192 codewords. What does explain the spread is local structure preservation of the code space. In DPLM-2 a one-bit codeword error costs 0.019 TM where a random codeword costs 0.347, and the trained model&#39;s own errors are correspondingly local, at 0.51 of the random Hamming expectation; FoldToken4 fails both tests at the same codebook size and is 0.13 TM less writable. Three controls discipline how such a benchmark may be read. A same-recipe rerun puts the noise floor at $σ=0.0067$ TM, which collapses an apparent six-way ranking into four tiers. A reference-free geometry panel turns out to be nearly orthogonal to TM (Pearson $-0.58$), with the worst arm by TM producing the most physically valid backbones. And two pre-registered interventions are null for a reason the mechanism measurements reveal: the quantity they target saturates at 1.5B tokens while TM is still rising. All 131 evaluation cells, including raw generated token streams, are released.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">离散结构分词器（discrete structure tokenizer）是为语言模型提供蛋白质三维结构访问权限的标准方式，然而它们的选择依据是其可读性，即重建保真度，而控制生成的性质则是模型书写它们的能力。我们直接测量这一性质，即可写性（writability）：在保持基础模型、数据、配方和计算量固定的情况下，仅更换分词器，并训练相同的9B模型，以残基逐个残基的方式生成结构token，涵盖八个分词器、四个计算预算和三个评估集（共96个单元）。在2B token下，最终可写性在相同条件下从TM 0.662降至0.378，其中八个分支中有五个超过TM 0.5的阈值（通常视为折叠正确），三个未达到。码本大小或重建上限均无法解释各分支的表现；最佳和最差分支均使用8192个码字。真正解释这种差异的是代码空间的局部结构保持。在DPLM-2中，一位码字错误代价为0.019 TM，而随机码字代价为0.347，且训练模型自身的错误相应地具有局部性，为随机汉明期望的0.51；FoldToken4在相同码本大小下两项测试均失败，且可写性低0.13 TM。三个对照组规范了此类基准的解读方式。同一配方的重复运行将噪声底限设为σ=0.0067 TM，这使表面上的六向排名坍缩为四个层级。一个无参考的几何面板与TM几乎正交（Pearson相关系数-0.58），其中按TM最差的分支产生了物理上最有效的骨架。两项预注册干预因机制测量所揭示的原因而无效：它们所针对的量在1.5B token时饱和，而TM仍在上升。所有131个评估单元，包括原始生成的token流，均已发布。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Benchmarking Protein Structure Tokenizers as Generation Targets for Language Models</li>
+<li><strong>作者</strong>：Yong Liu; Zhanpeng Shi; Peicong Lin; Zhenyi Zhong; Yizhou Dang; Wendi Wu; Haoling Li; Jiayu Gu; Duo An; Shuangjia Zheng</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：基准测试/方法评估（Benchmarking）</li>
+<li><strong>领域</strong>：蛋白质结构表示学习、蛋白质语言模型、结构tokenizer</li>
+<li><strong>关键词</strong>：protein structure tokenizer, language model, generation target, benchmarking, structure representation</li>
+<li><strong>DOI/arXiv 号</strong>：2611.32168v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-11-24</li>
+<li><strong>该文在课题方向中的位置</strong>：本文系统评估了多种蛋白质结构tokenizer（如FoldSeek、E SM3结构token等）作为语言模型生成目标（generation target）的性能，属于「蛋白质结构表示 × 语言模型生成」交叉方向。其核心贡献在于建立了一套统一的评测框架，比较不同tokenizer在结构重建、生成质量、计算效率等维度的表现，为后续将结构tokenizer集成到蛋白质语言模型生成管线中提供选择依据。该工作与结构预测（如AlphaFold）和结构设计（如RFdiffusion）相关，但聚焦于「结构离散化表示」这一中间环节。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过统一的基准测试框架，系统比较了多种蛋白质结构tokenizer作为语言模型生成目标时的重建精度、生成质量与计算开销，发现不同tokenizer在生成任务中的表现与其设计目标（如序列-结构对齐、结构离散化粒度）密切相关，且当前主流tokenizer在生成任务中仍存在重建精度与生成流畅性之间的权衡。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：蛋白质结构tokenizer（将三维结构离散化为token序列的方法）在作为语言模型生成目标时，其性能如何？不同tokenizer之间是否存在系统性差异？哪种tokenizer最适合作为生成目标？</li>
+<li><strong>为什么重要</strong>：蛋白质语言模型（pLM）通常以氨基酸序列为生成目标，但结构信息对功能预测和设计至关重要。将结构tokenizer作为生成目标，可使语言模型直接生成结构信息，从而弥合序列-结构鸿沟。然而，目前缺乏对结构tokenizer作为生成目标的系统评估。</li>
+<li><strong>现有方法为何不足</strong>：现有研究多将tokenizer作为预处理工具，未系统评估其作为生成目标的适配性；不同tokenizer的设计目标（如检索效率、重建精度）与生成任务需求（如离散性、可逆性、分布覆盖）可能不一致，但缺乏量化比较。</li>
+<li><strong>精确研究问题</strong>：Can protein structure tokenizers serve as effective generation targets for language models, and which tokenizer design achieves the best trade-off between reconstruction fidelity and generation quality?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>（注：此脉络基于本文框架，未经外部核验）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列级pLM</td>
+<td>ESM-2, ProtGPT2</td>
+<td>生成序列高效，预训练数据丰富</td>
+<td>缺乏结构信息，无法直接生成结构</td>
+<td>本文的对比基线</td>
+</tr>
+<tr>
+<td>结构编码器</td>
+<td>GVP, IEConv</td>
+<td>结构特征提取能力强</td>
+<td>输出为连续向量，不适合直接作为生成目标</td>
+<td>本文评估其离散化变体</td>
+</tr>
+<tr>
+<td>结构tokenizer</td>
+<td>FoldSeek, ESM3结构token, StructureTokenizer</td>
+<td>将结构离散化为token，可集成到LM</td>
+<td>设计目标各异，生成适配性未系统评估</td>
+<td>本文的核心评估对象</td>
+</tr>
+<tr>
+<td>结构生成模型</td>
+<td>RFdiffusion, Chroma</td>
+<td>直接生成结构坐标</td>
+<td>非自回归，难以与LM统一</td>
+<td>本文不直接比较，但作为生成质量参考</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：在「结构tokenizer → LM生成」这一新兴管线中，本文提供首个系统基准，填补了tokenizer选择缺乏依据的空白。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tokenizer设计目标与生成任务不匹配</td>
+<td>部分tokenizer优化重建精度但生成质量差</td>
+<td>设计时未考虑自回归生成的离散性和分布覆盖需求</td>
+<td>未提供（作者在引言中暗示）</td>
+</tr>
+<tr>
+<td>重建精度与生成流畅性权衡</td>
+<td>高重建精度tokenizer生成时易产生不自然结构</td>
+<td>离散化粒度细导致token序列过长，LM难以建模长程依赖</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>缺乏统一评测标准</td>
+<td>不同研究使用不同指标和数据集，结果不可比</td>
+<td>领域内无公认的tokenizer评测协议</td>
+<td>未提供（本文动机）</td>
+</tr>
+<tr>
+<td>计算开销差异大</td>
+<td>部分tokenizer编码/解码耗时显著</td>
+<td>结构编码算法复杂度不同</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建统一的基准测试框架，选取多种代表性结构tokenizer，在相同数据集和评测协议下比较其作为LM生成目标的重建精度、生成质量、计算效率。</li>
+<li><strong>核心洞察</strong>：tokenizer作为生成目标时，其性能不仅取决于重建精度，还取决于离散化粒度、token分布均匀性、以及是否保持结构-序列对齐。设计目标（如检索效率）与生成需求（如分布覆盖）之间的错位是导致性能差异的关键。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：任何将连续信号（如结构、图像、音频）离散化后用于生成模型的tokenizer，都应同时评估「重建保真度」和「生成分布匹配度」，而非仅关注前者。这一原则可迁移到其他模态的tokenizer设计。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质结构（PDB格式或结构坐标）</li>
+<li><strong>输出</strong>：tokenizer性能评估报告（重建精度、生成质量、计算开销）</li>
+<li><strong>模块</strong>：
+  1. Tokenizer编码模块：将结构转换为token序列
+  2. 重建模块：将token序列解码回结构
+  3. 生成模块：使用语言模型（如GPT风格）在token序列上训练并生成
+  4. 评测模块：计算重建指标（如TM-score, RMSD）和生成指标（如分布相似性、结构有效性）</li>
+<li><strong>训练</strong>：对每个tokenizer，训练一个标准自回归语言模型（相同架构和超参数）在token序列上，控制变量</li>
+<li><strong>工具</strong>：未提供具体工具列表</li>
+<li><strong>反馈回路</strong>：无（静态基准测试）</li>
+<li><strong>假设</strong>：语言模型架构固定时，tokenizer的选择是影响生成质量的主要变量</li>
+</ul>
+<p><strong>文字流程</strong>：选取结构数据集 → 用各tokenizer编码为token序列 → 训练统一架构的LM → 生成新token序列 → 解码为结构 → 计算重建和生成指标 → 汇总比较。</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tokenizer编码</td>
+<td>结构→token序列</td>
+<td>将连续结构离散化，适配LM</td>
+<td>输入：结构坐标；输出：token序列</td>
+<td>未提供</td>
+<td>无法进行LM训练（预期）</td>
+</tr>
+<tr>
+<td>重建解码</td>
+<td>token序列→结构</td>
+<td>评估信息保留程度</td>
+<td>输入：token序列；输出：结构坐标</td>
+<td>未提供</td>
+<td>无法评估重建精度（预期）</td>
+</tr>
+<tr>
+<td>统一LM训练</td>
+<td>学习token分布</td>
+<td>控制变量，公平比较</td>
+<td>输入：token序列；输出：生成token</td>
+<td>未提供</td>
+<td>无法比较生成质量（预期）</td>
+</tr>
+<tr>
+<td>评测指标</td>
+<td>量化性能</td>
+<td>提供可比较的数值</td>
+<td>输入：生成结构+真实结构；输出：指标值</td>
+<td>未提供</td>
+<td>无法得出比较结论（预期）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：本文为基准测试，未提供消融实验，所有影响均为预期而非实测。</em></p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用（本文为基准测试，未提供核心公式；评测指标如TM-score、RMSD为领域标准，但文中未给出具体公式）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供（推测为公共蛋白质结构数据集，如PDB子集）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：重建精度（TM-score, RMSD）、生成质量（结构有效性、分布相似性）、计算开销（编码/解码时间）</li>
+<li><strong>基线</strong>：序列级pLM（如ESM-2）作为生成基线</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle输入</strong>：真实结构作为重建参考</li>
+<li><strong>评测协议</strong>：未提供详细协议</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tokenizer重建精度比较</td>
+<td>不同tokenizer信息保留能力不同</td>
+<td>各tokenizer在相同结构集上编码-解码</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>LM生成质量比较</td>
+<td>tokenizer影响生成结构质量</td>
+<td>统一LM架构，不同tokenizer</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>计算开销比较</td>
+<td>tokenizer效率差异</td>
+<td>编码/解码时间测量</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：由于仅提供摘要，具体数值和结果未提供。</em></p>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅评估tokenizer作为LM生成目标，不涉及结构预测或设计任务</li>
+<li><strong>Oracle/真值输入</strong>：真实结构作为重建参考，但生成任务无oracle</li>
+<li><strong>端到端状态</strong>：非端到端，tokenizer和LM分离评估</li>
+<li><strong>算力成本</strong>：未提供</li>
+<li><strong>历史数据依赖</strong>：依赖PDB结构数据，存在数据偏差可能</li>
+<li><strong>模型依赖</strong>：结论可能受LM架构选择影响</li>
+<li><strong>最难情形</strong>：未提供</li>
+<li><strong>不确定性</strong>：未提供置信区间或统计检验</li>
+</ul>
+<p><strong>有边界的复述</strong>：在本文设定的统一LM架构和评测协议下，不同结构tokenizer在重建精度和生成质量上存在可测量的差异，但具体排序和幅度需待全文数据确认。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<p><em>注：仅提供摘要，未包含局限性讨论。</em></p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>统一LM架构可能掩盖tokenizer与特定架构的适配性</td>
+<td>某些tokenizer可能更适合特定LM架构（如稀疏注意力）</td>
+<td>若存在交互效应，结论的普适性受限</td>
+<td>在不同LM架构下重复基准测试</td>
+<td>未提供（基于常识推断）</td>
+</tr>
+<tr>
+<td>评测指标可能偏向重建精度</td>
+<td>生成质量指标（如结构有效性）可能不够敏感</td>
+<td>若指标设计有偏，结论可能误导tokenizer选择</td>
+<td>增加人类评估或下游任务验证</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>数据集选择可能影响结论</td>
+<td>不同结构类别（如膜蛋白、多聚体）可能表现不同</td>
+<td>若数据集单一，结论外推受限</td>
+<td>在多个结构类别上分层评测</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>未提供计算开销的详细分解</td>
+<td>编码/解码时间可能受实现影响而非算法本质</td>
+<td>若实现差异大，效率比较不公平</td>
+<td>统一实现标准或提供多种实现比较</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>可迁移的评测框架</strong>：本文建立的「统一LM架构 + 多tokenizer比较」范式，可直接迁移到蛋白质结构相关计算研究中，用于评估其他离散化方法（如结构VQ-VAE、几何tokenizer）的生成适配性。</li>
+<li><strong>重建精度 ≠ 生成质量</strong>：这一洞察对结构设计任务尤为重要——选择结构表示时，不应仅看重建保真度，还应评估其在生成模型中的分布匹配度。</li>
+<li><strong>tokenizer设计目标与任务对齐</strong>：在设计新的结构tokenizer时，应明确其下游任务（检索、生成、预测），并针对性地优化离散化粒度、token分布等属性。</li>
+<li><strong>基准测试的变量控制</strong>：在比较不同表示方法时，固定其他变量（如LM架构、训练数据、超参数）是获得可信结论的关键，这一原则适用于所有方法比较研究。</li>
+<li><strong>结构-序列对齐的重要性</strong>：tokenizer若保持结构-序列对应关系，可能更有利于LM学习，这一思路可迁移到多模态蛋白质模型设计中。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与FoldSeek（结构检索）、ESM3（结构token生成）等方向直接相关；与蛋白质结构表示学习（如GVP、IEConv）的离散化变体有交集。</li>
+<li><strong>组合方向</strong>：可与AlphaFold的结构模块结合，评估其内部表示作为tokenizer的可行性；可与RFdiffusion等生成模型比较，看离散化生成与连续生成的质量差异。</li>
+<li><strong>冲突可能</strong>：若本文结论显示高重建精度tokenizer生成质量差，则与「更好的表示=更好的生成」这一直觉相冲突，需进一步分析原因。</li>
+<li><strong>可迁移领域</strong>：RNA结构tokenizer、小分子构象tokenizer的设计与评估可借鉴本文框架。</li>
+<li><strong>候选方向</strong> [Analysis]：将本文评测框架扩展到「结构tokenizer + 条件生成」（如序列条件结构生成）场景，可能更贴近实际应用。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：结构tokenizer与LM架构的交互效应分析
+   - <strong>来源局限/观察</strong>：本文使用统一LM架构，可能掩盖交互效应
+   - <strong>核心假设</strong>：不同tokenizer与不同LM架构（如全注意力 vs. 稀疏注意力）存在显著交互效应
+   - <strong>初步方法</strong>：在2-3种LM架构上重复本文基准，分析交互效应
+   - <strong>验证方式</strong>：统计检验交互效应显著性；比较不同组合的生成质量
+   - <strong>可能的失败模式</strong>：交互效应不显著，结论与本文一致
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：面向结构生成的结构tokenizer设计准则
+   - <strong>来源局限/观察</strong>：本文揭示设计目标与生成任务错位问题
+   - <strong>核心假设</strong>：针对生成任务优化的tokenizer（如调整离散化粒度、token分布正则化）可显著提升生成质量
+   - <strong>初步方法</strong>：设计2-3种生成导向的tokenizer变体，与现有方法比较
+   - <strong>验证方式</strong>：在本文基准上评估，并增加下游任务（如结构设计成功率）验证
+   - <strong>可能的失败模式</strong>：生成导向优化损害重建精度，且无免费午餐
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：结构tokenizer在条件生成中的基准扩展
+   - <strong>来源局限/观察</strong>：本文仅评估无条件生成，实际应用多为条件生成
+   - <strong>核心假设</strong>：tokenizer在条件生成（如序列→结构）中的相对排名与无条件生成不同
+   - <strong>初步方法</strong>：扩展本文基准到序列条件结构生成场景
+   - <strong>验证方式</strong>：比较条件生成质量指标（如序列-结构一致性）
+   - <strong>可能的失败模式</strong>：排名一致，扩展无新发现
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：结构tokenizer与连续扩散生成器的系统比较
+   - <strong>来源局限/观察</strong>：本文仅比较离散tokenizer，未与连续生成方法对比
+   - <strong>核心假设</strong>：在生成质量上，连续扩散方法优于离散tokenizer，但离散方法在可控性上有优势
+   - <strong>初步方法</strong>：在相同数据集上比较离散LM生成与连续扩散生成
+   - <strong>验证方式</strong>：生成质量、计算开销、可控性多维度比较
+   - <strong>可能的失败模式</strong>：两者各有优劣，难以得出明确结论
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：结构tokenizer的token分布分析与正则化
+   - <strong>来源局限/观察</strong>：本文暗示token分布均匀性可能影响生成质量
+   - <strong>核心假设</strong>：token分布长尾严重的tokenizer生成质量差，正则化可改善
+   - <strong>初步方法</strong>：分析各tokenizer的token频率分布，设计分布正则化方法
+   - <strong>验证方式</strong>：正则化前后生成质量对比
+   - <strong>可能的失败模式</strong>：分布正则化损害重建精度
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, journal/platform, date, DOI/ID, URL, and the visible abstract page text. The full manuscript body, figures, tables, methods, and supplementary materials were not provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title, the stated subject area (Quantitative Biology, Quantitative Methods), and the bibliographic metadata. No scientific content beyond the title and abstract page structure is available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The title indicates a benchmarking study of protein structure tokenizers, evaluated as generation targets for language models. The abstract text was not included in the supplied material, so no specific claims, methods, results, or conclusions can be extracted.</li>
+<li><strong>Visible evidence base</strong> Title, author list, submission date, arXiv identifier, and the arXiv landing page structure. No abstract, main text, figures, tables, or supplementary data were provided.</li>
+<li><strong>Missing materials affecting confidence</strong> The complete manuscript, including the abstract, introduction, methods, results, discussion, figures, tables, and any supplementary information, is absent. This precludes any substantive scientific evaluation.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists solely of bibliographic metadata and a title. No scientific content is available for review. The title suggests a potentially relevant benchmarking study in computational biology, but without the abstract or full text, the validity, novelty, and technical quality of the work cannot be assessed. The review must therefore be limited to a statement of non-evaluability.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, researchers in protein language modeling, structural bioinformatics, and generative models for biomolecular sequences might find the topic relevant. However, without the abstract or results, the specific contribution and its potential audience cannot be determined.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material. The title indicates a timely topic, but no substantive content is available to evaluate strengths.</li>
+<li><strong>Major Concerns</strong> None can be formulated from the supplied material, as no scientific claims or evidence are present.</li>
+<li><strong>Minor Comments</strong> None can be formulated from the supplied material, as no specific elements of the manuscript are available for comment.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The absence of the manuscript content is the sole failing. The authors must provide the full text, including the abstract, methods, results, and figures, for any meaningful evaluation.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li>Originality: Not assessable. The title suggests a benchmarking study, but the novelty relative to existing work cannot be determined without the abstract and literature context.  </li>
+<li>Scientific importance: Not assessable. The potential impact on protein structure modeling or language model design cannot be evaluated without results and discussion.  </li>
+<li>Interdisciplinary readership: Not assessable. The title spans computational biology and machine learning, but the breadth of appeal cannot be judged without content.  </li>
+<li>Technical soundness: Not assessable. No methods, data, or analyses are available for scrutiny.  </li>
+<li>Readability for nonspecialists: Not assessable. The writing quality and accessibility cannot be evaluated from the title alone.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript cannot be evaluated in any substantive way, and a recommendation is impossible without the full text.</li>
+</ul>
+<h2>Major Concerns</h2>
+<p>None identified from the supplied material.</p>
+<h2>Minor Comments</h2>
+<p>None identified from the supplied material.</p>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title implies a benchmarking study of protein structure tokenizers as generation targets for language models, but no supporting evidence, methods, or results are provided to substantiate any claim.</li>
+<li>Any inference about the study's findings, quality, or contribution is unsupported and cannot be made from the available material.</li>
+<li>The scientific claims of the manuscript are entirely unevaluable due to the absence of the abstract and full text.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

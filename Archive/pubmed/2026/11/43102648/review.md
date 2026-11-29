@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Feasibility and scientific soundness of the proposed multiscale workflow as described in the abstract; no evaluation of full methodology details, numerical results, or validation statistics
+- **Shared manuscript claim summary** The authors propose a multiscale computational workflow combining molecular docking, coarse-grained molecular dynamics, and all-atom annealing to predict D-peptide binding modes, validated on the alpha7 nAChR-(DR)KP1794 system
+- **Visible evidence base** Abstract text only; no figures, tables, or supplementary materials provided
+- **Missing materials affecting confidence** Full methodology, force field parameterization details, validation metrics, comparison with experimental data, and system preparation protocols
+
+## Reviewer
+- **Overall assessment** The abstract presents a pragmatic and potentially useful computational pipeline for a challenging problem in peptide therapeutics. However, the current evidence base is insufficient to assess whether the workflow achieves its stated goal of accurate D-peptide binding mode prediction. Key technical details regarding force field treatment of non-canonical residues, validation against experimental structures, and quantitative performance metrics are absent. The work may be of interest to computational chemists and structural biologists, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational chemists developing peptide docking protocols, researchers in mirror-image drug design, and structural biologists studying nicotinic acetylcholine receptor interactions. The workflow addresses a recognized gap in handling non-canonical residues, which is relevant to the broader peptide therapeutics community.
+- **Major strengths** The workflow integrates multiple established computational tools in a logical sequence, addressing conformational sampling limitations through a multiscale approach. The explicit use of Martini 3 and Amber-ff19SB reflects current best practices. The focus on a biologically relevant target (alpha7 nAChR) with a clinically relevant peptide adds translational significance.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The workflow "predicts D-peptide binding modes" with accuracy implied by the validation claim
+  - **Evidence pointer** Methods section, abstract; location not provided
+  - **Concern** The abstract does not specify how D-amino acids are parameterized in the Amber-ff19SB force field, which is designed for L-amino acids. The claim of a "generalized" pipeline requires explicit treatment of non-canonical residues, but no parameterization strategy is described.
+  - **Why it matters** Incorrect or ad hoc parameterization of D-residues would compromise the physical accuracy of all downstream simulations, undermining the core claim of predictive capability.
+  - **Resolution test** Provide explicit details on D-residue parameterization (e.g., GAFF parameters, manual chirality correction, or validation against known D-peptide structures) and demonstrate that the force field reproduces experimental observables for a test set.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validation rigor
+  - **Claim pointer** "The methodology is validated on the alpha7 nAChR-(DR)KP1794 system"
+  - **Evidence pointer** Validation section, abstract; location not provided
+  - **Concern** No quantitative validation metrics are reported. It is unclear whether the predicted binding mode matches a crystallographic or cryo-EM structure, or whether the comparison is against computational benchmarks only. The term "validated" is used without specifying the ground truth.
+  - **Why it matters** Without a defined reference structure or experimental binding affinity data, the accuracy of the predicted binding mode cannot be assessed. This is central to the paper's contribution.
+  - **Resolution test** Report root-mean-square deviation (RMSD) of the predicted pose against an experimental structure, or provide binding free energy comparisons with experimental IC50 or Kd values, including error estimates.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Reproducibility
+  - **Claim pointer** The workflow is "generalized" and "pragmatic"
+  - **Evidence pointer** Methods section, abstract; location not provided
+  - **Concern** The abstract lacks details on clustering criteria, simulation lengths, number of replicas, convergence checks, and selection of final poses. These parameters are critical for reproducibility and for assessing whether the sampling is sufficient.
+  - **Why it matters** A multiscale workflow's utility depends on its transferability. Without clear parameter choices and convergence criteria, other researchers cannot apply or benchmark the method.
+  - **Resolution test** Provide a step-by-step protocol with all key parameters (e.g., k-means cluster count, simulation time per replica, annealing ramp rate, number of independent runs) and demonstrate convergence via block averaging or similar metrics.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract, Methods
+  - **Evidence pointer** Location not provided
+  - **Issue** The phrase "non-mirror-image binding modes" is ambiguous. It is unclear whether this refers to modes that are not related by mirror symmetry to L-peptide binding, or to a specific experimental observation.
+  - **Required correction** Clarify the intended meaning and provide a specific example or reference to the experimental observation being addressed.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract, Methods
+  - **Evidence pointer** Location not provided
+  - **Issue** The abstract mentions MM-PBSA for binding free energy calculation but does not state whether entropy contributions are included, which is a known limitation of this method.
+  - **Required correction** State whether entropy is neglected and discuss the implications for the reported free energies, or provide a justification for the approximation.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Presentation
+  - **Affected element** Abstract, Context
+  - **Evidence pointer** Location not provided
+  - **Issue** The claim that "current AI-driven tools often lack coverage of non-canonical residues" is presented without citation or specific examples, which weakens the motivation.
+  - **Required correction** Add references to specific AI tools and their limitations regarding non-canonical residues, or soften the claim to reflect the current state of the literature.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (D-residue parameterization) and R1-M2 (validation against experimental ground truth) are blocking. Without addressing these, the core claim of accurate D-peptide binding mode prediction is not supported.
+- **Assessment against Nature-style criteria** Originality: Moderate. The multiscale integration is not entirely novel, but the specific application to D-peptides is a niche contribution. Scientific importance: Moderate. The work addresses a real gap but the impact is limited to a specialized community. Interdisciplinary readership: Low. The abstract is highly technical and unlikely to attract readers outside computational chemistry. Technical soundness: Not assessable from the abstract alone, with specific concerns on force field treatment and validation. Readability for nonspecialists: Poor. The abstract assumes familiarity with multiple software packages and methods without sufficient context.
+- **Recommendation posture** Currently not established from the provided evidence. The workflow is plausible and the target problem is relevant, but the abstract does not provide sufficient technical detail or validation to support the claims. A revised manuscript with explicit parameterization details, quantitative validation, and convergence analysis could change this assessment.
+
+## Risk / unsupported claims
+- The claim of "accurate prediction" of D-peptide binding modes is unsupported without quantitative validation metrics.
+- The "generalized" nature of the workflow is unsubstantiated, as only a single system is tested.
+- The statement that the workflow "overcomes kinetic traps" via thermal cycling is not supported by any convergence or sampling analysis.
+- The relevance of the alpha7 nAChR-(DR)KP1794 system as a representative test case is not justified.
+- The comparison with "current AI-driven tools" is made without specific examples or benchmarks.

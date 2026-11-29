@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report a combinatorial engineering strategy for the GH11 xylanase T-Xyn from *Talaromyces thermophilus* F1208, integrating flexibility analysis, consensus free-energy screening, and iterative combinatorial design. They claim the optimal variant B3 (F1Q/D53P/N68P) shows an optimum temperature of 75 degrees C, a half-life of 203.87 min at 70 degrees C (5.9-fold that of wild type), and a 2.4-fold increase in catalytic efficiency. They further claim that B3 accelerates xylooligosaccharide production with xylobiose and xylotriose as predominant products, and that structural and molecular dynamics analyses support a model linking global compactness, redistributed flexibility, catalytic-cleft reshaping, and enhanced enzyme-substrate contacts to the improved properties.
+- **Visible evidence base** Abstract text only; no experimental details, sequence alignments, structural coordinates, kinetic data tables, or MD simulation parameters are provided
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, supplementary data, statistical analyses, raw kinetic and thermostability measurements, MD simulation protocols and convergence criteria, structural models and validation metrics
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable engineering achievement with clear industrial relevance. The integration of multiple computational and experimental approaches is commendable, and the reported improvements in both thermostability and catalytic efficiency are notable. However, the abstract alone provides insufficient detail to evaluate the robustness of the claims. Key issues include the lack of statistical context for the reported fold-changes, the absence of information on how nonadditive effects were systematically addressed, and the limited mechanistic evidence supporting the proposed structural model. The work is likely of interest to the enzyme engineering and biocatalysis communities, but the case is not fully established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in enzyme engineering, protein design, and industrial biotechnology would find this work relevant. The reported thermostable xylanase variant has potential applications in biomass valorization, feed processing, and the food industry. The proposed framework combining flexibility analysis, consensus energy screening, and combinatorial design may also interest computational protein engineers seeking transferable strategies for other enzyme families.
+- **Major strengths** The combinatorial approach is well conceived, integrating multiple orthogonal criteria. The reported improvements are substantial, particularly the 5.9-fold increase in half-life and the 2.4-fold increase in catalytic efficiency achieved simultaneously. The product profile analysis adds practical relevance. The use of molecular dynamics simulations to propose a mechanistic model is appropriate and strengthens the conceptual framework.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The optimal variant B3 exhibited a half-life of 203.87 min at 70 degrees C (5.9-fold that of T-Xyn) and a 2.4-fold increase in catalytic efficiency.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports fold-changes and absolute values without any indication of measurement error, replicate numbers, or statistical significance. It is unclear whether the 5.9-fold and 2.4-fold improvements are mean values with associated variance, and whether these differences are statistically significant under appropriate tests.
+  - **Why it matters** Without statistical context, the reader cannot assess the reliability or reproducibility of the reported improvements. Enzyme kinetic and thermostability measurements are inherently variable, and the absence of error estimates undermines confidence in the central quantitative claims.
+  - **Resolution test** Provide mean values with standard deviations or confidence intervals, replicate counts, and statistical test results for all reported kinetic and thermostability parameters.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** Beneficial substitutions were identified, whereas their combinations exhibited background-dependent and nonadditive effects.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states that combinations exhibited nonadditive effects but does not describe how these effects were quantified, how many combinations were tested, or how the final variant B3 was selected from the combinatorial space. The phrase "iterative combinatorial design" suggests a specific strategy, but the details are absent.
+  - **Why it matters** Nonadditivity is a central finding that justifies the combinatorial approach. Without information on the screening strategy, the number of variants tested, and the criteria for selecting B3, the reader cannot evaluate whether the design process was systematic or whether the final variant was identified through a robust and reproducible pipeline.
+  - **Resolution test** Describe the combinatorial library design, the number of variants constructed and screened, the selection criteria at each iteration, and the quantitative assessment of additivity versus nonadditivity for intermediate combinations.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** Structural inspection and molecular dynamics simulations supported a model in which increased global compactness and spatially redistributed flexibility were associated with improved thermostability, whereas subtle catalytic-cleft reshaping and enhanced enzyme-substrate contacts may facilitate substrate accommodation and catalysis.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The mechanistic model is presented as supported by structural inspection and MD simulations, but no quantitative metrics are provided. There is no mention of specific structural parameters, simulation lengths, force fields, convergence criteria, or comparison with the wild-type enzyme under identical conditions.
+  - **Why it matters** The proposed model is a key intellectual contribution of the work. Without quantitative support, such as radius of gyration values, per-residue root-mean-square fluctuation comparisons, binding free energy estimates, or contact frequency analyses, the model remains speculative and cannot be distinguished from post hoc rationalization.
+  - **Resolution test** Provide quantitative MD-derived metrics comparing B3 and wild-type T-Xyn, including simulation protocols, convergence assessments, and statistical comparisons of structural and dynamic properties. Include structural figures or tables that directly support the claims of cleft reshaping and enhanced enzyme-substrate contacts.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "sequence-wide consensus free-energy screening" is used without explanation of the underlying method. Nonspecialist readers may not understand what this screening entails or how it differs from other consensus-based design approaches.
+  - **Required correction** Briefly define the method or provide a citation that allows readers to access the methodological details.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Claim of transferable framework
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract claims the framework is "potentially transferable" to other GH11 xylanases, but no evidence is presented to support this generality. The claim is speculative and not substantiated by any comparative analysis across enzymes.
+  - **Required correction** Either temper the claim to reflect that transferability is a hypothesis to be tested, or provide preliminary evidence from application to another enzyme.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Product profile claim
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The statement that B3 "accelerated xylooligosaccharide production while retaining xylobiose and xylotriose as the predominant products" lacks quantitative detail. It is unclear what degree of acceleration was observed and how the product profile was quantified.
+  - **Required correction** Provide quantitative data on product yields, reaction rates, and product distribution, ideally with comparison to the wild-type enzyme under matched conditions.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (lack of statistical context for quantitative claims), R1-M2 (insufficient detail on combinatorial screening strategy), R1-M3 (mechanistic model not quantitatively supported)
+- **Assessment against Nature-style criteria** Originality: The integration of flexibility analysis, consensus free-energy screening, and iterative combinatorial design is a reasonable combination, though each component is established in the literature. The specific application to GH11 xylanase cooptimization is a useful contribution but not conceptually novel. Scientific importance: The reported improvements are practically significant for industrial applications, and the work addresses a known challenge in enzyme engineering. However, the broader scientific impact beyond the specific enzyme is not yet demonstrated. Interdisciplinary readership: The work bridges protein engineering, computational biology, and industrial biotechnology, and would appeal to readers across these fields. Technical soundness: Cannot be fully assessed from the abstract. The absence of statistical detail and quantitative structural evidence prevents verification of the central claims. Readability for nonspecialists: The abstract is generally clear, though some methodological terms require elaboration.
+- **Recommendation posture** Currently not established from the provided evidence. The work has clear potential and the reported results are promising, but the abstract alone does not provide sufficient detail to verify the quantitative claims, the design strategy, or the mechanistic model. A full manuscript with complete methods, statistical analyses, and quantitative structural data would be required to assess whether the case is established.
+
+## Risk / unsupported claims
+- The claim that the framework is "potentially transferable" to other GH11 xylanases is unsupported by any comparative evidence.
+- The mechanistic model linking global compactness, redistributed flexibility, cleft reshaping, and enhanced enzyme-substrate contacts to improved properties is not quantitatively supported in the abstract.
+- The reported fold-changes in half-life and catalytic efficiency are presented without statistical context and cannot be evaluated for reliability.
+- The claim that B3 "accelerated xylooligosaccharide production" is not quantified and cannot be assessed.

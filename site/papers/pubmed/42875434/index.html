@@ -151,7 +151,7 @@
 <li><strong>模块</strong>：
   1. <strong>前向扩散</strong>：在联合空间 (x, η) 上定义 OU 过程，η 包含 α（压力/化学势）和 β⁻¹（温度）
   2. <strong>Score 网络</strong>：学习联合 score ∇_{(x,η)} log p(x, η)，输入为 x, η, 时间 t
-  3. <strong>指数倾斜先验</strong>：先验分布为 N(α, β⁻¹I<strong>)，均值</strong>α 决定，方差由 β⁻¹ 决定
+  3. <strong>指数倾斜先验</strong>：先验分布为 N(α, β⁻¹I_d)，均值由 α 决定，方差由 β⁻¹ 决定
   4. <strong>反向采样</strong>：从目标 (α, β⁻¹) 对应的先验出发，用学习到的 score 反向扩散生成样本</li>
 <li><strong>训练</strong>：score matching 目标函数，与标准扩散模型类似但扩展至联合空间</li>
 <li><strong>工具</strong>：未提供具体代码框架；MC 模拟用于格子气体基准，MD（well-tempered metadynamics）用于 CO₂ 基准</li>

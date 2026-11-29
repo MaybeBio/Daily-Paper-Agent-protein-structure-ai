@@ -1,0 +1,108 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, results, discussion, materials and methods) as provided
+- **Assessment boundary** Scientific claims, experimental design, data interpretation, and internal consistency of the presented evidence; no assessment of editorial fit or publication decision
+- **Shared manuscript claim summary** The authors report that the XLOS-associated P151L mutation in the MID1 B-box1 domain enhances E3 ligase activity and alters the interaction with the E2 enzyme Ube2D1, proposing a structural mechanism involving a remodeled conformational ensemble of loop 2 and a distinct binding mode on Ube2D1
+- **Visible evidence base** NMR spectroscopy (HSQC, relaxation, NOESY), ITC binding measurements, in vitro ubiquitination assays, thiolysis assays, MD simulations, HADDOCK docking, PDBsum interface analysis
+- **Missing materials affecting confidence** Raw NMR spectra, complete ITC thermograms, full Western blot images, MD simulation convergence metrics, statistical analysis details, and validation of docking models against experimental data
+
+## Reviewer
+- **Overall assessment** The manuscript presents an interesting and potentially significant observation that a disease-associated mutation in a B-box domain can paradoxically enhance E3 ligase activity through an altered E2 interaction. The combination of functional assays, NMR spectroscopy, and computational modeling is appropriate and the authors are careful in several places to distinguish supported conclusions from hypotheses. However, the central mechanistic claim, that the P151L mutation causes a fundamentally different binding mode on Ube2D1, rests on indirect evidence and computational predictions that are not sufficiently validated. The functional data are convincing for a gain of auto-ubiquitination activity, but the link between the structural observations and the functional outcome, particularly the proposed explanation for loss of α4 poly-ubiquitination, is not established with the current evidence. The manuscript would benefit from additional experiments to directly test the proposed binding mode and to rule out alternative explanations.
+- **Who would be interested in the results, and why** Researchers studying ubiquitin ligase regulation, TRIM family proteins, and the molecular basis of X-linked Opitz syndrome would find these results relevant. The finding that a single point mutation can switch an E3 ligase from substrate-directed to auto-directed activity through altered E2 engagement has broader implications for understanding how E3 ligase specificity is controlled and how disease mutations can cause gain-of-function effects. The methodological approach combining NMR, MD, and docking may also interest structural biologists studying protein-protein interactions.
+- **Major strengths** The study addresses a clinically relevant mutation with a clear functional phenotype. The use of multiple complementary techniques (NMR, ITC, functional assays, MD, docking) is commendable. The authors are appropriately cautious in several interpretations, particularly in distinguishing local conformational changes from global structural disruption. The observation that the P151L mutation enhances rather than abolishes activity is counterintuitive and potentially important. The discussion of proline's role as a conformational constraint is thoughtful and well-contextualized.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence strength for central mechanistic claim
+  - **Claim pointer** The authors claim that the P151L B-box1 domain binds Ube2D1 on the opposite side to where the WT B-box1 binds and adjacent to the canonical RING:E2 interface, and that this different binding mode explains the gain of activity and loss of α4 poly-ubiquitination
+  - **Evidence pointer** Section 2.4, Figure 8, Section 3 (Discussion)
+  - **Concern** The central structural claim of a fundamentally different binding mode is based on HADDOCK docking guided by NMR chemical shift perturbations, but the docking models are not validated against any independent experimental data. The NMR data show perturbations on Ube2D1 residues, but these are not mapped onto a defined structure in a way that demonstrates a distinct binding site. The comparison between WT and P151L binding modes relies on previously published data for WT, and the current manuscript does not present a direct experimental comparison of the two binding modes under identical conditions. The claim that the P151L mutant binds "on the opposite side" is a strong statement that requires direct experimental validation, such as mutagenesis of predicted interface residues followed by binding and activity assays, or structural data on the complex.
+  - **Why it matters** The proposed mechanism is the central novel contribution of the manuscript. If the binding mode is not actually different, the explanation for the gain of activity and loss of α4 poly-ubiquitination collapses. The current evidence is suggestive but not conclusive, and the manuscript overstates the certainty of the structural interpretation.
+  - **Resolution test** Provide direct experimental evidence for the different binding mode, such as mutagenesis of the predicted interface residues on both Ube2D1 and B-box1 P151L followed by binding (ITC or NMR) and activity assays. Alternatively, obtain a high-resolution structure of the complex. At minimum, the authors should present a direct comparison of WT and P151L binding under identical conditions and acknowledge the speculative nature of the docking-based model.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Functional link between structural changes and loss of α4 poly-ubiquitination
+  - **Claim pointer** The authors state that the altered binding mode "may also provide a rationale for why P151L MID1 is unable to polyubiquitinate α4" and later state that the mutation "disrupts its poly-ubiquitination activity"
+  - **Evidence pointer** Abstract, Section 2.2.4, Section 3 (Discussion)
+  - **Concern** The manuscript reports that P151L B-box1 shows enhanced auto-ubiquitination but does not poly-ubiquitinate α4. However, the experiments shown in Figure 4a appear to use α4c and PP2Ac as potential substrates in the presence of the B-box1 domain. The authors do not show a direct comparison of WT B-box1-mediated α4 poly-ubiquitination versus P151L-mediated α4 poly-ubiquitination in the same experiment. The claim that P151L is "unable" to poly-ubiquitinate α4 requires a demonstration that WT B-box1 can poly-ubiquitinate α4 under the same conditions. Furthermore, the proposed mechanism, that the altered binding mode prevents α4 recognition, is not tested. The enhanced auto-ubiquitination could simply be a competitive effect where the mutant B-box1 outcompetes α4 for the E2, rather than a specific loss of substrate recognition.
+  - **Why it matters** The loss of α4 poly-ubiquitination is a key functional consequence of the mutation and is central to the proposed disease mechanism. Without a direct comparison and a test of the proposed mechanism, the claim is not established.
+  - **Resolution test** Perform side-by-side ubiquitination assays with WT and P151L B-box1 in the presence of α4, quantifying both substrate poly-ubiquitination and auto-ubiquitination. Test whether the enhanced auto-ubiquitination is competitive by varying the ratio of B-box1 to α4. If the claim is that P151L cannot recognize α4, perform binding assays between P151L B-box1 and α4c.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Quantitative support for binding affinity claims
+  - **Claim pointer** The authors report a Kd of 10 ± 1.4 µM for the P151L B-box1-Ube2D1 interaction and compare it to previously reported values of 43 ± 9.4 μM (RING) and 34 ± 10.2 μM (WT B-box1), stating that the lower Kd "suggests more optimal binding"
+  - **Evidence pointer** Section 2.2.2, Figure 3c
+  - **Concern** The ITC data are presented as a single Kd value with uncertainty, but no information is provided about the number of replicates, the fitting model, or the quality of the fit. The comparison to previously published values is made across different experimental conditions and potentially different protein preparations. The claim that a 3-4 fold difference in Kd "suggests more optimal binding" is not statistically supported without error analysis and replicate measurements. Furthermore, the authors themselves note that it is "unclear whether slightly tighter binding could singly account for the gain in activity," which undermines the significance of this measurement.
+  - **Why it matters** The binding affinity is presented as evidence for a different interaction mode, but the quantitative support is weak. If the Kd difference is not significant, this line of evidence is not informative.
+  - **Resolution test** Provide replicate ITC measurements with full error analysis, report the fitting model and goodness-of-fit parameters, and perform a statistical comparison between the Kd values. If possible, measure binding under identical conditions for WT and P151L B-box1 in the same experimental session.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Interpretation of NMR relaxation data
+  - **Claim pointer** The authors state that increased R2 values for residues C142, C145, H150, and F156 in the P151L mutant are "consistent with enhanced μs-ms timescale conformational exchange in the loop"
+  - **Evidence pointer** Section 2.1, Figure 1c, Figure S1
+  - **Concern** The R2 data are presented as a difference map (ΔR2), but no quantitative analysis is provided. The claim of enhanced conformational exchange is inferred from increased R2, but R2 can also be affected by other factors such as chemical exchange with the solvent, aggregation, or changes in molecular tumbling. The authors state that quantifying exchange kinetics is "beyond the scope of the present study," which is acceptable, but the interpretation of the R2 data as evidence for conformational exchange should be more cautious. The peak doubling observed for several residues is also interpreted as evidence for two distinct conformations, but alternative explanations such as slow chemical exchange with a binding partner or sample heterogeneity are not discussed.
+  - **Why it matters** The conformational dynamics of loop 2 are central to the proposed mechanism. If the interpretation of the relaxation data is incorrect, the structural argument is weakened.
+  - **Resolution test** Perform a more detailed relaxation dispersion analysis (CPMG or R1ρ) to directly measure conformational exchange. At minimum, the authors should discuss alternative explanations for the increased R2 and peak doubling and temper their conclusions accordingly.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity and precision of language
+  - **Affected element** Abstract, Section 3 (Discussion)
+  - **Evidence pointer** Abstract, Discussion
+  - **Issue** The phrase "gain of E3 ligase activity" in the title and abstract is potentially misleading. The data show increased auto-ubiquitination, but the effect on substrate ubiquitination is a loss of function. The term "gain of activity" should be qualified to specify auto-ubiquitination activity.
+  - **Required correction** Revise the title and abstract to specify "gain of auto-ubiquitination activity" or "gain of E3 ligase auto-activity" to avoid ambiguity.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Internal consistency
+  - **Affected element** Section 2.1, Section 4.4
+  - **Evidence pointer** Section 2.1, Section 4.4
+  - **Issue** The NMR titration experiments are described as being performed at "150 C" in Section 4.4, which is likely a typographical error. The temperature should be specified correctly (likely 15 °C or 25 °C).
+  - **Required correction** Correct the temperature in Section 4.4.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness of methods
+  - **Affected element** Section 4.5
+  - **Evidence pointer** Section 4.5
+  - **Issue** The ITC methods do not specify the number of replicates, the fitting model used, or the stoichiometry of the interaction. This information is necessary for readers to evaluate the reliability of the reported Kd.
+  - **Required correction** Add details on replicate number, fitting model, and stoichiometry to Section 4.5.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Figure quality and data presentation
+  - **Affected element** Figure 3, Figure 4
+  - **Evidence pointer** Figure 3, Figure 4
+  - **Issue** The Western blot data in Figures 3 and 4 are presented without quantification. The claim of "markedly enhanced ubiquitination" would be strengthened by densitometric analysis with error bars from replicate experiments.
+  - **Required correction** Provide quantification of Western blot data with statistical analysis, or state clearly that the data are representative of a specified number of independent experiments.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Discussion of alternative interpretations
+  - **Affected element** Section 3 (Discussion)
+  - **Evidence pointer** Section 3
+  - **Issue** The discussion does not consider alternative explanations for the observed gain of auto-ubiquitination, such as increased protein stability, altered subcellular localization, or changes in the redox state of the zinc-binding residues. The authors should acknowledge these possibilities.
+  - **Required correction** Add a paragraph in the Discussion acknowledging alternative interpretations and explaining why the proposed mechanism is favored.
+  - **Concern ID** R1-m6
+  - **Severity** Minor
+  - **Axis** Referencing and context
+  - **Affected element** Section 1 (Introduction)
+  - **Evidence pointer** Section 1
+  - **Issue** The introduction states that P151L is "associated with hypertralorism, hypospadias, and laryngotracheoesophageal defects" but does not provide a reference for this clinical association. The reference should be provided.
+  - **Required correction** Add the appropriate reference for the clinical phenotype associated with the P151L mutation.
+
+## Risk / unsupported claims
+- The claim that the P151L B-box1 binds Ube2D1 on the opposite side to WT and adjacent to the canonical RING interface is not supported by direct experimental evidence and relies on unvalidated docking models.
+- The claim that the P151L mutation "disrupts" α4 poly-ubiquitination is not directly demonstrated with a side-by-side comparison of WT and P151L activity toward α4.
+- The interpretation of increased R2 values as evidence for enhanced conformational exchange is plausible but not quantitatively established.
+- The statement that the P151L mutation "remodels the conformational ensemble of loop 2" is supported by indirect evidence (chemical shift perturbations, peak doubling, MD simulations) but the functional significance of this remodeling is not directly tested.
+- The claim that the P151L mutation results in a "gain of E3 ligase activity" is only supported for auto-ubiquitination, not for substrate ubiquitination, and the title may overstate the finding.
+
+## Assessment against Nature-style criteria
+- **Originality** The observation that a disease-associated mutation in a B-box domain can enhance rather than abolish E3 ligase activity is novel and counterintuitive. The proposed mechanism involving an altered E2 binding mode is original, though similar concepts have been proposed for other RING E3 ligases.
+- **Scientific importance** The findings have potential importance for understanding the molecular basis of XLOS and for the broader field of ubiquitin ligase regulation. However, the importance is currently limited by the lack of direct validation of the central mechanistic claim. If confirmed, the results could have implications for therapeutic strategies targeting E3 ligase activity.
+- **Interdisciplinary readership** The topic is of interest to structural biologists, biochemists, and clinical geneticists studying ubiquitin pathways and developmental disorders. The methods used (NMR, MD, docking) are accessible to these communities, but the manuscript assumes familiarity with E3 ligase biology that may limit broader readership.
+- **Technical soundness** The experimental design is generally sound, with appropriate use of multiple complementary techniques. However, the lack of validation of the docking models, the incomplete statistical analysis of the ITC data, and the absence of direct functional tests of the proposed mechanism are significant technical weaknesses.
+- **Readability for nonspecialists** The manuscript is clearly written and the logic is generally easy to follow. However, the Discussion could be more accessible by providing a clearer summary of the proposed mechanism in plain language. The figures are not available for review, which limits assessment of their clarity.
+
+## Recommendation posture
+Supportive if technical concerns are resolved. The manuscript addresses an interesting and potentially important question, and the functional data are convincing. However, the central mechanistic claim of a different binding mode is not established from the provided evidence. The authors should either provide direct experimental validation of the proposed binding mode or substantially temper their conclusions. The manuscript would also benefit from a direct comparison of WT and P151L activity toward α4 and from more rigorous quantitative analysis of the binding and relaxation data.

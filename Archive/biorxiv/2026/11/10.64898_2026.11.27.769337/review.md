@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present PanPPI, a protein encoder trained with a ranking loss for proteome-scale protein-protein interaction screening. They claim that PanPPI embeds each protein once, scores pairs at 0.75 million per minute on one H200 GPU, matches or outperforms published models on benchmarks, and that in five eukaryotes its top 1% of pairs contain 52-88% of AlphaFold-Multimer's confident predictions among STRING-linked pairs.
+- **Visible evidence base** Abstract text only; no benchmark details, dataset descriptions, baseline specifications, or evaluation protocols are provided
+- **Missing materials affecting confidence** Full manuscript, methods section, benchmark definitions, baseline model names and versions, dataset compositions, evaluation metrics, statistical significance tests, GPU implementation details, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially useful computational tool for proteome-scale interaction screening, with a plausible design rationale based on ranking loss and cacheable embeddings. However, the evidence provided is insufficient to evaluate the validity of the central claims. Key performance metrics lack context, benchmark comparisons are unspecified, and the relationship between PanPPI's top 1% pairs and AlphaFold-Multimer's confident predictions is presented without methodological detail. The computational throughput claim is specific but unverifiable from the abstract alone. The work may be of interest to the structural biology and proteomics communities, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in computational biology, structural bioinformatics, and proteomics would be interested in PanPPI as a pre-filtering tool to reduce the search space for expensive structure prediction methods like AlphaFold-Multimer. Groups working on large-scale interactome mapping, drug target discovery, and systems biology could benefit from a fast, cacheable embedding approach. The ranking-based training strategy may also interest machine learning researchers developing representation learning methods for biological sequences.
+- **Major strengths** The proposed approach addresses a real bottleneck in proteome-wide interaction screening by enabling fast pair scoring through cached embeddings. The ranking loss formulation is a sensible choice for the screening task, where relative ordering matters more than absolute scores. The reported throughput of 0.75 million pairs per minute suggests practical scalability. The evaluation against AlphaFold-Multimer's confident predictions provides a biologically meaningful reference point.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "PanPPI matched or outperformed published models on benchmarks"
+  - **Evidence pointer** location not provided
+  - **Concern** The abstract states that PanPPI matched or outperformed published models on benchmarks, but no benchmark names, baseline models, evaluation metrics, or dataset details are provided. Without this information, the claim cannot be assessed for fairness of comparison, statistical significance, or generalizability.
+  - **Why it matters** This is the central performance claim of the work. If the benchmark comparisons are not described, readers cannot determine whether the reported performance is meaningful or whether the baselines were selected or tuned in a way that favors PanPPI.
+  - **Resolution test** Provide a detailed benchmark section listing dataset names, baseline model versions, hyperparameter settings, evaluation metrics, and statistical tests. Report performance with confidence intervals or error bars across multiple runs.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "in five eukaryotes its top 1% of pairs contained 52-88% of AlphaFold-Multimer's confident predictions among STRING-linked pairs"
+  - **Evidence pointer** location not provided
+  - **Concern** The abstract reports a range of 52-88% across five eukaryotes, but does not specify which organisms were used, how "confident predictions" were defined, what AlphaFold-Multimer confidence threshold was applied, or how the STRING-linked pair set was constructed. The wide range suggests substantial variability that is not explained.
+  - **Why it matters** This claim is the primary biological validation of PanPPI's utility. Without knowing the organisms, the confidence threshold, and the filtering criteria, the reader cannot judge whether this result is robust or whether it reflects favorable selection of test cases.
+  - **Resolution test** List the five eukaryotes, define the AlphaFold-Multimer confidence threshold, describe the STRING filtering procedure, and report per-organism results. Discuss reasons for the observed variability across organisms.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** "PanPPI trains a cacheable protein encoder with a ranking loss, so each protein is embedded once and pairs are scored at 0.75 million per minute on one H200 GPU"
+  - **Evidence pointer** location not provided
+  - **Concern** The throughput claim of 0.75 million pairs per minute is specific, but no details are given about the embedding dimension, batch size, scoring function, or whether this throughput includes embedding generation or only pair scoring. The architecture of the encoder and the training data are also not described.
+  - **Why it matters** Reproducibility is a core requirement for computational tools. Without architectural details, training data description, and a precise definition of what the throughput measurement includes, other groups cannot replicate or build upon this work.
+  - **Resolution test** Provide a complete methods section describing the encoder architecture, training data, loss function, scoring procedure, and a precise benchmark protocol for the throughput measurement.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract terminology
+  - **Evidence pointer** Abstract
+  - **Issue** The term "ranking-trained protein embeddings" is used without explaining what ranking loss means in this context or why it is advantageous for interaction screening.
+  - **Required correction** Add one sentence in the abstract explaining that the model is trained to order interacting pairs above non-interacting pairs, which is more aligned with the screening task than classification or regression objectives.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Contextual framing
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract does not state how PanPPI compares to existing fast screening methods beyond "published models," nor does it explain the practical significance of the 52-88% recall range in terms of downstream cost savings.
+  - **Required correction** Briefly mention the current state of the art for fast interaction screening and state the practical implication of the recall range, such as the fraction of AlphaFold-Multimer runs that could be avoided.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Evaluation scope
+  - **Evidence pointer** Abstract
+  - **Issue** The evaluation is limited to five eukaryotes, but the abstract does not indicate whether any prokaryotic or viral interactomes were tested, which would broaden the applicability claim.
+  - **Required correction** State whether the method generalizes beyond eukaryotes or explicitly limit the applicability claim to eukaryotic interactomes.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The benchmark comparison, the AlphaFold-Multimer validation, and the throughput measurement are all insufficiently specified to support the abstract's claims.
+- **Assessment against Nature-style criteria** 
+  - Originality: The ranking-based training approach for cacheable protein embeddings is a reasonable incremental contribution, but the abstract does not demonstrate conceptual novelty beyond existing embedding-based interaction prediction methods.
+  - Scientific importance: The problem of proteome-scale interaction screening is important, and a fast pre-filtering tool would be valuable. However, the abstract does not quantify the practical impact or compare against the full range of existing approaches.
+  - Interdisciplinary readership: The work bridges machine learning and structural biology, which could attract readers from both communities. The abstract is accessible but lacks sufficient technical detail for either audience to fully evaluate the claims.
+  - Technical soundness: Not assessable from the abstract. The core claims lack methodological detail, and no statistical or validation evidence is presented.
+  - Readability for nonspecialists: The abstract is generally clear but uses terms like "ranking loss" and "cacheable" without explanation, which may hinder nonspecialist understanding.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible approach with potentially useful properties, but the absence of methodological detail and validation context prevents assessment of the central claims. The authors should provide the full manuscript with detailed methods, benchmark descriptions, and per-organism results before the work can be evaluated.
+
+## Risk / unsupported claims
+- The claim that PanPPI "matched or outperformed published models on benchmarks" is unsupported because no benchmarks, baselines, or metrics are specified.
+- The claim that "top 1% of pairs contained 52-88% of AlphaFold-Multimer's confident predictions" is unsupported because the organisms, confidence threshold, and pair set construction are not described.
+- The throughput claim of "0.75 million per minute" is unverifiable because the measurement protocol and hardware configuration are not specified.
+- The generalizability of the method beyond the five eukaryotes mentioned is not assessable from the abstract.

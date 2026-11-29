@@ -1,0 +1,94 @@
+## Review setup
+- **Input scope** Full manuscript text, including abstract, introduction, results and discussion, conclusion, methods, and supplementary material description.
+- **Assessment boundary** Scientific soundness, methodological rigor, validity of claims relative to the presented evidence, and clarity of presentation. No assessment of editorial fit or journal-specific policy.
+- **Shared manuscript claim summary** The authors benchmark three ML-based structure prediction models (Boltz-2, Chai-1, AlphaFold3) for viral nanobody epitope prediction, report AF3 as the best performer, propose confidence thresholds (ipTM ≥ 0.8 or ipTM ≥ 0.6 with CDR3 pLDDT ≥ 60) to filter predictions, evaluate the impact of multimeric state and glycosylation on prediction success, and apply these guidelines to two design problems involving VEEV nanobodies and the broadly neutralizing nanobody CC3.
+- **Visible evidence base** Abstract, full results and discussion, conclusion, methods, and supplementary material description. No figures, tables, or supplementary data files were provided.
+- **Missing materials affecting confidence** All figures, tables, supplementary figures (Figure S1, S4, S5, S6, S7, S8, S10), supplementary tables, and the actual data sets (n = 40 and n = 71) are not available. Statistical test details and exact numerical values for many reported results are absent.
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a timely and practically relevant question, namely how well current ML-based structure prediction tools perform on viral nanobody epitope prediction, and provides a set of practical guidelines. The benchmarking design is reasonable, and the inclusion of confidence metrics, multimer choice, and glycosylation is thoughtful. However, the evidence base as provided is insufficient to fully evaluate the strength of the claims. Key figures and tables are missing, statistical analyses are not described in sufficient detail, and several claims appear to extend beyond what the described methods can support. The manuscript has potential, but the current version does not establish the case convincingly.
+- **Who would be interested in the results, and why** Computational structural biologists, antibody and nanobody engineers, and researchers developing ML-based tools for protein structure prediction would be interested. The practical guidelines for AF3 usage, particularly regarding seed numbers, confidence thresholds, multimer choice, and glycosylation, are directly actionable for those using such models in therapeutic antibody discovery pipelines.
+- **Major strengths** The study addresses a specific and practically important gap, namely viral nanobody epitope prediction, rather than generic antibody-antigen prediction. The benchmarking uses a post-training-cutoff data set, which reduces the risk of data leakage. The exploration of AF3-specific features (multimer state, glycosylation) is a useful contribution. The application to two real design problems demonstrates potential utility.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The claim that AF3 outperforms Boltz-2 and Chai-1, with success rates of 33%, 50%, and 65% at 1, 10, and 100 seeds, respectively, versus 18% and 30% for Boltz-2 and Chai-1.
+  - **Evidence pointer** Results and Discussion, "Benchmarking between Structure Prediction Models"; Figure 1 (not provided)
+  - **Concern** The central benchmarking claim is presented without the corresponding figure or underlying data. The reader cannot assess the distribution of DockQ scores, the variance across targets, or whether the differences are statistically significant. The sample size (n = 40) is modest, and no confidence intervals or statistical tests are reported. Without the figure and raw data, this claim is not verifiable.
+  - **Why it matters** This is the primary result of the paper. If the performance differences are not robust or are driven by a few outliers, the recommended workflow would be on shaky ground.
+  - **Resolution test** Provide Figure 1 and a supplementary table with per-target DockQ scores for all models and seed counts. Report statistical significance (e.g., paired tests) and effect sizes.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The claim that a strict ipTM cutoff of 0.8, or a combination of ipTM ≥ 0.6 with CDR3 pLDDT ≥ 60, reliably excludes incorrect predictions while retaining most successful ones.
+  - **Evidence pointer** Results and Discussion, "Comparison of Confidence Metrics"; Figure 2 (not provided); Table 1 (not provided)
+  - **Concern** The confidence metric analysis is described only in text. The receiver-operating-characteristic or precision-recall style analysis that would justify specific cutoffs is not shown. The numbers of true positives, false positives, true negatives, and false negatives at the proposed thresholds are not reported. The claim of "reliably excludes" is therefore not supported by the visible evidence.
+  - **Why it matters** These thresholds are a key practical output of the paper. If they are not well-calibrated, users may either discard valid predictions or accept invalid ones.
+  - **Resolution test** Provide the full confusion matrix or a plot of sensitivity/specificity versus threshold for ipTM and CDR3 pLDDT. Report the exact counts of correct and incorrect predictions retained and excluded at the proposed cutoffs.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Methodological clarity
+  - **Claim pointer** The claim that the choice of antigen multimeric state and inclusion of N-glycosylation can be decisive for epitope success, with specific examples given (e.g., Nb 56, V2C3, Nanosota-EB2).
+  - **Evidence pointer** Results and Discussion, "Viral Antigen Glycosylation" and "Applications of In Silico Structure Prediction and Design"; Figures 3, 4, 5 (not provided)
+  - **Concern** The text describes target-specific effects but does not provide a systematic analysis. For example, the claim that glycosylation improved prediction for Nanosota-EB2 but not for Nanosota-MB1 is presented as a single observation. The criteria for selecting the five glycoproteins for the glycosylation analysis are not stated. The relationship between d_min, SASA, and the benefit of glycosylation is discussed qualitatively but not tested quantitatively.
+  - **Why it matters** The practical recommendation to include glycosylation depends on knowing when it helps and when it does not. Anecdotal evidence is insufficient for a general guideline.
+  - **Resolution test** Provide a systematic comparison across all targets with and without glycosylation, with quantitative metrics (e.g., DockQ improvement) and a statistical test of the effect of d_min or SASA on improvement.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Claim support
+  - **Claim pointer** The claim that all generative deep learning-derived VEEV nanobodies yielded unsuccessful predictions, while all naturally derived nanobodies yielded successful predictions.
+  - **Evidence pointer** Results and Discussion, "Applications of In Silico Structure Prediction and Design"; Figure 5 (not provided)
+  - **Concern** This is a striking and potentially important observation, but it is based on a small number of nanobodies (n = 9, of which 4 generative and 5 natural). The text does not discuss possible confounders, such as differences in target epitope, sequence length, or framework regions between the two groups. The claim as stated is too strong for the sample size.
+  - **Why it matters** If this finding is robust, it has major implications for generative nanobody design. If it is an artifact of small sample size or confounding variables, it could mislead.
+  - **Resolution test** Acknowledge the small sample size explicitly. Provide per-nanobody details (origin, target, DockQ score) in a supplementary table. Discuss potential confounders and temper the claim accordingly.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract and Results, "Benchmarking between Structure Prediction Models"
+  - **Evidence pointer** Abstract; Results and Discussion, "Benchmarking between Structure Prediction Models"
+  - **Issue** The abstract states AF3 success "rose from 33% with a single seed to 50% and 65% with 10 and 100 seeds-per-target." The Results section repeats this. It is unclear whether the 33% figure for a single seed is statistically distinguishable from the 30% for Chai-1. The text says "nearly equivalent" but does not provide a test.
+  - **Required correction** Add a brief statement on whether the single-seed difference between AF3 and Chai-1 is within sampling error, or remove the implication of equivalence.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Methods, "Benchmarking Data Set Selection"
+  - **Evidence pointer** Methods, "Benchmarking Data Set Selection"
+  - **Issue** The data set selection criteria are described, but the actual list of PDB IDs is not provided in the text. The reader cannot reproduce the data set without going to the supplementary material, which was not supplied.
+  - **Required correction** Include the list of PDB IDs in a supplementary table and reference it explicitly in the text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Statistical rigor
+  - **Affected element** Results and Discussion, "Comparison of Confidence Metrics"
+  - **Evidence pointer** Results and Discussion, "Comparison of Confidence Metrics"; Table 1 (not provided)
+  - **Issue** The correlation coefficients (Pearson rho) for ipSAE and ipSAEd0dom are reported, but no confidence intervals or p-values are given. The comparison to ipTM is qualitative.
+  - **Required correction** Report confidence intervals for the correlation coefficients and state whether the differences between metrics are statistically significant.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Results and Discussion, "Viral Antigen Glycosylation"
+  - **Evidence pointer** Results and Discussion, "Viral Antigen Glycosylation"; Figure 4 (not provided)
+  - **Issue** The text states that including glycosylation "led to a more distinct epitope away from the canonical glycosylation sites" for Nb N425. It is unclear whether "more distinct" means more accurate relative to the reference structure, or simply different. The subsequent sentence references Figure 4b, which is not available.
+  - **Required correction** Clarify whether the predicted epitope with glycosylation is closer to the reference epitope, and quantify the improvement.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Results and Discussion, "Applications of In Silico Structure Prediction and Design"
+  - **Evidence pointer** Results and Discussion, "Applications of In Silico Structure Prediction and Design"
+  - **Issue** The term "handshake glycosylation" is used without a definition or citation. It is not a standard term in the field.
+  - **Required correction** Define the term on first use, or replace with a more standard description (e.g., "interprotomer glycosylation").
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The central performance claims and the proposed confidence thresholds cannot be evaluated without the corresponding figures, tables, and raw data. The statistical basis for the thresholds is not described. R1-M3 and R1-M4, while not blocking, require substantial additional evidence or tempering of claims.
+- **Assessment against Nature-style criteria** Originality: moderate. The specific focus on viral nanobody epitopes and the systematic evaluation of AF3-specific features (multiseed, glycosylation, multimer) is a useful niche contribution, but the general approach of benchmarking AF3 against other models is not new. Scientific importance: moderate. The results are practically useful for the nanobody engineering community, but the impact is incremental rather than transformative. Interdisciplinary readership: limited. The work is primarily of interest to computational structural biologists and antibody engineers. Technical soundness: not fully assessable from the provided material. The methods are described, but the absence of figures, tables, and statistical details prevents verification. Readability for nonspecialists: the manuscript is written for a specialist audience and is generally clear, though some terms (e.g., "handshake glycosylation") need definition.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript addresses a relevant question and the described workflow is sensible, but the central quantitative claims are not verifiable without the missing figures, tables, and data. The authors should be invited to resubmit a revised version that includes the full evidence base, statistical analyses, and a more cautious interpretation of the generative nanobody finding.
+
+## Risk / unsupported claims
+- The claim that AF3 outperforms Boltz-2 and Chai-1 at specific success rates is unsupported without Figure 1 and per-target data.
+- The claim that ipTM ≥ 0.8 or ipTM ≥ 0.6 + CDR3 pLDDT ≥ 60 "reliably excludes" incorrect predictions is unsupported without the confusion matrix or equivalent analysis.
+- The claim that all generative nanobodies failed while all natural nanobodies succeeded is unsupported given the small sample size and lack of confounder analysis.
+- The claim that glycosylation improves prediction for some targets but not others is presented anecdotally and is not systematically tested.
+- The prediction of CC3 binding to EEEV and TONV is speculative and is not supported by experimental validation, which the authors do not claim, but the language in the Results section could be read as implying more confidence than is warranted.

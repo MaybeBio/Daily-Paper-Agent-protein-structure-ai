@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions presented in the abstract, as no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The abstract claims that ProteinMPNN, an AI-based protein design method, represents a breakthrough in protein engineering, offers methodological advantages over conventional semi-rational design and other models such as Rosetta, and has demonstrated progress in industrial enzyme engineering and biomanufacturing. The article is positioned as a systematic review of technical principles, workflow, comparative performance, and application prospects.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, case studies, or quantitative results are available
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, detailed comparison data, case study descriptions, literature coverage, and any quantitative benchmarks or validation results
+
+## Reviewer
+- **Overall assessment** The abstract presents a reasonable and timely topic, namely the application of ProteinMPNN in protein engineering for biomanufacturing. However, as an abstract, it is largely descriptive and programmatic, with no specific evidence, quantitative outcomes, or critical analysis visible. The claims of "breakthrough progress" and "profound paradigm shift" are assertive but unsupported by any data or comparative results in the provided material. The review's value will depend entirely on the depth and rigor of the full text, which cannot be assessed from the abstract alone.
+- **Who would be interested in the results, and why** Researchers in synthetic biology, enzyme engineering, and biomanufacturing would be the primary audience. Those working on AI-driven protein design, computational enzyme optimization, and industrial biocatalysis would find a systematic review of ProteinMPNN useful, particularly if it provides practical guidance on model selection and workflow integration. The topic also holds relevance for computational biologists and bioinformaticians interested in generative models for protein sequences.
+- **Major strengths** The topic is timely and of high relevance to an active research area. The abstract clearly identifies a practical bottleneck in biomanufacturing, namely the difficulty of tailoring enzymes for industrial conditions, and positions ProteinMPNN as a potential solution. The planned scope, including a comparison with Rosetta and a focus on industrial applications, is coherent and potentially valuable.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The abstract claims that ProteinMPNN has made "breakthrough progress" and is driving a "profound paradigm shift" in protein engineering, and that it offers methodological advantages over conventional semi-rational design and Rosetta.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The abstract asserts significant advances and superiority without presenting any quantitative data, benchmark results, or specific case outcomes. No metrics such as success rates, stability improvements, catalytic efficiency gains, or comparative performance against Rosetta are provided.  
+  - **Why it matters** For a review article, the credibility of such strong claims rests on the evidence synthesized from primary literature. Without visible data or at least a summary of key findings, the claims remain unsubstantiated and cannot be evaluated.  
+  - **Resolution test** The full text must include specific examples with quantitative outcomes, such as improved thermostability, activity, or expression levels, and a critical comparison with Rosetta or other methods, ideally with numerical benchmarks or clearly cited primary data.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Scope and depth of review  
+  - **Claim pointer** The abstract states that the article "systematically describes" technical principles, workflow, and methodological advantages, and "reviews" research progress in industrial enzyme engineering.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The abstract does not indicate the breadth of literature covered, the criteria for study selection, or the depth of analysis. It is unclear whether the review is comprehensive, critical, or merely descriptive. The absence of any mention of limitations, controversies, or conflicting results in the field is notable.  
+  - **Why it matters** A systematic review must demonstrate methodological rigor in literature selection and synthesis. Without this, the article risks being a narrative summary rather than a critical assessment, which limits its utility as a reference.  
+  - **Resolution test** The full text should describe the search strategy, inclusion criteria, and a structured synthesis of findings, including a discussion of limitations and unresolved challenges in the field.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Novelty and added value  
+  - **Claim pointer** The abstract implies that the article provides a novel synthesis and outlook for industrial implementation.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** Given the rapid growth of AI-based protein design literature, it is unclear what new insights or perspectives this review offers beyond existing publications. The abstract does not state what is novel about the review's approach, framework, or conclusions.  
+  - **Why it matters** For a review to be publishable in a high-impact venue, it must offer added value, such as a new conceptual framework, a critical re-evaluation of existing data, or a practical decision guide for practitioners. Without this, the review may be redundant.  
+  - **Resolution test** The full text should clearly articulate the review's unique contribution, such as a new classification of applications, a comparative decision framework, or an evidence-based roadmap for industrial adoption.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity and specificity  
+  - **Affected element** Abstract wording  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Issue** The phrase "profound paradigm shift" is vague and rhetorical. It does not specify what the shift entails in practical terms.  
+  - **Required correction** Replace with a concrete description of how ProteinMPNN changes the design workflow, such as enabling broader sequence exploration or reducing reliance on structural templates.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Comparative analysis  
+  - **Affected element** Comparison with Rosetta  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Issue** The abstract mentions a comparison with Rosetta but does not indicate the basis of comparison, such as accuracy, speed, or ease of use.  
+  - **Required correction** Specify the comparison criteria in the abstract or ensure the full text clearly defines them.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Readability for nonspecialists  
+  - **Affected element** Terminology  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Issue** Terms such as "semi-rational design" and "sequence search space" are used without brief explanation, which may limit accessibility for readers outside the immediate field.  
+  - **Required correction** Add brief clarifications in the abstract or ensure the introduction of the full text defines these terms for a broader audience.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The abstract alone does not provide sufficient evidence to establish the claims of breakthrough progress, methodological superiority, or systematic review depth. The full text must supply quantitative data, a clear literature synthesis methodology, and a critical comparison to support the stated conclusions.
+- **Assessment against Nature-style criteria**  
+  - Originality: Not assessable from the abstract. The topic is current, but the review's unique contribution is not stated.  
+  - Scientific importance: Potentially high, given the relevance of AI-based protein design to biomanufacturing, but the abstract does not demonstrate impact through specific examples or outcomes.  
+  - Interdisciplinary readership: The topic bridges computational biology, enzymology, and industrial biotechnology, which could appeal to a broad audience, but the abstract does not make these connections explicit.  
+  - Technical soundness: Not assessable. No methods, data, or validation are visible.  
+  - Readability for nonspecialists: The abstract is generally clear but uses field-specific terms without definition, which may hinder accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract outlines a potentially valuable review, but the strength of the claims and the depth of the synthesis cannot be evaluated without the full text. A revised assessment is possible if the full manuscript provides robust evidence, a rigorous review methodology, and a clear statement of novel contribution.
+
+## Risk / unsupported claims
+- The claim that ProteinMPNN has achieved "breakthrough progress" and is driving a "profound paradigm shift" is unsupported by any data in the abstract.
+- The assertion of methodological advantages over conventional semi-rational design and Rosetta is unsubstantiated without comparative benchmarks or cited primary results.
+- The claim that the article "systematically describes" and "reviews" the field cannot be verified from the abstract alone, as no literature coverage or synthesis criteria are provided.
+- The outlook for "industrial implementation" is stated without any evidence of successful industrial case studies or scalability assessments.

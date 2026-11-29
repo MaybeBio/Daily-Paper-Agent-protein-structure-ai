@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Current status and prospects of molecular docking in PET probe development. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">5</span>
+    <div>
+      <h1>Current status and prospects of molecular docking in PET probe development.</h1>
+      <div class="meta">Chen, Yuanjie; Jin, Chentao; Hong, Lu; Fang, Ziyun; Zhang, Hang; Chen, Yuhan; Chen, Lin; Wang, Jing; Zhong, Yan; Tian, Mei; Zhang, Hong</div>
+      <div class="meta muted">
+        
+        <span class="journal">EJNMMI radiopharmacy and chemistry</span>
+        · 2026-11-24
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43073485/">原文</a>
+      </div>
+      <p class="one-liner">该综述介绍分子对接在PET探针开发中的应用，虽涉及蛋白质-配体对接计算，但以PET探针开发为核心，蛋白质结构计算为辅助工具，方法创新性较弱。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">BACKGROUND: Positron emission tomography (PET) is an advanced imaging modality that enables visualization of molecular and cellular processes, with PET probes serving as its critical core component. Molecular docking is a computational technique that predicts binding modes and interactions between ligands and their biological targets. Driven by breakthroughs in structural biology and computational technology, molecular docking has evolved into an indispensable auxiliary tool for modern PET probe development. MAIN BODY: This review introduces the fundamental principles of molecular docking, including core algorithms, scoring functions, and commonly used software packages. It then comprehensively examines its applications across the entire PET probe development pipeline: virtual screening for lead compound discovery; rational structural optimization along three complementary dimensions (reinforcing favorable interactions, eliminating unfavorable factors, and rational design of radiolabeling sites); and widespread retrospective analysis of binding modes. Furthermore, it addresses the application of molecular docking in systematic evaluation of existing probes, with a focus on tau-targeted tracers, where it has been used to compare binding sites, subtype selectivity, and off-target mechanisms across multiple probes and distinct tau fibril isoforms. CONCLUSIONS: This review illustrates the utility of molecular docking as a comprehensive tool in PET probe development. Although current applications remain predominantly retrospective analysis, with continuous breakthroughs and deep integration of technologies such as high‑precision structure prediction and GPU‑accelerated ultra‑large‑scale screening, molecular docking is poised to become a key enabler for the rational development of PET probes.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">背景：正电子发射断层成像（PET）是一种先进的影像学手段，能够可视化分子和细胞过程，而PET探针是其关键核心组成部分。分子对接（molecular docking）是一种计算技术，用于预测配体与其生物靶标之间的结合模式和相互作用。在结构生物学和计算技术突破的推动下，分子对接已演变为现代PET探针开发中不可或缺的辅助工具。主体：本综述介绍了分子对接的基本原理，包括核心算法、评分函数和常用软件包。随后，全面考察了其在PET探针开发全流程中的应用：用于先导化合物发现的虚拟筛选；沿三个互补维度进行的合理结构优化（增强有利相互作用、消除不利因素和放射性标记位点的合理设计）；以及结合模式的广泛回顾性分析。此外，还探讨了分子对接在现有探针系统评价中的应用，重点关注tau蛋白靶向示踪剂，其中已用于比较多种探针和不同tau纤维丝亚型之间的结合位点、亚型选择性和脱靶机制。结论：本综述阐明了分子对接作为PET探针开发中综合工具的实用性。尽管当前应用仍以回顾性分析为主，但随着高精度结构预测和GPU加速超大规模筛选等技术的持续突破与深度融合，分子对接有望成为PET探针合理开发的关键推动力。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Current status and prospects of molecular docking in PET probe development</li>
+<li><strong>作者</strong>：Chen, Yuanjie; Jin, Chentao; Hong, Lu; Fang, Ziyun; Zhang, Hang; Chen, Yuhan; Chen, Lin; Wang, Jing; Zhong, Yan; Tian, Mei; Zhang, Hong</li>
+<li><strong>单位</strong>：未提供（基于作者姓名推测可能为中国机构，但原文未明确）</li>
+<li><strong>期刊/平台</strong>：EJNMMI radiopharmacy and chemistry</li>
+<li><strong>年份</strong>：2026（在线日期 2026-11-24）</li>
+<li><strong>论文类型</strong>：综述（Review）</li>
+<li><strong>领域</strong>：PET 探针开发 × 分子对接（计算结构生物学在核医学成像中的应用）</li>
+<li><strong>关键词</strong>：分子对接、PET 探针、虚拟筛选、结构优化、结合模式分析、tau 蛋白</li>
+<li><strong>DOI/arXiv</strong>：10.1186/s41181-026-00492-6</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（综述性文章，无原始实验数据）</li>
+<li><strong>阅读日期</strong>：2026-12-01（估计）</li>
+<li><strong>在课题方向中的位置</strong>：本文系统综述了分子对接在 PET 探针开发全流程中的应用，涵盖虚拟筛选、结构优化、结合模式解析和系统评估。对于「蛋白质结构相关计算研究 × AI/物理模拟」方向，本文提供了分子对接作为核心计算工具在放射性药物开发中的方法学框架、软件选型指南和典型案例，特别是 tau 蛋白纤维多构象体系下的多靶点对接评估策略，对结构预测与构象采样研究具有直接参考价值。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文系统综述了分子对接技术在 PET 探针开发全流程（虚拟筛选、结构优化、结合模式解析、系统评估）中的方法学框架、软件工具和应用现状，指出当前应用以回顾性分析为主，并展望了 AI 驱动对接与高精度结构预测融合的前景。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：分子对接技术在 PET 探针开发中如何应用？其方法学基础、典型应用场景、当前局限和未来发展方向是什么？</li>
+<li><strong>为什么重要</strong>：PET 探针是 PET 成像的核心组件，其开发效率直接制约分子影像学的临床转化。传统经验驱动的探针开发效率低下，而分子对接作为结构导向的计算工具，有望加速探针的理性设计。</li>
+<li><strong>现有方法为何不足</strong>：尽管分子对接在常规药物开发中已被广泛综述，但尚无针对 PET 探针开发这一特殊子领域的系统综述。PET 探针具有独特需求（放射性标记位点设计、高特异性要求、药代动力学优化），其开发流程与常规药物存在显著差异。</li>
+<li><strong>精确研究问题</strong>：Can molecular docking serve as a comprehensive computational tool spanning the entire PET probe development pipeline, from virtual screening to systematic evaluation?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文框架整理，未经外部独立核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法/事件</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期 PET 探针开发（~2000s）</td>
+<td>经验驱动：直接使用内源活性物质或简单化合物进行放射性标记</td>
+<td>简单直接</td>
+<td>效率低、成功率有限</td>
+<td>Background 节</td>
+</tr>
+<tr>
+<td>结构导向设计萌芽</td>
+<td>基于已知靶点结构进行简单对接分析</td>
+<td>初步引入结构信息</td>
+<td>计算精度有限、应用零散</td>
+<td>Background 节</td>
+</tr>
+<tr>
+<td>分子对接技术成熟（2010s-）</td>
+<td>AutoDock Vina、Glide、GOLD 等工具普及；GPU 加速</td>
+<td>精度与速度提升</td>
+<td>仍以回顾性分析为主</td>
+<td>Main text 各节</td>
+</tr>
+<tr>
+<td>AI 增强阶段（2020s-）</td>
+<td>DiffDock、EquiBind 等深度学习方法；AlphaFold 结构预测</td>
+<td>盲对接能力、超大库筛选</td>
+<td>需系统验证、与放射化学整合不足</td>
+<td>Conclusions 节</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：分子对接已从辅助工具演变为 PET 探针开发的「结构信息处理框架」，但当前仍以回顾性解释为主，前瞻性设计闭环尚未形成。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统经验驱动开发效率低</td>
+<td>探针开发周期长、失败率高</td>
+<td>缺乏结构导向的理性设计方法</td>
+<td>Background 节："The severe efficiency limitations of traditional experience-driven methods"</td>
+</tr>
+<tr>
+<td>分子对接应用以回顾性为主</td>
+<td>多数研究在探针合成和评估后才进行对接分析</td>
+<td>计算预测与实验设计的深度整合不足</td>
+<td>Conclusions 节："current applications remain predominantly retrospective analysis"</td>
+</tr>
+<tr>
+<td>金属配合物探针对接困难</td>
+<td>常规对接软件无法准确处理金属配位键</td>
+<td>传统对接软件将金属中心简化为惰性球体，忽略配位几何约束</td>
+<td>Main text 节："Conventional docking software reduces the metal center to an inert sphere"</td>
+</tr>
+<tr>
+<td>放射性标记位点设计缺乏系统方法</td>
+<td>标记后活性丧失（如 BMS-71 案例）</td>
+<td>标记位点的空间位阻和电子效应难以预先评估</td>
+<td>Main text 节 BMS-71 案例</td>
+</tr>
+<tr>
+<td>评分函数泛化性不足</td>
+<td>不同化学空间的预测精度差异大</td>
+<td>评分函数对训练集化学空间有偏倚</td>
+<td>Conclusions 节："limited generalizability of scoring functions across different chemical spaces"</td>
+</tr>
+<tr>
+<td>靶点结构动态性未充分建模</td>
+<td>静态结构对接无法捕捉构象变化</td>
+<td>多数对接流程未整合构象系综或诱导契合效应</td>
+<td>Conclusions 节："inadequate capacity to simulate realistic biological environments such as solvent effects and dynamic protein conformational changes"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>本文是一篇综述，系统梳理了分子对接在 PET 探针开发中的方法学基础（对接算法分类、评分函数类型、软件工具对比）和四类核心应用场景：虚拟筛选、结构优化、结合模式解析、系统评估。</p>
+<h3>2) 核心洞察</h3>
+<p><strong>分子对接在 PET 探针开发中扮演四种互补角色，构成一个「结构信息处理框架」而非孤立工具</strong>：
+- <strong>筛选工具</strong>：从化合物库中快速识别高亲和力先导结构
+- <strong>优化工具</strong>：通过解析关键相互作用指导结构修饰
+- <strong>解释工具</strong>：为实验现象提供原子级机制解释
+- <strong>评估工具</strong>：在统一框架下系统比较多个探针的性能</p>
+<p><strong>关键洞察</strong>：PET 探针开发的特殊性（放射性标记位点设计、金属配合物、高特异性要求）使得分子对接的应用策略与常规药物开发不同，需要专门的方法学适配。</p>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>回顾性分析是前瞻性设计的前置步骤</strong>：tau 探针的系统评估展示了如何通过积累回顾性数据来建立预测能力，这一「先解释、后预测」的路径可迁移到其他靶点体系。</li>
+<li><strong>多构象对接策略</strong>：tau 纤维多构象（PSP/CBD/AD）下的多靶点对接评估框架，为处理构象动态靶点提供了可借鉴的方法论。</li>
+<li><strong>AI 与经典对接的互补而非替代</strong>：AI 工具（DiffDock 等）扩展了化学空间探索能力，但经典对接在评分可解释性和与放射化学整合方面仍有优势。</li>
+</ul>
+<h2>07 方法总览</h2>
+<p>本文为综述，无原始实验方法。但系统梳理了分子对接的标准流程：</p>
+<p><strong>输入</strong>：靶点三维结构（实验解析或预测）、配体/候选探针结构（化合物库或设计分子）、对接区域定义（已知或盲对接）</p>
+<p><strong>处理流程</strong>：
+1. <strong>靶点准备</strong>：加氢、分配质子化状态、修复缺失残基、保留关键水分子
+2. <strong>配体准备</strong>：能量最小化、枚举质子化状态/互变异构体/立体异构体
+3. <strong>搜索算法</strong>：系统搜索（网格搜索、碎片生长）或随机搜索（遗传算法、蒙特卡洛、分子动力学模拟退火）
+4. <strong>评分函数</strong>：力场基、经验基、知识基、机器学习基
+5. <strong>后处理</strong>：聚类分析、共识评分、分子动力学精修</p>
+<p><strong>输出</strong>：预测的结合模式（pose）、结合亲和力排序、关键相互作用图谱</p>
+<p><strong>验证</strong>：重对接（redocking）RMSD ≤ 2.0 Å 作为基本基准；富集分析（enrichment analysis）评估虚拟筛选性能；交叉对接（cross-docking）测试构象适应性</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>靶点结构准备</td>
+<td>修正结构缺陷、分配正确质子化状态</td>
+<td>对接结果对靶点结构质量高度敏感</td>
+<td>输入：原始 PDB 结构；输出：可对接的靶点模型</td>
+<td>Methods 节："correct assignment of protonation states... is critical; misassignment can invert hydrogen-bond patterns and yield spurious poses"</td>
+<td>预期：错误质子化导致假阳性/假阴性对接结果 [预期效应]</td>
+</tr>
+<tr>
+<td>配体准备</td>
+<td>生成合理三维构象、枚举异构体</td>
+<td>配体构象影响对接采样效率</td>
+<td>输入：SMILES/2D 结构；输出：3D 构象集合</td>
+<td>Methods 节</td>
+<td>预期：遗漏关键异构体导致错过有效结合模式 [预期效应]</td>
+</tr>
+<tr>
+<td>搜索算法</td>
+<td>采样配体-受体结合空间</td>
+<td>结合空间高维复杂，需高效采样</td>
+<td>输入：靶点+配体；输出：候选结合模式</td>
+<td>Figure 1 分类体系</td>
+<td>预期：采样不足导致无法找到全局最优结合模式 [预期效应]</td>
+</tr>
+<tr>
+<td>评分函数</td>
+<td>排序候选结合模式</td>
+<td>区分近天然构象与假阳性</td>
+<td>输入：候选 pose；输出：亲和力分数</td>
+<td>四类评分函数分类（力场/经验/知识/ML）</td>
+<td>预期：评分函数偏倚导致排序失真 [预期效应]</td>
+</tr>
+<tr>
+<td>结合模式分析</td>
+<td>解析关键相互作用</td>
+<td>为结构优化提供化学指导</td>
+<td>输入：对接 pose；输出：相互作用图谱</td>
+<td>ABCG2、TIM3 等案例</td>
+<td>预期：缺乏机制理解导致优化方向错误 [预期效应]</td>
+</tr>
+<tr>
+<td>系统评估框架</td>
+<td>多探针、多构象平行比较</td>
+<td>探针选择需要统一比较基准</td>
+<td>输入：多探针+多靶点构象；输出：结合谱图</td>
+<td>tau 探针评估案例（Table 3）</td>
+<td>预期：缺乏系统比较导致探针选择偏差 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>本文为综述，未给出具体数学公式。但涉及以下关键概念：</p>
+<ul>
+<li><strong>RMSD（Root-Mean-Square Deviation）</strong>：重对接验证中预测 pose 与实验 pose 的均方根偏差，≤ 2.0 Å 为基本基准（Main text 节）</li>
+<li><strong>对接分数（Docking Score）</strong>：以 kcal/mol 为单位，更负值表示更强的预测结合亲和力；&gt; -6.0 kcal/mol 定义为低结合（Table 3 注释）</li>
+<li><strong>富集分析指标（AUC-ROC）</strong>：用于评估虚拟筛选性能（Main text 节提及）</li>
+<li><strong>结合自由能（Binding Free Energy）</strong>：通过 MM-GBSA 等方法计算，用于精修排序（Table 1 中 Glide Prime MM-GBSA）</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<p>本文为综述，无原始实验。但系统整理了 2019-2026 年间分子对接在 PET 探针开发中的应用案例（Table 2），涵盖 30+ 项研究。</p>
+<table>
+<thead>
+<tr>
+<th>实验/案例类型</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tau 探针系统评估</td>
+<td>分子对接可区分不同 tau 纤维构象的探针结合偏好</td>
+<td>10 种探针 × 3 种 tau 纤维构象（PSP/CBD/AD）</td>
+<td>CBD2115 对 AD tau V4 位点结合最强（-8.0 kcal/mol）</td>
+<td>对接可提供探针选择性的结构解释</td>
+<td>未与体内成像数据直接关联</td>
+<td>Table 3</td>
+</tr>
+<tr>
+<td>ABCG2 抑制剂优化</td>
+<td>诱导契合对接可指导先导化合物优化</td>
+<td>冷冻电镜结构 + 诱导契合对接</td>
+<td>化合物 27 与 Phe439/Asn436 关键相互作用被解析</td>
+<td>对接可识别关键相互作用并指导优化</td>
+<td>未进行定量 SAR 验证</td>
+<td>Main text 节</td>
+</tr>
+<tr>
+<td>BMS-71/PD-L1 案例</td>
+<td>对接可诊断标记后活性丧失原因</td>
+<td>单体 vs 四聚体对接</td>
+<td>C 端甘氨酰胺朝向溶剂，但四聚体中空间受限</td>
+<td>对接可解释标记位点选择失败</td>
+<td>未系统验证其他标记策略</td>
+<td>Main text 节</td>
+</tr>
+<tr>
+<td>GRP78 探针优化</td>
+<td>对接可诊断 N 端修饰导致的活性丧失</td>
+<td>N 端 vs C 端修饰对接比较</td>
+<td>N 端丝氨酸羟基与 GLN456 关键氢键丧失</td>
+<td>对接可定位关键相互作用位点</td>
+<td>未进行突变验证</td>
+<td>Main text 节</td>
+</tr>
+<tr>
+<td>AI 虚拟筛选（ChAT）</td>
+<td>AI 增强对接可扩展化学空间搜索</td>
+<td>13 亿化合物库 + 深度学习迭代筛选</td>
+<td>成功识别新型 ChAT 配体</td>
+<td>AI 对接可处理超大规模库</td>
+<td>命中率未与传统方法定量对比</td>
+<td>Main text 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文仅覆盖分子对接在 PET 探针开发中的应用，不涉及 PET 探针的放射化学合成、体内药代动力学建模等其他计算方面。</li>
+<li><strong>真值/基准</strong>：综述中引用的对接结果均基于实验解析的靶点结构（冷冻电镜、X 射线晶体学），未涉及 AlphaFold 预测结构作为对接受体的系统评估。</li>
+<li><strong>端到端状态</strong>：文中明确指出当前应用「以回顾性分析为主」，前瞻性设计闭环尚未形成。</li>
+<li><strong>算力成本</strong>：GPU 加速工具（Uni-Dock、Vina-GPU）可实现 100-1000 倍加速，但未给出具体硬件配置和运行时间数据。</li>
+<li><strong>历史数据依赖</strong>：AI 增强对接（如 ChAT 案例）依赖训练数据质量，但文中未讨论数据偏差问题。</li>
+<li><strong>模型依赖</strong>：不同评分函数对同一体系的预测可能不一致，文中建议使用共识评分策略但未给出系统比较。</li>
+<li><strong>最难情形</strong>：金属配合物探针（如 ⁶⁸Ga-DOTA 标记）的对接仍是难点，现有方法需移除金属离子进行近似处理。</li>
+<li><strong>群体/领域边界</strong>：综述主要覆盖小分子和肽类探针，未涉及抗体类探针的对接应用。</li>
+<li><strong>有边界的复述</strong>：分子对接在 PET 探针开发中已展现出从虚拟筛选到系统评估的多层次应用价值，但当前证据等级以回顾性案例为主，其前瞻性预测能力尚需更多前瞻性研究验证。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>金属配合物对接不准确</td>
+<td>常规对接软件无法处理金属配位键，需移除金属离子近似处理</td>
+<td>开发专门的金属配合物对接工具</td>
+<td>Main text 节</td>
+</tr>
+<tr>
+<td>评分函数泛化性不足</td>
+<td>不同化学空间预测精度差异大</td>
+<td>机器学习评分函数的持续改进</td>
+<td>Conclusions 节</td>
+</tr>
+<tr>
+<td>动态构象模拟不足</td>
+<td>无法充分模拟溶剂效应和蛋白质动态构象变化</td>
+<td>与分子动力学模拟的深度整合</td>
+<td>Conclusions 节</td>
+</tr>
+<tr>
+<td>前瞻性应用不足</td>
+<td>当前以回顾性分析为主</td>
+<td>建立计算预测-实验验证的闭环工作流</td>
+<td>Conclusions 节</td>
+</tr>
+<tr>
+<td>靶点结构覆盖不全</td>
+<td>高分辨率结构仅覆盖部分靶点</td>
+<td>结合 AlphaFold 等预测结构</td>
+<td>Conclusions 节</td>
+</tr>
+</tbody>
+</table>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 现有 tau 纤维结构主要来自体外重组纤维，与体内病理纤维的一致性尚不确定（Main text 节）
+- 对接预测的亲和力排序需通过体外竞争结合实验或放射配体置换实验验证（Main text 节）</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>综述中 tau 探针评估主要依赖对接分数排序</td>
+<td>对接分数与实验亲和力的相关性可能因评分函数选择而异</td>
+<td>若评分函数有偏，则探针选择结论可能不可靠</td>
+<td>使用多种评分函数进行共识分析，并与 SPR/ITC 实验数据对比</td>
+<td>Table 3 数据</td>
+</tr>
+<tr>
+<td>BMS-71 案例中四聚体对接解释标记失败</td>
+<td>四聚体结构可能不代表体内真实状态</td>
+<td>若构象选择不当，则结构解释可能误导优化方向</td>
+<td>使用多种构象状态（单体/二聚体/四聚体）进行系统对接比较</td>
+<td>Main text 节</td>
+</tr>
+<tr>
+<td>AI 增强对接（ChAT 案例）未报告命中率</td>
+<td>13 亿化合物库的筛选效率缺乏定量评估</td>
+<td>无法判断 AI 策略相对传统方法的实际增益</td>
+<td>对比 AI 筛选与传统对接在同一库上的命中率</td>
+<td>Main text 节</td>
+</tr>
+<tr>
+<td>综述未讨论对接预测的假阳性率</td>
+<td>虚拟筛选的假阳性率可能很高</td>
+<td>影响对分子对接作为筛选工具的信心</td>
+<td>系统评估不同靶点体系下的富集因子</td>
+<td>全文未提供</td>
+</tr>
+<tr>
+<td>金属配合物探针的「移除金属」策略</td>
+<td>移除金属离子可能显著改变配体构象和电荷分布</td>
+<td>该方法可能产生系统性偏差</td>
+<td>对已知金属配合物探针进行系统验证</td>
+<td>Main text 节</td>
+</tr>
+<tr>
+<td>综述未区分结合位点已知与盲对接场景</td>
+<td>两种场景的难度和适用性差异大</td>
+<td>影响方法选择的指导价值</td>
+<td>分别讨论两种场景下的最佳实践</td>
+<td>全文未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>多构象靶点系统评估框架</strong>：tau 探针评估展示了如何在统一框架下比较多种探针 × 多种纤维构象的结合谱图。可迁移到蛋白质结构预测研究中，用于评估预测结构集合对不同配体的区分能力。</p>
+</li>
+<li>
+<p><strong>「回顾性解释 → 前瞻性设计」的转化路径</strong>：文中多个案例展示了从回顾性结合模式分析中提取优化策略的方法。可迁移到结构预测研究中，用于从已知复合物结构中提取可泛化的相互作用规则。</p>
+</li>
+<li>
+<p><strong>金属配合物对接的实用妥协策略</strong>：移除金属离子后对螯合骨架和连接链进行对接，这一实用策略可迁移到金属蛋白体系的对接研究中。</p>
+</li>
+<li>
+<p><strong>AI 与经典对接的互补定位</strong>：AI 工具用于超大库初筛，经典对接用于精修和机制解释。这种分层策略可迁移到蛋白质-配体相互作用预测研究中。</p>
+</li>
+<li>
+<p><strong>验证基准的层次化设计</strong>：从重对接 RMSD ≤ 2.0 Å 到富集分析再到交叉对接，验证强度逐级递进。这种层次化验证思路可迁移到构象生成模型的评估中。</p>
+</li>
+<li>
+<p><strong>标记位点选择的计算评估</strong>：通过对接评估候选标记位点的空间可及性和对结合的影响，这一思路可迁移到蛋白质设计中的功能位点保护策略。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>与 AlphaFold 结构预测的关联</strong>：文中指出高精度结构预测工具（如 AlphaFold）的进步将扩展分子对接的应用范围，特别是对缺乏实验结构的靶点。这与蛋白质结构预测研究中「预测结构作为对接受体」的趋势一致。</li>
+<li><strong>与分子动力学模拟的关联</strong>：文中多次提及分子动力学模拟作为对接后精修和构象采样的工具，与 MD 模拟在构象系综生成中的角色互补。</li>
+<li><strong>与虚拟筛选方法的关联</strong>：文中系统比较了传统对接与 AI 增强对接（DiffDock、EquiBind）的差异，与深度学习在分子对接中的最新进展直接相关。</li>
+<li><strong>与 tau 蛋白结构研究的关联</strong>：tau 纤维的冷冻电镜结构（如 6NNV）是文中评估的基础，与蛋白质构象采样研究中「纤维多构象」问题直接相关。</li>
+<li><strong>与放射性药物设计的关联</strong>：文中强调的「标记位点设计」问题，与蛋白质设计中的「功能位点保护」策略有方法论上的相似性。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：基于 AlphaFold 预测结构的 PET 探针虚拟筛选流程验证
+   - <strong>来源局限/观察</strong>：文中指出高分辨率实验结构仅覆盖部分靶点，但未系统评估预测结构作为对接受体的可靠性
+   - <strong>核心假设</strong>：AlphaFold 预测结构在保守结合口袋区域可达到与实验结构相当的虚拟筛选性能
+   - <strong>初步方法</strong>：选取 10-20 个已有实验结构的 PET 靶点，比较实验结构与 AlphaFold 预测结构在对接富集分析中的性能差异
+   - <strong>验证方式</strong>：AUC-ROC 对比、已知活性化合物回收率
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：金属配合物探针的「金属-螯合骨架」联合对接方法
+   - <strong>来源局限/观察</strong>：文中指出移除金属离子的妥协策略可能产生系统偏差
+   - <strong>核心假设</strong>：在对接中显式建模金属配位几何约束可提高金属配合物探针的预测精度
+   - <strong>初步方法</strong>：扩展 MetalDock 的配位几何约束库，覆盖 ⁶⁸Ga、⁶⁴Cu、⁸⁹Zr 等常用核素
+   - <strong>验证方式</strong>：对已知金属配合物探针进行交叉验证，比较移除金属 vs. 保留金属的预测精度
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：tau 纤维多构象系综的探针选择性预测模型
+   - <strong>来源局限/观察</strong>：文中 tau 探针评估展示了多构象对接的可行性，但未建立定量选择性预测模型
+   - <strong>核心假设</strong>：基于多构象对接分数的差异可预测探针在不同 tau 病变类型间的选择性
+   - <strong>初步方法</strong>：整合 PSP/CBD/AD 三种纤维构象的对接分数，构建选择性指数，与临床影像数据关联
+   - <strong>验证方式</strong>：回顾性分析已发表探针的选择性数据，前瞻性预测新探针
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：AI 增强对接与放射化学可合成性联合筛选框架
+   - <strong>来源局限/观察</strong>：文中 AI 虚拟筛选案例（ChAT）仅关注亲和力，未整合放射化学可合成性约束
+   - <strong>核心假设</strong>：在 AI 筛选流程中嵌入可合成性过滤器可提高先导化合物的转化成功率
+   - <strong>初步方法</strong>：将合成可及性评分（如 SAScore）作为 AI 筛选的约束条件，对比有无约束的命中率
+   - <strong>验证方式</strong>：对已报道的 PET 探针进行回溯性测试
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：标记位点空间可及性评分的标准化方法
+   - <strong>来源局限/观察</strong>：文中多个案例涉及标记位点选择，但缺乏标准化评估工具
+   - <strong>核心假设</strong>：基于溶剂可及表面积和位阻的评分可预测标记后活性保留率
+   - <strong>初步方法</strong>：开发自动化工具，计算候选标记位点的空间可及性评分，与已知标记实验数据关联
+   - <strong>验证方式</strong>：对 20+ 个已报道的标记实验进行回顾性验证
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (review article)</li>
+<li><strong>Assessment boundary</strong> Scientific content, technical accuracy, completeness of coverage, and internal consistency of the provided manuscript</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a narrative review of molecular docking applications in PET probe development, covering methodological foundations (algorithms, scoring functions, software), four application domains (virtual screening, structural optimization, binding mode analysis, systematic probe evaluation), and future prospects. They argue that molecular docking is an indispensable tool across the PET probe development pipeline, though current practice remains predominantly retrospective, and that emerging AI-driven and GPU-accelerated technologies will enable more prospective applications.</li>
+<li><strong>Visible evidence base</strong> Full text including Background, Main text (four application sections), Conclusions, Figure 1 (classification of search algorithms), Figure 2 (docking workflow), Figure 3 (application roles), Table 1 (software classification), Table 2 (literature summary 2019-2026), Table 3 (tau tracer docking scores)</li>
+<li><strong>Missing materials affecting confidence</strong> Reference list not provided; figure images not viewable; Table 2 contains incomplete entries (e.g., FAK and ABCG2 rows missing software names); no supplementary information; no competing interests statement; no author contribution statement</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This review addresses a relevant and timely topic at the interface of computational chemistry and radiopharmaceutical science. The organizational framework, dividing docking applications into screening, optimization, binding mode interpretation, and systematic evaluation, is logical and provides a useful structure for readers. The inclusion of Table 2, summarizing recent literature across diverse targets, adds practical value. However, the manuscript suffers from several weaknesses that limit its impact. The treatment of methodological fundamentals is largely derivative and lacks critical depth. The distinction between "binding mode interpretation" and "prospective design" in Table 2 is presented as categorical but is applied inconsistently. The tau tracer evaluation section, while detailed, is heavily dependent on a single research group's work. The discussion of limitations, while present, does not adequately address validation standards or the risk of overinterpretation in docking-based claims. The future outlook section is speculative and does not engage with concrete technical roadmaps. The manuscript would benefit from a more critical stance toward the methods it reviews and a clearer articulation of what constitutes sufficient evidence for docking-guided decisions in probe development.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in radiopharmaceutical chemistry and molecular imaging, particularly those involved in the rational design of new PET tracers, would find this review useful as an entry point to docking methodology. Computational chemists working on protein-ligand interactions may also be interested in the application-specific challenges highlighted, particularly regarding metal-chelator systems and radiolabeling site selection. The tau tracer comparison table may interest neuroscientists and clinicians working on Alzheimer's disease imaging. However, the depth of treatment is likely insufficient for expert computational chemists, and the lack of quantitative benchmarks limits its utility for practitioners seeking to adopt these methods.</li>
+<li><strong>Major strengths</strong> 1) The four-part organizational framework (screening, optimization, binding mode analysis, systematic evaluation) provides a clear and practical structure for understanding docking's roles in probe development. 2) Table 2 offers a broad literature survey across diverse targets, which is valuable for readers seeking entry points to specific application areas. 3) The discussion of radiolabeling site design as a distinct application domain is a useful contribution, as this topic is often treated only tangentially in general docking reviews. 4) The tau tracer evaluation section, particularly Table 3, provides a concrete example of how docking can be used for systematic cross-tracer comparisons. 5) The authors acknowledge the retrospective dominance of current practice and articulate a plausible trajectory toward more prospective applications.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The manuscript claims that molecular docking is "an indispensable tool" for PET probe development and that it provides "comprehensive" coverage of the field.</li>
+<li><strong>Evidence pointer</strong> Throughout; particularly Conclusions section</li>
+<li><strong>Concern</strong> The manuscript does not provide a systematic or critical assessment of docking accuracy in the PET probe context. No benchmarks, validation statistics, or success rates are reported. The claim of indispensability is asserted rather than demonstrated. The review does not address known limitations of docking in predicting binding affinities for PET tracers, such as the poor correlation between docking scores and experimentally determined Ki or Kd values, which is a well-documented issue in the literature. The authors also do not discuss cases where docking predictions failed or misled probe development efforts.</li>
+<li><strong>Why it matters</strong> For a review aimed at guiding practitioners, the absence of a critical assessment of method reliability is a significant omission. Readers may be led to overestimate the predictive power of docking and make inappropriate methodological choices. A balanced review should include both successes and failures, and should provide guidance on when docking results can be trusted and when they cannot.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should add a section or subsection that critically evaluates docking accuracy in the context of PET probe development, including quantitative benchmarks where available, discussion of known failure modes, and explicit guidance on validation standards. Alternatively, they should temper the claim of indispensability to reflect the actual evidence presented.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> The manuscript claims that "molecular docking is poised to become a key enabler for the rational development of PET probes" and that AI-driven approaches will transform the field.</li>
+<li><strong>Evidence pointer</strong> Conclusions section; Section on molecular docking as an efficient method for screening</li>
+<li><strong>Concern</strong> The future-oriented claims are not supported by concrete evidence or a critical analysis of current trends. The discussion of AI-enabled docking is limited to a single example (AI-DD for ChAT) and does not engage with the broader literature on machine learning in drug discovery. The claim that GPU-accelerated ultra-large-scale screening will become routine is plausible but not substantiated with technical details or cost-benefit analysis. The authors do not discuss the significant challenges that remain, such as the need for better scoring functions, the treatment of protein flexibility, or the handling of solvation effects.</li>
+<li><strong>Why it matters</strong> The review's forward-looking claims are a key part of its contribution. If these claims are not well-supported, the review's value as a guide for future research directions is diminished. Readers may be misled about the readiness of these technologies for routine application in probe development.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should either provide a more detailed and critical analysis of the technical challenges and current state of AI-driven docking, or temper their claims about the near-term impact of these technologies. Specific examples of successful AI-guided probe development, beyond the ChAT case, would strengthen the argument.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> Table 2 categorizes studies into "binding mode interpretation," "prospective design," and "precursor screening" and states that "target assessment" is the dominant mode.</li>
+<li><strong>Evidence pointer</strong> Table 2 and its notes</li>
+<li><strong>Concern</strong> The categorization scheme in Table 2 is applied inconsistently. The notes define "binding mode interpretation" as "experience-based structural optimization of lead compounds followed by molecular docking to evaluate the binding properties of the modified structures," which is a retrospective activity. However, the table also lists studies under "prospective design" that appear to use docking in a similar manner. The distinction between "binding mode interpretation" and "prospective design" is not clearly operationalized, and the reader cannot determine from the table alone which studies belong to which category. Additionally, the table has incomplete entries (FAK and ABCG2 rows lack software names), which undermines its utility as a reference.</li>
+<li><strong>Why it matters</strong> Table 2 is a central element of the review's contribution, providing a survey of the field. If the categorization is not reliable, the table's conclusions about the dominance of retrospective approaches are weakened. Incomplete entries reduce the table's value as a practical reference.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should clarify the operational criteria for each category and re-apply them consistently across all entries. Missing software names should be filled in or marked as not reported. A more transparent categorization would strengthen the table's contribution.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> The manuscript states that "molecular docking has provided a unique structural perspective for the systematic evaluation of tau probes" and presents Table 3 as a comprehensive comparison.</li>
+<li><strong>Evidence pointer</strong> Section on molecular docking in evaluation of PET probes targeting tau; Table 3</li>
+<li><strong>Concern</strong> The tau evaluation section is heavily dependent on the work of a single research group (Murugan et al.), with multiple citations to the same group's publications. While this work is valuable, the review does not adequately contextualize it within the broader literature on tau PET tracer development. The claim of a "unique" perspective is overstated, as other computational approaches (e.g., molecular dynamics, pharmacophore modeling) have also contributed to tau tracer evaluation. Table 3 presents docking scores without error estimates or experimental validation, which may give readers a false sense of precision.</li>
+<li><strong>Why it matters</strong> The tau section is presented as a case study of systematic evaluation, but its narrow focus on one group's work limits its generalizability. The review should either broaden its coverage or acknowledge the limited scope of the evidence base.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should either expand the tau section to include work from other groups and other computational methods, or explicitly acknowledge that the section is focused on a specific research program and discuss the implications of this narrow focus for the generalizability of the conclusions.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M5</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Claim pointer</strong> The manuscript aims to provide "methodological and practical guidance to PET probe developers."</li>
+<li><strong>Evidence pointer</strong> Throughout; particularly the section on molecular docking methods</li>
+<li><strong>Concern</strong> The methodological sections assume significant prior knowledge of docking theory. Terms such as "scoring functions," "genetic algorithms," and "force fields" are used without adequate explanation for readers who may be primarily experimental radiochemists. The discussion of docking software in Table 1 is dense and may be difficult for nonspecialists to navigate. The workflow description in Figure 2 is referenced but not explained in the text.</li>
+<li><strong>Why it matters</strong> The stated goal of the review is to provide guidance to PET probe developers, many of whom may not be computational experts. If the methodological content is not accessible to this audience, the review fails to achieve its stated purpose.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should add a brief primer on docking concepts for nonspecialists, or restructure the methodological sections to provide more context and explanation. A glossary of key terms would also be helpful.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Figure 2</li>
+<li><strong>Evidence pointer</strong> Figure 2</li>
+<li><strong>Issue</strong> Figure 2 is reproduced from a previous publication (Torres et al. 2020) but is not described or explained in the text. The reader is left to interpret the workflow without guidance.</li>
+<li>
+<p><strong>Required correction</strong> Add a brief description of the workflow in the text, or remove the figure if it is not essential.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Table 2</li>
+<li><strong>Evidence pointer</strong> Table 2</li>
+<li><strong>Issue</strong> The table has incomplete entries: the FAK and ABCG2 rows do not list the molecular docking software used. This is inconsistent with the other entries.</li>
+<li>
+<p><strong>Required correction</strong> Fill in the missing software names or mark them as "not reported."</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Affected element</strong> Section on molecular docking in PET probe evaluation</li>
+<li><strong>Evidence pointer</strong> Section on molecular docking in PET probe evaluation</li>
+<li><strong>Issue</strong> The section on "other PET probes" is brief and does not provide the same level of detail as the tau section. The authors mention dopamine D3 receptor, VAChT, and CD44 examples but do not synthesize these into broader conclusions.</li>
+<li>
+<p><strong>Required correction</strong> Either expand this section to provide more balanced coverage or explicitly state that the tau case is presented as a representative example and that coverage of other targets is intentionally limited.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Table 1</li>
+<li><strong>Evidence pointer</strong> Table 1</li>
+<li><strong>Issue</strong> The table is very dense and may be difficult for nonspecialists to parse. The distinction between "core algorithm" and "search strategy" is not always clear.</li>
+<li>
+<p><strong>Required correction</strong> Consider simplifying the table or adding a brief explanatory paragraph in the text.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Section on molecular docking for reinforcing favorable interactions</li>
+<li><strong>Evidence pointer</strong> Section on molecular docking for reinforcing favorable interactions</li>
+<li><strong>Issue</strong> The section on reinforcing favorable interactions is relatively brief and does not provide concrete examples of how docking-guided optimization led to improved PET probes. The ABCG2 and TIM3 examples are mentioned but not described in sufficient detail.</li>
+<li>
+<p><strong>Required correction</strong> Expand this section with more detailed case studies, or acknowledge the limited number of published examples.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m6</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Affected element</strong> Conclusions section</li>
+<li><strong>Evidence pointer</strong> Conclusions section</li>
+<li><strong>Issue</strong> The conclusions section is largely a summary of the main text and does not offer a distinct forward-looking perspective. The final paragraph on theranostics feels tacked on and is not developed.</li>
+<li><strong>Required correction</strong> Strengthen the conclusions with a more focused discussion of the most promising directions and the key challenges that need to be addressed.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that molecular docking is "indispensable" for PET probe development is not supported by quantitative evidence or a critical assessment of alternatives.</li>
+<li>The claim that AI-driven docking will "propel" the field toward prospective design is speculative and not supported by a detailed analysis of current capabilities and limitations.</li>
+<li>The assertion that docking-guided optimization "successfully closed the loop" in the GRP78 case is based on a single example and may not be generalizable.</li>
+<li>The statement that "current mainstream methods still struggle to accurately simulate the dynamic conformational changes of the target" is presented without supporting evidence or discussion of recent advances in this area.</li>
+<li>The claim that "molecular docking has provided a unique structural perspective" for tau tracer evaluation is overstated, as other computational methods have also contributed.</li>
+<li>The manuscript does not provide any quantitative assessment of docking accuracy or reliability in the PET probe context, making it impossible to evaluate the strength of the claims made.</li>
+<li>The future prospects section relies on general trends in computational chemistry without specific analysis of how these trends will apply to the unique challenges of PET probe development.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

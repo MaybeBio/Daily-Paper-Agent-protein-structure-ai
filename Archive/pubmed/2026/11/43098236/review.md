@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to methods, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose ProSIA, a progressive integration framework combining ESM2, ProtT5, and AlphaFold/DSSP-derived structural representations for multi-task prediction of ten lysine PTM types, and report performance improvements over three comparison methods on a fixed test benchmark.
+- **Visible evidence base** Abstract text only; no quantitative details beyond macro-average metrics; no dataset description; no comparison method names; no statistical significance testing
+- **Missing materials affecting confidence** Full methods, dataset construction and split details, benchmark composition, comparison method specifications, per-PTM performance breakdowns, ablation study details, structural feature definitions, and code or data availability
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and potentially useful framework for multi-task lysine PTM prediction, with a sensible motivation grounded in the complementary nature of sequence and structural information. However, the evidence provided in the abstract is insufficient to evaluate the technical soundness of the approach, the validity of the benchmark comparison, or the robustness of the reported performance gains. The claim that structural representations contribute in a PTM-dependent manner is not substantiated by any quantitative data in the visible material. The work may be of interest to the computational biology community, but the case is not established from the supplied evidence.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on post-translational modification prediction, protein function annotation, and multi-task learning in biological sequence analysis. Researchers developing deep learning methods that integrate structural information into sequence-based predictors would also find the progressive integration strategy relevant.
+- **Major strengths** The motivation is clear and well grounded in the biological importance of lysine PTMs and the known influence of both sequence and structural context. The proposed framework addresses a genuine gap in the field, namely the limited integration of structural representations across multiple PTM types. The progressive integration design, with gated fusion of two sequence models followed by structural incorporation, is a reasonable architectural choice. The use of AlphaFold-derived structures and DSSP annotations is practical and scalable.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The framework achieves macro-average ACC, F1, MCC, ROC-AUC, and PR-AUC values of 0.7133, 0.7164, 0.4284, 0.7850, and 0.7703, outperforming three representative comparison methods.  
+  - **Evidence pointer** Abstract, performance metrics section; location not provided  
+  - **Concern** The abstract reports aggregate macro-average metrics but provides no information on the test benchmark composition, the number of sites per PTM type, the class imbalance ratios, or the identity of the three comparison methods. Without this context, the reported values cannot be interpreted meaningfully. The MCC of 0.4284 suggests moderate performance, but whether this constitutes a meaningful improvement over existing methods is unclear.  
+  - **Why it matters** Performance claims in PTM prediction are highly sensitive to dataset construction, negative sampling strategies, and the choice of comparison baselines. Without transparency on these factors, the reported improvements may reflect benchmark-specific artifacts rather than genuine methodological advances.  
+  - **Resolution test** Provide a detailed description of the benchmark, including per-PTM positive and negative site counts, the source of the data, the split strategy, and the exact comparison methods with their respective performance values. Include statistical significance testing, such as paired bootstrap or DeLong tests for AUC comparisons.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** Development-set validation analyses indicated that ESM2 provided the main predictive signal, ProtT5 contributed complementary sequence information, and structural representations showed a smaller and more PTM-dependent contribution.  
+  - **Evidence pointer** Abstract, development-set validation; location not provided  
+  - **Concern** The abstract makes a specific claim about the relative contributions of each representation modality but provides no quantitative results from the development-set analyses. No ablation metrics, no per-modality performance values, and no statistical measures of contribution are reported. The phrase "PTM-dependent contribution" is vague and unsupported.  
+  - **Why it matters** The central novelty of the framework is the progressive integration of multiple representations. If the contribution of structural information is small and inconsistent across PTM types, the added complexity of the framework may not be justified. The claim as stated cannot be evaluated or reproduced.  
+  - **Resolution test** Report ablation results in the full manuscript, including performance with each modality removed, per-PTM breakdowns, and a clear definition of how "contribution" is quantified. Provide confidence intervals or significance tests for the contribution differences.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Reproducibility  
+  - **Claim pointer** ProSIA first integrates complementary ESM2 and ProtT5 representations through feature-wise gated fusion and then incorporates structural representations derived from sequence-matched AlphaFold models and DSSP.  
+  - **Evidence pointer** Abstract, method description; location not provided  
+  - **Concern** The abstract describes the architectural components but provides no details on model training, hyperparameters, loss functions, multi-task learning strategy, or how the ten PTM tasks are jointly optimized. The structural descriptors are mentioned but not defined. No information is given on whether the model is available as open source or whether the code and trained models will be released.  
+  - **Why it matters** Reproducibility is a core expectation for computational method papers. Without training details, architecture specifications, and code availability, other researchers cannot validate or build upon the proposed framework.  
+  - **Resolution test** Provide full method details in the manuscript, including architecture diagrams, training procedures, hyperparameter settings, and a public repository with code and instructions for reproducing the reported results.  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Abstract, performance reporting  
+  - **Evidence pointer** Abstract, performance metrics; location not provided  
+  - **Issue** The abstract reports macro-average metrics but does not specify the number of PTM types included in the macro-average or whether all ten types had sufficient test samples for reliable metric estimation.  
+  - **Required correction** State the number of test sites per PTM type and clarify whether macro-averaging was performed across all ten types equally.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Abstract, comparison methods  
+  - **Evidence pointer** Abstract, performance comparison; location not provided  
+  - **Issue** The three comparison methods are not named, and their selection criteria are not described.  
+  - **Required correction** Name the comparison methods in the abstract or clearly state that full details are provided in the manuscript, and justify their selection as representative baselines.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Precision  
+  - **Affected element** Abstract, structural representation description  
+  - **Evidence pointer** Abstract, method description; location not provided  
+  - **Issue** The phrase "protein-level structural properties, residue-level spatial neighborhoods, and local atomic environments" is descriptive but does not specify the exact features or how they are computed.  
+  - **Required correction** Provide a concise but concrete description of the structural features in the abstract, or indicate that detailed definitions are given in the methods section.  
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of benchmark details, ablation quantification, and reproducibility information means the core claims of improved performance and modality contribution cannot be verified from the supplied material.
+- **Assessment against Nature-style criteria**  
+  - Originality: The progressive integration strategy is a reasonable extension of existing multi-modal prediction approaches, but the abstract does not demonstrate a clear conceptual advance over prior work in PTM prediction. The originality is moderate and not fully established.  
+  - Scientific importance: Lysine PTM prediction is an active and important area, and multi-task approaches that integrate structural information could have practical value. However, the abstract does not show that the proposed method addresses a limitation that materially affects downstream biological interpretation.  
+  - Interdisciplinary readership: The work is primarily of interest to computational biologists and machine learning researchers in bioinformatics. The biological significance of improved PTM prediction is not articulated in a way that would attract a broader readership.  
+  - Technical soundness: Not assessable from the abstract alone. The reported metrics lack context, and the ablation claims are unsupported.  
+  - Readability for nonspecialists: The abstract is clearly written and accessible to a computational biology audience, but the lack of context for the performance metrics and the vague description of structural features limit accessibility for readers outside the immediate field.  
+- **Recommendation posture** Currently not established from the provided evidence. The framework is plausible and the motivation is sound, but the abstract does not provide sufficient information to assess the validity of the performance claims or the contribution of individual components. A supportive recommendation would require the full manuscript to address the concerns above, particularly benchmark transparency, ablation quantification, and reproducibility.
+
+## Risk / unsupported claims
+- The claim that ProSIA outperforms three representative comparison methods is unsupported because the comparison methods are unnamed and their performance values are not provided.
+- The claim that structural representations show a smaller and more PTM-dependent contribution is unsupported because no quantitative ablation data are reported.
+- The claim that the framework is "practical" for multi-task prediction is not substantiated by any analysis of computational cost, training time, or ease of use.
+- The generalizability of the reported performance to unseen datasets or PTM types not included in the ten studied is not addressed and cannot be evaluated.

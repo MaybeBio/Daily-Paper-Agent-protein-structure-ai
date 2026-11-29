@@ -1,0 +1,93 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, methods, results, discussion, conclusions) without figures, tables, or supporting information files
+- **Assessment boundary** Evaluation of the scientific claims, methodological soundness, and internal consistency based solely on the provided text; figures, tables, and supplementary materials referenced but not available for inspection
+- **Shared manuscript claim summary** The authors use molecular dynamics simulations and folding free energy predictors to investigate three disease-associated mutations (A190V, Q133P, M115T) in human PRPP synthetase PRPS1, reporting small but measurable structural and dynamic changes that they interpret as consistent with known clinical phenotypes, including reduced feedback inhibition for A190V and altered loop dynamics for Q133P.
+- **Visible evidence base** Text descriptions of methods, results, and discussion; references to Tables 1-5, Figures 1-5, Figures S1-S5, Tables S1-S3, and Videos S1-S8, none of which were provided
+- **Missing materials affecting confidence** All figures, tables, supporting information, and videos; specific numerical data for RMSD, Rg, hydrogen bonding, eigenvalues, and ΔΔG values; simulation parameter details; force field validation information; PDB structure details
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a clinically relevant topic and applies a reasonable computational approach, but the evidence presented in the text alone is insufficient to support several key claims. The internal inconsistency between the stated 60 ns production run and the later reference to a 600 ns simulation is a serious technical flaw that undermines confidence in the reported results. The absence of all figures, tables, and supporting data prevents verification of the central conclusions. The manuscript would benefit from clearer presentation of quantitative results and a more cautious interpretation of the relationship between simulated structural changes and clinical phenotypes.
+- **Who would be interested in the results, and why** Researchers studying PRPP synthetase enzymology, clinicians and geneticists investigating Arts syndrome and Charcot-Marie-Tooth disease mechanisms, and computational biologists interested in applying molecular dynamics to disease-associated mutations in metabolic enzymes. The work may also be of interest to those studying genotype-phenotype correlations in X-linked neurological disorders.
+- **Major strengths** The clinical relevance of the mutations studied is well established and clearly presented. The use of multiple complementary computational approaches (folding free energy predictors, AlphaFold structure prediction, and molecular dynamics) is appropriate. The authors acknowledge limitations of their approach and propose reasonable future directions. The discussion of hydrogen bonding changes, particularly for Q133P, provides a mechanistically plausible link to functional consequences.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The methods state a 60 ns production run, but the results and subsequent analysis reference a 600 ns simulation, with the final 150 ns used for analysis.
+  - **Evidence pointer** Methods section, Results section, location not provided
+  - **Concern** The manuscript contains a direct internal contradiction regarding simulation length. The Methods section states "The production run of 60 ns to generate conformations for structural analysis" while the Results section states "The final 150 ns (sampled every 100 ps to give 1500 conformations) of the 600 ns production run was used to analyse the conformational dynamics." These statements are irreconcilable as written.
+  - **Why it matters** The simulation length directly affects the statistical validity of all reported conformational analyses, including RMSD, Rg, PCA, and hydrogen bonding calculations. If the production run was only 60 ns, the analysis window of 150 ns is impossible. If it was 600 ns, the methods are incorrectly described. Either way, the reliability of all quantitative results is called into question.
+  - **Resolution test** The authors must clarify the exact simulation length and analysis window, correct the inconsistency, and confirm that the reported analyses are based on a sufficiently equilibrated and statistically converged trajectory.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality
+  - **Claim pointer** The authors claim "small but measurable correlations between structural change and kinetic properties as demonstrated by mutant A190V, which exhibits reduced feedback inhibition by ADP and GDP, consistent with superactivity of PRPS1."
+  - **Evidence pointer** Abstract, Results section, Tables 1-5, Figures 1-5, location not provided
+  - **Concern** The central claim of correlation between structural changes and kinetic properties is not supported by any direct kinetic or binding data presented in the text. The authors reference reduced feedback inhibition for A190V but provide no simulation or experimental evidence for this specific claim. The structural data described (RMSD, Rg, PCA) are indirect proxies and do not demonstrate altered ligand binding or feedback inhibition.
+  - **Why it matters** The abstract and discussion present this correlation as a key finding, but the evidence base is insufficient. Without direct binding free energy calculations, docking studies, or experimental kinetic measurements, the claim of correlation between structure and function remains speculative.
+  - **Resolution test** The authors should either present direct computational evidence (e.g., binding free energy calculations for ADP/GDP to the allosteric sites) or temper the claim to reflect that structural changes are consistent with, but do not demonstrate, altered feedback inhibition.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The methods describe using AlphaFold 3 and AlphaFold Multimer on the COSMIC2 server for structure prediction, and GROMACS 2024 with the GROMOS 43a1 force field for molecular dynamics.
+  - **Evidence pointer** Methods section, location not provided
+  - **Concern** Critical methodological details are missing. The authors do not specify the AlphaFold 3 version or settings, the number of replicas or independent simulations performed, the equilibration protocol beyond the brief description, the temperature and pressure coupling parameters used during production, the integration time step, or the criteria for determining that the system reached equilibrium. The choice of GROMOS 43a1, an older force field, for a human protein is not justified.
+  - **Why it matters** Reproducibility is a fundamental requirement for computational studies. The lack of detail prevents other researchers from replicating the simulations and assessing the robustness of the results. The force field choice may significantly affect the conformational dynamics observed.
+  - **Resolution test** The authors should provide a complete description of simulation parameters, including software versions, force field parameters, simulation length, number of replicates, equilibration protocol, and convergence criteria. Justification for the force field choice should be provided.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Interpretation
+  - **Claim pointer** The authors state that for Q133P, "movement in the K194-V206 loop is increased and leads to the creation of two novel loops D224-G227 and F253-P256 (Fig. 3), which stabilises both the allosteric site II as well as the ATP-binding pocket."
+  - **Evidence pointer** Discussion section, Figure 3, location not provided
+  - **Concern** The claim that novel loops "stabilise" the allosteric site and ATP-binding pocket is not supported by any quantitative stability measurement presented in the text. The authors do not report binding site volume calculations, pocket stability analyses, or free energy calculations. The interpretation that increased loop mobility leads to stabilisation of binding sites is counterintuitive and requires direct evidence.
+  - **Why it matters** This interpretation is central to the proposed mechanism for Q133P-associated pathology. Without quantitative support, the mechanistic explanation remains speculative and potentially misleading.
+  - **Resolution test** The authors should provide quantitative analyses of binding site stability (e.g., pocket volume fluctuations, residue-residue contact maps, or binding free energy estimates) or revise the interpretation to be more cautious.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract states "mutations in human PRPP synthetase (hPRPS1) are linked to Arts syndrome and X-linked Charcot-Marie-Tooth type 5" but does not specify which of the three studied mutations corresponds to which condition. This information is provided later in the text but would improve the abstract's clarity.
+  - **Required correction** Briefly indicate in the abstract which mutation is associated with which clinical condition.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Consistency
+  - **Affected element** Results section
+  - **Evidence pointer** Results section, Table 1, location not provided
+  - **Issue** The text states "Results from the free energy of folding servers are summarised in Table 1" but later refers to "the first five eigenvectors (Table 1)" in the Results section. This suggests Table 1 may contain both ΔΔG predictions and eigenvalue data, which is unusual and potentially confusing. Alternatively, one of these references may be to the wrong table.
+  - **Required correction** Clarify which table contains which data, or split the data into separate tables with clear labels.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Methods section
+  - **Evidence pointer** Methods section, location not provided
+  - **Issue** The methods state that the final 150 ns of the simulation was used for analysis but do not describe how convergence was assessed or whether the first 450 ns were considered equilibration. The criteria for determining that the system reached a steady state are not described.
+  - **Required correction** Describe the convergence criteria used to justify the analysis window.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Discussion section
+  - **Evidence pointer** Discussion section, location not provided
+  - **Issue** The authors state "The native hexameric structure has fewer coils than the mutated hexamers, indicating instability of the mutated hexamers." The inference from secondary structure content to overall stability is not straightforward and requires additional support.
+  - **Required correction** Either provide additional stability metrics (e.g., RMSF, contact maps) or soften the claim to note that reduced coil content is observed but its relationship to stability requires further investigation.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Discussion section
+  - **Evidence pointer** Discussion section, location not provided
+  - **Issue** The discussion mentions "M115V associated with CMTX5" in one sentence, but the studied mutation is M115T. This appears to be a typographical error that could confuse readers.
+  - **Required correction** Correct the residue designation to M115T throughout the discussion.
+
+## Risk / unsupported claims
+- The claim of "small but measurable correlations between structural change and kinetic properties" is unsupported by direct kinetic or binding data in the provided text.
+- The statement that A190V "exhibits reduced feedback inhibition by ADP and GDP" is presented as a finding but no simulation or experimental evidence for this is described.
+- The interpretation that novel loops in Q133P "stabilise" the allosteric site II and ATP-binding pocket is unsupported by quantitative stability analyses.
+- The claim that "the native hexameric structure has fewer coils than the mutated hexamers, indicating instability of the mutated hexamers" relies on an unvalidated inference from secondary structure content to stability.
+- All quantitative results (RMSD, Rg, eigenvalues, hydrogen bonding) are unverifiable without the referenced tables and figures.
+- The internal contradiction between 60 ns and 600 ns production runs makes all reported simulation results unreliable as currently described.
+- The relevance of monomer simulations to the functional hexameric state is not adequately justified, particularly given the authors' own observation that hexamer dynamics differ from monomer dynamics.

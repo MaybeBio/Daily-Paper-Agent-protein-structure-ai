@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artificial Intelligence-Aided Design of Peptides with Custom Secondary Structure Motifs and Reduced Amino Acid Alphabets. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Artificial Intelligence-Aided Design of Peptides with Custom Secondary Structure Motifs and Reduced Amino Acid Alphabets.</h1>
+      <div class="meta">Brown, Sean M; Cohen, Ashley B; Dean, Scott N</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of chemical information and modeling</span>
+        · 2026-11-23
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43070950/">原文</a>
+      </div>
+      <p class="one-liner">该文开发了基于生成式AI的蛋白质设计模型，利用简化氨基酸字母表设计具有定制二级结构基序的新蛋白，并验证了ESMFold预测的折叠接近目标结构，属于蛋白质结构设计领域的核心方法创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Proteins are highly diverse functional polymers where the specific sequence of amino acids, selected from a standard genetically encoded alphabet of 20 (C20), determines the structure and ultimately the function of the resulting folded protein. This standard alphabet has been identified to be nonrandomly distributed in physicochemical properties crucial to both structure formation and function, often referred to as coverage theory. While machine learning models have drastically improved protein structure prediction, success of protein design models lags structure prediction, particularly for custom secondary structure motifs and amino acid alphabets. Here, we therefore bridge contemporary biological theory with recent advancements in artificial intelligence (AI) to develop and evaluate a generative AI protein design model, trained on hundreds of thousands of proteins within the RCSB PDB, for custom secondary structure motifs using reduced amino acid alphabets (RAAs). Results indicate an overall success in designing novel proteins with desired secondary structure motifs for a broad range of amino acid alphabets and complexity of designs. Interestingly, for a substantial fraction of designs, ESMFold predicts a fold close to that of the target structure despite training only on physicochemical sequence space and secondary structure information. The development of this model advances research across multiple disciplines, from general scientific AI architecture development to protein design for biotechnology, astrobiology, and early-Earth evolutionary biology.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质是高度多样的功能性聚合物，其中氨基酸的特定序列（从标准遗传编码的20种氨基酸（C20）中选取）决定了最终折叠蛋白质的结构及功能。这一标准字母表已被确定在物理化学性质上呈非随机分布，这些性质对结构形成和功能均至关重要，通常称为覆盖理论（coverage theory）。尽管机器学习模型已大幅提升蛋白质结构预测能力，但蛋白质设计模型的成功程度仍落后于结构预测，尤其是在定制二级结构基序和氨基酸字母表方面。因此，在此我们融合当代生物学理论与人工智能（AI）的最新进展，开发并评估一种生成式AI蛋白质设计模型，该模型基于RCSB PDB中数十万种蛋白质进行训练，针对使用简化氨基酸字母表（RAAs）的定制二级结构基序。结果表明，在广泛的氨基酸字母表和设计复杂度范围内，设计具有所需二级结构基序的新型蛋白质总体上是成功的。有趣的是，对于相当一部分设计，尽管仅基于物理化学序列空间和二级结构信息进行训练，ESMFold预测的折叠结构与目标结构接近。该模型的发展推动了多个学科的研究进展，从通用科学AI架构开发到生物技术、天体生物学及早期地球进化生物学中的蛋白质设计。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Artificial Intelligence-Aided Design of Peptides with Custom Secondary Structure Motifs and Reduced Amino Acid Alphabets</li>
+<li><strong>作者与单位</strong>: Brown, Sean M; Cohen, Ashley B; Dean, Scott N（美国海军研究实验室，依据致谢中的 U.S. Government 雇员身份推断，具体单位未在摘要中提供）</li>
+<li><strong>期刊/预印本平台</strong>: Journal of Chemical Information and Modeling</li>
+<li><strong>年份</strong>: 2026（在线日期 2026-11-23）</li>
+<li><strong>论文类型</strong>: 研究论文（方法开发 + 计算验证）</li>
+<li><strong>领域</strong>: 蛋白质设计 × 生成式 AI × 简化氨基酸字母表</li>
+<li><strong>关键词</strong>: 蛋白质设计、二级结构基序、简化氨基酸字母表（RAA）、生成式 AI、bLSTMa、覆盖理论（coverage theory）</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1021/acs.jcim.6c03837</li>
+<li><strong>代码</strong>: Zenodo 仓库（10.5281/zenodo.23193613，可执行程序）</li>
+<li><strong>数据</strong>: Zenodo 仓库（10.5281/zenodo.21359070，原始数据）</li>
+<li><strong>阅读日期</strong>: 2026-12-08</li>
+<li><strong>在课题方向中的位置</strong>: 该文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>序列设计</strong>子方向，具体为基于二级结构目标与简化氨基酸字母表的生成式设计。与 AlphaFold/RFdiffusion 等结构预测或骨架生成方法不同，本文以<strong>二级结构序列</strong>为输入、以<strong>氨基酸序列</strong>为输出，训练数据仅含理化性质与二级结构标注，不依赖同源序列或三维结构。其方法可迁移至构象采样、分子对接等任务中的序列约束生成，也可为 MD 模拟中的粗粒化模型提供字母表缩减的物理依据。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>该文开发了一个基于双向 LSTM + 多头自注意力的生成模型（bLSTMa），仅以每个残基的范德华体积、log D、pH 7.0 形式电荷和 Ramachandran 盆地自由能（α-螺旋、β-折叠、聚脯氨酸-II）为输入特征，在 236,183 个 PDB 蛋白的 DSSP 二级结构序列上训练，能够针对 200 个目标蛋白的二级结构基序和 313 种氨基酸字母表（含 312 种 RAA + C20）生成氨基酸序列，并通过 ESMFold 预测结构验证，在大多数字母表下实现高 Q3 二级结构准确率，且部分设计的三维结构（TM-score、pLDDT、RMSD）接近目标。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 能否仅基于二级结构基序和一组精简的理化性质描述符，使用轻量级生成模型为任意简化氨基酸字母表（RAA）设计出能折叠成目标二级结构甚至近似三维结构的蛋白质序列？</li>
+<li><strong>为什么重要</strong>: (1) 简化字母表（如 E10）与早期地球生命演化假说直接相关，可用于验证原始蛋白是否能在更小字母表下形成稳定结构；(2) 合成生物学中减少氨基酸种类可降低成本；(3) 若轻量模型可行，则无需依赖重型模型（如 ESM3、RFdiffusion）即可完成设计，大幅降低计算门槛；(4) 为 xeno 氨基酸（非天然氨基酸）设计提供无同源数据依赖的路径。</li>
+<li><strong>现有方法不足</strong>: 主流设计方法（如 RFdiffusion、ESM3）依赖同源序列或三维结构信息，模型庞大、训练成本高；且这些方法默认使用 C20 字母表，无法直接适配 RAA 或 xeno 字母表。传统 de novo 设计（如 Hecht 二元模式）虽可缩减字母表，但设计空间有限。</li>
+<li><strong>精确研究问题（Can...?）</strong>: Can a lightweight generative model trained solely on secondary structure and physicochemical descriptors design peptide sequences with custom secondary structure motifs under reduced amino acid alphabets, achieving high Q3 accuracy and near-target tertiary structure as predicted by ESMFold?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络主要基于本文 Introduction 的叙述，属「仅本文框架」，未经外部核验。）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典 de novo 设计</td>
+<td>Hecht 二元模式（binary patterning）</td>
+<td>简化序列空间，可设计 α-螺旋等</td>
+<td>设计空间有限，难以推广到复杂基序</td>
+<td>本文继承了「简化字母表」思想，但用 AI 替代人工规则</td>
+</tr>
+<tr>
+<td>结构预测突破</td>
+<td>AlphaFold2/ESM</td>
+<td>高精度结构预测</td>
+<td>预测 ≠ 设计；需同源序列或 MSA</td>
+<td>本文用 ESMFold 作为验证工具，而非设计工具</td>
+</tr>
+<tr>
+<td>生成式设计</td>
+<td>ProGen3、ESM3、RFdiffusion</td>
+<td>可生成全新序列/结构</td>
+<td>模型庞大（数亿至数十亿参数）；默认 C20；依赖同源或结构信息</td>
+<td>本文提出 5.1M 参数轻量模型，仅用二级结构 + 理化性质</td>
+</tr>
+<tr>
+<td>覆盖理论（coverage theory）</td>
+<td>氨基酸字母表在体积-疏水性空间的非随机分布分析</td>
+<td>提供字母表设计的物理依据</td>
+<td>未与生成模型结合</td>
+<td>本文首次将覆盖理论融入生成式 AI 设计框架</td>
+</tr>
+<tr>
+<td>xeno 设计</td>
+<td>RareFold</td>
+<td>支持非天然氨基酸</td>
+<td>依赖结构预测，数据稀缺</td>
+<td>本文方法天然支持任意字母表，只需计算理化性质</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重型模型计算成本高</td>
+<td>主流生成模型需数亿至数十亿参数，训练和推理资源巨大</td>
+<td>模型规模与数据需求随任务复杂度膨胀</td>
+<td>Discussion "Implications for AI/ML" 节：对比 5.1M 参数与大型模型</td>
+</tr>
+<tr>
+<td>对同源序列的依赖</td>
+<td>多数模型依赖 MSA 或同源序列特征</td>
+<td>同源数据在 xeno 或早期演化场景中不存在</td>
+<td>Introduction：明确避免 homology，强调 ab initio 性质</td>
+</tr>
+<tr>
+<td>RAA 设计缺乏工具</td>
+<td>现有设计工具默认 C20，无法适配简化字母表</td>
+<td>模型词汇表与训练数据绑定 C20</td>
+<td>Methods "Machine Learning Model" 节：推理时通过 mask 限制输出字母表</td>
+</tr>
+<tr>
+<td>二级结构到序列的映射不唯一</td>
+<td>同一二级结构可由多种序列实现，且不同字母表能力差异大</td>
+<td>序列-结构关系复杂，物理约束不足</td>
+<td>Results 图 2A：小字母表（&lt;9）Q3 显著下降</td>
+</tr>
+<tr>
+<td>三维结构验证成本高</td>
+<td>无法对数千条设计序列逐一实验验证</td>
+<td>湿实验通量有限</td>
+<td>Discussion：承认仅用 ESMFold 预测，需未来湿实验验证</td>
+</tr>
+<tr>
+<td>覆盖理论未与生成模型结合</td>
+<td>此前覆盖理论仅用于分析，未用于生成</td>
+<td>缺乏将理论转化为计算工具的桥梁</td>
+<td>Introduction：本文首次将 coverage theory 与生成 AI 结合</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>: 训练一个编码器-解码器模型（bLSTMa），输入为目标二级结构序列（DSSP 9 态 tokenized），每个位置附带 6 维理化性质描述符（体积、log D、电荷 + 3 个 Ramachandran 盆地自由能），输出为 20 个氨基酸上的概率分布。推理时通过将不允许的氨基酸 logits 设为负无穷，强制输出限定在指定 RAA 字母表内。</li>
+<li><strong>核心洞察</strong>: 
+   - 二级结构序列 + 理化性质描述符足以作为生成蛋白质序列的充分条件，无需显式三维结构或同源信息。模型隐式学习了「哪些理化性质组合能稳定特定二级结构」的物理规则。
+   - 通过字母表 mask 机制，同一模型可适配任意 RAA，无需重新训练——这使模型成为「字母表无关」的设计工具。
+   - 训练数据规模（236K 蛋白）虽远小于大型语言模型，但任务约束（二级结构 → 序列）比自由生成更受限，因此小模型即可胜任。</li>
+<li><strong>可能的普适教训</strong> [Analysis]: 
+   - 对于序列-结构关系这类物理约束强的问题，<strong>特征选择比模型规模更重要</strong>。本文用 6 维物理描述符替代了数千维的序列嵌入，证明「物理先验 + 小模型」可以匹敌「大数据 + 大模型」。
+   - 字母表 mask 机制是一种优雅的「可控生成」范式：不改变模型本身，仅通过推理时约束输出空间即可适配不同化学空间，可迁移到其他受限生成任务（如特定残基类型约束的对接、特定化学修饰的 MD 模拟）。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: 目标二级结构序列（DSSP 9 态，tokenized 为 9 类）+ 每个位置的 6 维理化性质向量（范德华体积、log D、pH 7.0 形式电荷、α-螺旋/β-折叠/聚脯氨酸-II 的 Ramachandran 盆地自由能）</li>
+<li><strong>输出</strong>: 每个位置的 20 维氨基酸概率分布（经字母表 mask 后限定为指定 RAA）</li>
+<li><strong>模型架构</strong>: 编码器-解码器，编码器为 3 层双向 LSTM（256 hidden units）+ 8 头自注意力；解码器为 2 层 LSTM + 线性层 + ReLU + dropout。总参数量 5,065,220。</li>
+<li><strong>训练</strong>: 236,183 个 PDB 蛋白（截至 2026-01-01），DSSP 序列作为目标，理化性质作为输入特征。70/20/10 训练/验证/测试划分，batch size 16，AdamW（lr=0.001, weight decay=0.01），cosine annealing warm restart（T₀=20, T_mult=2），温度从 2.0 线性退火至 0.5，最多 40 epochs，early stopping（patience=5）。Nvidia A100 GPU，训练时间 ≤18 小时。</li>
+<li><strong>损失函数</strong>: 4 项加权和——(1) 氨基酸预测交叉熵（α=1.0）；(2) 理化性质 MSE（预测性质 vs 目标性质）；(3) 教师强制交叉熵（β=0.2）；(4) 熵正则化（γ=0.01）。另加 logits 的 L2 惩罚。</li>
+<li><strong>推理</strong>: 贪心解码（每位置取最高概率氨基酸），通过将不允许的氨基酸 logits 设为 -∞ 实现字母表约束。</li>
+<li><strong>验证</strong>: ESMFold（单序列模式，无 MSA）预测设计序列的三维结构，DSSP 重新标注预测结构的二级结构，计算 Q3 准确率；TM-score、RMSD、pLDDT 用于评估三维结构保真度。</li>
+<li><strong>设计空间</strong>: 从 Liang 等论文的 82,795 个 RAA 中分层抽样 312 个（按字母表大小和方法分组，每组随机取 1 个），加上 C20 共 313 个字母表。200 个目标蛋白（40-250 残基，从 125,760 个合格链中随机抽样，中位长度 155）。总计 62,600 个设计序列。</li>
+<li><strong>对照</strong>: 位置无关的背景模型（从训练集氨基酸频率按每个 DSSP 状态独立抽样），用于对比 Q3 和 TM-score 的基线水平。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>理化性质描述符计算</td>
+<td>为每个残基计算 6 维物理描述符（体积、log D、电荷、3 个 Ramachandran 盆地自由能）</td>
+<td>将氨基酸映射到物理化学空间，使模型不依赖氨基酸身份本身，从而支持任意字母表</td>
+<td>输入：氨基酸类型；输出：6 维向量</td>
+<td>Methods "Potential Energy Surfaces" 节：DFT 级别计算</td>
+<td>[预期] 移除后模型退化为纯序列模型，无法泛化到 xeno 氨基酸</td>
+</tr>
+<tr>
+<td>DSSP 二级结构 tokenizer</td>
+<td>将 DSSP 9 态映射为 9 类 token，并嵌入为 64 维向量</td>
+<td>将二级结构序列转化为模型可处理的离散 token 序列</td>
+<td>输入：DSSP 序列；输出：64 维嵌入</td>
+<td>Methods "Machine Learning Model" 节</td>
+<td>[预期] 移除后模型无法编码结构目标</td>
+</tr>
+<tr>
+<td>二级结构类型嵌入</td>
+<td>将每个位置的粗粒度类型（helix/sheet/coil）编码为 16 维向量</td>
+<td>提供全局结构上下文，帮助模型区分不同结构环境</td>
+<td>输入：3 类粗粒度标签；输出：16 维向量</td>
+<td>Methods 图 S5</td>
+<td>[预期] 移除后模型对结构类型的区分能力下降</td>
+</tr>
+<tr>
+<td>双向 LSTM 编码器（3 层, 256 hidden）</td>
+<td>编码二级结构序列的上下文信息</td>
+<td>捕捉序列中的长程依赖，理解结构基序的上下文</td>
+<td>输入：80 维组合嵌入（64+16）；输出：上下文向量</td>
+<td>Methods "Machine Learning Model" 节</td>
+<td>[实测] 作者未提供消融；[预期] 减少层数或 hidden size 会降低对复杂基序的建模能力</td>
+</tr>
+<tr>
+<td>多头自注意力（8 头）</td>
+<td>在编码器输出上计算全局注意力</td>
+<td>增强对远距离结构约束的感知</td>
+<td>输入：编码器输出；输出：注意力加权表示</td>
+<td>Methods 图 1</td>
+<td>[预期] 移除后对长序列（&gt;150）的设计准确率可能下降</td>
+</tr>
+<tr>
+<td>解码器（2 层 LSTM + 线性层）</td>
+<td>从上下文向量生成氨基酸序列</td>
+<td>将结构信息解码为序列</td>
+<td>输入：上下文向量；输出：20 维 logits</td>
+<td>Methods "Machine Learning Model" 节</td>
+<td>[预期] 移除后无法生成序列</td>
+</tr>
+<tr>
+<td>字母表 mask 机制</td>
+<td>推理时将不允许的氨基酸 logits 设为 -∞</td>
+<td>使同一模型适配任意 RAA，无需重新训练</td>
+<td>输入：logits + 字母表集合；输出：受限 logits</td>
+<td>Methods "Machine Learning Model" 节</td>
+<td>[预期] 移除后模型只能输出 C20，失去 RAA 设计能力</td>
+</tr>
+<tr>
+<td>设计性分类器（随机森林）</td>
+<td>预测给定目标 DSSQ 序列是否可设计（Q3 &gt; 80%）</td>
+<td>作为预过滤器，避免在低设计性目标上浪费计算资源</td>
+<td>输入：DSSP 序列特征（9 态比例、复杂度指标等）；输出：通过/失败</td>
+<td>Results 图 1E、图 S1</td>
+<td>[实测] 预过滤后 RMSD 显著改善（模态差异 &gt;1 Å，最大 2.8 Å）；移除后低设计性目标的设计质量下降</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><em>（注：原文 Methods 中损失函数以文字描述，未给出显式公式编号。以下为基于描述的数学重建，符号含义与原文一致。）</em></p>
+<p><strong>损失函数</strong>:
+L = α·L_CE + β·L_MSE + γ·L_entropy + λ·‖W‖²</p>
+<ul>
+<li>L_CE: 氨基酸预测的交叉熵（teacher forcing）</li>
+<li>L_MSE: 理化性质预测的均方误差（6 维）</li>
+<li>L_entropy: 输出分布的熵正则化项</li>
+<li>‖W‖²: logits 的 L2 惩罚</li>
+<li>α = 1.0, β = 0.2, γ = 0.01, λ 未明确给出</li>
+</ul>
+<p><strong>自由能计算</strong>:
+G = (E_gas + E_solv) × C</p>
+<ul>
+<li>G: 最终自由能（kcal/mol）</li>
+<li>E_gas: 气相能量（DFT, BP86-D3BJ/def2-TZVP）</li>
+<li>E_solv: 溶剂化能（openCOSMO-RS）</li>
+<li>C: Hartree 到 kcal/mol 的转换常数（627.509）</li>
+</ul>
+<p><strong>Q3 准确率</strong>:
+Q3 = (正确预测为 helix/sheet/coil 的残基数) / (总残基数) × 100%
+- 9 态 DSSP 折叠为 3 类：H/G/I → helix；E/B → sheet；T/S/P/C → coil</p>
+<p><strong>复合复杂度分数</strong>:
+Complexity = (norm_Shannon + norm_transition + Simpson) / 3
+- norm_Shannon: Shannon 熵除以 log₂(N)（N=9 态数）
+- norm_transition: 归一化转移频率（实际转移数 / 最大可能转移数）
+- Simpson: Simpson 多样性指数</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>: RCSB PDB 蛋白-only 组（截至 2026-01-01，N=236,183），DSSP 序列与理化性质标注。训练/验证/测试 70/20/10 划分。</li>
+<li><strong>评估集</strong>: 200 个目标蛋白（40-250 残基，从 125,760 个合格链中随机抽样，中位长度 155），313 个字母表（312 RAA + C20），共 62,600 个设计序列。</li>
+<li><strong>基线</strong>: 位置无关的背景模型（按每个 DSSP 状态的训练集氨基酸频率独立抽样）。</li>
+<li><strong>验证工具</strong>: ESMFold（单序列模式，无 MSA），DSSP 重新标注预测结构。</li>
+<li><strong>指标</strong>: Q3（二级结构 3 态准确率）、TM-score、RMSD、pLDDT。</li>
+<li><strong>计算资源</strong>: Nvidia A100 GPU，训练 ≤18 小时。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全字母表（C20）设计</td>
+<td>模型能生成与目标二级结构匹配的序列</td>
+<td>200 目标 × C20，Q3 对比背景模型</td>
+<td>平均 Q3 显著高于背景模型（具体数值未在摘要中提供）</td>
+<td>模型学到了二级结构-序列映射</td>
+<td>未提供具体 Q3 数值，无法量化提升幅度</td>
+<td>Results 图 2A</td>
+</tr>
+<tr>
+<td>RAA 字母表设计</td>
+<td>模型在简化字母表下仍能保持设计能力</td>
+<td>312 个 RAA，按字母表大小分组</td>
+<td>字母表 ≥10 时平均 Q3 为 72-87%；&lt;9 时降至 58% 左右</td>
+<td>字母表大小是设计准确率的关键因素</td>
+<td>未提供每个字母表的完整 Q3 分布</td>
+<td>Results 图 2A</td>
+</tr>
+<tr>
+<td>三维结构保真度</td>
+<td>设计序列能折叠成接近目标的三维结构</td>
+<td>ESMFold 预测结构 vs 目标 PDB 结构，TM-score、RMSD、pLDDT</td>
+<td>较大字母表下 TM-score 和 pLDDT 较高，RMSD 较低；存在字母表大小与结构保真度的正相关</td>
+<td>二级结构信息 + 理化性质足以隐式编码部分三维结构信息</td>
+<td>未提供具体数值；ESMFold 预测 ≠ 实验验证</td>
+<td>Results 图 2C,D</td>
+</tr>
+<tr>
+<td>设计性分类器</td>
+<td>可预先判断目标是否可设计</td>
+<td>随机森林，5 折交叉验证，ROCAUC</td>
+<td>ROCAUC = 0.81（全特征）；最小模型（仅 3 态比例 + 复杂度）ROCAUC = 0.79</td>
+<td>目标二级结构的复杂度特征可预测可设计性</td>
+<td>分类器仅基于 DSSP 特征，未纳入序列长度等可能因素</td>
+<td>Results 图 1E、图 S1</td>
+</tr>
+<tr>
+<td>序列新颖性</td>
+<td>设计序列不重复训练数据</td>
+<td>k-mer（6/8/10）在训练集中的出现频率</td>
+<td>多数 RAA 下中位最长匹配为 8-10 残基；C20 下 21% 序列有 ≥25 残基的连续匹配</td>
+<td>设计序列总体新颖，但 C20 下存在训练数据复用</td>
+<td>未提供 k-mer 频率的完整分布</td>
+<td>Results 图 S4</td>
+</tr>
+<tr>
+<td>字母表组成分析</td>
+<td>某些氨基酸对设计成功更重要</td>
+<td>特征重要性排序</td>
+<td>体积和疏水性（log D）是最重要的两个特征</td>
+<td>覆盖理论的物理描述符确实驱动设计成功</td>
+<td>未提供具体重要性数值</td>
+<td>Results 图 S1B</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文仅验证了<strong>计算层面</strong>的设计能力——即生成序列的二级结构（经 ESMFold 预测）与目标一致。<strong>没有</strong>进行任何湿实验合成或体外表征，因此「设计成功」仅指计算预测意义上的成功。</li>
+<li><strong>oracle/真值输入</strong>: 训练和评估均使用 DSSP 标注的二级结构作为目标，理化性质（体积、log D、电荷、Ramachandran 自由能）作为输入特征。这些是计算得到的性质，非实验测量值。</li>
+<li><strong>端到端状态</strong>: 模型是<strong>条件生成器</strong>，不是端到端结构设计器。它不预测三维坐标，只生成序列；三维结构验证完全依赖 ESMFold 的预测，而 ESMFold 本身有误差。</li>
+<li><strong>算力成本</strong>: 训练仅需 18 小时 A100，推理为贪心解码，成本极低。但 ESMFold 对 62,600 个序列的批量预测成本未报告。</li>
+<li><strong>历史数据依赖</strong>: 训练数据来自 PDB（截至 2026-01-01），存在天然的结构偏好（如可结晶蛋白的偏向性）。RAA 设计结果可能继承这些偏好。</li>
+<li><strong>模型依赖</strong>: 结果高度依赖 ESMFold 的预测准确性。ESMFold 在非天然序列（尤其小字母表）上的预测可靠性未知，可能高估或低估设计质量。</li>
+<li><strong>最难情形</strong>: 小字母表（&lt;9）和高复杂度基序（如 helix-coil-sheet-coil-sheet-coil-helix）是失败率最高的区域，平均 Q3 降至 58% 左右。</li>
+<li><strong>群体/领域边界</strong>: 结论仅适用于<strong>二级结构层面</strong>的序列设计，不涉及功能设计、结合位点设计或酶活性设计。对 xeno 氨基酸的适用性是「推测」而非「验证」——因为缺乏 xeno 结构数据。</li>
+<li><strong>有边界的复述</strong>: 该文证明了一个 5.1M 参数的轻量级生成模型，仅凭二级结构序列和 6 维理化性质描述符，即可在大多数 RAA 字母表下生成 ESMFold 预测为正确折叠的蛋白质序列；但该结论受限于计算验证、PDB 数据偏差和 ESMFold 预测可靠性，且未经过任何实验验证。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺乏实验验证</td>
+<td>所有设计序列仅经 ESMFold 计算验证，未合成或表征</td>
+<td>"future wet-bench experiments are necessary to truly assess and map the accuracy of predicted sequences generated"</td>
+<td>Discussion 末段</td>
+</tr>
+<tr>
+<td>xeno 序列验证数据不足</td>
+<td>无法评估模型对 xeno 氨基酸的泛化能力，因为缺乏实验验证的 xeno 蛋白结构</td>
+<td>随着更多 xeno 蛋白被合成和表征，可测试并微调模型</td>
+<td>Discussion "Implications for Protein Design" 节</td>
+</tr>
+<tr>
+<td>性能评估依赖 ESMFold</td>
+<td>ESMFold 预测可能引入偏差，尤其对非天然序列</td>
+<td>未明确提及替代验证方案</td>
+<td>Discussion 末段（隐含）</td>
+</tr>
+<tr>
+<td>设计复杂度上限未知</td>
+<td>未测试模型对超长序列（&gt;250 残基）或全新折叠拓扑的设计能力</td>
+<td>未明确提及</td>
+<td>未提供（作者未明确讨论）</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESMFold 作为验证 oracle 存在循环论证风险</td>
+<td>模型训练数据来自 PDB，ESMFold 也在类似数据上训练；两者可能共享系统性偏差，导致「设计成功」是偏差的产物而非真实物理可折叠性</td>
+<td>若 ESMFold 对非天然序列有乐观偏差，则所有 Q3 和 TM-score 结论可能高估</td>
+<td>用 AlphaFold2/3 或 RoseTTAFold 作为独立验证器对比；或对少量设计序列做圆二色谱/核磁实验</td>
+<td>Methods "Structure Prediction and Validation" 节</td>
+</tr>
+<tr>
+<td>训练/评估目标均为 DSSP 二级结构，未区分「设计成功」与「序列新颖性」的权衡</td>
+<td>高 Q3 可能来自对训练数据中常见序列模式的记忆，而非真正的物理理解；C20 下 21% 序列有 ≥25 残基连续匹配训练数据即为证据</td>
+<td>若模型主要靠记忆，则对全新折叠或 xeno 字母表的泛化能力存疑</td>
+<td>在排除与训练集高相似度的设计后重新计算 Q3；或设计训练集之外的全新二级结构基序进行测试</td>
+<td>Results 图 S4</td>
+</tr>
+<tr>
+<td>字母表 mask 机制可能引入不公平比较</td>
+<td>小字母表（&lt;9）性能下降可能部分源于 mask 导致的搜索空间急剧缩小，而非模型能力不足；对照组（C20）无此限制</td>
+<td>若 mask 是主要瓶颈，则「字母表大小效应」的结论需重新解读</td>
+<td>对 C20 也施加随机 mask（模拟小字母表的搜索空间大小）作为对照</td>
+<td>Methods "Machine Learning Model" 节</td>
+</tr>
+<tr>
+<td>设计性分类器的特征可能过于简单</td>
+<td>仅用 DSSP 比例和复杂度指标（Shannon 熵、转移频率、Simpson 指数）预测可设计性，未纳入序列长度、氨基酸组成等可能更重要的因素</td>
+<td>分类器可能无法泛化到与训练分布不同的目标结构</td>
+<td>在独立测试集上验证分类器；或加入更多特征（如预测的接触数、疏水核心大小）</td>
+<td>Results 图 S1</td>
+</tr>
+<tr>
+<td>未报告设计序列的物理化学有效性指标</td>
+<td>未检查设计序列是否具有合理的溶解性、聚集倾向、表达可行性等</td>
+<td>即使二级结构正确，序列也可能不可溶或易聚集，限制实际应用</td>
+<td>用 Aggrescan、TANGO 等工具评估设计序列的聚集倾向</td>
+<td>未提供（作者未报告）</td>
+</tr>
+<tr>
+<td>训练数据的时间偏差</td>
+<td>PDB 数据截至 2026-01-01，但 ESMFold 的训练数据可能更早或更晚，两者时间窗口不匹配可能影响验证公平性</td>
+<td>若 ESMFold 未见过较新的 PDB 结构，则对设计序列的预测可能偏保守或偏乐观</td>
+<td>检查 ESMFold 的训练数据截止日期，必要时用更新版本重新验证</td>
+<td>Methods "Structure Prediction and Validation" 节</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>物理先验特征 + 小模型可替代大数据 + 大模型</strong>：本文用 6 维理化性质（体积、log D、电荷、Ramachandran 自由能）替代数千维序列嵌入，5.1M 参数模型即可完成二级结构到序列的生成。<strong>可迁移至</strong>：MD 模拟中的粗粒化力场参数化、分子对接中的约束生成，以及构象采样的低维特征表示。</p>
+</li>
+<li>
+<p><strong>字母表 mask 机制实现可控生成</strong>：推理时通过将不允许的 token logits 设为 -∞，同一模型可适配任意字母表（C20、RAA、xeno）。<strong>可迁移至</strong>：任何需要约束输出空间的生成任务，如特定残基类型限制的对接、特定化学修饰的 MD 模拟、非天然氨基酸的序列设计。</p>
+</li>
+<li>
+<p><strong>二级结构序列可作为三维结构的隐式编码</strong>：模型仅用 DSSP 序列训练，但 ESMFold 预测的设计序列能折叠成接近目标的三维结构，说明二级结构模式 + 理化性质隐含了足够的三维折叠信息。<strong>可迁移至</strong>：构象采样中的二级结构约束、MD 模拟中的初始构象生成。</p>
+</li>
+<li>
+<p><strong>设计性预分类器可显著提升下游效率</strong>：用随机森林（ROCAUC 0.81）预判目标是否可设计，失败目标可提前排除，节省计算资源。<strong>可迁移至</strong>：大规模虚拟筛选中的候选物预筛选、MD 模拟中的可采样构象预判。</p>
+</li>
+<li>
+<p><strong>覆盖理论可作为字母表设计的物理依据</strong>：氨基酸在体积-疏水性空间的非随机分布（coverage）可用于指导 RAA 选择，而非随机缩减。<strong>可迁移至</strong>：xeno 氨基酸库设计、粗粒化模型中的珠子类型选择。</p>
+</li>
+<li>
+<p><strong>轻量级训练成本使迭代优化成为可能</strong>：18 小时 A100 训练时间意味着研究者可以快速迭代模型架构和特征组合。<strong>可迁移至</strong>：小规模实验室的 AI 方法开发，无需大规模算力即可开展蛋白质设计研究。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>覆盖理论（Coverage Theory）</strong>: 本文引用了 Mayer-Bacon 和 Yirik 的工作，以及 Liang 等的 82,795 个 RAA 列表。该理论认为天然氨基酸字母表在体积-疏水性空间的分布是「非随机且均匀覆盖」的，这为 RAA 设计提供了物理依据。<strong>连接</strong>：可进一步阅读 Mayer-Bacon &amp; Yirik 关于 xeno 氨基酸设计的论文，以及早期地球演化相关的 E10 字母表研究。</li>
+<li><strong>二级结构预测与 DSSP</strong>: 本文使用 DSSP 作为二级结构标注标准，这是结构生物学领域的经典工具（Kabsch &amp; Sander, 1983）。<strong>连接</strong>：与 AlphaFold2 的 PAE 或 pLDDT 输出结合，可构建更完整的「序列 → 二级结构 → 三维结构」设计流程。</li>
+<li><strong>生成式蛋白质设计</strong>: 本文与 ProGen3、ESM3、RFdiffusion 等模型形成对比。<strong>连接</strong>：RFdiffusion 是扩散模型，擅长三维结构生成；本文是 LSTM 序列生成，擅长二级结构约束下的序列设计。两者可互补：RFdiffusion 生成骨架 → 本文模型填充序列。</li>
+<li><strong>ESMFold 作为验证工具</strong>: 本文使用 ESMFold 作为结构验证 oracle，这是当前无实验结构时的标准做法。<strong>连接</strong>：AlphaFold2/3 和 RoseTTAFold 可作为交叉验证工具，减少单一模型偏差。</li>
+<li><strong>xeno 氨基酸与合成生物学</strong>: 本文的字母表无关设计直接服务于 xeno 肽研究。<strong>连接</strong>：RareFold 是最近开发的 xeno 结构预测工具，可与本文方法结合——本文生成序列，RareFold 验证结构。</li>
+<li><strong>早期地球演化</strong>: 本文的 RAA 设计能力为「原始蛋白是否能用更小字母表折叠」提供了计算工具。<strong>连接</strong>：可参考关于 E10 字母表的实验研究（如 2018 年 Science 上关于最小字母表蛋白酶的报道）。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 多目标约束的二级结构-序列联合生成
+   - <strong>来源局限/观察</strong>: 本文仅以二级结构为约束，未纳入三维结构（如接触图、距离矩阵）或功能位点约束。
+   - <strong>核心假设</strong>: 在生成过程中同时约束二级结构和关键残基的理化性质（如活性位点电荷、疏水核心体积），可提高设计序列的功能可行性。
+   - <strong>初步方法</strong>: 在 bLSTM 解码器中加入额外的约束损失项（如接触图匹配损失、功能位点理化性质匹配损失），或在推理时使用迭代束搜索满足多目标约束。
+   - <strong>验证方式</strong>: 对已知酶家族（如丝氨酸蛋白酶）设计序列，检查活性位点残基是否被正确保留，且二级结构准确率不下降。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 基于 MD 模拟的生成序列可折叠性验证
+   - <strong>来源局限/观察</strong>: 本文仅用 ESMFold 验证，未进行 MD 模拟或实验验证；ESMFold 对非天然序列的可靠性未知。
+   - <strong>核心假设</strong>: 对设计序列进行显式溶剂 MD 模拟（如 1 μs），若能自发折叠到目标二级结构，则设计成功；若不能，则 ESMFold 预测存在假阳性。
+   - <strong>初步方法</strong>: 选取 10-20 个高 Q3 设计序列（覆盖不同字母表大小），用 GROMACS/OpenMM 进行折叠模拟，比较折叠自由能面与目标结构的 RMSD。
+   - <strong>验证方式</strong>: 统计 MD 模拟中达到目标二级结构的时间比例，与 ESMFold 预测的 Q3 对比，建立 ESMFold 预测的置信度校准。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 覆盖理论指导的 xeno 字母表自动设计
+   - <strong>来源局限/观察</strong>: 本文的 RAA 来自已有文献，未主动设计新字母表；覆盖理论仅用于分析，未用于生成。
+   - <strong>核心假设</strong>: 在体积-疏水性-电荷三维空间中均匀采样的 xeno 字母表，比随机选择的字母表具有更高的设计成功率。
+   - <strong>初步方法</strong>: 将覆盖理论形式化为优化目标（最大化体积-疏水性空间的均匀覆盖），用贝叶斯优化搜索最优 xeno 字母表，再用 bLSTMa 生成序列并用 ESMFold/RareFold 验证。
+   - <strong>验证方式</strong>: 对比覆盖优化字母表与随机字母表在相同目标二级结构上的 Q3 和 TM-score 分布。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 二级结构基序的迁移学习设计
+   - <strong>来源局限/观察</strong>: 本文模型对所有二级结构一视同仁，未区分基序类型（如 helix-turn-helix、β-hairpin 等）的难度差异。
+   - <strong>核心假设</strong>: 对特定基序类型（如跨膜螺旋、淀粉样 β-sheet）进行微调，可显著提升该基序的设计准确率。
+   - <strong>初步方法</strong>: 在 bLSTMa 预训练模型基础上，用特定基序的 PDB 子集进行微调，比较微调前后该基序的 Q3 和 TM-score。
+   - <strong>验证方式</strong>: 选取 5 种常见基序（helix-turn-helix、β-hairpin、α/β barrel 等），各微调 100 个目标，对比微调前后的设计成功率。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 序列-结构协同设计的闭环框架
+   - <strong>来源局限/观察</strong>: 本文是单向流程（结构 → 序列），未利用 ESMFold 的预测结果反馈优化生成器。
+   - <strong>核心假设</strong>: 将 ESMFold 的预测结构作为可微分的「结构损失」反馈到 bLSTMa 训练中，可形成闭环优化，提升设计质量。
+   - <strong>初步方法</strong>: 在训练损失中加入 ESMFold 预测结构与目标结构的 RMSD 作为可微损失项（需使用 ESMFold 的近似可微版本或蒸馏替代），实现端到端优化。
+   - <strong>验证方式</strong>: 对比闭环训练与开环训练的 Q3、TM-score 和序列新颖性。
+   - <strong>创新状态</strong>: unverified（需注意 ESMFold 不可微，需设计替代方案）</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods, results, discussion, conclusions) as provided.</li>
+<li><strong>Assessment boundary</strong> Scientific and technical evaluation of the manuscript's claims, methods, and results as presented. No external data or literature verification performed.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a generative AI model (bLSTMa) trained on secondary structure assignments and physicochemical properties to design peptides with custom secondary structure motifs using reduced amino acid alphabets (RAAs). They report high Q3 accuracy and ESMFold-predicted structural similarity to targets across 313 alphabets and 200 target structures, and propose a designability classifier to prefilter targets.</li>
+<li><strong>Visible evidence base</strong> Abstract, Introduction, Methods (Library Curation, Potential Energy Surfaces, Design Space Selection, Machine Learning Model and Training, Structure Prediction and Validation, Performance Quantification, Designability Classifier), Results (narrative text with references to figures), Discussion, Conclusions. Figures referenced but not provided. Supplementary materials referenced but not provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Figures (main and supplementary), tables (Table 1, Table S1), detailed quantitative results (exact Q3, TM-score, RMSD distributions, ROCAUC values beyond those cited), code repository contents, and any supplementary data files. These are essential for full verification of claims.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript addresses a timely and interesting problem: designing peptides with custom secondary structure motifs under reduced amino acid alphabets using a lightweight, physics-grounded generative model. The conceptual framing around coverage theory and early-Earth evolution is compelling and adds interdisciplinary appeal. However, the current evidence base is insufficient to fully validate the central claims. Key quantitative results are referenced to figures not provided, and the reliance on ESMFold as the sole structural validator introduces a potential circularity concern that is acknowledged but not resolved. The designability classifier is a useful addition but its practical utility is not demonstrated with concrete examples. The manuscript is well-written and accessible, but technical details and validation depth need strengthening before the case is fully established.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in protein design and engineering, particularly those interested in reduced-alphabet or xenobiotic peptides; computational biologists developing lightweight generative models; astrobiologists and evolutionary biologists studying primordial protein evolution; and synthetic biologists seeking cost-effective peptide design tools. The interdisciplinary framing and potential for extension to non-canonical alphabets broaden the appeal.</li>
+<li><strong>Major strengths</strong> 1) Novel integration of coverage theory with a generative AI architecture for RAA-based design. 2) Lightweight model (5.1M parameters) with low training cost, contrasting with large protein language models. 3) Systematic evaluation across a large alphabet space (313 alphabets) and 200 targets. 4) Inclusion of a designability classifier as a practical prefilter. 5) Clear discussion of implications for astrobiology and early-Earth evolution, adding conceptual depth.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence completeness</li>
+<li><strong>Claim pointer</strong> The manuscript claims high Q3 accuracy and ESMFold-predicted structural similarity across alphabets and targets, with specific quantitative results (e.g., mean Q3 for alphabet sizes 19, 10, 6 equals 87, 72, 58%; TM scores 0.50–0.64 for model vs 0.27–0.29 for controls).</li>
+<li><strong>Evidence pointer</strong> Results section, Figures 2, 3, 4 (not provided); Figure S1, S4 (not provided)</li>
+<li><strong>Concern</strong> The central quantitative claims are presented in the text but the supporting figures and tables are not included in the provided material. Without these, it is impossible to verify the distributions, variability, or statistical significance of the reported metrics. The specific numbers cited (e.g., Q3 values, TM scores) are isolated and lack context such as error bars, sample sizes per alphabet, or per-target breakdowns.</li>
+<li><strong>Why it matters</strong> The core conclusion that the model successfully designs peptides with desired secondary structures across RAAs rests entirely on these quantitative results. If the figures reveal high variance, outliers, or systematic failures for certain alphabet sizes or target types, the conclusions would need substantial qualification. The absence of this evidence prevents independent assessment of the method's reliability.</li>
+<li><strong>Resolution test</strong> Provide all main and supplementary figures with full axis labels, legends, and statistical annotations. Include per-alphabet and per-target data distributions, error bars, and sample sizes. If possible, provide a data repository with raw scores for all 62,600 predictions.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Validation methodology</li>
+<li><strong>Claim pointer</strong> The manuscript claims that ESMFold-predicted structures are close to target structures, and uses this as evidence of successful design, while acknowledging the model was not trained on 3D information.</li>
+<li><strong>Evidence pointer</strong> Methods (Structure Prediction and Validation), Results (paragraph on 3D structural propensity), Discussion (paragraph on ESMFold limitations)</li>
+<li><strong>Concern</strong> The use of ESMFold as the sole validator for structural accuracy is problematic. ESMFold is a homology-based predictor trained on natural proteins, and its predictions for sequences designed with reduced alphabets may be biased or unreliable. The authors acknowledge this limitation but do not provide any alternative validation (e.g., experimental structures, molecular dynamics simulations, or comparison with other predictors). The claim that the model captures "underlying principles" of 3D folding is therefore weakly supported.</li>
+<li><strong>Why it matters</strong> If ESMFold predictions are systematically optimistic or biased for RAA sequences, the reported structural accuracy may be inflated. The manuscript's central novelty is the ability to design functional-like structures, and this claim requires more robust validation than a single predictor. The lack of experimental validation, while understandable, should be supplemented with additional computational cross-checks.</li>
+<li><strong>Resolution test</strong> Include a comparison of ESMFold predictions with at least one other structure prediction method (e.g., AlphaFold2, OmegaFold) for a subset of designs. Discuss potential biases and limitations more thoroughly. If possible, provide experimental validation for a small number of representative designs (e.g., circular dichroism spectroscopy for secondary structure confirmation).</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Methodological clarity</li>
+<li><strong>Claim pointer</strong> The manuscript claims the model is "physics-grounded" and trained on "physicochemical properties" including van der Waals volume, log D, formal charge, and DFT-derived potential energy surfaces.</li>
+<li><strong>Evidence pointer</strong> Methods (Library Curation, Potential Energy Surfaces, Machine Learning Model and Training)</li>
+<li><strong>Concern</strong> The description of the model's input features and training procedure lacks sufficient detail for reproducibility. Specifically: (1) How are the six per-residue descriptors (volume, log D, charge, and three Ramachandran basin free energies) normalized and combined? (2) What is the exact architecture of the encoder-decoder (number of layers, hidden dimensions, attention heads, etc.)? (3) How is the loss function weighted (α, β, γ values are given but not justified)? (4) How are reduced alphabets mapped to the 20 canonical amino acids during training and inference? (5) The tokenization of DSSP states into nine categories is described, but the mapping of physicochemical properties to these states is unclear.</li>
+<li><strong>Why it matters</strong> Reproducibility is a cornerstone of scientific contribution. Without detailed architectural and training specifications, other researchers cannot build upon or verify this work. The claim of a "lightweight" and "accessible" model is undermined if the implementation details are not fully disclosed.</li>
+<li><strong>Resolution test</strong> Provide a complete description of the model architecture, hyperparameters, training procedure, and feature engineering in the main text or supplementary materials. Include a link to the code repository with clear documentation and example usage.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Control and baseline adequacy</li>
+<li><strong>Claim pointer</strong> The manuscript claims the model outperforms a position-independent control (mean Q3 0.75–0.88 vs 0.44–0.52; TM score 0.50–0.64 vs 0.27–0.29).</li>
+<li><strong>Evidence pointer</strong> Results (paragraph on negative controls), Methods (Performance Quantification)</li>
+<li><strong>Concern</strong> The control is described as "position-independent" generation from background residue frequencies per DSSP state, but the exact procedure is not detailed. It is unclear whether the control accounts for alphabet composition, sequence length, or target complexity. Additionally, no comparison is made against other generative models (e.g., a simple LSTM without attention, or a Markov chain model) to establish the incremental value of the specific architecture.</li>
+<li><strong>Why it matters</strong> A weak control can inflate the apparent performance of the proposed model. Without a stronger baseline, it is unclear whether the bLSTMa architecture and attention mechanism are necessary, or whether a simpler model would perform equally well. This affects the claim of architectural novelty.</li>
+<li><strong>Resolution test</strong> Describe the control generation procedure in full detail. Add additional baselines (e.g., a unidirectional LSTM, a feedforward network, or a random sequence generator with the same alphabet constraints) and compare performance across all metrics.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of writing</li>
+<li><strong>Affected element</strong> Abstract and Introduction</li>
+<li><strong>Evidence pointer</strong> Abstract, Introduction (first two paragraphs)</li>
+<li><strong>Issue</strong> The abstract and introduction use terms like "coverage theory" and "early 10" without defining them clearly for a general scientific audience. The connection between coverage theory and the model design is stated but not explained in sufficient depth.</li>
+<li><strong>Required correction</strong> Provide brief definitions of coverage theory and the E10 alphabet in the introduction, and explicitly state how these concepts motivated the model architecture and feature selection.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Figure quality</li>
+<li><strong>Affected element</strong> All figures</li>
+<li><strong>Evidence pointer</strong> Figures 1-4 (not provided)</li>
+<li><strong>Issue</strong> Figures are referenced extensively but not provided. Based on the text, it is unclear whether Figure 1 (model architecture) includes a schematic of the bLSTMa with attention, and whether Figure 2-4 include appropriate statistical annotations.</li>
+<li><strong>Required correction</strong> Ensure all figures are self-contained with clear labels, legends, and statistical details. Consider adding a schematic of the model architecture in Figure 1.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Data availability</li>
+<li><strong>Affected element</strong> Code and data repository</li>
+<li><strong>Evidence pointer</strong> Methods (Machine Learning Model and Training), Data Availability statement (not present)</li>
+<li><strong>Issue</strong> The manuscript mentions a Zenodo repository for code but does not provide a data availability statement for the training data, evaluation set, or generated sequences.</li>
+<li><strong>Required correction</strong> Add a Data Availability section detailing where the training data (PDB subset), evaluation set, and all generated sequences can be accessed.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology consistency</li>
+<li><strong>Affected element</strong> Results and Discussion</li>
+<li><strong>Evidence pointer</strong> Results (paragraph on 3D structural propensity), Discussion (paragraph on implications)</li>
+<li><strong>Issue</strong> The terms "secondary structure" and "tertiary structure" are used interchangeably in some places, which could confuse readers. For example, "accurate reproduction of secondary structure" is sometimes conflated with "3D structural similarity."</li>
+<li><strong>Required correction</strong> Use consistent terminology throughout, clearly distinguishing between secondary structure (DSSP states) and tertiary structure (3D coordinates).</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (missing figures and quantitative data), R1-M2 (validation circularity with ESMFold), R1-M3 (insufficient methodological detail for reproducibility). These are blocking because the core claims cannot be independently verified or reproduced.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li><strong>Originality</strong> The integration of coverage theory with a lightweight generative model for RAA-based design is a novel contribution. The focus on reduced alphabets, rather than the full 20-amino-acid set, distinguishes this work from most protein design studies. However, the architectural components (LSTM, attention) are well-established, and the novelty lies primarily in the application domain.</li>
+<li><strong>Scientific importance</strong> The work has potential significance for synthetic biology, astrobiology, and evolutionary biology by enabling design with non-canonical alphabets. However, the lack of experimental validation limits the immediate impact. The designability classifier is a practical tool that could be broadly useful.</li>
+<li><strong>Interdisciplinary readership</strong> The manuscript is likely to appeal to researchers in computational biology, protein engineering, and origin-of-life studies. The writing is generally accessible, but the methods section assumes familiarity with machine learning and biophysics.</li>
+<li><strong>Technical soundness</strong> The technical approach is plausible, but the validation is incomplete. The reliance on ESMFold as the sole structural validator is a significant weakness. The statistical analysis of results is not presented in sufficient detail. The model architecture and training procedure are not fully specified.</li>
+<li><strong>Readability for nonspecialists</strong> The abstract and introduction are clear, but the results and methods sections are dense and may be challenging for readers without a computational biology background. The interdisciplinary implications are well-articulated in the discussion.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The core idea is promising and the interdisciplinary framing is valuable, but the manuscript currently lacks the quantitative evidence and methodological detail needed to fully establish the claims. Addressing the blocking concerns (providing figures/data, strengthening validation, and detailing methods) would make this a strong contribution.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the model "captures underlying principles" of 3D folding is unsupported given the reliance on ESMFold and the absence of alternative validation.</li>
+<li>The claim that the model is "physics-grounded" is only partially supported; the use of DFT-derived PES is described, but the extent to which these influence predictions is not quantified.</li>
+<li>The claim that the designability classifier can "significantly improve downstream design outcomes" is based on a single ROCAUC value (0.81) without demonstration on independent test sets or real-world design tasks.</li>
+<li>The claim that the model is extensible to xenobiotic alphabets is speculative and not tested.</li>
+<li>The statement that "the only available data for ESMFold was all of life's proteins" is an oversimplification and not directly relevant to the validation.</li>
+<li>The claim that "accurate designs are present for every alphabet tested" is not verifiable without the full data distributions.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

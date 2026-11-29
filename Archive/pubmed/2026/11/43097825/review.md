@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no figures, tables, methods, or supporting information were provided
+- **Shared manuscript claim summary** The authors combine molecular dynamics, density functional theory, and quantum transport calculations to investigate how redox state and conformation affect charge transport in anthraquinone-intercalated DNA. They report that reduction shifts the highest occupied molecular orbital from DNA-centered to intercalator-centered character, and that for a representative amino-substituted pair, the current ratio between oxidized and reduced states is 9.52 at a specific gate voltage. However, when averaging over nine selected geometries with equal weights, the current contrast is not retained, and the authors conclude that robust ON/OFF switching is not established across the conformational ensemble.
+- **Visible evidence base** Abstract text only; no numerical data beyond the reported current ratio and gate voltage, no methodological details, no structural or transport data
+- **Missing materials affecting confidence** Full manuscript, figures, tables, computational methods, force field parameters, DFT functional and basis set choices, transmission spectra, molecular dynamics sampling details, and convergence criteria
+
+## Reviewer
+- **Overall assessment** The abstract presents a computationally focused study on redox-dependent charge transport in anthraquinone-intercalated DNA. The work addresses a relevant question in molecular electronics, and the authors are appropriately cautious in their conclusions. However, the abstract alone provides insufficient detail to evaluate the technical soundness of the calculations, the statistical treatment of conformational sampling, or the robustness of the reported current ratio. The key finding, namely that the pronounced current contrast for a representative geometry pair is lost upon equal-weight averaging, is clearly stated but its significance depends on methodological choices that are not described. The manuscript may be of interest to specialists in computational molecular electronics, but the evidence base provided is too limited to assess whether the conclusions are fully supported.
+- **Who would be interested in the results, and why** Researchers in molecular electronics, DNA-based charge transport, and computational chemistry would be interested in this work. The study addresses the interplay between redox state, conformation, and transport properties in a biologically relevant molecular junction, which is relevant for designing programmable molecular switches. The cautionary finding regarding conformational averaging may also be of interest to those developing computational protocols for predicting transport in flexible molecular systems.
+- **Major strengths** The authors address a mechanistically important question about how redox-induced electronic structure changes translate into transport switching in a flexible DNA junction. The study combines multiple computational methods, which is appropriate for the problem. The authors are transparent about the limitations of their approach, particularly the equal-weight averaging over selected geometries and the assumptions regarding energy alignment and gating. The conclusion that robust ON/OFF switching is not established is appropriately cautious and avoids overclaiming.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors report a D4-to-D4(redox) current ratio of 9.52 at a gate voltage of approximately +1.01 V for the representative amino-substituted pair, and a mean current ratio of 0.957 under baseline conditions.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract does not provide any information about how the nine representative geometries were selected, how the molecular dynamics simulations were performed, what force field was used, how the DFT calculations were converged, or how the quantum transport calculations were set up. Without these details, the reported current ratio of 9.52 cannot be evaluated for reliability. The choice of nine geometries and the equal-weight averaging scheme are not justified, and it is unclear whether this number is sufficient to represent the conformational ensemble.
+  - **Why it matters** The central quantitative claim, namely the current ratio of 9.52, depends entirely on the selection of representative geometries and the computational methods used. If the geometry selection is biased or the methods are not converged, the reported ratio could be an artifact. The equal-weight averaging scheme is particularly important because the authors themselves note that the pronounced contrast is not retained in the mean currents, which suggests that the representative pair may not be representative at all.
+  - **Resolution test** The authors should provide full methodological details, including the molecular dynamics protocol, force field parameters, DFT functional and basis set, quantum transport method, and the criteria for selecting the nine geometries. They should also justify the equal-weight averaging scheme and show how the results depend on the number and selection of geometries. Sensitivity analyses with respect to energy alignment and gate coupling should be reported.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical treatment
+  - **Claim pointer** The authors state that the mean current for each redox state was calculated by giving equal weight to the nine selected geometries, regardless of how frequently they occurred during the molecular dynamics simulations.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The equal-weight averaging scheme is not physically motivated. In a molecular dynamics simulation, geometries that occur more frequently should contribute more to the ensemble average. By giving equal weight to all nine geometries, the authors may be overrepresenting rare conformations and underrepresenting common ones. This could explain why the pronounced current contrast for the representative pair is not retained in the mean currents, but it also means that the mean currents themselves may not be meaningful.
+  - **Why it matters** The conclusion that robust ON/OFF switching is not established depends on the mean current ratio of 0.957. If the averaging scheme is inappropriate, this conclusion may be incorrect. Conversely, if the averaging scheme is appropriate, the authors need to explain why equal weighting is justified despite the availability of molecular dynamics sampling data.
+  - **Resolution test** The authors should compute ensemble-averaged currents using Boltzmann weights derived from the molecular dynamics simulations, or at least show that the equal-weight and Boltzmann-weight results are consistent. They should also report the statistical uncertainty in the mean currents and the distribution of currents across the nine geometries.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability
+  - **Claim pointer** The authors state that the predicted currents depend on the assumed energy alignment, gate coupling, and the approximation that gating rigidly shifts a fixed transmission spectrum.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract acknowledges that the results depend on several assumptions, but it does not report how sensitive the conclusions are to these assumptions. The current ratio of 9.52 is reported at a single gate voltage, and it is unclear whether this ratio is robust across a range of gate voltages or energy alignments. The rigid-shift approximation for gating is a significant simplification that may not hold in practice.
+  - **Why it matters** For a computational study to be useful, the conclusions should be robust to reasonable variations in the modeling assumptions. If the current ratio of 9.52 is only obtained under a narrow set of conditions, the claim that redox state modulates transport is weakened. The authors need to demonstrate that their conclusions are not artifacts of the specific parameter choices.
+  - **Resolution test** The authors should provide a sensitivity analysis showing how the current ratio and the mean current ratio vary with gate voltage, energy alignment, and the treatment of gating. They should also test whether the rigid-shift approximation is valid by comparing with a more sophisticated treatment.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Definition of D4 and D4(redox)
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract refers to the "D4/D4(redox) pair" without defining what D4 represents. It is unclear whether D4 is a specific anthraquinone derivative, a specific intercalation site, or a specific redox state.
+  - **Required correction** Define D4 and D4(redox) explicitly in the abstract or refer to the full manuscript for the definition.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Computational methods
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract does not specify the software packages, basis sets, or functionals used for the DFT and quantum transport calculations. This information is essential for reproducibility.
+  - **Required correction** Include key methodological details in the abstract or ensure they are prominently presented in the full manuscript.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Presentation
+  - **Affected element** Quantitative results
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract reports a current ratio of 9.52 and a mean current ratio of 0.957, but it does not report the absolute current values or the units. This makes it difficult to assess the practical significance of the results.
+  - **Required correction** Report absolute current values with units, or at least provide context for the magnitude of the currents.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the central quantitative claim and the main conclusion depend on methodological details and statistical treatment that are not described in the abstract. Without these details, the case for redox-dependent transport modulation is not established from the provided evidence.
+- **Assessment against Nature-style criteria** Originality: The question of how redox state and conformation jointly affect charge transport in DNA intercalators is timely and relevant, but the abstract does not reveal a fundamentally new concept. Scientific importance: The work addresses a topic of interest to molecular electronics, but the limited evidence base prevents assessment of the broader impact. Interdisciplinary readership: The topic bridges chemistry, physics, and biology, but the abstract is written for a specialist audience. Technical soundness: Cannot be assessed from the abstract alone due to missing methodological details. Readability for nonspecialists: The abstract is concise but assumes familiarity with charge transport concepts and computational methods.
+- **Recommendation posture** Currently not established from the provided evidence. The authors should provide the full manuscript with complete methodological details and sensitivity analyses. If the technical concerns are resolved, the work may be suitable for publication in a specialized computational chemistry or molecular electronics journal.
+
+## Risk / unsupported claims
+- The reported current ratio of 9.52 for the representative D4/D4(redox) pair is unsupported because the geometry selection criteria and computational methods are not described.
+- The claim that reduction shifts the highest occupied molecular orbital from DNA-centered to intercalator-centered character is plausible but cannot be verified without orbital analysis data.
+- The conclusion that robust ON/OFF switching is not established across the conformational ensemble is supported by the reported mean current ratio, but the validity of the equal-weight averaging scheme is not justified.
+- The statement that broader conformational sampling and experimental validation are needed is reasonable but is a recommendation rather than a finding.

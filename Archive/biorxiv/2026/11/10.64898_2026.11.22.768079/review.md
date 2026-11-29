@@ -1,0 +1,106 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, methods, results, discussion) as provided
+- **Assessment boundary** Scientific and technical evaluation of the manuscript as submitted to bioRxiv; no comparison to other unpublished work; no editorial decision
+- **Shared manuscript claim summary** The authors propose TW-GMProt, a trust-weighted semi-supervised gated modulation protein language model for quantitative antimicrobial peptide (AMP) activity prediction (minimum inhibitory concentration, MIC). The model integrates ProtT5 embeddings with CNN-based gated modulation and engineered sequence features (physicochemical, BLOSUM62, positional encodings). A teacher model generates pseudo-labels for unlabeled AMP sequences, which are incorporated with reduced weights during joint training, followed by fine-tuning on experimental labels only. The authors report improved predictive performance over eight baselines, including MSCMAMBA, on E. coli data, with generalizability to S. aureus and P. aeruginosa.
+- **Visible evidence base** Abstract; Introduction; Materials and Methods (Datasets, Model Architecture, Gated Modulation Protein Language Embedding, Engineered Sequence Features, Prediction of MIC, Trust-Weighted Pseudo-Label Learning, Two-Stage Training, Implementation Details); Results (Overall Performance, Ablation Studies, Model Generalizability across Bacterial Species, Interpretability Analysis, Model Assessment for Discovering AMP-Associated Motifs); Discussion and Conclusion; Data availability statement
+- **Missing materials affecting confidence** Full experimental results tables (Tables 1-7 referenced but not provided); figures (Figures 1-5 referenced but not provided); supplementary sections S1-S4 referenced but not provided; baseline implementation details; hyperparameter settings; statistical test details beyond p-values; dataset split specifics; computational cost analysis
+
+## Reviewer
+- **Overall assessment** The manuscript presents a technically sound and well-motivated approach to quantitative AMP activity prediction, addressing a real gap in the field (regression rather than classification). The architecture is thoughtfully designed, and the trust-weighted semi-supervised strategy is a reasonable response to data scarcity. However, the provided evidence base is incomplete: key results tables and figures are referenced but not included, making it impossible to fully verify the reported performance gains, statistical claims, or the validity of the ablation and generalizability analyses. The interpretability and motif discovery sections are exploratory but appropriately cautious. The writing is clear and accessible, though some methodological details (e.g., exact trust-weight formulation, hyperparameter choices) are underspecified in the visible text.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on peptide/protein function prediction, particularly those developing deep learning models for antimicrobial discovery. Researchers in drug discovery and antimicrobial resistance who need quantitative activity predictors for candidate prioritization. The semi-supervised learning approach may also interest the broader machine learning for biology community.
+- **Major strengths** 1) Addresses a practically important and underexplored problem (quantitative MIC prediction, not just classification). 2) Thoughtful architecture combining global (PLM) and local (CNN) sequence information with biophysical priors. 3) The trust-weighted semi-supervised strategy is a principled approach to data scarcity. 4) Two-stage training (joint then fine-tune on experimental labels) is a sensible bias-mitigation design. 5) Statistical testing (paired Wilcoxon) and multiple runs across seeds suggest attention to robustness. 6) Interpretability and motif analyses add biological plausibility, with appropriate caveats.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence completeness
+  - **Claim pointer** The manuscript claims TW-GMProt outperforms all eight baselines with RMSE 0.435, Kendall's tau 0.583, R2 0.623, Pearson's r 0.793, and a significant improvement over MSCMAMBA (p = 1.95e-3).
+  - **Evidence pointer** Results section, "Overall Performance"; Tables 1-2 and Figure 3 referenced but not provided
+  - **Concern** The core performance claims cannot be verified from the provided material. Tables 1-2 and Figure 3, which contain the primary results, are not included in the visible text. Without these, the reader cannot assess the magnitude of improvements, the variance across folds, or the fairness of baseline comparisons. The p-value is reported but the effect size, confidence intervals, and the distribution of results across the 50 runs are not visible.
+  - **Why it matters** The central contribution of the paper is the claimed performance improvement. If the underlying tables and figures are not available, the case for the method's effectiveness is not established from the supplied evidence.
+  - **Resolution test** Provide Tables 1-2 and Figure 3 with full results, including per-fold metrics, standard deviations, and baseline configurations. Report effect sizes and confidence intervals for the comparison with MSCMAMBA.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The trust-weighted semi-supervised learning strategy assigns full weight to experimental labels and reduced weights to pseudo-labels, with the base weight normalized by relative dataset sizes and a parameter lambda controlling total pseudo-label contribution.
+  - **Evidence pointer** Methods, "Trust-Weighted Pseudo-Label Learning"; equations referenced but not fully displayed in visible text
+  - **Concern** The exact formulation of the trust-weight is not fully specified in the visible text. The equations for the weight assignment and the joint loss are referenced but not shown. The value of lambda, how it was chosen, and whether it was tuned per dataset are not stated. The threshold for the gating coefficient tau (0.2%) is mentioned but the ablation supporting this choice is not shown.
+  - **Why it matters** The semi-supervised component is a key novelty. Without the precise mathematical formulation and hyperparameter choices, the method cannot be reproduced or compared fairly against alternatives.
+  - **Resolution test** Provide the full equations for trust-weight assignment and the joint loss. State the value of lambda, its selection procedure, and whether it was fixed or tuned. Show the ablation results for tau.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability evidence
+  - **Claim pointer** The model achieves comparable predictive performance on S. aureus and P. aeruginosa datasets, supporting cross-species applicability.
+  - **Evidence pointer** Results, "Model Generalizability across Bacterial Species"; Table 6 referenced but not provided
+  - **Concern** The generalizability results are presented without the underlying table. It is unclear whether the model was retrained from scratch for each species, whether the same hyperparameters were used, and how the smaller dataset sizes (2,722 for P. aeruginosa, 4,381 for S. aureus) affected performance. The statement that "benchmark results for these datasets are unavailable" weakens the comparison.
+  - **Why it matters** Cross-species generalizability is a stated goal, but without the data and methodological details, the claim is not fully supported.
+  - **Resolution test** Provide Table 6 with full metrics. State whether the model was retrained per species, the hyperparameter settings, and the train/validation/test split sizes.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Interpretability validity
+  - **Claim pointer** The motif discovery analysis identified 11 candidate AMP-associated motifs, with top motifs LIK, FLGALFK, LGK, FIK, and KIT, showing hydrophobic-cationic patterns consistent with AMP properties.
+  - **Evidence pointer** Results, "Model Assessment for Discovering AMP-Associated Motifs"; Figure 5 and Table 7 referenced but not provided
+  - **Concern** The motif analysis is presented as supporting biological plausibility, but the methodology has limitations that are acknowledged by the authors. The enrichment analysis compares against a random background, but the selection procedure explicitly enforces a positive-charge criterion, which could bias the enrichment results. The IG attribution does not distinguish between contributions toward increased or decreased MIC. The small support (2-3 seqlets per cluster) limits confidence.
+  - **Why it matters** The interpretability section is a secondary contribution, but if presented as evidence of biological relevance, the methodological caveats need to be more thoroughly addressed or the claims softened.
+  - **Resolution test** Provide Figure 5 and Table 7. Consider a background model that accounts for the selection criteria. Report whether the motifs are associated with high or low MIC predictions. Discuss the statistical significance of the enrichment.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract, "location not provided"
+  - **Issue** The abstract states "over 17% lower RMSE" but the baseline for this comparison is not specified in the abstract. It is implied to be MSCMAMBA but should be stated explicitly.
+  - **Required correction** Specify the baseline in the abstract, e.g., "compared with MSCMAMBA."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods, "Implementation Details"
+  - **Evidence pointer** Methods, "Implementation Details", "location not provided"
+  - **Issue** The learning rate, batch size, number of epochs, early stopping criteria, and optimizer settings are not reported. The ProtT5 embedding extraction details (e.g., whether the model was frozen or fine-tuned) are not specified.
+  - **Required correction** Provide full training hyperparameters and state whether ProtT5 was frozen or fine-tuned.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Statistical rigor
+  - **Affected element** Results, "Overall Performance"
+  - **Evidence pointer** Results, "Overall Performance", "location not provided"
+  - **Issue** The p-value for the comparison with MSCMAMBA is reported, but it is unclear whether multiple testing corrections were applied given that eight baselines were compared.
+  - **Required correction** State whether multiple testing corrections were applied, or report adjusted p-values.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Data description
+  - **Affected element** Methods, "Datasets"
+  - **Evidence pointer** Methods, "Datasets", "location not provided"
+  - **Issue** The distribution of MIC values (range, mean, standard deviation) is not reported. The number of unique peptides for S. aureus and P. aeruginosa after preprocessing is not stated in the visible text.
+  - **Required correction** Report descriptive statistics for all datasets and the final counts after preprocessing.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Methods, "Gated Modulation Protein Language Embedding"
+  - **Evidence pointer** Methods, "Gated Modulation Protein Language Embedding", "location not provided"
+  - **Issue** The sentence "Let denote a protein sequence of length L" is incomplete; the sequence variable is missing.
+  - **Required correction** Correct the sentence to include the sequence notation, e.g., "Let s = (s_1, ..., s_L) denote a protein sequence of length L."
+  - **Concern ID** R1-m6
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Results, "Ablation Studies"
+  - **Evidence pointer** Results, "Ablation Studies", "location not provided"
+  - **Issue** The ablation study is described as being conducted "exclusively on the original experimental dataset, without incorporating any semi-supervised data." It is unclear whether the semi-supervised component was also ablated (i.e., a version with pseudo-labels but without trust weighting).
+  - **Required correction** Clarify whether the trust-weighting mechanism itself was ablated, and if so, report those results.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (missing results tables and figures) and R1-M2 (incomplete methodological formulation) are the primary technical failings. Without the full results and the precise trust-weight formulation, the core claims cannot be verified or reproduced.
+- **Assessment against Nature-style criteria** 
+  - Originality: Moderate. The combination of gated modulation with trust-weighted semi-supervised learning for AMP regression is novel, though each component individually is established. The application to quantitative MIC prediction (rather than classification) is a meaningful contribution.
+  - Scientific importance: Moderate to high. Antimicrobial resistance is a pressing global health issue, and improved quantitative predictors could aid drug discovery. However, the practical impact depends on external validation and usability, which are not fully demonstrated.
+  - Interdisciplinary readership: Moderate. The work bridges machine learning and antimicrobial discovery, but the presentation is primarily method-centric. Biologists may find the architecture details heavy, while ML readers may want more theoretical analysis.
+  - Technical soundness: Not fully assessable from the provided evidence. The architecture is reasonable, but the missing tables and figures prevent verification of the reported results. The statistical analysis is appropriate but incomplete without effect sizes and confidence intervals.
+  - Readability for nonspecialists: Good. The writing is clear, and the motivation is well-articulated. However, some methodological details (e.g., trust-weight equations) are not fully explained in the visible text.
+- **Recommendation posture** Supportive if technical concerns are resolved. The approach is well-motivated and the architecture is sensible, but the missing evidence (Tables 1-2, Figure 3, Table 6, Figure 5, Table 7) and incomplete methodological details (trust-weight formulation, hyperparameters) must be addressed before the claims can be fully evaluated. The authors should also strengthen the generalizability analysis and clarify the interpretability limitations.
+
+## Risk / unsupported claims
+- The claim of "significant reduction of over 17% lower RMSE" is not fully supported without the underlying data and confidence intervals.
+- The claim of "comparable predictive performance" on S. aureus and P. aeruginosa is not verifiable without Table 6.
+- The claim that the model "captures sequence characteristics compatible with known AMP-associated physicochemical properties" is presented as exploratory, which is appropriate, but the enrichment analysis may be biased by the selection criteria.
+- The claim that the trust-weighted strategy "provides a significant benefit beyond the original model" is not supported by the visible evidence, as the relevant comparison (Table 2) is not provided.
+- The generalizability of the approach to other peptide activity prediction tasks (antiviral, antifungal) is speculative and not supported by experiments in this manuscript.

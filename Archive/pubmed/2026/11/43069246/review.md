@@ -1,0 +1,89 @@
+## Review setup
+- **Input scope** Full manuscript text including abstract, introduction, results, discussion, methods, and figure legends
+- **Assessment boundary** Scientific validity, technical soundness, and significance of the claims as presented in the provided manuscript text
+- **Shared manuscript claim summary** The authors present a pipeline combining generative protein design (RFDiffusion, ProteinNN) with AlphaFold2 dropout-based ensemble prediction to design rigid fiducial markers for cryoEM of GPCRs. They validate this approach by determining inactive-state structures of four GPCRs and by engineering an extracellular fiducial for β2AR that enabled structural characterization of agonist-induced conformational changes in the absence of G-protein. They further compare their structures with predictions from co-folding models and report limitations of current prediction methods.
+- **Visible evidence base** Abstract, Introduction, Results sections with figure legends (Figs 1-5), Methods sections for cryoEM reprocessing, MD simulations, AF2-based ensemble generation, protein design, expression/purification, complex preparation, cryoEM data collection/processing, model building, BRET assays, and ELISA
+- **Missing materials affecting confidence** Supplementary figures and tables referenced but not provided; Supplementary Movies 1-3 not provided; detailed cryoEM statistics tables (Supplementary Tables 1-3) not available; source data files not available; specific numerical values for resolution, map quality metrics, and BRET assay results not fully detailed in text
+
+## Reviewer
+- **Overall assessment** This manuscript presents a potentially valuable methodological advance for structural biology of small membrane proteins. The core concept of using computationally designed rigid fiducials with AF2 dropout-based rigidity prediction is innovative and addresses a real bottleneck in GPCR cryoEM. The validation across four GPCRs and the β2AR application with functional relevance are compelling. However, several technical concerns need to be addressed, particularly regarding the benchmarking methodology, the interpretation of the β2AR conformational findings relative to prior spectroscopic data, and the generalizability claims. The manuscript is well-written and the figures appear informative, but the absence of key supplementary data limits full assessment.
+- **Who would be interested in the results, and why** Structural biologists studying GPCRs and other small membrane proteins; researchers in cryoEM methodology development; computational protein designers; pharmacologists interested in GPCR conformational states and ligand efficacy; drug discovery scientists targeting GPCRs. The fiducial design approach could be broadly applicable beyond GPCRs.
+- **Major strengths** 1) The combination of generative design with AF2 dropout-based ensemble prediction for rigidity assessment is a novel and practical approach. 2) The 100% success rate in cryoEM structure determination for designed constructs is impressive. 3) The β2AR extracellular fiducial strategy enabling ligand-agnostic structure determination is a significant technical achievement. 4) The comparison with co-folding models provides useful benchmarking for the field. 5) The biological findings regarding agonist-induced TM6 pre-organization challenge existing interpretations of spectroscopic data.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness of benchmarking methodology
+  - **Claim pointer** The authors claim that AF2 dropout-based ensemble prediction correlates with molecular rigidity in cryoEM, validated against a panel of published fiducial markers.
+  - **Evidence pointer** Figure 1b, Supplementary Fig 9a-c, Supplementary Fig 10, Methods section "AF2-based ensemble generation and protein design"
+  - **Concern** The benchmarking set of fiducial markers is described but the criteria for categorizing them as "rigid" versus "flexible" based on cryoEM data are not clearly defined. The comparison between AF2 dropout ensembles, MD simulations, and cryoEM observations is presented qualitatively. The manuscript states that "AF2-based sampling performed comparably to MD" but does not provide quantitative metrics for this comparison. The failure case of SMO-PGS2 is mentioned but not analyzed in depth.
+  - **Why it matters** The central methodological claim is that AF2 dropout can predict fiducial rigidity. Without quantitative benchmarking metrics (e.g., correlation coefficients between predicted ensemble spread and observed cryoEM flexibility), the reliability of this approach for prospective design is not firmly established. The SMO-PGS2 failure case suggests limitations that are not adequately characterized.
+  - **Resolution test** Provide quantitative comparison between AF2 dropout ensemble RMSF values and cryoEM-derived flexibility measures (e.g., from 3DVA or B-factors) across the benchmark set. Include a clear definition of "rigid" versus "flexible" classification. Analyze the SMO-PGS2 failure to identify features that might predict when the approach will fail.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Interpretation of β2AR conformational findings
+  - **Claim pointer** The authors claim that BI-167107 induces almost complete outward movement of TM6 in the absence of G-protein, with Gs shifting TM6 by less than 1 Å, and that discrepancies with prior DEER/smFRET data arise from label positioning.
+  - **Evidence pointer** Figure 5a-c, Supplementary Fig 14f-g, Results section "An extracellular fiducial for β2AR..."
+  - **Concern** The interpretation that prior DEER and smFRET results reflect label position artifacts rather than genuine additional TM6 movement upon G-protein binding is a strong claim. The MD simulations presented to support this hypothesis (Figure 5b) show a modest difference in distance distributions between the two starting models, and the interpretation that this "more closely matches" DEER results is not quantitatively demonstrated. The claim that ICL3 acts as an allosteric modulator is speculative without direct experimental evidence.
+  - **Why it matters** This finding challenges established interpretations of spectroscopic data on GPCR activation. If correct, it has significant implications for understanding GPCR activation mechanisms. However, the evidence presented is indirect and relies on MD simulations with potential force field limitations and on cryoEM structures that may not capture the full conformational ensemble.
+  - **Resolution test** Provide quantitative comparison between simulated distance distributions and published DEER data. Consider whether the cryoEM structures capture the full range of TM6 conformations or may be biased by the fiducial or detergent environment. Discuss alternative explanations for the discrepancy, such as differences in construct design or labeling positions between studies.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability of the fiducial design approach
+  - **Claim pointer** The authors claim the approach is "generalizable" and "should facilitate cryoEM structure determination for a broad range of proteins."
+  - **Evidence pointer** Discussion section, Abstract
+  - **Concern** The validation is limited to GPCRs, and the β2AR extracellular fiducial required multiple designs with only one being successful. The manuscript does not discuss potential limitations for other protein classes, such as proteins with different membrane topologies, soluble proteins, or proteins with flexible N-termini. The success rate for the β2AR extracellular fiducial design is not clearly stated.
+  - **Why it matters** The generalizability claim is important for the broader impact of the work. If the approach requires extensive design iteration for each new target, its practical utility is reduced. Understanding the success rate and failure modes is essential for others attempting to use this method.
+  - **Resolution test** Provide statistics on design success rates across all targets. Discuss potential challenges for non-GPCR targets. Consider whether the approach is truly general or specific to GPCRs with certain structural features.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of methods
+  - **Affected element** CryoEM data collection and processing parameters
+  - **Evidence pointer** Methods section "CryoEM sample preparation and data collection", "CryoEM data processing"
+  - **Issue** The methods describe data collection on multiple microscopes with different detectors and energy filters, but specific parameters such as magnification, pixel size, total dose, and dose rate are not provided in the main text. The number of particles used for final reconstructions and the resolution determination criteria are not stated.
+  - **Required correction** Provide these details in the main text or refer to specific supplementary tables with the information clearly indicated.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Statistical analysis of BRET assays
+  - **Affected element** Methods section "BRET assays"
+  - **Evidence pointer** Methods section "BRET assays", Supplementary Fig 14b
+  - **Issue** The BRET assay description mentions fitting to a three-parameter logistic equation but does not specify the number of independent experiments, error representation, or statistical tests used for comparing EC50 values between constructs.
+  - **Required correction** Add details on replicates, error bars, and statistical analysis for the BRET data.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Figure clarity
+  - **Affected element** Figure 1b
+  - **Evidence pointer** Figure 1b legend
+  - **Issue** The figure legend describes comparison of cryoEM, MD, and AF2 dropout results but does not clearly explain how the reader should interpret the alignment and coloring scheme across the three data types.
+  - **Required correction** Expand the figure legend to explain the visualization scheme and how to compare flexibility across methods.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Terminology consistency
+  - **Affected element** Throughout manuscript
+  - **Evidence pointer** Abstract, Introduction, Results
+  - **Issue** The terms "fiducial marker," "fiducial," and "rigid fiducial" are used somewhat interchangeably. The distinction between "fiducial" as a fusion partner versus a binder is not always clear.
+  - **Required correction** Define terminology clearly at first use and maintain consistency throughout.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Discussion of limitations
+  - **Affected element** Discussion section
+  - **Evidence pointer** Discussion section
+  - **Issue** The discussion does not address potential artifacts from the fiducial itself on GPCR conformation, particularly for the β2AR extracellular fiducial which may affect receptor dynamics or ligand binding.
+  - **Required correction** Add a paragraph discussing potential effects of the fiducial on receptor conformation and how this was or could be assessed.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (quantitative benchmarking of AF2 dropout for rigidity prediction) and R1-M2 (evidence for the interpretation of β2AR TM6 findings) are the primary technical issues. The manuscript needs to provide quantitative metrics for the benchmarking and a more rigorous analysis of the MD simulation results supporting the label position hypothesis.
+- **Assessment against Nature-style criteria** 
+  - Originality: High. The combination of generative design with AF2 dropout-based ensemble prediction for fiducial design is novel. The extracellular fiducial approach for GPCRs is a creative solution to a long-standing problem.
+  - Scientific importance: High. The ability to determine GPCR structures in multiple conformational states without stabilizing binding partners has significant implications for understanding GPCR pharmacology and for structure-based drug discovery.
+  - Interdisciplinary readership: Moderate to high. The work bridges computational protein design, cryoEM methodology, and GPCR biology. The findings on β2AR activation are relevant to pharmacologists and structural biologists.
+  - Technical soundness: Moderate. The cryoEM structures appear well-executed, but the benchmarking methodology and the interpretation of MD simulations need strengthening. The comparison with co-folding models is useful but could be more systematic.
+  - Readability for nonspecialists: Good. The manuscript is clearly written and the figures are well-designed. The abstract effectively communicates the key findings. Some methods details are dense but appropriate for the target audience.
+
+## Risk / unsupported claims
+- The claim that AF2 dropout-based ensemble prediction "reliably" predicts fiducial rigidity is not quantitatively supported by the data presented in the main text.
+- The claim that discrepancies with prior DEER/smFRET data arise from label positioning is plausible but not definitively established by the evidence provided.
+- The claim that the approach is "generalizable" to "a broad range of proteins" is not supported by the limited validation on GPCRs.
+- The statement that "every design subjected to cryoEM analysis leading to a map of at least 3.4 Å resolution or better" is presented without the full statistics on how many designs were tested and failed at earlier stages.
+- The functional significance of the β2AR conformational findings for understanding ligand efficacy and biased agonism is discussed but not directly tested experimentally.

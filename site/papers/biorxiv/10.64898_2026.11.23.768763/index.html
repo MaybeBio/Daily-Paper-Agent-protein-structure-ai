@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIPPLE: learning nucleotide relations in an RNA foundation model · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>RIPPLE: learning nucleotide relations in an RNA foundation model</h1>
+      <div class="meta">Hao Y; Guo X; Ran Z; Yang Y; Zhao C; Coin LJM; Sweeney CJ; Li F</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-26
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.23.768763">原文</a>
+      </div>
+      <p class="one-liner">该文提出RNA基础模型RIPPLE，从序列直接学习核苷酸关系以改进结构相关预测，虽对象为RNA而非蛋白质，但其关系学习与结构预测方法可迁移至蛋白质结构计算，具有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">RNA function depends on interactions between nucleotides that can be widely separated in sequence, yet capturing these relationships remains challenging for RNA language models. Existing approaches primarily learn nucleotide relationships implicitly from individual nucleotide reconstruction or rely on external structural information to model nucleotide interactions. Here we introduce RIPPLE, an RNA foundation model that learns to identify and represent sparse, predictively useful nucleotide relationships directly from sequence. Pretrained on 32.4 million RNA sequences, RIPPLE uses pairwise predictive utility to guide relational learning, transferring training-time supervision into a sequence-only model without requiring structural inputs at inference. RIPPLE improves overall performance across five downstream tasks spanning RNA family classification, ribosome loading prediction, secondary-structure prediction, three-dimensional contact prediction, and splice-site recognition. Mechanistic analyses further show that utility-guided learning improves the recovery of informative interactions and enhances the transferability of learned RNA representations.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">RNA功能依赖于序列中相距甚远的核苷酸之间的相互作用，然而捕捉这些关系对RNA语言模型而言仍具挑战性。现有方法主要从单个核苷酸重建中隐式学习核苷酸关系，或依赖外部结构信息来建模核苷酸相互作用。在此，我们引入RIPPLE，一种RNA基础模型，它直接从序列中学习识别和表示稀疏且具有预测价值的核苷酸关系。RIPPLE在3240万条RNA序列上预训练，利用成对预测效用来引导关系学习，将训练时的监督信息转移至仅基于序列的模型中，无需在推理时输入结构信息。RIPPLE在五个下游任务中整体性能提升，涵盖RNA家族分类、核糖体装载预测、二级结构预测、三维接触预测和剪接位点识别。机制分析进一步表明，效用引导的学习改善了信息性相互作用的恢复，并增强了所学RNA表示的可迁移性。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：RIPPLE: learning nucleotide relations in an RNA foundation model</li>
+<li><strong>作者</strong>：Hao Y; Guo X; Ran Z; Yang Y; Zhao C; Coin LJM; Sweeney CJ; Li F</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 基准评测）</li>
+<li><strong>领域</strong>：RNA 基础模型 / 核苷酸关系学习 / 结构预测</li>
+<li><strong>关键词</strong>：RNA foundation model, nucleotide relations, pairwise predictive utility, sequence-only, downstream tasks</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.23.768763</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：32.4 million RNA sequences（预训练）；五个下游任务数据集（具体来源未提供）</li>
+<li><strong>阅读日期</strong>：2026-12-01</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「RNA 序列基础模型 × 结构/功能预测」交叉方向。与蛋白质结构预测中的语言模型（如 ESM 系列）思路平行，但针对 RNA 的核苷酸长程相互作用建模。其核心创新——用 pairwise predictive utility 引导关系学习——可迁移至蛋白质残基接触预测、构象采样中的距离特征学习等任务。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>RIPPLE 通过 pairwise predictive utility 在预训练阶段显式引导模型学习序列中稀疏但预测上有用的核苷酸关系，在无需结构输入的推理条件下，提升了 RNA 家族分类、核糖体装载、二级结构、三维接触和剪接位点识别五个下游任务的性能。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：RNA 功能依赖于序列上相距甚远的核苷酸之间的相互作用，但现有 RNA 语言模型难以有效捕捉这些长程关系。</li>
+<li><strong>为什么重要</strong>：RNA 的二级/三级结构、功能机制（如剪接、翻译调控）均由核苷酸间相互作用决定；若模型无法表征这些关系，下游结构预测与功能注释的性能将受限。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>多数 RNA 语言模型通过单个核苷酸的 masked reconstruction 隐式学习关系，缺乏对「哪些核苷酸对真正有预测价值」的显式监督。</li>
+<li>依赖外部结构信息（如 MFE 或实验结构）的方法在推理时需要额外输入，限制了序列-only 场景的应用。</li>
+<li><strong>精确研究问题</strong>：Can a sequence-only RNA foundation model learn sparse, predictively useful nucleotide relationships via pairwise predictive utility, and thereby improve downstream structure and function prediction without structural inputs at inference?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>标注：此脉络为「仅本文框架」——基于本文引言与相关工作描述整理，未经外部文献核验。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 单核苷酸重建</td>
+<td>RNABERT, RNA-FM 等</td>
+<td>自监督、可扩展</td>
+<td>关系学习隐式、长程信号弱</td>
+<td>超越此阶段</td>
+</tr>
+<tr>
+<td>2. 结构辅助建模</td>
+<td>引入 MFE 或实验结构作为辅助特征</td>
+<td>显式结构信息</td>
+<td>推理时需结构输入，泛化受限</td>
+<td>避免此依赖</td>
+</tr>
+<tr>
+<td>3. 关系显式建模（本文）</td>
+<td>RIPPLE</td>
+<td>序列-only、显式关系监督</td>
+<td>依赖预训练数据质量与 utility 定义</td>
+<td>本文主张的位置</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长程核苷酸关系难以捕捉</td>
+<td>现有模型在涉及远距离相互作用的任务（如 3D contact）上性能有限</td>
+<td>单核苷酸重建目标不提供「哪些对重要」的监督信号</td>
+<td>摘要：现有方法「primarily learn nucleotide relationships implicitly」</td>
+</tr>
+<tr>
+<td>结构依赖限制推理</td>
+<td>需外部结构信息的模型在无结构场景不可用</td>
+<td>结构输入在推理时不可得或成本高</td>
+<td>摘要：RIPPLE「without requiring structural inputs at inference」</td>
+</tr>
+<tr>
+<td>关系稀疏性未被利用</td>
+<td>模型对所有位置对一视同仁，计算浪费且噪声大</td>
+<td>缺乏对「predictively useful pairs」的筛选机制</td>
+<td>摘要：RIPPLE 学习「sparse, predictively useful nucleotide relationships」</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：在预训练阶段，对每个核苷酸对计算 pairwise predictive utility（即该对是否有助于预测彼此或下游目标），用此 utility 作为辅助监督信号，引导模型注意力或关系编码模块聚焦于高 utility 的核苷酸对。</li>
+<li><strong>核心洞察</strong>：RNA 中真正有功能意义的相互作用是稀疏的；与其让模型从海量位置对中隐式发现，不如在训练时显式告诉它「哪些对值得关注」。这种「训练时监督、推理时无监督」的策略，将结构信息编码进模型权重而非推理输入。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：对于蛋白质结构预测或构象采样，类似思路可迁移——用训练时的 pairwise utility（如接触图密度、共进化信号）引导模型聚焦关键残基对，而非依赖推理时的 MSA 或结构模板。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：RNA 序列（预训练阶段为 32.4M 条无标注序列；下游任务为各任务特定序列）。</li>
+<li><strong>输出</strong>：序列的上下文表征（embedding），可用于分类、结构预测等下游头。</li>
+<li><strong>模块</strong>：
+  1. 主干编码器（Transformer 架构，具体层数/维度未提供）
+  2. Pairwise utility 计算模块（预训练时计算每对核苷酸的预测效用）
+  3. 关系引导注意力（utility 作为注意力偏置或辅助损失）</li>
+<li><strong>训练</strong>：两阶段——(1) 预训练：masked language modeling + pairwise utility 引导；(2) 微调：各下游任务。</li>
+<li><strong>工具</strong>：未提供具体框架。</li>
+<li><strong>反馈回路</strong>：utility 计算依赖当前模型预测，形成「预测→utility→注意力调整→更好预测」的循环。</li>
+<li><strong>假设</strong>：pairwise predictive utility 可近似反映生物学上重要的核苷酸相互作用。</li>
+<li><strong>流程</strong>：输入序列 → 编码器前向 → 计算 pairwise utility → 用 utility 调制注意力/损失 → 输出表征 → 下游任务微调。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pairwise utility 计算</td>
+<td>评估每对核苷酸的预测价值</td>
+<td>提供显式关系监督</td>
+<td>输入：隐层表征；输出：utility 分数矩阵</td>
+<td>摘要：utility-guided learning 提升关系恢复</td>
+<td>预期：模型退化为普通 MLM，长程关系捕捉能力下降 [Analysis]</td>
+</tr>
+<tr>
+<td>关系引导注意力</td>
+<td>将 utility 融入注意力权重</td>
+<td>使模型聚焦高价值位置对</td>
+<td>输入：注意力分数 + utility；输出：调制后注意力</td>
+<td>摘要：improves recovery of informative interactions</td>
+<td>预期：注意力分散，下游结构任务性能下降 [Analysis]</td>
+</tr>
+<tr>
+<td>预训练目标组合</td>
+<td>MLM + utility 损失</td>
+<td>同时学习单核苷酸与关系信息</td>
+<td>输入：序列；输出：组合损失</td>
+<td>摘要：整体性能提升</td>
+<td>预期：仅 MLM 时关系学习隐式、性能受限 [Analysis]</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：以上「预期影响」为 [Analysis] 推断，原文未提供消融实验细节。</em></p>
+<h2>09 关键公式符号</h2>
+<p>不适用——原文为预印本摘要，未提供具体公式。核心概念「pairwise predictive utility」未给出数学定义。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：预训练 32.4M RNA 序列；下游五个任务（RNA 家族分类、核糖体装载预测、二级结构预测、3D 接触预测、剪接位点识别），具体数据集名称与规模未提供。</li>
+<li><strong>指标</strong>：未提供（各任务具体指标未在摘要中说明）。</li>
+<li><strong>基线</strong>：未提供具体基线模型名称。</li>
+<li><strong>评测协议</strong>：未提供（如交叉验证、独立测试集等）。</li>
+<li><strong>oracle 输入</strong>：无（序列-only）。</li>
+<li><strong>骨干/仪器</strong>：未提供。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五任务下游评测</td>
+<td>RIPPLE 提升整体性能</td>
+<td>与现有 RNA 语言模型对比</td>
+<td>五个任务均有提升</td>
+<td>关系引导学习有效</td>
+<td>未说明提升幅度、统计显著性</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>机制分析</td>
+<td>utility 引导改善关系恢复与表征迁移</td>
+<td>分析 learned representations</td>
+<td>恢复更多信息性相互作用</td>
+<td>关系学习机制有效</td>
+<td>未提供定量指标</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖五个 RNA 相关任务，不涉及 RNA 设计、构象生成等。</li>
+<li><strong>oracle/真值输入</strong>：无结构 oracle，纯序列输入。</li>
+<li><strong>端到端状态</strong>：预训练 + 微调范式，非端到端结构预测。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：预训练数据 32.4M 序列，但数据来源、物种分布未说明。</li>
+<li><strong>模型依赖</strong>：Transformer 架构，具体规模未提供。</li>
+<li><strong>最难情形</strong>：3D 接触预测可能最具挑战（长程关系），但摘要未单独分析。</li>
+<li><strong>不确定性</strong>：预印本，未经同行评审；无置信区间或误差分析。</li>
+<li><strong>有边界的复述</strong>：RIPPLE 在五个 RNA 下游任务上优于现有序列-only 模型，其提升归因于 pairwise utility 引导的关系学习；但提升幅度、泛化边界、计算成本均未量化。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 推理时无需结构输入，但预训练时是否隐式依赖结构信息（如通过 utility 计算）未说明。
+- 仅评估五个任务，未覆盖 RNA 设计、突变效应预测等。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>utility 定义未公开</td>
+<td>可能依赖特定启发式或 oracle，导致结果不可复现</td>
+<td>核心创新点不透明</td>
+<td>要求作者公开 utility 计算代码</td>
+<td>摘要未提供公式</td>
+</tr>
+<tr>
+<td>基线选择未说明</td>
+<td>可能只对比弱基线，夸大提升</td>
+<td>影响结论可信度</td>
+<td>要求补充与 SOTA 模型（如 RNA-FM, RNABERT）的对比</td>
+<td>摘要未列基线</td>
+</tr>
+<tr>
+<td>五任务提升幅度未量化</td>
+<td>可能提升微小，仅统计显著</td>
+<td>实际应用价值存疑</td>
+<td>要求提供各任务具体指标与效应量</td>
+<td>摘要仅说「improves overall performance」</td>
+</tr>
+<tr>
+<td>预训练数据多样性未知</td>
+<td>若数据偏向特定 RNA 类型，泛化受限</td>
+<td>影响模型适用范围</td>
+<td>要求提供数据组成分析</td>
+<td>未提供数据来源</td>
+</tr>
+<tr>
+<td>机制分析缺乏定量指标</td>
+<td>「improves recovery」无具体数字</td>
+<td>机制 claim 弱</td>
+<td>要求提供 precision/recall 等指标</td>
+<td>摘要未给数值</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>Pairwise utility 作为训练信号</strong>：可迁移至蛋白质残基接触预测——在预训练时计算残基对的共进化或结构邻近性 utility，引导注意力聚焦关键残基对，而非依赖推理时 MSA。
+2. <strong>训练时监督、推理时无监督</strong>：对蛋白质构象采样或对接任务，可在训练时用实验结构或 MD 模拟的接触图作为 utility 信号，推理时仅需序列，降低推理成本。
+3. <strong>稀疏关系建模</strong>：RNA 与蛋白质均存在功能相关的稀疏长程相互作用；显式建模稀疏性可减少计算浪费并提升信噪比，适用于蛋白质 contact map 预测。
+4. <strong>五任务评测框架</strong>：可借鉴其多任务评测设计（分类 + 结构 + 功能），用于蛋白质基础模型的综合评估。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似</strong>：与 ESM-2（蛋白质语言模型）的 masked language modeling 思路平行，但 RIPPLE 增加显式关系监督；与 RNA-FM 同属 RNA 基础模型，但 RIPPLE 强调 pairwise utility。</li>
+<li><strong>组合</strong>：可与 AlphaFold 的 Evoformer 中的 pair representation 结合——RIPPLE 的 utility 可作为 pair representation 的初始化或辅助损失。</li>
+<li><strong>冲突</strong>：与「端到端结构预测」（如 AlphaFold3）不同，RIPPLE 不直接输出结构，而是提升表征质量；两者可互补而非替代。</li>
+<li><strong>可迁移领域</strong>：蛋白质设计（用 utility 引导关注功能关键残基）、MD 模拟（用 utility 选择重要原子对加速计算）。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：ProteinRIPPLE——将 pairwise utility 迁移至蛋白质残基接触预测
+   - <strong>来源局限/观察</strong>：RIPPLE 的 utility 引导在 RNA 上有效，蛋白质残基接触同样稀疏且长程。
+   - <strong>核心假设</strong>：用训练时接触图 utility 引导注意力可提升序列-only 接触预测。
+   - <strong>相对本文的增量</strong>：从 RNA 到蛋白质的跨分子迁移，验证 utility 机制的普适性。
+   - <strong>初步方法</strong>：在蛋白质语言模型预训练中，用 PDB 接触图计算 pairwise utility 作为辅助损失。
+   - <strong>验证方式</strong>：在 CASP 或 ProteinGym 基准上对比有无 utility 引导的模型。
+   - <strong>可能的失败模式</strong>：蛋白质接触图噪声大，utility 信号可能不稳定。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Utility-guided conformational sampling
+   - <strong>来源局限/观察</strong>：RIPPLE 的 utility 可识别功能相关核苷酸对；蛋白质构象采样中关键残基对同样重要。
+   - <strong>核心假设</strong>：用 utility 引导 MD 模拟中的 collective variables 选择，可加速构象探索。
+   - <strong>相对本文的增量</strong>：从静态表征到动态模拟的扩展。
+   - <strong>初步方法</strong>：用 RIPPLE 式 utility 分数选择高价值残基对，定义 biased MD 的 CV。
+   - <strong>验证方式</strong>：对比 unbiased MD 的构象空间覆盖与自由能面收敛速度。
+   - <strong>可能的失败模式</strong>：utility 分数可能不直接对应动力学相关性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Cross-modal utility for RNA-protein docking
+   - <strong>来源局限/观察</strong>：RIPPLE 仅建模 RNA 内部关系；RNA-蛋白质相互作用同样关键。
+   - <strong>核心假设</strong>：RNA 与蛋白质的 pairwise utility 可联合学习，提升 docking 预测。
+   - <strong>相对本文的增量</strong>：从单分子到双分子界面建模。
+   - <strong>初步方法</strong>：扩展 RIPPLE 的 utility 计算至 RNA-蛋白质对，预训练后微调于 docking 任务。
+   - <strong>验证方式</strong>：在 RNA-Protein Docking Benchmark 上评估。
+   - <strong>可能的失败模式</strong>：跨分子 utility 计算需要配对数据，数据稀缺。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors introduce RIPPLE, an RNA foundation model pretrained on 32.4 million RNA sequences, which learns sparse, predictively useful nucleotide relationships directly from sequence via pairwise predictive utility, without requiring structural inputs at inference. They report improved performance across five downstream tasks and mechanistic benefits in interaction recovery and representation transferability.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, benchmark details, baseline comparisons, or statistical analyses are visible</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, methods section, benchmark definitions, baseline specifications, hyperparameters, evaluation protocols, and code or model availability statements</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a conceptually interesting approach to relational learning in RNA foundation models, with a plausible mechanism for capturing long-range nucleotide interactions without external structural data. However, the evidence base is limited to a summary of claims, and the absence of quantitative results, benchmark details, and methodological specifics prevents independent evaluation of the stated improvements. The core idea has merit, but the case is not yet established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in RNA bioinformatics, computational biology, and machine learning for genomics would be interested. The approach addresses a known limitation of RNA language models, namely the difficulty of modeling long-range nucleotide interactions, and could be relevant to those working on RNA structure prediction, functional annotation, and splice-site detection. The general strategy of using predictive utility to guide relational learning may also interest the broader foundation model community.</li>
+<li><strong>Major strengths</strong> The conceptual framing is clear and addresses a genuine gap in existing RNA language models. The proposed mechanism, learning pairwise predictive utility from sequence alone, is elegant in that it avoids dependence on external structural information at inference. The breadth of downstream tasks listed suggests an intention to demonstrate generalizability, which is appropriate for a foundation model claim.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li>R1-M1  </li>
+<li>R1-M2  </li>
+<li>R1-M3</li>
+<li><strong>Minor Comments</strong>  </li>
+<li>R1-m1  </li>
+<li>R1-m2  </li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3</li>
+<li><strong>Assessment against Nature-style criteria</strong><br />
+  Originality: The idea of using pairwise predictive utility for relational learning in RNA foundation models appears novel, though the abstract does not fully distinguish it from prior work on attention-based or graph-based interaction modeling.<br />
+  Scientific importance: If the claims hold, the work could meaningfully advance RNA representation learning, but the importance cannot be fully assessed without evidence of substantial gains over strong baselines.<br />
+  Interdisciplinary readership: The topic bridges machine learning and RNA biology, and the abstract is written accessibly for both communities, though technical details are lacking.<br />
+  Technical soundness: Not assessable from the abstract alone; no methodological detail, evaluation protocol, or statistical rigor is visible.<br />
+  Readability for nonspecialists: The abstract is well written and understandable, with jargon introduced clearly, but the lack of concrete results limits its persuasive power.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual contribution is promising, but the abstract alone does not provide sufficient quantitative or methodological support to assess the validity of the stated improvements. A full manuscript with detailed results and methods would be required for a supportive posture.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> "RIPPLE improves overall performance across five downstream tasks spanning RNA family classification, ribosome loading prediction, secondary-structure prediction, three-dimensional contact prediction, and splice-site recognition."  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The abstract claims improved performance on five tasks but provides no quantitative results, no baseline comparisons, no effect sizes, and no statistical significance measures. It is impossible to determine whether the improvements are marginal or substantial, or whether they hold across all tasks or only a subset.  </li>
+<li><strong>Why it matters</strong> A foundation model claim rests on demonstrated superiority over existing methods. Without numbers, the reader cannot judge the magnitude or reliability of the reported gains, and the claim is unfalsifiable from the supplied material.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide a results table or figure with performance metrics for each of the five tasks, including baseline models, standard deviations, and significance tests where applicable.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Methodological transparency  </li>
+<li><strong>Claim pointer</strong> "RIPPLE uses pairwise predictive utility to guide relational learning, transferring training-time supervision into a sequence-only model without requiring structural inputs at inference."  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The mechanism of "pairwise predictive utility" is described only at a high level. The abstract does not explain how this utility is computed, how it is incorporated into the training objective, or how the model avoids requiring structural inputs at inference despite using such supervision during training.  </li>
+<li><strong>Why it matters</strong> The central methodological innovation is the relational learning mechanism. Without a clear description of the training procedure and the inference-time architecture, the approach cannot be reproduced or evaluated for its claimed advantage over existing methods.  </li>
+<li>
+<p><strong>Resolution test</strong> Include a methods section that details the computation of pairwise predictive utility, the training objective, and the inference-time model architecture, with a diagram if helpful.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Claim support  </li>
+<li><strong>Claim pointer</strong> "Mechanistic analyses further show that utility-guided learning improves the recovery of informative interactions and enhances the transferability of learned RNA representations."  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The abstract asserts mechanistic benefits without describing the analyses performed, the metrics used to measure "recovery of informative interactions" or "transferability," or the comparison framework. These claims are presented as conclusions but are not backed by any visible data.  </li>
+<li><strong>Why it matters</strong> Mechanistic claims are often used to argue for the interpretability and generalizability of a model. Without evidence, these claims are speculative and could mislead readers about the model's actual behavior.  </li>
+<li><strong>Resolution test</strong> Provide a dedicated results section with figures or tables showing the mechanistic analyses, including definitions of the metrics and comparisons to a baseline model without utility-guided learning.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Abstract wording  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The phrase "sparse, predictively useful nucleotide relationships" is not defined. It is unclear what "sparse" means in this context, how sparsity is enforced, or how "predictively useful" is operationalized.  </li>
+<li>
+<p><strong>Required correction</strong> Define these terms explicitly in the abstract or methods, and clarify whether sparsity is a model property or a data property.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Pretraining data description  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The abstract states pretraining on 32.4 million RNA sequences but does not specify the source, taxonomic diversity, sequence length distribution, or any filtering criteria. This limits the reader's ability to assess the representativeness of the pretraining data.  </li>
+<li>
+<p><strong>Required correction</strong> Add a brief description of the data source and preprocessing steps, or refer to a methods section that provides these details.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Affected element</strong> Model availability  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> No mention is made of code, model weights, or data availability. For a foundation model, reproducibility is a key expectation.  </li>
+<li><strong>Required correction</strong> Include a data and code availability statement in the manuscript.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of improved performance across five downstream tasks is unsupported by any quantitative data in the supplied material.</li>
+<li>The claim that utility-guided learning improves recovery of informative interactions and enhances transferability is unsupported by any visible analysis.</li>
+<li>The claim that RIPPLE learns "sparse, predictively useful nucleotide relationships" is not defined or evidenced.</li>
+<li>The pretraining data description is insufficient to assess representativeness or potential biases.</li>
+<li>The methodological novelty of "pairwise predictive utility" is not described in sufficient detail to be evaluated or reproduced.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

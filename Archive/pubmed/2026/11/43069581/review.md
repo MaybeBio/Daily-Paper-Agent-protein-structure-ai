@@ -1,0 +1,57 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report a computational study of TMPRSS2, a serine protease implicated in coronavirus entry. They retrieved TMPRSS2 structures from UniProt and PDB/PDBe, selected two unique sequences for homology modeling, performed molecular dynamics simulations, and identified eight potential binding pockets across the protein surface. They report that some pockets remained structurally stable, while others showed conformational plasticity including expansion and open-closed transitions. They propose that stable, flexible, and potentially cryptic binding regions may inform future drug development.
+- **Visible evidence base** Abstract text only; no methodological details, simulation parameters, structural figures, or quantitative results are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, simulation protocols, homology model validation, pocket detection methodology, trajectory analyses, and any quantitative stability metrics
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful computational exploration of TMPRSS2 binding pockets, including the identification of cryptic sites. The topic is relevant to antiviral drug development and the approach is reasonable in principle. However, the abstract provides insufficient methodological detail and no quantitative results to evaluate the robustness of the homology models, the quality of the molecular dynamics simulations, or the criteria used to define and classify binding pockets. The claim that eight pockets were identified and that some are cryptic or stable cannot be assessed from the supplied material. The work may be of interest to computational structural biologists and antiviral drug designers, but the evidence base is too thin to establish the case.
+- **Who would be interested in the results, and why** Computational structural biologists studying protease dynamics and cryptic pocket discovery would find the approach relevant. Antiviral drug development groups targeting TMPRSS2, particularly those exploring allosteric or alternative inhibitory strategies, would be interested in the identification of stable and flexible binding regions. Researchers working on coronavirus entry mechanisms may also find the expanded structural framework useful.
+- **Major strengths** The study addresses a relevant and timely target. The explicit focus on cryptic binding pockets is a valuable direction that goes beyond canonical active-site analysis. The use of molecular dynamics to assess pocket plasticity is an appropriate computational strategy.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that homology modeling and molecular dynamics were used to select all possible binding pockets and that eight potential binding pockets were identified.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract provides no details on the homology modeling procedure, including template selection, sequence identity, model validation, or the criteria for selecting the two unique sequences. Similarly, no information is given on the molecular dynamics protocol, such as force field, simulation length, solvent model, temperature and pressure coupling, or convergence assessment. The method for pocket detection and the criteria for classifying pockets as stable, flexible, or cryptic are not described.
+  - **Why it matters** Without these details, the reliability of the models and the simulations cannot be evaluated. The identification of binding pockets, particularly cryptic ones, is highly sensitive to the simulation length and the pocket detection algorithm. The claim of eight pockets and their classification is therefore unsupported by the provided evidence.
+  - **Resolution test** The full manuscript must provide a complete description of the homology modeling pipeline, including template alignment and validation metrics, and the molecular dynamics setup with simulation lengths and convergence checks. The pocket detection method and the quantitative criteria for stability and plasticity must be specified. If these details are present and sound, the concern is resolved.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality
+  - **Claim pointer** The authors claim that several binding pockets remained structurally stable during simulations, whereas others exhibited average and substantial conformational plasticity, including pocket expansion and transitions between open and closed states.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No quantitative data are provided to support the classification of pocket stability or plasticity. Terms such as "average" and "substantial" are not defined. No metrics such as root-mean-square deviation, pocket volume fluctuations, or occupancy analyses are reported. The claim of open-closed transitions is not accompanied by any structural or temporal evidence.
+  - **Why it matters** The central contribution of the work is the classification of binding pockets by their dynamic behavior. Without quantitative definitions and supporting data, the classification is subjective and cannot be reproduced or verified. This weakens the scientific value of the claims.
+  - **Resolution test** The full manuscript must include quantitative descriptors for each pocket, such as volume time series, stability metrics, and transition analyses, with appropriate statistical treatment. If the data support the qualitative descriptions, the concern is resolved.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** The authors claim that the work expands the structural framework of TMPRSS2 and highlights stable, flexible, and potentially cryptic binding regions that can be used in future drug development.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not specify which of the eight pockets are considered canonical, which are cryptic, and which are stable or flexible. The term "potentially cryptic" is used without a definition or supporting evidence. The link between the identified pockets and drug development is asserted but not substantiated by any docking, virtual screening, or ligand binding data.
+  - **Why it matters** The translational relevance of the work depends on the identification of druggable pockets. Without a clear mapping of pocket identities and properties, and without any evidence of ligandability, the claim that these regions can be used in drug development is speculative.
+  - **Resolution test** The full manuscript must clearly label each pocket, provide structural and dynamic evidence for cryptic behavior, and ideally include preliminary druggability assessments or ligand binding simulations. If such evidence is present, the concern is resolved.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "In that study" is awkward and should be "In this study." The abstract would benefit from a clearer statement of the novelty relative to prior TMPRSS2 structural studies.
+  - **Required correction** Revise the wording and add a sentence that explicitly states what is new about this work compared to existing TMPRSS2 structures and pocket analyses.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract content
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not mention the specific coronavirus context beyond spike protein activation, nor does it state whether the identified pockets overlap with known inhibitor binding sites.
+  - **Required correction** Add a brief statement on the relationship between the identified pockets and known TMPRSS2 inhibitor binding sites, if applicable, to strengthen the translational relevance.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of methodological detail and quantitative results in the abstract prevents any assessment of the technical soundness of the homology models, the molecular dynamics simulations, or the pocket classification. The case is not established from the supplied material.
+- **Assessment against Nature-style criteria** Originality: The focus on cryptic pockets in TMPRSS2 is a reasonable extension of existing structural studies, but the abstract does not demonstrate a clear advance over prior work. Scientific importance: The target is relevant, and the identification of alternative binding sites could be valuable, but the importance is not established without evidence of druggability or functional relevance. Interdisciplinary readership: The work may appeal to computational biologists and drug developers, but the abstract is too technical and underspecified to attract a broad readership. Technical soundness: Cannot be evaluated from the abstract; the lack of methodological detail is a major limitation. Readability for nonspecialists: The abstract is accessible in language but lacks the context and clarity needed for a nonspecialist to understand the significance of the findings.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a plausible computational study, but the absence of methodological detail, quantitative results, and clear pocket classification prevents any assessment of the validity or significance of the claims. A full manuscript with complete methods and results would be required to evaluate the work properly.

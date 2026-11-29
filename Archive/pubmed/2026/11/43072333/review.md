@@ -1,0 +1,80 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report the computational design of mini-protein binders targeting the complement-binding domain of CD46, with affinity maturation via partial diffusion to 287.5 pM, and functional validation showing CDC enhancement comparable to a trimeric viral ligand in the presence of rituximab, alongside specificity and thermal stability data.
+- **Visible evidence base** Abstract text only; no experimental details, structural data, or statistical analyses provided
+- **Missing materials affecting confidence** Full methods, all figures and tables, sequence information, structural models, experimental protocols, statistical analyses, and any supplementary data
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting application of deep learning-based protein design to a clinically relevant target, CD46, with a clear rationale rooted in complement biology. The reported affinity value and functional comparability to a known ligand are encouraging. However, the abstract alone provides insufficient detail to evaluate the technical rigor, reproducibility, or robustness of the claims. Several key aspects, including the design pipeline specifics, validation statistics, and experimental controls, are not assessable from the supplied material. The work may be of interest to the protein design and immuno-oncology communities, but the current evidence base is too limited to establish the case.
+- **Who would be interested in the results, and why** Researchers in computational protein design, particularly those working on binder generation and affinity maturation, would be interested in the methodological application. Immunologists and cancer biologists focused on complement-dependent cytotoxicity and tumor immune evasion would find the functional validation relevant. The potential therapeutic application targeting CD46 could attract translational researchers in antibody-drug conjugate or immunotherapy development.
+- **Major strengths** The rationale for targeting CD46 is well grounded in complement biology and cancer immunology. The integration of multiple deep learning components for backbone generation, sequence design, and complex structure prediction represents a modern and coherent computational strategy. The reported final affinity of 287.5 pM is impressive if accurately measured. The functional comparison against a known trimeric ligand provides a meaningful benchmark for CDC enhancement.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim successful design and screening of a panel of mini-protein binders targeting CD46 using integrated deep learning methods.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract provides no details on the design pipeline, including the specific deep learning architectures used, training data, screening criteria, or the number of candidates evaluated. Without this information, the technical soundness of the computational approach cannot be assessed.
+  - **Why it matters** Reproducibility is a core requirement for computational design studies. The absence of methodological detail prevents readers from evaluating whether the reported success is robust or potentially attributable to overfitting or favorable selection.
+  - **Resolution test** Provide a detailed methods section describing the deep learning models, training datasets, screening thresholds, and the number of designs tested experimentally.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim a final binding affinity of 287.5 pM for the lead mini-protein binder after partial diffusion-based optimization.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The affinity measurement method is not specified. It is unclear whether this value was obtained by surface plasmon resonance, bio-layer interferometry, kinetic exclusion assay, or another technique. The number of replicates, error estimates, and experimental conditions are also absent.
+  - **Why it matters** Affinity values are highly technique-dependent and can vary by orders of magnitude across methods. Without knowing the measurement approach and associated statistics, the reported value cannot be interpreted or compared meaningfully.
+  - **Resolution test** Specify the binding assay used, include replicate numbers, error bars, and raw sensorgrams or equivalent data in the full manuscript.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** The authors claim that the monomeric mini-protein binder and the trimeric affinity-optimized viral ligand Ad35K++ exhibit similar potency for enhancing rituximab-mediated CDC.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states comparable potency but provides no quantitative data, such as EC50 values, maximum lysis percentages, or statistical comparisons. The experimental conditions, including cell lines used, effector-to-target ratios, and serum concentrations, are not described.
+  - **Why it matters** The functional claim is central to the translational relevance of the work. Without quantitative comparison and appropriate statistical analysis, the equivalence of potency cannot be established.
+  - **Resolution test** Provide dose-response curves, EC50 values with confidence intervals, and statistical tests comparing the two conditions in the full manuscript.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim high binding specificity for CD46 and good thermal stability based on biochemical experiments.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not specify which biochemical experiments were performed, what comparators were used for specificity testing, or what thermal stability metrics were measured. The term "good thermal stability" is qualitative and lacks quantitative definition.
+  - **Why it matters** Specificity and stability are critical for any therapeutic candidate. Without defined assays and quantitative thresholds, these claims are not verifiable.
+  - **Resolution test** Describe the specificity assay, including off-target proteins tested, and provide melting temperatures or other quantitative stability measurements.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Introduction of CD46 biology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract assumes familiarity with complement regulatory proteins and CDC without briefly explaining the mechanism for a broader readership.
+  - **Required correction** Add one sentence clarifying how CD46-mediated degradation of C3b and C4b leads to CDC evasion.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Comparison to existing approaches
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not contextualize the designed binders against existing CD46-targeting agents beyond Ad35K++, leaving the reader uncertain about the incremental advance.
+  - **Required correction** Briefly mention prior CD46-targeting strategies and state what the new binders offer over them.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Affinity maturation strategy
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "partial diffusion strategy" is introduced without explanation, which may confuse readers unfamiliar with recent generative model approaches.
+  - **Required correction** Define the partial diffusion strategy in one sentence or cite the relevant methodology.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The absence of methodological detail for the design pipeline, affinity measurement, functional assays, and biochemical validation collectively prevents assessment of the core claims.
+- **Assessment against Nature-style criteria** Originality: The application of deep learning-based design to CD46 is a reasonable extension of existing protein design work, but the abstract does not reveal a fundamentally new methodological contribution. Scientific importance: The target is clinically relevant, and the potential to enhance CDC in cancer therapy is meaningful, but the incremental advance over existing approaches is unclear. Interdisciplinary readership: The work bridges computational biology, immunology, and oncology, which could attract a broad audience if the full data are compelling. Technical soundness: Not assessable from the abstract alone; critical details are missing across all major claims. Readability for nonspecialists: The abstract is generally clear but assumes background knowledge in complement biology and generative protein design.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible and potentially valuable study, but the absence of methodological and quantitative detail precludes a supportive recommendation. A full manuscript with complete experimental data would be required to assess whether the claims are substantiated.
+
+## Risk / unsupported claims
+- The claim of successful design and screening of a panel of mini-protein binders is unsupported without details on the computational pipeline and screening process.
+- The reported affinity of 287.5 pM is unverifiable without specification of the measurement method and associated statistics.
+- The claim of similar potency to Ad35K++ in enhancing CDC is unsupported without quantitative functional data and statistical comparisons.
+- The claims of high binding specificity and good thermal stability are unsupported without defined assays and quantitative metrics.
+- The conclusion that the binders show promise for pharmaceutical development and clinical translation is premature given the limited evidence presented.

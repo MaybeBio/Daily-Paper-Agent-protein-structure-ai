@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; full text, figures, and supplementary materials not available
+- **Shared manuscript claim summary** The authors argue that generative models trained on homologous protein sequence families, particularly Direct Coupling Analysis, can be used not only for design and mutation-effect prediction but also as a framework for modeling evolutionary dynamics across experimental and phylogenetic timescales, with applications spanning viral evolution, laboratory drift, historical contingency, entrenchment, epistatic drift, and long-term sequence-space exploration. They further identify open challenges including score-fitness calibration, phylogenetic structure, codon-level mutation biases, indels, and integration of experimental data.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or references provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methodological details, case-study descriptions, and reference list; without these, the depth and accuracy of the review's coverage cannot be independently verified
+
+## Reviewer
+- **Overall assessment** The abstract presents a timely and potentially valuable perspective on an emerging intersection between generative protein sequence modeling and evolutionary dynamics. The framing is clear and the scope is ambitious, covering both methodological foundations and a broad range of applications. However, the abstract alone provides insufficient detail to evaluate the rigor, balance, or novelty of the review's treatment. The central claim that DCA-based landscapes can be coupled to population-genetic or substitution-model dynamics is plausible but not substantiated here. The identified challenges are appropriate and suggest awareness of key limitations, but their treatment cannot be assessed. The manuscript may be of interest to a specialized readership, but its broader impact will depend on the depth and criticality of the full text.
+- **Who would be interested in the results, and why** Computational biologists and evolutionary modelers working at the interface of protein biophysics and population genetics would find this review relevant. Practitioners of generative sequence models, particularly those using DCA or related approaches for protein design, would benefit from the evolutionary framing. Experimental evolution researchers studying viral escape, laboratory drift, or epistasis may also find the conceptual links useful. The review could serve as an entry point for researchers seeking to apply generative landscapes in evolutionary contexts, though its utility will depend on the accessibility and depth of the full text.
+- **Major strengths** The abstract identifies a genuinely underexplored application of generative protein models, namely evolutionary dynamics rather than purely design-oriented tasks. The explicit focus on DCA as an interpretable and experimentally validated framework provides a concrete anchor. The list of applications and open challenges demonstrates breadth and suggests the authors are aware of key technical hurdles. The writing is clear and accessible for a nonspecialist reader.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that generative sequence landscapes can be coupled to population-genetic or substitution-model dynamics to simulate protein evolution across experimental and phylogenetic timescales.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The central methodological claim is stated without any supporting detail. The abstract does not describe how such coupling is achieved, what assumptions are required, or whether any validation against empirical evolutionary data is presented. Without this information, the reader cannot judge whether the claim is established or merely aspirational.
+  - **Why it matters** This is the core thesis of the review. If the coupling between generative landscapes and evolutionary dynamics is not rigorously demonstrated or at least critically examined with concrete examples, the review risks overstating the current state of the field. The credibility of the entire manuscript hinges on this point.
+  - **Resolution test** The full text should provide at least one concrete example of such coupling, including the specific model architecture, the dynamical framework used, and a comparison to empirical data or known evolutionary outcomes. If no such example exists, the review should explicitly frame this as a proposed direction rather than an established capability.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scope and depth balance
+  - **Claim pointer** The abstract claims to cover applications including viral evolution, laboratory drift experiments, historical contingency, entrenchment, epistatic drift over time, and long-term sequence-space exploration.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** Six distinct application areas are listed in a single sentence. It is unclear whether each is treated with sufficient depth in the full text or merely mentioned. The abstract provides no indication of the relative emphasis, the depth of treatment, or the critical assessment offered for each application.
+  - **Why it matters** A review that lists many topics without adequate depth risks becoming a superficial survey. The value of the manuscript depends on whether the authors critically evaluate the strengths and limitations of each application, rather than simply cataloging them. The abstract does not demonstrate that this depth exists.
+  - **Resolution test** The full text should show, for each application area, a clear description of how generative landscapes are used, what specific results or insights have been obtained, and what limitations remain. If some areas are treated only briefly, the abstract should indicate this prioritization.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Novelty and positioning
+  - **Claim pointer** The abstract implies that using generative models for evolutionary dynamics is a novel contribution of this review.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not situate this perspective within the existing literature. It is unclear whether the authors are the first to propose this coupling, whether they are synthesizing prior work, or whether they are offering a new framework. The novelty claim is implicit but unsubstantiated.
+  - **Why it matters** For a review, positioning relative to prior work is essential. Readers need to know what is new here versus what is a synthesis of existing ideas. Without this context, the contribution of the review cannot be assessed.
+  - **Resolution test** The full text should include a clear statement of what is novel in this perspective, with explicit references to prior work that has or has not addressed the coupling of generative landscapes to evolutionary dynamics.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The phrase "probabilistic landscapes that score sequences" is vague. It is unclear whether this refers to energy-like potentials, log-likelihoods, or fitness proxies.
+  - **Required correction** Define the nature of these landscapes more precisely in the abstract, or ensure the full text provides an explicit operational definition early on.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scope clarity
+  - **Affected element** Challenge list
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The list of open challenges is presented as a single sentence with five items. It is unclear whether these are treated as equally important or whether some are considered more pressing.
+  - **Required correction** Indicate in the abstract, or at minimum in the full text, which challenges the authors consider most critical and why.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Audience targeting
+  - **Evidence pointer** Abstract, overall
+  - **Issue** The abstract assumes familiarity with both generative modeling and evolutionary dynamics. Terms such as "Direct Coupling Analysis" and "entrenchment" are used without definition.
+  - **Required correction** Provide brief definitions or contextual explanations for these terms in the abstract, or ensure the full text introduces them clearly for a cross-disciplinary audience.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The central methodological claim must be substantiated with concrete examples and validation, and the depth of coverage across the six application areas must be demonstrated. Without these, the review's case is not established from the provided evidence.
+- **Assessment against Nature-style criteria** Originality: The perspective appears original in its explicit focus on evolutionary dynamics as a target for generative protein models, though this cannot be fully assessed without the full text. Scientific importance: The topic is timely and relevant, with potential implications for understanding protein evolution and for practical applications in viral surveillance and protein engineering. Interdisciplinary readership: The abstract is written accessibly, but the full text must bridge computational, evolutionary, and experimental communities to achieve broad reach. Technical soundness: Cannot be assessed from the abstract alone; the depth and accuracy of the methodological treatment remain unverified. Readability for nonspecialists: The abstract is clear, but the full text must maintain this clarity while introducing necessary technical detail.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a promising and timely perspective, but the central claims require substantiation in the full text. If the full manuscript provides concrete examples of landscape-dynamics coupling, critical assessment of each application area, and clear positioning relative to prior work, the review could be a valuable contribution. Supportive if technical concerns are resolved.
+
+## Risk / unsupported claims
+- The claim that generative landscapes can be coupled to population-genetic or substitution-model dynamics to simulate protein evolution is unsupported in the abstract and requires full-text evidence.
+- The claim that DCA is an "experimentally validated framework" for evolutionary modeling is not substantiated; validation may exist for mutation-effect prediction, but its extension to evolutionary dynamics is not demonstrated.
+- The breadth of applications listed (viral evolution, laboratory drift, historical contingency, entrenchment, epistatic drift, long-term exploration) is asserted without any indication of the depth or quality of treatment.
+- The open challenges listed are plausible but their treatment cannot be evaluated; the abstract does not indicate whether these are discussed critically or merely enumerated.

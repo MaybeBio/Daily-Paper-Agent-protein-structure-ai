@@ -1,0 +1,79 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no evaluation of methods, figures, or statistical analyses
+- **Shared manuscript claim summary** The authors report cryo-EM structures of constitutively active PTH1R mutants (H223K, H223R, T410P) in complex with Gs and PTH(1-34), plus ligand-free Gs-complexed forms of H223R and T410P. They propose that altered polar networks enable constitutive G protein coupling, that TM6 adopts a distinct conformation in the absence of peptide, and that molecular dynamics analyses reveal distinct mechanisms underlying differing receptor activation states and pharmacological profiles.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary materials provided
+- **Missing materials affecting confidence** Full manuscript, all structural figures, MD simulation details, pharmacological data, statistical analyses, and experimental methods
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially significant structural and pharmacological study of disease-associated constitutively active PTH1R mutants. The combination of cryo-EM structures with molecular dynamics and pharmacological profiling is well suited to address mechanistic questions in GPCR biology. However, the abstract alone provides insufficient detail to evaluate the rigor of the structural determinations, the robustness of the MD analyses, or the quantitative basis for the claimed distinct pharmacological profiles. The central mechanistic claims are plausible but not fully verifiable from the supplied material.
+- **Who would be interested in the results, and why** Structural biologists and GPCR researchers interested in activation mechanisms and constitutive activity; endocrinologists and geneticists studying Jansen's metaphyseal chondrodysplasia; pharmacologists developing PTH1R-targeted therapeutics; computational biologists using MD to study receptor dynamics.
+- **Major strengths** The study addresses a clinically relevant receptor system with direct disease implications. The inclusion of both peptide-bound and ligand-free Gs-complexed mutant structures is a valuable design that allows direct comparison of activation states. The combination of structural, computational, and pharmacological approaches is methodologically comprehensive. The identification of distinct mechanisms for different mutants is a potentially important advance over treating constitutive activity as a single phenomenon.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The abstract claims that cryo-EM structures reveal "modifications in polar networks that allow for constitutive G protein coupling and subsequent signaling."
+  - **Evidence pointer** Abstract only; no structural figures or validation metrics provided
+  - **Concern** The abstract does not provide any information about the resolution of the cryo-EM maps, the quality of the structural models, or the specific polar network modifications identified. Without these details, it is impossible to assess whether the structural interpretations are well supported by the data.
+  - **Why it matters** The central mechanistic claim rests entirely on structural interpretations. If the maps are of insufficient resolution to confidently assign side-chain conformations and polar interactions, the proposed mechanism would be speculative.
+  - **Resolution test** Provide map resolutions, model validation statistics (e.g., MolProbity scores, Ramachandran outliers), and clear figures showing the polar network differences between wild-type and mutant structures with density overlaid.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The abstract claims that "TM6 adopts a distinct conformation relative to the PTH(1-34) bound wild-type PTH1R coupled with Gs" in the ligand-free state.
+  - **Evidence pointer** Abstract only; no structural comparison data provided
+  - **Concern** The abstract does not specify the magnitude or nature of the TM6 conformational difference, nor does it indicate how this comparison was quantified. It is unclear whether the difference is statistically significant, reproducible across independent reconstructions, or within the expected range of conformational variability for GPCR-Gs complexes.
+  - **Why it matters** The claim of a distinct TM6 conformation is a key finding that distinguishes this work from prior PTH1R structures. Without quantitative comparison metrics, the significance of this observation cannot be evaluated.
+  - **Resolution test** Provide overlay figures of TM6 in the ligand-free mutant versus PTH-bound wild-type structures, with quantitative measures of conformational differences (e.g., C-alpha RMSD, TM6 tilt angle) and appropriate error estimates.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The abstract claims that "molecular dynamics analysis of inactive and Gs bound receptors" reveals "distinct mechanisms that lead to differing receptor activation states."
+  - **Evidence pointer** Abstract only; no MD methods or results provided
+  - **Concern** No information is provided about the MD simulation length, force field, number of replicates, convergence criteria, or the specific analyses used to identify distinct mechanisms. The claim of distinct mechanisms is a strong conclusion that requires robust sampling and careful validation.
+  - **Why it matters** MD-based mechanistic claims are highly sensitive to simulation setup and analysis choices. Without evidence of convergence and reproducibility, the distinct mechanisms proposed could be artifacts of insufficient sampling or biased analysis.
+  - **Resolution test** Provide simulation details, convergence metrics, replicate information, and clear descriptions of the analyses that distinguish the mechanisms for each mutant.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** The abstract claims that the distinct mechanisms "consequently promote distinct constitutive activity and agonist-mediated pharmacological profiles."
+  - **Evidence pointer** Abstract only; no pharmacological data provided
+  - **Concern** The abstract does not present any quantitative pharmacological data, such as EC50 values, E-max values, or constitutive activity measurements. The claim of distinct pharmacological profiles is stated without supporting numbers or statistical comparisons.
+  - **Why it matters** The link between structural differences and functional outcomes is essential for establishing the biological relevance of the structural findings. Without quantitative pharmacological data, the claim of distinct profiles is unsubstantiated.
+  - **Resolution test** Provide dose-response curves, constitutive activity measurements, and statistical comparisons between mutants and wild-type for both basal and agonist-stimulated signaling.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The use of Ballesteros-Weinstein numbering (H223(2.50)R, T410(6.42)P) without explanation may be opaque to readers outside the GPCR field.
+  - **Required correction** Briefly define the numbering scheme or provide a one-sentence explanation of its purpose.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity of reporting
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract, sentence describing TM6 conformation
+  - **Issue** The phrase "TM6 adopts a distinct conformation" is vague without specifying distinct relative to what baseline or in what structural feature.
+  - **Required correction** Specify the reference state and the nature of the conformational difference (e.g., outward displacement, rotation, or altered tilt angle).
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness of reporting
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The abstract does not state how many independent structural determinations were performed for each mutant or whether the ligand-free structures were determined in the same experimental session as the peptide-bound forms.
+  - **Required correction** Add a brief statement on the number of independent reconstructions and experimental consistency.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The structural resolution and validation, the quantitative basis for the TM6 conformational claim, the MD simulation rigor, and the pharmacological data supporting distinct profiles are all essential to the central conclusions and cannot be assessed from the abstract alone.
+- **Assessment against Nature-style criteria** Originality: The study appears to offer novel structural insights into constitutively active PTH1R mutants, particularly the ligand-free Gs-complexed forms, which are not commonly reported. Scientific importance: The work has clear relevance to understanding GPCR constitutive activity and to a rare genetic disease, but the broader significance depends on whether the distinct mechanisms generalize beyond PTH1R. Interdisciplinary readership: The topic bridges structural biology, pharmacology, and clinical genetics, which could attract a broad audience if the findings are presented accessibly. Technical soundness: Cannot be assessed from the abstract; the structural, computational, and pharmacological methods require full scrutiny. Readability for nonspecialists: The abstract is generally clear but uses field-specific notation without explanation.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a compelling narrative, but the absence of structural validation metrics, quantitative pharmacological data, and MD details prevents assessment of whether the claims are supported. A full review of the complete manuscript would be required to determine if the technical concerns are resolved.
+
+## Risk / unsupported claims
+- The claim that specific polar network modifications "allow for" constitutive G protein coupling is presented as causal but is not supported by any experimental evidence in the abstract (e.g., mutagenesis of the identified residues to test necessity).
+- The claim of "distinct mechanisms" leading to "differing receptor activation states" is stated as a conclusion but the abstract does not describe what these mechanisms are or how they were distinguished.
+- The claim of "distinct constitutive activity and agonist-mediated pharmacological profiles" is not supported by any quantitative data in the abstract.
+- The structural claims regarding TM6 conformation and polar network changes are unverifiable without figures or validation metrics.

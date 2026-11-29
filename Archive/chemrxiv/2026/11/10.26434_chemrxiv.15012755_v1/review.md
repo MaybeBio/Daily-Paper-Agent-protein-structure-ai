@@ -1,0 +1,79 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the supplied abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors introduce MacroCycle-Benchmark, a dataset of 1,861 protein–macrocycle complexes with chemically verified ligand structures and experimental binding poses, and evaluate six general-purpose cofolding models on 1,772 common cases. They report modest success rates (22.7–30.8% top-ranked predictions with ligand heavy-atom RMSD <2 Å and LDDT-PLI >0.8), lower performance for post-training-cutoff complexes, particularly poor performance in low-similarity groups, improved performance for cyclic peptides when using sequence input versus SMILES, and a failure to recover bound ligand conformations for macrocycles with 30–40 ring atoms. They conclude that current cofolding models have limited generalization to macrocycle binding modes with little structural precedent.
+- **Visible evidence base** Abstract text only; no methodological details, dataset construction criteria, model versions, evaluation protocols, or numerical distributions beyond those stated in the abstract
+- **Missing materials affecting confidence** Full manuscript, dataset description, model configuration details, training cutoff definitions, similarity metrics, statistical analyses, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract addresses a timely and practically important question, namely whether general-purpose cofolding models can predict binding poses for protein–macrocycle complexes with limited structural precedent. The reported benchmark and evaluation are potentially valuable to the structural biology and computational drug design communities. However, the abstract alone provides insufficient detail to assess the rigor of the dataset construction, the fairness of model comparisons, the statistical robustness of the performance differences, and the validity of the generalization claims. Several claims, particularly those regarding temporal degradation and similarity-dependent performance, require additional evidence and analysis to be established.
+- **Who would be interested in the results, and why** Researchers in computational structural biology, protein–ligand docking and cofolding method development, and practitioners of structure-guided macrocycle drug design would be interested. The results speak directly to the practical utility of current cofolding models for a challenging and under-characterized class of complexes, and the benchmark could serve as a community resource for future method evaluation.
+- **Major strengths** The work addresses a clear gap in the evaluation of cofolding models, namely macrocycle binding poses with little structural precedent. The reported dataset size (1,861 cases) and the use of chemically verified ligand structures are notable strengths. The inclusion of temporal analysis relative to training cutoffs and the comparison of sequence versus SMILES input for cyclic peptides are thoughtful and practically relevant evaluation dimensions.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that six general-purpose cofolding models were evaluated on a common set of 1,772 cases with success rates of 22.7–30.8% for top-ranked predictions.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not specify which six models were evaluated, how the common set of 1,772 cases was selected from the 1,861 total, or what criteria defined a "top-ranked prediction." Without this information, the comparability of the models and the interpretation of the success rates cannot be assessed.
+  - **Why it matters** The central quantitative claim depends on the definition of the evaluation set and the ranking protocol. If the common set is biased toward easier cases or if ranking criteria differ across models, the reported success rates may not reflect general performance.
+  - **Resolution test** Provide a table listing the six models, their versions, and the exact selection criteria for the 1,772-case common set. Specify the ranking protocol and confirm that identical evaluation criteria were applied to all models.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that success rates were 10.7–16.5 percentage points lower for complexes released after each model's training cutoff than for those released earlier.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not define how training cutoffs were determined for each model, how release dates were assigned to complexes, or whether the pre- and post-cutoff groups were balanced in terms of difficulty, macrocycle size, or other relevant properties. The reported range of 10.7–16.5 percentage points suggests variability across models, but no statistical significance or confidence intervals are provided.
+  - **Why it matters** The temporal degradation claim is a key piece of evidence for limited generalization. Without controlling for confounding factors and reporting statistical uncertainty, the claim may be overstated or artifactually driven by dataset composition.
+  - **Resolution test** Describe the method for determining training cutoffs, report the number of pre- and post-cutoff cases per model, and provide statistical tests (e.g., confidence intervals or permutation tests) for the observed differences.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that among post-cutoff cases with evaluable similarity to pre-cutoff benchmark structures, all six models had success rates below 8% in the lowest-similarity group.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not define the similarity metric, the threshold for "lowest-similarity group," or the number of cases in that group. The phrase "evaluable similarity" is ambiguous and may imply that a subset of cases was excluded, which could bias the result.
+  - **Why it matters** This claim is central to the conclusion that models fail on complexes with little structural precedent. Without a clear definition of similarity and the size of the subgroup, the 8% threshold cannot be interpreted, and the generalizability of the finding is unclear.
+  - **Resolution test** Define the similarity metric and its calculation, state the number of cases in the lowest-similarity group, and report success rates with confidence intervals for each model.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that for macrocycles with 30–40 ring atoms, 97.5–100% of each model's failed top-ranked SMILES predictions had a ligand heavy-atom RMSD of at least 2 Å even after ligand-only superposition.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not specify how "failed" predictions were defined, how many predictions were in this category per model, or whether the ligand-only superposition was performed in a consistent manner across models. The narrow range of 97.5–100% across all six models is striking and requires verification.
+  - **Why it matters** This claim is used to argue that models fail to recover the bound conformation of the ligand itself. If the definition of failure or the superposition protocol is inconsistent, the claim may not be robust.
+  - **Resolution test** Provide the number of failed predictions per model, the exact definition of failure, and a description of the ligand-only superposition protocol. Report the distribution of RMSD values for these cases.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Dataset description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that MacroCycle-Benchmark links "chemically verified ligand structures" to experimental binding poses, but the verification process is not described.
+  - **Required correction** Briefly describe the chemical verification criteria or refer to a methods section where this is detailed.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Evaluation metric
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The use of LDDT-PLI as a success criterion is introduced without explanation of its threshold or its relevance to binding pose quality.
+  - **Required correction** Define LDDT-PLI and justify the chosen threshold of 0.8 in the methods or a brief note in the abstract.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Model comparison
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The paired comparison of cyclic peptides using sequence versus SMILES input is mentioned, but the number of such cases and the magnitude of the improvement are not reported.
+  - **Required correction** Report the number of cyclic peptide cases and the success rates for both input types to allow assessment of the claimed advantage.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The abstract lacks sufficient methodological detail to verify the central quantitative claims, and the statistical robustness of the reported differences is not established.
+- **Assessment against Nature-style criteria** Originality: The benchmark addresses a specific and under-explored problem, namely macrocycle cofolding, which is a reasonable contribution. Scientific importance: The question of generalization to novel macrocycle complexes is relevant to both method development and practical drug design, but the importance is contingent on the robustness of the findings. Interdisciplinary readership: The topic bridges computational biology, chemistry, and drug discovery, and the abstract is written in a way that is broadly accessible. Technical soundness: Not established from the abstract alone; the evaluation protocol, dataset construction, and statistical analyses require full scrutiny. Readability for nonspecialists: The abstract is clear and concise, with technical terms defined in context, though the LDDT-PLI metric could benefit from a brief explanation.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible and potentially valuable study, but the lack of methodological detail and statistical support for the key claims prevents a definitive assessment. A full review of the manuscript would be required to determine whether the conclusions are supported.
+
+## Risk / unsupported claims
+- The claim that current cofolding models have "limited ability to generalize to macrocycle binding modes with little structural precedent" is not fully supported by the abstract alone, as the similarity metric and subgroup definitions are not provided.
+- The claim that models "failed to recover the bound conformation of the ligand itself" for macrocycles with 30–40 ring atoms is based on a narrow subset of cases and requires verification of the failure definition and superposition protocol.
+- The temporal degradation claim (10.7–16.5 percentage points) is reported without statistical significance or control for confounding variables, making it unverifiable from the abstract.
+- The success rates of 22.7–30.8% are presented as a range across models, but the abstract does not specify which models achieved which rates, limiting interpretability.

@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where does AlphaFold make contact errors? A homology-controlled characterization of pLDDT, contact error, and the limits of contact refinement. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Where does AlphaFold make contact errors? A homology-controlled characterization of pLDDT, contact error, and the limits of contact refinement.</h1>
+      <div class="meta">Alam, Afaque; Kumar, Mukesh</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of bioinformatics and computational biology</span>
+        · 2026-11-25
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43079968/">原文</a>
+      </div>
+      <p class="one-liner">该文系统评估AlphaFold预测结构中pLDDT与接触错误的关系，并测试接触精修方法的有效性，属于蛋白质结构预测误差分析与精修的计算研究，与课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Predicted protein structures are now abundant but imperfect, and low per-residue confidence (pLDDT) is widely taken to mark regions worth refining. Before building a refiner, we test that premise directly: Does low pLDDT actually predict AlphaFold contact error? Using a homology-controlled benchmark of matched AlphaFold-model (AFDB) inputs and experimental (PDB) targets, we compare AlphaFold and experimental contacts for every long-range residue pair and relate per-pair error to pLDDT. Across all 231 benchmark chains (4,208,603 long-range pairs; the effective sample is 231 chains since pairs are pseudo-replicated within proteins), AlphaFold&#39;s long-range contact calls are almost all correct, but this is expected: Most long-range pairs are non-contacts, so we focus on the contact-relevant errors. The per-pair contact-error rate is 0.0036 (95% bootstrap CI over chains 0.0033-0.0040), decomposed into false-positive contacts (asserted but absent) and missed real contacts. Low pLDDT is associated with elevated contact error (0.0089 below pLDDT 70 versus 0.0024 above, a 3.70x enrichment, 95% CI 3.3-4.1), but predicts it only weakly: The discrimination AUC of pLDDT as a contact-error score is 0.672 (95% CI 0.65-0.69), the best Youden threshold is near pLDDT 81 and the best F1 threshold near pLDDT 52, and pLDDT &lt; 70 captures only 46% of all contact errors at sub-percent precision. This pair-level enrichment is partly inflated by dependence among pairs that share a low-confidence residue: capping each residue&#39;s contribution lowers it to 1.9-2.7x (AUC 0.56-0.63). Since high-confidence pairs greatly outnumber low-confidence ones, most contact errors (54%) in fact involve two high-confidence residues, so refinement aimed at low-confidence regions would miss the majority of errors. False-positive (44%) and false-negative (56%) errors have different pLDDT profiles. Sequence/evolutionary information (ESM-2 contact probabilities) identifies these errors partially (AUC 0.61-0.63 for false positives, 0.66-0.86 for missed contacts), and low-confidence pairs that sit near a high-confidence anchor have a lower error rate (0.0074 versus 0.0091), suggesting anchor-based correction is a direction worth pursuing. Consistent with the weak localization of error, on a common subset of chains, a hybrid transformer-geometric refiner selected on validation precision cannot be distinguished from a copy-input baseline that trusts the AlphaFold structure (paired bootstrap over chains does not exclude zero difference). The practical conclusion is that on high-quality AlphaFold inputs there is little contact error to recover and pLDDT does not localize it well; useful refinement will need error-specific, evolutionarily grounded signal and may exploit high-confidence anchors. We release the benchmark, the characterization pipeline, and the code.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">预测的蛋白质结构现在数量丰富但尚不完美，低每个残基置信度（pLDDT）被广泛视为标记值得优化区域的指标。在构建优化器之前，我们直接检验这一前提：低pLDDT是否确实预测AlphaFold接触错误？利用一个同源控制的基准，匹配AlphaFold模型（AFDB）输入和实验（PDB）目标，我们比较每个长程残基对的AlphaFold和实验接触，并将每对错误与pLDDT关联。在所有231条基准链中（4,208,603个长程对；有效样本为231条链，因为对在蛋白质内伪复制），AlphaFold的长程接触调用几乎全部正确，但这在预期之中：大多数长程对是非接触，因此我们聚焦于接触相关错误。每对接触错误率为0.0036（链上95%自助法置信区间0.0033-0.0040），分解为假阳性接触（断言但缺失）和遗漏的真实接触。低pLDDT与升高的接触错误相关（pLDDT低于70时为0.0089，高于70时为0.0024，富集3.70倍，95%置信区间3.3-4.1），但预测能力较弱：pLDDT作为接触错误评分的判别AUC为0.672（95%置信区间0.65-0.69），最佳Youden阈值接近pLDDT 81，最佳F1阈值接近pLDDT 52，且pLDDT &lt; 70仅以亚百分比精度捕获46%的所有接触错误。这种对级富集部分被共享低置信度残基的对之间的依赖性夸大：将每个残基的贡献封顶后降至1.9-2.7倍（AUC 0.56-0.63）。由于高置信度对数量远超低置信度对，大多数接触错误（54%）实际上涉及两个高置信度残基，因此针对低置信度区域的优化将错过大多数错误。假阳性（44%）和假阴性（56%）错误具有不同的pLDDT特征。序列/进化信息（ESM-2接触概率）部分识别这些错误（假阳性AUC 0.61-0.63，遗漏接触AUC 0.66-0.86），且靠近高置信度锚点的低置信度对具有较低错误率（0.0074对比0.0091），表明基于锚点的校正是一个值得探索的方向。与错误的弱定位一致，在常见链子集上，基于验证精度选择的混合变换器-几何优化器无法与信任AlphaFold结构的复制输入基线区分（链上配对自助法不排除零差异）。实际结论是，在高质量AlphaFold输入上，几乎没有接触错误可恢复，且pLDDT不能很好地定位错误；有用的优化将需要错误特异性、进化基础信号，并可能利用高置信度锚点。我们发布基准、特征化流程和代码。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Where does AlphaFold make contact errors? A homology-controlled characterization of pLDDT, contact error, and the limits of contact refinement</li>
+<li><strong>作者与单位</strong>: Alam, Afaque; Kumar, Mukesh（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: Journal of Bioinformatics and Computational Biology</li>
+<li><strong>年份</strong>: 2026-11-25（在线日期）</li>
+<li><strong>论文类型</strong>: 实证基准研究 + 方法评估</li>
+<li><strong>领域</strong>: 蛋白质结构预测误差表征、pLDDT 置信度评估、接触图细化</li>
+<li><strong>关键词</strong>: AlphaFold; pLDDT; contact error; contact refinement; homology-controlled benchmark</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1142/S0219720026500150</li>
+<li><strong>代码</strong>: 已发布（benchmark、pipeline、code，具体链接未提供）</li>
+<li><strong>数据</strong>: 231 条 benchmark 链，4,208,603 个长程残基对（AFDB 模型 vs PDB 实验结构）</li>
+<li><strong>阅读日期</strong>: 2026-11-25</li>
+<li><strong>在该方向中的位置</strong>: 本文属于「蛋白质结构预测误差分析 × 置信度校准 × 接触图细化」交叉点。它直接检验了领域内一个广泛假设——低 pLDDT 区域值得优先细化——并给出定量反驳。对从事结构预测后处理、接触图细化、以及基于置信度的采样/生成策略的研究者具有直接参考价值。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过同源控制的 benchmark（231 条链，420 万长程残基对），发现 AlphaFold 的 pLDDT 对接触误差仅有弱预测能力（AUC 0.672），且 54% 的接触误差发生在两个高置信度残基之间，导致基于低 pLDDT 的细化策略会错过大多数误差，而一个混合 transformer-geometric 细化器在验证集上无法超越直接信任 AlphaFold 输出的基线。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 低 pLDDT 是否真的能预测 AlphaFold 的接触误差？基于 pLDDT 的细化策略是否有效？</li>
+<li><strong>为什么重要</strong>: 蛋白质结构预测已进入「丰富但不完美」时代，pLDDT 被广泛用作选择「值得细化区域」的准则。如果该前提不成立，大量基于置信度的细化、采样、生成策略将建立在错误假设上。</li>
+<li><strong>现有方法为何不足</strong>: 此前研究多关注 pLDDT 与整体结构质量（如 TM-score、RMSD）的关系，但缺乏对「接触级误差」的系统、同源控制的定量分析；且细化器评估常缺乏「信任原结构」的强基线对照。</li>
+<li><strong>精确研究问题</strong>: Can pLDDT reliably localize AlphaFold contact errors at the per-pair level, and can a contact refiner outperform a copy-input baseline on high-quality AlphaFold inputs?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」的领域常识，结合本文框架整理）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期接触预测</td>
+<td>PSSM + 共进化（DCA、EVfold）</td>
+<td>可解释、计算轻</td>
+<td>精度有限、依赖 MSA 深度</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>深度学习接触预测</td>
+<td>ResPRE、TripletRes、AlphaFold 系列</td>
+<td>精度大幅提升</td>
+<td>误差分布不透明</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>端到端结构预测</td>
+<td>AlphaFold2/3、ESMFold</td>
+<td>高精度结构</td>
+<td>pLDDT 与局部误差关系未充分刻画</td>
+<td>本文直接检验对象</td>
+</tr>
+<tr>
+<td>置信度引导细化</td>
+<td>基于 pLDDT 的局部重采样、MD 细化、生成式细化器</td>
+<td>直觉合理</td>
+<td>缺乏对「pLDDT 能否定位误差」的前提检验</td>
+<td>本文挑战该前提</td>
+</tr>
+<tr>
+<td>误差感知细化</td>
+<td>本文提出的方向：误差特异性信号 + 高置信度锚点</td>
+<td>误差定位更准</td>
+<td>尚需验证</td>
+<td>本文提出该方向</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pLDDT 对接触误差预测弱</td>
+<td>AUC 仅 0.672，Youden 阈值 pLDDT≈81，F1 阈值≈52</td>
+<td>误差来源多样，pLDDT 是整体置信度而非误差特异性信号</td>
+<td>Results 节（AUC、阈值数据）</td>
+</tr>
+<tr>
+<td>低 pLDDT 区域捕获误差有限</td>
+<td>pLDDT&lt;70 仅捕获 46% 接触误差</td>
+<td>高置信度对数量远多于低置信度对，多数误差落在高置信度区</td>
+<td>Results 节（54% 误差涉及两个高置信度残基）</td>
+</tr>
+<tr>
+<td>对间误差相关性导致富集膨胀</td>
+<td>残基级封顶后富集从 3.70x 降至 1.9-2.7x</td>
+<td>共享低置信度残基的对之间存在依赖</td>
+<td>Results 节（capping 分析）</td>
+</tr>
+<tr>
+<td>细化器无法超越信任基线</td>
+<td>混合 transformer-geometric 细化器与 copy-input 基线无显著差异</td>
+<td>高质量 AlphaFold 输入上可恢复误差极少，且 pLDDT 无法定位</td>
+<td>Results 节（paired bootstrap 不排除零差异）</td>
+</tr>
+<tr>
+<td>假阳性和假阴性误差分布不同</td>
+<td>FP 与 FN 的 pLDDT 谱不同</td>
+<td>两类误差的机制可能不同</td>
+<td>Results 节（FP/FN 分解）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>:
+- 构建同源控制的 benchmark：AFDB 模型 vs PDB 实验结构，逐残基对比较接触。
+- 对每个长程残基对计算接触误差（FP/FN），并与 pLDDT 关联。
+- 评估 pLDDT 作为误差评分的判别能力（AUC、阈值、富集）。
+- 测试一个混合 transformer-geometric 细化器，与 copy-input 基线对比。</p>
+<p><strong>2) 核心洞察</strong>:
+- pLDDT 是「整体置信度」而非「误差定位器」：它反映模型对自身预测的信心，但不编码「哪里错了、错在哪类接触」的信息。
+- 接触误差的分布是「稀疏且弥散」的：大多数对是高置信度且正确的，但少数错误对也主要落在高置信度区——因为高置信度对基数太大。
+- 误差类型（FP vs FN）具有不同的 pLDDT 谱，说明需要误差特异性信号而非单一置信度阈值。
+- 细化器的评估必须包含「信任原结构」的基线，否则无法区分「真改进」与「过拟合验证集」。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>:
+- 任何「基于置信度选择细化区域」的策略，都必须先验证置信度与目标误差的「定位相关性」，而非仅验证「整体相关性」。
+- 在稀疏误差场景下，基数效应（高置信度对数量多）会淹没富集效应，导致「低置信度区域富集误差」的直觉失效。
+- 细化任务的成功标准应包含「不劣于信任原结构」的基线，否则改进可能是虚假的。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: AFDB 中 AlphaFold 模型结构 + 对应 PDB 实验结构（同源控制匹配）</li>
+<li><strong>输出</strong>: 每对长程残基的接触误差标签（FP/FN/正确）、pLDDT 判别能力指标、细化器性能对比</li>
+<li><strong>模块</strong>:
+  1. 同源控制 benchmark 构建（匹配 AFDB/PDB 对）
+  2. 接触定义与误差分类（长程对、FP/FN）
+  3. pLDDT 关联分析（富集、AUC、阈值）
+  4. 残基级封顶（capping）控制对间依赖
+  5. ESM-2 接触概率作为替代信号评估
+  6. 锚点分析（低置信度对靠近高置信度锚点的误差率）
+  7. 细化器评估（transformer-geometric 混合模型 vs copy-input 基线）</li>
+<li><strong>训练</strong>: 细化器在验证集上选择（具体训练细节未提供）</li>
+<li><strong>工具</strong>: ESM-2（接触概率）、AlphaFold（结构）、PDB（实验结构）</li>
+<li><strong>假设</strong>: 接触误差可被 pLDDT 定位；细化器可超越信任基线</li>
+<li><strong>流程</strong>: 构建 benchmark → 计算接触误差 → 关联 pLDDT → 评估判别能力 → 测试替代信号 → 评估细化器</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同源控制 benchmark</td>
+<td>匹配 AFDB/PDB 对，确保可比性</td>
+<td>避免非同源对引入的结构差异干扰误差归因</td>
+<td>输入：AFDB 模型 + PDB 结构；输出：231 条链、420 万长程对</td>
+<td>全文基准</td>
+<td>无法区分「预测误差」与「同源差异」</td>
+</tr>
+<tr>
+<td>接触误差分类</td>
+<td>将每对标记为 FP/FN/正确</td>
+<td>区分误差类型以分析不同 pLDDT 谱</td>
+<td>输入：模型接触 + 实验接触；输出：误差标签</td>
+<td>Results 节（FP/FN 分解）</td>
+<td>无法分析误差类型特异性</td>
+</tr>
+<tr>
+<td>pLDDT 判别分析</td>
+<td>计算 AUC、富集、阈值</td>
+<td>量化 pLDDT 的误差定位能力</td>
+<td>输入：pLDDT + 误差标签；输出：AUC 0.672、富集 3.70x</td>
+<td>Results 节</td>
+<td>无法判断 pLDDT 实用性</td>
+</tr>
+<tr>
+<td>残基级封顶</td>
+<td>限制每个残基贡献</td>
+<td>控制对间依赖导致的富集膨胀</td>
+<td>输入：原始对级数据；输出：封顶后富集 1.9-2.7x</td>
+<td>Results 节（capping）</td>
+<td>高估 pLDDT 预测能力</td>
+</tr>
+<tr>
+<td>ESM-2 接触概率</td>
+<td>替代信号评估</td>
+<td>测试进化信息能否更好定位误差</td>
+<td>输入：序列；输出：接触概率</td>
+<td>Results 节（AUC 0.61-0.86）</td>
+<td>无法评估进化信号价值</td>
+</tr>
+<tr>
+<td>锚点分析</td>
+<td>检查低置信度对靠近高置信度锚点的误差率</td>
+<td>探索锚点引导修正方向</td>
+<td>输入：对位置 + 置信度；输出：误差率 0.0074 vs 0.0091</td>
+<td>Results 节</td>
+<td>无法评估锚点策略</td>
+</tr>
+<tr>
+<td>细化器评估</td>
+<td>测试细化器是否优于信任基线</td>
+<td>验证细化可行性</td>
+<td>输入：AlphaFold 结构；输出：细化结构</td>
+<td>Results 节（无显著差异）</td>
+<td>无法判断细化器价值</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>（本文为实证基准研究，未提供核心数学公式；主要指标为 AUC、富集倍数、误差率等统计量，未以公式形式呈现）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>: 231 条 benchmark 链（AFDB 模型 + PDB 实验结构，同源控制匹配）</li>
+<li><strong>规模</strong>: 4,208,603 个长程残基对（有效样本为 231 条链，对间存在伪重复）</li>
+<li><strong>指标</strong>: 接触误差率、FP/FN 分解、AUC、富集倍数、Youden 阈值、F1 阈值</li>
+<li><strong>基线</strong>: copy-input 基线（信任 AlphaFold 结构）</li>
+<li><strong>评测协议</strong>: 配对 bootstrap（链级重采样）计算置信区间</li>
+<li><strong>oracle 输入</strong>: PDB 实验结构作为接触真值</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总体接触误差率</td>
+<td>AlphaFold 接触调用几乎全对</td>
+<td>所有长程对</td>
+<td>误差率 0.0036（95% CI 0.0033-0.0040）</td>
+<td>高精度但非零误差</td>
+<td>不能说明误差可忽略</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>pLDDT 富集分析</td>
+<td>低 pLDDT 富集误差</td>
+<td>低 vs 高 pLDDT 对</td>
+<td>3.70x 富集（95% CI 3.3-4.1）</td>
+<td>存在关联</td>
+<td>关联弱（AUC 0.672）</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>AUC 分析</td>
+<td>pLDDT 作为误差评分</td>
+<td>全对数据</td>
+<td>AUC 0.672</td>
+<td>弱判别能力</td>
+<td>不能作为可靠定位器</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>残基级封顶</td>
+<td>富集是否被对间依赖膨胀</td>
+<td>每残基限一次贡献</td>
+<td>富集降至 1.9-2.7x</td>
+<td>原始富集被膨胀</td>
+<td>真实富集更弱</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>高置信度对误差占比</td>
+<td>多数误差是否落在高置信度区</td>
+<td>误差对按 pLDDT 分层</td>
+<td>54% 误差涉及两个高置信度残基</td>
+<td>低 pLDDT 策略会错过多数误差</td>
+<td>高置信度区误差不可忽略</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>ESM-2 接触概率</td>
+<td>进化信息能否定位误差</td>
+<td>ESM-2 vs pLDDT</td>
+<td>AUC 0.61-0.86（FP/FN 不同）</td>
+<td>部分定位能力</td>
+<td>仍不充分</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>锚点分析</td>
+<td>高置信度锚点是否降低误差</td>
+<td>低置信度对靠近锚点 vs 不靠近</td>
+<td>0.0074 vs 0.0091</td>
+<td>锚点有微弱保护作用</td>
+<td>效应小</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>细化器 vs 基线</td>
+<td>细化器能否超越信任基线</td>
+<td>配对 bootstrap</td>
+<td>无法排除零差异</td>
+<td>细化器无显著优势</td>
+<td>不能证明细化器有效</td>
+<td>Results 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 仅限 AlphaFold 模型（AFDB）与 PDB 实验结构之间的接触级误差；不涉及侧链、域包装、配体等。</li>
+<li><strong>oracle/真值输入</strong>: PDB 实验结构作为接触真值；同源控制确保可比性。</li>
+<li><strong>端到端状态</strong>: 细化器评估为端到端（输入结构 → 输出细化结构 → 与实验比较），但训练细节未提供。</li>
+<li><strong>算力成本</strong>: 未提供。</li>
+<li><strong>历史数据依赖</strong>: 依赖 AFDB 和 PDB 的当前版本；MSA 深度等未控制。</li>
+<li><strong>模型依赖</strong>: 仅针对 AlphaFold（具体版本未明确）；ESM-2 作为替代信号。</li>
+<li><strong>最难情形</strong>: 低置信度区域、FP/FN 混合区域、靠近锚点但仍有误差的对。</li>
+<li><strong>群体/领域边界</strong>: 仅限 231 条链；可能不代表所有蛋白质家族或低质量预测。</li>
+<li><strong>不确定性</strong>: 95% CI 已报告；但链级伪重复可能导致 CI 偏窄。</li>
+<li><strong>有边界的复述</strong>: 在 231 条同源控制的 benchmark 链上，pLDDT 对接触误差的定位能力弱（AUC 0.672），且多数误差落在高置信度对中；一个混合 transformer-geometric 细化器在验证集上无法超越信任 AlphaFold 的基线。结论限于该 benchmark 和该细化器架构。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有效样本量小</td>
+<td>231 条链，对间伪重复</td>
+<td>扩大 benchmark 覆盖更多蛋白质家族</td>
+<td>未提供（推断自 benchmark 规模）</td>
+</tr>
+<tr>
+<td>细化器评估有限</td>
+<td>单一架构、验证集选择</td>
+<td>探索误差特异性信号和锚点引导修正</td>
+<td>Results 节（锚点方向）</td>
+</tr>
+<tr>
+<td>仅限 AlphaFold</td>
+<td>不涉及其他预测器</td>
+<td>扩展到 ESMFold、RoseTTAFold 等</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<p><em>（注：作者在摘要中明确承认的局限有限；以上为从文中可推断的约束，非正式自认局限。）</em></p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同源控制可能引入选择偏差</td>
+<td>匹配 AFDB/PDB 对可能偏向高可预测性蛋白</td>
+<td>影响误差率的泛化性</td>
+<td>在低同源性、多结构域蛋白上重复</td>
+<td>方法节（同源控制）</td>
+</tr>
+<tr>
+<td>接触定义依赖阈值</td>
+<td>不同接触距离阈值可能改变 FP/FN 分布</td>
+<td>影响结论稳健性</td>
+<td>在 8Å/10Å/12Å 阈值下重复分析</td>
+<td>未提供（接触定义细节）</td>
+</tr>
+<tr>
+<td>细化器评估可能受验证集过拟合影响</td>
+<td>验证集选择可能偏向简单案例</td>
+<td>影响「细化器无效」结论的强度</td>
+<td>在独立测试集上评估</td>
+<td>Results 节（验证集选择）</td>
+</tr>
+<tr>
+<td>pLDDT 与接触误差的弱关联可能因误差稀疏性</td>
+<td>误差率 0.0036 意味着绝大多数对正确，AUC 受基数影响</td>
+<td>弱 AUC 可能反映「误差稀疏」而非「pLDDT 无用」</td>
+<td>在误差富集子集上重新计算 AUC</td>
+<td>Results 节（误差率数据）</td>
+</tr>
+<tr>
+<td>ESM-2 信号评估可能受 MSA 深度影响</td>
+<td>不同蛋白的 MSA 深度差异可能混淆信号</td>
+<td>影响进化信号结论</td>
+<td>控制 MSA 深度后重复</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:</p>
+<ol>
+<li><strong>置信度 ≠ 误差定位器</strong>: pLDDT 是整体置信度，不是误差地图。任何基于 pLDDT 选择细化区域的项目，必须先验证「定位相关性」（如 AUC），而非仅「整体相关性」。</li>
+<li><strong>基数效应陷阱</strong>: 在高精度预测中，误差稀疏且弥散，高置信度对的数量优势会使「低置信度富集误差」的直觉失效。设计采样/生成策略时，需考虑误差的绝对分布而非仅相对富集。</li>
+<li><strong>同源控制 benchmark 设计</strong>: 匹配 AFDB/PDB 对时，同源控制是必要的，否则无法区分预测误差与同源差异。此设计可迁移到其他预测器（ESMFold、RoseTTAFold）的误差分析。</li>
+<li><strong>FP/FN 分离分析</strong>: 假阳性和假阴性接触具有不同的 pLDDT 谱，说明误差类型特异性信号（如进化信息）比单一置信度阈值更有价值。</li>
+<li><strong>锚点引导修正</strong>: 低置信度对靠近高置信度锚点时误差率更低，提示「锚点约束」可作为结构生成/采样的先验。</li>
+<li><strong>强基线必要性</strong>: 细化器评估必须包含「信任原结构」的基线，否则无法区分真改进与过拟合。此原则适用于所有结构精修/生成任务。</li>
+<li><strong>ESM-2 作为替代信号</strong>: 进化信息（接触概率）对误差定位有部分能力，可考虑与 pLDDT 结合作为多信号融合的误差预测器。</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold 置信度文献</strong>: 与 Tunyasuvunakool et al. (2021) 的 pLDDT 定义和 Jumper et al. (2021) 的 AlphaFold2 方法直接相关；本文补充了 pLDDT 在接触级误差上的定位能力证据。</li>
+<li><strong>接触预测误差分析</strong>: 与 Shrestha et al. (2019) 和 Michel et al. (2019) 的接触预测误差分析相关；本文聚焦 AlphaFold 特定误差。</li>
+<li><strong>结构精修方法</strong>: 与 Hiranuma et al. (2021) 的 AlphaFold 精修工作形成对比；本文提供了「精修收益有限」的实证证据。</li>
+<li><strong>置信度校准研究</strong>: 与 Guo et al. (2022) 的 pLDDT 校准研究相关；本文从接触误差角度补充了校准视角。</li>
+<li><strong>可迁移领域</strong>: 本文的「误差定位评估框架」可迁移到 MD 模拟的构象采样误差分析、分子对接的 pose 置信度评估、以及基于扩散模型的结构生成中的误差控制。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>多信号融合误差预测器</strong>
+   - 名称: Multi-signal contact error predictor (MCEP)
+   - 来源局限/观察: pLDDT 单独 AUC 仅 0.672，ESM-2 部分补充
+   - 核心假设: 融合 pLDDT、ESM-2 接触概率、MSA 深度、局部结构特征可显著提升误差定位 AUC
+   - 初步方法: 训练轻量分类器（如 gradient boosting）预测每对接触误差，输入为多信号特征
+   - 验证方式: 在本文 benchmark 上评估 AUC，与 pLDDT 单独对比
+   - 创新状态: unverified</p>
+</li>
+<li>
+<p><strong>锚点约束的接触图生成</strong>
+   - 名称: Anchor-constrained contact generation (ACG)
+   - 来源局限/观察: 低置信度对靠近高置信度锚点时误差率更低（0.0074 vs 0.0091）
+   - 核心假设: 在生成/采样过程中，以高置信度接触为锚点约束低置信度区域，可降低整体接触误差
+   - 初步方法: 在扩散模型或 MD 采样中加入锚点接触的谐波约束
+   - 验证方式: 在 benchmark 上比较锚点约束 vs 无约束生成的接触误差
+   - 创新状态: unverified</p>
+</li>
+<li>
+<p><strong>误差类型特异性精修策略</strong>
+   - 名称: Error-type-aware refinement (ETAR)
+   - 来源局限/观察: FP 和 FN 具有不同 pLDDT 谱，单一阈值无法区分
+   - 核心假设: 分别针对 FP（过度预测）和 FN（遗漏预测）设计不同精修策略，可优于统一精修
+   - 初步方法: 训练两个分类器分别识别 FP/FN 倾向区域，对 FP 区域做局部松弛，对 FN 区域做接触增强
+   - 验证方式: 在 benchmark 上比较 ETAR vs 统一精修的接触误差
+   - 创新状态: unverified</p>
+</li>
+<li>
+<p><strong>细化器评估的强基线协议</strong>
+   - 名称: Copy-input baseline protocol (CIBP)
+   - 来源局限/观察: 细化器无法超越 copy-input 基线，但许多研究未报告此对比
+   - 核心假设: 所有结构精修/生成研究应强制报告 copy-input 基线对比
+   - 初步方法: 提出标准化评估协议，包含 copy-input、随机扰动、pLDDT 引导选择等基线
+   - 验证方式: 在多个精修 benchmark 上验证协议可行性
+   - 创新状态: partially checked（本文已示范，但未标准化）</p>
+</li>
+<li>
+<p><strong>同源控制误差分析扩展到其他预测器</strong>
+   - 名称: Cross-predictor homology-controlled error atlas (CHCEA)
+   - 来源局限/观察: 本文仅限 AlphaFold；ESMFold、RoseTTAFold 误差分布可能不同
+   - 核心假设: 不同预测器的误差分布和 pLDDT 定位能力存在系统差异
+   - 初步方法: 将本文 benchmark 扩展到 ESMFold、RoseTTAFold 预测
+   - 验证方式: 比较各预测器的 AUC、富集、误差分布
+   - 创新状态: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no full-text methods, figures, or tables were available for verification</li>
+<li><strong>Shared manuscript claim summary</strong> The authors test whether pLDDT predicts AlphaFold contact error using a homology-controlled benchmark of 231 chains, report weak predictive power, decompose error types, and conclude that refinement targeting low-confidence regions would miss most errors</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no methods section, figures, tables, or supplementary materials provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, benchmark construction details, statistical procedures, refiner architecture and training details, all figures and tables, and code availability verification</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a well-motivated question and a clear quantitative framework, but the evidence base is insufficient to evaluate the rigor of the benchmark, the validity of the statistical corrections, or the strength of the practical conclusions. The central claims about pLDDT's weak predictive power and the refiner's indistinguishability from baseline are plausible but cannot be fully assessed without methodological detail.</li>
+<li><strong>Who would be interested in the results, and why</strong> Structural biologists and computational protein scientists developing or using structure refinement tools; researchers interpreting AlphaFold confidence scores in downstream applications; method developers in protein structure prediction and error estimation</li>
+<li><strong>Major strengths</strong> The question is directly relevant to a widely used assumption in the field; the use of a homology-controlled benchmark is appropriate; the decomposition of error types and the attention to pair dependence are thoughtful; the practical conclusion is clearly stated and potentially impactful</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical validity</li>
+<li><strong>Claim pointer</strong> The claim that pLDDT predicts contact error only weakly, with AUC 0.672 and enrichment 3.70x, and that capping residue contributions lowers enrichment to 1.9-2.7x and AUC to 0.56-0.63</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract reports multiple statistical quantities but provides no description of how the capping procedure was implemented, how the bootstrap CIs were computed, or whether the AUC estimates account for the hierarchical structure of the data. The effective sample size of 231 chains is acknowledged, but the methods for handling within-protein pair dependence are not described.</li>
+<li><strong>Why it matters</strong> The central conclusion that pLDDT is a weak predictor depends critically on the statistical treatment of non-independent pairs. Without a clear description of the capping and bootstrap procedures, the reported confidence intervals and the comparison between raw and capped estimates cannot be verified.</li>
+<li><strong>Resolution test</strong> Provide a detailed methods section describing the capping procedure, the bootstrap resampling scheme (e.g., resampling chains vs. pairs), and any corrections for multiple testing or dependence. Show that the reported CIs are robust to alternative dependence structures.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Benchmark validity</li>
+<li><strong>Claim pointer</strong> The claim that the benchmark is homology-controlled and that AlphaFold-model (AFDB) inputs are matched to experimental (PDB) targets</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract states that inputs are "matched" but does not specify the matching criteria, the sequence identity thresholds, the redundancy reduction procedure, or how the 231 chains were selected. Without this information, the generalizability of the results to other protein families or to lower-quality models is unclear.</li>
+<li><strong>Why it matters</strong> The homology-controlled design is the foundation of the study's validity. If the matching is not sufficiently stringent or the chain selection is biased, the error rates and pLDDT associations could be unrepresentative.</li>
+<li><strong>Resolution test</strong> Provide a full description of the benchmark construction, including sequence identity cutoffs, clustering methods, and the distribution of chain lengths and families. Show that the results are stable across subsets of the benchmark.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Refiner evaluation</li>
+<li><strong>Claim pointer</strong> The claim that a hybrid transformer-geometric refiner cannot be distinguished from a copy-input baseline on a common subset of chains</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract provides no details on the refiner architecture, training data, validation procedure, or the metric used for "validation precision." The statement that the refiner was "selected on validation precision" suggests potential overfitting to the validation set, but the abstract does not describe how the common subset was chosen or how the paired bootstrap was performed.</li>
+<li><strong>Why it matters</strong> The conclusion that refinement is ineffective is a major practical claim. Without details on the refiner's capacity, training, and evaluation, the null result could be due to an underpowered or poorly designed refiner rather than a fundamental limitation of the input data.</li>
+<li><strong>Resolution test</strong> Provide full details of the refiner architecture, training and validation splits, hyperparameter selection, and the exact paired bootstrap procedure. Report the distribution of performance differences and the power of the test to detect a meaningful effect.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract wording</li>
+<li><strong>Evidence pointer</strong> Abstract, first paragraph</li>
+<li><strong>Issue</strong> The phrase "the effective sample is 231 chains since pairs are pseudo-replicated within proteins" is awkward and could be misinterpreted as a limitation rather than a statistical note.</li>
+<li><strong>Required correction</strong> Rephrase to clarify that the analysis accounts for within-protein dependence and that the chain-level sample size is the basis for inference.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reporting completeness</li>
+<li><strong>Affected element</strong> Error decomposition</li>
+<li><strong>Evidence pointer</strong> Abstract, results section</li>
+<li><strong>Issue</strong> The abstract reports false-positive and false-negative proportions (44% and 56%) but does not state whether these are proportions of all errors or of contact-relevant errors, nor does it report the absolute counts.</li>
+<li><strong>Required correction</strong> Clarify the denominator and provide absolute counts or rates for each error type.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Code and data release</li>
+<li><strong>Evidence pointer</strong> Abstract, final sentence</li>
+<li><strong>Issue</strong> The abstract states that the benchmark, pipeline, and code are released but does not provide a repository URL or a data availability statement.</li>
+<li><strong>Required correction</strong> Include a data availability statement with a persistent identifier or repository link.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (statistical validity), R1-M2 (benchmark validity), R1-M3 (refiner evaluation)</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The question is not entirely novel, but the systematic, homology-controlled characterization of pLDDT as a contact-error predictor is a useful contribution. The originality is moderate.</li>
+<li>Scientific importance: The findings have practical implications for the refinement community and for users of AlphaFold confidence scores. The importance is moderate to high, depending on the robustness of the results.</li>
+<li>Interdisciplinary readership: The topic is relevant to structural biology, computational biology, and machine learning for protein science. The abstract is accessible to these audiences.</li>
+<li>Technical soundness: Cannot be fully assessed from the abstract. The statistical and benchmark details are insufficient to judge technical rigor.</li>
+<li>Readability for nonspecialists: The abstract is dense but generally clear. Some terms (e.g., pLDDT, AFDB, ESM-2) are used without definition, which may limit accessibility for nonspecialists.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a plausible and potentially important finding, but the lack of methodological detail prevents verification of the central claims. A full manuscript with detailed methods and results would be required to assess whether the case is established.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "most contact errors (54%) in fact involve two high-confidence residues" is presented without a clear definition of "high-confidence" in this context, and the threshold used is not stated.</li>
+<li>The claim that "anchor-based correction is a direction worth pursuing" is speculative and not directly supported by the reported data.</li>
+<li>The claim that the refiner "cannot be distinguished from a copy-input baseline" is unverifiable without details on the refiner and the statistical test.</li>
+<li>The overall conclusion that "useful refinement will need error-specific, evolutionarily grounded signal" is a reasonable inference but is not directly tested in the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

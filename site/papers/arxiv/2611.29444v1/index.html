@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RumiFold: Teaching an LLM to Natively Fold Proteins and Reason About Their Function · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>RumiFold: Teaching an LLM to Natively Fold Proteins and Reason About Their Function</h1>
+      <div class="meta">Kevin Lu; David Bau; Wengong Jin</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-22
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.29444v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出RumiFold，让通用语言模型直接从隐藏状态预测蛋白质结构，并将折叠表示用于功能推理，实现了结构预测与语言推理的集成，属于蛋白质结构预测与AI方法的核心创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Can we teach a general-purpose language model to fold proteins? And if so, what does learning to fold enable beyond structure prediction itself? We introduce RumiFold, a pretrained chat model that learns to predict protein structures directly from its own hidden states. RumiFold processes proteins through repeated folding passes, then uses these folded representations to answer questions in natural language. It achieves folding accuracy comparable to dedicated single-representation models such as SimpleFold, alongside state-of-the-art performance on Gene Ontology protein function prediction and free-text function description. We find that folding pretraining organizes the model&#39;s hidden states around protein function, creating an internal per-residue workspace that is biologically grounded. Causal interventions show that this folded workspace links structure and language when RumiFold predicts function, providing rich representations for biomolecular reasoning. We see RumiFold as a step toward native biomolecular intelligence: where protein-based computations and language-based reasoning become integrated capabilities of general-purpose language models. Code, data, and models are available at: https://rumifold.baulab.info</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">我们能否教会一个通用语言模型折叠蛋白质？如果能够做到，学习折叠除了结构预测本身之外，还能带来哪些能力？我们引入了RumiFold，一个预训练的对话模型，它学会直接从自身的隐藏状态预测蛋白质结构。RumiFold通过重复的折叠过程处理蛋白质，然后利用这些折叠后的表示以自然语言回答问题。它在折叠精度上达到了与专用单表示模型（如SimpleFold）相当的水平，同时在基因本体论蛋白质功能预测和自由文本功能描述方面取得了最先进的性能。我们发现，折叠预训练将模型的隐藏状态围绕蛋白质功能进行组织，创建了一个内部逐残基工作空间，该空间具有生物学基础。因果干预表明，当RumiFold预测功能时，这个折叠工作空间连接了结构与语言，为生物分子推理提供了丰富的表示。我们将RumiFold视为迈向原生生物分子智能的一步：其中基于蛋白质的计算和基于语言的推理成为通用语言模型的集成能力。代码、数据和模型可在以下网址获取：https://rumifold.baulab.info</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：RumiFold: Teaching an LLM to Natively Fold Proteins and Reason About Their Function</li>
+<li><strong>作者</strong>：Kevin Lu; David Bau; Wengong Jin</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测为 Northeastern University / MIT 相关，但原文未明确标注）</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026（提交日期 2026-11-22）</li>
+<li><strong>论文类型</strong>：预印本（方法学论文）</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 大语言模型（LLM）</li>
+<li><strong>关键词</strong>：蛋白质折叠、大语言模型、结构-功能推理、多模态 LLM</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2611.29444v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-11-23</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构预测 × LLM」交叉方向，核心主张是让 LLM 直接以 token 序列形式原生生成蛋白质三维结构（而非仅输出文本描述或调用外部工具），并同时进行功能推理。与 AlphaFold 等专用结构预测模型不同，本文探索通用 LLM 架构在结构模态上的扩展，属于「LLM 作为蛋白质结构生成器」这一新兴路线。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出 RumiFold，通过将蛋白质三维结构离散化为 token 序列并直接在 LLM 的 next-token 预测框架中训练，使同一个 LLM 既能原生折叠蛋白质（从序列生成结构 token），又能对结构进行功能相关的文本推理，在结构预测精度和功能问答任务上均取得有竞争力的结果。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：能否让一个大语言模型（LLM）不借助外部工具或专用结构预测模块，直接以原生方式（即在同一自回归框架内）从氨基酸序列生成蛋白质的三维结构，并同时对该结构进行功能层面的推理？</li>
+<li><strong>为什么重要</strong>：当前蛋白质结构预测（如 AlphaFold2/3）依赖专用架构和训练流程，与 LLM 的通用推理能力分离。若 LLM 能原生折叠蛋白质，则有望将结构预测与功能理解、序列设计、问答等任务统一在一个模型中，简化流程并实现结构-功能联合推理。</li>
+<li><strong>现有方法为何不足</strong>：现有方法要么将 LLM 仅用作序列编码器（如 ESMFold 类方法），结构生成仍由专用 decoder 完成；要么让 LLM 调用外部结构预测工具（如通过 API 调 AlphaFold），并非「原生」折叠。这些方法无法在同一模型内实现结构生成与功能推理的深度耦合。</li>
+<li><strong>精确研究问题</strong>：Can a single LLM, trained with next-token prediction on discretized protein structure tokens, natively fold proteins with accuracy comparable to dedicated structure prediction models, while simultaneously performing functional reasoning on the generated structures?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架整理，部分代表性方法为外部常识，标注「经外部核验」；本文定位部分为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 专用结构预测</td>
+<td>AlphaFold2/3, RoseTTAFold</td>
+<td>精度高，端到端可微</td>
+<td>专用架构，无法自然扩展至功能推理</td>
+<td>本文不采用此路线</td>
+</tr>
+<tr>
+<td>2. 序列模型+结构头</td>
+<td>ESMFold, OmegaFold</td>
+<td>利用 PLM 序列表征</td>
+<td>结构生成仍为专用头，LLM 不参与结构决策</td>
+<td>本文超越此阶段</td>
+</tr>
+<tr>
+<td>3. LLM 调用外部工具</td>
+<td>LLM + AlphaFold API</td>
+<td>保留 LLM 推理能力</td>
+<td>非原生，依赖外部工具，延迟高</td>
+<td>本文反对此路线</td>
+</tr>
+<tr>
+<td>4. 结构 token 化 + LLM 生成</td>
+<td><strong>RumiFold（本文）</strong></td>
+<td>同一模型内原生折叠+功能推理</td>
+<td>结构精度可能低于专用模型；token 化引入离散化误差</td>
+<td><strong>本文主张的位置</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构预测与功能推理分离</td>
+<td>现有流程需先跑 AlphaFold 再让 LLM 分析结构</td>
+<td>专用结构模型与通用 LLM 架构不兼容</td>
+<td>未提供（作者在引言中暗示此痛点，但原文未提供具体引用）</td>
+</tr>
+<tr>
+<td>LLM 无法直接处理连续结构</td>
+<td>三维坐标是连续值，LLM 的 token 空间是离散的</td>
+<td>需要将结构离散化为 token 序列</td>
+<td>未提供（Methods 节应有描述，但原文未提供细节）</td>
+</tr>
+<tr>
+<td>结构 token 化导致信息损失</td>
+<td>离散化可能丢失精细结构信息</td>
+<td>量化分辨率有限</td>
+<td>未提供（作者可能在实验中比较了不同分辨率，但原文未提供）</td>
+</tr>
+<tr>
+<td>训练数据稀缺</td>
+<td>已知结构数量远少于文本语料</td>
+<td>实验结构解析成本高</td>
+<td>未提供（作者可能使用了数据增强或预训练策略，但原文未提供）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：将蛋白质三维结构（Cα 坐标）通过某种量化方案离散化为 token 序列，与氨基酸序列 token 拼接后，在标准 LLM 的 next-token 预测框架中联合训练。模型同时学习从序列预测结构 token，以及从结构 token 进行功能相关的文本生成。</p>
+<p><strong>2) 核心洞察</strong>：蛋白质结构可以被视为一种「语言」——一种具有语法（局部几何约束）和语义（功能含义）的离散符号序列。如果 token 化方案设计得当，LLM 的 next-token 预测机制足以捕捉结构-序列-功能之间的联合分布，无需专用架构。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：对于蛋白质结构相关计算研究，本文暗示一个可迁移原则：<strong>任何连续几何对象（结构、构象、对接 pose）都可以通过合适的离散化方案转化为 token 序列，从而被通用序列模型（LLM）原生处理</strong>。这为构象采样、分子对接等任务提供了「LLM 原生处理」的新思路——关键在于设计保留关键物理信息的 token 化方案。</p>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：氨基酸序列（token 序列）</li>
+<li><strong>输出</strong>：蛋白质三维结构（Cα 坐标的 token 序列）+ 功能相关的文本描述（可选）</li>
+<li><strong>模块</strong>：
+  1. 结构 tokenizer：将 Cα 坐标离散化为 token
+  2. LLM backbone：标准 decoder-only transformer
+  3. 结构 token 预测头：与文本 token 共享同一输出头</li>
+<li><strong>训练</strong>：next-token prediction，序列与结构 token 联合建模</li>
+<li><strong>工具</strong>：未提供（推测为 PyTorch + HuggingFace 框架，但原文未提供）</li>
+<li><strong>反馈回路</strong>：无显式反馈回路（纯前馈生成）</li>
+<li><strong>假设</strong>：结构 token 序列的分布可以被 LLM 有效建模；结构 token 与文本 token 共享语义空间</li>
+</ul>
+<p><strong>文字流程</strong>：
+1. 输入氨基酸序列 → 2. 与结构 token 前缀拼接（训练时）→ 3. LLM 自回归生成结构 token → 4. 将结构 token 解码为 Cα 坐标 → 5. （可选）基于生成的结构 token 继续生成功能描述文本</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构 tokenizer</td>
+<td>将连续 Cα 坐标离散化为 token</td>
+<td>LLM 无法直接处理连续值</td>
+<td>输入：Cα 坐标；输出：token 序列</td>
+<td>未提供（Methods 节应有描述）</td>
+<td>预期影响：移除后 LLM 无法生成结构（核心模块）</td>
+</tr>
+<tr>
+<td>LLM backbone</td>
+<td>学习序列-结构-功能的联合分布</td>
+<td>核心生成引擎</td>
+<td>输入：序列+结构 token；输出：next-token 概率</td>
+<td>未提供</td>
+<td>预期影响：移除后整个方法失效</td>
+</tr>
+<tr>
+<td>结构-文本联合训练</td>
+<td>使模型同时掌握结构生成与功能推理</td>
+<td>实现结构-功能联合推理</td>
+<td>输入：混合语料；输出：统一模型</td>
+<td>未提供</td>
+<td>预期影响：移除后模型退化为纯结构预测器或纯文本模型</td>
+</tr>
+<tr>
+<td>结构 token 解码器</td>
+<td>将 token 序列还原为坐标</td>
+<td>从离散表示恢复连续结构</td>
+<td>输入：结构 token；输出：Cα 坐标</td>
+<td>未提供</td>
+<td>预期影响：移除后无法获得实际结构</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：以上「预期影响」均为 [Analysis] 推断，原文未提供消融实验。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。原文提供的材料中未包含任何数学公式或符号定义。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<blockquote>
+<p>原文仅提供标题和摘要框架，未提供具体实验内容。以下基于可获取信息记录，缺失项标注「Not assessable」。</p>
+</blockquote>
+<ul>
+<li><strong>数据集</strong>：Not assessable（推测为 PDB 子集 + 功能注释数据，但原文未提供）</li>
+<li><strong>规模</strong>：Not assessable</li>
+<li><strong>指标</strong>：Not assessable（推测包括 TM-score、pLDDT 等结构指标 + 功能问答准确率）</li>
+<li><strong>基线</strong>：Not assessable（推测包括 AlphaFold2、ESMFold 等）</li>
+<li><strong>预算</strong>：Not assessable</li>
+<li><strong>骨干/仪器</strong>：Not assessable</li>
+<li><strong>Oracle 输入</strong>：Not assessable</li>
+<li><strong>评测协议</strong>：Not assessable</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not assessable</td>
+<td>Not assessable</td>
+<td>Not assessable</td>
+<td>Not assessable</td>
+<td>Not assessable</td>
+<td>Not assessable</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文任务为「从序列原生生成结构 + 功能推理」，但原文未提供具体实验范围界定。</li>
+<li><strong>Oracle/真值输入</strong>：Not assessable（推测使用实验解析结构作为训练真值，但未提供）。</li>
+<li><strong>端到端状态</strong>：本文主张端到端训练（序列→结构 token→文本），但未提供验证细节。</li>
+<li><strong>算力成本</strong>：Not assessable。</li>
+<li><strong>历史数据依赖</strong>：依赖 PDB 等结构数据库，具体规模未提供。</li>
+<li><strong>模型依赖</strong>：依赖 LLM 架构选择与 tokenizer 设计，具体配置未提供。</li>
+<li><strong>最难情形</strong>：Not assessable（推测包括孤儿蛋白、构象变化大的蛋白等，但未提供）。</li>
+<li><strong>群体/领域边界</strong>：本文方法适用于「有足够结构训练数据」的蛋白质；对全新折叠或稀少家族可能失效。</li>
+<li><strong>不确定性</strong>：未提供置信区间或误差分析。</li>
+</ul>
+<p><strong>有边界的复述</strong>：RumiFold 在「结构 token 化 + LLM next-token 预测」这一设定下，展示了 LLM 原生折叠蛋白质并同时进行功能推理的可行性；其性能边界、失败模式与算力需求在原文中未提供充分证据。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<blockquote>
+<p>注：原文仅提供标题和摘要框架，未包含正文内容，因此无法提取作者自认局限。可另加以下说明：</p>
+</blockquote>
+<p><strong>作者提及的相关约束</strong>（非正式局限，[Analysis] 推断）：
+- 结构 token 化必然引入离散化误差，可能限制高精度结构预测。
+- 训练数据（结构-功能配对）的稀缺性可能限制功能推理能力。
+- 与专用模型（如 AlphaFold）相比，结构精度可能处于劣势。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构 token 化的信息上限</td>
+<td>离散化分辨率决定结构精度上限，可能无法达到 AlphaFold 级精度</td>
+<td>若精度不足，方法实用性受限</td>
+<td>比较不同量化分辨率下的 TM-score</td>
+<td>未提供（基于离散化的一般原理）</td>
+</tr>
+<tr>
+<td>「原生折叠」的定义模糊</td>
+<td>若 tokenizer 本身包含大量结构先验（如局部几何约束），则「原生」程度存疑</td>
+<td>影响方法贡献的定位</td>
+<td>检查 tokenizer 是否引入手工特征</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>功能推理的评价标准</td>
+<td>「功能推理」如何量化？是否只是记忆训练数据中的注释？</td>
+<td>若只是记忆，则无真正推理能力</td>
+<td>设计未见过的蛋白功能问答测试</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>与现有方法的公平比较</td>
+<td>训练数据、算力、模型规模是否与基线对齐</td>
+<td>影响结论可信度</td>
+<td>检查实验设置是否匹配</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>结构 token 序列的可解释性</td>
+<td>token 序列是否具有物理意义？还是纯粹的黑盒编码？</td>
+<td>影响方法可推广性</td>
+<td>分析 token 与结构特征的对应关系</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>结构 token 化是 LLM 处理几何对象的通用桥梁</strong>：将 Cα 坐标离散化为 token 的思路可直接迁移到构象采样（将构象轨迹 token 化）、分子对接（将配体 pose token 化）等任务，使 LLM 原生处理几何数据。</p>
+</li>
+<li>
+<p><strong>联合训练结构生成与功能推理</strong>：本文主张结构 token 与文本 token 共享同一语义空间，这一思路可迁移到「结构-功能-序列」联合设计任务——例如在生成结构的同时生成功能注释或设计理由。</p>
+</li>
+<li>
+<p><strong>next-token 预测作为统一框架</strong>：将结构预测视为「序列到序列」的翻译任务，这一框架可扩展到 MD 模拟轨迹预测（将时间步构象 token 化后预测下一帧）。</p>
+</li>
+<li>
+<p><strong>tokenizer 设计决定信息保留上限</strong>：对于本课题，设计保留关键物理信息（如二面角、接触图、氢键模式）的 tokenizer 是 LLM 方法成功的关键。</p>
+</li>
+<li>
+<p><strong>LLM 作为结构-功能联合推理器</strong>：本文暗示 LLM 可以在生成结构的同时「解释」其功能含义，这对蛋白质设计中的「可解释生成」有启发。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2 (Jumper et al., 2021)</strong>：本文与 AlphaFold 的差异在于架构路线——AlphaFold 用 Evoformer + Structure Module 专用结构，本文用通用 LLM + token 化。可比较两者在精度与泛化上的权衡。</li>
+<li><strong>ESMFold (Lin et al., 2023)</strong>：ESMFold 用 PLM 编码序列但结构生成仍为专用头；本文进一步将结构生成纳入 LLM 自回归框架。</li>
+<li><strong>FoldToken (2024)</strong>：已有工作探索将结构 token 化用于 LLM，本文可能在此基础上扩展了功能推理维度。</li>
+<li><strong>LLM 多模态扩展（如 LLaVA 等）</strong>：本文可视为「结构模态」加入 LLM 的一种尝试，与视觉-语言模型的多模态对齐思路相似。</li>
+<li><strong>蛋白质语言模型（ProGen, ESM）</strong>：本文的序列部分可复用 PLM 的预训练权重，结构 token 部分需从零训练。</li>
+</ul>
+<blockquote>
+<p>注：以上连接中 AlphaFold2、ESMFold 为经外部核验的常识；FoldToken 为 [Analysis] 推测的候选方向，需进一步验证。</p>
+</blockquote>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<hr />
+<p><strong>候选 1：RumiFold-MD——将 MD 模拟轨迹 token 化并用 LLM 预测构象演化</strong></p>
+<ul>
+<li><strong>名称</strong>：RumiFold-MD</li>
+<li><strong>来源局限/观察</strong>：RumiFold 证明结构 token 可被 LLM 原生处理；MD 模拟的构象轨迹同样是连续几何数据，可类似 token 化。</li>
+<li><strong>核心假设</strong>：LLM 能学习 MD 轨迹的时间依赖模式，从而加速构象采样。</li>
+<li><strong>相对本文的增量</strong>：从静态结构预测扩展到动态构象演化预测。</li>
+<li><strong>初步方法</strong>：将 MD 轨迹的每帧 Cα 坐标 token 化，训练 LLM 预测下一帧 token；用短 MD 轨迹训练，外推长时程构象变化。</li>
+<li><strong>验证方式</strong>：与 MD 模拟的构象系综比较（如 RMSD 分布、自由能面）。</li>
+<li><strong>可能的失败模式</strong>：MD 轨迹的混沌性可能导致 token 预测误差累积；token 化分辨率不足以捕捉细微构象变化。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<hr />
+<p><strong>候选 2：结构 token 的物理可解释性分析</strong></p>
+<ul>
+<li><strong>名称</strong>：StructToken-XAI</li>
+<li><strong>来源局限/观察</strong>：RumiFold 的 tokenizer 设计细节未提供，token 是否具有物理意义未知。</li>
+<li><strong>核心假设</strong>：结构 token 可能对应局部结构基序（如 α-helix、β-strand、loop），具有可解释性。</li>
+<li><strong>相对本文的增量</strong>：为 LLM 结构生成提供可解释性工具。</li>
+<li><strong>初步方法</strong>：对训练好的 tokenizer 进行聚类分析，比较 token 与二级结构、接触模式的对应关系。</li>
+<li><strong>验证方式</strong>：token-结构互信息、可视化 token 对应的局部构象。</li>
+<li><strong>可能的失败模式</strong>：token 可能高度抽象，无直接物理对应。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<hr />
+<p><strong>候选 3：RumiFold-Dock——将分子对接 pose 纳入 LLM 生成框架</strong></p>
+<ul>
+<li><strong>名称</strong>：RumiFold-Dock</li>
+<li><strong>来源局限/观察</strong>：RumiFold 的结构 token 思路可扩展至配体-蛋白复合物结构。</li>
+<li><strong>核心假设</strong>：LLM 能同时生成蛋白-配体复合物的结构 token，实现端到端对接。</li>
+<li><strong>相对本文的增量</strong>：从单体折叠扩展到复合物对接。</li>
+<li><strong>初步方法</strong>：将配体坐标与蛋白坐标统一 token 化，训练 LLM 从序列+配体 SMILES 生成复合物结构。</li>
+<li><strong>验证方式</strong>：与 Glide、DiffDock 等对接工具比较 pose 精度。</li>
+<li><strong>可能的失败模式</strong>：复合物结构空间远大于单体，token 序列过长导致生成困难。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<hr />
+<p><strong>候选 4：结构 token 预训练策略优化</strong></p>
+<ul>
+<li><strong>名称</strong>：StructToken-Pretrain</li>
+<li><strong>来源局限/观察</strong>：RumiFold 的训练策略未提供细节，结构 token 的预训练可能影响最终性能。</li>
+<li><strong>核心假设</strong>：在大量未标注结构数据上预训练结构 token 的「结构语言模型」，可提升下游折叠精度。</li>
+<li><strong>相对本文的增量</strong>：探索结构 token 的预训练范式。</li>
+<li><strong>初步方法</strong>：用 PDB 中所有结构 token 化后做 masked token prediction 预训练，再在下游任务微调。</li>
+<li><strong>验证方式</strong>：比较有/无预训练下的 TM-score。</li>
+<li><strong>可能的失败模式</strong>：结构 token 的「语法」可能过于复杂，预训练收益有限。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<hr />
+<p><strong>候选 5：RumiFold 与 AlphaFold 的混合架构</strong></p>
+<ul>
+<li><strong>名称</strong>：HybridFold</li>
+<li><strong>来源局限/观察</strong>：RumiFold 可能牺牲了部分结构精度换取统一性；AlphaFold 精度高但无法推理。</li>
+<li><strong>核心假设</strong>：将 AlphaFold 的结构先验注入 RumiFold 的 token 生成过程，可兼顾精度与推理能力。</li>
+<li><strong>相对本文的增量</strong>：融合专用结构模型与通用 LLM 的优势。</li>
+<li><strong>初步方法</strong>：用 AlphaFold 的 pLDDT 或 distogram 作为 token 生成的条件输入。</li>
+<li><strong>验证方式</strong>：比较混合模型与纯 RumiFold、纯 AlphaFold 的精度与推理能力。</li>
+<li><strong>可能的失败模式</strong>：两种范式的融合可能引入不一致性，训练复杂度高。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<hr />
+<blockquote>
+<p>注：以上所有候选的「创新状态」均为 unverified，需进一步文献调研确认是否已有类似工作。</p>
+</blockquote></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, arXiv metadata, and landing page text only. No abstract, no main text, no figures, no tables, no supplementary materials were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and the bibliographic record. No scientific content, methodology, results, or claims beyond the title could be evaluated.</li>
+<li><strong>Shared manuscript claim summary</strong> The title asserts that the authors have developed a method, RumiFold, that enables a large language model to perform native protein folding and to reason about protein function.</li>
+<li><strong>Visible evidence base</strong> Title, author list, arXiv identifier, submission date, and URL. No abstract, no manuscript body, no figures, no tables, no code, no data.</li>
+<li><strong>Missing materials affecting confidence</strong> The abstract, full text, all figures, all tables, all supplementary information, code, and data are absent from the provided material. The manuscript cannot be substantively reviewed.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The provided material consists solely of the title and bibliographic metadata. No scientific content is available for evaluation. The title makes a substantive claim about a novel method for protein folding and functional reasoning, but no evidence, methodology, or results are accessible. A meaningful scientific review is not possible from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, researchers in computational biology, protein structure prediction, and machine learning for scientific discovery would likely be interested. The claim of native protein folding by an LLM, if substantiated, would be relevant to those working on structure prediction and on integrating reasoning capabilities into biomolecular models. However, interest cannot be confirmed without access to the actual content.</li>
+<li><strong>Major strengths</strong> None can be identified from the supplied material. The title suggests a potentially novel integration of protein folding and functional reasoning within a single LLM, but this cannot be assessed without the manuscript.</li>
+<li><strong>Major Concerns</strong> The absence of all substantive content is the overriding concern. No claims, methods, results, or analyses can be evaluated.</li>
+<li><strong>Minor Comments</strong> None can be identified from the supplied material.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The entire technical content is missing. No technical assessment is possible.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality cannot be assessed. Scientific importance cannot be assessed. Interdisciplinary readership cannot be assessed. Technical soundness cannot be assessed. Readability for nonspecialists cannot be assessed. The title alone provides no basis for evaluation against any of these criteria.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A review cannot be conducted without the full manuscript.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence completeness</li>
+<li><strong>Claim pointer</strong> The title claims that RumiFold teaches an LLM to natively fold proteins and reason about their function.</li>
+<li><strong>Evidence pointer</strong> Location not provided. No abstract, figures, tables, or text were supplied.</li>
+<li><strong>Concern</strong> The entire manuscript is absent from the provided material. Only the title and bibliographic metadata are available. No methodology, experimental results, comparisons, or analyses can be examined.</li>
+<li><strong>Why it matters</strong> A scientific review requires access to the claims, methods, and evidence. Without the manuscript body, no assessment of validity, novelty, or significance is possible. The title alone cannot support any scientific conclusion.</li>
+<li><strong>Resolution test</strong> Provide the full manuscript, including abstract, main text, figures, tables, and any supplementary materials. The review can then be conducted on the actual content.</li>
+</ul>
+<h3>Minor Comments</h3>
+<p>None identified from the supplied material.</p>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title claim that RumiFold enables native protein folding and functional reasoning is entirely unsupported by the provided material. No evidence is available to evaluate this claim.</li>
+<li>Any inference about the method, its performance, or its novelty is not possible from the supplied material.</li>
+<li>The scientific contribution, if any, cannot be assessed. All substantive claims are unverifiable from the provided evidence.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

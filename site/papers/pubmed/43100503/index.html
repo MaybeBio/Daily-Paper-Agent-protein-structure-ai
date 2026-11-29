@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S-PLM-TM enables fast and accurate sequence-based search for remote homologs. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>S-PLM-TM enables fast and accurate sequence-based search for remote homologs.</h1>
+      <div class="meta">Wang, Duolin; Zhang, Yichuan; Zeng, Shuai; Jiang, Yuexu; Shao, Qing; Xu, Dong</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv : the preprint server for biology</span>
+        · 2026-11-27
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43100503/">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于结构感知蛋白语言模型和跨模态流匹配的序列远程同源搜索工具S-PLM-TM，将结构信息融入序列表征并直接生成结构比对，属于蛋白质结构相关计算建模方法，对结构预测和同源检测有重要参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein structures and functions can remain conserved after extensive sequence divergence, but detecting these distant relationships across large databases remains challenging. Here we present S-PLM-TM, a sequence-only remote homology search tool based on a structure-aware protein language model. Cross-modal flow matching and contrastive learning incorporate structural information into sequence representations. A lightweight calibration head enables structural-similarity search with the frozen encoder, while a residue-level alignment head generates structural alignments directly from sequence. S-PLM-TM outperforms the tested sequence-based methods in remote homology detection, rivals structure-based methods in structural classification and retrieves the most functionally consistent neighbors. It also retrieves distantly related enzymes with shared catalytic functions at a level comparable to the best-performing structure-based methods. In large-scale database search, S-PLM-TM achieves the highest average precision among both sequence-based and alignment-free methods, with speed approaching the fastest sequence-alignment tools. Together, these results establish S-PLM-TM as a practical tool that combines sensitive and biologically informative remote homology search with the speed required for database-scale retrieval.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质结构和功能在序列发生广泛分歧后仍可保持保守性，但在大型数据库中检测这些远缘关系仍具挑战性。在此，我们提出S-PLM-TM，一种基于结构感知蛋白质语言模型的仅序列远程同源搜索工具。跨模态流匹配和对比学习将结构信息整合到序列表示中。轻量级校准头使冻结编码器能够进行结构相似性搜索，而残基级比对头直接从序列生成结构比对。S-PLM-TM在远程同源检测中优于所测试的基于序列的方法，在结构分类中可与基于结构的方法相媲美，并检索到功能最一致的邻居。它还能以与最佳基于结构方法相当的水平检索具有共享催化功能的远缘酶。在大规模数据库搜索中，S-PLM-TM在基于序列和无比对方法中实现了最高平均精度，速度接近最快的序列比对工具。综合这些结果，S-PLM-TM确立为一种实用工具，将敏感且具有生物学信息的远程同源搜索与数据库规模检索所需的速度相结合。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：S-PLM-TM enables fast and accurate sequence-based search for remote homologs</li>
+<li><strong>作者</strong>：Wang, Duolin; Zhang, Yichuan; Zeng, Shuai; Jiang, Yuexu; Shao, Qing; Xu, Dong</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学/工具类）</li>
+<li><strong>领域</strong>：蛋白质结构预测、远程同源检测、蛋白质语言模型、结构比对</li>
+<li><strong>关键词</strong>：remote homology search, protein language model, structure-aware embeddings, flow matching, contrastive learning, structural alignment</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.16.767046</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-01</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI/深度学习」交叉方向，聚焦于利用结构感知的蛋白质语言模型（PLM）进行序列级远程同源检测与结构比对，无需显式结构预测或数据库结构搜索，填补了序列方法灵敏度不足与结构方法速度慢之间的空白。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>S-PLM-TM 通过跨模态 flow matching 和对比学习将结构信息注入序列表示，并借助轻量校准头与残基级比对头，实现仅基于序列的快速远程同源检测与结构比对，在灵敏度上超越现有序列方法，在速度上接近最快序列比对工具。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在不依赖显式结构预测或结构数据库搜索的前提下，实现大规模数据库中的远程同源检测，同时保持高灵敏度和生物学信息量（如功能一致性）？</li>
+<li><strong>为什么重要</strong>：蛋白质序列在进化中可大幅分化而结构/功能保守，远程同源检测是功能注释、进化分析和蛋白质设计的基石；现有序列方法灵敏度不足，结构方法虽准但计算成本高，难以用于数据库级检索。</li>
+<li><strong>现有方法不足</strong>：序列比对方法（如 BLAST、HHsearch）在远程同源上灵敏度有限；结构比对方法（如 TM-align、Foldseek）需结构预测或结构数据库，速度慢或依赖预测质量；alignment-free 方法（如 k-mer 嵌入）速度快但生物学信息量低。</li>
+<li><strong>精确研究问题</strong>：Can a structure-aware protein language model, trained with cross-modal flow matching and contrastive learning, enable sequence-only remote homology search that rivals structure-based methods in sensitivity and functional consistency while approaching the speed of sequence-alignment tools?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（注：此脉络基于本文框架，未经外部核验）
+- <strong>阶段 1：序列比对方法</strong>（BLAST、PSI-BLAST、HHsearch）——利用序列保守性，速度快但远程同源灵敏度低。
+- <strong>阶段 2：结构比对方法</strong>（TM-align、DALI、Foldseek）——利用结构保守性，灵敏度高但需结构信息，计算成本高。
+- <strong>阶段 3：蛋白质语言模型（PLM）</strong>（ESM、ProtTrans）——学习序列表示，速度快但缺乏结构感知，远程同源检测能力有限。
+- <strong>阶段 4：结构感知 PLM</strong>（如 ESM-IF、GearNet）——结合结构信息训练，但通常需结构输入或结构预测，未实现纯序列端到端。
+- <strong>本文位置</strong>：S-PLM-TM 首次将结构信息通过 flow matching 和对比学习注入序列表示，实现纯序列输入的远程同源检测与结构比对，兼顾灵敏度与速度。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>远程同源检测灵敏度不足</td>
+<td>序列方法在远缘蛋白上漏检率高</td>
+<td>序列保守性在远缘中消失，仅靠序列特征无法捕捉结构保守性</td>
+<td>Abstract：序列方法在远程同源检测中表现不佳</td>
+</tr>
+<tr>
+<td>结构方法计算成本高</td>
+<td>结构比对或结构预测需大量算力，难以用于大规模数据库</td>
+<td>结构预测（如 AlphaFold）和结构比对（如 TM-align）计算开销大</td>
+<td>Abstract：结构方法速度慢，不适合数据库级检索</td>
+</tr>
+<tr>
+<td>序列表示缺乏结构感知</td>
+<td>现有 PLM 仅基于序列训练，无法编码结构信息</td>
+<td>序列与结构之间存在 gap，需跨模态学习</td>
+<td>Abstract：flow matching 和对比学习将结构信息注入序列表示</td>
+</tr>
+<tr>
+<td>功能一致性检索不足</td>
+<td>序列方法检索到的邻居功能相关性低</td>
+<td>序列相似性不等于功能相似性，需结构/功能感知</td>
+<td>Abstract：S-PLM-TM 检索到最功能一致的邻居</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：S-PLM-TM 是一个基于结构感知 PLM 的序列-only 工具，包含两个关键组件：轻量校准头（用于结构相似性搜索）和残基级比对头（用于生成结构比对）。</li>
+<li><strong>核心洞察</strong>：通过跨模态 flow matching 和对比学习，将结构信息（如 Cα 坐标或结构嵌入）作为监督信号注入序列表示，使序列编码器在推理时无需结构输入即可隐式编码结构信息。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：结构信息可以通过生成式（flow matching）和判别式（对比学习）双重目标蒸馏到序列表示中，这种「结构感知序列嵌入」范式可迁移到其他蛋白质任务（如功能预测、设计），且轻量校准头设计表明冻结编码器可复用，降低推理成本。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质序列（仅序列，无结构信息）</li>
+<li><strong>输出</strong>：远程同源检测结果（相似性分数/排名）和结构比对（残基级对齐）</li>
+<li><strong>模块</strong>：
+  1. 结构感知 PLM 编码器（冻结）
+  2. 跨模态 flow matching 模块（训练时将结构信息注入序列表示）
+  3. 对比学习模块（拉近序列-结构嵌入）
+  4. 轻量校准头（用于结构相似性搜索）
+  5. 残基级比对头（生成结构比对）</li>
+<li><strong>训练</strong>：使用结构数据（如 PDB）作为监督，通过 flow matching 和对比学习联合训练；推理时仅用序列输入。</li>
+<li><strong>工具</strong>：未提供具体框架（如 PyTorch 等）</li>
+<li><strong>反馈回路</strong>：flow matching 生成结构嵌入，对比学习对齐序列-结构空间，校准头优化相似性度量。</li>
+<li><strong>假设</strong>：结构信息可被有效蒸馏到序列表示中，且冻结编码器足以支持下游任务。</li>
+<li><strong>流程</strong>：序列 → PLM 编码器 → 序列嵌入 → 校准头（相似性搜索）或比对头（结构比对）→ 输出结果。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构感知 PLM 编码器</td>
+<td>生成序列嵌入</td>
+<td>提供基础序列表示</td>
+<td>输入：序列；输出：嵌入</td>
+<td>Abstract：基于结构感知 PLM</td>
+<td>预期：嵌入缺乏结构信息，灵敏度下降</td>
+</tr>
+<tr>
+<td>跨模态 flow matching</td>
+<td>将结构信息注入序列表示</td>
+<td>使序列嵌入隐式编码结构</td>
+<td>输入：序列嵌入+结构嵌入；输出：融合嵌入</td>
+<td>Abstract：flow matching 整合结构信息</td>
+<td>预期：远程同源检测灵敏度显著下降</td>
+</tr>
+<tr>
+<td>对比学习模块</td>
+<td>对齐序列-结构嵌入空间</td>
+<td>增强序列表示的结构一致性</td>
+<td>输入：序列/结构对；输出：对齐嵌入</td>
+<td>Abstract：对比学习增强结构感知</td>
+<td>预期：功能一致性检索能力下降</td>
+</tr>
+<tr>
+<td>轻量校准头</td>
+<td>结构相似性搜索</td>
+<td>实现快速检索</td>
+<td>输入：序列嵌入；输出：相似性分数</td>
+<td>Abstract：校准头支持结构相似性搜索</td>
+<td>预期：检索精度下降，但速度可能提升</td>
+</tr>
+<tr>
+<td>残基级比对头</td>
+<td>生成结构比对</td>
+<td>提供生物学信息</td>
+<td>输入：序列嵌入；输出：残基对齐</td>
+<td>Abstract：比对头生成结构比对</td>
+<td>预期：无法输出比对结果，信息量降低</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（本文为预印本，未提供具体公式；摘要中未包含数学表达式）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供具体数据集（如 PDB、SCOP、CATH 等）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：平均精度（average precision）、远程同源检测灵敏度、功能一致性</li>
+<li><strong>基线</strong>：序列方法（如 BLAST、HHsearch）、结构方法（如 TM-align、Foldseek）、alignment-free 方法</li>
+<li><strong>评测协议</strong>：未提供</li>
+<li><strong>表格</strong>：
+| 实验 | 检验的 claim | 对比与条件 | 结果 | 支持的结论 | 不支持更强的结论 | 来源 |
+|------|--------------|------------|------|------------|------------------|------|
+| 远程同源检测 | S-PLM-TM 优于序列方法 | 与序列方法对比 | 表现最佳 | 序列方法灵敏度不足，S-PLM-TM 更优 | 未提供具体数值，无法量化优势 | Abstract |
+| 结构分类 | S-PLM-TM 与结构方法相当 | 与结构方法对比 | 表现相当 | 结构信息有效蒸馏到序列表示 | 未提供具体指标，无法确认等价性 | Abstract |
+| 功能一致性检索 | S-PLM-TM 检索到功能最一致的邻居 | 与序列/结构方法对比 | 最佳 | 功能信息保留在嵌入中 | 未提供功能注释来源，无法验证 | Abstract |
+| 酶功能检索 | S-PLM-TM 与结构方法相当 | 与结构方法对比 | 相当 | 可检索共享催化功能的远缘酶 | 未提供酶数据集细节 | Abstract |
+| 大规模数据库搜索 | S-PLM-TM 速度接近最快序列工具 | 与序列/alignment-free 方法对比 | 最高平均精度，速度快 | 兼顾速度与精度 | 未提供具体速度数据 | Abstract |</li>
+</ul>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：远程同源检测、结构分类、功能一致性检索、酶功能检索、大规模数据库搜索。</li>
+<li><strong>oracle/真值输入</strong>：训练时使用结构数据（如 PDB），推理时仅用序列。</li>
+<li><strong>端到端状态</strong>：推理端到端（序列→结果），但训练依赖结构数据。</li>
+<li><strong>算力成本</strong>：未提供具体训练/推理成本。</li>
+<li><strong>历史数据依赖</strong>：依赖 PDB 等结构数据库进行训练。</li>
+<li><strong>模型依赖</strong>：依赖结构感知 PLM 的预训练质量。</li>
+<li><strong>最难情形</strong>：未提供（如极端远缘、低复杂度序列等）。</li>
+<li><strong>不确定性</strong>：未提供置信区间或统计显著性检验。</li>
+<li><strong>有边界复述</strong>：S-PLM-TM 在测试的序列方法中表现最佳，在结构分类和酶功能检索上与结构方法相当，但具体数值、数据集和统计细节未在摘要中提供，需全文验证。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。
+- <strong>作者提及的相关约束</strong>（非正式局限）：摘要未提及，但可推断训练依赖结构数据，可能限制于已知结构域；具体性能受限于测试数据集。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供具体数值</td>
+<td>性能优势可能被夸大或依赖特定数据集</td>
+<td>无法独立评估方法有效性</td>
+<td>需全文查看具体指标和数据集</td>
+<td>Abstract 仅定性描述</td>
+</tr>
+<tr>
+<td>结构信息蒸馏的泛化性</td>
+<td>可能仅对已知结构域有效，未知折叠泛化差</td>
+<td>影响实际应用范围</td>
+<td>测试新折叠或孤儿蛋白</td>
+<td>训练依赖 PDB</td>
+</tr>
+<tr>
+<td>与结构方法「相当」的模糊性</td>
+<td>可能仅在特定阈值或数据集上相当</td>
+<td>影响方法选择</td>
+<td>需查看具体对比条件和统计检验</td>
+<td>Abstract 未提供细节</td>
+</tr>
+<tr>
+<td>功能一致性检索的验证</td>
+<td>功能注释可能来自同源转移，存在循环论证</td>
+<td>影响生物学信息量 claim</td>
+<td>使用实验验证的功能数据</td>
+<td>Abstract 未提供注释来源</td>
+</tr>
+<tr>
+<td>速度 claim 的量化</td>
+<td>「接近最快」可能掩盖实际差距</td>
+<td>影响大规模应用可行性</td>
+<td>需查看基准测试细节</td>
+<td>Abstract 未提供速度数据</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>跨模态 flow matching 蒸馏结构信息</strong>：将结构嵌入作为生成目标，通过 flow matching 将结构信息注入序列表示，可迁移到蛋白质设计（如序列→结构生成）或功能预测任务。
+2. <strong>对比学习对齐序列-结构空间</strong>：拉近序列和结构嵌入，使序列编码器隐式编码结构，适用于任何需结构感知的序列任务。
+3. <strong>轻量校准头复用冻结编码器</strong>：在冻结 PLM 上添加轻量头实现下游任务，降低推理成本，可迁移到大规模筛选或数据库检索。
+4. <strong>残基级比对头直接生成结构比对</strong>：从序列嵌入直接输出比对，避免显式结构预测，可迁移到结构比对或 motif 搜索。
+5. <strong>序列-only 推理范式</strong>：训练时用结构监督，推理时仅需序列，适用于高通量场景（如宏基因组注释）。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：ESM-2（序列 PLM）、ESM-IF（结构感知 PLM）、GearNet（结构-序列联合学习）、Foldseek（结构比对工具）、TM-align（结构比对）。</li>
+<li><strong>组合方向</strong>：S-PLM-TM 的 flow matching 思想可与 AlphaFold 的结构预测结合，用于生成结构感知的序列嵌入；对比学习框架可借鉴 CLIP 的跨模态对齐。</li>
+<li><strong>冲突点</strong>：与纯序列方法（BLAST）相比，S-PLM-TM 声称更灵敏；与结构方法（Foldseek）相比，声称速度更快，但需验证是否牺牲精度。</li>
+<li><strong>可迁移领域</strong>：蛋白质设计（序列→结构）、功能注释、进化分析、药物靶点发现。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：
+1. <strong>名称</strong>：结构感知序列嵌入用于蛋白质设计
+   - <strong>来源局限/观察</strong>：S-PLM-TM 证明结构信息可蒸馏到序列表示，但未用于生成任务。
+   - <strong>核心假设</strong>：结构感知序列嵌入可提高设计序列的折叠成功率。
+   - <strong>相对本文的增量</strong>：从检测扩展到生成。
+   - <strong>初步方法</strong>：用 flow matching 训练序列→结构生成器，结合 PLM 嵌入。
+   - <strong>验证方式</strong>：设计序列的体外折叠实验或 AlphaFold 预测。
+   - <strong>创新状态</strong>：unverified</p>
+<ol start="2">
+<li>
+<p><strong>名称</strong>：远程同源检测与功能注释联合优化
+   - <strong>来源局限/观察</strong>：S-PLM-TM 检索功能一致邻居，但未显式优化功能预测。
+   - <strong>核心假设</strong>：联合训练可同时提升同源检测和功能注释精度。
+   - <strong>相对本文的增量</strong>：多任务学习。
+   - <strong>初步方法</strong>：在 S-PLM-TM 基础上添加功能预测头，多任务训练。
+   - <strong>验证方式</strong>：在酶功能数据库（如 EC 编号）上评估。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：无结构数据的远程同源检测
+   - <strong>来源局限/观察</strong>：S-PLM-TM 训练依赖结构数据，限制于已知结构域。
+   - <strong>核心假设</strong>：可用预测结构（如 AlphaFold）替代实验结构进行训练。
+   - <strong>相对本文的增量</strong>：扩展训练数据来源。
+   - <strong>初步方法</strong>：用 AlphaFold 预测结构作为监督，训练 S-PLM-TM。
+   - <strong>验证方式</strong>：在孤儿蛋白或新折叠上测试。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：S-PLM-TM 嵌入用于 MD 模拟初始构象选择
+   - <strong>来源局限/观察</strong>：S-PLM-TM 嵌入编码结构信息，可用于构象空间导航。
+   - <strong>核心假设</strong>：结构感知嵌入可指导 MD 模拟的初始构象采样。
+   - <strong>相对本文的增量</strong>：从静态检测到动态模拟。
+   - <strong>初步方法</strong>：用 S-PLM-TM 嵌入聚类构象，选择代表性初始结构。
+   - <strong>验证方式</strong>：MD 模拟的构象采样效率。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：跨模态对齐用于分子对接 pose 筛选
+   - <strong>来源局限/观察</strong>：对比学习对齐序列-结构空间，可扩展到配体-蛋白空间。
+   - <strong>核心假设</strong>：跨模态对齐可提高对接 pose 排序精度。
+   - <strong>相对本文的增量</strong>：从蛋白-蛋白到蛋白-配体。
+   - <strong>初步方法</strong>：用对比学习对齐蛋白序列和配体结构嵌入。
+   - <strong>验证方式</strong>：在对接基准（如 DUD-E）上评估。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present S-PLM-TM, a sequence-only remote homology search tool built on a structure-aware protein language model. They claim that cross-modal flow matching and contrastive learning incorporate structural information into sequence representations, that a lightweight calibration head enables structural-similarity search with a frozen encoder, and that a residue-level alignment head generates structural alignments directly from sequence. They further claim that S-PLM-TM outperforms tested sequence-based methods in remote homology detection, rivals structure-based methods in structural classification, retrieves the most functionally consistent neighbors, achieves comparable performance to the best structure-based methods in retrieving distantly related enzymes with shared catalytic functions, and attains the highest average precision among sequence-based and alignment-free methods in large-scale database search with speed approaching the fastest sequence-alignment tools.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, benchmark datasets, comparison methods, or statistical analyses are visible</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, benchmark definitions, dataset descriptions, baseline method specifications, and any supplementary information</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents an ambitious and potentially valuable tool for remote homology search, combining structural awareness with sequence-only input and database-scale speed. The conceptual design, particularly the use of cross-modal flow matching and a frozen encoder with lightweight heads, is innovative and could address a real gap in the field. However, the abstract provides no quantitative evidence to support any of the performance claims. Without access to benchmark details, comparison baselines, or statistical measures, the central assertions cannot be evaluated. The claims of outperforming sequence-based methods, rivaling structure-based methods, and achieving high precision at scale are all plausible but entirely unverified from the supplied material. The work is likely to interest computational biologists and protein science researchers, but the current evidence base is insufficient to establish the case.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists developing and applying protein sequence analysis tools, structural bioinformaticians interested in integrating structural information into sequence-based methods, and experimental biologists who need fast and sensitive remote homology detection for functional annotation of uncharacterized proteins. The promise of structure-level sensitivity at sequence-level speed would be broadly attractive to anyone performing large-scale protein database searches.</li>
+<li><strong>Major strengths</strong> The conceptual approach is well motivated and addresses a recognized limitation in remote homology detection. The design of separating a frozen encoder from lightweight task-specific heads is computationally sensible and likely to facilitate scalability. The stated goal of combining sensitivity, functional interpretability, and speed is a compelling combination that would represent a practical advance if realized.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract claims that S-PLM-TM outperforms tested sequence-based methods in remote homology detection, rivals structure-based methods in structural classification, and retrieves the most functionally consistent neighbors.</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section not provided</li>
+<li><strong>Concern</strong> No quantitative results are presented in the abstract. There are no performance metrics, no benchmark names, no baseline identifiers, and no statistical significance measures. The claims of outperformance and rivalry are stated without any supporting numbers.</li>
+<li><strong>Why it matters</strong> The central value proposition of the tool rests on comparative performance. Without visible metrics, the reader cannot assess whether the claimed advantages are meaningful, marginal, or possibly within noise. The abstract alone does not allow any verification of the core claims.</li>
+<li><strong>Resolution test</strong> Provide benchmark datasets, evaluation metrics, baseline methods, and effect sizes with confidence intervals or significance tests in the full manuscript. The abstract should include at least one representative quantitative result to anchor the claims.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical validation</li>
+<li><strong>Claim pointer</strong> The abstract claims that cross-modal flow matching and contrastive learning incorporate structural information into sequence representations, and that a lightweight calibration head enables structural-similarity search with a frozen encoder.</li>
+<li><strong>Evidence pointer</strong> Abstract, Methods section not provided</li>
+<li><strong>Concern</strong> The technical mechanisms are described but not validated. There is no evidence that the structural information is actually captured in the sequence representations, that the calibration head preserves structural similarity information, or that the frozen encoder approach does not degrade performance relative to fine-tuned alternatives.</li>
+<li><strong>Why it matters</strong> The novelty of the approach depends on these architectural choices. If the structural information is not effectively integrated, the tool would be no different from existing sequence-based methods. The claims of structural awareness need direct validation.</li>
+<li><strong>Resolution test</strong> Include ablation studies showing the contribution of each component, comparisons against fine-tuned encoder baselines, and analyses demonstrating that the learned representations capture structural features.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Comparative rigor</li>
+<li><strong>Claim pointer</strong> The abstract claims that S-PLM-TM achieves the highest average precision among both sequence-based and alignment-free methods in large-scale database search, with speed approaching the fastest sequence-alignment tools.</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section not provided</li>
+<li><strong>Concern</strong> The comparison set is vaguely defined. The abstract mentions sequence-based methods, structure-based methods, and alignment-free methods, but does not specify which tools were included, how they were configured, or whether the comparisons were fair in terms of computational resources and parameter optimization.</li>
+<li><strong>Why it matters</strong> Benchmarking claims are only meaningful if the comparison set is comprehensive and the evaluation protocol is unbiased. Vague descriptions of baselines make it impossible to judge whether the claimed advantages are real or artifacts of weak comparators.</li>
+<li><strong>Resolution test</strong> List all baseline methods with versions and parameter settings, describe the evaluation protocol in detail, and provide runtime measurements on identical hardware.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract, first sentence</li>
+<li><strong>Evidence pointer</strong> Abstract, opening statement</li>
+<li><strong>Issue</strong> The opening statement about conservation of structure and function after sequence divergence is general background and does not clearly frame the specific gap that S-PLM-TM addresses.</li>
+<li><strong>Required correction</strong> Briefly state the specific limitation of existing sequence-based methods that motivates the new approach.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Abstract, tool availability</li>
+<li><strong>Evidence pointer</strong> Abstract, no mention of availability</li>
+<li><strong>Issue</strong> The abstract does not state whether the tool and associated code will be made publicly available, which is important for a method paper.</li>
+<li><strong>Required correction</strong> Add a statement about code and model availability in the abstract or ensure it is prominent in the full manuscript.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scope definition</li>
+<li><strong>Affected element</strong> Abstract, functional consistency claim</li>
+<li><strong>Evidence pointer</strong> Abstract, functional consistency statement</li>
+<li><strong>Issue</strong> The claim of retrieving the most functionally consistent neighbors is vague without a definition of functional consistency or the metric used to measure it.</li>
+<li><strong>Required correction</strong> Define the functional consistency metric and specify the annotation source used for evaluation.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The absence of any quantitative results, the lack of validation for the core technical components, and the vague description of comparative baselines collectively prevent the case from being established from the supplied material.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The combination of cross-modal flow matching with a frozen encoder and lightweight heads for remote homology search appears conceptually novel. The approach of generating structural alignments directly from sequence is also potentially original. However, originality cannot be fully assessed without seeing the methods in detail and comparing against prior work.</li>
+<li>Scientific importance: Remote homology detection is a fundamental problem in computational biology with broad applications in functional annotation and evolutionary studies. A tool that genuinely combines structural sensitivity with sequence-level speed would be scientifically important. The importance is plausible but not yet demonstrated.</li>
+<li>Interdisciplinary readership: The work would appeal to computational biologists, structural biologists, and potentially experimental biologists who use homology search in their workflows. The abstract is written in a way that is accessible to a broad biological audience, though some terms such as cross-modal flow matching may require background knowledge.</li>
+<li>Technical soundness: Cannot be assessed from the abstract. The technical claims are plausible but unverified. The lack of any quantitative results or methodological detail prevents evaluation of technical soundness.</li>
+<li>Readability for nonspecialists: The abstract is generally clear and well structured. The key concepts are introduced in an accessible manner, though the technical novelty would benefit from a brief explanation of why the approach differs from existing methods.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual approach is promising and the work addresses an important problem, but the abstract alone provides no verifiable support for the central claims. The recommendation would be supportive if the full manuscript provides rigorous benchmarking, ablation studies, and detailed methodological descriptions that substantiate the claims made in the abstract.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that S-PLM-TM outperforms tested sequence-based methods in remote homology detection is unsupported by any visible quantitative evidence.</li>
+<li>The claim that S-PLM-TM rivals structure-based methods in structural classification is unsupported.</li>
+<li>The claim that S-PLM-TM retrieves the most functionally consistent neighbors is unsupported and the term functional consistency is undefined.</li>
+<li>The claim that S-PLM-TM retrieves distantly related enzymes with shared catalytic functions at a level comparable to the best structure-based methods is unsupported.</li>
+<li>The claim that S-PLM-TM achieves the highest average precision among sequence-based and alignment-free methods in large-scale database search is unsupported.</li>
+<li>The claim that S-PLM-TM achieves speed approaching the fastest sequence-alignment tools is unsupported.</li>
+<li>The technical claims regarding cross-modal flow matching, contrastive learning, the calibration head, and the residue-level alignment head are unverifiable from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

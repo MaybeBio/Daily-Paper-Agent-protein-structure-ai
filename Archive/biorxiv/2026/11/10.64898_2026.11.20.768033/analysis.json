@@ -1,0 +1,24 @@
+{
+  "source": "biorxiv",
+  "id": "10.64898/2026.11.20.768033",
+  "title": "A2Holo: Dual-Stream Flow Matching of 3D Structure and a Protein Language Model for Conformational Transition Prediction",
+  "authors": "Dongwoo Kim; Haelyn Kim; Jaemin Sim; Minjong Kim; Myunghyun Jang; Juyong Lee",
+  "journal": "bioRxiv",
+  "published_date": "2026-11-23",
+  "window": {
+    "start": "2026-11-22",
+    "end": "2026-11-28"
+  },
+  "score": 9,
+  "one_liner_zh": "该文提出A2Holo，利用双流流匹配结合蛋白语言模型嵌入与3D结构，实现无配体条件的apo-to-holo构象转变预测，在基准上达到最优精度，并解析了多模态注意力机制，属于蛋白质构象采样/预测的核心计算建模工作。",
+  "abstract": "Modelling a ligand-bound holo conformation from a ligand-free apo conformation is essential in structure-based drug discovery. We present A2Holo, which casts apo-to-holo prediction as flow matching between two experimental structures rather than generation from noise. It transplants the dual-stream joint attention of in-context image generation to residue-aligned protein language model embeddings and structure. Without ligand conditioning or stochastic sampling, A2Holo’s single deterministic trajectory reaches a median C α RMSD of 0.809 Å on the D3PM benchmark, the lowest among existing methods. Its TM-score exceeds even the best of 10 samples from every stochastic baseline on at least 144 of 150 pairs. Beyond performance, we directly measure the transplanted multimodal mechanism itself. Because sequence and structure are residue-aligned, its joint attention can be measured at residue resolution and tested for reproducibility across independently trained model variants. Within the structure stream, the attention a residue receives recovers moving residues better than the attention it emits, and this asymmetry is learned. A2Holo demonstrates a successful multimodal transplant from in-context image generation to protein conformational change, with strong deterministic apo-to-holo prediction. It also provides a quantitative account of how that mechanism organises residue-aligned sequence and structure around the residues that move.",
+  "abstract_zh": "在基于结构的药物发现中，从无配体的apo构象建模配体结合的holo构象至关重要。我们提出了A2Holo，它将apo-to-holo预测视为两种实验结构之间的流匹配，而非从噪声中生成。它将上下文图像生成的双流联合注意力移植到残基对齐的蛋白质语言模型嵌入和结构上。在没有配体条件或随机采样的条件下，A2Holo的单一确定性轨迹在D3PM基准上达到中位Cα RMSD为0.809 Å，为现有方法中最低。其TM-score在至少150对中的144对上超过了每个随机基线10个样本中的最佳值。除性能外，我们直接测量了移植的多模态机制本身。由于序列和结构是残基对齐的，其联合注意力可以在残基分辨率下测量，并测试其在独立训练的模型变体间的可重复性。在结构流中，残基接收的注意力比其发出的注意力更能恢复移动残基，且这种不对称性是学习得到的。A2Holo展示了从上下文图像生成到蛋白质构象变化的多模态成功移植，具有强大的确定性apo-to-holo预测能力。它还提供了该机制如何围绕移动残基组织残基对齐序列和结构的定量描述。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.11.20.768033",
+  "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.20.768033",
+  "paper_page_path": "papers/biorxiv/10.64898_2026.11.20.768033/index.html"
+}

@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep-Learning Predictions of Biomolecular Structures: Persistent Limitations and New Horizons Extended by Explicit Ion Addition. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Deep-Learning Predictions of Biomolecular Structures: Persistent Limitations and New Horizons Extended by Explicit Ion Addition.</h1>
+      <div class="meta">Marien, Jules; Sritharan, Sujith; Caviglia, Beatrice; Versini, Raphaelle; Auclair, Lucas; Barraud, Pierre; Tisne, Carine; Reguei, Alaa; Murail, Samuel; Leclerc, Fabrice; Duboue Dijon, Elise; Tao, JianJun; Basdevant, Nathalie; Baaden, Marc; Prevost, Chantal; Sacquin-Mora, Sophie; Taly, Antoine</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of chemical information and modeling</span>
+        · 2026-11-23
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43070966/">原文</a>
+      </div>
+      <p class="one-liner">该文以蛋白质和核酸结构预测为对象，批判性评估AI预测工具局限，并提出显式添加钾离子可改变AF3预测构象以采样替代构象，虽为观点性综述但包含可借鉴的构象采样思路。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The advent of deep-learning-driven tools such as AlphaFold has revolutionized the prediction of biomolecular structures, offering unprecedented accuracy and accessibility for proteins, RNA, and their complexes. While these tools have demonstrated remarkable success in benchmarking competitions and enabled experimentalists to generate models with ease, their widespread use has also highlighted persistent challenges. These include difficulties in assessing model confidence, limitations in predicting transmembrane domains, nucleic acids, conformational diversity, and interactions with ions or ligands, as well as the tendency to misfold intrinsically disordered regions (IDRs). In this perspective, we critically evaluate the strengths and limitations of current AI-based structure prediction tools through illustrative examples with a particular emphasis on the impact of explicit ion modeling. We notably report that the explicit addition of a few potassium cations to the prediction of IDRs or G-quadruplexes can substantially shift AF3&#39;s predicted conformation compared to &#34;dry&#34; predictions. On this basis, we suggest modeling sequences both &#34;dry&#34; and in the presence of explicit potassium cations as a simple, practical way to sample alternative conformations and to expose disordered regions that current predictors tend to overfold. We discuss the importance of reporting confidence metrics in publications to avoid overinterpretation. Furthermore, we address the unique challenges of RNA structure prediction, where data scarcity and structural complexity limit the performance of both classical and deep learning methods. Our analysis underscores the need for continued methodological advancements, integration of complementary computational tools, and expansion of high-quality experimental data sets.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">深度学习驱动的工具如AlphaFold的出现，彻底改变了生物分子结构的预测，为蛋白质、RNA及其复合物提供了前所未有的准确性和可及性。尽管这些工具在基准测试竞赛中表现出色，并使实验人员能够轻松生成模型，但其广泛使用也凸显了持续存在的挑战。这些挑战包括评估模型置信度的困难、预测跨膜结构域、核酸、构象多样性以及与离子或配体相互作用的局限性，以及倾向于错误折叠固有无序区域（IDRs）的问题。在本视角中，我们通过示例性案例批判性地评估当前基于AI的结构预测工具的优势与局限，特别强调显式离子建模的影响。我们特别指出，在预测IDRs或G-四链体时，显式添加少量钾阳离子可以显著改变AF3的预测构象，相较于“干燥”预测。在此基础上，我们建议在建模序列时，既进行“干燥”预测，也在存在显式钾阳离子的情况下进行，以此作为一种简单实用的方法，用于采样替代构象并暴露当前预测器倾向于过度折叠的无序区域。我们讨论了在出版物中报告置信度指标以避免过度解读的重要性。此外，我们探讨了RNA结构预测的独特挑战，其中数据稀缺和结构复杂性限制了经典方法和深度学习方法的性能。我们的分析强调了持续方法学进步、整合互补计算工具以及扩展高质量实验数据集的必要性。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Deep-Learning Predictions of Biomolecular Structures: Persistent Limitations and New Horizons Extended by Explicit Ion Addition</li>
+<li><strong>作者</strong>：Marien, Jules; Sritharan, Sujith; Caviglia, Beatrice; Versini, Raphaelle; Auclair, Lucas; Barraud, Pierre; Tisne, Carine; Reguei, Alaa; Murail, Samuel; Leclerc, Fabrice; Duboue Dijon, Elise; Tao, JianJun; Basdevant, Nathalie; Baaden, Marc; Prevost, Chantal; Sacquin-Mora, Sophie; Taly, Antoine</li>
+<li><strong>单位</strong>：未提供（PubMed 记录未列出单位信息）</li>
+<li><strong>期刊/平台</strong>：Journal of Chemical Information and Modeling</li>
+<li><strong>年份</strong>：2026（在线日期 2026-11-23）</li>
+<li><strong>论文类型</strong>：Perspective（观点/展望文章，含案例研究）</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 深度学习 × 离子建模</li>
+<li><strong>关键词</strong>：AlphaFold3、结构预测、内在无序区（IDR）、G-四链体、钾离子、RNA 结构预测、置信度指标</li>
+<li><strong>DOI/arXiv</strong>：10.1021/acs.jcim.6c02555</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（文中案例所用序列未在摘要中列出）</li>
+<li><strong>阅读日期</strong>：2026-11-23（按在线日期）</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「AI 结构预测工具（AlphaFold3）的批判性评估与改进」方向，聚焦于显式离子（钾离子）对预测构象的影响，为 IDR 和 G-四链体等难预测靶标提供一种轻量级构象采样策略，同时讨论 RNA 预测的独特挑战。与 MD 模拟、构象采样、离子-核酸相互作用直接相关。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过案例展示 AlphaFold3 在 IDR、G-四链体、跨膜域、RNA 等靶标上的系统性局限，并提出在预测时显式添加少量钾离子可显著改变 AF3 对 IDR 和 G-四链体的预测构象，从而作为一种简单实用的替代构象采样手段。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：当前 AI 结构预测工具（尤其 AlphaFold3）在哪些生物分子靶标上存在系统性失败？显式离子建模能否改善或改变这些预测？</li>
+<li><strong>为什么重要</strong>：AlphaFold 系列工具已被实验生物学家广泛采用，但其过度折叠 IDR、对核酸和离子环境不敏感等缺陷可能导致错误的结构解释，影响下游功能推断。</li>
+<li><strong>现有方法不足</strong>：现有基准测试（如 CASP）主要评估折叠良好的蛋白质域，对 IDR、RNA、离子-核酸复合物等覆盖不足；且预测工具默认在"无离子"条件下运行，忽略了生理离子环境对构象的塑造作用。</li>
+<li><strong>精确研究问题</strong>：Can the explicit addition of a few potassium cations to AF3 predictions substantially shift the predicted conformation of IDRs and G-quadruplexes compared to "dry" predictions, thereby providing a practical way to sample alternative conformations?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络主要基于本文框架，部分经外部核验）</em>
+1. <strong>阶段一：经典物理模拟时代</strong>（MD、对接）——优点：显式溶剂/离子可处理，物理原理驱动；局限：计算成本高，采样受限，对大型复合物不实用。
+2. <strong>阶段二：深度学习革命</strong>（AlphaFold2, 2021）——优点：对折叠良好的蛋白质域预测精度极高，速度快；局限：对 IDR 过度折叠、对核酸/离子/配体处理弱、置信度指标常被误读。
+3. <strong>阶段三：多模态扩展</strong>（AlphaFold3, RoseTTAFold All-Atom 等）——优点：支持核酸、离子、配体等更广分子类型；局限：数据稀缺、对 RNA 精度有限、对离子环境的敏感性未被系统评估。
+4. <strong>本文主张的位置</strong>：在 AF3 时代，提出"显式离子添加"作为一种零成本、无需重训练的构象采样技巧，同时呼吁社区关注置信度报告和 RNA 数据扩展。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDR 过度折叠</td>
+<td>无序区被预测为有序结构</td>
+<td>训练数据中 IDR 代表性不足，模型偏向紧凑折叠态</td>
+<td>摘要中明确提及 "tendency to misfold intrinsically disordered regions"</td>
+</tr>
+<tr>
+<td>置信度评估困难</td>
+<td>用户难以判断模型输出可靠性</td>
+<td>pLDDT 等指标在非标准靶标上校准不良</td>
+<td>摘要 "difficulties in assessing model confidence"</td>
+</tr>
+<tr>
+<td>跨膜域预测局限</td>
+<td>跨膜螺旋/拓扑预测不准确</td>
+<td>膜环境（疏水/极性界面）在训练数据中表征不足</td>
+<td>摘要 "limitations in predicting transmembrane domains"</td>
+</tr>
+<tr>
+<td>核酸预测不足</td>
+<td>RNA 结构预测精度低</td>
+<td>数据稀缺 + 结构复杂性（柔性、非标准配对）</td>
+<td>摘要 "data scarcity and structural complexity limit the performance"</td>
+</tr>
+<tr>
+<td>离子/配体交互缺失</td>
+<td>预测忽略生理离子环境</td>
+<td>默认"干"预测，无显式溶剂/离子</td>
+<td>摘要 "explicit ion modeling" 的强调</td>
+</tr>
+<tr>
+<td>构象多样性缺失</td>
+<td>单一静态结构无法反映动态 ensemble</td>
+<td>模型输出单一确定性结构</td>
+<td>摘要 "conformational diversity" 列为局限</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：在 AF3 预测时，向输入序列中显式添加少量钾离子（K⁺），比较"干"预测与"湿"预测（含离子）的输出构象差异。</li>
+<li><strong>核心洞察</strong>：AF3 对离子环境的敏感性可以被利用——即使仅添加几个阳离子，也能显著改变 IDR 和 G-四链体的预测构象，这暗示模型内部隐式编码了离子-核酸相互作用的部分物理，但默认未激活。通过人为引入离子，可以"扰动"模型输出，暴露其构象空间中的替代状态。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：深度学习结构预测器并非"物理模拟器"，而是从训练数据中学习到的条件分布采样器。通过修改输入条件（如添加离子、突变、共价修饰），可以引导模型探索不同的构象区域，这是一种无需重训练的"提示工程"（prompt engineering）策略，可推广到其他靶标（如配体结合、修饰残基）。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：目标序列（蛋白质/RNA），可选添加 K⁺ 离子（数量未在摘要中明确，推测为"a few"）</li>
+<li><strong>输出</strong>：AF3 预测的 3D 结构（含/不含离子）</li>
+<li><strong>模块</strong>：
+  1. AF3 预测管线（标准）
+  2. 离子添加策略（在输入中显式放置 K⁺）
+  3. 构象比较分析（"干" vs "湿"预测）</li>
+<li><strong>训练</strong>：无（使用预训练 AF3 模型）</li>
+<li><strong>工具</strong>：AlphaFold3（具体版本未提供）</li>
+<li><strong>假设</strong>：AF3 对离子环境的响应可反映真实物理趋势；离子添加可作为一种构象采样手段</li>
+<li><strong>流程</strong>：序列输入 → 分别以"干"和"含 K⁺"两种条件运行 AF3 → 比较输出构象（尤其关注 IDR 和 G-四链体区域）→ 评估构象差异与生物学意义</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AF3 标准预测</td>
+<td>生成基线结构</td>
+<td>作为对照</td>
+<td>序列 → 3D 结构</td>
+<td>摘要中作为"dry"预测</td>
+<td>无此模块则无法比较</td>
+</tr>
+<tr>
+<td>离子添加模块</td>
+<td>在输入中引入 K⁺</td>
+<td>测试离子环境敏感性</td>
+<td>序列 + K⁺ → 3D 结构</td>
+<td>摘要 "explicit addition of a few potassium cations ... substantially shift"</td>
+<td>移除后无法实现构象采样策略</td>
+</tr>
+<tr>
+<td>构象比较分析</td>
+<td>量化"干"vs"湿"差异</td>
+<td>评估离子影响</td>
+<td>两个 3D 结构 → 差异指标</td>
+<td>摘要 "substantially shift AF3's predicted conformation"</td>
+<td>移除后无法得出核心结论</td>
+</tr>
+<tr>
+<td>案例靶标选择</td>
+<td>IDR、G-四链体、跨膜域、RNA</td>
+<td>覆盖已知难点</td>
+<td>序列集合 → 预测结果</td>
+<td>摘要列举的靶标类型</td>
+<td>移除后结论缺乏代表性</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：摘要未提供消融实验，所有"移除影响"均为 [Analysis] 预期推断。</em></p>
+<h2>09 关键公式符号</h2>
+<p>不适用（本文为 Perspective 文章，摘要中未包含数学公式或算法伪代码）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供（文中使用"illustrative examples"，具体序列未在摘要中列出）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：构象差异（具体指标未提供，推测为 RMSD 或类似结构比较度量）</li>
+<li><strong>基线</strong>：AF3 "dry" 预测</li>
+<li><strong>oracle 输入</strong>：K⁺ 离子的显式添加</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDR 预测（干 vs 含 K⁺）</td>
+<td>离子可改变 IDR 预测构象</td>
+<td>AF3 默认 vs 添加 K⁺</td>
+<td>构象显著改变</td>
+<td>离子添加可扰动 IDR 过度折叠</td>
+<td>不能证明预测构象更接近真实结构</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>G-四链体预测（干 vs 含 K⁺）</td>
+<td>离子可稳定/改变 G-四链体构象</td>
+<td>AF3 默认 vs 添加 K⁺</td>
+<td>构象显著改变</td>
+<td>K⁺ 对 G-四链体预测有影响</td>
+<td>不能证明预测与实验结构一致</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>RNA 预测讨论</td>
+<td>RNA 预测受数据稀缺限制</td>
+<td>文献综述 + 案例</td>
+<td>未提供定量结果</td>
+<td>RNA 预测仍具挑战</td>
+<td>不能证明 AF3 在 RNA 上系统性失败</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对 AF3 预测，不涉及其他工具（如 RoseTTAFold、ESMFold）的对比。</li>
+<li><strong>oracle/真值输入</strong>：K⁺ 离子的添加是人为设定的输入条件，并非实验验证的生理离子浓度。</li>
+<li><strong>端到端状态</strong>：本文是 Perspective，非系统性基准测试；案例为"illustrative"，非全面评估。</li>
+<li><strong>算力成本</strong>：未讨论（推测与标准 AF3 预测相当，离子添加不增加额外计算）。</li>
+<li><strong>历史数据依赖</strong>：AF3 训练数据中离子-核酸复合物有限，可能影响离子响应的可靠性。</li>
+<li><strong>模型依赖</strong>：结论仅适用于 AF3，不保证其他模型有类似响应。</li>
+<li><strong>最难情形</strong>：RNA 预测、跨膜域、IDR 仍为难点，离子添加仅部分缓解。</li>
+<li><strong>不确定性</strong>：构象改变是否更接近真实结构未经验证；离子数量、位置的影响未系统探索。</li>
+<li><strong>有边界的复述</strong>：在 AF3 框架内，显式添加少量 K⁺ 可改变 IDR 和 G-四链体的预测构象，可作为构象采样的实用技巧；但该策略的生物学有效性、普适性和最优离子条件尚未确立。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p><em>（在提供的摘要中，作者未以"limitation"形式明确列出局限，但以下内容可视为作者提及的相关约束）</em></p>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA 数据稀缺</td>
+<td>RNA 结构预测精度受限</td>
+<td>扩展高质量实验数据集</td>
+<td>摘要 "expansion of high-quality experimental data sets"</td>
+</tr>
+<tr>
+<td>方法学需继续发展</td>
+<td>当前工具无法覆盖所有靶标</td>
+<td>整合互补计算工具</td>
+<td>摘要 "integration of complementary computational tools"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 离子添加策略的普适性未验证（仅针对 K⁺ 和特定靶标）
+- 构象改变是否对应真实生理状态未确认
+- 置信度指标的报告问题被强调，暗示当前指标可能误导用户</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>离子添加导致构象改变可能源于模型伪影而非物理响应</td>
+<td>AF3 可能对输入中的额外原子产生非特异性扰动，而非学习到真实的离子-核酸相互作用</td>
+<td>若为伪影，则该策略的生物学意义有限</td>
+<td>对比不同离子种类（Na⁺、Mg²⁺）和不同数量的响应；与 MD 模拟结果对照</td>
+<td>摘要未提供对照实验</td>
+</tr>
+<tr>
+<td>"substantially shift" 缺乏量化定义</td>
+<td>构象改变可能很小（如局部 loop 重排）或很大（整体折叠改变），未提供 RMSD 等指标</td>
+<td>影响策略的实用价值判断</td>
+<td>要求作者提供具体数值和结构比对图</td>
+<td>摘要未提供数据</td>
+</tr>
+<tr>
+<td>案例选择可能偏向"成功"案例</td>
+<td>未报告离子添加无效或有害的案例</td>
+<td>可能导致过度乐观</td>
+<td>要求提供所有测试靶标的完整结果</td>
+<td>摘要为 Perspective 性质</td>
+</tr>
+<tr>
+<td>未讨论离子添加对计算资源的影响</td>
+<td>若需要多次采样，成本可能增加</td>
+<td>影响实际采用意愿</td>
+<td>要求提供运行时间和资源消耗数据</td>
+<td>摘要未提及</td>
+</tr>
+<tr>
+<td>与 MD 模拟的关系未阐明</td>
+<td>离子添加策略与显式溶剂 MD 的采样能力相比如何？</td>
+<td>决定该策略是补充还是替代</td>
+<td>设计对比实验：AF3+离子 vs MD 采样</td>
+<td>摘要未讨论</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>提示工程式采样</strong>：通过修改输入条件（如添加离子、配体、修饰）引导深度学习结构预测器探索不同构象，是一种无需重训练的低成本采样策略。可迁移到本课题的构象生成任务，作为 MD 采样的补充或预筛选。
+2. <strong>离子-核酸相互作用的隐式编码</strong>：AF3 似乎隐式学习了部分离子-核酸相互作用，但默认未激活。这提示在预测核酸相关结构时，显式添加生理相关离子可能改善预测。可迁移到 RNA/DNA-蛋白复合物预测。
+3. <strong>"干"vs"湿"对比作为诊断工具</strong>：比较有无离子条件下的预测差异，可快速识别模型对离子环境敏感的区域，这些区域可能对应真实的离子结合位点或构象可变区。可迁移到离子结合位点预测。
+4. <strong>置信度报告的规范性建议</strong>：作者强调在出版物中报告置信度指标，避免过度解读。可迁移到本课题的论文写作和结果报告规范。
+5. <strong>IDR 过度折叠的检测</strong>：通过离子扰动暴露 IDR 的构象可变性，可作为识别模型过度折叠区域的启发式方法。可迁移到无序蛋白的结构预测评估。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2/3 文献</strong>：与 Jumper et al. (2021) 和 Abramson et al. (2024) 的原始方法论文直接相关，本文是对其局限性的批判性延伸。</li>
+<li><strong>MD 模拟中的离子处理</strong>：与经典 MD 中显式溶剂/离子处理（如 Joung &amp; Cheatham 离子参数）形成对比，本文提出在 DL 预测器中类似的处理思路。</li>
+<li><strong>G-四链体结构预测</strong>：与 G-四链体实验结构（如 PDB 中的 K⁺ 稳定结构）相关，本文展示 AF3 对 K⁺ 的响应可能反映真实物理。</li>
+<li><strong>RNA 结构预测挑战</strong>：与 RNA-Puzzles 等社区评估相关，本文呼应了 RNA 预测数据稀缺的共识。</li>
+<li><strong>构象采样方法</strong>：与增强采样方法（如 replica exchange MD、metadynamics）相比，本文提出的"离子扰动"是一种极轻量级的替代方案，但采样能力有限。</li>
+<li><strong>[Analysis] 候选方向</strong>：本文的"输入扰动"思想与 protein language model 中的"提示"概念相似，可能形成统一的"结构预测提示工程"框架。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：系统评估离子种类与浓度对 AF3 构象预测的影响
+   - <strong>来源局限/观察</strong>：本文仅测试了 K⁺，未系统比较 Na⁺、Mg²⁺、Ca²⁺ 等生理离子
+   - <strong>核心假设</strong>：不同离子对 AF3 预测的扰动模式不同，且与真实离子结合特异性相关
+   - <strong>初步方法</strong>：在多种核酸/蛋白靶标上，分别添加不同离子种类和数量，量化构象变化（RMSD、接触图差异），与实验结构或 MD 模拟对照
+   - <strong>验证方式</strong>：若离子特异性响应与实验结合位点一致，则支持该策略的物理相关性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：离子扰动作为 IDR 构象 ensemble 的采样器
+   - <strong>来源局限/观察</strong>：AF3 对 IDR 过度折叠，离子扰动可改变构象，但未验证是否覆盖真实 ensemble
+   - <strong>核心假设</strong>：多次随机离子添加可生成多样化的 IDR 构象，其集合接近实验 ensemble
+   - <strong>初步方法</strong>：对多个 IDR 序列，随机添加不同数量/位置的 K⁺，收集 AF3 输出构象，计算 ensemble 多样性（如 RMSF、接触图熵），与 SAXS/NMR 实验 ensemble 对比
+   - <strong>验证方式</strong>：若 ensemble 覆盖实验构象空间，则证明该策略可作为轻量级 ensemble 生成工具
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：AF3 离子响应图谱作为离子结合位点预测器
+   - <strong>来源局限/观察</strong>：本文未分析离子扰动的位置特异性
+   - <strong>核心假设</strong>：AF3 对离子添加的局部构象响应可预测真实离子结合位点
+   - <strong>初步方法</strong>：在已知离子结合蛋白/核酸上，添加离子后计算残基/原子级位移，与实验结合位点（PDB 中离子坐标）比对，评估预测精度
+   - <strong>验证方式</strong>：若 AUC 或富集分数显著高于随机，则支持该假设
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：RNA 结构预测的离子增强策略
+   - <strong>来源局限/观察</strong>：RNA 预测受数据稀缺限制，且 RNA 结构高度依赖离子环境
+   - <strong>核心假设</strong>：在 AF3 RNA 预测中添加 Mg²⁺ 可改善折叠准确性
+   - <strong>初步方法</strong>：在 RNA-Puzzles 基准上，比较"干"预测与含 Mg²⁺ 预测的精度（RMSD、GDT-TS），并测试不同离子浓度
+   - <strong>验证方式</strong>：若含离子预测显著优于干预测，则支持该策略
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：结构预测提示工程的系统框架
+   - <strong>来源局限/观察</strong>：本文的离子添加是"提示工程"的一个实例，但未系统化
+   - <strong>核心假设</strong>：通过修改输入条件（离子、配体、修饰、突变）可系统引导 DL 预测器探索构象空间
+   - <strong>初步方法</strong>：建立"输入扰动-构象响应"的映射框架，在多种靶标上测试不同扰动类型，开发自动化扰动策略
+   - <strong>验证方式</strong>：若框架能预测哪些扰动对特定靶标有效，则证明其通用性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：AF3 与 MD 的混合采样协议
+   - <strong>来源局限/观察</strong>：离子扰动采样能力有限，MD 计算成本高
+   - <strong>核心假设</strong>：AF3 离子扰动生成多样化的初始构象，MD 用于精化和物理验证，可提高采样效率
+   - <strong>初步方法</strong>：对同一靶标，用 AF3+离子生成多个构象作为 MD 起始点，与单一 AF3 结构起始的 MD 比较构象空间覆盖
+   - <strong>验证方式</strong>：若混合协议覆盖更多构象态且计算成本可控，则支持该方案
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and conclusions as presented in the abstract, without access to full text, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a perspective on the limitations of deep-learning-based biomolecular structure prediction tools, with a focus on AlphaFold. They report that explicit addition of potassium cations to predictions of intrinsically disordered regions (IDRs) or G-quadruplexes can substantially shift AlphaFold3's predicted conformations compared to "dry" predictions. They propose a practical protocol of modeling sequences both with and without explicit potassium cations to sample alternative conformations and expose overfolded disordered regions. They also discuss confidence metric reporting and challenges in RNA structure prediction.</li>
+<li><strong>Visible evidence base</strong> Abstract text only. No figures, tables, methods, or detailed case studies are available for inspection.</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, detailed methods for ion addition protocols, specific case study data, confidence metric analyses, and any quantitative comparisons between "dry" and ion-explicit predictions.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This perspective addresses a timely and relevant topic in computational structural biology. The central observation that explicit ion addition can alter AlphaFold3 predictions for IDRs and G-quadruplexes is potentially interesting and could offer practical value to the community. However, the abstract alone provides insufficient detail to evaluate the robustness, generalizability, or mechanistic basis of this claim. The broader discussion of limitations in current prediction tools is well-aligned with ongoing debates in the field, but the novelty and scientific impact cannot be fully assessed without the supporting evidence.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists, structural biologists, and experimentalists who use AlphaFold or similar tools for structure prediction would be interested. The proposed ion-addition protocol could be practically useful for researchers studying disordered proteins, nucleic acid structures, or ion-dependent conformational changes. The discussion on confidence metrics and RNA prediction challenges is also relevant to method developers and users seeking to interpret prediction outputs responsibly.</li>
+<li><strong>Major strengths</strong> The topic is highly relevant and timely. The focus on explicit ion effects on deep-learning predictions is a relatively underexplored angle. The proposed practical protocol is simple and potentially accessible to a broad user base. The emphasis on reporting confidence metrics addresses an important community need.</li>
+<li><strong>Major Concerns</strong> The central claim regarding ion-induced conformational shifts is presented without quantitative detail or statistical support in the abstract. The generalizability of the observation across different sequences, ion types, and prediction tools is unclear. The mechanistic explanation for why ion addition shifts predictions is not provided. The scope of the perspective relative to existing literature is not clearly delineated.</li>
+<li><strong>Minor Comments</strong> The abstract would benefit from clearer definitions of "dry" predictions and the specific conditions of ion addition. The phrase "substantially shift" is vague and should be quantified. The relationship between the ion-addition protocol and existing sampling methods for conformational diversity is not discussed.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The abstract does not provide any quantitative evidence, such as RMSD values, confidence score changes, or statistical comparisons, to support the claim that ion addition substantially shifts predictions. Without such data, the central observation remains anecdotal.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The focus on explicit ion effects is a fresh angle, though the broader limitations of AlphaFold are well documented. Scientific importance: Potentially high if the ion-addition effect is robust and generalizable, but this is not established from the abstract. Interdisciplinary readership: The topic bridges computational and experimental structural biology, with potential appeal to a broad audience. Technical soundness: Cannot be assessed from the abstract alone; the lack of quantitative evidence is a concern. Readability for nonspecialists: The abstract is generally clear, though some terms such as "IDRs" and "G-quadruplexes" may require prior knowledge.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The central claim requires quantitative support and detailed methodology to be convincing. A revised manuscript with full evidence could be supportive.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The authors claim that explicit addition of a few potassium cations to predictions of IDRs or G-quadruplexes can substantially shift AlphaFold3's predicted conformation compared to "dry" predictions.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract states that ion addition "can substantially shift" predictions, but no quantitative data, such as structural deviation metrics, confidence score changes, or replicate variability, are provided. The number of test cases, the magnitude of the shifts, and the consistency of the effect across different sequences are not described.</li>
+<li><strong>Why it matters</strong> Without quantitative evidence, the reader cannot judge whether the observed shifts are biologically meaningful, reproducible, or within the normal variability of AlphaFold3 predictions. The claim could be an artifact of a few selected examples or a general phenomenon, and the abstract does not allow this distinction.</li>
+<li>
+<p><strong>Resolution test</strong> Provide quantitative comparisons between "dry" and ion-explicit predictions for multiple test cases, including metrics such as RMSD, TM-score, or per-residue confidence changes, along with statistical analysis and a description of the number and diversity of sequences tested.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological clarity</li>
+<li><strong>Claim pointer</strong> The authors propose modeling sequences both "dry" and in the presence of explicit potassium cations as a practical way to sample alternative conformations and expose disordered regions.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify how the potassium cations are added in the prediction protocol. Details such as ion placement, number of ions, simulation or prediction setup, and whether this is compatible with AlphaFold3's input format are absent. The reproducibility of the proposed protocol is therefore unclear.</li>
+<li><strong>Why it matters</strong> For a practical recommendation to be adopted by the community, the protocol must be described with sufficient detail to be replicated. Without this, the suggestion remains a conceptual idea rather than a usable method.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a step-by-step description of the ion-addition protocol, including ion placement strategies, any preprocessing steps, and validation that the protocol is compatible with AlphaFold3. Ideally, include a demonstration of reproducibility across independent runs.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> The authors suggest that the ion-addition approach can expose disordered regions that current predictors tend to overfold.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract focuses on IDRs and G-quadruplexes with potassium ions, but it is unclear whether the effect extends to other ion types, other nucleic acid structures, or other classes of disordered regions. The scope of the claim relative to the evidence is not defined.</li>
+<li><strong>Why it matters</strong> If the effect is specific to potassium and G-quadruplexes, the broader recommendation to use ion addition for general IDR prediction may be overgeneralized. The community needs to know the boundaries of the proposed approach.</li>
+<li><strong>Resolution test</strong> Clarify the range of systems tested, including different ion species, sequence contexts, and structural classes. If the effect is limited, state this explicitly and temper the general recommendation accordingly.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of terminology</li>
+<li><strong>Affected element</strong> Definition of "dry" predictions</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The term "dry" is used without definition. It is unclear whether this refers to predictions without any ions, without explicit solvent, or under standard AlphaFold3 default conditions.</li>
+<li>
+<p><strong>Required correction</strong> Define "dry" predictions explicitly in the abstract or introduction, and clarify the exact conditions used for comparison.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Quantitative language</li>
+<li><strong>Affected element</strong> Phrase "substantially shift"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The phrase "substantially shift" is subjective and not quantified. The reader cannot assess the practical significance of the reported changes.</li>
+<li>
+<p><strong>Required correction</strong> Replace with specific quantitative descriptors, such as average RMSD values or percentage of residues with significant conformational changes, and provide context for what constitutes a meaningful shift.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Contextualization</li>
+<li><strong>Affected element</strong> Relationship to existing sampling methods</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract does not discuss how the proposed ion-addition protocol relates to existing methods for sampling conformational diversity, such as molecular dynamics or ensemble generation tools.</li>
+<li><strong>Required correction</strong> Briefly situate the proposed approach within the existing methodological landscape, noting any advantages or limitations relative to current alternatives.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that explicit potassium ion addition substantially shifts AlphaFold3 predictions is unsupported by quantitative evidence in the abstract.</li>
+<li>The generalizability of the ion-addition effect across different sequences, ion types, and structural classes is not assessable from the abstract.</li>
+<li>The practical utility of the proposed "dry" and ion-explicit dual modeling protocol is not established without methodological details.</li>
+<li>The assertion that current predictors "tend to overfold" IDRs is presented as a general statement without specific supporting data in the abstract.</li>
+<li>The discussion of RNA structure prediction limitations is mentioned but not substantiated with examples or data in the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

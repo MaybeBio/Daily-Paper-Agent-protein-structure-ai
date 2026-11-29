@@ -1,0 +1,101 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, results, discussion, methods) without supplementary files
+- **Assessment boundary** Scientific claims, methodological soundness, and experimental validation as presented in the provided text
+- **Shared manuscript claim summary** The authors propose ERTransformer, a pre-trained transformer model combining EpitopeBERT and ReceptorBERT, for epitope-conditioned generation of TCR β-chain CDR3 candidate sequences. They report that generated candidates show low sequence similarity to natural TCRs while retaining plausible length, amino-acid composition, conservative substitution patterns, and recombination probabilities. Wet-lab experiments in defined TCR/pMHC contexts reportedly show comparable or superior T-cell activation for selected artificial TCRs relative to natural ones.
+- **Visible evidence base** Main text figures (Fig. 1-6), tables (Table 1), and methods descriptions; supplementary materials referenced but not provided
+- **Missing materials affecting confidence** Supplementary file 1 (Tables S1-S3, Figs. S1-S3), full statistical outputs, detailed wet-lab protocols, hyperparameter settings, training configurations, and code availability
+
+## Reviewer
+- **Overall assessment** The manuscript addresses an important problem in TCR-based immunotherapy: computational generation and prioritization of candidate CDR3β sequences for defined epitopes. The model architecture combining two pre-trained BERT modules is reasonable, and the multi-criterion evaluation framework is thoughtful. However, several technical concerns limit the strength of the conclusions as currently presented. The wet-lab validation is limited in scope, the comparison against the strawman baseline is incomplete, and key methodological details are missing. The central claim of generating functional candidate TCRs is only partially supported by the provided evidence.
+- **Who would be interested in the results, and why** Researchers in computational immunology, TCR repertoire analysis, and immunotherapy development would be interested. The work demonstrates a generative approach to TCR candidate prioritization that could reduce experimental screening burden. Those working on protein language models and their application to adaptive immune receptors would also find the architecture and tokenizer design relevant.
+- **Major strengths** The problem is clinically relevant and timely. The model design leverages large-scale pre-training on epitope and TCR sequences, which is a sensible approach. The evaluation framework is multi-faceted, including clustering, sequence similarity, substitution patterns, recombination probability, and wet-lab validation. The inclusion of a leakage-controlled holdout analysis is commendable. The wet-lab experiments, while limited, provide functional validation beyond purely computational metrics.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "ERTransformer can expand and prioritize candidate TCR β-chain CDR3 sequences for downstream experimental screening in defined peptide-HLA and TCR-chain contexts"
+  - **Evidence pointer** Results section, Fig. 3, Fig. 5, Methods
+  - **Concern** The wet-lab validation is limited to three epitopes and a small number of selected artificial TCRs. The selection process for wet-lab candidates is described as involving ER-BERT-BSP and AlphaFold3 scores, but the specific criteria and the number of candidates screened are not clearly stated. The manuscript reports that some artificial TCRs failed to activate T cells (e.g., artificial TCR1 for GLCTLVAML), yet the overall success rate and the predictive value of the computational scores are not systematically quantified. Without a clear denominator (how many candidates were tested vs. how many were functional), the claim that the model can "prioritize" candidates is not rigorously established.
+  - **Why it matters** The central value proposition of the model is its ability to prioritize functional TCR candidates. If the success rate is not quantified or compared against a random or baseline selection, the practical utility of the approach remains unclear. The descriptive comparison between ER-BERT-BSP and AlphaFold3 is acknowledged as not a general benchmark, but the manuscript does not provide sufficient data to assess whether the computational prioritization is meaningfully better than simpler approaches.
+  - **Resolution test** Provide a systematic quantification of the wet-lab screening: number of candidates tested per epitope, selection criteria thresholds, success rates, and a statistical comparison of functional rates between high-scoring and low-scoring candidates. If possible, include a comparison against randomly selected candidates or a simpler baseline to demonstrate added value of the computational prioritization.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "ERTransformer significantly outperforms Semi-Random-Transformer" and "ER-BERT-BSP significantly outperforms DeepTCR"
+  - **Evidence pointer** Results section, Fig. 3A-C, Methods
+  - **Concern** The statistical significance of the performance differences is not reported. The manuscript states p-values for some comparisons (e.g., p ≤ 0.0001 for FMFM vs UAA in Fig. 3B), but the statistical test used is not described in the Methods. For the comparison between ER-BERT-BSP and DeepTCR, ROC-AUC values are reported (0.90 vs 0.77 on MIRA; 0.86 vs 0.76 on 10X), but no confidence intervals or significance tests are provided. Similarly, the comparison between ERTransformer and Semi-Random-Transformer in Fig. 3C lacks statistical rigor. The number of independent replicates or the variance across random seeds is not reported.
+  - **Why it matters** The claim of "significant outperformance" requires appropriate statistical testing. Without confidence intervals, error bars, or significance tests, the reader cannot assess whether the observed differences are robust or could arise from random variation. This is particularly important given the relatively small number of epitopes in the validation sets.
+  - **Resolution test** Report the statistical test used for each comparison, include confidence intervals or error bars for the ROC-AUC values, and specify the number of independent runs or seeds. For the binding proportion comparisons, report the variance across epitopes and the statistical test used to derive the p-values.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** "The generated candidates show low sequence similarity to natural TCR β-chains while retaining plausible CDR3 length, amino-acid composition, and conservative substitution patterns"
+  - **Evidence pointer** Results section, Fig. 3D-F, Methods
+  - **Concern** The manuscript reports that generated sequences have low sequence similarity to natural TCRs (BLAST bit-score mean 27.64) but does not provide a clear interpretation of what this means for functional relevance. Low sequence similarity could indicate novelty, but it could also indicate that the generated sequences are unlikely to bind the target epitope. The manuscript does not compare the sequence similarity of generated sequences to that of known natural binders for the same epitopes, nor does it assess whether the generated sequences fall within the expected diversity of the human TCR repertoire. The BLOSUM62 analysis shows conservative substitution patterns, but the comparison is made against natural TCRs in general, not against epitope-specific natural TCRs.
+  - **Why it matters** The balance between novelty and plausibility is critical for generative models. If the generated sequences are too dissimilar from natural binders, they may be non-functional despite having plausible amino-acid properties. The manuscript needs to demonstrate that the generated sequences occupy a meaningful region of sequence space that is both novel and potentially functional.
+  - **Resolution test** Compare the sequence similarity of generated sequences to (a) natural binders for the same epitope, (b) natural non-binders, and (c) the overall human TCR repertoire. Assess whether the generated sequences are closer to natural binders than to non-binders. Additionally, analyze whether the generated sequences share key contact residues or structural features with known natural binders for the same epitopes.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** "ERTransformer identifies key amino acid positions crucial for TCR-pMHC docking determination"
+  - **Evidence pointer** Results section, Fig. 6, Methods
+  - **Concern** The attribution analysis identifies positions in the epitope that the model weights heavily, and the manuscript claims these correspond to known docking positions. However, the analysis is presented for only two epitopes, and the comparison with crystallographic data is qualitative. The manuscript does not provide a quantitative assessment of how well the attribution scores predict actual contact residues, nor does it compare against a null model or a simpler sequence-based baseline. The claim that the model "identifies" key positions is therefore not rigorously supported.
+  - **Why it matters** The interpretability analysis is presented as evidence that the model has learned biologically meaningful features. Without a quantitative evaluation, this claim remains anecdotal. A systematic comparison of attribution scores against known contact residues across multiple epitopes would strengthen this claim.
+  - **Resolution test** Perform a quantitative evaluation of attribution scores against known contact residues for a larger set of epitopes with available crystal structures. Report metrics such as precision, recall, or area under the ROC curve for predicting contact residues. Compare against a baseline such as sequence conservation or random attribution.
+  - **Concern ID** R1-M5
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** "ERTransformer can expand and prioritize candidate TCR β-chain CDR3 sequences for downstream experimental screening"
+  - **Evidence pointer** Results section, Fig. 3, Fig. 5, Discussion
+  - **Concern** The comparison against the positional MSA-resampling baseline is informative but limited. The manuscript does not compare ERTransformer against other generative models for TCR sequences, nor does it benchmark against simpler sequence-generation approaches such as random mutation of natural binders or motif-based generation. The claim that ERTransformer provides a significant advantage over existing approaches is therefore not fully contextualized.
+  - **Why it matters** For the field to assess the contribution of this work, it needs to be positioned relative to existing methods. If simpler approaches achieve similar performance, the added complexity of the transformer architecture may not be justified.
+  - **Resolution test** Include comparisons against additional baselines, such as random mutation of natural binders, position-specific scoring matrix sampling, or other published generative models for TCR sequences. If such comparisons are not feasible, clearly state the limitations of the current benchmarking and temper the claims accordingly.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Methods, tokenizer description
+  - **Evidence pointer** Methods section, Tokenizer subsection
+  - **Issue** The description of the FMFM tokenizer is somewhat unclear. The example in Fig. 1B shows the tokenization of "ATDALMTGY" into "ATD", "AL", "MTG", "Y", but the text describes a process of selecting the token with the highest normalized frequency at each step. The relationship between the example and the described algorithm needs clarification.
+  - **Required correction** Provide a step-by-step walkthrough of the FMFM tokenization process using the example, clarifying how the normalized frequencies are computed and how the choice between length-2 and length-3 motifs is made at each position.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods, model training
+  - **Evidence pointer** Methods section, Training of ER-BERT
+  - **Issue** The manuscript does not specify key hyperparameters for model training, such as learning rate, batch size, number of training epochs, optimizer, or hardware used. This information is essential for reproducibility.
+  - **Required correction** Add a table or paragraph listing all relevant hyperparameters for pre-training and fine-tuning, including model dimensions, training duration, and computational resources.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Results, Fig. 3
+  - **Evidence pointer** Results section, Fig. 3B-E
+  - **Issue** The p-values are reported with asterisks in the figures, but the statistical test used is not described in the Methods. The number of samples (epitopes) used for each comparison is also not stated.
+  - **Required correction** Specify the statistical test used for each comparison in the Methods, and report the number of epitopes or sequences included in each analysis.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Data availability
+  - **Affected element** Methods, datasets
+  - **Evidence pointer** Methods section, Datasets for training
+  - **Issue** The manuscript states that two in-house datasets were used but does not provide details on how these data were generated, processed, or made available. The huARdb dataset is mentioned but not described in the text.
+  - **Required correction** Provide a brief description of the in-house datasets, including sample sizes, sequencing platforms, and any relevant ethical approvals. Clarify the role of the huARdb dataset in the training process.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Discussion, wet-lab results
+  - **Evidence pointer** Discussion section
+  - **Issue** The manuscript acknowledges that artificial TCR3 for GLCTLVATM exhibited suboptimal activation despite high computational scores, but does not discuss potential reasons for this discrepancy or its implications for the model's reliability.
+  - **Required correction** Add a brief discussion of possible causes for the discrepancy (e.g., TCRα chain effects, structural constraints, or limitations of the computational scoring) and how this informs the interpretation of the model's predictions.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (wet-lab validation quantification), R1-M2 (statistical rigor of performance comparisons)
+- **Assessment against Nature-style criteria**
+  - **Originality** The work is moderately original. While generative models for protein sequences exist, applying them specifically to epitope-conditioned TCR CDR3 generation with a dual-BERT architecture and a custom tokenizer is a novel combination. However, the conceptual approach of using language models for TCR sequences is not entirely new, and the originality lies mainly in the specific application and architecture choices.
+  - **Scientific importance** The problem is important. TCR-based immunotherapy is a growing field, and computational tools that can reduce the experimental screening burden would be valuable. However, the current evidence does not fully establish that the model provides a significant practical advantage over simpler approaches, which limits the immediate scientific impact.
+  - **Interdisciplinary readership** The work bridges computational biology, immunology, and machine learning. The writing is generally accessible, though some sections (e.g., the detailed architecture description) may be challenging for non-specialists. The wet-lab validation helps make the work relevant to experimental immunologists.
+  - **Technical soundness** The technical approach is generally sound, but several concerns need to be addressed: the statistical rigor of performance comparisons, the quantification of wet-lab success rates, and the completeness of the benchmarking against baselines. The leakage-controlled analysis is a positive feature.
+  - **Readability for nonspecialists** The manuscript is reasonably well-structured, with clear figures and a logical flow from model description to evaluation. However, the Methods section is dense, and some terms (e.g., "integrated gradients", "ipTM scores") may require additional explanation for a broader audience.
+- **Recommendation posture** Supportive if technical concerns are resolved. The manuscript addresses a relevant problem and presents a reasonable approach, but the strength of the conclusions is currently limited by the lack of statistical rigor in key comparisons and the incomplete quantification of the wet-lab validation. If the authors can address these concerns, the work would be a valuable contribution to the field.

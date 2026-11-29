@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose DASTevolve, a framework that represents protein design tasks as two linked abstract syntax trees (functional and structural), uses an LLM to propose program revisions from evaluation feedback, and employs a sequence optimizer within compiled constraints. They report improved performance over controls in an α-synuclein binder-design ablation and evidence of program-level revisions in an enzyme-scaffold redesign comparison, with additional case studies in antibody design, peptide selectivity, and ligand-responsive design.
+- **Visible evidence base** Abstract text only; specific numerical results for the binder-design ablation and qualitative observations for the enzyme-scaffold comparison
+- **Missing materials affecting confidence** Full methods, all figures and tables, control definitions, hyperparameters, statistical analyses, case study details, and code availability
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting framework that combines program synthesis with protein design, and the reported results suggest potential utility. However, the evidence provided is insufficient to establish the core claims. The primary comparison relies on a single metric from one ablation, and the enzyme-scaffold result is qualitative with no statistical backing. The representation's claimed advantages over existing methods are not rigorously demonstrated. The work may be of interest to the protein design and AI-for-science communities, but the current evidence base does not support the strength of the conclusions drawn.
+- **Who would be interested in the results, and why** Researchers in computational protein design, particularly those working on multi-objective optimization and design-space exploration, would find the program-based representation and LLM-driven revision loop relevant. The broader AI-for-science community, especially those interested in LLM agents for scientific tasks, may also find the approach novel. Practitioners in antibody engineering and enzyme design could benefit if the method's advantages are confirmed with stronger evidence.
+- **Major strengths** The conceptual framing of design tasks as linked abstract syntax trees is a potentially useful abstraction that could improve interpretability and traceability. The use of LLMs to revise executable programs from evaluation feedback is timely and aligns with recent advances in coding agents. The explicit separation of functional objectives from structural edit locations is a thoughtful design choice that may address a real limitation in current methods.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "the best feasible DASTevolve candidate achieved an ESMFold binder-chain confidence score (pLDDT) of 63.1, compared with 52.9 for the strongest of three controls"
+  - **Evidence pointer** Abstract, binder-design ablation; location not provided
+  - **Concern** The primary quantitative claim rests on a single metric (pLDDT) from a single ablation with 2,000 candidate evaluations per method. No variance, replication, or statistical significance is reported. The difference of 10.2 points is presented without any measure of uncertainty, and it is unclear whether this difference is reproducible across seeds or initial conditions.
+  - **Why it matters** Without statistical rigor, the observed improvement could be within run-to-run variability. The claim that DASTevolve outperforms controls is central to the paper's contribution, and a single point estimate is insufficient to support it.
+  - **Resolution test** Provide multiple independent runs with variance estimates and a statistical test (e.g., bootstrap or permutation test) demonstrating that the improvement is significant. Report distributions rather than single best values.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "four of the first ten accepted proposals under region- and objective-specific feedback revised editing rules or functional mappings. Neither control trajectory showed such revisions over the same window."
+  - **Evidence pointer** Abstract, enzyme-scaffold redesign comparison; location not provided
+  - **Concern** This comparison uses "one retained trajectory per condition," meaning a sample size of one per condition. The observation that four of ten proposals in the DASTevolve trajectory involved revisions, while none did in controls, is anecdotal. With a single trajectory, this could reflect stochastic variation in LLM sampling rather than a systematic property of the method.
+  - **Why it matters** The claim that DASTevolve enables program-level revisions is a key differentiator from controls. A single trajectory per condition cannot establish that this behavior is characteristic of the method rather than a chance occurrence.
+  - **Resolution test** Run multiple trajectories per condition and report the frequency of revision-type proposals across replicates, with a statistical comparison (e.g., Fisher's exact test or a mixed-effects model).
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Claim scope
+  - **Claim pointer** "Additional case studies illustrate how the representation accommodates antibody design, peptide selectivity, and ligand-responsive design."
+  - **Evidence pointer** Abstract, case studies; location not provided
+  - **Concern** The case studies are mentioned only in passing with no results, metrics, or comparisons. It is impossible to assess whether they demonstrate genuine utility or merely feasibility.
+  - **Why it matters** The abstract implies broad applicability, but without evidence, these claims are unverifiable. If the case studies are meant to show generality, they need at least summary metrics or clear qualitative outcomes.
+  - **Resolution test** Provide quantitative or clearly defined qualitative outcomes for each case study, ideally with comparison to a baseline method.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, first paragraph; location not provided
+  - **Issue** The term "executable protein design program" is introduced without a precise definition. It is unclear what "executable" means in this context, whether the program is run by a simulator, an optimizer, or something else.
+  - **Required correction** Define the term explicitly, including what constitutes execution and how the program's output is evaluated.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Method description
+  - **Evidence pointer** Abstract, method description; location not provided
+  - **Issue** The abstract does not specify which LLM is used, how it is prompted, or how evaluation feedback is formatted. These details are critical for reproducibility.
+  - **Required correction** Include the LLM model, prompting strategy, and feedback format in the methods or supplementary materials, and reference them in the abstract.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Metric validity
+  - **Affected element** Evaluation metric
+  - **Evidence pointer** Abstract, binder-design ablation; location not provided
+  - **Issue** pLDDT from ESMFold is a confidence score, not a direct measure of binding affinity or functional performance. The abstract does not clarify whether any functional assay or binding prediction was used.
+  - **Required correction** State explicitly what pLDDT measures in this context and whether any additional validation (e.g., docking, experimental binding data) was performed.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the central quantitative and qualitative claims lack statistical support. R1-M3 is non-blocking but should be addressed to substantiate the generality claim.
+- **Assessment against Nature-style criteria** 
+  - Originality: The linked-tree representation and LLM-driven program revision loop are conceptually novel in the protein design context. This is a strength.
+  - Scientific importance: If the method's advantages are confirmed, it could offer a new paradigm for multi-objective protein design. However, the current evidence does not yet demonstrate a clear advance over existing methods.
+  - Interdisciplinary readership: The work bridges protein engineering, machine learning, and program synthesis, which could appeal to a broad audience. The abstract is accessible to nonspecialists in its framing.
+  - Technical soundness: The technical approach is plausible, but the evidence presented is insufficient to assess soundness rigorously. The lack of statistical rigor and single-trajectory comparisons are significant weaknesses.
+  - Readability for nonspecialists: The abstract is generally clear, though terms like "executable protein design program" and "compiled constraints" may require elaboration for a general audience.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framework is promising, and the work could become publishable if the authors provide rigorous statistical evidence, multiple replicates, and detailed method descriptions. I would be supportive if these technical concerns are resolved.
+
+## Risk / unsupported claims
+- The claim that DASTevolve outperforms controls in the binder-design ablation is unsupported due to lack of variance and statistical testing.
+- The claim that DASTevolve enables program-level revisions more frequently than controls is unsupported due to single-trajectory comparisons.
+- The claim that the representation accommodates antibody design, peptide selectivity, and ligand-responsive design is unverifiable without case study results.
+- The general claim that the method "preserves a traceable link from functional objectives to individual sequence edits" is plausible but not demonstrated with concrete examples in the abstract.

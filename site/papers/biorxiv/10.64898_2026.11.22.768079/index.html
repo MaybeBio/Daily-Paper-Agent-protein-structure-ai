@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TW-GMProt: Trust-Weighted Semi-Supervised Gated Modulation Protein Language Model for Antimicrobial Peptide Activity Prediction · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">5</span>
+    <div>
+      <h1>TW-GMProt: Trust-Weighted Semi-Supervised Gated Modulation Protein Language Model for Antimicrobial Peptide Activity Prediction</h1>
+      <div class="meta">Prem Singh Bist; Jagath C. Rajapakse</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-25
+         · 全文(europepmc)
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.22.768079">原文</a>
+      </div>
+      <p class="one-liner">该文提出TW-GMProt，用半监督门控蛋白语言模型预测抗菌肽活性，虽以蛋白序列为对象并采用AI方法，但核心是活性预测而非蛋白质结构计算问题，与课题关联有限。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Antibiotic resistance poses a major global health threat, underscoring the need for faster approaches to antimicrobial discovery. Antimicrobial peptides (AMPs) are promising therapeutic candidates, but experimental activity screening remains costly and time-consuming. We introduce TW-GMProt, a trust-weighted semi-supervised gated modulation protein language model for quantitative AMP activity prediction. It integrates pretrained protein language model representations with convolutional neural networks through a gated modulation strategy, complemented by biophysical priors. To address the scarcity of experimental data, the framework further employs trust-weighted semi-supervised learning to leverage a large collection of unlabeled antimicrobial peptides through pseudo-labeling. For minimum inhibitory concentration (MIC) prediction against Escherichia coli, TW-GMProt achieved an RMSE of 0.434, Kendall’s τ of 0.582, R 2 of 0.622, and Pearson’s r of 0.792. Compared with MSCMamba, these results correspond to a significant reduction of over 17% lower RMSE ( p = 1.95 × 10 − 3 ), over 25% higher Kendall’s τ , over 30% higher R 2 , and more than 15% higher Pearson correlation. Comparable predictive performance was observed for Staphylococcus aureus, supporting the applicability of the framework across Gram-negative and Gram-positive bacteria. These results demonstrate that combining gated multimodal representation learning with trust-weighted semi-supervised training provides an effective strategy for AMP activity prediction.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">抗生素耐药性构成重大全球健康威胁，凸显了加快抗菌药物发现方法的必要性。抗菌肽 (antimicrobial peptides, AMPs) 是有前景的治疗候选物，但实验活性筛选仍成本高昂且耗时。我们引入TW-GMProt，一种用于定量AMP活性预测的信任加权半监督门控调制蛋白质语言模型。它通过门控调制策略整合预训练蛋白质语言模型表示与卷积神经网络，并辅以生物物理先验。为解决实验数据稀缺问题，该框架进一步采用信任加权半监督学习，通过伪标签利用大量未标记抗菌肽。针对大肠杆菌 (Escherichia coli) 的最低抑菌浓度 (minimum inhibitory concentration, MIC) 预测，TW-GMProt实现了RMSE为0.434、Kendall’s τ为0.582、R²为0.622、Pearson’s r为0.792。与MSCMamba相比，这些结果对应RMSE显著降低超过17% (p = 1.95 × 10⁻³)、Kendall’s τ提高超过25%、R²提高超过30%、Pearson相关性提高超过15%。对金黄色葡萄球菌 (Staphylococcus aureus) 观察到相当的预测性能，支持该框架在革兰氏阴性菌和革兰氏阳性菌中的适用性。这些结果表明，将门控多模态表示学习与信任加权半监督训练相结合，为AMP活性预测提供了有效策略。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：TW-GMProt: Trust-Weighted Semi-Supervised Gated Modulation Protein Language Model for Antimicrobial Peptide Activity Prediction</li>
+<li><strong>作者</strong>：Prem Singh Bist; Jagath C. Rajapakse</li>
+<li><strong>单位</strong>：未提供（推测为新加坡南洋理工大学计算机科学与工程学院生物医学计算组，SCSE-Biomedical-Computing-Group）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 应用研究）</li>
+<li><strong>领域</strong>：蛋白质语言模型 × 抗菌肽活性预测（回归任务）</li>
+<li><strong>关键词</strong>：antimicrobial peptides (AMPs), minimum inhibitory concentration (MIC), protein language model, semi-supervised learning, gated modulation, pseudo-labeling</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.22.768079</li>
+<li><strong>代码</strong>：https://github.com/SCSE-Biomedical-Computing-Group/GMProt</li>
+<li><strong>数据</strong>：https://doi.org/10.5281/zenodo.20740473</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>序列-功能预测</strong>子方向，具体为抗菌肽（AMP）最小抑菌浓度（MIC）的定量回归预测。其核心贡献在于：(1) 将预训练蛋白质语言模型（ProtT5）与 CNN 门控调制结合，实现多模态特征融合；(2) 引入信任加权半监督学习，利用大规模无标注 AMP 序列缓解实验数据稀缺问题。与结构预测（如 AlphaFold）不同，本文聚焦于<strong>序列-活性映射</strong>，但其门控调制架构、半监督训练策略和可解释性分析（Integrated Gradients + 基序发现）对蛋白质结构相关计算研究具有直接的方法学迁移价值。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出 TW-GMProt，通过 ProtT5 蛋白质语言模型嵌入与 CNN 门控调制（gated modulation）结合、辅以物理化学先验特征，并采用信任加权伪标签半监督学习利用 47,215 条无标注 AMP 序列，在大肠杆菌 MIC 预测任务上达到 RMSE 0.435、Kendall's τ 0.583、R² 0.623、Pearson's r 0.793，较 MSCMamba 降低 17% 以上 RMSE（p = 1.95×10⁻³），并在金黄色葡萄球菌和铜绿假单胞菌上表现出一致性。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在大规模实验标注数据稀缺的条件下，实现抗菌肽（AMP）最小抑菌浓度（MIC）的<strong>定量</strong>预测（而非仅二分类活性/非活性）？</li>
+<li><strong>为什么重要</strong>：抗生素耐药性构成全球健康威胁，AMP 是重要替代候选；但实验测定 MIC 成本高、周期长，计算预测可加速候选肽筛选与优先排序。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>多数现有方法（如 IAMPCN、AI4AMP、AMPDLMD）聚焦于<strong>二分类</strong>（是否抗菌），缺乏定量活性预测能力；</li>
+<li>MSCMamba 虽引入回归，但仅依赖有限的实验标注数据，泛化能力受限；</li>
+<li>传统特征工程（物理化学描述符）缺乏序列上下文信息，而纯 PLM 嵌入可能忽略局部基序（motif）等关键模式。</li>
+<li><strong>精确研究问题</strong>：Can a trust-weighted semi-supervised gated modulation framework that integrates pretrained protein language model representations with CNN-derived local motif information and biophysical priors achieve significantly better quantitative AMP activity (MIC) prediction than existing supervised baselines under limited experimental data conditions?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文 Introduction 与 References 构建，标注为「仅本文框架」，未经外部系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期：手工特征 + 传统 ML</td>
+<td>物理化学描述符 + SVM/RF 等</td>
+<td>可解释、计算轻量</td>
+<td>特征工程依赖领域知识，缺乏序列上下文</td>
+<td>本文保留物理化学特征作为补充模态</td>
+</tr>
+<tr>
+<td>中期：深度学习分类</td>
+<td>IAMPCN、AI4AMP、AMPDLMD</td>
+<td>自动特征学习，性能提升</td>
+<td>多为二分类，缺乏定量活性预测</td>
+<td>本文聚焦 MIC 回归</td>
+</tr>
+<tr>
+<td>近期：PLM 嵌入</td>
+<td>ProtT5、ESM2、ProtBERT</td>
+<td>捕获长程依赖与进化信息</td>
+<td>对短肽局部基序不敏感；标注数据需求大</td>
+<td>本文采用 ProtT5 作为主嵌入</td>
+</tr>
+<tr>
+<td>最新：序列建模 + 回归</td>
+<td>MSCMamba</td>
+<td>引入 Mamba 架构做回归</td>
+<td>仅用实验标注数据，未利用大规模无标注序列</td>
+<td>本文引入半监督 + 门控调制</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：在「PLM 嵌入 + 局部基序捕获 + 半监督利用无标注数据」的交汇处，提出统一框架 TW-GMProt。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验标注数据稀缺</td>
+<td>大肠杆菌仅 4,793 条有效 MIC 标注；金黄色葡萄球菌 4,381 条；铜绿假单胞菌 2,722 条</td>
+<td>MIC 实验测定成本高、耗时，难以大规模扩展</td>
+<td>Methods-Datasets 节</td>
+</tr>
+<tr>
+<td>现有方法多为二分类</td>
+<td>无法区分不同活性水平，难以支持候选肽优先级排序</td>
+<td>历史数据集多为定性标注，回归任务建模难度更高</td>
+<td>Introduction 节</td>
+</tr>
+<tr>
+<td>纯 PLM 嵌入忽略局部基序</td>
+<td>短肽的功能常由局部序列模式（如疏水-阳离子残基组合）决定</td>
+<td>PLM 全局上下文嵌入可能稀释局部模式信号</td>
+<td>Methods-Gated Modulation 节</td>
+</tr>
+<tr>
+<td>半监督伪标签可能引入噪声</td>
+<td>无标注数据生成的伪标签可能不准确，直接使用会损害模型</td>
+<td>伪标签来自不完美的教师模型，存在系统性偏差</td>
+<td>Methods-Trust-Weighted Pseudo-Label Learning 节</td>
+</tr>
+<tr>
+<td>复杂融合机制收益有限</td>
+<td>注意力加权融合、交叉注意力未带来显著提升</td>
+<td>已学习的高层表示已足够信息丰富，额外融合增加复杂度</td>
+<td>Results-Ablation Studies 节（Table 4）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>TW-GMProt 是一个三模态融合的回归模型：
+- <strong>模态 A</strong>：ProtT5 嵌入 → 全局池化 → 稠密层 → 10 头 Transformer → MLP，得到 128 维序列表示；
+- <strong>模态 B</strong>：CNN 多尺度卷积（kernel 3/5/7/11）提取局部基序 → 128 维表示，并通过 tanh 门控以 τ=0.2% 的比例调制 ProtT5 表示；
+- <strong>模态 C</strong>：工程特征（32 维物理化学 + 20 维 BLOSUM62 + 32 维位置编码 = 84 维）→ MLP → 128 维；
+- 三模态表示拼接 → 最终回归层输出 MIC。</p>
+<p>训练采用<strong>两阶段策略</strong>：
+- <strong>阶段 0</strong>：仅用实验标注数据训练教师模型；
+- <strong>阶段 1</strong>：教师模型为 47,215 条无标注 AMP 序列生成伪 MIC 标签，以信任权重（实验样本权重 1.0，伪标签样本权重按数据集规模比归一化）联合训练；
+- <strong>阶段 2</strong>：仅用实验标注数据微调，消除伪标签偏差。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>门控调制优于独立特征提取</strong>：CNN 不独立预测，而是以极小比例（τ=0.2%）调制 PLM 嵌入，在保留全局上下文的同时补充局部基序信息，避免 CNN 在小数据上过拟合；</li>
+<li><strong>信任加权是半监督成功的关键</strong>：不是简单拼接伪标签，而是通过权重归一化确保实验标注始终主导优化方向，伪标签仅扩展序列空间覆盖；</li>
+<li><strong>两阶段训练消除伪标签偏差</strong>：联合训练后必须回到纯实验数据微调，防止模型对教师模型的错误模式过拟合。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>「调制」优于「拼接」</strong>：在多模态融合中，用强模型（PLM）作为主干、弱模型（CNN）作为微调信号源，可能比平等融合更鲁棒，尤其在小数据场景；</li>
+<li><strong>半监督的「信任」应显式建模</strong>：伪标签的价值不仅在于数量，更在于如何控制其影响力——权重归一化 + 两阶段训练是简单有效的方案；</li>
+<li><strong>可解释性分析可反哺架构设计</strong>：Integrated Gradients 揭示的基序模式（疏水-阳离子组合）与 AMP 已知作用机制一致，说明模型学到了生物学上合理的特征。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：
+- 标注数据：AMP 氨基酸序列 + 实验 MIC 值（大肠杆菌 4,793 条；金黄色葡萄球菌 4,381 条；铜绿假单胞菌 2,722 条）
+- 无标注数据：47,215 条 AMP 序列（经 60% 序列一致性聚类去冗余）</p>
+<p><strong>输出</strong>：预测 MIC 值（连续标量）</p>
+<p><strong>模块</strong>：
+1. <strong>ProtT5 嵌入模块</strong>：'Rostlab/prot_t5_xl_uniref50' 生成 1024 维残基级嵌入 → 全局池化 → 稠密层（1024→512）→ 10 头 Transformer → MLP（256→128）→ x_P ∈ ℝ¹²⁸
+2. <strong>CNN 门控调制模块</strong>：4 个并行 1D 卷积（kernel 3/5/7/11）→ 全局最大池化 → 拼接 → 投影到 128 维 → tanh 门控 → 以 τ=0.2% 比例调制 x_P → x₁
+3. <strong>工程特征模块</strong>：32 维物理化学描述符（modLamp）+ 20 维 BLOSUM62 组成向量 + 32 维正弦位置编码 = 84 维 → MLP → x₂ ∈ ℝ¹²⁸
+4. <strong>融合与回归</strong>：x₁ 与 x₂ 拼接 → 稠密层 → 输出 MIC</p>
+<p><strong>训练流程</strong>：
+1. 仅用标注数据训练教师模型（MSE loss）
+2. 教师模型为无标注数据生成伪 MIC 标签
+3. 联合训练：标注样本权重 1.0，伪标签样本权重按 λ·(N_labeled/N_pseudo) 归一化
+4. 仅用标注数据微调最终模型</p>
+<p><strong>工具</strong>：TensorFlow 2.13 / Python 3.10 / NVIDIA A100 GPU / Hugging Face Transformers 4.57.3 / PyTorch 2.9.1</p>
+<p><strong>评测协议</strong>：五折分层交叉验证；指标包括 RMSE、Kendall's τ、R²、Pearson's r；50 次运行（10 个随机种子 × 5 个独立 hold-out 数据集）评估鲁棒性</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ProtT5 嵌入 + Transformer</td>
+<td>捕获全局序列上下文与长程依赖</td>
+<td>PLM 预训练编码了丰富的进化与结构信息</td>
+<td>输入：氨基酸序列；输出：128 维 x_P</td>
+<td>Table 5 显示 ProtT5 优于 ProtBERT 和 ESM2</td>
+<td>预期显著降维性能（PLM 是主特征来源）</td>
+</tr>
+<tr>
+<td>CNN 多尺度卷积</td>
+<td>提取局部基序（motif）模式</td>
+<td>短肽功能常由局部序列模式决定，PLM 可能稀释局部信号</td>
+<td>输入：序列嵌入；输出：128 维门控信号</td>
+<td>Table 3 显示 CNN 门控变体优于无 CNN 基线</td>
+<td>预期局部基序信息丢失，性能中等下降</td>
+</tr>
+<tr>
+<td>tanh 门控调制（τ=0.2%）</td>
+<td>以极小比例将 CNN 信号注入 PLM 表示</td>
+<td>避免 CNN 在小数据上过拟合，同时补充局部信息</td>
+<td>输入：x_P 与 CNN 输出；输出：调制后 x₁</td>
+<td>文中称 τ 经消融实验选定</td>
+<td>预期 τ 过高引入噪声、过低丢失局部信息</td>
+</tr>
+<tr>
+<td>工程特征模块（物理化学 + BLOSUM62 + 位置编码）</td>
+<td>提供生化、进化、序列顺序先验</td>
+<td>物理化学性质（如疏水性、电荷）直接关联膜相互作用</td>
+<td>输入：序列；输出：128 维 x₂</td>
+<td>Figure 4B 显示工程特征有贡献但小于 PLM</td>
+<td>预期性能中等下降，可解释性降低</td>
+</tr>
+<tr>
+<td>信任加权半监督</td>
+<td>利用 47,215 条无标注 AMP 序列扩展训练数据</td>
+<td>实验标注稀缺，无标注数据丰富</td>
+<td>输入：标注 + 伪标签数据；输出：联合训练模型</td>
+<td>Table 2 显示半监督比纯监督 RMSE 降低 9.56%</td>
+<td>预期小数据场景性能显著下降</td>
+</tr>
+<tr>
+<td>两阶段训练（联合→纯标注微调）</td>
+<td>消除伪标签偏差</td>
+<td>伪标签可能含系统性错误，直接使用会损害最终模型</td>
+<td>输入：阶段 1 联合训练模型；输出：微调后最终模型</td>
+<td>文中称该策略缓解伪标签偏差</td>
+<td>预期伪标签噪声被放大，性能下降</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>符号含义</th>
+<th>用途</th>
+<th>直觉</th>
+<th>来源指针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ProtT5(s) ∈ ℝ^(L×1024)</td>
+<td>s：氨基酸序列；L：序列长度</td>
+<td>生成残基级嵌入</td>
+<td>每个残基由 1024 维上下文向量表示</td>
+<td>Methods-Gated Modulation 节</td>
+</tr>
+<tr>
+<td>x₁ = x_P + τ·tanh(CNN(s)) ⊙ x_P</td>
+<td>τ：门控系数（0.2%）；⊙：Hadamard 积</td>
+<td>CNN 调制 PLM 嵌入</td>
+<td>以极小比例微调 PLM 表示，补充局部基序</td>
+<td>Methods-Gated Modulation 节</td>
+</tr>
+<tr>
+<td>w_pseudo = λ·(N_labeled/N_pseudo)</td>
+<td>λ：基础伪标签权重；N：样本数</td>
+<td>归一化伪标签权重</td>
+<td>防止大量伪标签样本主导优化</td>
+<td>Methods-Trust-Weighted Pseudo-Label Learning 节</td>
+</tr>
+<tr>
+<td>L = Σ w_i·(y_i - ŷ_i)²</td>
+<td>w_i：样本权重；y_i：真实/伪 MIC；ŷ_i：预测</td>
+<td>加权 MSE 损失</td>
+<td>标注样本权重高，伪标签样本权重低</td>
+<td>Methods-Trust-Weighted Pseudo-Label Learning 节</td>
+</tr>
+<tr>
+<td>PE(p, i) = sin(p/10000^(2i/d))</td>
+<td>p：位置；i：维度索引；d：编码维度</td>
+<td>正弦位置编码</td>
+<td>编码残基顺序信息</td>
+<td>Methods-Engineered Sequence Features 节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：
+- 标注数据：GRAMPA 数据库（整合 DBAASP、APD、DADP、DRAMP、YADAMP），大肠杆菌 9,150 条原始记录 → 预处理后 4,793 条唯一肽；金黄色葡萄球菌 8,954 → 4,381 条；铜绿假单胞菌 4,966 → 2,722 条
+- 无标注数据：47,215 条 AMP 序列（60% 序列一致性聚类去冗余）
+- 预处理：去除非常规氨基酸、无效 MIC 值；重复肽 MIC 取几何平均</p>
+<p><strong>基线方法</strong>：MSCMamba、IAMPCN、AI4AMP、AMPDLMD、KNN、AMPpred-MFA、TranslmbAMP、WittenCNN（共 8 种）</p>
+<p><strong>评测协议</strong>：五折分层交叉验证；指标 RMSE、Kendall's τ、R²、Pearson's r；50 次运行（10 种子 × 5 hold-out）配对 Wilcoxon 符号秩检验</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总体性能（大肠杆菌）</td>
+<td>TW-GMProt 优于所有基线</td>
+<td>8 种基线方法，五折交叉验证</td>
+<td>RMSE 0.435，τ 0.583，R² 0.623，r 0.793</td>
+<td>框架在 MIC 回归上达到 SOTA</td>
+<td>未与其他半监督方法对比</td>
+<td>Results-Overall Performance，Table 1</td>
+</tr>
+<tr>
+<td>与 MSCMamba 统计检验</td>
+<td>改进具有统计显著性</td>
+<td>50 次运行配对 Wilcoxon 检验</td>
+<td>p = 1.95×10⁻³（RMSE）</td>
+<td>RMSE 降低 &gt;17%，τ 提高 &gt;25%，R² 提高 &gt;30%，r 提高 &gt;15%</td>
+<td>未报告效应量</td>
+<td>Results-Overall Performance</td>
+</tr>
+<tr>
+<td>半监督消融</td>
+<td>信任加权半监督优于纯监督</td>
+<td>有/无伪标签数据对比</td>
+<td>RMSE 0.435 vs 0.481（9.56% 降低）</td>
+<td>半监督有效利用无标注数据</td>
+<td>未比较不同 λ 值</td>
+<td>Results-Overall Performance，Table 2</td>
+</tr>
+<tr>
+<td>架构消融（Table 3）</td>
+<td>CNN 门控调制贡献</td>
+<td>逐步添加组件</td>
+<td>各组件逐步提升性能</td>
+<td>门控调制优于独立 CNN</td>
+<td>未报告各组件单独消融的统计检验</td>
+<td>Results-Ablation Studies</td>
+</tr>
+<tr>
+<td>融合策略对比（Table 4）</td>
+<td>简单拼接优于注意力/交叉注意力</td>
+<td>三种融合方式</td>
+<td>拼接最优</td>
+<td>复杂融合无额外收益</td>
+<td>未在更大数据集验证</td>
+<td>Results-Ablation Studies</td>
+</tr>
+<tr>
+<td>嵌入模型对比（Table 5）</td>
+<td>ProtT5 优于 ProtBERT/ESM2</td>
+<td>三种 PLM 嵌入</td>
+<td>ProtT5 最佳</td>
+<td>span-masked 目标更适合短肽</td>
+<td>未测试更多 PLM</td>
+<td>Results-Ablation Studies</td>
+</tr>
+<tr>
+<td>跨菌种泛化</td>
+<td>框架适用于其他菌种</td>
+<td>金黄色葡萄球菌、铜绿假单胞菌独立训练测试</td>
+<td>性能与大肠杆菌相当</td>
+<td>框架跨菌种泛化</td>
+<td>未做跨菌种迁移（训练大肠杆菌测试其他）</td>
+<td>Results-Model Generalizability，Table 6</td>
+</tr>
+<tr>
+<td>基序发现</td>
+<td>模型捕获 AMP 相关序列模式</td>
+<td>256 条测试序列 Integrated Gradients + 类 TF-MoDISco 聚类</td>
+<td>11 个候选基序，富集疏水残基（F/I/L）和 K</td>
+<td>模型学到生物学合理的特征</td>
+<td>未做湿实验验证基序功能</td>
+<td>Results-Motif Discovery，Table 7</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>：本文解决的是<strong>抗菌肽 MIC 定量回归预测</strong>，而非结构预测或生成任务。模型输入为氨基酸序列，输出为连续 MIC 值。</p>
+<p><strong>有边界的结论</strong>：
+1. 在大肠杆菌 MIC 预测上，TW-GMProt 的 RMSE 为 0.435，显著优于 MSCMamba（p = 1.95×10⁻³），相对改进 &gt;17%；
+2. 信任加权半监督学习比纯监督训练降低 RMSE 9.56%（0.481 → 0.435），说明无标注 AMP 序列确实提供了有用信号；
+3. 门控调制（τ=0.2%）优于独立 CNN 特征提取，但<strong>仅在当前数据规模下验证</strong>；
+4. 模型在金黄色葡萄球菌和铜绿假单胞菌上表现一致，但<strong>未测试跨菌种迁移</strong>（即用大肠杆菌训练的模型直接预测其他菌种）；
+5. 基序分析发现的疏水-阳离子模式与 AMP 已知特征一致，但<strong>纯计算推断，未经实验验证</strong>。</p>
+<p><strong>不能得出的结论</strong>：
+- 不能声称 TW-GMProt 在<strong>所有</strong> AMP 预测任务上 SOTA（仅测试了 3 种菌种）；
+- 不能声称半监督策略<strong>总是</strong>有效（仅测试了 1 个无标注数据集，λ 未做系统调优）；
+- 不能声称发现的基序<strong>确实</strong>是功能相关位点（无湿实验验证）；
+- 不能声称模型可替代实验测定（RMSE 0.435 在 log 尺度上仍有一定误差）。</p>
+<p><strong>不确定性</strong>：预印本未经同行评审；代码与数据虽公开但复现性未独立验证；与 MSCMamba 的对比未报告计算成本差异。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>伪标签可能传播系统性误差</td>
+<td>信任加权缓解但未完全消除</td>
+<td>引入肽特异性置信度估计（如集成分歧、不确定性加权）</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>框架仅在有限菌种上验证</td>
+<td>仅测试大肠杆菌、金黄色葡萄球菌、铜绿假单胞菌</td>
+<td>扩展至更多菌种和独立数据集</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>基序发现为计算推断</td>
+<td>未通过实验验证基序功能</td>
+<td>湿实验验证候选基序</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>当前聚焦抗菌肽</td>
+<td>未测试其他肽活性任务</td>
+<td>扩展至抗病毒、抗真菌等任务</td>
+<td>Discussion 节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>与 MSCMamba 的对比仅报告 p 值，未报告效应量或置信区间</td>
+<td>统计显著性 ≠ 实际效果大小；50 次运行的分布未展示</td>
+<td>读者无法判断改进的实际幅度</td>
+<td>要求作者提供 RMSE 分布箱线图或 95% CI</td>
+<td>Results-Overall Performance</td>
+</tr>
+<tr>
+<td>半监督增益可能部分来自数据增强而非「信任加权」</td>
+<td>未对比「无权重均匀伪标签」基线</td>
+<td>无法区分信任加权的独立贡献</td>
+<td>增加均匀权重伪标签消融实验</td>
+<td>Table 2 仅对比有/无半监督</td>
+</tr>
+<tr>
+<td>τ=0.2% 的门控比例极小，CNN 实际影响力存疑</td>
+<td>0.2% 的调制幅度可能接近数值噪声</td>
+<td>若 CNN 贡献可忽略，则「门控调制」的核心创新点被削弱</td>
+<td>报告不同 τ 值（0.1%~5%）的完整消融曲线</td>
+<td>Methods-Gated Modulation 节</td>
+</tr>
+<tr>
+<td>无标注数据与标注数据可能分布不一致</td>
+<td>47,215 条 AMP 序列来源未详细说明，可能存在域偏移</td>
+<td>伪标签质量取决于教师模型在无标注数据分布上的泛化能力</td>
+<td>分析标注/无标注数据的序列相似性分布</td>
+<td>Methods-Datasets 节</td>
+</tr>
+<tr>
+<td>基序发现方法依赖 CNN 的 IG 归因，但 CNN 仅贡献 0.2% 调制</td>
+<td>归因分析的对象是影响力极小的模块，结论可能不稳定</td>
+<td>基序发现的可靠性存疑</td>
+<td>对 PLM 嵌入本身做 IG 归因并对比</td>
+<td>Results-Motif Discovery</td>
+</tr>
+<tr>
+<td>未报告推理计算成本</td>
+<td>MSCMamba 可能更高效；「更好」需结合效率评估</td>
+<td>实际应用中计算成本是关键考量</td>
+<td>对比推理时间、参数量、显存占用</td>
+<td>全文未提供</td>
+</tr>
+<tr>
+<td>预印本未经同行评审</td>
+<td>方法细节可能不完整，复现性未验证</td>
+<td>结论需谨慎对待</td>
+<td>等待正式发表或独立复现</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>门控调制（Gated Modulation）策略</strong>：用强预训练模型（PLM）作为主干，弱模型（CNN）以极小比例（τ=0.2%）调制主干表示，而非平等融合。这一思路可迁移到蛋白质结构预测/生成任务中——例如用 AlphaFold 的 Evoformer 表示作为主干，用局部结构基序检测器（如二级结构预测头）以门控方式微调表示，避免小数据过拟合。</p>
+</li>
+<li>
+<p><strong>信任加权半监督的通用框架</strong>：权重归一化（w_pseudo = λ·N_labeled/N_pseudo）+ 两阶段训练（联合训练→纯标注微调）是简单有效的半监督配方。可迁移到任何标注稀缺的蛋白质计算任务（如突变效应预测、结合亲和力预测），尤其当存在大量无标注序列/结构时。</p>
+</li>
+<li>
+<p><strong>「拼接优于复杂融合」的经验</strong>：在已学习的高层表示上，注意力融合/交叉注意力未带来增益。这提示在蛋白质表示学习中，简单拼接 + 强正则化可能优于复杂注意力机制，尤其在数据量有限时。</p>
+</li>
+<li>
+<p><strong>可解释性分析反哺架构设计</strong>：Integrated Gradients + 基序聚类（类 TF-MoDISco）可验证模型是否学到生物学合理的模式。此流程可迁移到结构预测任务中，用于验证模型是否捕获已知结构基序（如 β-发夹、α-螺旋疏水面）。</p>
+</li>
+<li>
+<p><strong>跨菌种验证的简洁方案</strong>：不迁移训练，直接独立训练/测试不同菌种数据集，验证框架通用性。此方案可迁移到蛋白质设计任务中，用于验证模型在不同蛋白家族上的泛化能力。</p>
+</li>
+<li>
+<p><strong>消融实验的层次化设计</strong>：从序列模型 → +CNN → +门控 → +工程特征 → +半监督，逐步累加并报告各步骤增益。此消融范式适用于任何多模态蛋白质计算模型，可清晰归因各组件贡献。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>GRAMPA 数据库</strong>（Filippov and Shkirskaya, 2019）：整合 DBAASP、APD、DADP、DRAMP、YADAMP 的 AMP 活性数据库，与 AMP 领域常用数据库（如 CAMP、dbAMP）互补。可用于 AMP 相关计算研究的基准数据。</li>
+<li><strong>ProtT5</strong>（Elnaggar et al., 2022, IEEE T-PAMI）：基于 T5 架构的蛋白质语言模型，在多种蛋白质预测任务上表现优异。本文验证了其在短肽（AMP）上的有效性，与 ESM2（Lin et al., 2023）和 ProtBERT 形成对比。</li>
+<li><strong>MSCMamba</strong>（He et al., 2025）：基于 Mamba 架构的 AMP 活性预测模型，本文的主要对比基线。Mamba 架构在长序列建模上具有线性复杂度优势，但本文结果显示 ProtT5+CNN 门控在 AMP 短肽上更优。</li>
+<li><strong>TF-MoDISco</strong>（Shrikumar et al., 2018）：原用于 DNA 基序发现，本文将其思想迁移到蛋白质序列基序发现，展示了计算生物学方法跨模态迁移的可行性。</li>
+<li><strong>半监督学习在蛋白质预测中的应用</strong>：与伪标签（pseudo-labeling）在蛋白质属性预测中的其他工作（如利用 UniRef 聚类数据）思路一致，本文的信任加权策略是对该方向的细化。</li>
+<li><strong>门控机制</strong>：与 LSTM/GRU 的门控思想、以及多模态融合中的门控注意力（gated attention）相关，但本文将其用于「预训练表示 + 局部特征」的微调场景，具有新意。</li>
+<li><strong>与结构预测的关联</strong>：本文虽不涉及结构，但其「PLM 嵌入 + 局部模式调制」的架构与 AlphaFold 中「Evoformer 全局表示 + 结构模块局部精化」的思想有相似性，可作为结构预测中多尺度特征融合的参考。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：GateStruct——门控调制策略迁移至蛋白质结构预测精化
+   - <strong>来源局限/观察</strong>：本文 τ=0.2% 门控调制在序列-活性任务上有效；结构预测中，局部结构基序（如二级结构、接触图）对全局结构精化同样重要
+   - <strong>核心假设</strong>：在 AlphaFold 类模型的 Structure Module 中，以极小比例门控注入局部结构先验（如 PDB 中提取的二级结构片段），可提升无 MSA 或孤儿蛋白的结构预测精度
+   - <strong>初步方法</strong>：在 Evoformer 输出上添加门控残差连接，门控信号来自二级结构预测头；τ 经消融选定
+   - <strong>验证方式</strong>：CASP15 孤儿蛋白子集 + CAMEO 连续评测；对比有无门控的 pLDDT 和 TM-score
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：TrustFold——信任加权半监督用于蛋白质构象生成
+   - <strong>来源局限/观察</strong>：本文信任加权半监督有效利用无标注序列；蛋白质构象生成中，实验结构（PDB）远少于序列数据，大量无标注序列可辅助构象空间约束
+   - <strong>核心假设</strong>：以实验结构为高置信标注、以 AlphaFold 预测结构为低置信伪标注，信任加权训练可提升生成模型的构象多样性与物理合理性
+   - <strong>初步方法</strong>：在扩散模型（如 FrameFlow、RFdiffusion）训练中，对 PDB 结构权重 1.0、AF2 预测结构权重 λ·(N_PDB/N_AF2)，两阶段训练（联合→PDB 微调）
+   - <strong>验证方式</strong>：自回归（self-consistency）TM-score、Rosetta 能量评估、与仅 PDB 训练对比
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：MotifAttn——基序级注意力用于分子对接热点预测
+   - <strong>来源局限/观察</strong>：本文基序发现揭示疏水-阳离子模式与 AMP 活性相关；蛋白-蛋白/蛋白-肽对接中，热点残基（hotspot）常呈局部基序模式
+   - <strong>核心假设</strong>：在对接打分函数中引入基序级注意力（而非残基级），可提升对界面热点残基的识别精度
+   - <strong>初步方法</strong>：从 PDB 界面提取热点基序，训练基序检测器；在对接打分网络中，以门控方式注入基序信号
+   - <strong>验证方式</strong>：用 Docking Benchmark 5.5 评估；对比有无基序注意力的 Top-1 命中率
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：SemiDesign——半监督序列设计利用无标注结构
+   - <strong>来源局限/观察</strong>：本文半监督策略缓解标注稀缺；蛋白质设计中，实验功能标注（如结合亲和力）稀缺，但大量无标注结构可提供折叠约束
+   - <strong>核心假设</strong>：以实验功能数据为高置信标注、以结构预测稳定性（如 pLDDT）为低置信伪标注，信任加权训练可提升设计序列的实验成功率
+   - <strong>初步方法</strong>：在 ProteinMPNN 类模型训练中，对实验阳性序列权重 1.0、高 pLDDT 预测序列权重 λ·(N_pos/N_pseudo)
+   - <strong>验证方式</strong>：湿实验验证 Top-10 设计序列的表达与功能；对比无半监督基线
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：UncertaintyAMP——不确定性感知的 AMP 活性预测
+   - <strong>来源局限/观察</strong>：本文信任加权使用统一权重，作者在 Discussion 中提出未来可用不确定性加权；不同伪标签的可靠性差异大
+   - <strong>核心假设</strong>：用集成分歧或 MC-Dropout 估计伪标签不确定性，以不确定性倒数作为权重，可进一步提升半监督效果
+   - <strong>初步方法</strong>：在 TW-GMProt 框架中，教师模型集成 5 个种子，伪标签权重 w_i = λ·(N_labeled/N_pseudo)·(1/uncertainty_i)
+   - <strong>验证方式</strong>：与统一权重对比 RMSE、τ；分析不确定性-误差相关性
+   - <strong>创新状态</strong>：unverified（作者在 Discussion 中提及，但未实现）</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods, results, discussion) as provided</li>
+<li><strong>Assessment boundary</strong> Scientific and technical evaluation of the manuscript as submitted to bioRxiv; no comparison to other unpublished work; no editorial decision</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose TW-GMProt, a trust-weighted semi-supervised gated modulation protein language model for quantitative antimicrobial peptide (AMP) activity prediction (minimum inhibitory concentration, MIC). The model integrates ProtT5 embeddings with CNN-based gated modulation and engineered sequence features (physicochemical, BLOSUM62, positional encodings). A teacher model generates pseudo-labels for unlabeled AMP sequences, which are incorporated with reduced weights during joint training, followed by fine-tuning on experimental labels only. The authors report improved predictive performance over eight baselines, including MSCMAMBA, on E. coli data, with generalizability to S. aureus and P. aeruginosa.</li>
+<li><strong>Visible evidence base</strong> Abstract; Introduction; Materials and Methods (Datasets, Model Architecture, Gated Modulation Protein Language Embedding, Engineered Sequence Features, Prediction of MIC, Trust-Weighted Pseudo-Label Learning, Two-Stage Training, Implementation Details); Results (Overall Performance, Ablation Studies, Model Generalizability across Bacterial Species, Interpretability Analysis, Model Assessment for Discovering AMP-Associated Motifs); Discussion and Conclusion; Data availability statement</li>
+<li><strong>Missing materials affecting confidence</strong> Full experimental results tables (Tables 1-7 referenced but not provided); figures (Figures 1-5 referenced but not provided); supplementary sections S1-S4 referenced but not provided; baseline implementation details; hyperparameter settings; statistical test details beyond p-values; dataset split specifics; computational cost analysis</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript presents a technically sound and well-motivated approach to quantitative AMP activity prediction, addressing a real gap in the field (regression rather than classification). The architecture is thoughtfully designed, and the trust-weighted semi-supervised strategy is a reasonable response to data scarcity. However, the provided evidence base is incomplete: key results tables and figures are referenced but not included, making it impossible to fully verify the reported performance gains, statistical claims, or the validity of the ablation and generalizability analyses. The interpretability and motif discovery sections are exploratory but appropriately cautious. The writing is clear and accessible, though some methodological details (e.g., exact trust-weight formulation, hyperparameter choices) are underspecified in the visible text.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians working on peptide/protein function prediction, particularly those developing deep learning models for antimicrobial discovery. Researchers in drug discovery and antimicrobial resistance who need quantitative activity predictors for candidate prioritization. The semi-supervised learning approach may also interest the broader machine learning for biology community.</li>
+<li><strong>Major strengths</strong> 1) Addresses a practically important and underexplored problem (quantitative MIC prediction, not just classification). 2) Thoughtful architecture combining global (PLM) and local (CNN) sequence information with biophysical priors. 3) The trust-weighted semi-supervised strategy is a principled approach to data scarcity. 4) Two-stage training (joint then fine-tune on experimental labels) is a sensible bias-mitigation design. 5) Statistical testing (paired Wilcoxon) and multiple runs across seeds suggest attention to robustness. 6) Interpretability and motif analyses add biological plausibility, with appropriate caveats.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence completeness</li>
+<li><strong>Claim pointer</strong> The manuscript claims TW-GMProt outperforms all eight baselines with RMSE 0.435, Kendall's tau 0.583, R2 0.623, Pearson's r 0.793, and a significant improvement over MSCMAMBA (p = 1.95e-3).</li>
+<li><strong>Evidence pointer</strong> Results section, "Overall Performance"; Tables 1-2 and Figure 3 referenced but not provided</li>
+<li><strong>Concern</strong> The core performance claims cannot be verified from the provided material. Tables 1-2 and Figure 3, which contain the primary results, are not included in the visible text. Without these, the reader cannot assess the magnitude of improvements, the variance across folds, or the fairness of baseline comparisons. The p-value is reported but the effect size, confidence intervals, and the distribution of results across the 50 runs are not visible.</li>
+<li><strong>Why it matters</strong> The central contribution of the paper is the claimed performance improvement. If the underlying tables and figures are not available, the case for the method's effectiveness is not established from the supplied evidence.</li>
+<li><strong>Resolution test</strong> Provide Tables 1-2 and Figure 3 with full results, including per-fold metrics, standard deviations, and baseline configurations. Report effect sizes and confidence intervals for the comparison with MSCMAMBA.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological transparency</li>
+<li><strong>Claim pointer</strong> The trust-weighted semi-supervised learning strategy assigns full weight to experimental labels and reduced weights to pseudo-labels, with the base weight normalized by relative dataset sizes and a parameter lambda controlling total pseudo-label contribution.</li>
+<li><strong>Evidence pointer</strong> Methods, "Trust-Weighted Pseudo-Label Learning"; equations referenced but not fully displayed in visible text</li>
+<li><strong>Concern</strong> The exact formulation of the trust-weight is not fully specified in the visible text. The equations for the weight assignment and the joint loss are referenced but not shown. The value of lambda, how it was chosen, and whether it was tuned per dataset are not stated. The threshold for the gating coefficient tau (0.2%) is mentioned but the ablation supporting this choice is not shown.</li>
+<li><strong>Why it matters</strong> The semi-supervised component is a key novelty. Without the precise mathematical formulation and hyperparameter choices, the method cannot be reproduced or compared fairly against alternatives.</li>
+<li><strong>Resolution test</strong> Provide the full equations for trust-weight assignment and the joint loss. State the value of lambda, its selection procedure, and whether it was fixed or tuned. Show the ablation results for tau.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability evidence</li>
+<li><strong>Claim pointer</strong> The model achieves comparable predictive performance on S. aureus and P. aeruginosa datasets, supporting cross-species applicability.</li>
+<li><strong>Evidence pointer</strong> Results, "Model Generalizability across Bacterial Species"; Table 6 referenced but not provided</li>
+<li><strong>Concern</strong> The generalizability results are presented without the underlying table. It is unclear whether the model was retrained from scratch for each species, whether the same hyperparameters were used, and how the smaller dataset sizes (2,722 for P. aeruginosa, 4,381 for S. aureus) affected performance. The statement that "benchmark results for these datasets are unavailable" weakens the comparison.</li>
+<li><strong>Why it matters</strong> Cross-species generalizability is a stated goal, but without the data and methodological details, the claim is not fully supported.</li>
+<li><strong>Resolution test</strong> Provide Table 6 with full metrics. State whether the model was retrained per species, the hyperparameter settings, and the train/validation/test split sizes.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Interpretability validity</li>
+<li><strong>Claim pointer</strong> The motif discovery analysis identified 11 candidate AMP-associated motifs, with top motifs LIK, FLGALFK, LGK, FIK, and KIT, showing hydrophobic-cationic patterns consistent with AMP properties.</li>
+<li><strong>Evidence pointer</strong> Results, "Model Assessment for Discovering AMP-Associated Motifs"; Figure 5 and Table 7 referenced but not provided</li>
+<li><strong>Concern</strong> The motif analysis is presented as supporting biological plausibility, but the methodology has limitations that are acknowledged by the authors. The enrichment analysis compares against a random background, but the selection procedure explicitly enforces a positive-charge criterion, which could bias the enrichment results. The IG attribution does not distinguish between contributions toward increased or decreased MIC. The small support (2-3 seqlets per cluster) limits confidence.</li>
+<li><strong>Why it matters</strong> The interpretability section is a secondary contribution, but if presented as evidence of biological relevance, the methodological caveats need to be more thoroughly addressed or the claims softened.</li>
+<li><strong>Resolution test</strong> Provide Figure 5 and Table 7. Consider a background model that accounts for the selection criteria. Report whether the motifs are associated with high or low MIC predictions. Discuss the statistical significance of the enrichment.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract, "location not provided"</li>
+<li><strong>Issue</strong> The abstract states "over 17% lower RMSE" but the baseline for this comparison is not specified in the abstract. It is implied to be MSCMAMBA but should be stated explicitly.</li>
+<li><strong>Required correction</strong> Specify the baseline in the abstract, e.g., "compared with MSCMAMBA."</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Methods, "Implementation Details"</li>
+<li><strong>Evidence pointer</strong> Methods, "Implementation Details", "location not provided"</li>
+<li><strong>Issue</strong> The learning rate, batch size, number of epochs, early stopping criteria, and optimizer settings are not reported. The ProtT5 embedding extraction details (e.g., whether the model was frozen or fine-tuned) are not specified.</li>
+<li><strong>Required correction</strong> Provide full training hyperparameters and state whether ProtT5 was frozen or fine-tuned.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Affected element</strong> Results, "Overall Performance"</li>
+<li><strong>Evidence pointer</strong> Results, "Overall Performance", "location not provided"</li>
+<li><strong>Issue</strong> The p-value for the comparison with MSCMAMBA is reported, but it is unclear whether multiple testing corrections were applied given that eight baselines were compared.</li>
+<li><strong>Required correction</strong> State whether multiple testing corrections were applied, or report adjusted p-values.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Data description</li>
+<li><strong>Affected element</strong> Methods, "Datasets"</li>
+<li><strong>Evidence pointer</strong> Methods, "Datasets", "location not provided"</li>
+<li><strong>Issue</strong> The distribution of MIC values (range, mean, standard deviation) is not reported. The number of unique peptides for S. aureus and P. aeruginosa after preprocessing is not stated in the visible text.</li>
+<li><strong>Required correction</strong> Report descriptive statistics for all datasets and the final counts after preprocessing.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Methods, "Gated Modulation Protein Language Embedding"</li>
+<li><strong>Evidence pointer</strong> Methods, "Gated Modulation Protein Language Embedding", "location not provided"</li>
+<li><strong>Issue</strong> The sentence "Let denote a protein sequence of length L" is incomplete; the sequence variable is missing.</li>
+<li><strong>Required correction</strong> Correct the sentence to include the sequence notation, e.g., "Let s = (s_1, ..., s_L) denote a protein sequence of length L."</li>
+<li><strong>Concern ID</strong> R1-m6</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Results, "Ablation Studies"</li>
+<li><strong>Evidence pointer</strong> Results, "Ablation Studies", "location not provided"</li>
+<li><strong>Issue</strong> The ablation study is described as being conducted "exclusively on the original experimental dataset, without incorporating any semi-supervised data." It is unclear whether the semi-supervised component was also ablated (i.e., a version with pseudo-labels but without trust weighting).</li>
+<li><strong>Required correction</strong> Clarify whether the trust-weighting mechanism itself was ablated, and if so, report those results.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (missing results tables and figures) and R1-M2 (incomplete methodological formulation) are the primary technical failings. Without the full results and the precise trust-weight formulation, the core claims cannot be verified or reproduced.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: Moderate. The combination of gated modulation with trust-weighted semi-supervised learning for AMP regression is novel, though each component individually is established. The application to quantitative MIC prediction (rather than classification) is a meaningful contribution.</li>
+<li>Scientific importance: Moderate to high. Antimicrobial resistance is a pressing global health issue, and improved quantitative predictors could aid drug discovery. However, the practical impact depends on external validation and usability, which are not fully demonstrated.</li>
+<li>Interdisciplinary readership: Moderate. The work bridges machine learning and antimicrobial discovery, but the presentation is primarily method-centric. Biologists may find the architecture details heavy, while ML readers may want more theoretical analysis.</li>
+<li>Technical soundness: Not fully assessable from the provided evidence. The architecture is reasonable, but the missing tables and figures prevent verification of the reported results. The statistical analysis is appropriate but incomplete without effect sizes and confidence intervals.</li>
+<li>Readability for nonspecialists: Good. The writing is clear, and the motivation is well-articulated. However, some methodological details (e.g., trust-weight equations) are not fully explained in the visible text.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The approach is well-motivated and the architecture is sensible, but the missing evidence (Tables 1-2, Figure 3, Table 6, Figure 5, Table 7) and incomplete methodological details (trust-weight formulation, hyperparameters) must be addressed before the claims can be fully evaluated. The authors should also strengthen the generalizability analysis and clarify the interpretability limitations.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "significant reduction of over 17% lower RMSE" is not fully supported without the underlying data and confidence intervals.</li>
+<li>The claim of "comparable predictive performance" on S. aureus and P. aeruginosa is not verifiable without Table 6.</li>
+<li>The claim that the model "captures sequence characteristics compatible with known AMP-associated physicochemical properties" is presented as exploratory, which is appropriate, but the enrichment analysis may be biased by the selection criteria.</li>
+<li>The claim that the trust-weighted strategy "provides a significant benefit beyond the original model" is not supported by the visible evidence, as the relevant comparison (Table 2) is not provided.</li>
+<li>The generalizability of the approach to other peptide activity prediction tasks (antiviral, antifungal) is speculative and not supported by experiments in this manuscript.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

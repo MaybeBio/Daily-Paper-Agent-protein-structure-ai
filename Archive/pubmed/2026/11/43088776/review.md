@@ -1,0 +1,87 @@
+## Review setup
+- **Input scope** Full manuscript text (title, abstract, main text, figure legends, references cited in text)
+- **Assessment boundary** Scientific soundness, methodological validity, claims vs. evidence, reproducibility, and suitability for the stated journal scope
+- **Shared manuscript claim summary** The authors propose HRD, a method for learning fixed-dimensional protein domain embeddings that preserve hierarchical relationships from CATH and SCOPe classifications. HRD uses relation-covering sampling, ranking supervision, and distance supervision with learned query pooling. The authors claim consistent improvements over nine official-weight configurations and four retrained baselines across all 24 dataset–level–metric comparisons, with average gains of 14.42 and 5.80 percentage points on CATH and SCOPe, respectively.
+- **Visible evidence base** Main text tables (Tables 1–4), figures (Figures 1–10), and referenced supplementary sections (S2, S6, S7, Tables S1, S5, S6, Figure S1, S2)
+- **Missing materials affecting confidence** Supplementary Materials (Sections S2, S6, S7, Tables S1, S5, S6, Figures S1, S2) were not provided. Code, trained model weights, and hyperparameter configurations were not provided. Full training details and validation curves referenced in Section S2 and Figure S2 were not available for inspection.
+
+## Reviewer
+- **Overall assessment** The manuscript presents a well-motivated approach to hierarchical protein domain similarity learning. The core idea of using graded relationship groups for both sampling and geometric supervision is sensible and potentially useful. However, the evidence base provided is insufficient to fully evaluate the claims. The reported performance gains are large, but the absence of supplementary materials, code, and detailed experimental protocols limits verification. The comparison methodology, particularly regarding the retrained baselines and the choice of evaluation metrics, requires closer scrutiny. The manuscript is technically competent but the strength of the claims currently exceeds what can be verified from the provided materials.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein structure and function prediction, protein embedding methods, and similarity search. Researchers developing hierarchical classification or metric learning approaches may also find the methodological contributions relevant. The potential for efficient large-scale domain comparison could interest those working on structural genomics and protein function annotation.
+- **Major strengths** The problem is well-defined and biologically meaningful. The methodological design is coherent, with clear motivation for each component. The evaluation across two major classification systems (CATH and SCOPe) and multiple hierarchy levels is thorough in scope. The reported gains are substantial and consistent across many comparisons. The analysis of representation geometry (Figure 4) and correlation with structural similarity (Figure 5) provides useful insight into what the model learns.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The authors claim HRD achieves the highest mean score in all 24 dataset–level–metric comparisons (Section 3.1).
+  - **Evidence pointer** Section 2.6, Section 3.1, Tables 2 and 3
+  - **Concern** The full experimental details required to reproduce the results are not available in the provided materials. The supplementary sections (S2, S6, S7) containing training configurations, validation curves, hyperparameter sensitivity, and superfamily-held-out evaluation are referenced but not provided. Code and trained model weights are not mentioned as being available. Without these, the reported results cannot be independently verified or reproduced.
+  - **Why it matters** Reproducibility is a core requirement for computational methods. The claims of consistent superiority over baselines depend on exact training protocols, data splits, and evaluation procedures. The absence of these details prevents assessment of whether the results are robust or an artifact of specific implementation choices.
+  - **Resolution test** Provide the supplementary materials, code repository, and trained model weights. Include detailed hyperparameter settings, data split definitions, and the exact evaluation protocol. Ideally, provide a reproducible pipeline that others can run to verify the reported numbers.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validity of comparison
+  - **Claim pointer** The authors claim HRD exceeds "nine official-weight configurations and four baselines retrained on identical partitions" (Section 1, Section 3.1).
+  - **Evidence pointer** Section 2.6, Tables 2 and 3
+  - **Concern** The comparison methodology raises questions. For the nine official-weight configurations, it is unclear whether these models were evaluated under identical conditions (e.g., same data splits, same preprocessing, same scoring rules) as HRD. For the four retrained baselines, the details of retraining (e.g., hyperparameter tuning, number of epochs, early stopping criteria) are not provided. If baselines were not optimally tuned or if official weights were evaluated under suboptimal conditions, the reported gains could be inflated.
+  - **Why it matters** Fair comparison is essential for establishing that HRD offers genuine improvements over existing methods. If the baselines are disadvantaged by the evaluation protocol, the central claim of superiority is weakened.
+  - **Resolution test** Provide detailed descriptions of how each baseline was configured and evaluated. For official weights, specify the exact preprocessing and scoring pipeline. For retrained baselines, report hyperparameter search ranges, selection criteria, and final configurations. Consider reporting results with confidence intervals or statistical significance tests across multiple data splits.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability
+  - **Claim pointer** The authors claim HRD "produces reusable compact 512-dimensional representations for all categories" and that these support "rapid comparison of large protein-domain collections" (Section 1, Section 4).
+  - **Evidence pointer** Section 3.5, Section 3.6, Figure S1
+  - **Concern** The generalization of HRD to unseen protein domains, particularly those from novel folds or superfamilies, is not adequately demonstrated in the provided materials. The main evaluation uses a random split, which may overestimate performance on truly novel domains. The superfamily-held-out evaluation is referenced (Section S7) but not provided. The length-stratified analysis (Figure S1) is also not available.
+  - **Why it matters** For practical use in large-scale protein annotation, the method must perform well on domains that differ from training examples. If HRD only works well on domains similar to those seen during training, its utility is limited.
+  - **Resolution test** Provide the superfamily-held-out evaluation results. Consider additional held-out evaluations at the fold or architecture level. Report performance on domains from recently discovered proteins or those with low sequence similarity to training data.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Metric interpretation
+  - **Claim pointer** The authors use AUROC, AP, and qAP as evaluation metrics and report "average gains of 14.42 and 5.80 percentage points" (Section 1, Section 3.1).
+  - **Evidence pointer** Section 2.5, Tables 2 and 3
+  - **Concern** The choice of AUROC and AP as primary metrics for similarity ranking may not fully capture the practical utility of the method. AUROC is insensitive to the top of the ranking, which is often what matters in retrieval tasks. AP is global and may be dominated by easy positives. The qAP metric is more appropriate but its interpretation depends on the distribution of positives across queries. The reported average gains across levels and metrics may obscure variability; it would be useful to see per-level, per-metric breakdowns with variance.
+  - **Why it matters** The practical value of the method depends on whether it improves retrieval precision at the top of the ranking, not just overall ranking quality. If gains are concentrated in easy cases, the method may not offer real-world benefits.
+  - **Resolution test** Report precision at fixed recall levels (e.g., P@10, P@100) or normalized discounted cumulative gain (NDCG). Provide per-level, per-metric results with standard deviations. Consider analyzing performance stratified by query difficulty (e.g., number of positives, sequence length).
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Section 2.4, Equation 4
+  - **Evidence pointer** Section 2.4
+  - **Issue** The distance targets ci are described as "dataset-specific hyperparameters" selected via "a coarse validation-set search around the uniform preset." The rationale for the specific values (1.1, 0.8, 0.6, 0.3, 0) for CATH and (0.9, 0.7, 0.4, 0.1, 0) for SCOPe is not explained. The sensitivity analysis is referenced to Section S6, which is not provided.
+  - **Required correction** Provide the sensitivity analysis results and explain the selection procedure more clearly. Justify why these specific target values are appropriate for each dataset.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Section 2.6
+  - **Evidence pointer** Section 2.6
+  - **Issue** The manuscript states that "HRD, the four retrained baselines, and the ablation variants are each trained independently using five random seeds." However, the results in Tables 2 and 3 are reported as mean ± standard deviation, but it is unclear whether the standard deviation reflects variation across seeds or across some other source of variability.
+  - **Required correction** Clarify what the standard deviation represents. If it is across seeds, state this explicitly. Consider reporting the full range or confidence intervals.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Presentation
+  - **Affected element** Figure 10
+  - **Evidence pointer** Section 3.6
+  - **Issue** The computational efficiency comparison is limited to HRD, ProtTucker, and knnProtT5. It would be informative to include other baselines, particularly those with similar embedding-based approaches, to provide a more complete picture of computational trade-offs.
+  - **Required correction** Consider adding efficiency measurements for additional baselines, or at least discuss why these three were chosen for the comparison.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Language
+  - **Affected element** Section 4, Discussion
+  - **Evidence pointer** Section 4
+  - **Issue** The discussion of "domain delineation" as a practical route for extension is brief and somewhat speculative. The authors mention several tools (DPAM-AI, Merizo, SWORD2, FUPred) but do not provide any preliminary results or analysis of how domain boundary errors might affect performance.
+  - **Required correction** Either provide preliminary results on the impact of domain boundary quality or temper the claims about practical applicability.
+- **Technical failings that need to be addressed before the case is established** The primary technical failing is the lack of access to supplementary materials, code, and detailed experimental protocols. Without these, the reproducibility and robustness of the reported results cannot be assessed. The comparison methodology, particularly for baselines, needs more transparency. The generalizability claims require the superfamily-held-out evaluation to be provided.
+- **Assessment against Nature-style criteria** Originality: The approach of using graded relationship groups for both sampling and geometric supervision is a reasonable contribution, though it builds on existing hierarchical contrastive learning ideas. Scientific importance: The problem of hierarchical protein domain similarity is relevant, and the reported gains are potentially significant, but the importance depends on the robustness of the results, which cannot be fully verified. Interdisciplinary readership: The work is primarily of interest to computational biologists and bioinformaticians; the broader biological significance is discussed but not deeply demonstrated. Technical soundness: The methodology appears sound in principle, but the lack of full experimental details prevents a complete assessment. Readability for nonspecialists: The manuscript is generally well-written and accessible, though some methodological details may be challenging for non-experts.
+- **Recommendation posture** Currently not established from the provided evidence. The core claims are plausible and the approach is interesting, but the missing supplementary materials, code, and detailed experimental protocols prevent verification of the reported results. The comparison methodology needs clarification. I would be supportive if the authors provide the missing materials and address the concerns raised.
+
+## Risk / unsupported claims
+- The claim of "consistent improvements in all 24 dataset–level–metric comparisons" cannot be fully verified without the supplementary tables and detailed experimental protocols.
+- The claim that HRD "produces reusable compact 512-dimensional representations for all categories" is supported by the main text but the generalizability to unseen domains is not demonstrated without the superfamily-held-out evaluation.
+- The claim that HRD's gains "extend across sequence lengths" (Section 3.5) is based on Figure S1, which was not provided.
+- The sensitivity analysis of distance targets (Section S6) is referenced but not provided, so the robustness of the chosen hyperparameters cannot be assessed.
+- The computational efficiency comparison (Section 3.6) is limited and may not be representative of all deployment scenarios.

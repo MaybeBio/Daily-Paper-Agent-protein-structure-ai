@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2611.32347v1",
+  "title": "Beyond Hard Tokens: Predictive Memory for Multimodal Protein Generation",
+  "authors": "Xiaoliang Shi; Zichen Wang; Zhijian Wei; Zhanpeng Shi; Zhenghong Zhou; Yunpeng Wang; Shuangjia Zheng",
+  "journal": "",
+  "published_date": "2026-11-24",
+  "window": {
+    "start": "2026-11-22",
+    "end": "2026-11-28"
+  },
+  "score": 9,
+  "one_liner_zh": "该文提出一种无需训练的预测记忆机制（PredMem），通过跨步传递软信念改进多模态蛋白质语言模型（如DPLM-2、ESM3）的序列-结构联合生成，显著提升共生成成功率并抑制模式坍缩，直接命中蛋白质结构生成与AI方法核心。",
+  "abstract": "Multimodal protein language models unify sequence and discrete structural tokens via iterative masked decoding, offering a promising paradigm for joint protein design. However, standard decoders rely on a memoryless mask reset at each iteration: only a sparse subset of newly committed hard tokens is carried forward, while all remaining unresolved sites are reset to an identical [MASK] embedding. In open-ended co-generation where neither modality provides a fixed external anchor, this stateless transition limits single-step refinement depth and deprives both tracks of stable cross-step soft anchors, leading to slow convergence or degenerative repetitive collapse. Observing that uncommitted predictions evolve with pronounced temporal coherence rather than erratic noise, we introduce Predictive Memory (PredMem), a training-free self-conditioning recurrence that carries these soft beliefs across steps. At each step, PredMem summarizes raw logits into a probability-weighted Top-$k$ expectation embedding at every residue and affinely interpolates it into eligible masked inputs on the next step at zero extra denoiser cost. Across DPLM-2, DPLM-2.1, and ESM3, PredMem raises unconditional sequence-structure co-generation success by 3.6, 17.7, and 48.7 percentage points, respectively, while improving the quality-diversity trade-off and suppressing repetitive mode collapse. Controlled diagnostics show that these gains stem primarily from early trajectory stabilization in unanchored cross-modal co-evolution rather than extra compute or simple entropy reduction, establishing PredMem as an efficient inference mechanism for multimodal discrete generation.",
+  "abstract_zh": "多模态蛋白质语言模型通过迭代掩码解码统一序列与离散结构标记，为联合蛋白质设计提供了一种有前景的范式。然而，标准解码器在每次迭代中依赖无记忆的掩码重置：仅将新提交的硬标记的稀疏子集向前传递，而所有其余未解析位点被重置为相同的[MASK]嵌入。在开放式共生成中，当两种模态均不提供固定外部锚点时，这种无状态转换限制了单步细化深度，并使两条轨迹缺乏稳定的跨步软锚点，导致收敛缓慢或退化的重复性坍缩。观察到未提交预测以显著的时间相干性而非杂乱噪声演化，我们引入预测记忆（Predictive Memory, PredMem），一种无需训练的自条件循环机制，在步骤间携带这些软信念。在每一步中，PredMem将原始logits汇总为每个残基处的概率加权Top-$k$期望嵌入，并在下一步将其仿射插值到符合条件的掩码输入中，且不增加额外去噪器成本。在DPLM-2、DPLM-2.1和ESM3上，PredMem分别将无条件序列-结构共生成成功率提升3.6、17.7和48.7个百分点，同时改善质量-多样性权衡并抑制重复性模式坍缩。受控诊断表明，这些增益主要源于无锚跨模态共演化中的早期轨迹稳定化，而非额外计算或简单熵减少，确立了PredMem作为多模态离散生成的高效推理机制。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2611.32347v1",
+  "source_url": "https://arxiv.org/abs/2611.32347v1",
+  "paper_page_path": "papers/arxiv/2611.32347v1/index.html"
+}

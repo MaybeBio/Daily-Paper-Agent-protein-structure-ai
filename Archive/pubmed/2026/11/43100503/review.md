@@ -1,0 +1,78 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present S-PLM-TM, a sequence-only remote homology search tool built on a structure-aware protein language model. They claim that cross-modal flow matching and contrastive learning incorporate structural information into sequence representations, that a lightweight calibration head enables structural-similarity search with a frozen encoder, and that a residue-level alignment head generates structural alignments directly from sequence. They further claim that S-PLM-TM outperforms tested sequence-based methods in remote homology detection, rivals structure-based methods in structural classification, retrieves the most functionally consistent neighbors, achieves comparable performance to the best structure-based methods in retrieving distantly related enzymes with shared catalytic functions, and attains the highest average precision among sequence-based and alignment-free methods in large-scale database search with speed approaching the fastest sequence-alignment tools.
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark datasets, comparison methods, or statistical analyses are visible
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, benchmark definitions, dataset descriptions, baseline method specifications, and any supplementary information
+
+## Reviewer
+- **Overall assessment** The abstract presents an ambitious and potentially valuable tool for remote homology search, combining structural awareness with sequence-only input and database-scale speed. The conceptual design, particularly the use of cross-modal flow matching and a frozen encoder with lightweight heads, is innovative and could address a real gap in the field. However, the abstract provides no quantitative evidence to support any of the performance claims. Without access to benchmark details, comparison baselines, or statistical measures, the central assertions cannot be evaluated. The claims of outperforming sequence-based methods, rivaling structure-based methods, and achieving high precision at scale are all plausible but entirely unverified from the supplied material. The work is likely to interest computational biologists and protein science researchers, but the current evidence base is insufficient to establish the case.
+- **Who would be interested in the results, and why** Computational biologists developing and applying protein sequence analysis tools, structural bioinformaticians interested in integrating structural information into sequence-based methods, and experimental biologists who need fast and sensitive remote homology detection for functional annotation of uncharacterized proteins. The promise of structure-level sensitivity at sequence-level speed would be broadly attractive to anyone performing large-scale protein database searches.
+- **Major strengths** The conceptual approach is well motivated and addresses a recognized limitation in remote homology detection. The design of separating a frozen encoder from lightweight task-specific heads is computationally sensible and likely to facilitate scalability. The stated goal of combining sensitivity, functional interpretability, and speed is a compelling combination that would represent a practical advance if realized.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that S-PLM-TM outperforms tested sequence-based methods in remote homology detection, rivals structure-based methods in structural classification, and retrieves the most functionally consistent neighbors.
+  - **Evidence pointer** Abstract, Results section not provided
+  - **Concern** No quantitative results are presented in the abstract. There are no performance metrics, no benchmark names, no baseline identifiers, and no statistical significance measures. The claims of outperformance and rivalry are stated without any supporting numbers.
+  - **Why it matters** The central value proposition of the tool rests on comparative performance. Without visible metrics, the reader cannot assess whether the claimed advantages are meaningful, marginal, or possibly within noise. The abstract alone does not allow any verification of the core claims.
+  - **Resolution test** Provide benchmark datasets, evaluation metrics, baseline methods, and effect sizes with confidence intervals or significance tests in the full manuscript. The abstract should include at least one representative quantitative result to anchor the claims.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical validation
+  - **Claim pointer** The abstract claims that cross-modal flow matching and contrastive learning incorporate structural information into sequence representations, and that a lightweight calibration head enables structural-similarity search with a frozen encoder.
+  - **Evidence pointer** Abstract, Methods section not provided
+  - **Concern** The technical mechanisms are described but not validated. There is no evidence that the structural information is actually captured in the sequence representations, that the calibration head preserves structural similarity information, or that the frozen encoder approach does not degrade performance relative to fine-tuned alternatives.
+  - **Why it matters** The novelty of the approach depends on these architectural choices. If the structural information is not effectively integrated, the tool would be no different from existing sequence-based methods. The claims of structural awareness need direct validation.
+  - **Resolution test** Include ablation studies showing the contribution of each component, comparisons against fine-tuned encoder baselines, and analyses demonstrating that the learned representations capture structural features.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Comparative rigor
+  - **Claim pointer** The abstract claims that S-PLM-TM achieves the highest average precision among both sequence-based and alignment-free methods in large-scale database search, with speed approaching the fastest sequence-alignment tools.
+  - **Evidence pointer** Abstract, Results section not provided
+  - **Concern** The comparison set is vaguely defined. The abstract mentions sequence-based methods, structure-based methods, and alignment-free methods, but does not specify which tools were included, how they were configured, or whether the comparisons were fair in terms of computational resources and parameter optimization.
+  - **Why it matters** Benchmarking claims are only meaningful if the comparison set is comprehensive and the evaluation protocol is unbiased. Vague descriptions of baselines make it impossible to judge whether the claimed advantages are real or artifacts of weak comparators.
+  - **Resolution test** List all baseline methods with versions and parameter settings, describe the evaluation protocol in detail, and provide runtime measurements on identical hardware.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract, first sentence
+  - **Evidence pointer** Abstract, opening statement
+  - **Issue** The opening statement about conservation of structure and function after sequence divergence is general background and does not clearly frame the specific gap that S-PLM-TM addresses.
+  - **Required correction** Briefly state the specific limitation of existing sequence-based methods that motivates the new approach.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Abstract, tool availability
+  - **Evidence pointer** Abstract, no mention of availability
+  - **Issue** The abstract does not state whether the tool and associated code will be made publicly available, which is important for a method paper.
+  - **Required correction** Add a statement about code and model availability in the abstract or ensure it is prominent in the full manuscript.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scope definition
+  - **Affected element** Abstract, functional consistency claim
+  - **Evidence pointer** Abstract, functional consistency statement
+  - **Issue** The claim of retrieving the most functionally consistent neighbors is vague without a definition of functional consistency or the metric used to measure it.
+  - **Required correction** Define the functional consistency metric and specify the annotation source used for evaluation.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of any quantitative results, the lack of validation for the core technical components, and the vague description of comparative baselines collectively prevent the case from being established from the supplied material.
+- **Assessment against Nature-style criteria** 
+  - Originality: The combination of cross-modal flow matching with a frozen encoder and lightweight heads for remote homology search appears conceptually novel. The approach of generating structural alignments directly from sequence is also potentially original. However, originality cannot be fully assessed without seeing the methods in detail and comparing against prior work.
+  - Scientific importance: Remote homology detection is a fundamental problem in computational biology with broad applications in functional annotation and evolutionary studies. A tool that genuinely combines structural sensitivity with sequence-level speed would be scientifically important. The importance is plausible but not yet demonstrated.
+  - Interdisciplinary readership: The work would appeal to computational biologists, structural biologists, and potentially experimental biologists who use homology search in their workflows. The abstract is written in a way that is accessible to a broad biological audience, though some terms such as cross-modal flow matching may require background knowledge.
+  - Technical soundness: Cannot be assessed from the abstract. The technical claims are plausible but unverified. The lack of any quantitative results or methodological detail prevents evaluation of technical soundness.
+  - Readability for nonspecialists: The abstract is generally clear and well structured. The key concepts are introduced in an accessible manner, though the technical novelty would benefit from a brief explanation of why the approach differs from existing methods.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual approach is promising and the work addresses an important problem, but the abstract alone provides no verifiable support for the central claims. The recommendation would be supportive if the full manuscript provides rigorous benchmarking, ablation studies, and detailed methodological descriptions that substantiate the claims made in the abstract.
+
+## Risk / unsupported claims
+- The claim that S-PLM-TM outperforms tested sequence-based methods in remote homology detection is unsupported by any visible quantitative evidence.
+- The claim that S-PLM-TM rivals structure-based methods in structural classification is unsupported.
+- The claim that S-PLM-TM retrieves the most functionally consistent neighbors is unsupported and the term functional consistency is undefined.
+- The claim that S-PLM-TM retrieves distantly related enzymes with shared catalytic functions at a level comparable to the best structure-based methods is unsupported.
+- The claim that S-PLM-TM achieves the highest average precision among sequence-based and alignment-free methods in large-scale database search is unsupported.
+- The claim that S-PLM-TM achieves speed approaching the fastest sequence-alignment tools is unsupported.
+- The technical claims regarding cross-modal flow matching, contrastive learning, the calibration head, and the residue-level alignment head are unverifiable from the abstract alone.

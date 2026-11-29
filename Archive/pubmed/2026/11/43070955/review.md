@@ -1,0 +1,80 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report nine 10-microsecond all-atom MD simulations (approximately 90 microseconds total) on Anton 3 to study Ca2+-coupled conformational dynamics of dimeric human Sorcin. They claim direct observation of active-to-inactive transition upon Ca2+ removal, ultrafast Ca2+ dissociation and rebinding at all EF-hand sites, spontaneous sampling of active-like conformations from the apo structure, persistent protomer asymmetry, and a coordination-biased conformational selection mechanism.
+- **Visible evidence base** Abstract text only; no simulation details, structural analyses, or quantitative results are provided
+- **Missing materials affecting confidence** Full manuscript, simulation protocols, force field parameters, convergence criteria, structural analysis methods, figures, tables, and any statistical validation
+
+## Reviewer
+- **Overall assessment** The abstract presents an interesting and potentially significant computational study of Sorcin activation dynamics. The use of Anton 3 for long-timescale simulations is appropriate and timely. However, the abstract alone provides insufficient detail to evaluate the technical rigor of the simulations, the robustness of the observed transitions, or the strength of the proposed mechanistic model. Several claims, particularly regarding conformational selection and protomer asymmetry, require quantitative support that is not visible in the abstract.
+- **Who would be interested in the results, and why** Researchers studying EF-hand calcium-binding proteins, calcium signaling, conformational dynamics of multidomain proteins, and computational biophysicists interested in long-timescale MD simulations. The proposed coordination-biased conformational selection model may also interest structural biologists studying allosteric regulation in dimeric proteins.
+- **Major strengths** The study addresses a well-defined mechanistic question with appropriate computational resources. The use of multiple long-timescale simulations from both active and inactive starting states is a sound approach. The observation of spontaneous active-like sampling from the apo state is potentially valuable for understanding conformational selection in EF-hand proteins.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "we directly observed the transition from the active to the inactive state following Ca2+ removal, indicating that loss of Ca2+ coordination is sufficient to drive inactivation on the microsecond timescale"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states that a single transition was observed from active to inactive state following Ca2+ removal. It is unclear whether this transition was observed in one simulation or multiple independent replicates, and whether the transition was complete and stable. The claim that Ca2+ loss is "sufficient" to drive inactivation requires demonstration that the observed transition is reproducible and not a rare stochastic event.
+  - **Why it matters** A single observed transition in one trajectory could be a rare fluctuation rather than a robust mechanistic feature. The sufficiency claim has strong mechanistic implications and requires statistical support from multiple independent simulations.
+  - **Resolution test** Provide the number of independent simulations showing the transition, the time course of the transition, and whether the inactive state was stably maintained for the remainder of the simulation. Show that the transition is reproducible across replicates.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Simulations initiated from the Ca2+-bound crystal structure with retained ions revealed ultrafast Ca2+ dissociation and rebinding at all EF-hand sites, indicating weak intrinsic Ca2+ affinity and highly dynamic ion exchange"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The claim of "ultrafast" dissociation and rebinding at "all" EF-hand sites is presented without quantitative timescales or site-specific details. It is unclear whether the observed dynamics reflect true equilibrium exchange or simulation artifacts such as force field inaccuracies in ion-protein interactions. The inference of "weak intrinsic Ca2+ affinity" from simulation timescales requires careful calibration against experimental binding affinities.
+  - **Why it matters** The proposed mechanism depends critically on the claim that Ca2+ binding is weak and rapidly exchanging. If the observed dynamics are force field dependent or not representative of equilibrium behavior, the mechanistic conclusion would be undermined.
+  - **Resolution test** Provide quantitative residence times and exchange rates for each EF-hand site, compare with experimental binding affinities, and discuss potential force field limitations. Show that the observed exchange behavior is consistent across simulation replicates.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** "Sorcin spontaneously sampled active-like conformations even in the absence of stable Ca2+ binding, supporting a conformational selection mechanism"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not specify the extent or duration of active-like conformational sampling from the apo state. It is unclear whether the sampled conformations are truly "active-like" by structural criteria or merely transient fluctuations. The distinction between conformational selection and induced fit requires demonstration that the active state is populated in the apo ensemble with meaningful probability.
+  - **Why it matters** The central mechanistic claim of conformational selection versus induced fit depends on the population of active-like states in the absence of Ca2+. Without quantitative population estimates, the claim remains qualitative and potentially overstated.
+  - **Resolution test** Provide structural metrics comparing apo-sampled conformations to the Ca2+-bound active state, quantify the fraction of simulation time spent in active-like states, and show that these states are kinetically accessible and thermodynamically populated.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Claim support
+  - **Claim pointer** "we observed pronounced and persistent structural asymmetry between the two protomers, revealing that the Sorcin homodimer is dynamically heterogeneous"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The claim of persistent asymmetry is presented without defining the structural metrics used to assess asymmetry or the timescales over which it persists. It is unclear whether the asymmetry is a stable feature or a transient fluctuation, and whether it is consistent across simulation conditions.
+  - **Why it matters** Asymmetry in a homodimer has functional implications for cooperativity and target recognition. The claim requires clear definition and quantitative characterization to be meaningful.
+  - **Resolution test** Define the asymmetry metric, show its time evolution across all simulations, and demonstrate that asymmetry is statistically significant and persistent relative to expected fluctuations.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The phrase "coordination-biased conformational selection" is introduced in the title and abstract but not defined until the final sentence. Nonspecialist readers may struggle to understand the mechanistic distinction being proposed.
+  - **Required correction** Define the term earlier in the abstract or use more accessible language to describe the proposed mechanism.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical completeness
+  - **Affected element** Simulation description
+  - **Evidence pointer** Abstract, methods description
+  - **Issue** The abstract states "nine 10-mus all-atom molecular dynamics simulations" but does not specify the number of simulations per starting condition or whether replicates were performed.
+  - **Required correction** Specify the simulation design, including the number of replicates per condition and the total simulation time per condition.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific context
+  - **Affected element** Abstract framing
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The claim of offering "broader mechanistic insight into activation principles of EF-hand Ca2+-binding proteins" is broad and not directly supported by the specific findings described.
+  - **Required correction** Either temper the generalization or provide specific comparative discussion with other EF-hand proteins in the full manuscript.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The core mechanistic claims require quantitative evidence from the full simulation analysis that is not visible in the abstract.
+- **Assessment against Nature-style criteria** Originality: The proposed coordination-biased conformational selection model is a potentially novel contribution to understanding EF-hand protein activation. Scientific importance: The study addresses a fundamental question in calcium signaling and protein allostery, with potential relevance to drug resistance mechanisms. Interdisciplinary readership: The topic bridges structural biology, computational biophysics, and cell signaling, which could attract broad interest. Technical soundness: Cannot be fully assessed from the abstract; the simulation approach is appropriate but the analysis rigor is not visible. Readability for nonspecialists: The abstract is generally clear but introduces specialized terminology without adequate definition.
+- **Recommendation posture** Supportive if technical concerns are resolved. The study addresses an important question with appropriate methodology, but the abstract-level evidence is insufficient to establish the mechanistic claims. The full manuscript must demonstrate quantitative support for the observed transitions, Ca2+ exchange dynamics, and conformational selection populations.
+
+## Risk / unsupported claims
+- The claim that Ca2+ loss is "sufficient" to drive inactivation is not supported by the abstract-level evidence, as it requires demonstration of reproducibility across multiple independent simulations.
+- The inference of "weak intrinsic Ca2+ affinity" from simulation timescales is not directly supported without comparison to experimental binding data.
+- The claim of "spontaneous" active-like sampling from the apo state is not quantitatively supported without population estimates and structural validation.
+- The claim of "persistent" protomer asymmetry is not supported without defined metrics and statistical analysis.
+- The generalization to "broader mechanistic insight into activation principles of EF-hand Ca2+-binding proteins" is not supported by the specific findings described in the abstract.

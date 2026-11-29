@@ -1,0 +1,77 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the supplied abstract text
+- **Shared manuscript claim summary** The authors present VS-Suite, an automated consensus virtual screening platform that integrates Boltz-2 for protein-ligand complex structure prediction with AutoDock Vina and GNINA for docking, using only FASTA and SMILES inputs via a Streamlit-based GUI. They report validation on 58 antiviral nucleoside analogues screened against SARS-CoV-2 main protease (Mpro) and claim the platform is rapid, reliable, and useful for hit identification.
+- **Visible evidence base** Abstract text only; no figures, tables, methods details, or validation results are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, quantitative validation results, benchmark comparisons, software documentation, and reproducibility details
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful software tool that addresses a real need for automated, reproducible virtual screening workflows. However, the evidence presented is insufficient to evaluate the platform's performance, reliability, or novelty. The validation claim is stated without any quantitative results, and the technical details of the integration are not described. The abstract contains several typographical and grammatical errors that obscure meaning. The case for the platform's utility is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational chemists, structural biologists, and drug discovery researchers who use virtual screening and seek automated, user-friendly pipelines. The integration of co-folding models with traditional docking tools is timely and could appeal to groups without extensive computational expertise.
+- **Major strengths** The concept of automating a consensus workflow from sequence and SMILES inputs is practical and addresses reproducibility concerns in docking. The use of Boltz-2 for complex prediction is current and relevant. The availability of the tool on GitHub is a positive step for community adoption.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that validation on 58 antiviral nucleoside analogues against SARS-CoV-2 Mpro supports the platform's utility as a rapid and reliable tool.
+  - **Evidence pointer** Abstract text, validation statement; location not provided
+  - **Concern** No quantitative results are reported. There are no metrics such as enrichment factors, AUC values, hit rates, or comparison against other methods. The claim of reliability is unsupported.
+  - **Why it matters** Without quantitative validation, the reader cannot assess whether the consensus approach improves screening performance over existing tools or whether the platform produces meaningful results.
+  - **Resolution test** Provide a results section with clear metrics, including but not limited to binding affinity distributions, known active versus decoy separation, and comparison to standard docking baselines.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical clarity
+  - **Claim pointer** The abstract states that VS-Suite integrates Boltz-2 for complex structure prediction followed by docking using AutoDock Vina and GNINA.
+  - **Evidence pointer** Abstract text, workflow description; location not provided
+  - **Concern** The workflow is described ambiguously. It is unclear whether both Vina and GNINA are run on the same Boltz-2 generated complexes, how consensus is defined, and how the outputs are combined. The phrase "docking using AutoDock Vina for Gnina" is grammatically unclear.
+  - **Why it matters** Reproducibility and usability depend on a precise description of the pipeline. Ambiguity prevents others from implementing or evaluating the method.
+  - **Resolution test** Provide a detailed workflow diagram and step-by-step description of the integration, including input preparation, parameter settings, and consensus scoring logic.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Novelty and comparative assessment
+  - **Claim pointer** The abstract implies that the consensus approach is improved and useful for rapid screening.
+  - **Evidence pointer** Abstract text, overall claims; location not provided
+  - **Concern** No comparison to existing virtual screening platforms or to the individual components is provided. The claim of improvement is not substantiated.
+  - **Why it matters** The field has many docking platforms and pipelines. Without a benchmark against existing tools or against Vina and GNINA alone, the added value of VS-Suite is unclear.
+  - **Resolution test** Include a comparative study with at least one established platform and with the individual docking tools, using standard benchmark sets and reporting statistical significance.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Language and clarity
+  - **Affected element** Abstract text, first sentence
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The sentence "Growing the recent advances in artificial intelligence and machine leaning (AI&ML) approaches accelerated small molecules screening against targeted proteins with limited computational resources and time" is grammatically incorrect and unclear.
+  - **Required correction** Rewrite for clarity, for example "Recent advances in artificial intelligence and machine learning (AI&ML) have accelerated small molecule screening against target proteins with limited computational resources and time."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Language and clarity
+  - **Affected element** Abstract text, validation sentence
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The sentence "Validation on 58 antiviral nucleoside analogues screened against SARS-CoV-2 main protease (Mpro)" is incomplete and lacks a verb.
+  - **Required correction** Complete the sentence, for example "Validation was performed on 58 antiviral nucleoside analogues screened against SARS-CoV-2 main protease (Mpro)."
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical accuracy
+  - **Affected element** Abstract text, docking tool description
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The phrase "Autodock Vina and GNINA are widely used docking with knowledge and CNN based scoring functions" is imprecise. AutoDock Vina uses an empirical scoring function, not a knowledge-based one.
+  - **Required correction** Correct the description, for example "AutoDock Vina uses an empirical scoring function, while GNINA employs a convolutional neural network based scoring function."
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Abstract text, software availability
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The GitHub link is provided, but there is no mention of versioning, dependencies, or usage examples.
+  - **Required correction** State the software version, provide installation instructions, and include a usage example in the full manuscript.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3
+- **Assessment against Nature-style criteria** Originality: The concept of integrating a co-folding model with docking tools in an automated platform is moderately original, but similar pipelines are emerging. Scientific importance: Potentially relevant to drug discovery, but the importance is not demonstrated without validation data. Interdisciplinary readership: The tool could appeal to computational and medicinal chemists, but the abstract is not accessible to nonspecialists due to unclear writing. Technical soundness: Cannot be assessed from the abstract; the workflow description is ambiguous and validation is absent. Readability for nonspecialists: Poor, due to grammatical errors and undefined terms.
+- **Recommendation posture** Currently not established from the provided evidence. The concept is promising, but the abstract lacks the quantitative validation and technical clarity needed to support the claims. A revised manuscript with full results and a clear workflow description could change this assessment.
+
+## Risk / unsupported claims
+- The claim that VS-Suite is "rapid and reliable" is unsupported by any quantitative data.
+- The claim that the consensus approach is "improved" is unsupported without comparative benchmarks.
+- The claim that Boltz-2 "classifies binders and non-binders effectively" is referenced as prior work but not substantiated in this abstract.
+- The validation on 58 antiviral nucleoside analogues is stated but no results are provided, making the outcome unassessable.

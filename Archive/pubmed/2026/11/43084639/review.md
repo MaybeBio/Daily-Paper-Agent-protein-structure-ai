@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors describe PSALM, a protein domain annotation method combining a pretrained protein language model (ESM-2), a per-residue domain-state classifier, and a structured probabilistic decoder. They claim performance comparable to HMMER on a benchmark of 76.9M protein sequences with 107M annotated domains, and characterize sequence and residue-level coverage on UniProtKB with differential behavior at stringent versus relaxed E-values. Code, model weights, and datasets are released.
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark details, or methodological specifics are available
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, benchmark construction details, statistical analyses, and comparison protocols
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable contribution to protein domain annotation, combining modern language model representations with a structured probabilistic framework. The core claim of performance comparable to HMMER is plausible but cannot be evaluated without quantitative data. The coverage characterization suggests nuanced behavior that could be informative, but the abstract lacks sufficient detail to assess rigor or significance. The release of code and data is commendable and aligns with community expectations.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein function prediction, domain annotation, and sequence analysis. Researchers developing or applying language models to biological sequence problems would find the methodological combination of interest. The community maintaining and using domain databases such as Pfam would also be relevant, given the direct comparison to HMMER.
+- **Major strengths** The methodological combination of a pretrained language model with a structured probabilistic decoder is conceptually novel and addresses a real limitation of purely discriminative approaches. The explicit goal of producing non-overlapping domain calls with boundaries and scores is practically important. The scale of the benchmark is substantial. The commitment to releasing code, weights, and datasets supports reproducibility.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "PSALM attains a domain-detection sensitivity-specificity tradeoff comparable to HMMER"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The central performance claim is stated without any quantitative support. No sensitivity, specificity, precision, recall, or ROC-type metrics are reported. The phrase "comparable to HMMER" is ambiguous and could encompass a wide range of outcomes.
+  - **Why it matters** This is the primary claim of the work. Without numbers, the reader cannot judge whether the method is genuinely competitive, marginally worse, or better in specific regimes. The claim is not falsifiable from the provided material.
+  - **Resolution test** Provide explicit performance metrics (e.g., sensitivity at fixed false positive rates, precision-recall curves, or E-value-calibrated comparisons) with confidence intervals or statistical tests demonstrating equivalence or superiority.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Benchmark validity
+  - **Claim pointer** "On a benchmark of 76.9M protein sequences with 107M annotated domains"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The benchmark is described only by its scale. No information is given on how the benchmark was constructed, what the source of domain annotations is, how redundancy was controlled, whether training and benchmark sets are disjoint, or how the comparison to HMMER was performed (e.g., same E-value thresholds, same database).
+  - **Why it matters** Benchmark construction directly affects the validity of performance comparisons. If the benchmark overlaps with training data or uses inconsistent annotation standards, the reported comparability could be misleading.
+  - **Resolution test** Describe benchmark construction in detail, including data sources, filtering criteria, train-test separation, and the exact protocol for comparing PSALM and HMMER.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Coverage claim interpretability
+  - **Claim pointer** "We characterize sequence and residue-level coverage on UniProtKB, observing higher coverage for HMMER at stringent expected false positive counts (E-values) and higher coverage for PSALM at relaxed E-values"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The coverage comparison is described qualitatively. No coverage values, thresholds, or statistical assessments are given. The crossover behavior is interesting but cannot be interpreted without knowing the magnitude of the differences and whether they are meaningful.
+  - **Why it matters** This result suggests a tradeoff that could be practically important for users choosing between methods. Without quantitative detail, the claim is not actionable.
+  - **Resolution test** Report coverage values at defined E-value thresholds, with confidence intervals or significance tests, and clarify what "stringent" and "relaxed" mean numerically.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Method description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The three components of PSALM are listed but their interaction is not described. It is unclear whether the language model embeddings are fine-tuned, whether the classifier is trained jointly with the decoder, or how the decoder enforces non-overlap.
+  - **Required correction** Provide a brief description of the training procedure and how the components are integrated.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Resource availability
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The release of code, weights, and datasets is stated but no repository or access details are given.
+  - **Required correction** Include a data availability statement with repository URLs or accession numbers.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scope
+  - **Affected element** Comparison scope
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The comparison is limited to HMMER. Other domain annotation methods (e.g., deep learning approaches) are not mentioned.
+  - **Required correction** Briefly justify the focus on HMMER or acknowledge other methods in the discussion.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract does not provide sufficient quantitative evidence to establish the central claims of performance comparability, benchmark validity, or coverage behavior.
+- **Assessment against Nature-style criteria** Originality is moderate to high, as the combination of a language model with a structured probabilistic decoder for domain annotation appears novel. Scientific importance is potentially high given the widespread use of domain annotation, but the significance cannot be assessed without performance data. Interdisciplinary readership is plausible, spanning computational biology, machine learning, and genomics. Technical soundness cannot be evaluated from the abstract alone. Readability for nonspecialists is adequate, though the abstract assumes familiarity with HMMER and E-values.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a promising approach, but the central claims require quantitative support. A revised version with explicit performance metrics, benchmark details, and coverage statistics could change this assessment.
+
+## Risk / unsupported claims
+- The claim of performance comparable to HMMER is unsupported by any quantitative data in the abstract.
+- The benchmark description implies validity but provides no construction details, making the comparison unverifiable.
+- The coverage characterization is qualitative and cannot be interpreted without numerical values and thresholds.
+- The methodological novelty is asserted but not demonstrated, as no comparison to other language-model-based approaches is mentioned.

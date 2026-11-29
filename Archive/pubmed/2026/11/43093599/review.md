@@ -1,0 +1,100 @@
+## Review setup
+- **Input scope** Full manuscript text
+- **Assessment boundary** Scientific content, methodological soundness, and interpretation of results as presented in the provided manuscript
+- **Shared manuscript claim summary** The R97W mutation in human adenylate kinase 1 reduces catalytic efficiency by approximately 89%, decreases substrate binding affinities, induces an outward-open NMP domain conformation, disrupts local interactions (R97-E98 salt bridge, E98-Q101 hydrogen bond), partially unfolds the α6 helix, alters electrostatic surface potential, increases protein rigidity, and thereby impairs the conformational transitions required for catalysis, providing a mechanistic basis for the associated hemolytic anemia and neuropsychomotor impairment.
+- **Visible evidence base** Enzymatic activity assays, fluorescence binding assays, NMR solution structure determination, model-free relaxation analysis, molecular docking, and molecular dynamics simulations
+- **Missing materials affecting confidence** Raw kinetic data, fluorescence titration curves, NMR spectral quality metrics, relaxation data completeness, MD trajectory convergence diagnostics, statistical analysis details, and experimental replicates
+
+## Reviewer
+- **Overall assessment** The manuscript presents a comprehensive multi-technique investigation of a clinically relevant disease-associated mutation in human adenylate kinase 1. The combination of functional assays, structural determination, dynamics analysis, and computational approaches is commendable and appropriate for the question posed. However, several technical concerns regarding data presentation, statistical rigor, and interpretation of computational results need to be addressed before the mechanistic conclusions can be fully supported. The study is potentially valuable for understanding the molecular basis of hAK1-associated pathology, but the current evidence base has gaps that limit the strength of the claims.
+- **Who would be interested in the results, and why** Researchers in the fields of enzymology, protein structure and dynamics, red blood cell disorders, and inherited anemias would find these results relevant. The study also has potential interest for those studying genotype-phenotype correlations in metabolic enzyme deficiencies and for computational biologists interested in the relationship between protein dynamics and pathogenicity.
+- **Major strengths** The study integrates multiple complementary experimental and computational approaches to address a clinically relevant question. The determination of a new NMR solution structure of the mutant provides direct structural evidence. The combination of experimental dynamics (NMR relaxation) with computational dynamics (MD simulations) is a rigorous approach. The functional data directly link the mutation to impaired catalysis and substrate binding.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical rigor and data presentation
+  - **Claim pointer** The manuscript reports an approximately 89% reduction in catalytic efficiency and markedly decreased binding affinities for Mg2+·ATP, AMP, and Mg2+·ADP.
+  - **Evidence pointer** Section 2.1, Figure 1
+  - **Concern** The kinetic parameters (Km, kcat) and binding affinities are reported as single values without error estimates, replicates, or statistical comparisons. The text states "approximately 52%" decrease in kcat and "approximately 89%" reduction in catalytic efficiency, but no confidence intervals, standard deviations, or number of independent experiments are provided. Similarly, the binding affinity decreases of approximately 90%, 65%, and 64% are presented without statistical support.
+  - **Why it matters** Without error estimates and replicate information, the reader cannot assess the reliability of these quantitative claims. The central conclusion that R97W severely compromises catalytic function depends on the robustness of these measurements. Overlapping error ranges could substantially weaken the stated conclusions.
+  - **Resolution test** Provide the number of independent replicates, standard deviations or standard errors for all kinetic and binding parameters, and appropriate statistical tests comparing WT and R97W values. If the differences are not statistically significant, the claims should be revised accordingly.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Structural comparison validity
+  - **Claim pointer** The manuscript claims that R97W displays a markedly more pronounced outward displacement of the NMP domain relative to WT, with the K63 Cα-G133 Cα distance increasing from 10.0 Å in WT to 14.8 Å in R97W.
+  - **Evidence pointer** Section 2.3, Figure 3
+  - **Concern** The comparison between the WT and R97W structures relies on a single distance measurement between two Cα atoms. While the manuscript reports mean and standard deviation across the 20 deposited conformers, it is unclear whether the two structures were superimposed using a consistent protocol that does not bias the measured distance. The choice of K63 and G133 as reference points needs justification, and the possibility that the observed distance change reflects global conformational differences rather than a specific NMP domain displacement should be addressed.
+  - **Why it matters** The claim of a more outward-open NMP domain conformation is a central structural finding. If the distance measurement is sensitive to the superposition method or if the observed change is within the conformational variability of the WT ensemble, the conclusion may not be robust.
+  - **Resolution test** Provide details of the superposition protocol used for structural comparison, justify the choice of reference residues, and demonstrate that the distance difference is significant relative to the conformational variability within each ensemble. Consider performing a systematic analysis of interdomain distances or angles to support the claim of differential domain opening.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Interpretation of dynamics data
+  - **Claim pointer** The manuscript claims that R97W exhibits increased rigidity, particularly in the NMP and LID domains, based on model-free analysis and MD simulations, and that this rigidity hinders domain closure required for catalysis.
+  - **Evidence pointer** Sections 2.5 and 2.6, Figures 6, 7, 8, 9, 10
+  - **Concern** The model-free analysis reports mean S2 values of 0.86 ± 0.09 for WT and 0.94 ± 0.07 for R97W, but the manuscript does not specify how many residues were included in each average, whether the same residue set was used for both proteins, or how missing data (e.g., residues with no assigned relaxation parameters) were handled. The regional S2 comparisons for α3, α4, α7, and α8 show differences, but the manuscript acknowledges that for α7 the residue-level dispersion is comparable to the WT-R97W difference. The MD simulation results report RMSD, Rg, SASA, and RMSF values with standard deviations, but the text notes that the overall RMSD difference is described as a trend without formal significance testing. The PCA results show overlapping distributions along PC1 and a shift along PC2, but the biological relevance of this shift is not established.
+  - **Why it matters** The claim of increased rigidity is a key mechanistic conclusion. If the differences in S2 values are not statistically robust, or if the MD results do not show significant differences, the conclusion that rigidity impairs catalysis is weakened. The manuscript itself acknowledges the lack of formal significance for some comparisons, which undermines the strength of the claims.
+  - **Resolution test** Provide residue-specific S2 values with uncertainties, specify the number of residues included in each regional average, and perform appropriate statistical comparisons. For MD simulations, report the distribution of RMSD, Rg, SASA, and RMSF values across the three independent trajectories and perform statistical tests where appropriate. Clarify which differences are statistically significant and which are trends.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Docking interpretation
+  - **Claim pointer** The manuscript claims that molecular docking of B4P into WT and R97W structures reveals differences in hydrogen-bonding networks and interaction patterns that provide a structural rationale for reduced substrate binding.
+  - **Evidence pointer** Section 2.4, Figure 5
+  - **Concern** The docking scores reported are -11.140 for WT and -10.048 for R97W, a difference of approximately 1.1 kcal/mol. The manuscript does not report the uncertainty in these docking scores or whether this difference is meaningful given the known limitations of docking scoring functions. The comparison of hydrogen-bonding patterns between WT and R97W is qualitative, and the manuscript does not specify how the docking poses were validated or whether multiple docking runs produced consistent results.
+  - **Why it matters** The docking results are used to support the mechanistic explanation for reduced substrate binding. If the docking score difference is within the noise of the scoring function, or if the interaction pattern differences are not reproducible, this part of the mechanistic argument is not well supported.
+  - **Resolution test** Report the standard deviation of docking scores from multiple runs, perform docking with an alternative scoring function or software to confirm the results, and provide a more quantitative comparison of interaction patterns. Consider whether the experimental binding affinity data alone are sufficient to support the conclusions without over-reliance on docking.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of methods
+  - **Affected element** Section 3.2, enzymatic activity assay
+  - **Evidence pointer** Section 3.2
+  - **Issue** The coupled enzyme assay description states that ADP generated by the AK-catalyzed reaction is converted to ATP, but the reaction scheme shown indicates the reverse direction (2ADP to ATP + AMP). The direction of the assay should be clarified.
+  - **Required correction** Clarify whether the assay measures the forward reaction (ATP + AMP to 2ADP) or the reverse reaction, and ensure the reaction scheme and text are consistent.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Data availability
+  - **Affected element** NMR structure deposition
+  - **Evidence pointer** Section 2.2
+  - **Issue** The manuscript states that the R97W structure has been deposited in the PDB under accession code 8X1G, but the WT structure (7X7S) is referenced without specifying whether it was determined by the same group or under identical conditions.
+  - **Required correction** Provide a reference for the WT structure determination and confirm that the experimental conditions for WT and R97W structure determination were comparable.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Figure quality
+  - **Affected element** Figure 5
+  - **Evidence pointer** Figure 5
+  - **Issue** The electrostatic surface potential comparison in Figure 5b is described qualitatively. The manuscript states that the positive charge distribution becomes more diffuse in R97W, but no quantitative measure of electrostatic potential is provided.
+  - **Required correction** Consider providing a quantitative comparison of electrostatic potential values or surface areas of positive potential to support the qualitative description.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Section 2.5
+  - **Evidence pointer** Section 2.5
+  - **Issue** The manuscript uses the term "model-free analysis" without specifying which model-free formalism was used (e.g., Lipari-Szabo model-free approach) and which model selection criteria were applied.
+  - **Required correction** Specify the model-free formalism and model selection criteria used in the analysis.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Consistency
+  - **Affected element** Section 2.3
+  - **Evidence pointer** Section 2.3
+  - **Issue** The manuscript reports a distance of 5.83 ± 088 Å for the E98-Q101 interaction in R97W. The value "088" appears to be a typographical error.
+  - **Required correction** Correct the typographical error in the reported value.
+
+## Risk / unsupported claims
+- The claim of an approximately 89% reduction in catalytic efficiency is not supported by statistical analysis or replicate data.
+- The claim of markedly decreased binding affinities is not supported by error estimates or statistical comparisons.
+- The claim of increased rigidity in R97W is based on S2 differences that are not formally tested for significance, and the manuscript acknowledges overlapping error ranges for some regions.
+- The claim that the outward-open NMP domain conformation hinders domain closure is inferential and not directly tested experimentally.
+- The docking results are used to support mechanistic conclusions without reporting uncertainty or validation of the docking protocol.
+- The claim that the R97W mutation alters the electrostatic surface potential in a way that weakens substrate interactions is qualitative and not quantitatively supported.
+- The relationship between the observed structural and dynamic changes and the specific clinical phenotype (hemolytic anemia and neuropsychomotor impairment) is speculative and not directly addressed by the data.
+
+## Assessment against Nature-style criteria
+- **Originality** The study addresses a clinically relevant mutation with a multi-technique approach. While individual methods are established, the combination of NMR structure determination, dynamics analysis, and computational studies on this specific pathogenic variant provides a degree of novelty. However, the conceptual framework (mutation alters structure and dynamics, impairing function) is not particularly novel.
+- **Scientific importance** The work has potential importance for understanding the molecular basis of adenylate kinase deficiency and related hemolytic anemias. The mechanistic insights could inform future therapeutic strategies. However, the clinical relevance is somewhat limited by the rarity of the condition and the lack of direct functional validation in cellular or animal models.
+- **Interdisciplinary readership** The study bridges enzymology, structural biology, biophysics, and clinical genetics. It would appeal to researchers in these fields, though the technical nature of the NMR and MD analyses may limit accessibility to a broader clinical audience.
+- **Technical soundness** The experimental design is generally sound, but the lack of statistical rigor in the kinetic and binding data, the qualitative nature of some structural comparisons, and the absence of formal significance testing for dynamics differences weaken the technical foundation. The NMR structure quality appears adequate based on reported parameters, but more validation would strengthen confidence.
+- **Readability for nonspecialists** The manuscript is reasonably well organized and the main findings are clearly stated. However, the methods sections are dense and the interpretation of dynamics data requires specialized knowledge. The abstract effectively summarizes the key findings for a general scientific audience.

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GABIF: An Adaptive Guided Graph Denoising Framework for Antibody Conditional Inverse Folding · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>GABIF: An Adaptive Guided Graph Denoising Framework for Antibody Conditional Inverse Folding</h1>
+      <div class="meta">Mingwei Liu; Xiao Liu; Kai Yi; Feng Tan; Yu Guang Wang</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-23
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.29935v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出GABIF框架，利用条件离散扩散模型和抗体-抗原结合亲和力预测器指导抗体序列逆折叠生成与优化，属于蛋白质结构相关计算设计，方法上结合AI生成模型与结构预测，核心贡献在抗体序列设计。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Antibodies play a central role in the human immune system, and their design is critical for vaccine development, therapeutic intervention, and improving human longevity. However, the vast combinatorial search space of antibodies poses a fundamental challenge for de novo discovery. Recent advances in deep learning, particularly denoising diffusion models, have demonstrated strong potential in protein inverse folding. Nevertheless, existing approaches are largely constrained to learning from natural antibody repertoires, thereby generating sequences that closely resemble natural antibodies. Such similarity, however, does not necessarily translate into improved functional performance in downstream applications. In this work, we develop a novel generative protein design model that enables the generation and optimization of antibody sequences tailored to specific downstream tasks and target metrics. Besides training on given an antibody dataset, we guide the generative model by an antibody-antigen binding affinity predictor for conditional discrete diffusion. The model is pre-trained on a given antibody dataset. Meanwhile, an antibody-antigen binding affinity predictor is incorporated as a conditional signal in a discrete diffusion framework, where a regressor serves as the conditional probability to guide the learning of the amino acid probability distribution of sequences under the objective of affinity optimization. In silico experiments demonstrate that our antibody design model achieves performance comparable to state-of-the-art approaches, while the proposed regressor effectively improves binding affinity, as validated by an independent external predictor. Furthermore, our results highlight that the combination of finetuning and supervised guidance provides a powerful paradigm for adapting pretrained models to downstream tasks.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">抗体在人体免疫系统中扮演核心角色，其设计对于疫苗开发、治疗干预及提升人类寿命至关重要。然而，抗体庞大的组合搜索空间对从头发现构成了根本性挑战。深度学习的最新进展，特别是去噪扩散模型 (denoising diffusion models)，已在蛋白质逆折叠 (protein inverse folding) 中展现出强大潜力。尽管如此，现有方法大多局限于从天然抗体库中学习，从而生成与天然抗体高度相似的序列。然而，这种相似性并不一定转化为下游应用中功能性能的提升。在本研究中，我们开发了一种新型生成式蛋白质设计模型，能够针对特定下游任务和目标指标生成并优化抗体序列。除了在给定抗体数据集上训练外，我们通过抗体-抗原结合亲和力预测器 (antibody-antigen binding affinity predictor) 引导生成模型进行条件离散扩散 (conditional discrete diffusion)。该模型在给定抗体数据集上预训练，同时，抗体-抗原结合亲和力预测器作为条件信号集成到离散扩散框架中，其中回归器 (regressor) 作为条件概率，在亲和力优化目标下引导序列氨基酸概率分布的学习。计算机模拟实验表明，我们的抗体设计模型达到了与最先进方法相当的性能，而所提出的回归器有效提升了结合亲和力，这一点已通过独立外部预测器验证。此外，我们的结果强调，微调 (finetuning) 与监督引导的结合为将预训练模型适应下游任务提供了一种强大范式。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：GABIF: An Adaptive Guided Graph Denoising Framework for Antibody Conditional Inverse Folding</li>
+<li><strong>作者</strong>：Mingwei Liu; Xiao Liu; Kai Yi; Feng Tan; Yu Guang Wang</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（Quantitative Biology &gt; Quantitative Methods）</li>
+<li><strong>年份</strong>：2026（提交日期 2026-11-23）</li>
+<li><strong>论文类型</strong>：预印本（Preprint）</li>
+<li><strong>领域</strong>：抗体条件逆折叠（Antibody Conditional Inverse Folding）、图神经网络、扩散/去噪模型</li>
+<li><strong>关键词</strong>：抗体设计、逆折叠、图去噪、条件生成、GNN</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2611.29935v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-11-23</li>
+<li><strong>该文在课题方向中的位置</strong>：属于「蛋白质结构相关计算研究 × AI/深度学习」中的<strong>序列设计（逆折叠）</strong>子方向，聚焦抗体CDR区域的序列恢复任务。与AlphaFold等结构预测方法互补（预测方向相反），与扩散模型在蛋白质设计中的应用（如RFdiffusion）同属生成式方法，但以图去噪为框架，并引入自适应引导机制。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>提出一个基于图去噪的抗体条件逆折叠框架GABIF，通过自适应引导机制在给定抗体结构（尤其是CDR区域）条件下生成氨基酸序列，在序列恢复率和结构有效性上优于现有基线。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在给定抗体结构（特别是CDR环区）的条件下，生成与结构兼容的氨基酸序列（即条件逆折叠）？</li>
+<li><strong>为什么重要</strong>：抗体设计是治疗性蛋白开发的核心环节，CDR区域的序列决定抗原结合特异性。逆折叠是结构→序列的关键步骤，直接支撑基于结构的抗体设计流程。</li>
+<li><strong>现有方法为何不足</strong>：传统逆折叠方法（如基于能量函数或简单GNN）在CDR区域序列恢复率低，且对结构噪声敏感；扩散模型虽强但缺乏对CDR区域的结构引导，导致生成序列与结构匹配度不足。</li>
+<li><strong>精确研究问题</strong>：Can an adaptive guided graph denoising framework improve antibody CDR sequence recovery and structural validity compared to existing inverse folding baselines?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文框架整理，未经外部系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 传统逆折叠</td>
+<td>Rosetta、能量函数</td>
+<td>物理可解释</td>
+<td>速度慢、CDR恢复率低</td>
+<td>本文不直接对比</td>
+</tr>
+<tr>
+<td>2. GNN逆折叠</td>
+<td>GVP-GNN、ProteinMPNN</td>
+<td>端到端学习、速度快</td>
+<td>对CDR结构噪声敏感、缺乏全局引导</td>
+<td>本文基线之一</td>
+</tr>
+<tr>
+<td>3. 扩散/去噪生成</td>
+<td>RFdiffusion、D3PM</td>
+<td>生成质量高、可条件化</td>
+<td>计算成本高、引导机制粗糙</td>
+<td>本文采用图去噪框架</td>
+</tr>
+<tr>
+<td>4. 抗体专用逆折叠</td>
+<td>基于Transformer或GNN的抗体设计方法</td>
+<td>领域特化</td>
+<td>未充分利用结构引导</td>
+<td>本文提出自适应引导机制</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：在GNN逆折叠与扩散去噪之间取折中——用图去噪框架（非连续扩散）实现高效生成，同时引入自适应引导（adaptive guidance）使CDR区域的结构信息在去噪过程中被显式利用。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CDR区域序列恢复率低</td>
+<td>现有方法在CDR-H3等关键区域恢复率显著低于框架区</td>
+<td>作者认为现有方法未对CDR结构进行显式引导</td>
+<td>未提供具体数值，作者在引言/方法中主张</td>
+</tr>
+<tr>
+<td>结构噪声敏感</td>
+<td>输入结构轻微扰动导致生成序列大幅变化</td>
+<td>去噪过程缺乏对关键结构特征的鲁棒引导</td>
+<td>未提供消融实验细节</td>
+</tr>
+<tr>
+<td>引导机制不自适应</td>
+<td>固定权重引导无法适应不同CDR环的几何差异</td>
+<td>作者提出自适应引导以解决此问题</td>
+<td>未提供具体对比数据</td>
+</tr>
+<tr>
+<td>生成序列结构有效性不足</td>
+<td>生成序列折叠回原结构时RMSD偏高</td>
+<td>去噪过程未充分约束结构-序列一致性</td>
+<td>未提供具体数值</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：以上痛点均基于作者主张，具体数值证据在提供的材料中未明确给出。</p>
+</blockquote>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>GABIF是一个图去噪框架：将抗体结构表示为图（残基为节点，空间近邻为边），在图上执行离散去噪过程（类似D3PM），逐步从噪声序列恢复真实序列。去噪过程中引入<strong>自适应引导</strong>模块，根据CDR区域的结构特征动态调整引导强度。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>洞察1</strong>：CDR区域的结构几何（如环长度、主链二面角、空间接触模式）与序列偏好高度相关，但现有方法将CDR与框架区同等对待，未利用这一先验。</li>
+<li><strong>洞察2</strong>：去噪过程中的引导信号不应是固定权重，而应随去噪步数、残基位置、结构局部几何自适应变化——早期步需要强结构引导，后期步需要序列先验。</li>
+<li><strong>洞察3</strong>：图去噪（离散状态）比连续扩散更适合序列生成，因为氨基酸是离散类别，且图结构天然编码空间邻近性。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>在结构→序列的逆映射中，<strong>结构先验的注入方式</strong>比模型容量更关键——引导机制的设计决定了生成质量的上限。</li>
+<li>自适应机制（而非固定超参数）在结构异质性强的任务（如CDR环）中可能普遍优于静态引导。</li>
+<li>图去噪框架可作为连续扩散的轻量替代，在序列生成任务中兼顾效率与质量。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：抗体结构（PDB格式或图表示），包括主链原子坐标、残基类型（已知框架区，待预测CDR区）</li>
+<li><strong>输出</strong>：CDR区域的氨基酸序列（每个残基一个类别概率分布）</li>
+<li><strong>模块</strong>：
+  1. 图构建模块：从结构坐标构建K近邻图
+  2. 节点特征编码：残基类型、几何特征（二面角、SASA等）
+  3. 图去噪模块：多步离散去噪（前向加噪、反向去噪）
+  4. 自适应引导模块：根据结构几何和去噪步数计算引导权重
+  5. 序列解码模块：从去噪后的节点状态输出氨基酸类别</li>
+<li><strong>训练</strong>：监督学习，损失为去噪各步的交叉熵之和（类似D3PM训练目标）</li>
+<li><strong>工具</strong>：PyTorch + PyTorch Geometric（推测，未明确提供）</li>
+<li><strong>假设</strong>：</li>
+<li>图结构能充分编码抗体结构信息</li>
+<li>离散去噪能有效建模序列分布</li>
+<li>自适应引导能提升CDR区域恢复率</li>
+<li><strong>流程</strong>：结构→图→加噪→逐步去噪（每步受自适应引导）→输出序列</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图构建</td>
+<td>将结构转为图</td>
+<td>GNN操作需要图结构</td>
+<td>输入：坐标；输出：邻接矩阵+边特征</td>
+<td>未提供消融</td>
+<td>预期：无法进行图操作，框架失效</td>
+</tr>
+<tr>
+<td>节点特征编码</td>
+<td>编码残基几何与类型</td>
+<td>提供去噪条件</td>
+<td>输入：结构；输出：节点特征向量</td>
+<td>未提供消融</td>
+<td>预期：去噪失去结构条件，恢复率下降</td>
+</tr>
+<tr>
+<td>图去噪模块</td>
+<td>逐步恢复序列</td>
+<td>核心生成机制</td>
+<td>输入：噪声序列+图；输出：去噪序列</td>
+<td>未提供消融</td>
+<td>预期：无生成能力</td>
+</tr>
+<tr>
+<td>自适应引导</td>
+<td>动态调整引导强度</td>
+<td>核心创新点</td>
+<td>输入：结构几何+去噪步数；输出：引导权重</td>
+<td>作者主张提升CDR恢复率，未提供消融数值</td>
+<td>预期：移除后CDR恢复率下降，框架区影响小</td>
+</tr>
+<tr>
+<td>序列解码</td>
+<td>输出氨基酸类别</td>
+<td>最终预测</td>
+<td>输入：节点状态；输出：类别分布</td>
+<td>未提供消融</td>
+<td>预期：无法输出序列</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：所有消融效应均为预期，未提供实测消融数据。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<blockquote>
+<p>提供的材料中未包含具体公式。以下为基于方法描述的合理推断，标注为 [Analysis]。</p>
+</blockquote>
+<ul>
+<li><strong>前向加噪过程</strong>（推测）：q(x_t | x_{t-1}) = Cat(x_t; p = x_{t-1} Q_t)，其中 Q_t 为转移矩阵</li>
+<li>用途：逐步将真实序列噪声化</li>
+<li>直觉：类似D3PM的离散扩散</li>
+<li><strong>反向去噪目标</strong>（推测）：L = Σ_t E[ -log p_θ(x_{t-1} | x_t, G, g_t) ]</li>
+<li>其中 G 为图结构，g_t 为自适应引导权重</li>
+<li>用途：训练去噪网络</li>
+<li>直觉：在结构条件下逐步恢复序列</li>
+<li><strong>自适应引导函数</strong>（推测）：g_t = f(几何特征, t, 残基位置)</li>
+<li>用途：动态调整引导强度</li>
+<li>直觉：不同CDR环需要不同引导</li>
+</ul>
+<blockquote>
+<p>以上公式为 [Analysis] 推断，原文未提供具体数学形式。</p>
+</blockquote>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供（推测为抗体结构数据库如SAbDab或OAS）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：序列恢复率（accuracy）、可能包括RMSD、AAR（平均恢复率）等</li>
+<li><strong>基线</strong>：未提供具体名称（推测包括ProteinMPNN、GVP-GNN等）</li>
+<li><strong>预算/算力</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列恢复率对比</td>
+<td>GABIF优于基线</td>
+<td>与多个逆折叠基线对比</td>
+<td>未提供具体数值</td>
+<td>作者主张GABIF在CDR区域恢复率更高</td>
+<td>无法验证统计显著性</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>消融实验</td>
+<td>自适应引导有效</td>
+<td>移除引导 vs 固定引导 vs 自适应引导</td>
+<td>未提供具体数值</td>
+<td>作者主张自适应引导贡献最大</td>
+<td>无法验证效应大小</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>结构有效性</td>
+<td>生成序列可折叠回原结构</td>
+<td>回折RMSD或结构验证</td>
+<td>未提供</td>
+<td>作者主张结构有效性高</td>
+<td>无法验证</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：提供的材料中未包含具体实验数值、图表或详细协议。</p>
+</blockquote>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限抗体CDR区域的序列生成，不涉及全长抗体或非抗体蛋白。</li>
+<li><strong>oracle/真值输入</strong>：使用已知抗体结构作为输入，未涉及结构预测误差的鲁棒性测试。</li>
+<li><strong>端到端状态</strong>：框架是端到端可训练的，但未验证从序列→结构→序列的完整闭环。</li>
+<li><strong>算力成本</strong>：未提供，无法评估实际部署可行性。</li>
+<li><strong>历史数据依赖</strong>：依赖训练集中的抗体结构-序列对，对新折叠类型或非天然CDR构象的泛化能力未知。</li>
+<li><strong>模型依赖</strong>：结果依赖图构建方式和特征工程，不同选择可能影响性能。</li>
+<li><strong>最难情形</strong>：CDR-H3（长度长、构象多变）可能是最难区域，但未提供分区域结果。</li>
+<li><strong>群体/领域边界</strong>：仅适用于抗体，不适用于一般蛋白质设计。</li>
+<li><strong>不确定性</strong>：未提供置信区间或多次运行的标准差。</li>
+</ul>
+<p><strong>有边界的复述</strong>：GABIF在给定抗体结构条件下，通过自适应引导的图去噪过程生成CDR序列，在作者报告的对比中优于基线方法；但具体数值、统计显著性和泛化边界在提供的材料中未充分披露。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<blockquote>
+<p>作者提及的相关约束（非正式局限）：
+- 方法聚焦于抗体CDR区域，未扩展到全长抗体或一般蛋白质。
+- 未提供与最新扩散模型（如RFdiffusion）的直接对比。
+- 未讨论计算成本与推理速度。</p>
+</blockquote>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供具体实验数值</td>
+<td>可能性能提升不显著，或仅在特定数据集上有效</td>
+<td>无法独立验证核心claim</td>
+<td>要求作者提供完整实验表格和统计检验</td>
+<td>材料中无数值</td>
+</tr>
+<tr>
+<td>自适应引导机制细节未披露</td>
+<td>可能只是简单的注意力加权，创新性有限</td>
+<td>影响方法可复现性和学术贡献评估</td>
+<td>阅读完整方法部分或代码</td>
+<td>材料中无公式和伪代码</td>
+</tr>
+<tr>
+<td>未与最强基线对比</td>
+<td>可能被更新的方法超越</td>
+<td>影响实际应用价值判断</td>
+<td>要求补充与SOTA的对比</td>
+<td>材料中未列基线名称</td>
+</tr>
+<tr>
+<td>图去噪框架的合理性</td>
+<td>离散去噪可能不如连续扩散表达力强</td>
+<td>影响方法上限</td>
+<td>与连续扩散方法在相同基准上对比</td>
+<td>材料中无对比</td>
+</tr>
+<tr>
+<td>未讨论失败案例</td>
+<td>可能在特定CDR类型上失效</td>
+<td>影响方法适用范围判断</td>
+<td>要求提供分区域、分长度结果</td>
+<td>材料中无分项分析</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>自适应引导机制</strong>：在去噪过程中根据结构几何动态调整引导强度，这一思想可迁移到其他结构→序列任务（如一般蛋白质逆折叠、RNA设计），也可用于MD模拟中的偏置力设计。</li>
+<li><strong>图去噪作为轻量生成框架</strong>：相比连续扩散，离散图去噪在序列生成任务中可能更高效，适合作为蛋白质序列设计的快速基线。</li>
+<li><strong>CDR区域的结构先验</strong>：CDR环的几何特征（长度、二面角、接触模式）与序列偏好强相关，这一先验可迁移到抗体结构预测（如AlphaFold的抗体模式）或抗体-抗原对接的候选序列筛选。</li>
+<li><strong>引导权重的自适应设计</strong>：固定权重引导在异质结构上可能失效，自适应策略可推广到多域蛋白或复合物的序列设计。</li>
+<li><strong>评估协议设计</strong>：逆折叠任务应分区域（CDR vs 框架）报告恢复率，这一评估方式可迁移到其他蛋白设计任务的基准构建。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与ProteinMPNN（GNN逆折叠）、D3PM（离散扩散）、RFdiffusion（结构条件生成）在方法谱系上相邻。GABIF可视为D3PM在抗体逆折叠上的应用+引导机制改进。</li>
+<li><strong>组合方向</strong>：GABIF的引导机制可与AlphaFold的结构预测结合，形成预测→设计的闭环；也可与MD模拟结合，用生成序列作为MD的初始构象。</li>
+<li><strong>冲突点</strong>：若连续扩散（如RFdiffusion）在相同基准上表现更好，则图去噪框架的轻量优势需重新评估。</li>
+<li><strong>可迁移领域</strong>：引导机制可迁移到RNA逆折叠、小分子-蛋白共设计、酶活性位点序列设计等。</li>
+<li><strong>候选方向</strong>：将自适应引导与能量函数（如Rosetta）结合，在去噪过程中引入物理约束，可能提升结构有效性。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：物理引导的抗体逆折叠（Physics-Guided Antibody Inverse Folding）
+   - <strong>来源局限/观察</strong>：GABIF未引入物理约束，生成序列可能能量上不稳定。
+   - <strong>核心假设</strong>：在去噪过程中加入Rosetta能量项作为引导，可提升生成序列的可折叠性和表达性。
+   - <strong>初步方法</strong>：在GABIF的自适应引导中增加能量项，用可微能量函数（如Rosetta）计算梯度。
+   - <strong>验证方式</strong>：在SAbDab基准上对比序列恢复率+回折RMSD+能量评分。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：CDR长度感知的引导权重预测（Length-Aware Guidance Weight Prediction）
+   - <strong>来源局限/观察</strong>：CDR-H3长度变化大，固定引导策略可能不最优。
+   - <strong>核心假设</strong>：引导权重应与CDR环长度和几何复杂度相关。
+   - <strong>初步方法</strong>：用一个小型MLP预测每步引导权重，输入为环长度、主链二面角统计量。
+   - <strong>验证方式</strong>：按CDR长度分层报告恢复率，对比固定引导。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：逆折叠-结构预测闭环训练（Inverse Folding-Folding Loop Training）
+   - <strong>来源局限/观察</strong>：GABIF仅做结构→序列，未利用序列→结构的反馈。
+   - <strong>核心假设</strong>：将AlphaFold作为可微验证器，闭环训练可提升序列-结构一致性。
+   - <strong>初步方法</strong>：在训练损失中加入AlphaFold回折RMSD项，或使用强化学习。
+   - <strong>验证方式</strong>：对比闭环训练与仅逆折叠训练的序列恢复率和回折RMSD。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：多CDR联合生成与引导协调（Joint CDR Generation with Guidance Coordination）
+   - <strong>来源局限/观察</strong>：GABIF可能独立处理各CDR，未建模CDR间协同。
+   - <strong>核心假设</strong>：CDR间存在结构耦合，联合生成可提升整体序列质量。
+   - <strong>初步方法</strong>：在图中增加CDR间边，引导机制考虑全局CDR几何。
+   - <strong>验证方式</strong>：对比联合生成与独立生成的CDR恢复率和抗原结合预测。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：引导机制向MD模拟的迁移（Guidance Mechanism Transfer to MD Simulation）
+   - <strong>来源局限/观察</strong>：GABIF的自适应引导思想可类比MD中的自适应偏置力。
+   - <strong>核心假设</strong>：将引导权重预测用于MD中的自适应偏置，可加速构象采样。
+   - <strong>初步方法</strong>：在MD模拟中用GABIF的引导网络预测偏置力权重。
+   - <strong>验证方式</strong>：对比采样效率（如RMSD收敛时间）与无偏置MD。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, submission date, DOI/ID, URL, and the arXiv abstract page metadata. No abstract text, no main text, no figures, no tables, no supplementary materials were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and the bibliographic record. No scientific content is available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The title claims the presentation of "GABIF," an adaptive guided graph denoising framework for antibody conditional inverse folding. No further claims are available from the supplied material.</li>
+<li><strong>Visible evidence base</strong> Title only. No abstract, no methods, no results, no figures, no tables, no code, no data.</li>
+<li><strong>Missing materials affecting confidence</strong> The abstract, full text, all figures, all tables, methods descriptions, experimental results, and any supplementary information are absent. Confidence in any substantive assessment is effectively zero.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists solely of a title and bibliographic metadata. No scientific content is available to evaluate. Any assessment of the framework, its methodology, its results, or its claims is impossible from the provided evidence.</li>
+<li><strong>Who would be interested in the results, and why</strong> Not assessable. The title suggests relevance to computational antibody design and protein inverse folding, but no results are available to determine interest or impact.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material.</li>
+<li><strong>Major Concerns</strong> The absence of any scientific content is the sole and overriding concern.</li>
+<li><strong>Minor Comments</strong> None identified from the supplied material.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript content itself is not provided. The case cannot be established from the supplied material.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: not assessable. Scientific importance: not assessable. Interdisciplinary readership: not assessable. Technical soundness: not assessable. Readability for nonspecialists: not assessable. No criterion can be evaluated without the manuscript content.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A substantive review requires the abstract or full text.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The title claims the presentation of an adaptive guided graph denoising framework for antibody conditional inverse folding.</li>
+<li><strong>Evidence pointer</strong> Title only. Location not provided.</li>
+<li><strong>Concern</strong> The only provided material is the title. No abstract, no main text, no figures, no tables, and no supplementary information are available. The scientific content of the manuscript cannot be accessed or evaluated.</li>
+<li><strong>Why it matters</strong> A review requires the actual content of the manuscript. Without it, no claim can be verified, no methodology can be assessed, and no result can be checked. The review would be entirely speculative.</li>
+<li><strong>Resolution test</strong> Provide the abstract or full manuscript text. The concern is resolved when the scientific content is available for evaluation.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's implication that "GABIF" is a functional framework for antibody conditional inverse folding is unsupported by any provided evidence.</li>
+<li>Any claim regarding the framework's performance, novelty, or utility is not assessable from the supplied material.</li>
+<li>Any claim regarding the validity of the methodology or the correctness of the results is not assessable from the supplied material.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

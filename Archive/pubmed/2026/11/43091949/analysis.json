@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43091949",
+  "title": "Prot2motif: Prediction of Transcription Factor DNA-Binding Motifs from Amino Acid Sequences Using a Generative LSTM Model with Attention.",
+  "authors": "Sheludyakov, Nikita A; Ivanisenko, Vladimir A; Demenkov, Pavel S",
+  "journal": "International journal of molecular sciences",
+  "published_date": "2026-11-26",
+  "window": {
+    "start": "2026-11-22",
+    "end": "2026-11-28"
+  },
+  "score": 6,
+  "one_liner_zh": "该文用生成式LSTM模型从氨基酸序列直接预测转录因子DNA结合基序，虽涉及蛋白序列到结构/功能关系的计算建模，但核心对象是DNA结合基序而非蛋白质三维结构，方法可迁移但问题轴偏弱。",
+  "abstract": "The binding of transcription factors (TFs) to specific DNA sites plays a key role in regulating gene expression. Although experimental methods characterize binding motifs, their computational prediction directly from protein amino acid sequences remains an underexplored challenge. We developed prot2motif, a generative LSTM encoder-decoder model with additive attention that predicts a position probability matrix of the TF binding motif directly from the amino acid sequence and also generates an explicit \"no motif\" signal for non-TF proteins. The model was trained and evaluated on 3110 protein-motif pairs (1518 HOCOMOCO v13 TFs and 1592 length-matched non-TF proteins) partitioned using MMseqs2 clustering. Prot2motif successfully reconstructs binding motifs, substantially outperforming uniform baselines (SWscore 0.832 versus 0.625 on the TF subset); its generated output also enables reliable discrimination between TFs and non-TF proteins (F1 = 0.924), while shuffling amino acid residues within protein sequences reduced the classification F1-score to 0.647. Negative-control experiments confirmed that the model relies on the linear order of amino acid residues rather than composition alone, and that the learned motif signal strictly depends on correct protein-motif associations. Ablation analysis showed that the attention mechanism makes an important contribution to prediction quality, while non-autoregressive decoding is a viable alternative. Thus, in its current form, prot2motif provides reliable TF detection and motif generation for TFs.",
+  "abstract_zh": "转录因子（TFs）与特定DNA位点的结合在调控基因表达中起着关键作用。尽管实验方法能够表征结合基序，但直接从蛋白质氨基酸序列进行计算预测仍是一个探索不足的挑战。我们开发了prot2motif，一种带有加性注意力的生成式LSTM编码器-解码器模型，它直接从氨基酸序列预测转录因子结合基序的位置概率矩阵，并为非转录因子蛋白质生成明确的“无基序”信号。该模型在3110个蛋白质-基序对（1518个HOCOMOCO v13转录因子和1592个长度匹配的非转录因子蛋白质）上进行了训练和评估，这些数据通过MMseqs2聚类进行划分。Prot2motif成功重建了结合基序，显著优于均匀基线（在转录因子子集上SWscore为0.832对比0.625）；其生成输出还能可靠地区分转录因子和非转录因子蛋白质（F1 = 0.924），而将蛋白质序列中的氨基酸残基打乱后，分类F1分数降至0.647。阴性对照实验证实，该模型依赖于氨基酸残基的线性顺序而非仅组成成分，并且学习到的基序信号严格依赖于正确的蛋白质-基序关联。消融分析表明，注意力机制对预测质量有重要贡献，而非自回归解码是一种可行的替代方案。因此，在当前形式下，prot2motif为转录因子提供了可靠的检测和基序生成功能。",
+  "has_fulltext": true,
+  "fulltext_source": "pmc",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43091949/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43091949/",
+  "paper_page_path": "papers/pubmed/43091949/index.html"
+}

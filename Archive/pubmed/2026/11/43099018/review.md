@@ -1,0 +1,88 @@
+## Review setup
+- **Input scope** Full manuscript text, including abstract, introduction, methods, results, discussion, and figure/table legends.
+- **Assessment boundary** Scientific soundness, methodological rigor, validity of claims relative to the provided evidence, and alignment with Nature-style criteria. No assessment of editorial fit or publication decision.
+- **Shared manuscript claim summary** The authors propose an integrative framework combining genomic SEM, TWAS, fine-mapping, AI-based virtual screening, molecular dynamics, and binding free-energy analysis to characterize a shared genetic liability across suicide-related phenotypes, identify six core risk genes, and nominate TM9SF4 as a druggable target with five candidate natural-product ligands.
+- **Visible evidence base** Main text, Tables 1–5, Figures 1–5, and references to Supplementary Tables 1–8. Supplementary materials were not provided.
+- **Missing materials affecting confidence** Supplementary Tables 1–8, Supplementary Figure (if any), GWAS source data, FUSION/FOCUS full output, AlphaFold 3 prediction details, DiffDock parameters, MD simulation input files, and MM-PBSA/GBSA raw data were not available for review.
+
+## Reviewer
+- **Overall assessment** The manuscript presents a technically ambitious and potentially valuable framework for integrating genetic, transcriptomic, and structural biology approaches in suicide research. The genomic SEM and TWAS components are generally well described and follow established methods. However, the transition from genetic association to druggable target nomination relies on a series of computational steps whose validity, parameter choices, and biological relevance are not sufficiently justified or validated. Several claims, particularly regarding the stability and drugability of the TM9SF4–ligand complexes, are not supported by the evidence presented. The manuscript would benefit from substantial additional analyses, clearer reporting of methods and results, and a more cautious interpretation of the computational findings.
+- **Who would be interested in the results, and why** Psychiatric geneticists, suicide researchers, and computational biologists interested in integrating GWAS with drug discovery pipelines. The genomic SEM approach to model shared liability across suicide-related phenotypes may be of interest to those studying the genetic architecture of complex psychiatric outcomes. The TM9SF4 nomination and ligand screening may interest researchers exploring novel targets for suicide prevention, though the computational nature of these findings limits immediate translational relevance.
+- **Major strengths** The use of genomic SEM to model shared genetic liability across multiple suicide-related phenotypes is a thoughtful and methodologically sound approach. The integration of TWAS and FOCUS for gene prioritization follows established best practices. The multi-stage computational pipeline from genetic association to ligand screening is comprehensive and reflects current trends in AI-driven drug discovery. The authors are appropriately cautious in some sections, acknowledging the computational nature of the findings and the need for experimental validation.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validity of the genomic SEM model
+  - **Claim pointer** The authors claim that a single common latent factor adequately captures the shared genetic liability across the seven input traits, and that a two-factor model provides a better fit.
+  - **Evidence pointer** Results section "SEM metric construction" and "Multidimensional structure construction"; Table 2; Figure 2; Supplementary Tables 1–4.
+  - **Concern** The manuscript reports model fit indices (CFI, SRMR) for the single-factor and two-factor models but does not report the full model comparison statistics, such as chi-square differences, AIC/BIC, or confidence intervals for fit indices. The claim that the two-factor model is superior is not supported by a formal statistical comparison. Additionally, the selection of the seven input traits is not fully justified; the authors state they were chosen based on prior evidence, but no systematic criteria are provided. The interpretation of the two factors as "endogenous affective risk" and "exogenous stress and pain burden" is post hoc and not tested against alternative factor structures.
+  - **Why it matters** The validity of the entire downstream analysis depends on the adequacy of the genomic SEM model. If the factor structure is misspecified or the model fit is not robust, the latent variable GWAS used for TWAS and subsequent analyses may be biased or uninterpretable.
+  - **Resolution test** Provide a formal model comparison (e.g., chi-square difference test, AIC/BIC) between the single-factor and two-factor models. Report standardized factor loadings with confidence intervals. Justify the selection of input traits with reference to a systematic literature search or prior genetic evidence. Consider testing alternative factor structures (e.g., three-factor or bifactor models) and reporting sensitivity analyses.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validity of TWAS and fine-mapping results
+  - **Claim pointer** The authors claim that six core risk genes are supported by convergent TWAS and FOCUS evidence.
+  - **Evidence pointer** Results section "Transcriptome-wide association study"; Table 3; Supplementary Tables 5–6; Figure 2D.
+  - **Concern** The TWAS analysis uses FUSION with GTEx v8 eQTL weights, but the manuscript does not report the number of genes tested, the multiple testing correction threshold applied beyond Bonferroni, or the effective number of independent tests. The FOCUS analysis is described but the prior parameters, window sizes, and LD reference panel are not specified. The criteria for "convergent" evidence (TWAS p < 0.05 after Bonferroni and FOCUS PIP > 0.8) are arbitrary and may be either too lenient or too stringent depending on the correlation between the two methods. The direction of effect for the six genes is reported but not interpreted in the context of known biology.
+  - **Why it matters** The identification of six core genes is a central claim of the manuscript. Without transparent reporting of the analysis parameters and a clear justification of the convergence criteria, the reader cannot assess whether these genes are robustly supported or whether they represent false positives or artifacts of the specific methods used.
+  - **Resolution test** Report the total number of genes tested, the effective number of independent tests, and the multiple testing correction applied. Specify FOCUS parameters (e.g., prior causal probability, window size, LD reference). Provide a sensitivity analysis using different convergence criteria (e.g., PIP > 0.5, TWAS p < 0.01) and show that the six genes remain consistently prioritized. Discuss the biological plausibility of the direction of effect for each gene.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validity of TMASF4 target selection and ligand screening
+  - **Claim pointer** The authors claim that TMASF4 is a suitable molecular target for structure-based screening and that five natural-product ligands show stable binding.
+  - **Evidence pointer** Results section "Protein modeling", "Construction of the small-molecule database", "AI-assisted virtual screening", "Molecular dynamics simulations", and "MM-PBSA/GBSA binding free-energy analysis"; Tables 4–5; Figures 3–4.
+  - **Concern** The selection of TMASF4 as the sole target for downstream screening is not justified. The manuscript states that TMASF4 was chosen because it is a multi-pass transmembrane protein with relevant biological functions, but no criteria are provided for why it was prioritized over the other five core genes. The AlphaFold 3 prediction is described as having a pLDDT score of 85.56, but no details are given on the confidence of the predicted binding site, the choice of the binding pocket, or whether the predicted structure was validated against known homologs. The DiffDock screening is described but the docking protocol, scoring function, and selection criteria for the top five compounds are not specified. The MD simulations are reported with mean RMSD and RMSF values, but no error bars, replicate information, or convergence criteria are provided. The MM-PBSA/GBSA results are presented as a single table without statistical comparison to a control or decoy set.
+  - **Why it matters** The claim that TMASF4 is a druggable target with five stable ligands is the most translational claim of the manuscript. Without a clear justification for target selection, a validated binding site, and a rigorous assessment of docking and MD results, the claim is not supported. The lack of experimental validation is acknowledged by the authors, but the computational evidence itself must be robust and transparently reported.
+  - **Resolution test** Provide a systematic comparison of the six core genes for target suitability (e.g., druggability, expression in relevant brain regions, known functional roles) and justify the selection of TMASF4. Report the AlphaFold 3 confidence metrics for the binding site, and validate the predicted pocket against known TMASF4 homologs or structural databases. Specify the DiffDock parameters, scoring function, and the criteria for selecting the top five compounds. Report MD simulations with multiple replicates, error bars, and convergence metrics. Compare MM-PBSA/GBSA results for the five ligands against a set of decoy compounds or known non-binders to demonstrate specificity.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Validity of pQTL-eQTL integrative analysis
+  - **Claim pointer** The authors claim that integrative pQTL-eQTL analysis identified 11 plasma protein-associated genes and seven brain-tissue genes.
+  - **Evidence pointer** Results section "Causal target discovery via integrative genomics"; Supplementary Tables 7–8; Figure 5.
+  - **Concern** The pQTL-eQTL analysis is described briefly, but the SMR and colocalization methods are not fully detailed. The manuscript does not specify which pQTL datasets were used for each analysis, how the four datasets were combined, or whether the results were meta-analyzed. The criteria for "high-confidence" genes (FDR < 0.05, P_HEIDI > 0.05) are stated, but the number of tests performed and the effective multiple testing burden are not reported. The overlap between the 11 plasma protein genes and the seven brain-tissue genes is not discussed, nor is the overlap with the six core genes from the TWAS/FOCUS analysis.
+  - **Why it matters** The pQTL-eQTL analysis is presented as an additional layer of evidence for target prioritization, but the lack of methodological detail prevents the reader from assessing the robustness of these findings. The relationship between these results and the TWAS/FOCUS core genes is unclear, which weakens the overall integrative narrative.
+  - **Resolution test** Provide a detailed description of the SMR and colocalization methods, including the software parameters, the number of tests, and the multiple testing correction. Specify how the four pQTL datasets were combined and whether a meta-analysis was performed. Report the overlap between the plasma protein genes, brain-tissue genes, and the six core genes, and discuss any discrepancies.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of reporting
+  - **Affected element** Methods section, "Molecular dynamics simulation"
+  - **Evidence pointer** Methods section, "Molecular dynamics simulation"
+  - **Issue** The methods state that the system was heated from 0 K to 300 K over 100 ps, but the equilibration protocol mentions both Berendsen and Parrinello–Rahman pressure coupling without specifying which was used for which phase.
+  - **Required correction** Specify the exact pressure coupling algorithm used during the NPT equilibration and the production run.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity of reporting
+  - **Affected element** Results section, "MM-PBSA/GBSA binding free-energy analysis"
+  - **Evidence pointer** Table 5
+  - **Issue** The table reports average values for energy components but does not include standard deviations or standard errors, making it impossible to assess the variability of the estimates.
+  - **Required correction** Add standard deviations or standard errors to the reported energy components.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation of results
+  - **Affected element** Discussion section, paragraph on TMASF4
+  - **Evidence pointer** Discussion section, paragraph on TMASF4
+  - **Issue** The discussion states that TMASF4 "may exert its effects through pathways involving neuronal stress resilience, synaptic homeostasis, immune-inflammatory signaling, and central nervous system adaptation to chronic adversity." This is speculative and not directly supported by the data presented.
+  - **Required correction** Soften the language to clearly indicate that these are hypotheses requiring experimental testing, and consider citing specific evidence linking TMASF4 to these pathways.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Completeness of reporting
+  - **Affected element** Methods section, "Data sources for individual GWAS inputs"
+  - **Evidence pointer** Table 1
+  - **Issue** The table lists sample sizes and ancestry for each GWAS, but the specific GWAS study identifiers or publications are not cited in the table or the text.
+  - **Required correction** Add citations for each GWAS dataset in Table 1 or in the text.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The genomic SEM model comparison, the TWAS/FOCUS convergence criteria, and the target selection and ligand screening validation are all insufficiently supported by the provided evidence.
+- **Assessment against Nature-style criteria** Originality: The integration of genomic SEM with AI-based drug screening is a novel combination, though each individual component is established. Scientific importance: The potential to identify druggable targets for suicide risk is clinically significant, but the current evidence is too preliminary to establish translational value. Interdisciplinary readership: The manuscript bridges psychiatric genetics, computational biology, and drug discovery, which could appeal to a broad audience. Technical soundness: The genomic SEM and TWAS components are methodologically sound, but the downstream computational drug discovery pipeline lacks validation and transparency. Readability for nonspecialists: The manuscript is generally well-written and accessible, though some sections assume familiarity with advanced computational methods.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript presents a promising framework, but the major concerns regarding model validation, target selection, and ligand screening must be addressed before the claims can be considered supported.
+
+## Risk / unsupported claims
+- The claim that a two-factor model is superior to a single-factor model is unsupported without formal model comparison statistics.
+- The claim that six core genes are "high-confidence" is not supported without transparent reporting of TWAS/FOCUS parameters and sensitivity analyses.
+- The claim that TMASF4 is a suitable drug target is not justified relative to the other five core genes.
+- The claim that five ligands show stable binding is not supported without error bars, replicates, and comparison to controls.
+- The claim that the pQTL-eQTL analysis identified 11 plasma protein genes and seven brain-tissue genes is not fully assessable without detailed methods and multiple testing correction.
+- The discussion of TMASF4's biological role in suicide risk is speculative and not directly supported by the data.

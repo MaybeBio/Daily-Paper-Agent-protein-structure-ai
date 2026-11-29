@@ -1,0 +1,80 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, results, discussion, methods) as provided
+- **Assessment boundary** Scientific and technical evaluation of the claims, evidence, and methodology as presented in the supplied text
+- **Shared manuscript claim summary** The authors present EvoSeq, a sequencing-based platform for profiling sequence-activity relationships of genome-editing enzymes in bacterial and eukaryotic (yeast) systems. They claim reduced background activity in yeast, improved on-target and reduced off-target editing of evolved ABE8e variants validated in human cells, and an intron-embedded reporter strategy enabling direct evolution of a large Cas nuclease (CasY7) with active learning improving library design.
+- **Visible evidence base** Main text figures referenced (Figures 1-5), supplementary figures (S1-S12), supplementary data (S1-S5), methods section
+- **Missing materials affecting confidence** Figures and supplementary materials not provided; raw sequencing data not provided; detailed statistical outputs not provided; plasmid maps and primer sequences referenced but not included
+
+## Reviewer
+- **Overall assessment** The manuscript describes a technically sophisticated platform with clear potential utility for AI-guided protein engineering. The core concept of linking variant sequence to activity via a cis-encoded reporter is sound and the demonstration in both bacterial and yeast systems is commendable. However, several claims regarding the magnitude of improvement, the generalizability of the platform, and the effectiveness of the active-learning loop are not fully supported by the evidence presented in the text alone. The absence of key figures and supplementary data limits a complete assessment of data quality and statistical rigor.
+- **Who would be interested in the results, and why** Researchers in protein engineering, genome editing, directed evolution, and AI-guided design. The platform addresses a critical bottleneck in generating large-scale, normalized sequence-activity datasets for training and benchmarking AI models. The yeast-based system with reduced background and the intron-embedded reporter for large nucleases are of particular interest to those working on therapeutic genome editing enzymes.
+- **Major strengths** 1) The platform design is conceptually elegant, directly coupling enzymatic activity to a DNA sequence readout in a single amplicon. 2) Demonstration in both prokaryotic and eukaryotic systems, with a clear improvement in background reduction in yeast. 3) The intron-embedded reporter strategy for large nucleases is a novel and practical solution to a significant technical challenge. 4) The integration of EvoSeq with an active-learning loop demonstrates a concrete path toward iterative AI-guided evolution.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "EvoSeq performs sequence-activity profiling in eukaryotic yeast system with reduced background by up to 95-fold compared to bacterial system"
+  - **Evidence pointer** Figure 1G, Figure 3C, Figure S6
+  - **Concern** The claim of reduced background is based on a comparison between the optimized yeast system and the bacterial system. However, the bacterial system used a pBAD promoter with leaky expression, while the yeast system used a tightly regulated GAL1/10 promoter. The comparison is therefore between two different promoter systems, not a direct head-to-head comparison of the same promoter in different hosts. The 95-fold reduction may be primarily attributable to promoter choice rather than the host organism.
+  - **Why it matters** The claim of a eukaryotic advantage is central to the platform's novelty and utility. If the improvement is solely due to promoter choice, the advantage of the yeast system over an optimized bacterial system with a tighter promoter is not established.
+  - **Resolution test** Provide a direct comparison of the same promoter system (e.g., an inducible promoter with comparable tightness) in both E. coli and S. cerevisiae, or demonstrate that the pBAD promoter is the tightest available option in bacteria and that the comparison is therefore representative of the best-case bacterial scenario.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "Application to adenine base editor evolution identifies variants with 1.4-fold higher on-target activity at a HBG gene target and threefold lower off-target editing at PCSK9 after mRNA-lipid nanoparticle validation in HepG2 cells."
+  - **Evidence pointer** Figure 3E-J, Figure 4B-F, Figure S7, S8
+  - **Concern** The validation in HepG2 cells is performed with a low dose of 5 ng/well. The authors report improvements in on-target and off-target editing for selected variants, but the text does not provide the number of biological replicates, the statistical significance of the differences, or the variability across experiments. The claim of "threefold lower off-target editing" for TadA-V13 is presented as a single value without confidence intervals or statistical testing. Furthermore, the criteria for selecting the sixteen variants for validation are not clearly defined.
+  - **Why it matters** The therapeutic relevance of the evolved variants is a key claim. Without proper statistical reporting, the robustness of the observed improvements cannot be assessed, and the possibility of batch effects or technical variability cannot be excluded.
+  - **Resolution test** Provide the number of independent biological replicates, the mean and standard deviation or confidence intervals for each measurement, and the results of appropriate statistical tests (e.g., t-test or ANOVA) comparing evolved variants to the parental ABE8e.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "An intron-embedded homologous-recombination recording strategy further enables direct evolution of the large Cas12i nuclease CasY7 and supports active learning, increasing the hit rate of model-nominated mutational windows compared with manual selection."
+  - **Evidence pointer** Figure 5A-H, Figure S9-S12
+  - **Concern** The claim that active learning increases the hit rate is based on a comparison between round 1 (rational selection) and round 2 (model-nominated) libraries. However, the text does not provide a clear definition of "hit rate" (e.g., fraction of variants above a threshold, or enrichment of specific beneficial mutations). The comparison is also confounded by the fact that round 2 libraries were designed using data from round 1, which could lead to a natural improvement regardless of the AI model. A control experiment where round 2 libraries are designed by an alternative method (e.g., random selection or a different heuristic) is not described.
+  - **Why it matters** The demonstration that EvoSeq data can improve AI-guided design is a central claim of the manuscript. Without a proper control, the specific contribution of the active-learning loop over simple iterative improvement cannot be isolated.
+  - **Resolution test** Provide a clear definition of hit rate and a control experiment comparing the active-learning-nominated libraries to libraries designed by an alternative non-AI method (e.g., random mutagenesis or manual selection based on round 1 data) in the same round.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** "EvoSeq generates the exhaustive sequence-activity datasets required to power an active-learning framework driven by ESM-2"
+  - **Evidence pointer** Methods section, Figure 5D
+  - **Concern** The description of the ESM-2 fine-tuning and active-learning procedure is brief. Key details such as the number of training epochs, learning rate, batch size, and the specific implementation of the LoRA adaptation are not provided. The criteria for combining the three ranking scores (predicted activity, ensemble disagreement, proximity to known regions) are described but the weights (0.4, 0.4, 0.2) are stated without justification. The robustness of the model to hyperparameter choices is not discussed.
+  - **Why it matters** For a platform that is positioned as a benchmarking tool for AI algorithms, the reproducibility of the AI component is critical. Insufficient methodological detail prevents other groups from implementing or benchmarking against the described workflow.
+  - **Resolution test** Provide a complete description of the model architecture, training procedure, hyperparameters, and the code or a link to a public repository.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract states "reduced background by up to 95-fold compared to bacterial system" without specifying that this is a comparison of promoter systems, not just host organisms. This could be misleading to readers.
+  - **Required correction** Rephrase to clarify that the comparison is between the optimized yeast system and the bacterial system, and that the reduction is attributed to the combination of host and promoter.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Results section
+  - **Evidence pointer** Figure 2E, Figure S5
+  - **Issue** The mutation-level analysis is described, but the text does not specify how many variants were used for each substitution's effect estimate, nor the minimum number of variants required for a substitution to be included.
+  - **Required correction** Add a sentence in the methods or results specifying the minimum variant count threshold for substitution-level analysis.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Discussion
+  - **Evidence pointer** Discussion section
+  - **Issue** The discussion mentions that EvoSeq "requires homogeneous library distributions" as a limitation, but does not provide any quantitative data on the distribution uniformity achieved in the presented experiments.
+  - **Required correction** Provide a measure of library distribution uniformity (e.g., Lorenz curve or Gini coefficient) for the presented libraries, or state that this was not assessed.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods
+  - **Evidence pointer** Experimental Methods
+  - **Issue** The proprietary lipid mix used for LNP formulation is described as "proprietary" without specifying the exact composition. This limits the reproducibility of the mRNA-LNP validation experiments.
+  - **Required correction** Provide the full composition of the lipid mix or a reference to a published formulation.
+- **Technical failings that need to be addressed before the case is established** 1) The comparison of background activity between bacterial and yeast systems is confounded by the use of different promoters (R1-M1). 2) The statistical reporting of the HepG2 validation data is insufficient to support the claims of improved on-target and reduced off-target activity (R1-M2). 3) The claim of active learning improving hit rate lacks a proper control experiment (R1-M3). 4) The AI model description is insufficient for reproducibility (R1-M4).
+- **Assessment against Nature-style criteria** **Originality:** The concept of directly coupling enzymatic activity to a DNA sequence readout in a single amplicon is not entirely new, but the specific combination of features (eukaryotic system, intron-embedded reporter for large nucleases, integration with active learning) is a novel contribution. **Scientific importance:** The platform addresses a critical bottleneck in AI-guided protein engineering by providing a scalable method for generating high-quality sequence-activity datasets. The demonstration of improved on-target and reduced off-target editing on a therapeutic target is of high importance. **Interdisciplinary readership:** The work bridges protein engineering, genome editing, and AI, and will be of interest to researchers in all three fields. **Technical soundness:** The core experimental design is sound, but the statistical reporting and the lack of a control for the active-learning claim are significant weaknesses. **Readability for nonspecialists:** The manuscript is generally well-written and accessible, but the methods section is dense and assumes familiarity with both directed evolution and machine learning concepts.
+- **Recommendation posture** Supportive if technical concerns are resolved. The platform has clear potential, but the claims of reduced background, improved variants, and active-learning effectiveness need to be supported by more rigorous evidence, including proper controls and statistical analysis.

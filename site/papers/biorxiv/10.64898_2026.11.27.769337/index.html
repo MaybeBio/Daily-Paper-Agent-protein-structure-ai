@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PanPPI: ranking-trained protein embeddings for proteome-scale interaction screening · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>PanPPI: ranking-trained protein embeddings for proteome-scale interaction screening</h1>
+      <div class="meta">Fremin B; Ronda C</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-28
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.27.769337">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于排序损失的蛋白编码器PanPPI，用于蛋白质-蛋白质相互作用的大规模筛选，虽非直接结构预测，但作为结构预测前的筛选工具，与蛋白质结构计算课题相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Proteome-wide interaction screening requires ranking millions of protein pairs before costly structure prediction. PanPPI trains a cacheable protein encoder with a ranking loss, so each protein is embedded once and pairs are scored at 0.75 million per minute on one H200 GPU. PanPPI matched or outperformed published models on benchmarks, and in five eukaryotes its top 1% of pairs contained 52-88% of AlphaFold-Multimer&#39;s confident predictions among STRING-linked pairs.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">全蛋白质组相互作用筛选需要在昂贵的结构预测之前对数百万蛋白质对进行排序。PanPPI 使用排序损失训练一个可缓存的蛋白质编码器，因此每个蛋白质仅嵌入一次，对在单个 H200 GPU 上以每分钟 75 万对的速度进行评分。PanPPI 在基准测试中与已发表模型相当或更优，在五种真核生物中，其前 1% 的蛋白质对包含了 STRING 关联对中 AlphaFold-Multimer 高置信度预测的 52-88%。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：PanPPI: ranking-trained protein embeddings for proteome-scale interaction screening</li>
+<li><strong>作者</strong>：Fremin B; Ronda C</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：bioRxiv</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学论文）</li>
+<li><strong>领域</strong>：蛋白质相互作用预测 × 蛋白质表示学习 × 蛋白质结构计算</li>
+<li><strong>关键词</strong>：protein-protein interaction (PPI) screening; protein embeddings; ranking loss; proteome-scale; AlphaFold-Multimer</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.27.769337</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在该方向中的位置</strong>：本文处于「蛋白质结构相关计算研究 × AI 方法」交叉点，聚焦于<strong>大规模 PPI 筛选的预筛阶段</strong>——在昂贵的结构预测（如 AlphaFold-Multimer）之前，用可缓存、可排序的蛋白嵌入快速缩小候选配对空间。其核心贡献不在结构预测本身，而在<strong>为结构预测提供高质量输入候选集</strong>的嵌入学习方法，属于「结构预测上游的筛选/排序」环节。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>PanPPI 用 ranking loss 训练一个可缓存的蛋白编码器，使每个蛋白只嵌入一次、配对打分速度达 0.75M 对/分钟（单张 H200 GPU），在五个真核生物中其 top 1% 配对覆盖了 STRING 链接对中 AlphaFold-Multimer 高置信预测的 52–88%。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：蛋白质组规模（proteome-scale）的相互作用筛选需要在昂贵的结构预测（如 AlphaFold-Multimer）之前，从数百万乃至数十亿蛋白对中快速识别最可能相互作用的候选对。现有方法要么依赖结构预测（太慢），要么依赖序列特征但缺乏针对排序目标的训练。</li>
+<li><strong>为什么重要</strong>：蛋白质组规模的 PPI 筛选是理解细胞通路、疾病机制和药物靶点的基础；但全对（all-vs-all）结构预测的计算成本不可行，必须有一个高效的预筛步骤。</li>
+<li><strong>现有方法为何不足</strong>：已有嵌入方法（如 ESM 系列）虽可缓存，但并非为「排序蛋白对」这一目标训练；而基于结构的筛选（如 AlphaFold-Multimer 全对扫描）计算代价过高。</li>
+<li><strong>精确研究问题</strong>：Can a ranking-trained, cacheable protein encoder achieve high recall of confident structural predictions (AlphaFold-Multimer) at proteome scale, while maintaining throughput suitable for all-vs-all screening?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架，未经外部核验，标注为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列比对/共进化</td>
+<td>BLAST, co-evolution</td>
+<td>快速、无需训练</td>
+<td>无法捕捉非共进化互作；对真核生物效果有限</td>
+<td>被超越的基线</td>
+</tr>
+<tr>
+<td>蛋白语言模型嵌入</td>
+<td>ESM, ProtTrans</td>
+<td>可缓存、通用</td>
+<td>嵌入非为 PPI 排序优化；直接点积效果有限</td>
+<td>本文的骨干/对比基线</td>
+</tr>
+<tr>
+<td>结构预测全对扫描</td>
+<td>AlphaFold-Multimer</td>
+<td>高精度</td>
+<td>计算成本极高，无法 proteome-scale</td>
+<td>本文的「真值」来源与下游验证</td>
+</tr>
+<tr>
+<td>排序训练的嵌入</td>
+<td><strong>PanPPI（本文）</strong></td>
+<td>可缓存 + 排序优化 + 高通量</td>
+<td>依赖训练数据质量；top-1% 覆盖率非 100%</td>
+<td><strong>本文主张的位置</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全对结构预测不可行</td>
+<td>AlphaFold-Multimer 无法在 proteome 规模运行</td>
+<td>每对需独立 MSA 与推理，计算量随配对数量平方增长</td>
+<td>未提供具体数值，但作者以「0.75M 对/分钟」对比暗示结构预测的慢速</td>
+</tr>
+<tr>
+<td>现有嵌入非为排序设计</td>
+<td>直接点积打分在 PPI 排序上效果有限</td>
+<td>嵌入训练目标（如 masked language modeling）与 PPI 排序目标不一致</td>
+<td>作者选择 ranking loss 的动机，未提供消融数据</td>
+</tr>
+<tr>
+<td>筛选覆盖率不足</td>
+<td>现有方法 top 1% 中高置信结构预测占比低</td>
+<td>缺乏针对「结构预测高置信」这一目标的监督信号</td>
+<td>本文 top 1% 覆盖 52–88% 的结果为间接证据</td>
+</tr>
+<tr>
+<td>缓存与排序难以兼得</td>
+<td>部分方法需成对特征（如共进化）无法缓存</td>
+<td>成对计算破坏「单次嵌入、多次复用」的缓存策略</td>
+<td>作者强调「each protein is embedded once」的设计</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：训练一个蛋白编码器，用 ranking loss（排序损失）优化，使正样本对（已知互作）的得分高于负样本对；推理时每个蛋白只嵌入一次，配对得分通过嵌入向量的某种运算（如点积）快速计算，实现 0.75M 对/分钟的通量。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：PPI 筛选本质上是一个<strong>排序问题</strong>而非分类或回归问题——目标是让真正互作的配对排在前面，而非精确预测结合亲和力。因此，用 ranking loss 直接优化「排序质量」比用分类损失更契合下游「取 top-k 做结构预测」的使用方式。同时，<strong>可缓存性</strong>（每个蛋白只嵌入一次）是 proteome-scale 可行性的关键，这要求模型架构避免成对特征。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：在计算资源受限的蛋白质结构相关任务中，「先粗筛、后精算」的两阶段策略是普适的——任何昂贵的结构方法（如 MD 模拟、对接、AlphaFold）都可以受益于一个为「排序」而非「预测」训练的快速前置筛选器。关键设计原则是：<strong>前置筛选器的训练目标应与下游昂贵方法的成功标准对齐</strong>（本文对齐的是 AlphaFold-Multimer 的高置信预测）。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白序列（单个蛋白，非配对）</li>
+<li><strong>输出</strong>：蛋白嵌入向量；配对得分（通过嵌入运算获得）</li>
+<li><strong>模块</strong>：
+  1. 蛋白编码器（可缓存，每个蛋白嵌入一次）
+  2. 配对打分函数（基于嵌入的快速运算）
+  3. Ranking loss 训练目标</li>
+<li><strong>训练</strong>：使用 ranking loss，正样本为已知互作对（如 STRING 链接），负样本为随机/精心采样的非互作对</li>
+<li><strong>工具</strong>：单张 H200 GPU（推理）；未提供训练硬件细节</li>
+<li><strong>反馈回路</strong>：无显式反馈回路；训练后固定嵌入，推理时无迭代</li>
+<li><strong>假设</strong>：</li>
+<li>已知互作对（STRING）可作为正样本监督信号</li>
+<li>AlphaFold-Multimer 的高置信预测可作为「真值」评估下游召回率</li>
+<li>嵌入向量的简单运算（如点积）足以捕捉互作信号</li>
+</ul>
+<p><strong>文字流程</strong>：蛋白序列 → 编码器（单次前向）→ 嵌入向量缓存 → 配对时读取两个嵌入 → 快速打分 → 排序 → 取 top-k 送入 AlphaFold-Multimer 验证。</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>蛋白编码器</td>
+<td>将序列映射为固定维度嵌入</td>
+<td>可缓存、可复用的序列表示</td>
+<td>输入：序列；输出：嵌入向量</td>
+<td>未提供架构细节</td>
+<td>预期：无法缓存，退化为成对计算，通量大幅下降</td>
+</tr>
+<tr>
+<td>Ranking loss</td>
+<td>优化配对排序质量</td>
+<td>直接对齐「取 top-k」的下游使用方式</td>
+<td>输入：正负样本对得分；输出：排序损失</td>
+<td>作者明确说明使用 ranking loss</td>
+<td>预期：若换为分类损失，top-1% 覆盖率可能下降（未实测）</td>
+</tr>
+<tr>
+<td>配对打分函数</td>
+<td>从嵌入计算配对得分</td>
+<td>快速筛选的核心运算</td>
+<td>输入：两个嵌入；输出：标量得分</td>
+<td>未提供具体形式（点积或 MLP）</td>
+<td>预期：若打分函数复杂，通量下降</td>
+</tr>
+<tr>
+<td>缓存机制</td>
+<td>每个蛋白只嵌入一次</td>
+<td>proteome-scale 可行性的关键</td>
+<td>输入：蛋白集合；输出：嵌入库</td>
+<td>作者强调「embedded once」</td>
+<td>预期：移除后无法实现 0.75M 对/分钟</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：以上「预期影响」均为 [Analysis] 推断，非作者实测消融。</p>
+</blockquote>
+<h2>09 关键公式符号</h2>
+<p>不适用——提供的材料中未包含具体公式。作者仅提及「ranking loss」和「0.75M pairs per minute」的吞吐量指标，未给出损失函数的具体形式或打分函数的数学定义。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：五个真核生物（具体物种未提供）；STRING 链接对作为已知互作背景</li>
+<li><strong>规模</strong>：未提供具体蛋白数量或配对总数</li>
+<li><strong>指标</strong>：top 1% 配对中 AlphaFold-Multimer 高置信预测的覆盖率（52–88%）</li>
+<li><strong>基线</strong>：未提供具体基线模型名称，仅称「matched or outperformed published models on benchmarks」</li>
+<li><strong>预算</strong>：单张 H200 GPU，0.75M 对/分钟</li>
+<li><strong>骨干/仪器</strong>：H200 GPU</li>
+<li><strong>Oracle 输入</strong>：AlphaFold-Multimer 的高置信预测作为「真值」标签</li>
+<li><strong>评测协议</strong>：在五个真核生物中，取 PanPPI 排序的 top 1% 配对，计算其中包含多少 STRING 链接对中 AlphaFold-Multimer 高置信预测的比例</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准测试</td>
+<td>PanPPI 达到或超过已发表模型</td>
+<td>与已发表模型对比</td>
+<td>「matched or outperformed」</td>
+<td>PanPPI 在标准基准上不劣于现有方法</td>
+<td>未提供具体基准名称、指标数值或统计显著性</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>真核生物覆盖实验</td>
+<td>top 1% 能覆盖大部分高置信结构预测</td>
+<td>五个真核生物，STRING 链接对为背景</td>
+<td>覆盖率 52–88%</td>
+<td>PanPPI 的 top 1% 能富集高置信互作</td>
+<td>覆盖率非 100%，且未报告 top 1% 之外的表现；未报告精确率</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>吞吐量测试</td>
+<td>0.75M 对/分钟</td>
+<td>单张 H200 GPU</td>
+<td>0.75M 对/分钟</td>
+<td>适合 proteome-scale 筛选</td>
+<td>未报告端到端延迟（含嵌入计算时间）</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文解决的是 PPI 筛选的<strong>预筛阶段</strong>，而非最终互作判定。结论仅适用于「从海量配对中快速找出候选」这一环节。</li>
+<li><strong>Oracle/真值输入</strong>：评估依赖 AlphaFold-Multimer 的高置信预测作为「真值」，这意味着结论受限于 AlphaFold-Multimer 本身的准确性和置信度阈值的设定。</li>
+<li><strong>端到端状态</strong>：本文不是端到端 PPI 预测——它只提供排序，最终互作确认仍需结构预测或实验验证。</li>
+<li><strong>算力成本</strong>：推理吞吐量 0.75M 对/分钟（H200），但未报告训练成本、嵌入计算的前期成本或内存占用。</li>
+<li><strong>历史数据依赖</strong>：训练依赖 STRING 等已知互作数据库，存在已知互作偏好和数据库覆盖偏差。</li>
+<li><strong>模型依赖</strong>：编码器架构未提供，无法判断其容量、预训练状态或领域泛化能力。</li>
+<li><strong>最难情形</strong>：覆盖率 52–88% 的下限（52%）意味着在部分物种中近一半高置信互作不在 top 1% 中——对要求高召回的应用场景，这可能是关键瓶颈。</li>
+<li><strong>群体/领域边界</strong>：仅在五个真核生物中验证，未覆盖原核生物、病毒-宿主互作或非模式生物。</li>
+<li><strong>不确定性</strong>：未报告置信区间、多次运行方差或不同随机种子下的稳定性。</li>
+</ul>
+<p><strong>有边界的复述</strong>：PanPPI 在五个测试真核生物中，其排序的 top 1% 配对能覆盖 STRING 链接对中 AlphaFold-Multimer 高置信预测的 52–88%，且推理吞吐量达 0.75M 对/分钟（H200）。该结论仅适用于预筛阶段，且受限于训练数据（STRING）和评估真值（AlphaFold-Multimer）的质量。</p>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。作者未在摘要中讨论方法的失败模式、数据偏差或泛化边界。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 覆盖率范围 52–88% 暗示物种间差异显著，但作者未解释原因。
+- 作者未提供与 AlphaFold-Multimer 直接全对扫描的端到端时间对比，仅给出 PanPPI 自身的吞吐量。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>覆盖率以 STRING 链接对为背景</td>
+<td>STRING 本身有假阳性/假阴性，可能高估或低估 PanPPI 的真实召回率</td>
+<td>若 STRING 偏向高置信互作，top 1% 覆盖率高可能只是「简单任务」的假象</td>
+<td>在独立实验验证的 PPI 数据集（如 BioGRID 的物理互作子集）上重测</td>
+<td>摘要中「among STRING-linked pairs」的限定</td>
+</tr>
+<tr>
+<td>未报告精确率</td>
+<td>top 1% 覆盖率 52–88% 未说明 top 1% 中有多少是假阳性</td>
+<td>预筛的价值取决于「在给定预算下找到多少真阳性」，而非仅召回率</td>
+<td>报告 top 1% 的精确率或与随机基线的富集倍数</td>
+<td>摘要仅给出覆盖率</td>
+</tr>
+<tr>
+<td>基准对比模糊</td>
+<td>「matched or outperformed published models」未给出具体模型和指标</td>
+<td>无法判断 PanPPI 相对 ESM 等强基线的实际增益</td>
+<td>要求作者提供具体基准名称、指标数值和统计检验</td>
+<td>摘要表述</td>
+</tr>
+<tr>
+<td>编码器架构未披露</td>
+<td>无法判断性能来自架构、训练数据还是 ranking loss 本身</td>
+<td>影响方法可复现性和可迁移性</td>
+<td>要求提供架构细节和消融实验</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>物种选择偏差</td>
+<td>五个真核生物的选择标准未说明</td>
+<td>可能选择了对 PanPPI 有利的物种</td>
+<td>在更多样化的物种（含原核、病毒）上测试</td>
+<td>摘要未提供物种列表</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>排序目标对齐下游昂贵方法</strong>：PanPPI 的核心设计是让嵌入训练的损失函数（ranking loss）与下游使用方式（取 top-k 做结构预测）对齐。这一原则可迁移到其他蛋白质结构相关任务——例如，为 MD 模拟设计预筛器时，可用「MD 模拟是否产生稳定构象」作为排序标签；为分子对接设计预筛器时，可用「对接打分是否高」作为排序标签。</p>
+</li>
+<li>
+<p><strong>可缓存性是 proteome-scale 的关键</strong>：任何需要全对（all-vs-all）计算的任务（PPI、蛋白-配体、蛋白-核酸）都应优先考虑「单次嵌入、多次复用」的架构设计。这提示我们在设计蛋白质结构相关模型时，应避免成对特征（如共进化特征），除非计算预算允许。</p>
+</li>
+<li>
+<p><strong>两阶段筛选范式</strong>：本文验证了「粗筛（嵌入排序）→ 精算（结构预测）」的两阶段范式在蛋白质组规模下的可行性。这一范式可迁移到构象采样（先快速排序候选构象，再对 top-k 做 MD 模拟）、序列设计（先排序候选序列，再对 top-k 做结构验证）等场景。</p>
+</li>
+<li>
+<p><strong>评估指标应与使用场景匹配</strong>：本文用「top 1% 覆盖率」而非全局准确率评估，这更贴近实际使用场景（预算有限，只关心 top 候选）。在设计蛋白质结构相关方法的评估协议时，应优先报告「在给定计算预算下的召回率」而非单一全局指标。</p>
+</li>
+<li>
+<p><strong>AlphaFold-Multimer 作为「弱真值」</strong>：本文用 AlphaFold-Multimer 的高置信预测作为评估真值，这提示在缺乏实验数据的大规模场景中，可用昂贵但较可靠的结构预测作为「代理真值」来训练和评估快速筛选器。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与 ESM 系列（蛋白质语言模型嵌入）在「单次嵌入、快速检索」的设计上相似，但 PanPPI 的差异在于用 ranking loss 针对 PPI 排序优化，而非通用的 masked language modeling 目标。可对比 ESM-2 的嵌入直接做点积排序的效果。</li>
+<li><strong>组合方向</strong>：与 AlphaFold-Multimer 形成互补——PanPPI 作为其上游预筛器，可显著降低全对扫描成本。这一组合与「先共进化筛选、后结构预测」的已有流程类似，但用学习式嵌入替代了共进化特征。</li>
+<li><strong>冲突/竞争</strong>：与依赖成对共进化特征的方法（如基于 MSA 的 PPI 预测）存在张力——PanPPI 放弃成对特征换取可缓存性，可能在依赖共进化信号的互作类型上表现受限。</li>
+<li><strong>可迁移领域</strong>：蛋白-配体对接的预筛（用嵌入排序候选配体）、蛋白-核酸互作筛选、构象采样中的候选构象排序，均可借鉴「ranking-trained embeddings + 缓存 + 两阶段筛选」的框架。</li>
+<li><strong>理论支撑</strong>：ranking loss 在信息检索（learning to rank）领域有成熟理论，本文将其引入蛋白质嵌入训练，属于跨领域方法迁移。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：MD-PreRank——为 MD 模拟设计排序训练的构象预筛器
+   - <strong>来源局限/观察</strong>：PanPPI 证明排序训练嵌入可高效预筛 PPI；类似地，MD 模拟的构象采样也面临「候选构象太多、模拟太贵」的问题。
+   - <strong>核心假设</strong>：用「MD 模拟是否产生稳定构象」作为排序标签训练嵌入，可显著减少需要全 MD 模拟的候选构象数。
+   - <strong>初步方法</strong>：用已知稳定/不稳定构象对训练 ranking loss 编码器；推理时对候选构象排序，取 top-k 做 MD 验证。
+   - <strong>验证方式</strong>：在标准构象采样基准上比较 top-k 覆盖率与随机/能量排序基线。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Dock-Rank——为分子对接设计的配体预筛嵌入
+   - <strong>来源局限/观察</strong>：分子对接的虚拟筛选同样面临「配体库巨大、对接打分昂贵」的问题；PanPPI 的缓存 + 排序范式可直接迁移。
+   - <strong>核心假设</strong>：用「对接打分是否高」作为排序标签训练蛋白-配体嵌入，可快速预筛候选配体。
+   - <strong>初步方法</strong>：在已知活性/非活性配体对训练双塔嵌入 + ranking loss；推理时对配体库排序，取 top-k 做对接。
+   - <strong>验证方式</strong>：在 DUD-E 等基准上比较 top-k 富集因子。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Cross-Species PPI Transfer——跨物种 PPI 排序嵌入的泛化研究
+   - <strong>来源局限/观察</strong>：PanPPI 在五个真核生物中覆盖率差异显著（52–88%），暗示跨物种泛化存在瓶颈。
+   - <strong>核心假设</strong>：通过多物种联合训练或领域自适应，可提升低覆盖率物种的表现。
+   - <strong>初步方法</strong>：在多个物种的 PPI 数据上联合训练，评估每个物种的 top-1% 覆盖率；对比单物种训练。
+   - <strong>验证方式</strong>：报告每个物种的覆盖率及跨物种迁移增益。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：AFM-Recall-Aware Loss——直接优化 AlphaFold-Multimer 召回率的排序损失
+   - <strong>来源局限/观察</strong>：PanPPI 的评估真值是 AlphaFold-Multimer 高置信预测，但训练标签是 STRING 链接；两者不完全一致。
+   - <strong>核心假设</strong>：用 AlphaFold-Multimer 的预测分数作为软标签（而非二值 STRING 标签）训练 ranking loss，可提升下游召回率。
+   - <strong>初步方法</strong>：对训练集中的配对运行 AlphaFold-Multimer，用其置信分数作为排序标签；蒸馏到快速嵌入模型。
+   - <strong>验证方式</strong>：比较软标签与二值标签训练的 top-1% 覆盖率。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Embedding-Then-Structure Pipeline Benchmark——预筛嵌入 + 结构预测的端到端评估框架
+   - <strong>来源局限/观察</strong>：PanPPI 只报告了预筛阶段的覆盖率，未报告「预筛 + AlphaFold-Multimer」的端到端成本与收益。
+   - <strong>核心假设</strong>：一个标准化的端到端评估框架（预筛 + 结构预测 + 最终准确率）能更公平地比较不同预筛方法。
+   - <strong>初步方法</strong>：在统一数据集上比较「PanPPI + AFM」「随机采样 + AFM」「全对 AFM」的端到端时间与准确率。
+   - <strong>验证方式</strong>：报告端到端时间、top-k 召回率、最终互作判定准确率。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present PanPPI, a protein encoder trained with a ranking loss for proteome-scale protein-protein interaction screening. They claim that PanPPI embeds each protein once, scores pairs at 0.75 million per minute on one H200 GPU, matches or outperforms published models on benchmarks, and that in five eukaryotes its top 1% of pairs contain 52-88% of AlphaFold-Multimer's confident predictions among STRING-linked pairs.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no benchmark details, dataset descriptions, baseline specifications, or evaluation protocols are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, benchmark definitions, baseline model names and versions, dataset compositions, evaluation metrics, statistical significance tests, GPU implementation details, and all figures and tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially useful computational tool for proteome-scale interaction screening, with a plausible design rationale based on ranking loss and cacheable embeddings. However, the evidence provided is insufficient to evaluate the validity of the central claims. Key performance metrics lack context, benchmark comparisons are unspecified, and the relationship between PanPPI's top 1% pairs and AlphaFold-Multimer's confident predictions is presented without methodological detail. The computational throughput claim is specific but unverifiable from the abstract alone. The work may be of interest to the structural biology and proteomics communities, but the case is not established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in computational biology, structural bioinformatics, and proteomics would be interested in PanPPI as a pre-filtering tool to reduce the search space for expensive structure prediction methods like AlphaFold-Multimer. Groups working on large-scale interactome mapping, drug target discovery, and systems biology could benefit from a fast, cacheable embedding approach. The ranking-based training strategy may also interest machine learning researchers developing representation learning methods for biological sequences.</li>
+<li><strong>Major strengths</strong> The proposed approach addresses a real bottleneck in proteome-wide interaction screening by enabling fast pair scoring through cached embeddings. The ranking loss formulation is a sensible choice for the screening task, where relative ordering matters more than absolute scores. The reported throughput of 0.75 million pairs per minute suggests practical scalability. The evaluation against AlphaFold-Multimer's confident predictions provides a biologically meaningful reference point.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "PanPPI matched or outperformed published models on benchmarks"</li>
+<li><strong>Evidence pointer</strong> location not provided</li>
+<li><strong>Concern</strong> The abstract states that PanPPI matched or outperformed published models on benchmarks, but no benchmark names, baseline models, evaluation metrics, or dataset details are provided. Without this information, the claim cannot be assessed for fairness of comparison, statistical significance, or generalizability.</li>
+<li><strong>Why it matters</strong> This is the central performance claim of the work. If the benchmark comparisons are not described, readers cannot determine whether the reported performance is meaningful or whether the baselines were selected or tuned in a way that favors PanPPI.</li>
+<li><strong>Resolution test</strong> Provide a detailed benchmark section listing dataset names, baseline model versions, hyperparameter settings, evaluation metrics, and statistical tests. Report performance with confidence intervals or error bars across multiple runs.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "in five eukaryotes its top 1% of pairs contained 52-88% of AlphaFold-Multimer's confident predictions among STRING-linked pairs"</li>
+<li><strong>Evidence pointer</strong> location not provided</li>
+<li><strong>Concern</strong> The abstract reports a range of 52-88% across five eukaryotes, but does not specify which organisms were used, how "confident predictions" were defined, what AlphaFold-Multimer confidence threshold was applied, or how the STRING-linked pair set was constructed. The wide range suggests substantial variability that is not explained.</li>
+<li><strong>Why it matters</strong> This claim is the primary biological validation of PanPPI's utility. Without knowing the organisms, the confidence threshold, and the filtering criteria, the reader cannot judge whether this result is robust or whether it reflects favorable selection of test cases.</li>
+<li><strong>Resolution test</strong> List the five eukaryotes, define the AlphaFold-Multimer confidence threshold, describe the STRING filtering procedure, and report per-organism results. Discuss reasons for the observed variability across organisms.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> "PanPPI trains a cacheable protein encoder with a ranking loss, so each protein is embedded once and pairs are scored at 0.75 million per minute on one H200 GPU"</li>
+<li><strong>Evidence pointer</strong> location not provided</li>
+<li><strong>Concern</strong> The throughput claim of 0.75 million pairs per minute is specific, but no details are given about the embedding dimension, batch size, scoring function, or whether this throughput includes embedding generation or only pair scoring. The architecture of the encoder and the training data are also not described.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for computational tools. Without architectural details, training data description, and a precise definition of what the throughput measurement includes, other groups cannot replicate or build upon this work.</li>
+<li><strong>Resolution test</strong> Provide a complete methods section describing the encoder architecture, training data, loss function, scoring procedure, and a precise benchmark protocol for the throughput measurement.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract terminology</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The term "ranking-trained protein embeddings" is used without explaining what ranking loss means in this context or why it is advantageous for interaction screening.</li>
+<li><strong>Required correction</strong> Add one sentence in the abstract explaining that the model is trained to order interacting pairs above non-interacting pairs, which is more aligned with the screening task than classification or regression objectives.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Affected element</strong> Contextual framing</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The abstract does not state how PanPPI compares to existing fast screening methods beyond "published models," nor does it explain the practical significance of the 52-88% recall range in terms of downstream cost savings.</li>
+<li><strong>Required correction</strong> Briefly mention the current state of the art for fast interaction screening and state the practical implication of the recall range, such as the fraction of AlphaFold-Multimer runs that could be avoided.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Evaluation scope</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The evaluation is limited to five eukaryotes, but the abstract does not indicate whether any prokaryotic or viral interactomes were tested, which would broaden the applicability claim.</li>
+<li><strong>Required correction</strong> State whether the method generalizes beyond eukaryotes or explicitly limit the applicability claim to eukaryotic interactomes.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The benchmark comparison, the AlphaFold-Multimer validation, and the throughput measurement are all insufficiently specified to support the abstract's claims.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The ranking-based training approach for cacheable protein embeddings is a reasonable incremental contribution, but the abstract does not demonstrate conceptual novelty beyond existing embedding-based interaction prediction methods.</li>
+<li>Scientific importance: The problem of proteome-scale interaction screening is important, and a fast pre-filtering tool would be valuable. However, the abstract does not quantify the practical impact or compare against the full range of existing approaches.</li>
+<li>Interdisciplinary readership: The work bridges machine learning and structural biology, which could attract readers from both communities. The abstract is accessible but lacks sufficient technical detail for either audience to fully evaluate the claims.</li>
+<li>Technical soundness: Not assessable from the abstract. The core claims lack methodological detail, and no statistical or validation evidence is presented.</li>
+<li>Readability for nonspecialists: The abstract is generally clear but uses terms like "ranking loss" and "cacheable" without explanation, which may hinder nonspecialist understanding.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a plausible approach with potentially useful properties, but the absence of methodological detail and validation context prevents assessment of the central claims. The authors should provide the full manuscript with detailed methods, benchmark descriptions, and per-organism results before the work can be evaluated.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that PanPPI "matched or outperformed published models on benchmarks" is unsupported because no benchmarks, baselines, or metrics are specified.</li>
+<li>The claim that "top 1% of pairs contained 52-88% of AlphaFold-Multimer's confident predictions" is unsupported because the organisms, confidence threshold, and pair set construction are not described.</li>
+<li>The throughput claim of "0.75 million per minute" is unverifiable because the measurement protocol and hardware configuration are not specified.</li>
+<li>The generalizability of the method beyond the five eukaryotes mentioned is not assessable from the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

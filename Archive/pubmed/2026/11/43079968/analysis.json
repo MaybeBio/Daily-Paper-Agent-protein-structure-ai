@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43079968",
+  "title": "Where does AlphaFold make contact errors? A homology-controlled characterization of pLDDT, contact error, and the limits of contact refinement.",
+  "authors": "Alam, Afaque; Kumar, Mukesh",
+  "journal": "Journal of bioinformatics and computational biology",
+  "published_date": "2026-11-25",
+  "window": {
+    "start": "2026-11-22",
+    "end": "2026-11-28"
+  },
+  "score": 8,
+  "one_liner_zh": "该文系统评估AlphaFold预测结构中pLDDT与接触错误的关系，并测试接触精修方法的有效性，属于蛋白质结构预测误差分析与精修的计算研究，与课题高度相关。",
+  "abstract": "Predicted protein structures are now abundant but imperfect, and low per-residue confidence (pLDDT) is widely taken to mark regions worth refining. Before building a refiner, we test that premise directly: Does low pLDDT actually predict AlphaFold contact error? Using a homology-controlled benchmark of matched AlphaFold-model (AFDB) inputs and experimental (PDB) targets, we compare AlphaFold and experimental contacts for every long-range residue pair and relate per-pair error to pLDDT. Across all 231 benchmark chains (4,208,603 long-range pairs; the effective sample is 231 chains since pairs are pseudo-replicated within proteins), AlphaFold's long-range contact calls are almost all correct, but this is expected: Most long-range pairs are non-contacts, so we focus on the contact-relevant errors. The per-pair contact-error rate is 0.0036 (95% bootstrap CI over chains 0.0033-0.0040), decomposed into false-positive contacts (asserted but absent) and missed real contacts. Low pLDDT is associated with elevated contact error (0.0089 below pLDDT 70 versus 0.0024 above, a 3.70x enrichment, 95% CI 3.3-4.1), but predicts it only weakly: The discrimination AUC of pLDDT as a contact-error score is 0.672 (95% CI 0.65-0.69), the best Youden threshold is near pLDDT 81 and the best F1 threshold near pLDDT 52, and pLDDT < 70 captures only 46% of all contact errors at sub-percent precision. This pair-level enrichment is partly inflated by dependence among pairs that share a low-confidence residue: capping each residue's contribution lowers it to 1.9-2.7x (AUC 0.56-0.63). Since high-confidence pairs greatly outnumber low-confidence ones, most contact errors (54%) in fact involve two high-confidence residues, so refinement aimed at low-confidence regions would miss the majority of errors. False-positive (44%) and false-negative (56%) errors have different pLDDT profiles. Sequence/evolutionary information (ESM-2 contact probabilities) identifies these errors partially (AUC 0.61-0.63 for false positives, 0.66-0.86 for missed contacts), and low-confidence pairs that sit near a high-confidence anchor have a lower error rate (0.0074 versus 0.0091), suggesting anchor-based correction is a direction worth pursuing. Consistent with the weak localization of error, on a common subset of chains, a hybrid transformer-geometric refiner selected on validation precision cannot be distinguished from a copy-input baseline that trusts the AlphaFold structure (paired bootstrap over chains does not exclude zero difference). The practical conclusion is that on high-quality AlphaFold inputs there is little contact error to recover and pLDDT does not localize it well; useful refinement will need error-specific, evolutionarily grounded signal and may exploit high-confidence anchors. We release the benchmark, the characterization pipeline, and the code.",
+  "abstract_zh": "预测的蛋白质结构现在数量丰富但尚不完美，低每个残基置信度（pLDDT）被广泛视为标记值得优化区域的指标。在构建优化器之前，我们直接检验这一前提：低pLDDT是否确实预测AlphaFold接触错误？利用一个同源控制的基准，匹配AlphaFold模型（AFDB）输入和实验（PDB）目标，我们比较每个长程残基对的AlphaFold和实验接触，并将每对错误与pLDDT关联。在所有231条基准链中（4,208,603个长程对；有效样本为231条链，因为对在蛋白质内伪复制），AlphaFold的长程接触调用几乎全部正确，但这在预期之中：大多数长程对是非接触，因此我们聚焦于接触相关错误。每对接触错误率为0.0036（链上95%自助法置信区间0.0033-0.0040），分解为假阳性接触（断言但缺失）和遗漏的真实接触。低pLDDT与升高的接触错误相关（pLDDT低于70时为0.0089，高于70时为0.0024，富集3.70倍，95%置信区间3.3-4.1），但预测能力较弱：pLDDT作为接触错误评分的判别AUC为0.672（95%置信区间0.65-0.69），最佳Youden阈值接近pLDDT 81，最佳F1阈值接近pLDDT 52，且pLDDT < 70仅以亚百分比精度捕获46%的所有接触错误。这种对级富集部分被共享低置信度残基的对之间的依赖性夸大：将每个残基的贡献封顶后降至1.9-2.7倍（AUC 0.56-0.63）。由于高置信度对数量远超低置信度对，大多数接触错误（54%）实际上涉及两个高置信度残基，因此针对低置信度区域的优化将错过大多数错误。假阳性（44%）和假阴性（56%）错误具有不同的pLDDT特征。序列/进化信息（ESM-2接触概率）部分识别这些错误（假阳性AUC 0.61-0.63，遗漏接触AUC 0.66-0.86），且靠近高置信度锚点的低置信度对具有较低错误率（0.0074对比0.0091），表明基于锚点的校正是一个值得探索的方向。与错误的弱定位一致，在常见链子集上，基于验证精度选择的混合变换器-几何优化器无法与信任AlphaFold结构的复制输入基线区分（链上配对自助法不排除零差异）。实际结论是，在高质量AlphaFold输入上，几乎没有接触错误可恢复，且pLDDT不能很好地定位错误；有用的优化将需要错误特异性、进化基础信号，并可能利用高置信度锚点。我们发布基准、特征化流程和代码。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43079968/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43079968/",
+  "paper_page_path": "papers/pubmed/43079968/index.html"
+}

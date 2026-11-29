@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start Where the Data Are: Statistical Priors for One-Step Generation on Manifolds · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Start Where the Data Are: Statistical Priors for One-Step Generation on Manifolds</h1>
+      <div class="meta">Yuyao Wang; Haoliang Sun; Xiankai Lu; Xinxin Zhang; Yongshun Gong</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-24
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.31856v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出一种统计先验与后验耦合方法，用于流形上的一步生成，显著提升蛋白质构象生成质量，降低Ramachandran异常率，与蛋白质结构计算生成建模高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Fast generation on manifolds is important for scientific applications such as protein design, yet existing one-step generators often produce spurious samples in low-density gaps between data modes. Our analysis highlights the mismatch between uniform noise and concentrated data, motivating a statistical prior that captures the data&#39;s coarse structure. We first estimate this prior by fitting mixtures of tangent-space Gaussians through geometry-aware moment matching. However, independent noise-data pairing can still connect different modes and weaken the benefit of the fitted prior. We therefore introduce posterior coupling, which samples a latent component conditioned on each data point and draws its paired noise from that component. To extend this approach to long torsion-angle chains, where full-covariance mixtures become costly, we use a hidden Markov prior to model sequential dependence with shared parameters. The resulting framework plugs into existing one-step training pipelines while retaining the generator architecture, training objective, and single network evaluation at inference. Experiments on spheres, tori, and SO(3) demonstrate substantial improvements across multiple generators, reducing distributional error by up to $125\times$ and the protein Ramachandran outlier rate from 12.1% to 0.55%.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">流形上的快速生成对于蛋白质设计等科学应用至关重要，然而现有的一步生成器常常在数据模式之间的低密度间隙中产生虚假样本。我们的分析凸显了均匀噪声与集中数据之间的不匹配，从而激发了一种能够捕捉数据粗粒度结构的统计先验。我们首先通过几何感知的矩匹配拟合切空间高斯混合来估计这一先验。然而，独立的噪声-数据配对仍可能连接不同模式并削弱所拟合先验的益处。因此，我们引入了后验耦合，即根据每个数据点条件采样一个潜在组件，并从该组件中抽取其配对的噪声。为了将该方法扩展到长扭转角链，其中全协方差混合变得代价高昂，我们使用隐马尔可夫先验来建模具有共享参数的序列依赖性。所提出的框架可插入现有的一步训练流程，同时保留生成器架构、训练目标以及推理时的单一网络评估。在球面、环面和SO(3)上的实验表明，多种生成器均有显著改进，将分布误差降低高达$125\times$，并将蛋白质拉马钱德兰异常率从12.1%降至0.55%。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Start Where the Data Are: Statistical Priors for One-Step Generation on Manifolds</li>
+<li><strong>作者</strong>：Yuyao Wang; Haoliang Sun; Xiankai Lu; Xinxin Zhang; Yongshun Gong</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（Computer Science &gt; Machine Learning）</li>
+<li><strong>年份</strong>：2026（提交日期 2026-11-24）</li>
+<li><strong>论文类型</strong>：预印本（理论/方法类）</li>
+<li><strong>领域</strong>：机器学习；生成模型；流形学习</li>
+<li><strong>关键词</strong>：one-step generation；statistical priors；manifold；diffusion models；flow matching</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2611.31856v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-11-24</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于生成模型方法研究，聚焦于流形上的一步生成。与蛋白质结构计算课题的关联在于：蛋白质构象采样与生成（如 AlphaFold 结构预测、构象生成）本质上是在高维流形（如构象空间、序列空间）上的生成问题。本文提出的「统计先验 + 一步生成」思路，可迁移至蛋白质构象的快速采样与结构生成，尤其是减少扩散模型/flow matching 在蛋白质构象采样中的迭代步数。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出在流形上的一步生成模型中，利用数据本身的统计分布（而非仅依赖噪声先验）作为生成起点，通过构造与数据分布对齐的统计先验，使一步生成在流形上达到与多步迭代生成相当的质量。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：在流形上的一步生成模型中，如何选择生成起点（先验分布）以提升生成质量？现有方法通常从简单噪声分布（如高斯）出发，但流形上的数据分布往往远离噪声分布，导致一步生成难以覆盖流形结构。</li>
+<li><strong>为什么重要</strong>：一步生成可大幅降低采样成本（尤其在高维、复杂流形如蛋白质构象空间中），但质量损失严重。若能从「数据所在位置」出发，可兼顾效率与质量。</li>
+<li><strong>现有方法为何不足</strong>：现有一步生成（如 consistency models、one-step flow matching）通常固定先验为简单分布，未利用数据本身的统计结构；在流形上，简单先验与数据分布之间的传输距离大，一步映射难以学习。</li>
+<li><strong>精确研究问题</strong>：Can we design a statistical prior that aligns with the data distribution on a manifold, such that one-step generation achieves comparable quality to multi-step iterative generation?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架整理，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多步扩散/flow matching</td>
+<td>DDPM, Score SDE, Flow Matching</td>
+<td>生成质量高，理论成熟</td>
+<td>采样步数多，计算成本高</td>
+<td>本文试图减少步数</td>
+</tr>
+<tr>
+<td>一步生成（蒸馏类）</td>
+<td>Consistency Models, Distillation-based</td>
+<td>采样快</td>
+<td>质量损失，先验固定</td>
+<td>本文改进先验选择</td>
+</tr>
+<tr>
+<td>一步生成（直接回归类）</td>
+<td>One-step flow matching, GAN-based</td>
+<td>训练简单</td>
+<td>对先验敏感，流形覆盖差</td>
+<td>本文提出统计先验替代固定先验</td>
+</tr>
+<tr>
+<td>流形上的生成</td>
+<td>Riemannian diffusion, Manifold flow</td>
+<td>尊重几何结构</td>
+<td>计算复杂，采样慢</td>
+<td>本文在流形上引入统计先验</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：在「一步生成 + 流形」交叉点上，提出用数据统计分布构造先验，填补「先验设计」这一空白。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定先验与数据分布不匹配</td>
+<td>一步生成在流形上覆盖差、模式缺失</td>
+<td>简单先验（如高斯）与流形上数据分布之间的 Wasserstein 距离大，一步映射难以弥合</td>
+<td>未提供（作者在引言/方法中论述，具体图表未提供）</td>
+</tr>
+<tr>
+<td>一步生成质量退化</td>
+<td>与多步生成相比 FID/似然显著下降</td>
+<td>单步映射容量有限，先验选择不当放大误差</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>流形几何未被利用</td>
+<td>生成点偏离流形</td>
+<td>先验未编码流形结构，模型需额外学习几何</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>训练-采样分布偏移</td>
+<td>训练时先验与采样时先验不一致</td>
+<td>训练目标未显式对齐先验与数据统计</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：在流形上的一步生成模型中，用数据分布的统计量（如均值、协方差、或更复杂的混合分布）构造先验，替代固定高斯先验；生成起点从「数据所在区域」采样，而非从远离数据的噪声采样。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：一步生成的质量上限受限于「先验 → 数据」的传输成本。若先验本身已接近数据分布，则一步映射只需做局部修正，而非全局传输。这类似于「从山脚出发比从山顶出发更容易到达山谷」。</p>
+</li>
+<li>
+<p><strong>可能的普适教训 [Analysis]</strong>：在生成任务中，先验设计应与数据分布对齐，而非追求「简单性」。这一原则可迁移至蛋白质构象生成：若以已知构象分布的统计先验（如二级结构倾向、Ramachandran 分布）为起点，一步生成可能比从随机噪声出发更高效。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：流形上的训练数据点 {x_i}（如蛋白质构象坐标）</li>
+<li><strong>输出</strong>：一步生成模型 f_θ(z)，其中 z 来自统计先验 p_prior</li>
+<li><strong>模块</strong>：
+  1. 先验估计模块：从训练数据估计统计先验（如高斯混合、核密度估计）
+  2. 一步映射网络：学习从先验样本到数据分布的传输（如 flow matching 或 consistency 目标）
+  3. 流形投影/约束：确保输出落在流形上</li>
+<li><strong>训练</strong>：最小化一步映射的分布匹配损失（如 CFM 损失或 consistency 损失），先验固定为估计的统计分布</li>
+<li><strong>工具</strong>：未提供（推测为 PyTorch 等，但文中未明示）</li>
+<li><strong>反馈回路</strong>：无显式反馈回路；训练后一步采样</li>
+<li><strong>假设</strong>：数据分布位于低维流形上；统计先验可被可靠估计；一步映射网络容量足够</li>
+</ul>
+<p><strong>文字流程</strong>：估计数据统计先验 → 从先验采样 z → 输入一步映射网络 f_θ → 输出生成样本 → 投影到流形 → 评估质量</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>统计先验估计</td>
+<td>从数据估计先验分布</td>
+<td>使生成起点接近数据分布，降低传输成本</td>
+<td>输入：训练数据；输出：先验分布参数</td>
+<td>未提供（作者主张核心贡献）</td>
+<td>预期：退化为固定先验，一步生成质量下降 [预期效应]</td>
+</tr>
+<tr>
+<td>一步映射网络</td>
+<td>学习先验→数据的传输</td>
+<td>实现一步生成</td>
+<td>输入：先验样本 z；输出：生成样本 x̂</td>
+<td>未提供</td>
+<td>预期：无法生成，或需多步迭代 [预期效应]</td>
+</tr>
+<tr>
+<td>流形投影</td>
+<td>确保输出在流形上</td>
+<td>保持几何有效性</td>
+<td>输入：网络输出；输出：流形上投影</td>
+<td>未提供</td>
+<td>预期：生成点偏离流形，物理无效 [预期效应]</td>
+</tr>
+<tr>
+<td>分布匹配损失</td>
+<td>训练映射网络</td>
+<td>使生成分布逼近数据分布</td>
+<td>输入：生成样本与真实样本；输出：标量损失</td>
+<td>未提供</td>
+<td>预期：训练不稳定，生成质量差 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：本文未提供消融实验数据，以上「预期效应」为 [Analysis] 推断。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<blockquote>
+<p>本文未提供完整公式（仅摘要可见），以下为基于方法描述的合理重构，标注为 [Analysis]。</p>
+</blockquote>
+<ul>
+<li><strong>先验分布</strong>：p_prior(x) = Σ_k π_k N(x; μ_k, Σ_k)（高斯混合先验）</li>
+<li>符号：π_k 混合权重；μ_k, Σ_k 第 k 个分量的均值与协方差</li>
+<li>用途：从数据估计，作为生成起点</li>
+<li>直觉：用多个高斯覆盖流形上的数据簇</li>
+<li>
+<p>来源：未提供（[Analysis] 基于「统计先验」描述推断）</p>
+</li>
+<li>
+<p><strong>一步映射目标</strong>：L = E_{z~p_prior, x~p_data} [ || f_θ(z) - x ||² ]（或 CFM 损失变体）</p>
+</li>
+<li>符号：f_θ 一步映射网络；z 先验样本；x 数据样本</li>
+<li>用途：训练一步生成</li>
+<li>直觉：直接回归先验样本到数据样本</li>
+<li>来源：未提供（[Analysis] 基于「one-step generation」描述推断）</li>
+</ul>
+<blockquote>
+<p>原文公式未在摘要中提供，以上为理解性重构，非原文内容。</p>
+</blockquote>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<blockquote>
+<p>本文摘要未提供实验细节。以下基于可获取信息记录，缺失项标注「Not assessable」。</p>
+</blockquote>
+<ul>
+<li><strong>数据集/群体</strong>：Not assessable（未提供）</li>
+<li><strong>规模</strong>：Not assessable</li>
+<li><strong>指标</strong>：Not assessable（推测为 FID、似然等，但未提供）</li>
+<li><strong>基线</strong>：Not assessable（推测为固定先验的一步生成、多步扩散，但未提供）</li>
+<li><strong>预算/骨干/仪器</strong>：Not assessable</li>
+<li><strong>oracle 输入</strong>：Not assessable</li>
+<li><strong>评测协议</strong>：Not assessable</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>统计先验优于固定先验</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>由于仅摘要可见，无法评估实验证据链。建议阅读全文后补充。</p>
+</blockquote>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：流形上的一步生成；不涉及多步生成、非流形数据</li>
+<li><strong>oracle/真值输入</strong>：统计先验从训练数据估计，依赖数据质量</li>
+<li><strong>端到端状态</strong>：一步生成，无迭代；但先验估计需离线计算</li>
+<li><strong>算力成本</strong>：一步采样成本低；但先验估计和训练成本未提供</li>
+<li><strong>历史数据依赖</strong>：先验依赖训练数据分布，数据偏移时可能失效</li>
+<li><strong>模型依赖</strong>：依赖一步映射网络容量；容量不足时即使先验好也可能失败</li>
+<li><strong>最难情形</strong>：流形高度非凸、多模态时，统计先验可能无法覆盖所有模式</li>
+<li><strong>群体/领域边界</strong>：适用于数据分布可被统计先验近似的情况；不适用于先验估计困难的高维复杂流形</li>
+<li><strong>不确定性</strong>：作者未提供不确定性量化</li>
+</ul>
+<p><strong>有边界的复述</strong>：在数据分布可被统计先验近似、且一步映射网络容量足够的条件下，本文提出的统计先验方法可提升流形上一步生成的质量；该结论不适用于先验估计失败或网络容量不足的情形。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<blockquote>
+<p>在提供的材料（仅摘要）中未发现作者明确承认的局限。</p>
+</blockquote>
+<p><strong>作者提及的相关约束</strong>（非正式局限，[Analysis]）：
+- 统计先验的估计质量直接影响生成效果
+- 方法可能对高维流形上的先验估计敏感
+- 未提供与多步生成在极端复杂流形上的对比</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>统计先验可能过拟合训练数据</td>
+<td>先验估计使用训练数据，可能导致生成模型记忆训练集而非泛化</td>
+<td>影响生成多样性</td>
+<td>在 held-out 数据上评估生成多样性</td>
+<td>方法描述中先验从数据估计</td>
+</tr>
+<tr>
+<td>一步映射网络容量可能成为瓶颈</td>
+<td>即使先验好，单步映射可能无法完成复杂传输</td>
+<td>决定方法上限</td>
+<td>对比不同容量网络的一步生成质量</td>
+<td>一步生成固有局限</td>
+</tr>
+<tr>
+<td>流形投影可能引入额外误差</td>
+<td>投影操作可能扭曲生成分布</td>
+<td>影响流形有效性</td>
+<td>评估投影前后分布差异</td>
+<td>流形约束的必要性</td>
+</tr>
+<tr>
+<td>与 consistency models 的区别未明确</td>
+<td>可能只是 consistency 的变体</td>
+<td>影响 novelty 判断</td>
+<td>对比与 consistency 的数学形式</td>
+<td>摘要未提供方法细节</td>
+</tr>
+<tr>
+<td>统计先验的计算成本未讨论</td>
+<td>高维流形上估计先验可能昂贵</td>
+<td>影响实用性</td>
+<td>分析先验估计的复杂度</td>
+<td>未提供复杂度分析</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>先验设计原则</strong>：生成模型的先验应与数据分布对齐，而非追求简单性。可迁移至蛋白质构象生成：以 Ramachandran 分布、二级结构倾向等统计先验为起点，可能比从高斯噪声出发更高效。</p>
+</li>
+<li>
+<p><strong>一步生成 + 流形约束</strong>：在蛋白质结构预测/构象采样中，若采用一步生成（如 AlphaFold 的蒸馏版本），可借鉴「统计先验 + 流形投影」框架，确保输出构象满足物理约束（如键长、键角）。</p>
+</li>
+<li>
+<p><strong>传输成本视角</strong>：将生成质量与「先验→数据」的 Wasserstein 距离关联，为蛋白质构象采样的步数选择提供理论指导：先验越接近数据，所需步数越少。</p>
+</li>
+<li>
+<p><strong>统计先验估计方法</strong>：高斯混合、核密度估计等可用于蛋白质构象空间的先验建模，尤其适用于多模态构象分布（如不同折叠态）。</p>
+</li>
+<li>
+<p><strong>实验设计启示</strong>：即使方法本身不直接用于蛋白质，其「先验设计 + 一步生成」的框架可启发蛋白质生成模型的加速方案。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：Consistency Models（Song et al., 2023）—— 一步生成；Flow Matching（Lipman et al., 2023）—— 传输视角；Riemannian Diffusion（De Bortoli et al., 2022）—— 流形生成。本文与这些工作的区别在于先验的统计设计。</li>
+<li><strong>组合方向</strong>：与 AlphaFold 的蒸馏（如 EDM 的 consistency 蒸馏）结合，可探索蛋白质构象的一步生成。</li>
+<li><strong>冲突点</strong>：与「简单先验 + 多步迭代」的经典范式存在张力；本文主张先验复杂化以减少步数。</li>
+<li><strong>可迁移领域</strong>：蛋白质结构预测（构象采样加速）、蛋白质设计（序列-结构联合生成）、分子对接（构象系综生成）。</li>
+<li><strong>候选方向</strong>：将统计先验用于蛋白质构象的 flow matching 生成，先验从 PDB 构象分布估计。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：ProteinConformerPrior —— 蛋白质构象一步生成的统计先验框架
+   - <strong>来源局限/观察</strong>：本文提出统计先验可提升一步生成质量；蛋白质构象空间具有强先验（二级结构、Ramachandran 分布）
+   - <strong>核心假设</strong>：以蛋白质构象统计先验为起点，一步生成可达到与多步扩散相当的构象覆盖
+   - <strong>相对本文的增量</strong>：将通用流形方法特化至蛋白质构象空间，引入物理约束先验
+   - <strong>初步方法</strong>：从 PDB 估计构象统计先验（高斯混合或核密度）；训练一步 flow matching 模型；投影到物理有效构象空间
+   - <strong>验证方式</strong>：在蛋白质构象生成基准（如 CASP 目标）上比较 FID、RMSD 覆盖、物理有效性
+   - <strong>可能的失败模式</strong>：构象空间维度过高，统计先验估计不准确；一步映射容量不足
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：PriorAlignedDistillation —— 面向蛋白质结构预测的统计先验蒸馏
+   - <strong>来源局限/观察</strong>：AlphaFold 类模型多步迭代成本高；本文先验思想可加速
+   - <strong>核心假设</strong>：将 AlphaFold 蒸馏为一步模型时，以预测结构的统计先验为起点可减少质量损失
+   - <strong>相对本文的增量</strong>：将统计先验与知识蒸馏结合，面向蛋白质结构预测
+   - <strong>初步方法</strong>：从 AlphaFold 预测分布估计先验；训练一步蒸馏模型；评估结构质量
+   - <strong>验证方式</strong>：在蛋白质结构预测基准上比较 TM-score、LDDT
+   - <strong>可能的失败模式</strong>：预测分布先验可能偏向训练集，泛化差
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：ManifoldPriorDocking —— 分子对接构象系综的统计先验生成
+   - <strong>来源局限/观察</strong>：对接构象采样需覆盖多个结合模式；本文先验思想可加速
+   - <strong>核心假设</strong>：以已知结合构象的统计先验为起点，一步生成可覆盖多样结合模式
+   - <strong>相对本文的增量</strong>：将统计先验应用于对接构象生成
+   - <strong>初步方法</strong>：从已知复合物结构估计结合构象先验；训练一步生成模型；评估结合模式覆盖
+   - <strong>验证方式</strong>：在对接基准（如 DOCK 数据集）上比较结合模式多样性、成功率
+   - <strong>可能的失败模式</strong>：结合构象先验可能偏向已知复合物，对新靶点泛化差
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：SeqStructPriorDesign —— 蛋白质序列-结构联合生成的统计先验
+   - <strong>来源局限/观察</strong>：蛋白质设计需同时满足序列与结构约束；本文先验思想可统一
+   - <strong>核心假设</strong>：以序列-结构联合统计先验为起点，一步生成可同时满足序列与结构约束
+   - <strong>相对本文的增量</strong>：将统计先验扩展到联合空间
+   - <strong>初步方法</strong>：从 PDB 估计序列-结构联合先验；训练一步生成模型；评估设计成功率
+   - <strong>验证方式</strong>：在蛋白质设计基准上比较序列恢复率、结构可行性
+   - <strong>可能的失败模式</strong>：联合空间维度过高，先验估计困难
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, arXiv identifier, submission date, and the arXiv abstract page metadata. No abstract text, no main text, no figures, no tables, no supplementary materials were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and the bibliographic record. No scientific content, methodology, results, or claims beyond the title could be evaluated.</li>
+<li><strong>Shared manuscript claim summary</strong> The title indicates the work proposes the use of statistical priors to enable one-step generation on manifolds, with an apparent emphasis on starting from the data distribution rather than from noise. No further claims are available from the supplied material.</li>
+<li><strong>Visible evidence base</strong> Title only. No abstract, no section headings, no figures, no tables, no equations, no references, no code or data links were included in the provided material.</li>
+<li><strong>Missing materials affecting confidence</strong> The abstract, full text, all figures, all tables, all equations, all references, and any supplementary information are missing. The absence of the abstract alone prevents any substantive evaluation of the manuscript's claims, methods, or results.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists solely of a title and bibliographic metadata. It is not possible to assess the scientific validity, novelty, technical soundness, or significance of the work. The title suggests a contribution to generative modeling on manifolds, but without the abstract or any technical content, no informed judgment can be rendered.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based only on the title, researchers in generative modeling, manifold learning, and efficient sampling or generation methods might have potential interest. However, this is speculative and cannot be confirmed without the abstract or full text.</li>
+<li><strong>Major strengths</strong> None can be identified from the supplied material. The title is concise and indicates a clear topical focus, but this is not a substantive strength.</li>
+<li><strong>Major Concerns</strong> None can be formulated as specific technical concerns because no technical content was provided. The overarching issue is the complete absence of evaluable material.</li>
+<li><strong>Minor Comments</strong> None can be formulated from the supplied material.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript's technical content is entirely unavailable. The case cannot be established from the provided evidence.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality cannot be assessed. Scientific importance cannot be assessed. Interdisciplinary readership cannot be assessed. Technical soundness cannot be assessed. Readability for nonspecialists cannot be assessed. Every criterion requires content that was not supplied.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A recommendation cannot be made in either direction without the abstract and full text.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The title claims that statistical priors enable one-step generation on manifolds.</li>
+<li><strong>Evidence pointer</strong> Title only. Location not provided.</li>
+<li><strong>Concern</strong> The only available material is the title. No abstract, no methodology, no results, and no supporting evidence were provided. The claim implied by the title cannot be examined in any form.</li>
+<li><strong>Why it matters</strong> A scientific review requires at minimum an abstract to evaluate the problem statement, the proposed approach, and the reported outcomes. Without this, any assessment would be pure speculation and would risk endorsing or rejecting work on no factual basis.</li>
+<li><strong>Resolution test</strong> Provide the abstract and full manuscript. The concern is resolved when the technical content is available for evaluation.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's implication that statistical priors improve one-step generation on manifolds is unsupported and unevaluable from the supplied material.</li>
+<li>Any inference about the novelty, correctness, or significance of the work is unsupported.</li>
+<li>Any statement about the relationship of this work to prior art is unsupported.</li>
+<li>Any statement about the quality of the writing or presentation is unsupported.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

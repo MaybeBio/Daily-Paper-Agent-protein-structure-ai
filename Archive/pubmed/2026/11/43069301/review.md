@@ -1,0 +1,98 @@
+## Review setup
+- **Input scope** Full manuscript text, including abstract, introduction, results, discussion, methods, and figure legends
+- **Assessment boundary** Scientific content, technical soundness, structural interpretation, functional validation, and mechanistic claims
+- **Shared manuscript claim summary** The authors report cryo-EM structures of human OSTα/β in apo and taurocholate-bound states at 2.7 Å and 3.2 Å resolution, respectively. They propose a "facilitated lateral diffusion" mechanism for bile acid transport, distinct from classical SLC transporter mechanisms, supported by mutagenesis, transport assays, and steered molecular dynamics simulations.
+- **Visible evidence base** Main text figures 1–4, supplementary figures 1–13, supplementary tables 1–2, methods section
+- **Missing materials affecting confidence** Supplementary figures and tables referenced but not provided in the submitted material; raw data for transport assays, SPR curves, and MD trajectories not available for independent assessment; Western blot images referenced but not shown
+
+## Reviewer
+- **Overall assessment** This manuscript presents the first high-resolution structures of the human OSTα/β heterodimeric transporter, a protein of significant physiological importance in enterohepatic bile acid circulation. The structural determination is technically impressive, and the proposed lateral diffusion mechanism is conceptually novel and potentially paradigm-shifting for the SLC superfamily. However, several technical concerns and interpretive gaps must be addressed before the mechanistic claims are fully established. The functional validation is somewhat limited in scope, and the MD simulations, while supportive, require more rigorous presentation and analysis. The manuscript is of broad interest to the membrane transport and structural biology communities.
+- **Who would be interested in the results, and why** Structural biologists studying membrane transporters, particularly SLC superfamily members; researchers investigating bile acid homeostasis and enterohepatic circulation; pharmacologists interested in drug targets for cholestatic liver disease, bile acid diarrhea, and metabolic disorders; computational biologists studying membrane protein dynamics and substrate translocation pathways.
+- **Major strengths** 1. First high-resolution structures of human OSTα/β, filling a critical gap in the field. 2. The 7-TM architecture is genuinely novel for the SLC superfamily and challenges existing topological paradigms. 3. The combination of structural, functional, and computational approaches provides a multi-pronged argument for the proposed mechanism. 4. The identification of a lateral substrate-binding groove, rather than a central cavity, is an unexpected and thought-provoking finding. 5. The comparison with GPCR scramblase mechanisms provides an interesting conceptual framework.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Functional validation
+  - **Claim pointer** The authors claim that mutations in the binding site (R241A and R244A) and along the proposed diffusion path (K191A) "markedly reduced transport activity," supporting the functional relevance of the lateral groove.
+  - **Evidence pointer** Figure 3f, Figure 2f, Figure 2g
+  - **Concern** The transport assays are performed in HEK293F cells overexpressing the transporter, but the data presentation is incomplete. The authors report relative activity percentages but do not provide absolute uptake values, time courses, or kinetic parameters (Km, Vmax). The assay appears to be a single time point (10 min) measurement, which may not capture the full transport kinetics. Furthermore, the authors do not demonstrate that the reduced activity of mutants is not due to altered protein stability or trafficking rather than direct effects on substrate binding or translocation. While the authors note reduced expression for some mutants (e.g., Y128A, W36A), they do not normalize the activity data to expression levels for all mutants. The disease-associated mutants are reported to show "severely induced transport activities," which is counterintuitive and requires more detailed explanation.
+  - **Why it matters** The functional data are central to validating the structural observations and the proposed mechanism. Without rigorous kinetic analysis and proper normalization, the conclusion that specific residues are critical for transport cannot be firmly established. The disease mutant data, if correct, would be highly unusual and needs careful validation.
+  - **Resolution test** Provide full kinetic analysis (time courses, concentration dependence) for wild-type and key mutants. Normalize all activity data to protein expression levels. Include a more detailed characterization of the disease mutants, including confirmation of the phenotype in multiple independent experiments and discussion of potential mechanisms.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Computational validation
+  - **Claim pointer** The authors state that "steered molecular dynamics (SMD) simulations... demonstrate that diffusion along this lateral pathway is energetically much more favorable than passage through the central cavity."
+  - **Evidence pointer** Figure 4a, Supplementary Figures 7–11, Supplementary Table 2
+  - **Concern** The SMD methodology and results are presented in insufficient detail. The authors do not specify the pulling protocol parameters (spring constant, pulling velocity) in the main text, the number of replicates per pathway is stated as ten, but the convergence of these replicates is not demonstrated. The force profiles shown in Figure 4a appear to be averaged traces, but the spread of individual replicate traces is not shown. The authors also do not discuss potential artifacts of SMD, such as the system being pulled out of equilibrium or the choice of collective variable biasing the result. The construction of the "side pathway" starting configuration is described as being derived from SMD displacement of a TC molecule, which introduces potential bias. The comparison between central and lateral pathways may not be apples-to-apples if the starting configurations and pulling directions are not equivalent.
+  - **Why it matters** The MD simulations provide key supporting evidence for the proposed mechanism. If the simulations are not rigorously performed and analyzed, the conclusion that lateral diffusion is energetically favored is not reliable. The comparison between pathways is central to the claim that the lateral route is the physiologically relevant one.
+  - **Resolution test** Provide full details of the SMD protocol, including convergence analysis, error bars on force profiles, and a discussion of potential artifacts. Show individual replicate traces. Consider using umbrella sampling or metadynamics to compute free energy profiles along both pathways for a more rigorous comparison.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Structural interpretation
+  - **Claim pointer** The authors state that "the TC molecule laterally binds to a surface groove on OSTα, but not in the central cavity" and that this represents a "facilitated lateral diffusion mechanism."
+  - **Evidence pointer** Figure 3a–d
+  - **Concern** The structural evidence for the lateral binding site is based on a single TC-bound structure at 3.2 Å resolution. The occupancy of the TC density is not reported, and the B-factors of the bound TC are not discussed. The authors do not provide a quantitative measure of the confidence in the TC placement, such as a ligand validation score (e.g., real-space correlation coefficient). The claim that cholesterol is displaced by TC is based on comparing two different structures, but the authors do not discuss whether the cholesterol density in the apo structure is fully absent in the TC-bound structure. The functional significance of the lateral groove is supported by mutagenesis, but the authors do not test whether the groove is accessible from both leaflets of the membrane.
+  - **Why it matters** The structural interpretation is the foundation of the entire mechanistic model. If the TC placement is not robust or if the lateral groove is not a bona fide transport pathway, the central claim of the paper is weakened.
+  - **Resolution test** Provide ligand validation metrics for the TC-bound structure. Discuss the occupancy and B-factors of the TC molecule. Show difference maps or omit maps to demonstrate the confidence in TC placement. Consider additional structural states (e.g., with a different bile acid) to strengthen the interpretation.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Functional significance
+  - **Claim pointer** The authors claim that OSTα/β "mediates bile acid transmembrane translocation via a facilitated lateral diffusion mechanism with subtle conformational change, which is distinct from known SLCs."
+  - **Evidence pointer** Figure 4b–c, Discussion
+  - **Concern** The proposed mechanism implies that the transporter does not undergo significant conformational changes during transport. However, the authors only present two static structures (apo and TC-bound) that are very similar. This does not rule out conformational changes that occur during the transport cycle but are not captured in these two states. The authors do not perform any MD simulations of spontaneous transport or use enhanced sampling to explore the full transport cycle. The claim that the mechanism is "distinct from known SLCs" is based on structural comparison, but the functional significance of this distinction is not fully explored. The authors do not discuss how the proposed lateral diffusion mechanism would achieve directionality or coupling to the electrochemical gradient.
+  - **Why it matters** The mechanistic claim is the central message of the paper. Without a more complete understanding of the transport cycle, the claim that this is a fundamentally new mechanism is not fully supported.
+  - **Resolution test** Perform additional MD simulations to explore the full transport cycle, including spontaneous binding and unbinding events. Discuss how the proposed mechanism achieves net transport and directionality. Consider whether the lateral diffusion mechanism is consistent with the known physiology of OSTα/β.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Data presentation
+  - **Affected element** Figure 1a
+  - **Evidence pointer** Figure 1a
+  - **Issue** The SPR binding curves are presented as a single panel without individual fits or residuals. The Kd values are reported in the text but not in a table or on the figure. The authors should provide a table of Kd values for all bile acids tested, with errors.
+  - **Required correction** Add a supplementary table with Kd values, standard errors, and goodness-of-fit parameters for all SPR experiments.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Statistical analysis
+  - **Affected element** Figures 2f, 2g, 3f
+  - **Evidence pointer** Figures 2f, 2g, 3f
+  - **Issue** The transport assay data are presented as bar graphs with error bars, but the statistical test used is not specified in the figure legends. The number of independent experiments (n=3) is stated, but the authors do not indicate whether the data are presented as mean ± SD or mean ± SEM.
+  - **Required correction** Specify the statistical test used and the error bar representation in all figure legends.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Structural validation
+  - **Affected element** Supplementary Table 1
+  - **Evidence pointer** Supplementary Table 1
+  - **Issue** The cryo-EM data collection and refinement statistics are only presented in a supplementary table. The authors should include key statistics in the main text or at least reference them more prominently.
+  - **Required correction** Include a brief summary of key cryo-EM statistics in the main text or in a main-text table.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Literature context
+  - **Affected element** Introduction, Discussion
+  - **Evidence pointer** Introduction, Discussion
+  - **Issue** The authors mention that three independent studies reporting OSTα/β structures were published during revision, but they do not provide a detailed comparison of their structures with these published ones. This is a missed opportunity to highlight the unique contributions of this work.
+  - **Required correction** Add a supplementary figure or table comparing the key structural features of the OSTα/β structures from this study with those from the published studies.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Methodological detail
+  - **Affected element** Methods, SMD analysis
+  - **Evidence pointer** Methods, SMD analysis
+  - **Issue** The SMD methods section is brief and lacks some technical details, such as the equilibration time, the number of atoms in the system, and the specific parameters used for the harmonic restraint.
+  - **Required correction** Expand the SMD methods section to include all relevant parameters and simulation details.
+  - **Concern ID** R1-m6
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Throughout
+  - **Evidence pointer** Throughout
+  - **Issue** The term "lateral diffusion" is used to describe the proposed mechanism, but this term is also used in the context of membrane protein dynamics to describe movement within the membrane plane. This could cause confusion.
+  - **Required correction** Consider using a more specific term, such as "surface groove diffusion" or "membrane-interface diffusion," to avoid ambiguity.
+
+## Risk / unsupported claims
+- The claim that the proposed mechanism is "distinct from known SLCs" is based on structural comparison and limited functional data. Without a more complete understanding of the transport cycle, this claim is not fully supported.
+- The claim that cholesterol is displaced by TC in the binding groove is based on comparing two structures and is not directly tested experimentally.
+- The functional significance of the lateral groove is supported by mutagenesis, but the authors do not demonstrate that the groove is the sole or primary pathway for bile acid transport.
+- The disease-associated mutants showing "severely induced transport activities" is counterintuitive and requires more detailed validation and discussion.
+- The MD simulations are presented as supporting evidence, but the methodology and analysis are not sufficiently detailed to fully assess their reliability.

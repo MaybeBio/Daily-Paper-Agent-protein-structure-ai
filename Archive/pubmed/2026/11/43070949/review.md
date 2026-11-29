@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors propose BlindDDG, a framework that reformulates protein mutation stability prediction as a direction-oriented classification task rather than quantitative ΔΔG regression. The method uses a blind-evaluation strategy, a Siamese architecture, and a local structure-aware cross-attention mechanism. On the S669 benchmark, the authors report F1 of 0.5449, MCC of 0.3929, accuracy of 0.7721, and recall of 0.5417 for stabilizing mutation identification, and claim that BlindDDG outperforms all evaluated methods on these metrics.
+- **Visible evidence base** Abstract text only; no figures, tables, methods details, or benchmark comparison data were provided
+- **Missing materials affecting confidence** Full manuscript, methods section, benchmark comparison details, statistical significance tests, baseline method descriptions, dataset preprocessing details, and any supplementary information
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting reformulation of protein stability prediction as a classification problem, which may have practical value. However, the evidence provided is insufficient to evaluate the technical soundness of the proposed architecture, the validity of the blind-evaluation strategy, or the robustness of the reported performance gains. The reported metrics are modest in absolute terms, and without comparison details or statistical testing, the claim of outperforming all evaluated methods cannot be assessed.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein engineering, variant effect prediction, and deep learning applications in structural biology. Practitioners interested in classification-based approaches for mutation screening may find the direction-oriented formulation appealing, particularly for imbalanced datasets where quantitative regression is difficult.
+- **Major strengths** The reformulation from regression to classification is a pragmatic and potentially useful contribution. The blind-evaluation strategy and Siamese architecture are reasonable design choices for capturing mutation-induced differences. The focus on imbalanced classification metrics (F1, MCC) is appropriate for the stated problem.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that the blind-evaluation strategy models mutation-induced changes by learning representation differences between wild-type and mutant proteins, reducing dependence on precise quantitative ΔΔG measurements.
+  - **Evidence pointer** Abstract only; no methods or validation details provided
+  - **Concern** The abstract does not describe how the blind-evaluation strategy is implemented, how the representation difference is computed, or how the model is trained without relying on quantitative ΔΔG values. It is unclear whether the training labels are binary stability directions derived from experimental ΔΔG thresholds, which would still depend on quantitative measurements, or whether some other labeling scheme is used.
+  - **Why it matters** The core novelty of the method rests on this blind-evaluation strategy. Without a clear description of the training signal and how it differs from standard regression-based approaches, the claimed conceptual advance cannot be verified.
+  - **Resolution test** Provide a detailed description of the training procedure, including how labels are derived, how the representation difference is computed, and how the model avoids dependence on quantitative ΔΔG values. Show a comparison of the blind-evaluation strategy against a non-blind baseline using the same architecture.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that the local structure-aware cross-attention mechanism integrates mutation-centered structural information with global protein language model representations, enabling effective multimodal feature interaction.
+  - **Evidence pointer** Abstract only; no architectural details or ablation studies provided
+  - **Concern** The abstract does not specify how the cross-attention mechanism operates, what structural features are used, how the mutation-centered information is defined, or how the global and local representations are combined. No ablation study is mentioned to demonstrate that this component contributes to the reported performance.
+  - **Why it matters** The cross-attention mechanism is presented as a key innovation. Without architectural details or ablation evidence, it is impossible to determine whether this component is necessary or whether simpler fusion methods would perform equally well.
+  - **Resolution test** Provide a detailed description of the cross-attention mechanism, including input features, attention formulation, and fusion strategy. Include an ablation study showing performance with and without this component.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality
+  - **Claim pointer** The authors claim that BlindDDG outperforms all evaluated methods in F1 score, MCC, accuracy, and recall on the S669 benchmark.
+  - **Evidence pointer** Abstract only; no comparison table or statistical analysis provided
+  - **Concern** The abstract reports absolute metric values but provides no information about which methods were compared, how many methods were evaluated, whether the differences are statistically significant, or what the variance across runs is. The reported F1 of 0.5449 and MCC of 0.3929 are modest in absolute terms, and without context it is unclear whether these represent meaningful improvements.
+  - **Why it matters** The central claim of the paper is that BlindDDG outperforms existing methods. Without a detailed comparison, including confidence intervals or significance tests, this claim cannot be evaluated.
+  - **Resolution test** Provide a comparison table with all evaluated methods, including standard deviations or confidence intervals, and report statistical significance tests (e.g., paired bootstrap or McNemar's test) for the differences.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract
+  - **Issue** The term "blind-evaluation strategy" is introduced without definition. It is unclear what is "blind" about the evaluation.
+  - **Required correction** Define the term explicitly in the abstract or methods, and clarify what aspect of the evaluation is blind.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Dataset description
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract mentions the S669 benchmark but does not describe its composition, class balance, or how it was split for evaluation.
+  - **Required correction** Provide a brief description of the dataset, including the number of mutations, the proportion of stabilizing versus destabilizing mutations, and the evaluation protocol.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Model training details
+  - **Evidence pointer** Abstract
+  - **Issue** No information is given about the protein language model used, the training data, hyperparameters, or computational resources.
+  - **Required correction** Include these details in the methods section to ensure reproducibility.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3
+- **Assessment against Nature-style criteria** Originality: The reformulation of stability prediction as classification is a reasonable and potentially useful idea, though not unprecedented in the field. Scientific importance: The problem is relevant, but the modest reported metrics and lack of context limit the perceived impact. Interdisciplinary readership: The work may appeal to computational biologists and machine learning researchers, but the abstract is too technical and lacks sufficient context for a broader audience. Technical soundness: Cannot be assessed from the abstract alone; the architecture and training details are not described. Readability for nonspecialists: The abstract assumes familiarity with protein stability prediction and deep learning terminology, which limits accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framing is interesting, but the technical details and comparative evidence are insufficient to support the claims. The authors should provide a full manuscript with detailed methods, ablations, and rigorous comparisons before the case can be established.
+
+## Risk / unsupported claims
+- The claim that BlindDDG outperforms all evaluated methods is unsupported without a comparison table or statistical tests.
+- The claim that the blind-evaluation strategy reduces dependence on quantitative ΔΔG measurements is unverifiable without a description of the training labels and procedure.
+- The claim that the local structure-aware cross-attention mechanism enables effective multimodal feature interaction is unsupported without architectural details or ablation studies.
+- The reported metric values (F1, MCC, accuracy, recall) cannot be interpreted without context on dataset composition, baseline performance, and variance.

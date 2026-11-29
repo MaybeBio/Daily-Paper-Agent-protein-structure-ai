@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEAM: A Self-Evolving and Adaptive Probing Framework for Automatic MLLM Hallucination Evaluation · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-low">0</span>
+    <div>
+      <h1>SEAM: A Self-Evolving and Adaptive Probing Framework for Automatic MLLM Hallucination Evaluation</h1>
+      <div class="meta">Shiyu Zhang; Zengyi Wo; Yuming Liao; Ran He; Caifeng Shan; Yanbo Fan</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-25
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.34598v1">原文</a>
+      </div>
+      <p class="one-liner">该文研究多模态大语言模型的幻觉评估框架，不涉及蛋白质结构或相关计算建模，与本课题无关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The severe susceptibility of multimodal large language models (MLLMs) to hallucinations poses a critical threat to their reliability, making a rigorous evaluation framework indispensable. However, existing evaluation pipelines largely rely on predefined test items, suffering from high construction costs, rapid obsolescence as MLLMs evolve, and ineffectiveness in probing model-specific weaknesses. To address these limitations, we propose SEAM, a self-evolving and adaptive probing framework for automatic MLLM hallucination evaluation. Specifically, SEAM introduces a composable Hallucination Probe Construction Library comprising ten hallucination-probing skills, three elicitation wrappers, and five question formats. Building on this library, SEAM establishes a dual-loop framework. In the inner loop (adaptive probing), skill-guided visual analysis, question composition, and hierarchical quality verification are coordinated with verifier and target-response feedback to refine test items and uncover model-specific hallucinations. In the outer loop (skill evolution), a skill updater distills historical probing trajectories into localized, reusable rule updates, which undergo held-out validation and are frozen before testing. Driven by these innovative structural designs, SEAM establishes an automated and self-evolving evaluation paradigm. Experiments across four target MLLMs and ten hallucination types demonstrate that SEAM substantially outperforms representative static benchmarks, achieving an 89.2\% relative improvement in mean valid hallucination discovery rate across 12 matched comparisons.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">多模态大语言模型（MLLMs）对幻觉的严重易感性对其可靠性构成关键威胁，因此亟需一个严格的评估框架。然而，现有评估流程主要依赖预定义测试项，面临构建成本高、随MLLMs演进快速过时，以及在探测模型特定弱点方面效果不佳等问题。为解决这些局限，我们提出SEAM，一种用于自动MLLM幻觉评估的自演进与自适应探测框架。具体而言，SEAM引入了一个可组合的幻觉探针构建库，包含十种幻觉探测技能、三种引导封装器和五种问题格式。基于该库，SEAM建立了双循环框架。在内循环（自适应探测）中，技能引导的视觉分析、问题组合和分层质量验证与验证器及目标响应反馈相协调，以优化测试项并揭示模型特定幻觉。在外循环（技能演进）中，技能更新器将历史探测轨迹提炼为局部化、可复用的规则更新，这些更新经过留出验证并在测试前冻结。在这些创新结构设计的驱动下，SEAM建立了一种自动化且自演进的评估范式。在四个目标MLLMs和十种幻觉类型上的实验表明，SEAM显著优于代表性静态基准，在12项匹配比较中，平均有效幻觉发现率相对提升了89.2%。</div>
+  </section>
+  
+  
+  
+</article>
+</main>
+</body>
+</html>

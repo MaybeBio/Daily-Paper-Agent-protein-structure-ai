@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A reproducibility-audited, gate-based framework for early translational pharmacology: native-scale evidence, identifiability, and a 12-domain reporting checklist. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">5</span>
+    <div>
+      <h1>A reproducibility-audited, gate-based framework for early translational pharmacology: native-scale evidence, identifiability, and a 12-domain reporting checklist.</h1>
+      <div class="meta">Troisi, Marco</div>
+      <div class="meta muted">
+        
+        <span class="journal">Frontiers in pharmacology</span>
+        · 2026-11-26
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43095325/">原文</a>
+      </div>
+      <p class="one-liner">该文提出一个基于门控的翻译药理学计算证据审计框架，以erinacine A为例评估对接、结构预测和PBPK模拟的可重复性，虽非直接蛋白质结构建模创新，但其可迁移的审计和决策架构对蛋白质结构计算研究有方法学启发。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">BACKGROUND: Early translational pharmacology often combines docking scores, machine-learning structure predictions, and physiologically based pharmacokinetic (PBPK) simulations as if they formed a single evidentiary scale. This can create precise-looking but uncalibrated biological and clinical claims. METHODS: We applied a four-class provenance framework to the deposited erinacine A package. Vina records were re-executed where complete inputs existed; DiffDock-L and Boltz-2 outputs were audited on their native scales; PBPK project identity, executable content, and exported profiles were inspected; and conditional free-CNS calculations were recomputed over joint fu x Kp,uu,brain assumptions. A prospective G0-G8 gate-based decision architecture was then specified, separating identity control, decoy topology, docking, replicated MD, direct biophysical binding to purified molecular targets under assay conditions, optional mechanistic QM/MM analysis, unbound exposure, and pharmacodynamics. Erinacine A serves as a worked example and stress test of the framework rather than as evidence of validated molecular efficacy. RESULTS: The archived 8TKL value of -3.221 was compatible with more than one scoring/receptor footing and therefore had no unique recoverable origin. The direct 31-heavy-atom RMSD between archived and re-executed poses was 3.974 A. All three complete Vina re-executions failed the prespecified protocol-specific 5 A geometric adequacy rule. DiffDock top poses retained steric conflicts, and Vina versus Boltz-2 showed no global rank concordance (rho = 0.00, exact p = 1.00). The deposited PK-Sim files encoded a human individual, not porcine physiology, and lacked the observed calibration dataset and a populated compound-reaction block; their numerical exports were internally reproducible but were not qualified as a pig PBPK reconstruction. Conditional CNS-band attainment ranged from 0% to 80.2%, whereas lower-bound attainment ranged from 0% to 100% across versioned sensitivity anchors. CONCLUSION: The transferable result is a gate-based governance protocol for translational computational evidence, combining provenance classification, native-scale constraints, structural-identifiability controls, and prespecified resource-allocation decisions. It preserves negative findings and missing provenance. The deposited outputs support prioritization and falsification tests, not proof of affinity, target engagement, porcine or human exposure, efficacy, formulation viability or clinical dosing. Progression through the prospective decision architecture requires a distinct evidentiary pass at each gate.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">背景：早期转化药理学常将对接评分、机器学习结构预测和基于生理的药代动力学（PBPK）模拟结合使用，仿佛它们构成了单一的证据尺度。这可能产生看似精确但未经校准的生物学和临床主张。方法：我们对已提交的erinacine A数据集应用了四类来源框架。在存在完整输入的情况下重新执行了Vina记录；对DiffDock-L和Boltz-2输出在其原生尺度上进行了审计；检查了PBPK项目身份、可执行内容和导出配置文件；并在联合fu x Kp,uu,brain假设下重新计算了条件性自由中枢神经系统（CNS）计算。随后指定了一个前瞻性的G0-G8门控决策架构，区分身份控制、诱饵拓扑、对接、复制分子动力学（MD）、在测定条件下对纯化分子靶标的直接生物物理结合、可选的机理QM/MM分析、未结合暴露和药效学。Erinacine A作为该框架的工作示例和压力测试，而非验证分子效力的证据。结果：存档的8TKL值-3.221与多个评分/受体基础兼容，因此没有唯一可恢复的起源。存档与重新执行姿态之间的直接31重原子RMSD为3.974 Å。所有三次完整的Vina重新执行均未通过预设的协议特定5 Å几何充分性规则。DiffDock顶级姿态保留空间冲突，且Vina与Boltz-2之间无全局排名一致性（rho = 0.00，精确p = 1.00）。提交的PK-Sim文件编码的是人类个体，而非猪生理学，并缺乏观察到的校准数据集和填充的化合物-反应模块；其数值导出在内部可重现，但未被认定为猪PBPK重建。条件性CNS带达标率范围为0%至80.2%，而跨版本化敏感性锚点的下限达标率范围为0%至100%。结论：可转移的结果是基于门控的转化计算证据治理协议，结合来源分类、原生尺度约束、结构可识别性控制和预设资源分配决策。它保留阴性发现和缺失来源。提交的输出支持优先级排序和证伪测试，而非亲和力、靶标参与、猪或人类暴露、效力、制剂可行性或临床剂量的证明。通过前瞻性决策架构的进展需要在每个门控处进行独立的证据通过。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：A reproducibility-audited, gate-based framework for early translational pharmacology: native-scale evidence, identifiability, and a 12-domain reporting checklist</li>
+<li><strong>作者与单位</strong>：Troisi, Marco（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Frontiers in Pharmacology</li>
+<li><strong>年份</strong>：2026-11-26</li>
+<li><strong>论文类型</strong>：方法学/框架论文（以 erinacine A 为 worked example 的审计研究）</li>
+<li><strong>领域</strong>：早期转化药理学中的计算证据治理；涉及分子对接、机器学习结构预测、PBPK 模拟</li>
+<li><strong>关键词</strong>：reproducibility audit, gate-based framework, translational pharmacology, docking, PBPK, native-scale evidence, identifiability, reporting checklist</li>
+<li><strong>DOI/arXiv 号</strong>：10.3389/fphar.2026.1934514</li>
+<li><strong>代码</strong>：未提供（文中提及 deposited repository，但未给出具体链接）</li>
+<li><strong>数据</strong>：deposited erinacine A package（Vina 输入/配置/日志/poses、PK-Sim 项目文件、Boltz-2 输出等），具体仓库地址未提供</li>
+<li><strong>阅读日期</strong>：2026-12-01（按当前日期推断）</li>
+<li><strong>在课题方向中的位置</strong>：本文不提出新的蛋白质结构预测或构象采样算法，而是对现有工具（Vina、DiffDock-L、Boltz-2、PK-Sim）的输出进行<strong>跨工具 native-scale 审计</strong>，提出一个<strong>门控式（gate-based）决策架构</strong>（G0–G8），用于约束"计算证据→生物学/临床主张"的推理链条。对本课题（蛋白质结构相关计算 × AI/物理模拟）的核心价值在于：<strong>如何在不同计算工具的输出之间建立可审计的、不越界的证据层级</strong>，以及如何将 docking、ML 结构预测、MD、QM/MM 等方法的输出保留在其 native scale 上而不做非法数值融合。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过四类 provenance 分类和 G0–G8 门控决策架构，对 erinacine A 的 deposited 计算包（Vina docking、DiffDock-L、Boltz-2、PK-Sim PBPK）进行重新执行与 native-scale 审计，发现存档的 8TKL 得分（−3.221）无法唯一归因于单一 scoring/receptor footing、所有完整 Vina 重跑均未通过 5 Å 几何充分性规则、PK-Sim 文件编码的是人体而非猪生理学，从而证明该计算包支持优先级排序和证伪检验，但不支持亲和力、靶点结合、猪/人暴露或临床疗效主张。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：早期转化药理学工作流中，docking scores、ML 结构预测置信度、PBPK 模拟输出常被当作同一证据尺度上的连续推理链，导致"看起来精确但未校准"的生物学和临床主张。如何建立一个可审计的框架，使每种计算输出保留在其 native scale 上，并明确哪些主张被支持、哪些必须撤回？</li>
+<li><strong>为什么重要</strong>：自然产物药理学（如 erinacine A）尤其容易将粗提物、纯化合物、细胞表型、动物暴露、靶点预测和 docking 叙述为连续证据链。计算工具输出之间的类别错误（category errors）会导致资源错配和无效实验决策。</li>
+<li><strong>现有方法为何不足</strong>：现有工作流缺乏对 provenance 的系统分类（数值再生 ≠ 程序重跑 ≠ native-scale 审计）；缺乏对 docking 搜索盒几何充分性、受体准备、PBPK 模型身份（organism、calibration）的预指定检查；缺乏将"计算一致性"与"外部效度"分离的机制。</li>
+<li><strong>精确研究问题</strong>：Can a gate-based, provenance-classified audit framework prevent computational outputs from different tools (docking, ML co-folding, PBPK) from being illegitimately combined into uncalibrated translational claims, while preserving their prioritization and falsification value?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络主要基于本文框架构建，标注为「仅本文框架」；部分外部引用（DUD/DUD-E、SPR/BLI、CETSA、BRET）为可核验文献。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期 docking 工作流</td>
+<td>AutoDock Vina 等</td>
+<td>快速、可批量</td>
+<td>得分是经验性排序函数，非亲和力；搜索盒/受体准备影响大</td>
+<td>本文要求 docking 输出保留为排序分数，不转换为 Ki 或亲和力</td>
+</tr>
+<tr>
+<td>ML 结构预测</td>
+<td>AlphaFold2、Boltz-2 等</td>
+<td>高精度结构预测</td>
+<td>置信度指标（pLDDT、ipTM）是 learned metrics，非自由能</td>
+<td>本文要求 Boltz-2 输出保留为 learned metrics，不参与数值融合</td>
+</tr>
+<tr>
+<td>扩散模型对接</td>
+<td>DiffDock-L</td>
+<td>盲对接、无需搜索盒</td>
+<td>置信度是 ranking logits；受体准备影响大；可能产生 steric clash</td>
+<td>本文将其作为 native-scale 控制，不视为 pocket validation</td>
+</tr>
+<tr>
+<td>PBPK 模拟</td>
+<td>PK-Sim / OSP</td>
+<td>机制性暴露预测</td>
+<td>依赖模型身份（organism、calibration）、参数 identifiability</td>
+<td>本文要求 executable project ≠ qualified model；organism 编码错误即 disqualify</td>
+</tr>
+<tr>
+<td>证据治理框架</td>
+<td>本文 G0–G8</td>
+<td>将 provenance、native scale、identifiability、资源分配耦合为可审计序列</td>
+<td>前瞻性；尚未在多个化合物上验证</td>
+<td>本文核心贡献</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨工具数值融合</td>
+<td>docking score、DiffDock confidence、Boltz-2 metric 被当作同一尺度比较或平均</td>
+<td>各工具输出定义不同（经验得分 vs. ranking logit vs. learned confidence），不支持同一推理</td>
+<td>Methods "Provenance classification"；Results 图 9 显示 Vina 与 Boltz-2 无全局序一致（ρ=0.00）</td>
+</tr>
+<tr>
+<td>存档得分无法唯一归因</td>
+<td>8TKL 存档值 −3.221 与多个 scoring/receptor footing 兼容</td>
+<td>同一数值可由不同 footing 产生，provenance 不唯一</td>
+<td>Results 图 3；Table 3：−3.221 接近 Vinardo pose 2（−3.214）和 DNA-free Vina pose 8（−3.240）</td>
+</tr>
+<tr>
+<td>搜索盒几何不充分</td>
+<td>所有完整 Vina 重跑均未通过 5 Å 墙距规则</td>
+<td>搜索盒定义未覆盖配体全部重原子</td>
+<td>Results 图 4；Table 4：最小 clearance 为 −0.125 Å（2DYL）、3.384 Å（8TKL）</td>
+</tr>
+<tr>
+<td>结构预测的受体准备效应</td>
+<td>DiffDock 输出在 cleaned vs as-submitted 受体状态下 clash 情况不同</td>
+<td>删除的基团可能释放空间，使 pose 落入被删基团占据的区域</td>
+<td>Results "DiffDock 输出包含 steric clash"；Table 5</td>
+</tr>
+<tr>
+<td>PBPK 模型身份错误</td>
+<td>PK-Sim 文件编码 Human 而非猪</td>
+<td>deposited 文件未按声明物种配置</td>
+<td>Results 图 8；Table 7：XML 序列化显示 adult 73-kg human</td>
+</tr>
+<tr>
+<td>校准数据缺失</td>
+<td>无 observed concentration–time data、无 parameter estimation history</td>
+<td>未 deposited</td>
+<td>Results 2：无法验证 single-pig calibration</td>
+</tr>
+<tr>
+<td>参数 identifiability 不足</td>
+<td>联合条件筛查在固定不同 anchor 时结果从 0% 到 100% 变化</td>
+<td>fu 和 Kp,uu,brain 未在包内测量，仅作敏感性筛查</td>
+<td>Results 图 6；Table 6：lower-bound attainment 0–100%，within-band 0–80.2%</td>
+</tr>
+<tr>
+<td>计算一致性 ≠ 外部效度</td>
+<td>数值可再生但模型无效</td>
+<td>再生只证明内部一致性，不证明生物学有效性</td>
+<td>Discussion：区分 internal reproducibility 与 external validity</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：对 deposited erinacine A 计算包执行四类 provenance 分类（数值再生、程序重跑、native-scale 审计、前瞻性实验协议），并对 Vina docking、DiffDock-L、Boltz-2、PK-Sim PBPK 输出分别在其 native scale 上审计；提出 G0–G8 门控决策架构，每个门要求独立的预指定证据类型。</li>
+<li><strong>核心洞察</strong>：计算工具输出之间的"看起来相似"不等于"支持同一推理"。每个工具的输出有其 native scale（Vina score 是经验排序、DiffDock confidence 是 ranking logit、Boltz-2 是 learned metric、PBPK 是条件于模型身份的模拟），跨尺度数值融合是类别错误。<strong>可再生性（reproducibility）不等于有效性（validity）</strong>——一个 executable project file 可以数值再生，但若 organism 编码错误、calibration 数据缺失，就不是 qualified model。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：在蛋白质结构相关计算研究中，任何"多工具联合"工作流都应先定义每个工具输出的 native scale 和推理边界，再设计门控顺序。特别是：docking 排序不能直接升级为亲和力；ML 结构预测的置信度不能直接升级为自由能；MD 稳定性不能直接升级为结合；PBPK 输出不能脱离模型身份和 calibration 证据。<strong>门控架构的本质是将"计算证据的升级"从隐式默认改为显式门槛</strong>。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：deposited erinacine A 计算包（Vina 1.2.7 输入/配置/日志/poses，覆盖 8TKL、3ELJ、2DYL；8TKL 存档 ensemble；DiffDock-L 输出；Boltz-2 输出；5 个 PK-Sim 12.3 项目文件及导出）</li>
+<li><strong>输出</strong>：provenance 分类结果、native-scale 审计报告、G0–G8 门控决策建议、12-domain reporting checklist</li>
+<li><strong>模块</strong>：
+  1. <strong>Provenance 分类</strong>：四类（exact/numerical regeneration、procedural re-execution、native-scale/geometry audit、prospective experimental protocol）
+  2. <strong>Docking 搜索盒审计</strong>：预指定 5.0 Å 墙距规则；重跑 Vina 1.2.7；多 footing rescoring（full-assembly、DNA-free、single-chain）
+  3. <strong>Pose 比较</strong>：31 个对应重原子直接受体框架 RMSD；Kabsch 拟合 RMSD 仅作形状诊断
+  4. <strong>DiffDock-L 审计</strong>：as-submitted vs cleaned 受体状态；clash 计数
+  5. <strong>Boltz-2 审计</strong>：learned metrics（binding confidence、complex pLDDT、ligand ipTM）保留为 native scale；不转换为自由能
+  6. <strong>PBPK 项目资格审计</strong>：XML 序列化检查 organism、compound-reaction block、calibration 数据存在性；数值导出内部一致性检查
+  7. <strong>条件 free-CNS 敏感性筛查</strong>：Cfree,CNS = 60.19 × fu × Kp,uu,brain，在 fu 和 Kp,uu,brain 的版本化 anchor 上扫描
+  8. <strong>G0–G8 门控架构</strong>：每个门定义输入证据类型、通过标准和资源分配决策</li>
+<li><strong>工具</strong>：Vina 1.2.7、Vinardo、DiffDock-L、Boltz-2、PK-Sim 12.3（OSP）、RDKit（decoy 生成）、GROMACS（前瞻性 MD 协议）</li>
+<li><strong>文字流程</strong>：deposited 包 → provenance 分类 → 各工具 native-scale 重跑/审计 → 交叉工具一致性检查（不数值融合）→ 条件敏感性筛查 → G0–G8 门控映射 → 输出哪些主张可保留、哪些必须撤回 → 12-domain checklist 报告</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Provenance 四类分类</strong></td>
+<td>区分数值再生、程序重跑、native-scale 审计、前瞻性协议</td>
+<td>防止"数值匹配"被误认为"程序可重跑"或"模型有效"</td>
+<td>输入：deposited 记录；输出：每项输出的 provenance 类别</td>
+<td>Methods "Provenance classification"；Table 1</td>
+<td>移除后无法区分"可再生"与"有效"，类别错误风险回归</td>
+</tr>
+<tr>
+<td><strong>5 Å 搜索盒几何规则</strong></td>
+<td>预指定配体重原子到搜索盒壁的最小距离</td>
+<td>搜索盒定义直接影响 docking 结果有效性</td>
+<td>输入：Vina 配置；输出：pass/fail 判定</td>
+<td>Results 图 4；Table 4：最小 clearance −0.125 至 4.814 Å</td>
+<td>移除后 docking 结果可能在几何无效的搜索盒中产生</td>
+</tr>
+<tr>
+<td><strong>多 footing rescoring</strong></td>
+<td>对 8TKL 存档 pose 用 full-assembly、DNA-free、single-chain 受体 rescore</td>
+<td>检验存档得分是否唯一归因于特定 footing</td>
+<td>输入：存档 pose + 3 种受体 footing；输出：得分分布</td>
+<td>Results 图 3；Table 3：−3.221 与多个 footing 兼容</td>
+<td>移除后无法识别 provenance 非唯一性</td>
+</tr>
+<tr>
+<td><strong>受体框架 RMSD</strong></td>
+<td>31 重原子直接受体框架 RMSD（3.974 Å）</td>
+<td>区分真实 pose 偏差与配体形状相似</td>
+<td>输入：存档 vs 重跑 pose；输出：RMSD 值</td>
+<td>Results "直接受体框架 RMSD 3.974 Å"</td>
+<td>移除后可能误用 Kabsch 拟合值（1.578 Å）作为 pose 质量指标</td>
+</tr>
+<tr>
+<td><strong>DiffDock-L clash 审计</strong></td>
+<td>计数配体-受体 clash</td>
+<td>识别受体清理导致的假阳性 pose</td>
+<td>输入：DiffDock top poses + 两种受体状态；输出：clash 计数</td>
+<td>Results "所有 audited DiffDock top poses 含 clash"；Table 5</td>
+<td>移除后 DiffDock 输出可能被误读为 pocket validation</td>
+</tr>
+<tr>
+<td><strong>Boltz-2 native-scale 保留</strong></td>
+<td>binding confidence、pLDDT、ipTM 保留为 learned metrics</td>
+<td>防止 learned confidence 被误作自由能</td>
+<td>输入：Boltz-2 输出；输出：native-scale 报告</td>
+<td>Methods "Boltz-2 metrics retained as learned metrics"</td>
+<td>移除后 learned metrics 可能被非法数值融合</td>
+</tr>
+<tr>
+<td><strong>PBPK 项目资格审计</strong></td>
+<td>XML 检查 organism、reaction block、calibration 数据</td>
+<td>executable project ≠ qualified model</td>
+<td>输入：PK-Sim 项目文件；输出：资格判定</td>
+<td>Results 2：编码为 human 非猪；无 calibration 数据</td>
+<td>移除后可能将 human 模型误作猪模型使用</td>
+</tr>
+<tr>
+<td><strong>条件 free-CNS 敏感性筛查</strong></td>
+<td>Cfree,CNS = 60.19 × fu × Kp,uu,brain 在版本化 anchor 上扫描</td>
+<td>识别 identifiability 边界</td>
+<td>输入：fu、Kp,uu,brain 的 anchor 值；输出：attainment 范围 0–100%</td>
+<td>Results 图 6；Table 6</td>
+<td>移除后无法识别参数 identifiability 不足</td>
+</tr>
+<tr>
+<td><strong>G0–G8 门控架构</strong></td>
+<td>将证据升级转为显式门槛</td>
+<td>防止计算一致性被误作外部效度</td>
+<td>输入：各门证据；输出：pass/stop/redesign 决策</td>
+<td>Methods "Prospective decision architecture"；图 2；Table 2</td>
+<td>移除后无资源分配规则，计算证据可被隐式升级</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<ul>
+<li><strong>Cfree,CNS = 60.19 × fu × Kp,uu,brain</strong></li>
+<li>Cfree,CNS：条件性游离脑内峰浓度（conditional free CNS peak concentration），单位 μmol/L</li>
+<li>60.19：存档导出的未限定总峰浓度（unqualified archived export），单位 μmol/L</li>
+<li>fu：血浆游离分数（fraction unbound in plasma），未在包内测量</li>
+<li>Kp,uu,brain：脑-血浆未结合浓度比（unbound brain-to-plasma partition coefficient），未在包内测量</li>
+<li>用途：仅作为算术敏感性筛查（arithmetic sensitivity screen），不构成治疗或毒理窗口</li>
+<li><strong>REA = #Sd &gt; SEA / N</strong></li>
+<li>REA：经验排序超越分数（empirical outranking fraction）</li>
+<li>Sd：decoy 得分；SEA：erinacine A 得分；N：decoy 数量</li>
+<li>用途：描述性统计，非物理结合量</li>
+<li><strong>zEA = (SEA − μd) / σd</strong></li>
+<li>zEA：描述性标准分数（descriptive standard score）</li>
+<li>μd、σd：decoy 得分均值和标准差</li>
+<li>用途：描述性排序指标，非显著性检验</li>
+<li><strong>KD = koff / kon</strong>（G4 门中提及）</li>
+<li>仅适用于合格 1:1 结合模型；无通用 1 μM 阈值</li>
+<li><strong>rH = rQM + λ(rMM − rQM)</strong>（G5* 门中提及）</li>
+<li>rH：QM/MM 连接原子位置（H-link 饱和）</li>
+<li>λ：缩放因子；rQM、rMM：QM 和 MM 区域坐标</li>
+<li>用途：共价边界处理；非自由能计算</li>
+<li><strong>ΔEQM = Ecomplex − Ereceptor − Eligand</strong>（G5* 门中提及）</li>
+<li>电子能量差，非 ΔGbind；需额外热力学循环、溶剂化、熵、标准态校正</li>
+</ul>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：单个化合物（erinacine A）的 deposited 计算包；5 个对接靶标（iNOS 3E7G、NF-κB p50/DNA 8TKL、NF-κB p50/p65/DNA 1LE9、JNK1 3ELJ、MKK7 2DYL）；其中仅 3 个靶标（8TKL、3ELJ、2DYL）有完整 Vina 重跑记录</li>
+<li><strong>规模</strong>：Vina 重跑 3 个靶标；DiffDock-L 覆盖 3 个靶标（8TKL、3E7G、1CX2）；Boltz-2 覆盖 5 个靶标 × 5 samples；PK-Sim 5 个项目文件</li>
+<li><strong>指标</strong>：5 Å 墙距 clearance；受体框架 RMSD（31 重原子）；Kabsch 拟合 RMSD；clash 计数；Spearman ρ；attainment 百分比（0–100%）</li>
+<li><strong>基线</strong>：存档值（8TKL −3.221；历史 PK 参数 0.0058/1240/6.12）</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供（软件版本：Vina 1.2.7、PK-Sim 12.3、RDKit、GROMACS 前瞻性）</li>
+<li><strong>oracle 输入</strong>：无实验 oracle；所有结论基于 deposited 包内部一致性和预指定规则</li>
+<li><strong>评测协议</strong>：预指定 5 Å 规则；provenance 分类；native-scale 保留；版本化敏感性 anchor（S1–S5）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8TKL 存档值 rescoring</td>
+<td>存档 −3.221 可唯一归因</td>
+<td>3 种 footing（full-assembly、DNA-free、single-chain）</td>
+<td>−3.221 接近 Vinardo pose 2（−3.214）和 DNA-free Vina pose 8（−3.240）</td>
+<td>存档值 provenance 不唯一</td>
+<td>不能确定原始 footing</td>
+<td>Results 图 3；Table 3</td>
+</tr>
+<tr>
+<td>Vina 重跑 5 Å 规则</td>
+<td>搜索盒几何充分</td>
+<td>3 个完整重跑靶标</td>
+<td>全部失败（最小 clearance −0.125 至 4.814 Å）</td>
+<td>搜索盒定义不充分</td>
+<td>不能将 docking 结果视为几何有效</td>
+<td>Results 图 4；Table 4</td>
+</tr>
+<tr>
+<td>Pose 直接 RMSD</td>
+<td>存档 pose 可复现</td>
+<td>31 重原子受体框架</td>
+<td>3.974 Å（中位位移 2.993 Å，最大 9.202 Å）</td>
+<td>不支持亚 Å 级 pose 复现</td>
+<td>不能声称高精度 pose 一致性</td>
+<td>Results "直接受体框架 RMSD"</td>
+</tr>
+<tr>
+<td>DiffK 输出 clash 审计</td>
+<td>DiffDock 输出可作 pocket validation</td>
+<td>as-submitted vs cleaned 受体</td>
+<td>所有 top poses 含 clash</td>
+<td>输出为阴性对照，非验证</td>
+<td>不能用于 pocket 或结合位点验证</td>
+<td>Results "DiffDock 输出"；Table 5</td>
+</tr>
+<tr>
+<td>Vina vs Boltz-2 排序</td>
+<td>跨工具序一致</td>
+<td>5 靶标</td>
+<td>ρ = 0.00，精确 p = 1.00</td>
+<td>无全局序一致</td>
+<td>不能跨工具合并排序</td>
+<td>Results 图 9；Table 8</td>
+</tr>
+<tr>
+<td>排除 1LE9 后 Vina vs Boltz-2</td>
+<td>排除异常值后序一致</td>
+<td>n = 4</td>
+<td>ρ = 1.00，p = 0.0833</td>
+<td>仅描述性，非显著</td>
+<td>不能作为跨工具一致性证据</td>
+<td>Results 图 9；Table 8</td>
+</tr>
+<tr>
+<td>PK-Sim 文件 organism 检查</td>
+<td>文件支持猪 PBPK</td>
+<td>XML 序列化</td>
+<td>编码 Human（adult 73-kg）</td>
+<td>文件不支持猪模型声明</td>
+<td>不能用于猪暴露预测</td>
+<td>Results 2</td>
+</tr>
+<tr>
+<td>PK-Sim compound-reaction block</td>
+<td>文件包含代谢/消除机制</td>
+<td>XML 检查</td>
+<td>无反应定义</td>
+<td>模型机制不完整</td>
+<td>不能用于消除/代谢预测</td>
+<td>Results 2</td>
+</tr>
+<tr>
+<td>条件 free-CNS 筛查</td>
+<td>脑暴露可达性</td>
+<td>版本化 anchor（S1–S5）</td>
+<td>lower-bound 0–100%，within-band 0–80.2%</td>
+<td>结果对 anchor 高度敏感</td>
+<td>不能作为固定脑暴露估计</td>
+<td>Results 图 6；Table 6</td>
+</tr>
+<tr>
+<td>数值再生 vs 模型资格</td>
+<td>可再生 = 有效</td>
+<td>内部一致性检查</td>
+<td>数值可再生</td>
+<td>仅支持内部一致性</td>
+<td>不支持外部效度</td>
+<td>Discussion</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文是对<strong>单个化合物（erinacine A）的 deposited 计算包</strong>的审计，不是对 erinacine A 本身药理学活性的研究，也不是对 Vina/DiffDock/Boltz-2/PK-Sim 算法性能的基准测试。</li>
+<li><strong>oracle/真值输入</strong>：无实验 oracle。所有结论基于 deposited 包内部一致性、预指定规则（5 Å）和 provenance 分类。因此，本文不能证明 erinacine A 是否结合任何靶标，只能证明 deposited 计算包<strong>不支持</strong>哪些主张。</li>
+<li><strong>端到端状态</strong>：G0–G8 是<strong>前瞻性协议</strong>，未在本文中执行。本文只完成了审计部分（相当于 G0–G2 的部分内容），G3（MD）、G4（SPR/BLI）、G5*（QM/MM）、G6–G8（暴露/PD）均未产生新数据。</li>
+<li><strong>算力成本</strong>：未提供。重跑 Vina 的算力成本未报告。</li>
+<li><strong>历史数据依赖</strong>：PK-Sim 文件依赖未 deposited 的 calibration 数据；Boltz-2 依赖未固定的软件版本（仅 "pip install boltz"）。</li>
+<li><strong>模型依赖</strong>：所有 docking 结果依赖 Vina 1.2.7 和 Vinardo 的特定版本；DiffDock-L 和 Boltz-2 的置信度指标是 learned metrics，不构成物理量。</li>
+<li><strong>最难情形</strong>：8TKL 存档值 −3.221 的 provenance 非唯一性；PK-Sim 文件 organism 编码错误；所有 Vina 重跑未通过 5 Å 规则。</li>
+<li><strong>群体/领域边界</strong>：结论仅适用于 erinacine A 的 deposited 包；框架本身（G0–G8）是普适的，但未在多个化合物上验证。</li>
+<li><strong>不确定性</strong>：fu 和 Kp,uu,brain 未测量，Cfree,CNS 仅为算术敏感性筛查；S1–S5 是版本化 anchor，不是测量分布。</li>
+<li><strong>有边界的复述</strong>：本文证明，erinacine A 的 deposited 计算包支持"该化合物值得进一步实验优先级排序"和"某些主张应被撤回"的结论，但不支持亲和力、靶点结合、猪/人暴露、制剂可行性或临床疗效的任何主张。G0–G8 框架提供了一种可审计的方式，将计算证据的升级从隐式默认改为显式门槛。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单化合物 worked example</td>
+<td>仅 erinacine A 一个案例</td>
+<td>未明确说明（框架需多化合物验证）</td>
+<td>Limitations</td>
+</tr>
+<tr>
+<td>无新湿实验数据</td>
+<td>未执行 G3–G8 任何实验</td>
+<td>G0–G8 为前瞻性协议，需后续执行</td>
+<td>Limitations</td>
+</tr>
+<tr>
+<td>完整 Vina 重跑记录仅 3/5 靶标</td>
+<td>3E7G、1LE9 无完整记录</td>
+<td>未明确说明</td>
+<td>Results 1</td>
+</tr>
+<tr>
+<td>Boltz-2 执行元数据不完整</td>
+<td>无固定版本、无 commit、无随机种子</td>
+<td>未明确说明</td>
+<td>Methods "Boltz-2 记录不完整"</td>
+</tr>
+<tr>
+<td>PK-Sim 文件 organism 编码错误</td>
+<td>编码 Human 而非猪</td>
+<td>未明确说明</td>
+<td>Results 2</td>
+</tr>
+<tr>
+<td>校准数据未 deposited</td>
+<td>无 observed concentration–time data、无参数估计历史</td>
+<td>未明确说明</td>
+<td>Results 2</td>
+</tr>
+<tr>
+<td>fu 和 Kp,uu,brain 未测量</td>
+<td>Cfree,CNS 仅为算术筛查</td>
+<td>需 G7 同时采样约束</td>
+<td>Results 2；G7 门</td>
+</tr>
+<tr>
+<td>100-decoy 集规模不足</td>
+<td>top 1% 仅 1 个分子，无法支持稳定 enrichment/ROC</td>
+<td>需更大 panel 和真实活性物</td>
+<td>Methods G1</td>
+</tr>
+<tr>
+<td>框架前瞻性，未执行</td>
+<td>G0–G8 未在本文中运行</td>
+<td>需后续实施</td>
+<td>Limitations</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 Å 墙距规则是作者预指定的，非社区标准</td>
+<td>不同 docking 协议对搜索盒的定义不同；5 Å 可能过严或过松</td>
+<td>该规则是 G2 门的关键通过标准，若标准本身有争议，则"全部失败"的结论强度受影响</td>
+<td>在多个 docking 协议和多个化合物上测试 5 Å 规则的判别力；与社区常用搜索盒定义比较</td>
+<td>Methods "prespecified 5.0 Å rule"</td>
+</tr>
+<tr>
+<td>8TKL 存档值 −3.221 的 rescoring 只覆盖 3 种 footing</td>
+<td>可能还有其他 footing 能产生 −3.221，或原始 footing 不在测试范围内</td>
+<td>"provenance 非唯一"结论依赖于 footing 覆盖的完备性</td>
+<td>扩展 footing 空间（不同 protonation、不同柔性、不同打分函数）</td>
+<td>Results 图 3；Table 3</td>
+</tr>
+<tr>
+<td>Vina 与 Boltz-2 的 Spearman ρ = 0.00 基于 n = 5</td>
+<td>n = 5 时 ρ = 0.00 的置信区间极宽；排除 1LE9 后 ρ = 1.00 但 p = 0.0833</td>
+<td>"无全局序一致"结论在 n = 5 下统计功效极低</td>
+<td>在更大靶标集上重复跨工具序一致性检验</td>
+<td>Results 图 9；Table 8</td>
+</tr>
+<tr>
+<td>DiffDock 输出 clash 计数未报告 clash 严重程度</td>
+<td>轻微 clash 与严重 clash 的决策含义不同</td>
+<td>"所有 top poses 含 clash"可能高估或低估问题</td>
+<td>按 clash 距离/能量阈值分层报告</td>
+<td>Results "DiffDock 输出"；Table 5</td>
+</tr>
+<tr>
+<td>PK-Sim organism 编码错误被作为 disqualify 条件</td>
+<td>可能只是模板配置错误，而非模型实质错误</td>
+<td>若仅配置错误，则 disqualify 可能过严</td>
+<td>检查是否可用正确 organism 配置重建模型并重新校准</td>
+<td>Results 2</td>
+</tr>
+<tr>
+<td>Cfree,CNS 公式中 60.19 是"unqualified"导出值</td>
+<td>该值本身可能来自未经验证的模型</td>
+<td>整个敏感性筛查建立在一个未限定来源的数值上</td>
+<td>追溯 60.19 的生成条件并验证其模型身份</td>
+<td>Results 2</td>
+</tr>
+<tr>
+<td>G0–G8 门控架构是前瞻性的，未在本文中执行</td>
+<td>框架的可行性和判别力未经验证</td>
+<td>框架是本文的主要贡献，但缺乏端到端验证</td>
+<td>在多个化合物上完整执行 G0–G8，报告通过率和资源消耗</td>
+<td>Methods "Prospective decision architecture"</td>
+</tr>
+<tr>
+<td>作者未提供 deposited 仓库的具体访问路径</td>
+<td>无法独立验证 deposited 包内容</td>
+<td>可复现性是本文核心主张，但审计材料不可访问</td>
+<td>提供仓库 URL 和版本快照</td>
+<td>Data availability statement</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<blockquote>
+<p>标题：Agent 提炼的知识候选</p>
+</blockquote>
+<ol>
+<li><strong>Native-scale 保留原则</strong>：不同计算工具的输出（docking score、DiffDock logit、Boltz-2 confidence、PBPK 模拟值）各有其 native scale 和推理边界。<strong>可迁移到本课题</strong>：在蛋白质结构预测/构象生成/分子对接的联合工作流中，应明确每个工具输出的"合法推理范围"——例如，AlphaFold2 的 pLDDT 是结构置信度，不是结合自由能；DiffDock 的 confidence 是 ranking logit，不是亲和力。任何跨工具数值融合（如加权平均）都需先证明两个输出在同一测量尺度上。</li>
+<li><strong>Provenance 四类分类</strong>：数值再生（numerical regeneration）≠ 程序重跑（procedural re-execution）≠ native-scale 审计 ≠ 前瞻性实验协议。<strong>可迁移到本课题</strong>：在报告 docking/MD/ML 结构预测结果时，应明确每项输出属于哪类 provenance，避免将"数值匹配"误报为"程序可复现"或"模型有效"。</li>
+<li><strong>搜索盒几何充分性预检</strong>：在 docking 前预指定配体重原子到搜索盒壁的最小距离规则，并将失败结果保留为诊断信息而非调参对象。<strong>可迁移到本课题</strong>：在分子对接或构象采样中，搜索空间边界定义应作为预注册的通过/失败标准，而非事后调整。</li>
+<li><strong>Pose 比较的度量选择</strong>：直接受体框架 RMSD 与 Kabsch 拟合 RMSD 回答不同问题——前者是绝对位置偏差，后者是形状相似性。<strong>可迁移到本课题</strong>：在评估构象生成或 docking pose 质量时，应同时报告两种度量，并明确哪个度量支持哪个 claim。</li>
+<li><strong>Identifiability 筛查</strong>：当关键参数（如 fu、Kp,uu,brain）未在包内测量时，联合条件筛查的结果应报告为敏感性范围而非点估计。<strong>可迁移到本课题</strong>：在 MD 模拟或结构预测中，当力场参数或系统准备条件未经验证时，应报告参数敏感性范围而非单一值。</li>
+<li><strong>门控决策架构</strong>：将"计算证据升级"从隐式默认改为显式门槛——每个门要求独立的、预指定的证据类型，且失败结果被保留为 stopping rule 而非调参对象。<strong>可迁移到本课题</strong>：在蛋白质结构相关计算研究中，可设计类似的 gate 序列：docking 排序 → 复制 MD → 直接结合实验 → 可选 QM/MM，每个门有独立的通过标准和资源分配规则。</li>
+<li><strong>负面结果作为输出</strong>：本文明确将"哪些 claim 必须撤回"作为主要输出之一。<strong>可迁移到本课题</strong>：在结构预测或对接研究中，报告失败条件（如搜索盒不充分、clash 未解决、跨工具不一致）与报告成功结果同等重要。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>DUD/DUD-E 匹配属性逻辑</strong>：本文 G1 门的 decoy 设计（MW、logP、HBD、HBA、TPSA、可旋转键匹配）直接继承自 Huang et al. (2006) 和 Mysinger et al. (2012) 的 matched property decoy 方法。<strong>可迁移</strong>：在结构预测或对接的负对照设计中，decoy 的匹配属性应显式记录并审计。</li>
+<li><strong>Corso et al. (2023) DiffDock</strong>：本文对 DiffDock-L 的 native-scale 处理（confidence 为 ranking logit，不转换为自由能）与 DiffDock 原始论文的定位一致。<strong>可迁移</strong>：在使用扩散模型对接时，confidence 分数应保留为排序信号，不参与跨工具数值融合。</li>
+<li><strong>Passaro et al. (2025) Boltz-2</strong>：本文对 Boltz-2 的 learned metrics（binding confidence、complex pLDDT、ligand ipTM）处理方式与 Boltz-2 论文一致——这些是结构置信度，不是热力学量。<strong>可迁移</strong>：在 ML 共折叠输出中，pLDDT/ipTM 应保留为结构置信度，不转换为结合亲和力。</li>
+<li><strong>Eberhardt et al. (2021) AutoDock Vina 1.2</strong>：本文对 Vina score 的处理（经验打分函数，不转换为 Ki）与 Vina 原始论文一致。<strong>可迁移</strong>：Vina score 的排序用途和绝对数值用途应严格区分。</li>
+<li><strong>Open Systems Pharmacology Suite (2026)</strong>：PK-Sim 的模型身份（organism、calibration）决定其输出合法性。<strong>可迁移</strong>：在 PBPK 或任何机制模型中，模型身份验证应先于数值使用。</li>
+<li><strong>Loryan et al. (2022)</strong>：本文的 free CNS 计算（Cfree,CNS = 60.19 × fu × Kp,uu,brain）基于该文献的游离药物假设框架。<strong>可迁移</strong>：在靶点暴露评估中，游离浓度计算需明确每个参数的测量状态。</li>
+<li><strong>Martinez Molina et al. (2013) CETSA 和 Robers et al. (2015) BRET</strong>：本文 G4 门将 CETSA/BRET 列为细胞/组织靶点参与的合格方法。<strong>可迁移</strong>：在结构预测驱动的靶点验证中，细胞层面的靶点参与需要正交实验方法。</li>
+<li><strong>Senn and Thiel (2009) QM/MM</strong>：本文 G5* 门对 QM/MM 的边界处理（H-link 饱和、电荷守恒、力投影）遵循该综述的标准协议。<strong>可迁移</strong>：在酶促反应或共价机制的 QM/MM 研究中，边界方案和电荷守恒应作为通过/失败标准。</li>
+<li><strong>Suh et al. (2024)</strong>：本文 G5* 门对量子计算（VQE/UCCSD）的定位（可选、不替代经典方法）与近期量子化学基准研究一致。<strong>可迁移</strong>：在量子计算辅助的结构研究中，量子硬件结果应视为探索性输出，不进入决策门槛。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<blockquote>
+<p>标题：Agent 生成的研究候选</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>名称</strong>：跨工具 native-scale 对齐协议（Cross-Tool Native-Scale Alignment Protocol, CTNSAP）
+   - <strong>来源局限/观察</strong>：本文证明 Vina、DiffDock-L、Boltz-2 输出不可数值融合，但未提供系统化的对齐方法。
+   - <strong>核心假设</strong>：通过定义每个工具的"合法推理范围"和"升级条件"，可以在不融合数值的情况下组合多工具证据。
+   - <strong>初步方法</strong>：为每个工具输出定义 native scale、推理边界、升级条件（如 docking 排序 → MD 复制 → SPR/BLI）；设计一个形式化的 claim 追踪系统，记录每个 claim 依赖的工具输出和 provenance 类别。
+   - <strong>验证方式</strong>：在多个化合物-靶点对上测试 CTNSAP，比较其决策质量与"隐式融合"工作流。
+   - <strong>可能的失败模式</strong>：工具输出之间的边界定义本身可能因靶点类型而异，导致协议过于僵化或过于宽松。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：搜索盒几何充分性的预注册基准（Pre-registered Search-Box Adequacy Benchmark, PSAB）
+   - <strong>来源局限/观察</strong>：本文的 5 Å 墙距规则是预指定的，但未在多个 docking 协议上验证其判别力。
+   - <strong>核心假设</strong>：搜索盒几何充分性规则可以标准化为 docking 质量报告的一部分。
+   - <strong>初步方法</strong>：在多个 docking 协议（Vina、GNINA、DiffDock 等）和多个靶点上系统测试不同墙距阈值，建立判别力曲线。
+   - <strong>验证方式</strong>：与实验结合数据（如 PDBbind）对比，检验 PSAB 规则是否能筛选出更可能成功的 docking 结果。
+   - <strong>可能的失败模式</strong>：不同靶点结合位点的几何差异可能使统一阈值失效。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：结构预测置信度到实验决策的门控映射（Confidence-to-Experiment Gating, CTEG）
+   - <strong>来源局限/观察</strong>：本文的 G0–G8 架构将 Boltz-2 的 learned metrics 保留为 native scale，但未定义这些指标如何具体指导实验选择。
+   - <strong>核心假设</strong>：Boltz-2 的 binding confidence、complex pLDDT、ligand ipTM 可以映射到具体的实验优先级规则。
+   - <strong>初步方法</strong>：收集多个化合物-靶点对的 Boltz-2 输出和后续实验数据，训练一个映射函数，将 learned metrics 转换为实验优先级分数。
+   - <strong>验证方式</strong>：在 held-out 化合物-靶点对上测试 CTEG 的优先级排序是否优于单一指标。
+   - <strong>可能的失败模式</strong>：learned metrics 与实验成功率之间的关系可能因靶点家族而异。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：PBPK 模型身份验证的自动化审计工具（Automated PBPK Model Identity Audit, APMIA）
+   - <strong>来源局限/观察</strong>：本文发现 PK-Sim 文件编码 Human 而非猪，但未提供自动化检测工具。
+   - <strong>核心假设</strong>：PBPK 项目文件的 organism、calibration、compound-reaction block 状态可以自动审计。
+   - <strong>初步方法</strong>：开发一个 XML 解析器，自动检查 PBPK 项目文件的 organism 身份、反应块填充状态、calibration 数据存在性，并生成资格报告。
+   - <strong>验证方式</strong>：在多个 PBPK 项目文件上测试 APMIA 的检测准确率。
+   - <strong>可能的失败模式</strong>：不同 PBPK 工具的 XML 格式差异可能限制工具的通用性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：多工具排序不一致性的统计检验框架（Statistical Framework for Cross-Tool Ranking Discordance, SFCD）
+   - <strong>来源局限/观察</strong>：本文报告 Vina 与 Boltz-2 无全局序一致（ρ = 0.00），但 n = 5 的统计功效极低。
+   - <strong>核心假设</strong>：在足够大的靶标集上，跨工具排序不一致性可以用精确的统计检验量化。
+   - <strong>初步方法</strong>：在 50+ 化合物-靶点对上运行 Vina、DiffDock-L、Boltz-2，计算成对 Spearman ρ 及其置信区间，并检验不一致性是否与靶点类型或配体性质相关。
+   - <strong>验证方式</strong>：与实验结合数据对比，检验不一致性是否预测实验失败。
+   - <strong>可能的失败模式</strong>：计算成本可能限制靶标集规模。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：12-domain 报告清单的跨领域适配（Cross-Domain Adaptation of the 12-Domain Checklist）
+   - <strong>来源局限/观察</strong>：本文的 12-domain checklist 是主要可迁移贡献，但仅在 erinacine A 上演示。
+   - <strong>核心假设</strong>：该清单可适配到蛋白质结构预测、构象采样、MD 模拟等其他计算结构生物学领域。
+   - <strong>初步方法</strong>：将 12 个 domain 映射到结构预测/构象采样/MD 的具体输出类型，设计领域特定的检查项。
+   - <strong>验证方式</strong>：在多个计算结构生物学工作流上测试适配后清单的可用性和判别力。
+   - <strong>可能的失败模式</strong>：不同领域的输出类型差异可能使清单过于抽象或过于具体。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, main text, references cited within text)</li>
+<li><strong>Assessment boundary</strong> Scientific soundness, methodological rigor, reproducibility claims, and evidentiary support as presented in the provided text. No external data, code, or supplementary materials were accessed.</li>
+<li><strong>Shared manuscript claim summary</strong> The manuscript presents a reproducibility audit of a previously deposited computational package for erinacine A, covering docking (Vina), deep-learning structure prediction (DiffDock-L, Boltz-2), and PBPK simulation (PK-Sim). It reports that archived values are not uniquely reproducible, that docking re-executions fail a prespecified geometric criterion, that PBPK files encode a human rather than porcine physiology, and that cross-tool rankings do not concord. The authors propose a prospective G0–G8 gate-based decision architecture and a 12-domain reporting checklist as the principal transferable outputs.</li>
+<li><strong>Visible evidence base</strong> Text descriptions of results, figure and table references (Figures 1–9, Tables 1–10), methodological descriptions, and cited literature. No raw data, code, or supplementary files were available for independent verification.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary material, deposited code and data, complete Vina input files, Boltz-2 YAML and environment records, PK-Sim project files, and the 12-domain checklist itself are not accessible. Without these, quantitative claims (e.g., RMSD values, sensitivity ranges, AUC ratios) cannot be independently verified.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript is a methodologically focused audit that correctly identifies serious evidentiary flaws in a previously deposited computational package. The distinction between internal reproducibility and external validity is well articulated, and the proposed gate-based architecture is a sensible governance framework. However, the manuscript's contribution is primarily procedural rather than scientific: it does not generate new biological or pharmacological knowledge, and the worked example is explicitly not a validation. The central claims about non-identifiability and failed re-execution rest on materials that are not fully visible, and the prospective framework is not tested. The writing is clear but the manuscript would benefit from a more explicit statement of what a reader should do differently after reading it.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational pharmacologists, reproducibility researchers, and journal editors or reviewers seeking standards for translational computational work. The 12-domain checklist and G0–G8 gates could be adopted as reporting or review tools. Researchers working on natural-product pharmacology may also find the cautionary example useful, though the manuscript does not advance their specific science.</li>
+<li><strong>Major strengths</strong> 1. Clear separation of evidence types (provenance classes) and native-scale constraints. 2. Honest reporting of negative results, including failed re-executions and non-concordant rankings. 3. The gate-based architecture is prescriptive and actionable, with explicit stop criteria. 4. The manuscript avoids overclaiming: it repeatedly states what the audit does not prove. 5. The provenance-correction example (Weibull values) is a good illustration of versioned record-keeping.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The manuscript claims that "all three complete Vina re-executions failed the prespecified protocol-specific 5 Å geometric adequacy rule" and that the archived 8TKL value "cannot be uniquely assigned to one score/receptor footing."</li>
+<li><strong>Evidence pointer</strong> Results 1, Figures 3–4, Tables 3–4; location not provided for raw outputs</li>
+<li><strong>Concern</strong> The quantitative basis for these claims is not verifiable from the provided text. The manuscript states minimum clearances of −0.125 Å, 4.814 Å, and 3.384 Å, but does not show how these were computed, which receptor atoms were included, or how the search box was defined. The claim of non-unique footing for the −3.221 value rests on proximity to two different footings (Vinardo pose 2 and DNA-free Vina pose 8), but the manuscript does not report the full score distributions or the number of poses considered. Without access to the deposited inputs and logs, a reader cannot confirm that the re-executions were faithful or that the failure is not an artifact of the specific protocol chosen.</li>
+<li><strong>Why it matters</strong> The core negative result of the audit is that the archived docking value is not reproducible. If this claim is not robustly evidenced, the manuscript's primary scientific finding is undermined. The prespecified 5 Å rule is central to the gate-based framework, so its application must be transparent.</li>
+<li><strong>Resolution test</strong> Provide the full re-execution logs, search-box definitions, and pose lists for all three complete Vina runs. Show the distribution of scores and RMSDs across all poses for each footing. Demonstrate that the 5 Å rule was applied identically across runs and that the failures are not due to a single outlier atom or a box-boundary artifact.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Claim–evidence alignment</li>
+<li><strong>Claim pointer</strong> The manuscript states that "the deposited PK-Sim files encoded a human individual, not porcine physiology" and that "the observed concentration–time data, parameter-estimation history, objective function, and residual diagnostics were not deposited."</li>
+<li><strong>Evidence pointer</strong> Methods, PBPK section; Results 2, Figures 6–8, Tables 6–7; location not provided for XML inspection</li>
+<li><strong>Concern</strong> The claim that the files encode a human individual is stated but not demonstrated. The manuscript does not show which XML fields were inspected, what values were found, or how the human parameter set was identified. The absence of calibration data is noted, but the manuscript does not explain why the files were accepted for deposit in the first place or what quality-control checks were applied. The sensitivity analysis (0–100% attainment ranges) is described but the versioned anchors S1–S5 are not defined in the visible text.</li>
+<li><strong>Why it matters</strong> The PBPK finding is a major part of the audit's negative results. If the human-vs-porcine identification is not transparently evidenced, the claim is not falsifiable. The sensitivity ranges are presented as a key outcome, but without anchor definitions, they cannot be interpreted.</li>
+<li><strong>Resolution test</strong> Show the specific XML fields and values that identify the individual as human. Provide the definitions of S1–S5 and the exact formula used for the conditional CNS-band calculation. State whether the PK-Sim files were inspected manually or via script, and make the inspection script available.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scope and generalizability</li>
+<li><strong>Claim pointer</strong> The manuscript claims that the G0–G8 gate-based architecture and 12-domain checklist are "the principal transferable contribution of this work."</li>
+<li><strong>Evidence pointer</strong> Methods, G0–G8 section; Discussion; Table 9; location not provided for the checklist itself</li>
+<li><strong>Concern</strong> The proposed framework is described in text but not tested or demonstrated. The manuscript explicitly states that "no new pilot decoy screen, replicated MD, SPR/BLI, conditional QM/MM, or quantum-hardware result was generated in this audit." The 12-domain checklist is referenced but not shown in the visible text. A framework that is not applied to any new case, and whose checklist is not visible, cannot be assessed for feasibility, usability, or effectiveness.</li>
+<li><strong>Why it matters</strong> The manuscript's stated contribution is the framework, not the audit results. If the framework is not demonstrated, the manuscript is essentially a proposal. The checklist is the "principal transferable contribution," so its absence from the visible text is a significant gap.</li>
+<li><strong>Resolution test</strong> Include the full 12-domain checklist in the main text or supplement. Apply the G0–G8 gates retrospectively to the erinacine A case, showing which gates would have been passed or failed and what decisions would have been made. Provide a worked example of how a user would complete the checklist for a new compound.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Methods, G1 decoy selection</li>
+<li><strong>Evidence pointer</strong> Methods, G1 section; location not provided</li>
+<li><strong>Issue</strong> The decoy selection criteria are described with specific thresholds (e.g., MW difference ≤ 0.05 MWe, log P difference ≤ max(0.25, 0.05 log Pe), Morgan Tanimoto &lt; 0.40), but the rationale for these specific values is not given. The text notes that the 100-decoy set is a "pilot" and cannot support stable EF1% or ROC, which is appropriate, but the choice of 100 is not justified.</li>
+<li><strong>Required correction</strong> State whether the 100-decoy size and the threshold values are derived from prior literature, pilot testing, or convention. If they are arbitrary, say so explicitly.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> Results 1, RMSD metrics</li>
+<li><strong>Evidence pointer</strong> Results 1, Figure 3; location not provided</li>
+<li><strong>Issue</strong> The manuscript reports "direct 31-heavy-atom RMSD" and "Kabsch-fitted shape RMSD" but does not define which atoms were used for the Kabsch fit or why 31 atoms were selected. The distinction between placement RMSD and shape RMSD is useful, but the reader needs to know whether the Kabsch fit was performed on all 31 atoms or a subset.</li>
+<li><strong>Required correction</strong> Define the atom selection for both RMSD calculations. State whether the Kabsch fit used the same 31 atoms or a different set.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Results 2, sensitivity analysis</li>
+<li><strong>Evidence pointer</strong> Results 2, Figure 7; location not provided</li>
+<li><strong>Issue</strong> The manuscript states that "sensitivity to the assumed Cmax coefficient of variation is shown in Figure 7," but the range of CV values tested and the outcome metric (e.g., attainment probability) are not described in the text.</li>
+<li><strong>Required correction</strong> State the CV range tested and the metric plotted in Figure 7.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Methods, Boltz-2</li>
+<li><strong>Evidence pointer</strong> Methods, Deep-learning co-folding; location not provided</li>
+<li><strong>Issue</strong> The manuscript notes that the deposited Boltz-2 record "states only pip install boltz and preserves neither a pinned package release nor a commit." This is a valid criticism of the original deposit, but the manuscript does not state which Boltz-2 version was used for the audit's own re-analysis.</li>
+<li><strong>Required correction</strong> State the exact Boltz-2 version and environment used for the audit's computations.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 and R1-M2 are blocking because the central negative claims (docking non-reproducibility and PBPK species mismatch) are not verifiable from the provided evidence. R1-M3 is not blocking but is significant because the manuscript's stated contribution is not demonstrated.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: Moderate. The gate-based framework is a useful synthesis of existing reproducibility principles, but it is not conceptually novel. Scientific importance: Low to moderate. The audit corrects a specific case but does not generate new biological knowledge. Interdisciplinary readership: Limited. The manuscript will appeal to computational pharmacologists and reproducibility specialists, but not to a broad biological or clinical audience. Technical soundness: The audit logic is sound, but the evidence base is incomplete, and the quantitative claims are not fully supported. Readability for nonspecialists: The text is clear and avoids jargon, but the significance of the findings requires domain knowledge.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The manuscript has a valid core message, but the blocking concerns must be addressed by making the evidence base transparent and by demonstrating the proposed framework.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the archived 8TKL value of −3.221 has "no unique recoverable origin" is not fully supported because the full score distributions and pose lists are not shown.</li>
+<li>The claim that "all three complete Vina re-executions failed the prespecified protocol-specific 5 Å geometric adequacy rule" is not verifiable without the re-execution logs and box definitions.</li>
+<li>The claim that the PK-Sim files "encoded a human individual" is stated but not evidenced with specific XML field values.</li>
+<li>The claim that the 12-domain checklist is the "principal transferable contribution" is unsupported because the checklist is not visible in the provided text.</li>
+<li>The statement that "conditional CNS-band attainment ranged from 0% to 80.2%" is presented without definition of the anchors S1–S5 or the exact calculation, making it uninterpretable.</li>
+<li>The claim that "DiffDock top poses retained steric conflicts" is not quantified (e.g., number of clashes, severity), and the table reference (Table 5) is not accessible.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

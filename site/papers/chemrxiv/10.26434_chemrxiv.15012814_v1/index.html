@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The ensemble dynamics of protein folding, the case of Trp-cage · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>The ensemble dynamics of protein folding, the case of Trp-cage</h1>
+      <div class="meta">Jaehoon Yang; Timothée Devergne; Michele Parrinello</div>
+      <div class="meta muted">
+        
+        <span class="journal">ChemRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-26
+         · 仅摘要
+         · <a href="https://doi.org/10.26434/chemrxiv.15012814/v1">原文</a>
+      </div>
+      <p class="one-liner">该文利用动力学算子的本征函数和本征值分析Trp-cage蛋白的折叠/去折叠系综动力学，结合无偏MD模拟识别中间态并估计折叠时间，属于蛋白质构象采样与动力学分析的核心计算研究，与课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Analyzing the complex trajectory of a folding protein is almost as challenging as generating it. In this work we show that the eigenfunctions and the eigenvalue of the dynamic operator are a powerful tool to analyze in a transparent and straightforward way the folding and unfolding dynamics of a protein. Use of the dynamics operator implies that we are not focusing on single trajectories but rather on the evolution of ensembles of system replica trajectories. We apply this approach to the study of Trpcage protein dynamics for which extensive unbiased molecular dynamics simulations are available. We find that, when projected on the lowest eigenfunctions, the simulation data lie on a low dimensional manifold. This facilitates the analysis and just from a visual inspection different intermediate states can be identified. From the eigenvalues we estimate folding and unfolding times in agreement with the experimental data. The transition from unfolded to folded state can take place either via a foldon mechanism or in a less probable manner via hydrophobic collapse. We use the generator eigenfunctions as a common basis for a range of stochastic analysis tools, including committors, mean first-passage times, and reactive currents. Together with the prediction of observable relaxation from different initial ensembles, these tools provide a practical framework for translating a learned dynamical operator into a unified description of the underlying dynamics.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">分析折叠蛋白质的复杂轨迹几乎与生成它一样具有挑战性。在本工作中，我们展示了动态算子的特征函数和特征值是分析蛋白质折叠与去折叠动力学的一种透明且直接的有力工具。使用动态算子意味着我们关注的不是单一轨迹，而是系统副本轨迹集合的演化。我们将此方法应用于Trpcage蛋白质动力学的研究，该研究已有广泛的无偏分子动力学模拟数据。我们发现，当投影到最低特征函数上时，模拟数据位于低维流形上。这便于分析，仅通过视觉检查即可识别不同的中间状态。从特征值中，我们估计的折叠和去折叠时间与实验数据一致。从未折叠到折叠状态的转变可以通过折叠子机制发生，或通过疏水塌缩以较低概率发生。我们使用生成元特征函数作为一系列随机分析工具的公共基础，包括提交者、平均首次通过时间和反应电流。结合从不同初始系综预测可观测弛豫，这些工具为将学习到的动态算子转化为对底层动力学的统一描述提供了实用框架。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：The ensemble dynamics of protein folding, the case of Trp-cage</li>
+<li><strong>作者</strong>：Jaehoon Yang; Timothée Devergne; Michele Parrinello</li>
+<li><strong>单位</strong>：未提供（Michele Parrinello 通常关联 Italian Institute of Technology 及 ETH Zurich，但原文未提供）</li>
+<li><strong>期刊/平台</strong>：ChemRxiv（预印本）</li>
+<li><strong>年份</strong>：2026-11-26（预印本日期）</li>
+<li><strong>论文类型</strong>：方法学 + 应用研究（预印本）</li>
+<li><strong>领域</strong>：蛋白质折叠动力学；动态算子（dynamical operator）本征函数分析；增强采样/无偏 MD 轨迹分析</li>
+<li><strong>关键词</strong>：Trp-cage；蛋白质折叠；动态算子；本征函数；系综动力学；committor；平均首达时间；反应流</li>
+<li><strong>DOI/arXiv</strong>：10.26434/chemrxiv.15012814/v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（提及使用"extensive unbiased molecular dynamics simulations"，但未给出数据来源或存储位置）</li>
+<li><strong>阅读日期</strong>：2026-11-26（按预印本日期）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × 物理模拟（MD）」交叉方向，聚焦于从无偏 MD 轨迹中提取动态算子（dynamical operator）的本征函数与本征值，以系综视角分析蛋白质折叠/去折叠动力学。与 AlphaFold 等静态结构预测方法互补，属于动力学分析工具类别，可迁移至其他蛋白质体系的构象采样与状态识别任务。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文利用动态算子（dynamical operator）的本征函数与本征值，将 Trp-cage 蛋白的无偏 MD 模拟轨迹投影到低维流形上，从而识别折叠中间态、估计折叠/去折叠时间，并揭示折叠路径（foldon 机制 vs 疏水塌缩），且估计的折叠时间与实验数据一致。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何从蛋白质折叠的复杂 MD 轨迹中，以透明且直接的方式提取折叠/去折叠动力学的关键信息（中间态、时间尺度、路径机制）？</li>
+<li><strong>为什么重要</strong>：生成蛋白质折叠轨迹本身已具挑战性，但分析这些轨迹同样困难——传统方法（如 RMSD 聚类、PCA）难以捕捉动态过程的时间信息与系综演化特征。理解折叠机制对蛋白质设计、错误折叠疾病研究等有直接意义。</li>
+<li><strong>现有方法为何不足</strong>：单轨迹分析无法反映系综演化；传统降维方法（如 PCA）只捕捉静态几何变化，不包含动力学时间信息；Markov state models (MSM) 需要离散化状态并依赖状态定义，可能引入人为偏差。</li>
+<li><strong>精确研究问题</strong>：Can the eigenfunctions and eigenvalues of the dynamical operator, projected onto simulation data, provide a transparent and quantitative description of protein folding dynamics (intermediates, timescales, pathways) for Trp-cage?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」的领域常识，结合本文框架定位）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期折叠研究</td>
+<td>单轨迹 MD + RMSD/接触图分析</td>
+<td>直观、原子级分辨率</td>
+<td>采样不足、难以获得统计意义</td>
+<td>—</td>
+</tr>
+<tr>
+<td>增强采样</td>
+<td>Replica exchange, metadynamics, umbrella sampling</td>
+<td>加速稀有事件采样</td>
+<td>需反应坐标/偏置势，可能引入偏差</td>
+<td>本文使用无偏 MD 数据，避免偏置</td>
+</tr>
+<tr>
+<td>动力学模型</td>
+<td>Markov state models (MSM), transition path theory</td>
+<td>提供时间尺度与路径信息</td>
+<td>依赖状态离散化、需要大量数据</td>
+<td>本文用动态算子本征函数，无需离散化</td>
+</tr>
+<tr>
+<td>谱方法</td>
+<td>VAMP, time-lagged independent component analysis (TICA)</td>
+<td>从数据中学习慢变量</td>
+<td>需选择 lag time、线性假设</td>
+<td>本文直接使用动态算子本征函数，可处理非线性</td>
+</tr>
+<tr>
+<td>本文</td>
+<td>Dynamical operator eigenfunctions</td>
+<td>无需离散化、提供系综视角、统一多种分析工具</td>
+<td>需大量无偏轨迹数据</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>轨迹分析复杂</td>
+<td>折叠蛋白的轨迹包含大量构象，难以直接解读</td>
+<td>高维构象空间中的复杂动态过程</td>
+<td>引言："Analyzing the complex trajectory of a folding protein is almost as challenging as generating it."</td>
+</tr>
+<tr>
+<td>单轨迹视角局限</td>
+<td>单条轨迹无法反映系综演化</td>
+<td>折叠是随机过程，需系综统计</td>
+<td>作者强调"evolution of ensembles of system replica trajectories"</td>
+</tr>
+<tr>
+<td>传统降维丢失动态信息</td>
+<td>PCA 等只捕捉几何变化，不含时间信息</td>
+<td>静态降维方法不编码动力学</td>
+<td>作者提出用动态算子本征函数替代传统投影方法</td>
+</tr>
+<tr>
+<td>状态离散化引入偏差</td>
+<td>MSM 需预先定义状态</td>
+<td>状态定义影响结果</td>
+<td>本文方法无需离散化，直接使用连续本征函数</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：对 Trp-cage 的无偏 MD 模拟轨迹，构建动态算子（dynamical operator），计算其本征函数与本征值；将轨迹投影到最低几个本征函数上，形成低维流形；从本征值估计折叠/去折叠时间；利用本征函数作为基函数计算 committor、平均首达时间（MFPT）和反应流（reactive currents）。</li>
+<li><strong>核心洞察</strong>：动态算子的本征函数天然编码了体系的最慢动力学模式——最低本征函数对应最慢的弛豫过程（折叠/去折叠），投影到这些本征函数上即可获得低维但保留动力学信息的表示。本征函数作为"动力学坐标"，比几何坐标（如 RMSD）更直接地反映状态间的转移关系。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：任何具有马尔可夫性质的随机动力学过程（包括蛋白质构象变化、分子结合/解离）都可以用动态算子本征函数作为通用分析框架。这提示本课题方向（蛋白质结构计算 × AI/物理模拟）可借鉴此思路：将 AI 预测的构象集合或 MD 轨迹统一投影到动力学本征函数空间，实现跨体系的状态识别与时间尺度估计。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：Trp-cage 蛋白的无偏 MD 模拟轨迹（多副本系综，具体长度/副本数未提供）</li>
+<li><strong>输出</strong>：低维流形投影、折叠/去折叠时间估计、折叠路径机制（foldon vs 疏水塌缩）、committor/MFPT/反应流</li>
+<li><strong>模块</strong>：
+  1. 动态算子构建（估计转移概率/生成元）
+  2. 本征分解（求解本征函数与本征值）
+  3. 低维投影（将轨迹投影到最低本征函数）
+  4. 动力学量计算（committor, MFPT, reactive currents）</li>
+<li><strong>训练</strong>：非监督方法，直接从轨迹数据估计动态算子，无需标签</li>
+<li><strong>工具</strong>：未提供具体软件/代码</li>
+<li><strong>反馈回路</strong>：无显式反馈回路（非迭代优化方法）</li>
+<li><strong>假设</strong>：体系动力学满足马尔可夫性质；轨迹数据足够充分以估计动态算子；本征函数可近似为连续函数</li>
+<li><strong>文字流程</strong>：从无偏 MD 轨迹出发 → 构建动态算子（估计状态间转移概率）→ 求解本征函数与本征值 → 将轨迹投影到最低本征函数形成低维流形 → 从本征值提取弛豫时间（折叠/去折叠）→ 利用本征函数计算 committor、MFPT、反应流 → 可视化并解释折叠路径机制。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动态算子构建</td>
+<td>从轨迹估计体系的状态转移动力学</td>
+<td>捕捉系综演化的时间信息</td>
+<td>输入：MD 轨迹；输出：转移算子/生成元</td>
+<td>作者称"eigenfunctions and the eigenvalue of the dynamic operator are a powerful tool"</td>
+<td>无法获得动力学信息，退化为静态几何分析</td>
+</tr>
+<tr>
+<td>本征分解</td>
+<td>求解本征函数与本征值</td>
+<td>提取最慢动力学模式</td>
+<td>输入：动态算子；输出：本征函数集+本征值</td>
+<td>作者称投影到最低本征函数后"data lie on a low dimensional manifold"</td>
+<td>无法降维或识别慢变量</td>
+</tr>
+<tr>
+<td>低维投影</td>
+<td>将轨迹映射到本征函数空间</td>
+<td>可视化并识别中间态</td>
+<td>输入：轨迹+本征函数；输出：低维坐标</td>
+<td>"just from a visual inspection different intermediate states can be identified"</td>
+<td>无法直观识别中间态</td>
+</tr>
+<tr>
+<td>动力学量计算</td>
+<td>计算 committor/MFPT/反应流</td>
+<td>量化折叠路径与时间尺度</td>
+<td>输入：本征函数；输出：committor 等</td>
+<td>作者称"provide a practical framework for translating a learned dynamical operator into a unified description"</td>
+<td>无法获得路径机制与定量时间信息</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：以上"移除后的影响"均为 [Analysis] 推断，原文未提供消融实验。</em></p>
+<h2>09 关键公式符号</h2>
+<p><em>（原文未提供具体公式，以下基于动态算子理论的标准形式，标注为 [Analysis] 推断）</em></p>
+<p><strong>不适用</strong>（原文未给出具体数学公式；仅概念性描述动态算子、本征函数、本征值、committor、MFPT、reactive currents。若需公式，需参考 Koopman operator 或 transfer operator 理论的标准文献。）</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：Trp-cage 蛋白（PDB: 1L2Y 通常为该蛋白结构，但原文未明确）；无偏 MD 模拟轨迹（"extensive unbiased molecular dynamics simulations are available"），具体规模/长度未提供</li>
+<li><strong>指标</strong>：折叠时间、去折叠时间（与实验对比）；中间态识别（视觉检查）；折叠路径机制（foldon vs 疏水塌缩）</li>
+<li><strong>基线</strong>：实验测得的折叠时间（具体数值未提供）</li>
+<li><strong>评测协议</strong>：将本征值估计的弛豫时间与实验折叠/去折叠时间对比；通过低维投影识别中间态；通过 committor/反应流判断路径机制</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>低维投影</td>
+<td>本征函数投影可形成低维流形</td>
+<td>投影到最低本征函数</td>
+<td>"data lie on a low dimensional manifold"</td>
+<td>本征函数可有效降维</td>
+<td>未提供量化指标（如方差解释率）</td>
+<td>摘要/正文（未提供具体节）</td>
+</tr>
+<tr>
+<td>中间态识别</td>
+<td>视觉检查可识别中间态</td>
+<td>低维投影图</td>
+<td>"different intermediate states can be identified"</td>
+<td>本征函数空间可区分中间态</td>
+<td>未与已知中间态结构对比验证</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>时间估计</td>
+<td>本征值可估计折叠/去折叠时间</td>
+<td>与实验数据对比</td>
+<td>"in agreement with the experimental data"</td>
+<td>本征值提供可靠时间尺度</td>
+<td>未给出具体数值与误差范围</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>路径机制</td>
+<td>折叠可经 foldon 或疏水塌缩</td>
+<td>反应流/committor 分析</td>
+<td>两种机制均被观察到，foldon 更可能</td>
+<td>存在多条折叠路径</td>
+<td>未量化两种路径的相对概率</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对 Trp-cage 单蛋白体系；方法本身可推广但未在本文验证</li>
+<li><strong>oracle/真值输入</strong>：无偏 MD 轨迹作为"真值"输入；实验折叠时间作为外部验证</li>
+<li><strong>端到端状态</strong>：非端到端——需要预先存在 MD 轨迹；方法本身是分析工具而非生成工具</li>
+<li><strong>算力成本</strong>：未提供；但无偏 MD 模拟本身计算成本高</li>
+<li><strong>历史数据依赖</strong>：依赖充分采样的 MD 轨迹；采样不足时本征分解可能不可靠</li>
+<li><strong>模型依赖</strong>：依赖马尔可夫假设；lag time 选择可能影响结果（原文未讨论）</li>
+<li><strong>最难情形</strong>：高能垒、慢折叠蛋白需要极长轨迹；多尺度动力学可能超出最低本征函数描述</li>
+<li><strong>群体/领域边界</strong>：仅验证于 Trp-cage；对其他蛋白（更大、更复杂折叠机制）的适用性未验证</li>
+<li><strong>不确定性</strong>：未提供误差估计或置信区间；折叠时间与实验"一致"但未给定量对比</li>
+<li><strong>有边界的复述</strong>：本文表明，对于 Trp-cage 蛋白，动态算子本征函数可提供低维动力学表示，从中可识别中间态、估计与实验一致的折叠时间，并揭示 foldon 与疏水塌缩两种路径；但该方法的普适性、对采样质量的敏感性、以及与其他分析工具（如 MSM）的定量对比尚未在本文中建立。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p><em>（在提供的材料中未发现作者明确承认的局限）</em></p>
+<p><strong>作者提及的相关约束</strong>（非正式局限，[Analysis] 标注）：
+- 方法依赖"extensive unbiased MD simulations"——暗示数据量需求高
+- 仅应用于 Trp-cage 单体系——未讨论推广性
+- 未提供与 MSM 等现有方法的定量对比</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>折叠时间"与实验一致"但未给数值</td>
+<td>可能只在一个数量级内一致；误差范围未知</td>
+<td>定量可靠性是方法实用性的关键</td>
+<td>要求作者提供具体数值、误差棒及与实验值的比值</td>
+<td>摘要中仅定性表述"in agreement"</td>
+</tr>
+<tr>
+<td>低维流形"可识别中间态"但未验证结构</td>
+<td>视觉识别的"中间态"可能只是投影伪影</td>
+<td>中间态的结构有效性决定生物学意义</td>
+<td>将识别的中间态结构与已知实验/计算结构比对</td>
+<td>摘要中仅称"visual inspection"</td>
+</tr>
+<tr>
+<td>未与 MSM 等现有方法对比</td>
+<td>可能并不优于现有方法，只是另一种视角</td>
+<td>方法增量价值需通过对比确立</td>
+<td>在相同轨迹上运行 MSM/TICA 并比较结果</td>
+<td>全文未提及对比</td>
+</tr>
+<tr>
+<td>马尔可夫假设未讨论</td>
+<td>蛋白质折叠可能非马尔可夫（记忆效应）</td>
+<td>若假设不成立，本征分解结果可能误导</td>
+<td>检验 lag time 依赖性；与隐马尔可夫模型对比</td>
+<td>原文未讨论此假设</td>
+</tr>
+<tr>
+<td>无偏 MD 数据来源未说明</td>
+<td>力场、温度、盐条件等影响结果</td>
+<td>可重复性要求明确模拟条件</td>
+<td>要求作者提供模拟细节</td>
+<td>原文未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>动态算子本征函数作为通用动力学坐标</strong>：可迁移至本课题——对 MD 模拟或 AI 生成的构象集合，用本征函数替代几何坐标（RMSD、PCA）进行状态识别与路径分析，尤其适用于构象采样任务中判断采样是否充分。</li>
+<li><strong>系综视角替代单轨迹分析</strong>：本课题中，对 AlphaFold 预测的多个构象或 MD 轨迹集合，可借鉴"系综演化"思想，用动态算子统一描述而非逐条分析。</li>
+<li><strong>本征值直接给出时间尺度</strong>：对分子对接或构象生成任务，若需估计结合/解离时间或构象转换速率，可借鉴此方法从轨迹数据中提取弛豫时间。</li>
+<li><strong>低维投影用于中间态可视化</strong>：对蛋白质结构预测的构象聚类，可尝试用动力学本征函数投影替代 t-SNE/PCA，保留时间信息。</li>
+<li><strong>统一框架整合多种分析工具</strong>：committor、MFPT、反应流共享同一本征函数基——本课题中若需计算过渡路径或反应速率，可借鉴此统一框架减少重复计算。</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>Koopman operator / transfer operator 理论</strong>：本文动态算子属于该理论家族，与 VAMP (Variational Approach to Markov Processes, Wu et al.) 和 TICA (Pérez-Hernández et al.) 相关。这些方法已用于 MD 轨迹的慢变量识别，本文将其扩展到蛋白质折叠的完整动力学描述。</li>
+<li><strong>Markov state models (MSM)</strong>：本文方法可视为 MSM 的连续化替代——无需离散化状态，直接使用本征函数。与 Pande 等人的 MSM 工作形成对比。</li>
+<li><strong>Transition path theory (TPT)</strong>：本文的 committor 与反应流计算与 Vanden-Eijnden 等人的 TPT 框架一致，但使用本征函数作为基。</li>
+<li><strong>Trp-cage 折叠研究</strong>：Trp-cage 是经典的小型快速折叠蛋白（~4 μs 折叠时间，Neidigh et al. 2002），已有大量实验（NMR, CD）与计算研究。本文结果与实验折叠时间一致，支持方法有效性。</li>
+<li><strong>与 AlphaFold 的关系</strong> [Analysis]：AlphaFold 提供静态结构预测，本文方法提供动力学描述——两者互补。本课题方向可探索将 AlphaFold 预测的构象集合（如多序列比对产生的多样性）输入动态算子分析，以获取动力学信息。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：动态算子引导的增强采样（Dynamical-Operator-Guided Enhanced Sampling）
+   - <strong>来源局限/观察</strong>：本文方法依赖充分采样的无偏 MD，但采样本身是瓶颈
+   - <strong>核心假设</strong>：用动态算子本征函数作为 collective variable (CV) 指导 metadynamics/OPES 采样，可加速收敛
+   - <strong>相对本文增量</strong>：将分析工具转化为采样工具
+   - <strong>初步方法</strong>：迭代地：从短 MD 估计本征函数 → 用最低本征函数作为 CV 进行增强采样 → 更新本征函数
+   - <strong>验证方式</strong>：在 Trp-cage 及更大蛋白（如 villin headpiece）上对比收敛速度与折叠时间估计精度
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：AI 构象集合的动力学一致性检验（Dynamical Consistency Check for AI-Generated Conformations）
+   - <strong>来源局限/观察</strong>：AlphaFold 等 AI 方法可生成多样构象，但缺乏时间信息；本文方法可从轨迹提取动力学
+   - <strong>核心假设</strong>：将 AI 生成的构象集合视为"伪轨迹"，用动态算子检验其是否满足物理动力学一致性
+   - <strong>相对本文增量</strong>：将动力学分析扩展到无时间标签的 AI 构象
+   - <strong>初步方法</strong>：对 AI 生成的构象按某种排序（如能量、相似度）构建转移矩阵，计算本征谱并与 MD 结果对比
+   - <strong>验证方式</strong>：在 Trp-cage 上对比 AlphaFold 构象集合与 MD 轨迹的本征谱
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：多体系动态算子迁移学习（Transferable Dynamical Operators Across Proteins）
+   - <strong>来源局限/观察</strong>：本文仅验证于 Trp-cage；不同蛋白的动力学可能共享慢模式
+   - <strong>核心假设</strong>：动态算子本征函数在进化相关蛋白间可迁移
+   - <strong>相对本文增量</strong>：将单体系分析推广到蛋白家族
+   - <strong>初步方法</strong>：对多个同源蛋白的 MD 轨迹分别估计本征函数，用谱比对（如 dynamic time warping）评估可迁移性
+   - <strong>验证方式</strong>：对 Trp-cage 及其突变体/同源物进行测试
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：动态算子与 AlphaFold 置信度分数的关联分析
+   - <strong>来源局限/观察</strong>：AlphaFold 的 pLDDT 分数与构象柔韧性相关，但未直接关联动力学时间尺度
+   - <strong>核心假设</strong>：AlphaFold 的置信度分数可预测动态算子本征函数的空间分布
+   - <strong>相对本文增量</strong>：将静态预测与动力学分析桥接
+   - <strong>初步方法</strong>：对 Trp-cage 计算 AlphaFold pLDDT 与动态算子本征函数，做空间相关性分析
+   - <strong>验证方式</strong>：在多个蛋白上检验相关性是否稳定
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and conclusions as stated in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose that eigenfunctions and eigenvalues of the dynamical operator provide a transparent framework for analyzing ensemble folding and unfolding dynamics of Trp-cage. They report that simulation data projected onto the lowest eigenfunctions lie on a low-dimensional manifold, enabling visual identification of intermediate states. They estimate folding and unfolding times consistent with experimental data. They describe two transition pathways, foldon mechanism and hydrophobic collapse. They further claim that generator eigenfunctions serve as a common basis for committors, mean first-passage times, and reactive currents, and that these tools yield a unified description of the underlying dynamics.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods, or numerical results were supplied</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods description, simulation details, eigenfunction definitions, convergence criteria, numerical results, comparison data, and all figures and tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents an ambitious and potentially valuable framework for analyzing protein folding dynamics using spectral methods applied to the dynamical operator. The conceptual approach is interesting and could appeal to a broad biophysical audience. However, the abstract alone provides insufficient evidence to evaluate the technical soundness, the validity of the reported timescales, or the robustness of the claimed pathway identification. The central claims, while plausible, are not verifiable from the supplied material. The work may be of interest to computational biophysicists and statistical mechanicians, but the current evidence base is too limited to establish the case.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biophysicists studying protein folding, researchers in Markov state models and spectral analysis of dynamical systems, and method developers in molecular dynamics analysis. The proposed framework could offer a unified approach to extracting multiple kinetic observables from a single learned operator, which would be of practical value to the simulation community.</li>
+<li><strong>Major strengths</strong> The conceptual framing is clear and potentially powerful. The idea of using eigenfunctions of the dynamical operator as a common basis for multiple analysis tools is elegant and could simplify the analysis workflow. The claim of agreement with experimental folding and unfolding times, if substantiated, would be a strong validation. The identification of two distinct transition pathways adds mechanistic insight.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors claim that folding and unfolding times estimated from eigenvalues agree with experimental data.</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> The abstract states that folding and unfolding times are estimated from eigenvalues and agree with experimental data, but no numerical values, error estimates, or comparison details are provided. It is unclear which experimental data were used, how the comparison was performed, and whether the agreement is quantitative or qualitative.</li>
+<li><strong>Why it matters</strong> This is a central validation claim. Without specific numbers and a clear comparison protocol, the reader cannot assess whether the agreement is meaningful or coincidental. The credibility of the entire framework rests substantially on this validation.</li>
+<li><strong>Resolution test</strong> Provide the estimated folding and unfolding times with uncertainties, the experimental values used for comparison, and a statistical measure of agreement. Specify the temperature and conditions under which the comparison was made.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors claim that simulation data projected onto the lowest eigenfunctions lie on a low-dimensional manifold, and that intermediate states can be identified from visual inspection.</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> The claim of a low-dimensional manifold and visual identification of intermediates is presented without any supporting visualization or quantitative metric. It is unclear how many eigenfunctions were used, how the manifold was defined, and how the intermediates were validated against known Trp-cage states.</li>
+<li><strong>Why it matters</strong> The identification of intermediate states is a key mechanistic finding. Without a clear definition of the manifold and a validation of the identified states, the claim is subjective and not reproducible.</li>
+<li><strong>Resolution test</strong> Provide the projection plots, specify the number of eigenfunctions used, and validate the identified intermediates against known structural states or experimental evidence. Include a quantitative measure of manifold dimensionality.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors claim that the transition from unfolded to folded state can occur via a foldon mechanism or via hydrophobic collapse.</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> The two pathways are described qualitatively without any quantitative characterization. It is unclear how the pathways were distinguished, what fraction of transitions followed each mechanism, and whether the distinction is statistically robust.</li>
+<li><strong>Why it matters</strong> The pathway analysis is a central mechanistic contribution. Without quantitative support, the claim of two distinct mechanisms is not established.</li>
+<li><strong>Resolution test</strong> Provide the fraction of transitions following each pathway, the criteria used to classify them, and statistical uncertainties. Show that the two pathways are distinct in terms of structural or kinetic descriptors.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors claim that generator eigenfunctions serve as a common basis for committors, mean first-passage times, and reactive currents, providing a unified description.</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> The abstract states that these tools are used but provides no details on how they were derived from the eigenfunctions, how they were validated, or what new insights they provided beyond standard approaches.</li>
+<li><strong>Why it matters</strong> The claim of a unified framework is a major methodological contribution. Without demonstration of the derivations and validation of the resulting quantities, the claim is not assessable.</li>
+<li><strong>Resolution test</strong> Provide the mathematical derivations linking eigenfunctions to each tool, validation against known results or direct calculations, and a demonstration of the added value over existing methods.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The term "dynamic operator" is used without definition. It is unclear whether this refers to the transfer operator, the generator of the Markov process, or another object.</li>
+<li><strong>Required correction</strong> Define the operator explicitly and state its relationship to the underlying stochastic dynamics.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Simulation details</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The abstract mentions "extensive unbiased molecular dynamics simulations" but does not specify the source, length, force field, or temperature of these simulations.</li>
+<li><strong>Required correction</strong> Provide the simulation source and key parameters in the methods section.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Pathway description</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The terms "foldon mechanism" and "hydrophobic collapse" are used without definition or context specific to Trp-cage.</li>
+<li><strong>Required correction</strong> Define these mechanisms in the context of Trp-cage and describe the structural features that distinguish them.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4. The central claims of timescale agreement, manifold structure, pathway identification, and unified framework are all unverifiable from the abstract alone. Each requires detailed methodological and numerical support.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The approach of using eigenfunctions of the dynamical operator as a common basis for multiple analysis tools appears novel and potentially original. However, the abstract does not clearly differentiate this from existing spectral methods such as Markov state models or time-lagged independent component analysis.</li>
+<li>Scientific importance: If validated, the framework could provide a unified and efficient way to extract multiple kinetic observables from simulations, which would be of significant value. The application to Trp-cage, a well-studied system, is appropriate for demonstration.</li>
+<li>Interdisciplinary readership: The topic is of interest to biophysicists, computational chemists, and statistical physicists. The abstract is written in a way that is largely accessible to these groups, though some terms require definition.</li>
+<li>Technical soundness: Not assessable from the abstract. The lack of methodological detail and numerical results prevents evaluation of the technical correctness.</li>
+<li>Readability for nonspecialists: The abstract is reasonably clear but uses specialized terminology without definition. The conceptual framing is accessible, but the technical claims are not.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual framework is promising and the work could be of interest, but the abstract alone does not provide sufficient evidence to support the central claims. A full manuscript with detailed methods, numerical results, and validation would be required to assess the case.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of agreement between estimated and experimental folding and unfolding times is unsupported without numerical values and comparison details.</li>
+<li>The claim of a low-dimensional manifold and visual identification of intermediates is unsupported without figures or quantitative metrics.</li>
+<li>The claim of two distinct transition pathways is unsupported without quantitative characterization.</li>
+<li>The claim of a unified framework for committors, mean first-passage times, and reactive currents is unsupported without derivations and validation.</li>
+<li>The general applicability of the method beyond Trp-cage is not established from the supplied material.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

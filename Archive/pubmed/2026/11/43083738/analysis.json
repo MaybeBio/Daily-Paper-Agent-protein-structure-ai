@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43083738",
+  "title": "Benchmarking Structural Models of alpha-Conotoxin-Nicotinic Acetylcholine Receptor Complexes: Apo-Conformer Selection, Interface Information, and Deep-Learning Co-Folding.",
+  "authors": "Jung, SungYeop; Kwon, Lee-Seung",
+  "journal": "Toxins",
+  "published_date": "2026-11-25",
+  "window": {
+    "start": "2026-11-22",
+    "end": "2026-11-28"
+  },
+  "score": 8,
+  "one_liner_zh": "该文系统基准测试了α-芋螺毒素与烟碱型乙酰胆碱受体复合物的结构建模，涵盖apo构象选择、对接及深度学习共折叠（Boltz-2），核心聚焦蛋白质复合物结构预测与构象采样问题，方法上结合物理对接与AI共折叠，虽对象为毒素-受体复合物，但方法框架对蛋白质结构计算建模有直接参考价值。",
+  "abstract": "Conopeptides are a proven drug source, but translation stalls at one step: predicting how a peptide engages a human receptor before a clinical program commits. We benchmarked modelling of alpha-conotoxin-nicotinic acetylcholine receptor complexes at two deposited structures, kept separate because their data-leakage status differs: a human alpha7-ImI cryo-EM complex, rated MEDIUM leakage risk, and a non-human Aplysia acetylcholine-binding protein-RgIA crystal that lies inside the Boltz-2 training window and is therefore a positive control, not a held-out test. Apo-conformer choice fixes attainable accuracy before docking begins: the rigid-body floor spans 1.02-4.57 A across sixty deposited ImI models, and no unbound conformer of either toxin can occupy its own bound site without atomic overlap. In the rigid-body, no-refinement LightDock configuration tested here, no pose among 3144 scored swarms reached 3 A, and full disclosure of the interface gave a worse best pose than none; that ordering inverts when the receptor is truncated to its extracellular domain, so the sign of the effect belongs to the receptor construct, not the ligand class. Within that configuration, no scoring function ranked a near-native pose first, although five of nine ranked the deposited bound conformer first or within 1 A when it was inserted. Co-folding (Boltz-2) was CAPRI High at both anchors, neither a fully clean test, and recovered the loop B arginine anchor that no docked pose reached; a temporal control, Boltz-1, run at A2 only, still exceeded every docked result. Confidence did not support selection in the comparisons tested: in neither Boltz-2 nor Chai-1 did it separate the true binder from a shuffled decoy, track the measured species potency gap, or distinguish which of two opposite subunit interfaces the toxin occupied (p = 0.96). With five diffusion samples per condition, these comparisons have limited power: they show that confidence failed where it was tested, not how often it fails.",
+  "abstract_zh": "Conopeptides是经过验证的药物来源，但转化在一步上停滞：在临床项目投入前预测肽如何与人类受体结合。我们在两个已存结构上基准测试了α-conotoxin-烟碱型乙酰胆碱受体复合物的建模，这两个结构因数据泄漏状态不同而分开处理：一个人类alpha7-ImI冷冻电镜复合物，评为MEDIUM泄漏风险，以及一个非人类Aplysia乙酰胆碱结合蛋白-RgIA晶体，该晶体位于Boltz-2训练窗口内，因此是阳性对照，而非留出测试集。Apo构象选择在对接开始前就决定了可达到的精度：刚性体下限在六十个已存ImI模型上跨度为1.02-4.57 Å，且两种毒素的任何未结合构象都无法在不发生原子重叠的情况下占据其自身结合位点。在本文测试的刚性体、无精修LightDock配置中，3144个评分群中没有任何姿态达到3 Å，而完全暴露界面给出的最佳姿态比不暴露时更差；当受体截短至其胞外域时，该排序反转，因此效应符号属于受体构建体，而非配体类别。在该配置内，没有评分函数将近天然姿态排第一，尽管九个中的五个在插入已存结合构象时将其排第一或在其1 Å以内。共折叠（Boltz-2）在两个锚点处均为CAPRI High，两者都不是完全干净的测试，并恢复了环B精氨酸锚点，而任何对接姿态都未达到；时间对照Boltz-1仅在A2运行，仍超过所有对接结果。置信度在测试的比较中不支持选择：在Boltz-2和Chai-1中，它既未区分真实结合物与打乱诱饵，也未跟踪测量的物种效力差距，或区分毒素占据两个相反亚基界面中的哪一个（p = 0.96）。每个条件下五个扩散样本使这些比较功效有限：它们显示置信度在测试处失败，而非失败频率。",
+  "has_fulltext": true,
+  "fulltext_source": "pmc",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43083738/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43083738/",
+  "paper_page_path": "papers/pubmed/43083738/index.html"
+}

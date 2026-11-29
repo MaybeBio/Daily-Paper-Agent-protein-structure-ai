@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, or supplementary material provided
+- **Shared manuscript claim summary** The authors present ProFORGE, a computational workflow combining protein language models for scaffold expansion, fixed-backbone design for sequence refinement, and steered molecular dynamics for selection, applied to the GB1 domain. They report generating 14,542 candidates, identifying 19 sequences passing both initial screening and AlphaFold 3 confidence thresholds, and validating two 98-residue designs experimentally via magnetic tweezers, with most probable unfolding forces of 117.9 and 132.1 pN, representing 5.5- and 5.8-fold increases over wild-type GB1.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary data provided
+- **Missing materials affecting confidence** Full methods, all figures and tables, statistical analysis details, AlphaFold 3 confidence threshold specifications, steered molecular dynamics parameters, magnetic-tweezers experimental protocols, sequence alignments, and raw data
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially valuable computational-experimental pipeline for mechanoprotein design, with a clear conceptual advance in tracking load-bearing contacts during scaffold length changes. The reported correlation between backbone hydrogen bonds and peak force is mechanistically plausible, and the experimental validation showing 5.5- to 5.8-fold increases in unfolding force is striking. However, the abstract alone provides insufficient detail to assess the robustness of the computational pipeline, the statistical validity of the correlations, or the rigor of the single-molecule measurements. The claim of "composable" workflow architecture and the generalizability of the approach beyond GB1 remain unsubstantiated from the supplied material.
+- **Who would be interested in the results, and why** Researchers in protein engineering, mechanobiology, and computational protein design would find these results relevant. The work addresses a recognized challenge in designing proteins with enhanced mechanical stability, which has applications in biomaterials, mechanosensitive devices, and understanding biological load-bearing proteins. The integration of language models with physics-based simulation and single-molecule validation represents a methodological contribution of interest to the computational biology community.
+- **Major strengths** The combination of generative models with steered molecular dynamics for mechanical property prediction is a sensible and potentially powerful approach. The reported correlation between a simple structural feature (terminal-strand hydrogen bonds) and simulated mechanical strength provides a clear design principle. The experimental validation using single-molecule magnetic tweezers with wild-type controls measured on the same tethers strengthens the comparative claims. The low sequence identity with wild-type GB1 suggests genuine de novo design rather than trivial sequence preservation.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "The number of backbone hydrogen bonds between the terminal strands correlated with mean peak force at both simulated pulling speeds (Spearman rho = 0.83-0.85)"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports Spearman correlation coefficients of 0.83-0.85 between terminal-strand hydrogen bond counts and mean peak force, but provides no information on sample size, confidence intervals, p-values, or whether the correlation was computed across all 14,542 candidates or only the 182 sequences passing the initial screen. The range of hydrogen bond counts and the distribution of peak forces are not described. Without these details, the strength and generalizability of this correlation cannot be evaluated.
+  - **Why it matters** This correlation is presented as the central design principle of the workflow. If the correlation is driven by a small number of outliers, is not robust across the candidate distribution, or was only assessed on a biased subset, the claimed predictive power of the workflow would be substantially weakened. The correlation also needs to be validated against the experimental measurements, not just simulation.
+  - **Resolution test** Provide the full correlation analysis including sample size, scatter plots, confidence intervals, and p-values. Demonstrate that the correlation holds across the full candidate distribution and, critically, that it predicts the experimentally measured unfolding forces of the two validated designs.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "their most probable unfolding forces were 117.9 and 132.1 pN, or 5.5 and 5.8 times those of the wild-type domains measured on the same tethers"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports single-molecule magnetic-tweezers measurements for two designs, but provides no information on the number of molecules measured, the number of pulling events per molecule, the loading rates, the tether construction, or the statistical uncertainty in the most probable unfolding force estimates. The comparison to wild-type is described as being "on the same tethers," which is good practice, but the variability of the wild-type measurements is not reported. Without error bars or confidence intervals, the significance of the 5.5- and 5.8-fold increases cannot be assessed.
+  - **Why it matters** Single-molecule force spectroscopy measurements are subject to substantial molecule-to-molecule variability and are sensitive to pulling geometry and loading rate. The claim of enhanced mechanical stability rests entirely on these measurements. If the reported forces are within the range of wild-type variability under different loading conditions, or if the number of measurements is small, the central experimental conclusion would be unsupported.
+  - **Resolution test** Provide the full experimental details including number of molecules, number of unfolding events, loading rates, force-extension curve analysis methods, and statistical comparison between designs and wild-type controls with appropriate error propagation.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** "We developed ProFORGE to track residues as a scaffold changes length and to select designs by steered molecular dynamics"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract describes the workflow as "composable" and states that it tracks residues during scaffold length changes, but provides no description of the algorithmic implementation, the specific protein language models used, the scaffold expansion strategy, the fixed-backbone design method, the steered molecular dynamics protocol, or the selection criteria at each stage. The term "composable" is not defined. The abstract also does not specify how the 14,542 candidates were generated from the initial GB1 domain or how the 182 sequences were selected in the final round.
+  - **Why it matters** For a computational workflow to be useful to the community, the methods must be described with sufficient detail to be reproduced. The abstract-level description is insufficient to evaluate whether the approach is novel, generalizable, or technically sound. The "composable" claim suggests modularity that cannot be assessed without the architecture description.
+  - **Resolution test** Provide a complete methods section describing all computational components, their parameters, the selection criteria at each stage, and a demonstration of the workflow's modularity. Ideally, provide code or a public repository for reproducibility.
+
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Candidate filtering description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states "Of 182 sequences that passed the initial screen in the final round, 19 also met the AlphaFold 3 confidence threshold." The phrase "in the final round" is ambiguous. It is unclear whether the 182 sequences are from a single final round of screening or whether multiple rounds were performed with 182 passing the last one. The relationship between the 14,542 candidates and the 182 sequences is also not explicit.
+  - **Required correction** Clarify the multi-round screening process, specifying how many rounds were performed, what criteria were applied at each round, and how the 182 sequences relate to the 14,542 initial candidates.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Sequence identity claim
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that the two designs share "less than 10% global sequence identity with wild-type GB1" but does not specify the alignment method used, whether the identity is calculated over the full length or only aligned regions, or the significance of this threshold. A 10% identity is very low and could indicate either genuine de novo design or poor alignment.
+  - **Required correction** Specify the sequence alignment method and the exact identity values for both designs. If possible, provide a sequence alignment figure or table in the main text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Mechanistic interpretation
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract implies a causal relationship between terminal-strand hydrogen bonds and mechanical stability, but the correlation is only demonstrated in simulation. The experimental validation shows increased unfolding forces but does not directly test whether the terminal-strand hydrogen bonds are the responsible mechanism.
+  - **Required correction** Either temper the mechanistic claim in the abstract or provide additional experimental or computational evidence (e.g., mutation studies disrupting terminal-strand hydrogen bonds) that directly tests the proposed mechanism.
+
+## Risk / unsupported claims
+- The claim that ProFORGE is "composable" is not supported by any architectural description in the abstract.
+- The correlation between terminal-strand hydrogen bonds and peak force is reported without statistical context and cannot be evaluated from the abstract alone.
+- The experimental unfolding force measurements lack any reported uncertainty or statistical comparison, making the 5.5- and 5.8-fold enhancement claims unverifiable from the supplied material.
+- The generalizability of the workflow beyond the GB1 domain is implied but not demonstrated.
+- The claim that the two designs share "less than 10% global sequence identity" with wild-type GB1 is presented without alignment details.
+- The mechanistic interpretation that terminal-strand hydrogen bonds are the load-bearing contacts is inferred from correlation only and is not directly tested.

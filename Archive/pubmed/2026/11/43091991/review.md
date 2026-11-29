@@ -1,0 +1,77 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, results and discussion, materials and methods, conclusions) as provided by the user.
+- **Assessment boundary** Scientific content, methodological soundness, internal consistency, and alignment of claims with evidence. No assessment of editorial fit or journal policy.
+- **Shared manuscript claim summary** The manuscript reports an exploratory in vitro and in silico evaluation of protocatechuic acid (PCA) as a potential inhibitor of mushroom tyrosinase (MT). Kinetic assays with L-DOPA suggest reduced enzyme activity at 50 and 100 μM PCA, but model comparison does not uniquely support a single inhibition mechanism. Docking and molecular dynamics simulations show transient surface interactions rather than a stable active-site binding mode. The authors explicitly frame the work as exploratory and hypothesis-generating.
+- **Visible evidence base** Kinetic data (initial rates, Lineweaver–Burk plots, global nonlinear fits, AICc comparisons), docking results (AutoDock 4.2, redocking validation), MD simulations (three 1000 ns replicas per system, RMSD, Rg, RMSF, secondary structure, hydrogen bonds), spectral scans for PCA absorbance.
+- **Missing materials affecting confidence** Raw kinetic datasets, replicate-level absorbance traces, docking pose coordinates, MD trajectory files, force field parameter files, and any statistical analysis scripts were not provided. The manuscript states that three spectrophotometric readings per condition came from the same sample, which limits independent replication.
+
+## Reviewer
+- **Overall assessment** This is a carefully hedged, exploratory study that combines enzyme kinetics with computational methods to ask whether PCA inhibits mushroom tyrosinase. The authors are commendably transparent about the limitations of their data, particularly the non-bonded copper model, the lack of independent replicates, and the absence of a uniquely supported kinetic mechanism. However, the manuscript does not establish a clear case for PCA as a tyrosinase inhibitor. The kinetic evidence is weak, the computational results are explicitly non-committal, and the connection to food industry applications is speculative. The work may be of interest to specialists in phenolic compound enzymology, but it does not currently meet the bar for a high-impact general journal.
+- **Who would be interested in the results, and why** Researchers studying enzymatic browning and tyrosinase inhibitors, particularly those focused on phenolic acids from agro-industrial by-products. The explicit negative or ambiguous findings on mechanism may be useful to those designing more rigorous inhibitor screens. The computational protocol, despite its limitations, could serve as a template for others exploring surface interactions of small molecules with metalloenzymes.
+- **Major strengths** The authors are unusually candid about the limitations of their own work. The use of global nonlinear fitting with AICc comparison is methodologically sound, even if the outcome is inconclusive. The redocking validation is a good practice. The explicit statement that the simulations do not model a functional catalytic center is scientifically honest and prevents overinterpretation.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Experimental design and replication
+  - **Claim pointer** The manuscript claims that PCA was "associated with reduced MT activity" and that kinetic data are "consistent with possible inhibition."
+  - **Evidence pointer** Section 2.1, Figure 1, Table 1, Section 3.1
+  - **Concern** The kinetic experiments used three spectrophotometric readings from the same reaction sample, which are not independent replicates. The manuscript acknowledges this but still presents the data as evidence of inhibition. With n = 1 per condition in terms of independent experiments, the observed rate reductions could be within experimental noise. No error bars, confidence intervals, or statistical tests are provided for the kinetic parameters.
+  - **Why it matters** The central experimental claim of the paper rests on data that cannot be statistically evaluated. Without independent replication, the observed reductions in initial rate cannot be distinguished from random variation. This undermines the primary evidence for PCA as an inhibitor.
+  - **Resolution test** Provide at least three independent experimental replicates per condition, report mean ± SD or SEM, and apply appropriate statistical tests (e.g., ANOVA or nonlinear mixed-effects modeling) to compare rates with and without PCA.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Computational model validity
+  - **Claim pointer** The manuscript states that MD simulations "describe only PCA–surface interactions, not the catalytic center or inhibition mechanism."
+  - **Evidence pointer** Section 2.3, Section 3.3
+  - **Concern** The copper ions were modeled as non-bonded ions and left the active site in all six trajectories. This means the simulations do not represent the actual enzyme active site, which is defined by the dinuclear copper center. The authors acknowledge this, but it fundamentally limits what the simulations can tell us about inhibition. The observed surface interactions are of unknown relevance to any inhibitory mechanism.
+  - **Why it matters** The computational component is presented as a complementary approach to the kinetics, but it cannot address the question of how PCA might inhibit tyrosinase. The simulations are essentially a study of PCA binding to a metal-free protein surface, which is not the biologically relevant state. This limits the contribution of the computational work to the overall hypothesis.
+  - **Resolution test** Use a model with properly coordinated copper ions, including bonded terms or restraints to histidine residues, and demonstrate that the metal center remains intact throughout the simulation. Alternatively, explicitly state that the simulations are not intended to model the active site and remove any implication that they inform on inhibition mechanism.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Claim-evidence alignment
+  - **Claim pointer** The abstract and introduction suggest potential applications in the food industry, and the title emphasizes this framing.
+  - **Evidence pointer** Abstract, Section 1, Section 4
+  - **Concern** The manuscript provides no data on food systems, no comparison with established inhibitors, and no assessment of PCA efficacy in a relevant matrix. The connection to coffee pulp is mentioned only as a motivation, and the authors correctly state that this is a hypothesis. However, the title and framing may overstate the applied relevance.
+  - **Why it matters** Readers interested in food industry applications will find no evidence that PCA works in food products. The exploratory nature of the work should be reflected more clearly in the title and framing to avoid misleading potential users.
+  - **Resolution test** Revise the title and abstract to emphasize the exploratory and mechanistic nature of the study, or add preliminary data in a food-relevant system (e.g., apple or mushroom homogenate).
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Methodological detail
+  - **Affected element** Kinetic assay description
+  - **Evidence pointer** Section 3.1
+  - **Issue** The manuscript does not specify the enzyme concentration, the range of substrate concentrations tested, or the number of substrate concentrations used for the global fits. This information is essential for reproducibility.
+  - **Required correction** Provide full details of the assay conditions, including enzyme units, substrate concentration range, and the number of data points per condition.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Model comparison
+  - **Evidence pointer** Table 2
+  - **Issue** The AICc values are reported, but the manuscript does not state the number of parameters for each model or the sample size used in the AICc calculation. This makes it difficult to assess whether the ΔAICc values are meaningful.
+  - **Required correction** Report the number of parameters per model, the sample size, and the AICc formula used.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Figure clarity
+  - **Affected element** Figure 1
+  - **Evidence pointer** Section 2.1
+  - **Issue** The manuscript refers to Figure 1a and 1b but does not describe what is shown in each panel in the text. The reader cannot easily interpret the figure without a clear legend or in-text description.
+  - **Required correction** Add a clear figure legend and describe each panel in the text.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Literature context
+  - **Affected element** Introduction
+  - **Evidence pointer** Section 1
+  - **Issue** The introduction cites several studies on tyrosinase inhibitors but does not provide a quantitative comparison of PCA's reported activity with other phenolic acids. This would help contextualize the findings.
+  - **Required correction** Add a brief comparison of PCA's reported IC50 or kinetic parameters with those of other phenolic acid inhibitors, if available.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (lack of independent replication) and R1-M2 (non-functional copper model) are the primary technical issues. Without addressing these, the case for PCA as a tyrosinase inhibitor is not established.
+- **Assessment against Nature-style criteria** Originality: Moderate. The combination of kinetics and simulations for PCA is not novel, and the findings are largely inconclusive. Scientific importance: Low to moderate. The work does not resolve a key question in tyrosinase inhibition or food science. Interdisciplinary readership: Limited. The work sits at the intersection of enzymology and computational chemistry but does not offer insights that would attract a broad audience. Technical soundness: The kinetic analysis is methodologically appropriate but underpowered; the computational model is acknowledged as non-physical. Readability for nonspecialists: The manuscript is clearly written and the limitations are well explained, but the technical content is specialized.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript is honest about its limitations, but the central claims are not supported by sufficiently robust data. Major revisions addressing replication and the computational model would be required before the case for PCA as a tyrosinase inhibitor can be considered.
+
+## Risk / unsupported claims
+- The claim that PCA is "associated with reduced MT activity" is unsupported due to lack of independent replication.
+- The claim that kinetic data are "consistent with possible inhibition" is weak, as interference with the dopachrome signal was not excluded.
+- The docking and MD results are presented as exploratory, but the simulations do not model a functional enzyme, so any implication of relevance to inhibition is unsupported.
+- The connection to food industry applications and coffee pulp valorization is speculative and not supported by any data in the manuscript.

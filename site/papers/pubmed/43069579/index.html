@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peptide docking methods underperform for binding pockets that are intrinsically disordered. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Peptide docking methods underperform for binding pockets that are intrinsically disordered.</h1>
+      <div class="meta">Basu, Sushmita; Zhang, Zicong; Wuyun, Qiqige; Kihara, Daisuke; Kurgan, Lukasz</div>
+      <div class="meta muted">
+        
+        <span class="journal">Protein science : a publication of the Protein Society</span>
+        · 2026-11-23
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43069579/">原文</a>
+      </div>
+      <p class="one-liner">该文系统评估了AlphaFold-Multimer、DistPepFold和AlphaFold3在肽-蛋白对接中，发现结合位点内在无序会显著降低预测精度且置信度虚高，并建议显式处理无序区域以改进建模，直接聚焦蛋白质-肽复合物结构预测这一核心计算问题。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Deep learning-based approaches, including AlphaFold, have transformed protein structure prediction. However, they face challenges in key application areas, including predicting protein-peptide complexes. Studies have shown that AlphaFold struggles to accurately model intrinsically disordered regions, which frequently occur at peptide-binding sites. We benchmarked three state-of-the-art structure prediction methods for peptide docking, including AlphaFold-Multimer, DistPepFold, and AlphaFold3, to assess whether their predictive performance is affected by the presence of disorder in binding sites. Using a recently published benchmark dataset of 222 protein-peptide complexes, we found that prediction accuracy is high for fully structured interaction sites but drops significantly for disordered binding interfaces, irrespective of the docking tool used, even when sequence-based predictions are used to detect intrinsic disorder. We evaluated two distinct and popular disorder predictors and found that both can be used to identify lower-performing predictions of protein-peptide interactions, facilitating this analysis across all protein sequences. Stratified analyses showed that the association between predicted interface disorder and lower docking accuracy persists across single-chain and multichain substrates, complexes involving short and long peptide ligands, and both low- and high-contact-density interactions. Importantly, while docking accuracy declines, the confidence scores produced by the evaluated methods remain relatively high, indicating overconfidence in cases with substantial (putative) disorder and potentially misinforming end users. These results show the value of disorder predictions in flagging potentially low-quality predictions of protein-peptide complexes and highlight the need to develop improved approaches to protein-peptide complex modeling, potentially through the explicit treatment of disordered regions.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">基于深度学习的方法，包括AlphaFold，已经变革了蛋白质结构预测。然而，它们在关键应用领域面临挑战，包括预测蛋白质-肽复合物。研究表明，AlphaFold难以准确建模 intrinsically disordered regions（内在无序区域），这些区域经常出现在肽结合位点。我们对三种最先进的结构预测方法进行了基准测试，用于肽对接，包括AlphaFold-Multimer、DistPepFold和AlphaFold3，以评估其预测性能是否受结合位点中无序性的影响。利用最近发布的一个包含222个蛋白质-肽复合物的基准数据集，我们发现，对于完全结构化的相互作用位点，预测准确性较高，但对于无序结合界面，准确性显著下降，无论使用哪种对接工具，即使使用基于序列的预测来检测内在无序性也是如此。我们评估了两种不同且流行的无序预测器，发现两者均可用于识别蛋白质-肽相互作用的较低性能预测，从而促进对所有蛋白质序列的此分析。分层分析显示，预测的界面无序性与较低对接准确性之间的关联在单链和多链底物、涉及短和长肽配体的复合物，以及低和高接触密度相互作用中均持续存在。重要的是，尽管对接准确性下降，所评估方法产生的置信度分数仍相对较高，表明在存在大量（推定）无序性的情况下过度自信，可能误导最终用户。这些结果显示了无序预测在标记潜在低质量蛋白质-肽复合物预测中的价值，并强调了开发改进的蛋白质-肽复合物建模方法的必要性，可能通过显式处理无序区域来实现。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Peptide docking methods underperform for binding pockets that are intrinsically disordered</li>
+<li><strong>作者</strong>：Basu, Sushmita; Zhang, Zicong; Wuyun, Qiqige; Kihara, Daisuke; Kurgan, Lukasz</li>
+<li><strong>单位</strong>：未提供（PubMed 记录未列出作者单位）</li>
+<li><strong>期刊/平台</strong>：Protein Science（蛋白质学会官方期刊）</li>
+<li><strong>年份</strong>：2026（在线日期 2026-11-23）</li>
+<li><strong>论文类型</strong>：基准评测研究（benchmark study）</li>
+<li><strong>领域</strong>：蛋白质-多肽对接 × 固有无序区域 × 深度学习结构预测</li>
+<li><strong>关键词</strong>：peptide docking; intrinsically disordered regions; AlphaFold-Multimer; AlphaFold3; DistPepFold; disorder prediction; benchmark</li>
+<li><strong>DOI/arXiv</strong>：10.1002/pro.70881</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：222 个蛋白质-多肽复合物的基准数据集（作者称"recently published benchmark dataset"，未提供具体来源标识）</li>
+<li><strong>阅读日期</strong>：2026-11-23（基于在线日期）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构预测 × 固有无序区域」交叉领域，聚焦于评估深度学习对接工具（AlphaFold-Multimer、AlphaFold3、DistPepFold）在结合位点含固有无序区域时的性能退化问题，并验证无序预测器作为质量筛选工具的可行性。该文不提出新方法，而是对现有工具进行系统性的性能审计，属于「方法评估与局限性刻画」类工作。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过基准测试 222 个蛋白质-多肽复合物，发现当结合口袋含有固有无序区域时，AlphaFold-Multimer、DistPepFold 和 AlphaFold3 三种对接工具的预测精度均显著下降，但置信度分数仍保持较高水平，表明这些工具在无序界面上存在系统性过度自信。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：蛋白质-多肽对接工具（AlphaFold-Multimer、DistPepFold、AlphaFold3）的预测性能是否受结合位点固有无序性的影响？如果受影响，无序预测器能否用于识别低质量预测？</li>
+<li><strong>为什么重要</strong>：蛋白质-多肽相互作用在信号转导、免疫应答等过程中至关重要，而多肽结合位点常位于固有无序区域。如果现有工具在这些界面上系统性失效且用户无法察觉，将误导下游生物学结论。</li>
+<li><strong>现有方法为何不足</strong>：已有研究指出 AlphaFold 对固有无序区域建模困难，但缺乏系统性的、跨工具的定量评估，也缺乏将无序预测作为质量筛选手段的验证。</li>
+<li><strong>精确研究问题</strong>：Can disorder predictions flag low-quality peptide docking predictions across different docking tools and complex types?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文摘要及该领域公开知识构建，标注为「经外部核验」的部分基于领域共识，其余为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统对接（~2000s-2010s）</td>
+<td>HADDOCK、ClusPro、ZDOCK</td>
+<td>物理/知识势能驱动，可解释性强</td>
+<td>对构象变化大的无序区域处理能力弱</td>
+<td>本文未直接评测此类方法</td>
+</tr>
+<tr>
+<td>深度学习单链预测（2018-2021）</td>
+<td>AlphaFold2</td>
+<td>高精度单链结构预测</td>
+<td>对多肽复合物及无序区域表现不佳</td>
+<td>背景铺垫</td>
+</tr>
+<tr>
+<td>深度学习复合物预测（2021-2023）</td>
+<td>AlphaFold-Multimer</td>
+<td>多链复合物预测能力</td>
+<td>对无序结合位点精度下降</td>
+<td>本文评测对象之一</td>
+</tr>
+<tr>
+<td>新一代生成式预测（2023-2024）</td>
+<td>AlphaFold3</td>
+<td>更广泛的分子类型支持</td>
+<td>对无序界面的表现未知</td>
+<td>本文评测对象之一</td>
+</tr>
+<tr>
+<td>专用多肽对接（2020s）</td>
+<td>DistPepFold</td>
+<td>专为多肽-蛋白对接设计</td>
+<td>对无序界面的表现未知</td>
+<td>本文评测对象之一</td>
+</tr>
+<tr>
+<td>无序预测（2000s-至今）</td>
+<td>多种序列-based disorder predictors</td>
+<td>可从序列直接预测无序区域</td>
+<td>预测本身有误差</td>
+<td>本文将其作为质量筛选工具</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：首次系统性地跨三种 SOTA 对接工具，验证「结合位点无序性 → 对接精度下降」这一关联的普遍性，并证明无序预测器可作为通用的低质量预测筛选工具。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无序结合位点导致对接精度下降</td>
+<td>含无序界面的复合物预测精度显著低于完全结构化界面</td>
+<td>深度学习模型训练数据中无序界面样本不足，且无序区域构象多样性高</td>
+<td>摘要："prediction accuracy is high for fully structured interaction sites but drops significantly for disordered binding interfaces"</td>
+</tr>
+<tr>
+<td>置信度分数与精度脱节</td>
+<td>精度下降时置信度仍保持较高</td>
+<td>模型对无序区域的校准不足，未将无序性纳入不确定性估计</td>
+<td>摘要："confidence scores produced by the evaluated methods remain relatively high, indicating overconfidence"</td>
+</tr>
+<tr>
+<td>问题跨工具普遍存在</td>
+<td>三种工具均受影响</td>
+<td>可能是训练数据分布或模型架构的共性问题</td>
+<td>摘要："irrespective of the docking tool used"</td>
+</tr>
+<tr>
+<td>问题跨复合物类型普遍存在</td>
+<td>单链/多链底物、短/长多肽、低/高接触密度均受影响</td>
+<td>无序性对对接的影响是系统性的，而非特定子集特有</td>
+<td>摘要："persists across single-chain and multichain substrates, complexes involving short and long peptide ligands, and both low- and high-contact-density interactions"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+- 使用 222 个蛋白质-多肽复合物的基准数据集
+- 运行三种 SOTA 对接工具：AlphaFold-Multimer、DistPepFold、AlphaFold3
+- 使用两种不同的序列-based 无序预测器识别结合位点的无序性
+- 分层分析（stratified analysis）验证关联的稳健性
+- 比较预测精度与置信度分数</p>
+<p><strong>2) 核心洞察</strong>：
+- 无序性不是对接工具性能波动的次要因素，而是系统性影响精度的主导变量
+- 无序预测器可以作为「质量筛选器」——在无需知道真实结构的情况下，预先识别可能失败的对接预测
+- 置信度分数在无序界面上不可靠，不能作为质量代理指标</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 深度学习结构预测模型的「自信失败」模式（confident failure）是一个普遍风险，尤其在训练数据覆盖不足的构象空间（如无序区域）
+- 将独立的、廉价的序列特征预测器（如无序预测）作为结构预测质量的先验筛选器，是一种低成本、可迁移的质量控制策略
+- 对蛋白质-多肽对接而言，显式建模无序区域的构象系综可能比追求单一高置信度结构更合理</p>
+<hr />
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：222 个蛋白质-多肽复合物的氨基酸序列（及可能的已知结合位点信息，摘要未详述）</p>
+<p><strong>输出</strong>：每个复合物的预测结构、预测精度评估、置信度分数、结合位点无序性标注</p>
+<p><strong>模块</strong>：
+1. 对接工具模块：AlphaFold-Multimer、DistPepFold、AlphaFold3
+2. 无序预测模块：两种不同的序列-based disorder predictors
+3. 精度评估模块：对接预测与实验结构的比较
+4. 分层分析模块：按底物链数、多肽长度、接触密度分层</p>
+<p><strong>训练</strong>：不涉及（所有工具均为预训练模型，本文为推理阶段评测）</p>
+<p><strong>工具</strong>：三种对接工具 + 两种无序预测器（具体名称未在摘要中提供）</p>
+<p><strong>假设</strong>：
+- 结合位点的无序性可以通过序列-based 预测器可靠识别
+- 对接精度可以通过与实验结构的比较客观量化
+- 分层分析可以揭示关联的边界条件</p>
+<p><strong>文字流程</strong>：
+1. 收集 222 个蛋白质-多肽复合物基准数据集
+2. 对每个复合物运行三种对接工具，获得预测结构及置信度分数
+3. 使用两种无序预测器对结合位点区域进行无序性标注
+4. 将复合物分为「完全结构化界面」与「含无序界面」两组
+5. 比较两组间的对接精度，验证精度下降的统计显著性
+6. 进行分层分析，检验关联在不同复合物子集中的稳健性
+7. 比较精度与置信度分数的关系，评估置信度作为质量指标的有效性</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对接工具（×3）</td>
+<td>生成蛋白质-多肽复合物结构预测</td>
+<td>核心评测对象</td>
+<td>输入：序列；输出：预测结构+置信度</td>
+<td>摘要明确列出三种工具</td>
+<td>无法评测工具间差异</td>
+</tr>
+<tr>
+<td>无序预测器（×2）</td>
+<td>从序列识别结合位点无序性</td>
+<td>提供无序性标注，无需实验结构</td>
+<td>输入：序列；输出：无序/有序标注</td>
+<td>摘要："two distinct and popular disorder predictors"</td>
+<td>无法区分无序界面的复合物</td>
+</tr>
+<tr>
+<td>精度评估</td>
+<td>量化预测与实验结构的偏差</td>
+<td>客观衡量对接性能</td>
+<td>输入：预测结构+实验结构；输出：精度指标</td>
+<td>摘要："prediction accuracy is high...drops significantly"</td>
+<td>无法量化性能差异</td>
+</tr>
+<tr>
+<td>分层分析</td>
+<td>检验关联的边界条件</td>
+<td>验证结论的普适性</td>
+<td>输入：复合物子集划分；输出：各子集的精度-无序关联</td>
+<td>摘要："persists across single-chain and multichain substrates..."</td>
+<td>无法判断关联是否局限于特定子集</td>
+</tr>
+<tr>
+<td>置信度-精度对比</td>
+<td>评估置信度作为质量指标的有效性</td>
+<td>检验模型校准程度</td>
+<td>输入：置信度分数+精度；输出：二者相关性</td>
+<td>摘要："confidence scores...remain relatively high, indicating overconfidence"</td>
+<td>无法揭示过度自信问题</td>
+</tr>
+</tbody>
+</table>
+<p><strong>消融效应说明</strong>：本文为评测研究，未进行模块消融。上述「移除影响」为基于摘要逻辑的预期推断 [Analysis]。</p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。本文为基准评测研究，摘要中未包含任何数学公式或统计模型描述。精度指标（如 RMSD、DockQ 等）的具体定义未在摘要中提供。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：222 个蛋白质-多肽复合物（来源为"recently published benchmark dataset"，具体数据集名称未提供）</p>
+<p><strong>规模</strong>：222 个复合物</p>
+<p><strong>指标</strong>：预测精度（具体指标未在摘要中说明，推测为 docking 领域常用指标如 RMSD、DockQ、iRMSD 等）</p>
+<p><strong>基线</strong>：完全结构化界面的复合物作为对照基线</p>
+<p><strong>评测协议</strong>：
+- 三种对接工具分别运行
+- 两种无序预测器独立标注
+- 分层分析按底物链数（单链/多链）、多肽长度（短/长）、接触密度（低/高）划分</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主效应检验</td>
+<td>无序界面导致精度下降</td>
+<td>无序界面 vs 完全结构化界面</td>
+<td>无序界面精度显著下降</td>
+<td>无序性损害对接精度</td>
+<td>未说明下降幅度、效应量</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>跨工具一致性</td>
+<td>问题普遍存在</td>
+<td>三种工具分别检验</td>
+<td>三种工具均受影响</td>
+<td>问题非工具特有</td>
+<td>未说明工具间下降程度差异</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>无序预测器筛选</td>
+<td>无序预测可识别低质量预测</td>
+<td>两种无序预测器分别检验</td>
+<td>两种均可用于识别</td>
+<td>无序预测可作为通用筛选工具</td>
+<td>未说明预测器间一致性、误报率</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>分层分析</td>
+<td>关联跨子集稳健</td>
+<td>单链/多链、短/长多肽、低/高接触密度</td>
+<td>所有子集均保持关联</td>
+<td>关联具有普适性</td>
+<td>未说明各子集效应量差异</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>置信度-精度关系</td>
+<td>置信度在无序界面不可靠</td>
+<td>精度 vs 置信度分数</td>
+<td>精度下降但置信度保持高位</td>
+<td>模型过度自信</td>
+<td>未量化过度自信程度</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限蛋白质-多肽对接，不涉及蛋白质-蛋白质对接、小分子对接或核酸复合物</li>
+<li><strong>工具范围</strong>：仅限 AlphaFold-Multimer、DistPepFold、AlphaFold3 三种深度学习工具，不涵盖传统对接方法</li>
+<li><strong>无序定义</strong>：基于序列-based 预测器的无序性标注，非实验验证的无序区域</li>
+<li><strong>数据集边界</strong>：222 个复合物，可能偏向特定类型的蛋白质-多肽相互作用</li>
+<li><strong>端到端状态</strong>：本文为纯评测研究，未提出改进方法，未进行端到端验证</li>
+<li><strong>oracle 输入</strong>：无序预测器为独立工具，不依赖对接结果；对接工具输入为序列（可能包含已知结合位点信息，摘要未详述）</li>
+<li><strong>算力成本</strong>：未报告</li>
+<li><strong>最难情形</strong>：未明确说明哪些复合物类型最难预测</li>
+<li><strong>不确定性</strong>：未报告置信区间、效应量、统计检验细节</li>
+<li><strong>历史数据依赖</strong>：依赖基准数据集的实验结构作为真值</li>
+</ul>
+<p><strong>有边界的复述</strong>：在 222 个蛋白质-多肽复合物中，当结合位点被序列-based 预测器标注为含固有无序区域时，三种深度学习对接工具的预测精度均低于完全结构化界面的复合物，且置信度分数未相应降低。该结论适用于所评测的工具、数据集和无序预测器范围，不构成对所有对接方法的普适性声明。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 数据集规模为 222 个复合物，可能限制统计功效
+- 无序性基于预测器标注而非实验验证
+- 仅评测了三种工具，未覆盖全部 SOTA 方法</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无序性基于预测器标注</td>
+<td>预测器本身有误差，可能将有序区域误标为无序，或反之</td>
+<td>若标注不准确，核心关联可能被稀释或夸大</td>
+<td>使用实验验证的无序区域（如 NMR 或 X-ray 的 B-factor 异常）进行敏感性分析</td>
+<td>摘要："using sequence-based predictions to detect intrinsic disorder"</td>
+</tr>
+<tr>
+<td>未报告效应量</td>
+<td>精度下降可能统计显著但实际幅度很小</td>
+<td>影响实际应用价值判断</td>
+<td>查阅全文中的效应量指标（如中位 RMSD 差异、DockQ 分数差）</td>
+<td>摘要仅定性描述"drops significantly"</td>
+</tr>
+<tr>
+<td>置信度-精度脱节的解释</td>
+<td>过度自信可能源于模型架构的校准问题，而非无序性本身</td>
+<td>区分「无序导致」与「模型普遍校准差」</td>
+<td>在完全结构化界面上检验置信度-精度相关性</td>
+<td>摘要："confidence scores...remain relatively high"</td>
+</tr>
+<tr>
+<td>数据集可能偏向特定复合物类型</td>
+<td>222 个复合物的组成可能影响结论外推</td>
+<td>影响结论的普适性</td>
+<td>检查数据集组成是否覆盖多样化的蛋白质家族、结合模式</td>
+<td>摘要未提供数据集组成信息</td>
+</tr>
+<tr>
+<td>未比较传统对接方法</td>
+<td>传统方法可能在无序界面上表现不同</td>
+<td>影响对「深度学习工具」vs「传统方法」的结论区分</td>
+<td>增加 HADDOCK、ClusPro 等传统方法作为对照</td>
+<td>摘要仅评测三种深度学习方法</td>
+</tr>
+<tr>
+<td>无序预测器与对接工具可能共享训练数据偏差</td>
+<td>若两者在相似数据上训练，关联可能反映共同偏差而非真实生物学</td>
+<td>影响因果推断</td>
+<td>检查训练数据重叠情况</td>
+<td>[Analysis] 基于领域知识推断</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>无序预测作为质量筛选器的可迁移思路</strong>：本文验证了「用独立、廉价的序列特征预测器预先标记高风险预测」的策略。该思路可迁移至蛋白质结构预测的其他场景——例如在 AlphaFold 预测中，用 pLDDT 或溶剂可及性预测作为局部可信度先验，或在分子对接中，用界面残基的预测无序性作为结果可靠性标记。</p>
+</li>
+<li>
+<p><strong>置信度分数不可盲信</strong>：深度学习模型在分布外数据（如无序界面）上可能保持高置信度但精度下降。这提示在蛋白质结构相关计算中，应建立独立的校准验证流程，而非依赖模型自带置信度。</p>
+</li>
+<li>
+<p><strong>分层分析验证关联稳健性</strong>：本文通过按底物链数、多肽长度、接触密度分层，验证了「无序→精度下降」关联的普适性。这种分层验证策略可迁移至其他基准评测研究，用于检验结论的边界条件。</p>
+</li>
+<li>
+<p><strong>跨工具评测的必要性</strong>：同时评测多种 SOTA 工具（而非单一工具）能揭示问题的系统性，避免将工具特有缺陷误判为普遍规律。该设计可迁移至任何方法比较研究。</p>
+</li>
+<li>
+<p><strong>对无序界面显式建模的需求</strong>：本文结果暗示，对含无序结合位点的蛋白质-多肽复合物，可能需要显式建模构象系综而非单一结构。这为「无序区域 × 构象采样」方向提供了动机——例如用 MD 模拟或生成式模型对无序界面进行系综采样。</p>
+</li>
+<li>
+<p><strong>基准数据集的价值</strong>：222 个复合物的基准数据集本身可作为该领域的标准评测资源，用于未来新方法的性能对比。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold 对无序区域的建模困难</strong>：已有研究（如 Ruff &amp; Pappu, 2021; 以及 AlphaFold2 原始论文中关于 pLDDT 与无序区域的讨论）指出 AlphaFold 对固有无序蛋白的预测置信度低。本文将该观察扩展到多肽对接场景，并系统量化了影响。</li>
+<li><strong>蛋白质-多肽对接的挑战</strong>：与蛋白质-蛋白质对接相比，多肽对接因多肽柔性大、结合界面小，历来更具挑战性。本文结果进一步表明，无序界面是其中的极端困难情形。</li>
+<li><strong>无序蛋白-多肽相互作用</strong>：已知许多信号通路中的多肽识别事件发生在无序区域（如线性基序介导的相互作用）。本文为这一生物学现象提供了计算建模层面的量化证据。</li>
+<li><strong>置信度校准问题</strong>：深度学习模型在分布外数据上的过度自信是机器学习领域的已知问题（如 Guo et al., 2017 关于神经网络校准的研究）。本文将这一通用问题具体化到蛋白质结构预测领域。</li>
+<li><strong>可迁移方向</strong>：本文的「无序预测作为质量筛选」策略，可类比于 AlphaFold 中 pLDDT 作为局部可信度指标的使用，但本文证明序列-based 无序预测器可作为独立于结构预测模型的先验筛选工具。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<p><strong>候选 1：无序感知的多肽对接置信度校准方法</strong>
+- <strong>来源局限/观察</strong>：本文发现现有工具在无序界面上过度自信，但未提出解决方案。
+- <strong>核心假设</strong>：将无序预测分数作为额外特征，可以校准对接置信度，使其在无序界面上更准确反映真实精度。
+- <strong>相对本文的增量</strong>：从「发现问题」推进到「解决问题」，提出可操作的校准框架。
+- <strong>初步方法</strong>：在现有对接工具的输出基础上，训练一个轻量级校准模型，输入为工具置信度分数+无序预测分数+界面特征，输出为校准后的精度估计。在 222 复合物数据集上验证。
+- <strong>验证方式</strong>：比较校准前后置信度与精度的相关性（如 Spearman ρ），以及校准误差（如 Brier score）。
+- <strong>可能的失败模式</strong>：无序预测本身误差较大，可能无法提供足够的校准信号；校准模型可能过拟合特定工具。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 2：无序界面的构象系综对接框架</strong>
+- <strong>来源局限/观察</strong>：本文表明单一结构预测在无序界面上系统性失败，暗示需要系综方法。
+- <strong>核心假设</strong>：对无序结合位点，生成多个构象的系综并进行系综对接，比单一结构预测更准确。
+- <strong>相对本文的增量</strong>：将本文的诊断性发现转化为建设性方法。
+- <strong>初步方法</strong>：使用 MD 模拟或生成式模型（如扩散模型）对无序区域生成构象系综，将每个构象分别对接，聚合结果。与单一结构预测对比。
+- <strong>验证方式</strong>：在 222 复合物数据集上比较系综方法与单一预测的对接精度。
+- <strong>可能的失败模式</strong>：系综采样可能无法覆盖功能相关构象；计算成本显著增加。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 3：无序感知的对接训练数据增强</strong>
+- <strong>来源局限/观察</strong>：本文推测模型在无序界面上表现差可能源于训练数据中无序界面样本不足。
+- <strong>核心假设</strong>：在训练数据中增加无序界面的复合物样本，可以提升模型在无序界面上的泛化能力。
+- <strong>相对本文的增量</strong>：从数据角度解决本文揭示的问题。
+- <strong>初步方法</strong>：从 PDB 中筛选含无序界面的复合物，或通过人工引入无序区域的方式增强训练集，重新训练或微调现有对接模型。
+- <strong>验证方式</strong>：在独立测试集上比较增强前后模型在无序界面上的精度。
+- <strong>可能的失败模式</strong>：无序界面复合物的实验结构本身稀缺，数据增强可能有限；模型可能过拟合增强数据的特定模式。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 4：无序预测分数作为对接质量的通用先验</strong>
+- <strong>来源局限/观察</strong>：本文验证了两种无序预测器均可识别低质量对接预测，但未测试更多预测器或跨任务泛化。
+- <strong>核心假设</strong>：无序预测分数可作为蛋白质-蛋白质对接、小分子对接等任务的通用质量先验。
+- <strong>相对本文的增量</strong>：将本文的发现从多肽对接扩展到更广泛的对接任务。
+- <strong>初步方法</strong>：在蛋白质-蛋白质对接和小分子对接数据集上，检验结合位点无序性与对接精度的关联。
+- <strong>验证方式</strong>：计算无序预测分数与对接精度的相关性，并检验其作为筛选器的 AUC。
+- <strong>可能的失败模式</strong>：不同对接任务的失败模式可能不同，无序性的影响可能不具普适性。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 5：无序界面的多肽结合机制分类</strong>
+- <strong>来源局限/观察</strong>：本文发现无序界面导致精度下降，但未区分不同类型的无序结合模式（如折叠偶联结合 vs 系综结合）。
+- <strong>核心假设</strong>：不同类型的无序结合模式对对接精度的影响不同，需要不同的建模策略。
+- <strong>相对本文的增量</strong>：从「无序性有无」推进到「无序性类型」的细粒度分析。
+- <strong>初步方法</strong>：基于实验数据（如 NMR 化学位移、HDX 数据）对 222 个复合物中的无序界面进行分类，分别检验各类别的对接精度。
+- <strong>验证方式</strong>：比较不同无序结合模式类别间的对接精度差异。
+- <strong>可能的失败模式</strong>：实验数据可能不足以支撑细粒度分类；类别间差异可能不显著。
+- <strong>创新状态</strong>：unverified</p></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no access to full text, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors benchmark three peptide docking methods (AlphaFold-Multimer, DistPepFold, AlphaFold3) on a dataset of 222 protein-peptide complexes and report that prediction accuracy is significantly lower for binding sites predicted to be intrinsically disordered, while confidence scores remain high, suggesting overconfidence and a need for disorder-aware modeling approaches.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no numerical results, statistical tests, dataset details, or method parameters are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, benchmark dataset description, disorder predictor outputs, docking accuracy metrics, confidence score distributions, stratified analysis details, and any figures or tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract addresses a timely and practically important question in computational structural biology, namely whether intrinsic disorder at peptide-binding interfaces degrades docking performance and whether disorder predictors can flag low-quality predictions. The claim is plausible and consistent with prior observations about AlphaFold limitations on disordered regions. However, the abstract provides no quantitative evidence, no statistical comparisons, and no methodological detail, making the core claims unverifiable from the supplied material. The conclusion that disorder predictions can identify lower-performing predictions is potentially valuable but currently rests on assertions rather than demonstrated results.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians developing or using protein-peptide docking tools, structural biologists studying intrinsically disordered proteins and their binding mechanisms, and developers of deep learning-based structure prediction methods. The findings could inform practical decisions about when to trust docking predictions and guide future method development for disordered interfaces.</li>
+<li><strong>Major strengths</strong> The question is well motivated and clinically relevant to the field. The use of multiple state-of-the-art methods and a benchmark dataset of reasonable size (222 complexes) is appropriate. The stratified analyses across substrate type, peptide length, and contact density suggest a thorough evaluation design. The observation about overconfidence in confidence scores is an important practical concern.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract claims that "prediction accuracy is high for fully structured interaction sites but drops significantly for disordered binding interfaces, irrespective of the docking tool used."</li>
+<li><strong>Evidence pointer</strong> Abstract only; no figures, tables, or numerical results provided</li>
+<li><strong>Concern</strong> No quantitative data are presented to support the claimed drop in accuracy. The magnitude of the effect, statistical significance, and variability across methods are not reported. Without these, the claim cannot be evaluated.</li>
+<li><strong>Why it matters</strong> The central conclusion of the paper depends on demonstrating a significant and consistent performance difference. A qualitative statement without numbers is insufficient for a scientific claim of this nature.</li>
+<li><strong>Resolution test</strong> Provide accuracy metrics (e.g., DockQ, CAPRI criteria, or interface RMSD) for disordered versus structured interfaces for each method, with confidence intervals and statistical tests (e.g., Wilcoxon or permutation tests).</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological transparency</li>
+<li><strong>Claim pointer</strong> The abstract states that "both can be used to identify lower-performing predictions of protein-peptide interactions" referring to two disorder predictors.</li>
+<li><strong>Evidence pointer</strong> Abstract only; predictor names and thresholds not specified</li>
+<li><strong>Concern</strong> The identity of the two disorder predictors is not disclosed, nor is the threshold used to classify interfaces as disordered. The claim that both predictors can identify lower-performing predictions requires details on how disorder was defined and how the classification was validated.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement. Without naming the predictors and specifying thresholds, other researchers cannot apply or test the proposed flagging approach.</li>
+<li><strong>Resolution test</strong> Specify the disorder predictors (e.g., IUPred3, flDPnn), the disorder score threshold, and provide a confusion matrix or ROC-style analysis showing sensitivity and specificity for detecting low-quality predictions.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Overconfidence claim</li>
+<li><strong>Claim pointer</strong> The abstract claims that "confidence scores produced by the evaluated methods remain relatively high, indicating overconfidence in cases with substantial (putative) disorder."</li>
+<li><strong>Evidence pointer</strong> Abstract only; no confidence score distributions or correlation analyses provided</li>
+<li><strong>Concern</strong> The claim of overconfidence requires demonstrating that confidence scores do not decrease in line with accuracy for disordered interfaces. No data on confidence score distributions, their relationship to accuracy, or any calibration analysis are presented.</li>
+<li><strong>Why it matters</strong> This is a novel and practically important claim, but it is also the most specific and testable. Without evidence, it remains an unsupported assertion.</li>
+<li><strong>Resolution test</strong> Show scatter plots or boxplots of confidence scores versus accuracy for disordered and structured interfaces, and report a calibration metric (e.g., expected calibration error) for each method.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Dataset description</li>
+<li><strong>Evidence pointer</strong> Abstract only</li>
+<li><strong>Issue</strong> The abstract refers to "a recently published benchmark dataset of 222 protein-peptide complexes" but does not cite or describe the dataset, its composition, or how complexes were selected.</li>
+<li><strong>Required correction</strong> Provide a citation for the benchmark dataset and briefly describe its inclusion criteria and any potential biases.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> Use of "intrinsically disordered"</li>
+<li><strong>Evidence pointer</strong> Abstract only</li>
+<li><strong>Issue</strong> The abstract uses "intrinsically disordered" and "putative disorder" interchangeably, which may confuse readers about whether disorder is experimentally determined or computationally predicted.</li>
+<li><strong>Required correction</strong> Clearly distinguish between experimentally characterized disorder and disorder predicted by the two predictors, and use consistent terminology throughout.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scope</li>
+<li><strong>Affected element</strong> Generalizability statement</li>
+<li><strong>Evidence pointer</strong> Abstract only</li>
+<li><strong>Issue</strong> The abstract claims the findings "facilitate this analysis across all protein sequences," which is an overstatement given that only two disorder predictors and three docking methods were tested.</li>
+<li><strong>Required correction</strong> Soften the claim to reflect the tested methods and predictors, e.g., "suggest that this approach may generalize to other predictors and methods."</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The abstract lacks all quantitative evidence needed to support the primary claims of performance drop, predictor utility, and overconfidence. Without these, the case is not established.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is moderate; the question is relevant but builds on known limitations of AlphaFold with disordered regions. Scientific importance is potentially high for the peptide docking community, but the contribution is incremental unless the overconfidence finding is novel and well supported. Interdisciplinary readership is plausible, spanning structural biology, bioinformatics, and machine learning. Technical soundness cannot be assessed from the abstract alone, as no methods or results are presented. Readability for nonspecialists is adequate, though the abstract uses field-specific terms without definition.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a plausible and interesting hypothesis, but the absence of quantitative results, methodological detail, and statistical support means the claims cannot be evaluated. A revised version with full evidence would be needed to assess whether the case is convincing.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that prediction accuracy "drops significantly" for disordered interfaces is unsupported without numerical data and statistical tests.</li>
+<li>The claim that two disorder predictors "can be used to identify lower-performing predictions" is unsupported without naming the predictors, specifying thresholds, and providing validation metrics.</li>
+<li>The claim of "overconfidence" in confidence scores is unsupported without calibration or correlation analyses.</li>
+<li>The statement that the approach "facilitate[s] this analysis across all protein sequences" is an overgeneralization beyond the tested methods and predictors.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

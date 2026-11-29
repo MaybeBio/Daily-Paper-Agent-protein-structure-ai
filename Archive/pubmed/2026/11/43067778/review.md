@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present AMES, an atomistic molecular evolution simulator, and use it to simulate evolution of short RNA molecules and RNA-peptide complexes. They report that short random peptides accelerate RNA evolution, stabilize RNA folds, and increase structural diversity of evolving RNA molecules, supporting a hypothesis of an "RNA-peptide world" preceding the translation system.
+- **Visible evidence base** Abstract text only; no quantitative results, simulation details, or comparative analyses are available
+- **Missing materials affecting confidence** Full manuscript, methods description, simulation parameters, force field details, validation benchmarks, all figures and tables, statistical analyses, and any comparison with experimental or prior computational results
+
+## Reviewer
+- **Overall assessment** The abstract presents an intriguing hypothesis and a potentially valuable computational tool, but the evidence provided is insufficient to evaluate the validity of the central claims. The qualitative statements about peptide effects on RNA evolution lack quantitative support, and the connection between simulation outcomes and the proposed "RNA-peptide world" scenario remains speculative. The work may be of interest to the origin-of-life community, but the current abstract does not establish the case.
+- **Who would be interested in the results, and why** Researchers in origin of life studies, RNA biochemistry, prebiotic chemistry, and computational molecular evolution would be interested. The proposed RNA-peptide world hypothesis and the AMES simulator could provide a new framework for studying early molecular evolution, and the tool may be useful for others modeling prebiotic systems.
+- **Major strengths** The hypothesis is conceptually novel and addresses a central gap in origin-of-life research. The development of a dedicated atomistic evolution simulator is a potentially significant methodological contribution. The abstract clearly frames the question and the proposed answer.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "short random peptides accelerate RNA evolution, stabilize RNA folds, and boost the structural diversity of evolving RNA molecules"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The central claim is presented as a qualitative summary without any quantitative data. No metrics for "acceleration," "stabilization," or "diversity" are given. There are no effect sizes, confidence intervals, or statistical tests reported. The comparison between RNA-only and RNA-peptide simulations is asserted but not demonstrated.
+  - **Why it matters** Without quantitative evidence, the reader cannot assess the magnitude or robustness of the reported effects. The claim is the foundation for the entire RNA-peptide world hypothesis, and it must be supported by reproducible numbers.
+  - **Resolution test** Provide quantitative results from the simulations, including at least one primary metric per claim (e.g., evolutionary rate, fold stability measure, structural diversity index) with appropriate statistical comparisons between conditions.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** "We developed AMES, Atomistic Molecular Evolution Simulator, and employed it to perform computer simulations"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** No details of the simulator are provided. The force field, mutation model, selection scheme, sequence length, simulation time, and number of replicates are all absent. Without this information, the reliability and generalizability of the results cannot be evaluated.
+  - **Why it matters** Computational simulations are only meaningful if the underlying model is described and justified. The reader cannot determine whether the results are artifacts of specific parameter choices or robust findings.
+  - **Resolution test** Describe the AMES architecture, the physical model, the evolutionary algorithm, and the parameter settings. Provide validation against known RNA structures or experimental data.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim scope
+  - **Claim pointer** "These interactions could drive the evolution of diverse RNA structures and activities, and eventually, of the translation machinery"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract extrapolates from short-term simulations of short molecules to the origin of the translation machinery. This is a massive evolutionary leap that is not supported by the presented evidence. The simulations likely cover only a tiny fraction of evolutionary time and molecular complexity relevant to translation emergence.
+  - **Why it matters** The hypothesis is framed as a solution to a major open problem, but the evidence only addresses a limited simulation scenario. Overclaiming the implications weakens the scientific credibility of the work.
+  - **Resolution test** Clearly separate the direct simulation results from the speculative evolutionary scenario. Provide a reasoned argument, with references to relevant literature, for how the observed effects could scale to translation emergence, or explicitly label this as a hypothesis requiring further testing.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The phrase "RNA-peptide world" is introduced as a hypothesis but is not clearly defined. It is unclear whether this is a replacement for the RNA world concept or a modification of it.
+  - **Required correction** Define the term explicitly and state how it relates to existing origin-of-life scenarios.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Simulation description
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract does not state whether the simulations are deterministic or stochastic, nor whether multiple independent runs were performed.
+  - **Required correction** Specify the stochastic nature of the simulations and the number of replicates used.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Context
+  - **Affected element** Literature framing
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract cites prior work on ribozymes and the RNA world but does not position the new hypothesis relative to existing models of RNA-peptide coevolution.
+  - **Required correction** Add a brief discussion of prior theoretical and experimental work on RNA-peptide interactions to clarify the novelty of the proposed scenario.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of quantitative results, methodological details, and the overreach in the evolutionary claims collectively prevent the case from being established from the provided material.
+- **Assessment against Nature-style criteria** Originality is high, as the RNA-peptide world hypothesis and the AMES simulator offer a fresh angle on a long-standing problem. Scientific importance is potentially substantial, given the central role of translation emergence in origin-of-life research. Interdisciplinary readership is plausible, as the work bridges computational biology, biochemistry, and evolutionary theory. Technical soundness cannot be assessed from the abstract alone, as no methodological or quantitative details are provided. Readability for nonspecialists is adequate, with clear prose and minimal jargon, though the lack of concrete results limits comprehension of the actual findings.
+- **Recommendation posture** Currently not established from the provided evidence. The hypothesis is interesting and the tool may be valuable, but the abstract alone does not provide sufficient support for the central claims. A full manuscript with detailed methods and quantitative results could change this assessment.
+
+## Risk / unsupported claims
+- The claim that short random peptides accelerate RNA evolution is unsupported, as no quantitative evolutionary rates are provided.
+- The claim that peptides stabilize RNA folds is unsupported, as no stability measurements or comparisons are given.
+- The claim that peptides boost structural diversity is unsupported, as no diversity metrics are reported.
+- The claim that these effects could lead to the translation machinery is speculative and not supported by the simulation evidence described.
+- The existence and functionality of the AMES simulator cannot be evaluated, as no technical description or validation is provided.

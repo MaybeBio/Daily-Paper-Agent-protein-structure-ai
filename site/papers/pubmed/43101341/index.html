@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRACE-Net: A Physics-Inspired Geometric Deep Learning Framework for Antibody-Antigen Docking Ranking. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>TRACE-Net: A Physics-Inspired Geometric Deep Learning Framework for Antibody-Antigen Docking Ranking.</h1>
+      <div class="meta">Gong, An; Bai, Peidong; Yu, Bing; Zhan, Yuyang; Liu, Yong; Wu, Shuhui</div>
+      <div class="meta muted">
+        
+        <span class="journal">ACS omega</span>
+        · 2026-11-27
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43101341/">原文</a>
+      </div>
+      <p class="one-liner">该文提出物理启发的几何深度学习框架TRACE-Net，用于抗体-抗原对接构象排序，通过创新模块提升近天然构象识别，直接命中蛋白质结构计算中的对接与打分问题。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Elucidating antibody-antigen interactions at atomic resolution is fundamental for therapeutic antibody design. However, accurately discriminating near-native conformations from massive decoy pools remains a critical bottleneck for current high-accuracy structure prediction, as existing scoring functions often fail to capture complex interfacial interactions and monomeric deformation. To address this challenge, we present TRACE-Net, a physics-inspired geometric deep learning framework. TRACE-Net introduces three innovative modules: Context-Aware Edge Feature Recalibration (CEER), Internal Deformation-Aware Gated Fusion (IDGF), and Top-Weighted Combined Ranking Loss (TWCRL). Trained on a comprehensive data set of 1442 complexes, the model effectively reduces geometric noise and quantifies spatial divergence as a structural indicator of localized geometric deformation forced during flexible interface adaptation. Experimental results demonstrate that TRACE-Net effectively mitigates the severe ranking inversion of near-native decoys, yielding a competitive improvement in the Top-1 success rate, particularly on challenging targets. Overall, this framework offers a sensitive and informative scoring strategy for assessing predicted structures and advancing computational immunology.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">在原子分辨率下阐明抗体-抗原相互作用对于治疗性抗体设计至关重要。然而，从海量诱饵库中准确区分近天然构象仍是当前高精度结构预测的关键瓶颈，因为现有评分函数往往无法捕捉复杂的界面相互作用和单体形变。为应对这一挑战，我们提出了TRACE-Net，一种受物理启发的几何深度学习框架。TRACE-Net引入了三个创新模块：上下文感知边缘特征重校准（Context-Aware Edge Feature Recalibration, CEER）、内部形变感知门控融合（Internal Deformation-Aware Gated Fusion, IDGF）和顶部加权组合排序损失（Top-Weighted Combined Ranking Loss, TWCRL）。在包含1442个复合物的综合数据集上训练后，该模型有效降低了几何噪声，并将空间发散度量化为柔性界面适应过程中局部几何形变的结构指标。实验结果表明，TRACE-Net有效缓解了近天然诱饵的严重排序反转，在Top-1成功率上实现了竞争性提升，尤其在具有挑战性的靶标上表现突出。总体而言，该框架为评估预测结构和推进计算免疫学提供了一种敏感且信息丰富的评分策略。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：TRACE-Net: A Physics-Inspired Geometric Deep Learning Framework for Antibody-Antigen Docking Ranking</li>
+<li><strong>作者</strong>：Gong, An; Bai, Peidong; Yu, Bing; Zhan, Yuyang; Liu, Yong; Wu, Shuhui</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：ACS Omega</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：方法学（Method）研究论文</li>
+<li><strong>领域</strong>：抗体-抗原对接排序（Docking Ranking）× 几何深度学习（Geometric Deep Learning）</li>
+<li><strong>关键词</strong>：抗体-抗原相互作用、对接排序、等变图神经网络（EGNN）、构象排序、结构预测</li>
+<li><strong>DOI/arXiv</strong>：10.1021/acsomega.6c09062</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：DeepRank-Ab 官方发布的 1442 复合物数据集（含 230 万+ decoy 构象）</li>
+<li><strong>阅读日期</strong>：2026-12-08</li>
+<li><strong>在本课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>构象排序/打分（Ranking/Scoring）</strong>子方向，聚焦于从大规模对接 decoy 池中区分近天然构象，是对 AlphaFold3 等采样工具的补充性质量评估模块。其核心贡献在于将物理启发的结构形变感知机制引入等变图神经网络，解决现有打分函数对「高几何重叠但局部结构畸变」假阳性构象的误判问题。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>针对抗体-抗原对接 decoy 池中近天然构象排序反转问题，本文提出 TRACE-Net——一种基于 E(n)-等变图神经网络（EGNN）的物理启发式打分框架，通过 CEER 边缘特征重校准、IDGF 内部形变感知门控融合和 TWCL 排序损失三个模块，在 1442 复合物数据集上训练，在 Benchmark、AlphaFold3 零样本重排序和 ABAG 盲测集上取得优于 DeepRank-Ab 的 Top-1 成功率。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何从大规模抗体-抗原对接 decoy 池中准确识别近天然构象（DockQ ≥ 0.23），特别是那些具有高几何重叠但伴随严重局部结构畸变的假阳性构象？</li>
+<li><strong>为什么重要</strong>：高精度结构预测工具（如 AlphaFold3）在构象采样方面表现优异，但其内置打分机制常无法正确排序大量高质量构象，导致近天然构象被假阳性遮蔽。准确的构象排序是治疗性抗体设计、虚拟筛选和计算免疫学的关键瓶颈。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>传统物理打分函数（如 Rosetta、HADDOCK）计算开销大，难以覆盖大规模 decoy 池；</li>
+<li>现有深度学习方法（如 DeepRank-Ab）缺乏局部注意力校准机制，对 CDR 特异性相互作用与一般空间冲突区分不足；</li>
+<li>主流数据集缺乏精确的局部形变能量标注，导致「高几何重叠但局部结构应变」的系统性标签噪声；</li>
+<li>标准 MSE 损失在数据分布极不平衡（低分构象占绝大多数）时，模型偏向拟合大量低分样本，降低对顶级近天然构象的排序敏感度。</li>
+<li><strong>精确研究问题（Can...?）</strong>：Can a physics-inspired geometric deep learning framework with context-aware edge recalibration, internal deformation-aware gated fusion, and top-weighted ranking loss effectively mitigate the ranking inversion of near-native decoys in antibody-antigen docking?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文引言及参考文献构建，经外部核验程度有限，标注为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物理力场打分</td>
+<td>Rosetta、HADDOCK3</td>
+<td>基于物理原理，可解释性强</td>
+<td>计算开销大，难以覆盖大规模 decoy 池</td>
+</tr>
+<tr>
+<td>3D CNN 打分</td>
+<td>基于体素网格的卷积方法</td>
+<td>可并行处理 3D 结构</td>
+<td>缺乏等变性，对旋转/平移敏感</td>
+</tr>
+<tr>
+<td>图神经网络打分</td>
+<td>DeepRank-GNN、DeepRank-Ab</td>
+<td>原子级 Voronoi 图表示，结合等变消息传递</td>
+<td>缺乏局部注意力校准；对结构畸变不敏感；MSE 损失在数据不平衡下偏向低分样本</td>
+</tr>
+<tr>
+<td>端到端共折叠模型</td>
+<td>AlphaFold3、Boltz-1、Protenix、Chai-1</td>
+<td>采样能力强，端到端预测</td>
+<td>内置打分常无法正确排序高质量构象，大量近天然构象被遮蔽</td>
+</tr>
+<tr>
+<td><strong>本文位置</strong></td>
+<td><strong>TRACE-Net</strong></td>
+<td>在 DeepRank-Ab 基础上引入 CEER（边缘重校准）、IDGF（形变感知门控融合）、TWCRL（排序损失）</td>
+<td>依赖静态 Voronoi 拓扑，缺乏动态图重连；形变信号为几何代理而非严格热力学应变能</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>假阳性构象的高排名</td>
+<td>高几何重叠但内部严重畸变的 decoy 被赋予高分</td>
+<td>网络仅依赖界面几何互补性，缺乏内部形变感知；MSE 损失无法惩罚顶级排序反转</td>
+<td>Results 图 2（评分密度图）；Case Study 8U03 中 DeepRank-Ab 将 86 个假阳性排在近天然构象之前</td>
+</tr>
+<tr>
+<td>关键相互作用区分不足</td>
+<td>CDR 特异性相互作用与一般空间冲突难以区分</td>
+<td>基线模型对所有拓扑边缘应用相同更新逻辑，大量非特异性接触产生背景噪声</td>
+<td>Introduction 第 2 段；CEER 模块设计动机</td>
+</tr>
+<tr>
+<td>数据标签噪声</td>
+<td>「高几何重叠但局部结构应变」的系统性标签错误</td>
+<td>主流数据集缺乏精确的局部形变能量标注（受限于宏观物理模拟的计算开销）</td>
+<td>Introduction 第 3 段</td>
+</tr>
+<tr>
+<td>数据分布不平衡</td>
+<td>低分构象占绝对多数，模型偏向拟合低分样本</td>
+<td>标准 MSE 全局等权拟合，缺乏对顶级构象的排序约束</td>
+<td>Introduction 第 3 段；TWCRL 设计动机</td>
+</tr>
+<tr>
+<td>分支间缺乏原子级交互</td>
+<td>内部（单体约束）与外部（界面接触）特征仅在宏观图级拼接</td>
+<td>基线架构中双分支独立演化，无法反映界面接触与单体形变的耦合</td>
+<td>Architecture Overview 第 2 点</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+TRACE-Net 是一个双分支 E(n)-等变图神经网络（EGNN）打分框架，输入为抗体-抗原复合物的原子级 Voronoi 图（外部分支 E_ext 表示界面接触，内部分支 E_int 表示单体内部连接），输出为标量 DockQ 分数预测。三个核心模块：CEER（前端边缘特征重校准）、IDGF（深层形变感知门控融合）、TWCRL（排序损失函数）。</p>
+<p><strong>2) 核心洞察</strong>：
+- <strong>物理启发</strong>：近天然构象必须同时满足「界面几何互补性」与「单体内部结构完整性」两个条件。现有方法只关注前者，忽略了后者。IDGF 通过计算双分支坐标预测的欧氏距离（∥x_e − x_i∥₂）作为局部形变的几何代理信号，显式惩罚「高界面互补但内部畸变」的假阳性。
+- <strong>注意力即特征选择</strong>：CEER 将边缘特征与其两端节点的生化上下文绑定，通过门控机制自适应放大关键接触（如 CDR 中的氢键/疏水堆积）并抑制非特异性背景噪声——这本质上是将「哪些接触重要」的先验知识编码为可学习的特征重校准。
+- <strong>损失函数决定优化方向</strong>：在极不平衡的 decoy 分布下，MSE 的全局等权拟合会牺牲顶级排序精度。TWCRL 通过对高质量构象（DockQ &gt; 0.5）的排序反转施加 10 倍惩罚权重，将优化目标从「全局拟合」转向「顶级排序」。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 在结构打分/排序任务中，「几何相似度」与「物理有效性」是两个正交维度。仅用几何重叠度量（如 RMSD、DockQ 的几何部分）作为监督信号会引入系统性偏差，需要显式的形变/应变感知机制。
+- 双分支架构中，分支间的原子级交互（而非仅图级拼接）是捕捉「界面-内部耦合」的关键设计选择。
+- 损失函数的设计应与数据分布特征匹配：当目标分布极不平衡时，排序损失（ranking loss）比回归损失（regression loss）更有效。</p>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：抗体-抗原复合物的原子级 Voronoi 图 G = (V, X, E_ext, E_int)，节点为原子，特征编码原子类型、电荷、极性、区域等生化属性；X ∈ R^(N×3) 为初始三维坐标；E_ext 为跨界面边（抗体-抗原间），E_int 为单体内部边。</p>
+<p><strong>输出</strong>：标量 DockQ 分数预测 ŷ ∈ R。</p>
+<p><strong>模块流程</strong>：
+1. <strong>CEER 模块</strong>（前端）：对初始 E_ext 和 E_int 分别进行边缘特征重校准。对每条边 e_ij，构建联合上下文向量 C_ij = Concat(h_i, h_j, e_ij)，通过参数化门控网络 w_ij = σ(W₂·Dropout(SiLU(LayerNorm(W₁·C_ij)))) 生成 (0,1) 权重，逐元素乘回原始边缘特征，实现关键接触放大与噪声抑制。
+2. <strong>双分支 EGNN</strong>（中间）：外部和内部两个分支独立进行多层等变消息传递，分别演化坐标和节点特征。坐标更新采用标准 EGNN 机制（相对位移系数预测，缩放因子 0.08），节点特征通过带门控和 LayerNorm 的残差网络更新。
+3. <strong>IDGF 模块</strong>（深层，图池化前）：对每个原子 i，计算双分支坐标预测的欧氏距离 D_i = ∥x_i,e − x_i,i∥₂，构建跨分支上下文向量 C_i^cross = Concat(h_i,e, h_i,i, D_i)，通过并行门控网络生成双向信息掩码 g_i,e 和 g_i,i，实现原子级特征交叉注入：h_i,e = h_i,e + g_i,e ⊙ (Φ_i h_i,i)，h_i,i = h_i,i + g_i,i ⊙ (Φ_e h_i,e)。
+4. <strong>层次化社区池化 + MLP 回归头</strong>：基于预计算的分子拓扑聚类将原子划分为子图社区，社区内级联节点特征与坐标范数，经最大池化生成图级表示；内外分支表示拼接后输入带比例衰减残差连接（+0.3 × g_res）的 MLP，输出 DockQ 预测。
+5. <strong>TWCRL 损失</strong>：L_TWCRL = L_MSE + 0.5 × L_Rank，其中 L_Rank 对满足 y_i^gt &gt; y_j^gt 的构象对施加 margin = 0.05 的排序惩罚，高质量构象（y_i^gt &gt; 0.5）的排序反转权重为 10.0。</p>
+<p><strong>训练</strong>：PyTorch 2.0.1 + PyTorch Geometric，NVIDIA RTX 4090，Adam 优化器，初始学习率 1×10⁻⁴，batch size = 32，最大 50 epochs，EMA 机制，验证集最优权重保留。</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CEER（Context-Aware Edge Feature Recalibration）</td>
+<td>在消息传递前对边缘特征进行上下文感知重校准，放大关键接触、抑制非特异性噪声</td>
+<td>基线对所有边应用相同更新逻辑，大量非特异性接触产生背景噪声，掩盖 CDR 核心相互作用</td>
+<td>输入：初始边缘特征 e_ij + 两端节点特征 h_i, h_j；输出：重校准边缘特征 e_ij′ = e_ij ⊙ w_ij</td>
+<td>消融实验（图 3）显示 CEER 贡献 Top-1 提升；Case Study 8U03 中 CEER 帮助聚焦 CDR 区域</td>
+<td>[预期] 移除后模型对非特异性接触的区分能力下降，Top-1 成功率降低，假阳性率上升</td>
+</tr>
+<tr>
+<td>IDGF（Internal Deformation-Aware Gated Fusion）</td>
+<td>在原子级计算双分支坐标偏差 D_i，通过双向门控实现内外分支特征交叉注入</td>
+<td>基线仅在图级拼接内外分支，无法捕捉「界面接触与内部形变耦合」的原子级信号</td>
+<td>输入：双分支节点特征 h_i,e, h_i,i 及坐标 x_i,e, x_i,i；输出：交叉注入后的节点特征</td>
+<td>消融实验（图 3）显示 IDGF 对 Top-1 和 Top-10 均有贡献；8U03 案例中 IDGF 成功识别内部畸变假阳性</td>
+<td>[预期] 移除后模型对「高界面互补但内部畸变」构象的识别能力显著下降</td>
+</tr>
+<tr>
+<td>层次化社区池化</td>
+<td>基于分子拓扑聚类划分社区，社区内级联特征与坐标范数后最大池化</td>
+<td>防止全局池化稀释局部关键信号，保留社区级结构信息</td>
+<td>输入：IDGF 融合后的节点特征与坐标；输出：图级表示 g_e, g_i</td>
+<td>方法节描述；未提供单独消融</td>
+<td>[预期] 移除后可能降低对局部界面特征的敏感性</td>
+</tr>
+<tr>
+<td>TWCRL（Top-Weighted Combined Ranking Loss）</td>
+<td>融合 MSE 回归与加权排序损失，对高质量构象的排序反转施加 10 倍惩罚</td>
+<td>decoy 池分布极不平衡，MSE 偏向拟合大量低分样本，牺牲顶级排序精度</td>
+<td>输入：预测分数 ŷ 与真实 DockQ y^gt；输出：标量损失</td>
+<td>消融实验（图 3）显示 TWCRL 是 Top-1 提升的关键贡献者（25.35% vs 24.88% 无 TWCRL）</td>
+<td>[实测] 移除 TWCRL 后 Top-1 从 25.35% 降至 24.88%，Top-10 从 46.48% 降至 45.54%</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1. CEER 门控权重</strong>：
+w_ij = σ(W₂ · Dropout(SiLU(LayerNorm(W₁ · C_ij))))
+- C_ij = Concat(h_i, h_j, e_ij^τ)：联合上下文向量
+- W₁, W₂：线性投影矩阵
+- σ：Sigmoid 激活函数，确保 w_ij ∈ (0, 1)
+- 用途：逐元素乘回原始边缘特征，实现特征重校准</p>
+<p><strong>2. IDGF 空间散度</strong>：
+D_i = ∥x_i,e − x_i,i∥₂
+- x_i,e：外部分支（界面）预测的原子 i 坐标
+- x_i,i：内部分支（单体约束）预测的原子 i 坐标
+- 用途：量化局部几何形变，作为结构应变的几何代理信号</p>
+<p><strong>3. IDGF 双向门控注入</strong>：
+h_i,e = h_i,e + g_i,e ⊙ (Φ_i h_i,i)
+h_i,i = h_i,i + g_i,i ⊙ (Φ_e h_i,e)
+- g_i,e = σ(W_e,₂ · SiLU(LayerNorm(W_e,₁ · C_i^cross)))
+- g_i,i = σ(W_i,₂ · SiLU(LayerNorm(W_i,₁ · C_i^cross)))
+- C_i^cross = Concat(h_i,e, h_i,i, D_i)
+- Φ_e, Φ_i：线性变换矩阵
+- 用途：将内部形变信号反馈到外部特征，反之亦然</p>
+<p><strong>4. TWCRL 损失</strong>：
+L_TWCRL = L_MSE + α · L_Rank，其中 α = 0.5
+- L_Rank = (1/|P|) Σ_(i,j)∈P ω(y_i^gt) · max(0, m − (ŷ_i − ŷ_j))
+- m = 0.05：margin 松弛因子
+- ω(y_i^gt) = { λ_boost = 10.0, if y_i^gt &gt; y_thresh = 0.5; 1.0, otherwise }
+- P：batch 内满足 y_i^gt &gt; y_j^gt 的构象对集合
+- 用途：对高质量构象的排序反转施加放大惩罚</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：
+- 训练/验证：DeepRank-Ab 官方发布的 1442 复合物数据集（约 1227 训练/验证 + 213 Benchmark 测试），230 万+ decoy 构象，由 HADDOCK3 生成
+- Benchmark 测试集：213 靶标（仅保留 unbound-unbound 刚性对接样本）
+- AF3 泛化测试集：59 靶标，每靶标 500 个 AlphaFold3 预测构象，严格限定在训练数据截止日期后发布（保证零样本）
+- ABAG 盲测集：110 靶标经严格同源筛选后保留 76 个（全局序列比对剔除与训练集 &gt;80% 序列同一性的靶标）</p>
+<p><strong>基线</strong>：HADDOCK（物理力场）、FTDMP（几何统计）、AlphaFold3 原生置信度分数、DeepRank-Ab（最强可训练基线）</p>
+<p><strong>评测指标</strong>：Top-K 成功率（K = 1, 5, 10），DockQ ≥ 0.23 为近天然构象标准；辅助指标：RMSE、R²、AUC</p>
+<p><strong>评测协议</strong>：5 个独立随机种子训练，报告平均值；Top-1 为预设主要统计终点，Wilcoxon 符号秩检验（单侧）</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Benchmark 测试集评估</td>
+<td>TRACE-Net 在刚性对接 decoy 上优于基线</td>
+<td>213 靶标，5 seeds</td>
+<td>Top-1 平均 25.35%，Top-10 平均 46.48%；优于 HADDOCK、FTDMP、DeepRank-Ab</td>
+<td>TRACE-Net 在标准 Benchmark 上具有竞争力</td>
+<td>提升幅度为「适度、一致」，非大幅超越</td>
+<td>Results 表 1</td>
+</tr>
+<tr>
+<td>AF3 零样本重排序</td>
+<td>TRACE-Net 能有效重排序 AlphaFold3 输出</td>
+<td>59 靶标，500 decoy/靶标</td>
+<td>Top-1 平均 55.59%，超过 AF3 原生分数（40.67%）和 DeepRank-Ab（53.56%）</td>
+<td>TRACE-Net 可作为 AlphaFold3 的通用重排序模块</td>
+<td>未报告与 AlphaFold3 全流程端到端对比</td>
+<td>Results 表 2</td>
+</tr>
+<tr>
+<td>ABAG 盲测</td>
+<td>TRACE-Net 泛化到严格同源筛选的新靶标</td>
+<td>76 靶标，序列同一性 &lt;80%</td>
+<td>Top-1 57.63%，优于 AF3（48.68%）和 DeepRank-Ab（56.31%）</td>
+<td>模型具有跨靶标泛化能力</td>
+<td>盲测集规模有限（76 靶标）</td>
+<td>Results 表 3</td>
+</tr>
+<tr>
+<td>同源性分层分析</td>
+<td>性能随序列同一性降低而下降</td>
+<td>ABAG 按 &lt;30%、30-50%、50-80% 分层</td>
+<td>最低层（&lt;30%）Top-1 44.29%（vs DeepRank-Ab 41.43%）</td>
+<td>模型在远程同源靶标上仍保持优势</td>
+<td>远程同源仍是性能瓶颈</td>
+<td>Results 表 4</td>
+</tr>
+<tr>
+<td>消融实验</td>
+<td>各模块独立贡献</td>
+<td>移除 CEER / IDGF / TWCRL 的变体</td>
+<td>无 TWCRL 时 Top-1 降至 24.88%；CEER+IDGF 组合将 Top-10 推至 46.01%</td>
+<td>三个模块协同贡献，TWCRL 对 Top-1 最关键</td>
+<td>未报告单独移除 CEER 或 IDGF 的独立效应</td>
+<td>Results 图 3</td>
+</tr>
+<tr>
+<td>案例研究（8U03）</td>
+<td>TRACE-Net 能识别内部畸变假阳性</td>
+<td>远程同源靶标（最大抗原序列同一性 23.8%，TM-score 0.41）</td>
+<td>TRACE-Net 将近天然构象（DockQ=0.602）排在第 1 位；DeepRank-Ab 将其排在第 87 位</td>
+<td>IDGF 的形变感知机制有效抑制「高互补但畸变」假阳性</td>
+<td>单案例，需更多远程同源靶标验证</td>
+<td>Results 图 4</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文解决的是<strong>对接后排序（post-docking ranking）</strong>问题，而非对接采样或从头结构预测。输入是已生成的 decoy 池，输出是排序分数。该模型不产生新构象。</li>
+<li><strong>真值/标签</strong>：训练标签为 decoy 的 DockQ 分数（相对于天然构象计算）。DockQ 是几何度量，非结合自由能。模型预测的是「几何接近天然态的程度」，而非「结合亲和力」。</li>
+<li><strong>端到端状态</strong>：非端到端。依赖上游对接工具（HADDOCK3、AlphaFold3）生成候选构象池。模型性能受限于 decoy 池的采样质量——如果天然构象未被采样到，排序模型无法找回。</li>
+<li><strong>算力成本</strong>：单 NVIDIA RTX 4090 GPU 可训练，50 epochs，说明模型规模适中。但推理时需对每靶标全部 decoy 进行图构建和消息传递，大规模虚拟筛选场景下成本需评估。</li>
+<li><strong>历史数据依赖</strong>：训练数据来自 DeepRank-Ab 官方数据集，decoy 由 HADDOCK3 生成。模型对 HADDOCK3 采样分布有隐式依赖。AF3 测试集上的良好表现说明一定泛化性，但 decoy 分布偏移（如其他对接工具）下的表现未验证。</li>
+<li><strong>最难情形</strong>：远程同源靶标（序列同一性 &lt;30%）是当前性能瓶颈（Top-1 44.29%）。高柔性 CDR 环区的构象排序仍是挑战。</li>
+<li><strong>不确定性</strong>：所有评估为 in silico，无湿实验验证。模型预测的 DockQ 分数与真实结合亲和力的相关性未建立。</li>
+<li><strong>有边界的复述</strong>：TRACE-Net 在 HADDOCK3 和 AlphaFold3 生成的抗体-抗原对接 decoy 池上，通过显式建模局部形变信号和排序损失优化，实现了对近天然构象的适度、一致的排序改进（Top-1 25.35% / 55.59% / 57.63% 分别在 Benchmark / AF3 / ABAG 上），但该改进限于几何质量评估，不构成结合亲和力预测，且远程同源靶标仍是瓶颈。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDGF 形变信号为几何代理而非严格热力学应变能</td>
+<td>D_i 反映的是双分支坐标预测的数学散度，不等同于真实物理应变能</td>
+<td>注入更精确的结构先验（如分子力学能量项）</td>
+<td>Discussion 第 1 段</td>
+</tr>
+<tr>
+<td>CEER 依赖静态 Voronoi 拓扑</td>
+<td>初始图结构在消息传递中不更新，无法捕捉坐标演化产生的新接触</td>
+<td>探索动态图重连（Dynamic Graph Rewiring）机制</td>
+<td>Discussion 第 2 段</td>
+</tr>
+<tr>
+<td>评估完全基于 in silico 基准</td>
+<td>无湿实验验证预测构象的功能相关性</td>
+<td>整合 wet-lab 实验验证结合亲和力与构象</td>
+<td>Discussion 第 3 段</td>
+</tr>
+<tr>
+<td>模型性能受限于 decoy 池采样质量</td>
+<td>如果天然构象未被上游工具采样，排序模型无法找回</td>
+<td>与更强采样器集成</td>
+<td>Discussion 第 3 段（隐含）</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提升幅度为「适度、一致」而非大幅超越</td>
+<td>作者用「modest, consistent」描述改进，可能反映架构改进的边际收益有限</td>
+<td>需评估是否值得增加模型复杂度</td>
+<td>在更大规模数据集上检验效应量；与更多强基线（如 DiffDock、EquiDock 的打分头）对比</td>
+<td>Results 表 1-3</td>
+</tr>
+<tr>
+<td>IDGF 的 D_i 计算依赖双分支坐标预测的差异</td>
+<td>该差异可能部分源于 EGNN 的随机初始化而非真实物理形变；且坐标更新缩放因子 0.08 可能限制形变信号幅度</td>
+<td>若 D_i 主要反映训练噪声，则 IDGF 的物理可解释性存疑</td>
+<td>分析 D_i 与真实结构畸变（如 clash 能量、Ramachandran 异常）的相关性</td>
+<td>Methods 图 1；Architecture Overview</td>
+</tr>
+<tr>
+<td>消融实验未报告单独移除 CEER 或 IDGF 的独立效应</td>
+<td>仅报告了「无 TWCRL」和「CEER+IDGF 组合」的结果，无法区分各模块独立贡献</td>
+<td>无法判断哪个模块最关键，限制架构设计的可迁移性</td>
+<td>补充单模块消融（仅 CEER、仅 IDGF、仅 TWCRL）</td>
+<td>Results 图 3</td>
+</tr>
+<tr>
+<td>ABAG 盲测集经 80% 序列同一性筛选后仅保留 76/110 靶标</td>
+<td>筛选可能引入选择偏差，排除的 34 个靶标可能代表模型失败的类别</td>
+<td>需报告被排除靶标上的性能以评估鲁棒性</td>
+<td>在未筛选的 110 靶标全集上报告性能</td>
+<td>Data Set Preparation 段</td>
+</tr>
+<tr>
+<td>训练数据全部来自 HADDOCK3 生成的 decoy</td>
+<td>模型可能过拟合 HADDOCK3 的 decoy 分布特征，对其他采样器（如 AlphaFold3 多聚体模式、ClusPro）的泛化未验证</td>
+<td>实际应用中采样器多样，需跨采样器泛化</td>
+<td>在其他采样器生成的 decoy 池上测试</td>
+<td>Data Set Preparation 段</td>
+</tr>
+<tr>
+<td>未与 AlphaFold3 的完整端到端流程对比</td>
+<td>仅对比了 AlphaFold3 原生置信度分数，未对比 AlphaFold3 + 其他重排序器的组合</td>
+<td>无法确定 TRACE-Net 是否是最优重排序器</td>
+<td>与 AlphaFold3 + DeepRank-Ab、AlphaFold3 + 能量最小化等组合对比</td>
+<td>Results 表 2</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>双分支「界面互补 vs 内部形变」解耦架构</strong>：将打分任务分解为外部分支（界面接触）和内部分支（单体约束）的独立演化，再通过坐标散度 D_i 显式耦合。这一「解耦-再耦合」范式可迁移到其他复合物打分任务（蛋白-蛋白、蛋白-小分子、蛋白-核酸），也可用于 MD 模拟中的构象评估。</p>
+</li>
+<li>
+<p><strong>边缘特征重校准（CEER）作为通用预处理模块</strong>：在消息传递前对边缘特征进行上下文感知的门控重校准，本质上是「特征级注意力」。该模块不依赖特定架构，可即插即用地集成到任意 GNN 打分器中，用于抑制非特异性接触噪声。</p>
+</li>
+<li>
+<p><strong>排序损失处理极不平衡分布</strong>：TWCRL 的核心洞见是——当目标分布极不平衡时（低分样本占绝大多数），回归损失会牺牲顶级排序精度。通过对高质量样本的排序反转施加放大惩罚（10×），将优化目标从「全局拟合」转向「顶部排序」。这一损失设计思路可迁移到任何「少数关键样本决定成败」的排序任务。</p>
+</li>
+<li>
+<p><strong>零样本重排序评估协议</strong>：用 AlphaFold3 生成、训练截止日期后发布的构象作为测试集，确保零样本评估的严谨性。这种「时间隔离」的评估协议值得在结构预测领域推广。</p>
+</li>
+<li>
+<p><strong>物理启发特征作为几何监督的补充</strong>：D_i 作为「几何代理形变信号」虽非严格热力学量，但有效提升了假阳性识别能力。这提示：在缺乏精确能量标注时，几何代理信号（坐标散度、二面角异常、clash 检测）可作为有效的中间监督。</p>
+</li>
+<li>
+<p><strong>层次化社区池化保留局部信号</strong>：基于分子拓扑聚类（而非全局池化）保留社区级结构信息，避免关键局部界面信号被稀释。该池化策略可迁移到其他需要保留局部结构特征的图学习任务。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>DeepRank / DeepRank-GNN / DeepRank-Ab</strong>（本文直接基线）：本文在 DeepRank-Ab 的 Voronoi 图表示和双分支 EGNN 架构基础上构建，验证了「原子级 Voronoi 图 + 等变消息传递」范式的可扩展性。TRACE-Net 的三个模块均可视为对 DeepRank 系列框架的增量改进。</li>
+<li><strong>AlphaFold3 / Boltz-1 / Protenix / Chai-1</strong>（端到端共折叠模型）：本文定位为这些采样工具的<strong>下游重排序模块</strong>，与「采样-打分」两阶段范式一致。其零样本重排序结果（55.59% vs 40.67%）表明专用打分器可显著提升端到端模型的排序质量。</li>
+<li><strong>E(n)-Equivariant Graph Neural Networks (EGNN)</strong>（Satorras et al., 2021）：本文的骨干架构，利用等变性保证坐标变换下的预测一致性。与 GVP-GNN、SE(3)-Transformer 等属于同一技术家族。</li>
+<li><strong>HADDOCK3</strong>（物理对接工具）：训练数据来源，其生成的 decoy 池分布特征影响模型学习。本文的排序器可视为对 HADDOCK3 打分函数的可学习替代。</li>
+<li><strong>CAPRI 评估标准</strong>：DockQ ≥ 0.23 作为近天然构象阈值，与 CAPRI 的 Acceptable 标准一致，保证结果可比性。</li>
+<li><strong>候选方向 [Analysis]</strong>：本文的「几何代理形变信号」思路与分子力学中的 strain energy 计算（如 OpenMM、GROMACS 中的 clash 检测）存在潜在结合空间；「排序损失 + 不平衡分布」的设计与学习排序（Learning to Rank）领域相关。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：Dynamic Graph Rewiring for Deformation-Aware Docking Scoring
+   - <strong>来源局限/观察</strong>：作者明确承认 CEER 依赖静态 Voronoi 拓扑，无法捕捉坐标演化产生的新接触（Discussion 第 2 段）。
+   - <strong>核心假设</strong>：在消息传递过程中动态更新图拓扑（基于更新后的坐标重建 k-NN 图或 Voronoi 图），可捕捉对接诱导的界面重塑，提升对构象适应过程的建模能力。
+   - <strong>初步方法</strong>：在 EGNN 每层后插入轻量级图重连模块，基于当前坐标计算新的边缘集合；为控制计算成本，可限制重连频率（每 2-3 层一次）或使用可学习阈值筛选边缘。
+   - <strong>验证方式</strong>：在 DeepRank-Ab 数据集上对比静态 vs 动态图拓扑的 Top-K 成功率；重点分析高柔性 CDR 环区靶标。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Physics-Informed Pretraining for Docking Ranking via MD-Derived Deformation Labels
+   - <strong>来源局限/观察</strong>：IDGF 的 D_i 是几何代理信号而非严格热力学应变能；作者建议未来注入更精确的结构先验。
+   - <strong>核心假设</strong>：利用短时 MD 模拟（如 OpenMM 或 GROMACS）为训练 decoy 计算局部应变能标签，作为辅助监督信号，可提升模型对物理畸变的敏感度。
+   - <strong>初步方法</strong>：对训练集中的 decoy 子集运行短时能量最小化或约束 MD，提取每个残基/原子的应变能分布；设计多任务学习框架，主任务预测 DockQ，辅助任务预测残基级应变能。
+   - <strong>验证方式</strong>：对比有无应变能辅助监督的模型在 AF3 零样本重排序上的表现；分析模型对「高互补但高应变」假阳性的识别率。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Cross-Sampler Generalization Benchmark for Docking Ranking
+   - <strong>来源局限/观察</strong>：训练数据全部来自 HADDOCK3 生成的 decoy，AF3 测试集虽为零样本但仅 59 靶标；未测试其他采样器（如 ClusPro、ZDOCK、LightDock）。
+   - <strong>核心假设</strong>：不同采样器产生的 decoy 分布差异显著，现有排序器的跨采样器泛化能力可能被高估。
+   - <strong>初步方法</strong>：构建多采样器测试基准（HADDOCK3、ClusPro、ZDOCK、AlphaFold3 多聚体模式），系统评估 TRACE-Net 和 DeepRank-Ab 的跨采样器性能；分析失败模式与采样器特征的关系。
+   - <strong>验证方式</strong>：报告各采样器上的 Top-1/Top-10 成功率矩阵；识别排序器对特定采样器分布的系统性偏差。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Uncertainty-Aware Ranking with Conformal Prediction for Docking
+   - <strong>来源局限/观察</strong>：模型输出为点估计 DockQ 分数，无不确定性量化；在远程同源靶标上性能下降明显（&lt;30% 同源性 Top-1 仅 44.29%）。
+   - <strong>核心假设</strong>：为预测分数提供校准的不确定性区间，可帮助下游用户识别低置信度靶标，避免盲目信任排序结果。
+   - <strong>初步方法</strong>：在 TRACE-Net 中集成 Monte Carlo Dropout 或深度集成；使用 conformal prediction 为每个靶标的 Top-1 预测提供置信区间；分析不确定性估计与预测误差的相关性。
+   - <strong>验证方式</strong>：在 ABAG 盲测集上评估预测区间覆盖率与效率；对比高/低不确定性靶标上的 Top-1 成功率差异。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Transfer Learning from General Protein-Protein Docking to Antibody-Antigen Ranking
+   - <strong>来源局限/观察</strong>：训练数据仅 1442 抗体-抗原复合物，规模有限；通用蛋白-蛋白对接数据集（如 DOCKGROUND、ZDOCK benchmark）规模更大。
+   - <strong>核心假设</strong>：先在通用蛋白-蛋白对接数据上预训练，再在抗体-抗原数据上微调，可提升数据效率和小样本泛化。
+   - <strong>初步方法</strong>：使用通用 PPI 对接 decoy 数据预训练 EGNN 骨干，然后在抗体-抗原数据上微调全部或部分层；对比随机初始化 vs 预训练初始化的收敛速度和最终性能。
+   - <strong>验证方式</strong>：在 Benchmark 和 ABAG 测试集上对比两种初始化策略的 Top-K 成功率；分析预训练对低同源性靶标的增益。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods, results, discussion, conclusions) without figures, tables, or supplementary material</li>
+<li><strong>Assessment boundary</strong> Scientific soundness, methodological clarity, evidence sufficiency, and claims-to-data alignment based solely on the provided text</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present TRACE-Net, a physics-inspired geometric deep learning framework for ranking antibody–antigen docking decoys. The framework introduces three modules: Context-Aware Edge Feature Recalibration (CEER), Internal Deformation-Aware Gated Fusion (IDGF), and Top-Weighted Combined Ranking Loss (TWCRL). The authors report improved Top-1 success rates over baselines on three test sets, including zero-shot reranking of AlphaFold3 decoys and a homology-controlled blind set.</li>
+<li><strong>Visible evidence base</strong> Text descriptions of data set composition (1442 complexes, 2.3 million decoys), reported performance numbers (Top-1 rates of 25.35%, 55.59%, 57.63% across test sets; p = 0.031), ablation study descriptions, and one case study (8U03)</li>
+<li><strong>Missing materials affecting confidence</strong> All figures and tables (referenced but not provided), supplementary tables S1–S4, model architecture diagrams, quantitative per-seed results, baseline comparison tables, and code or data availability statements</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> The manuscript addresses a relevant problem in computational structural biology, namely the ranking of docking decoys for antibody–antigen complexes. The proposed architecture builds on an established baseline (DeepRank-Ab) with three well-motivated modifications. However, the evidence presented in the text alone is insufficient to fully evaluate the claims. Key quantitative results are described narratively but the corresponding tables and figures are not available for inspection. The statistical analysis is mentioned but not shown in detail. The reported improvements over DeepRank-Ab are modest and their practical significance is not fully contextualized. The manuscript is clearly written and the methodological motivation is sound, but the current evidence base does not allow a complete assessment of technical soundness or reproducibility.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Computational structural biologists working on protein–protein docking scoring and ranking would be the primary audience. Researchers developing deep learning scoring functions for antibody design, particularly those using graph neural networks or equivariant architectures, would find the CEER and IDGF modules of interest. The work may also appeal to developers of pipelines for therapeutic antibody discovery who need post-hoc ranking tools for large decoy sets generated by models such as AlphaFold3.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong></p>
+</li>
+<li>The problem is well defined and practically relevant, with clear motivation for addressing ranking failures in near-native decoy identification.</li>
+<li>The three proposed modules are conceptually distinct and each targets a specific identified limitation of the baseline architecture.</li>
+<li>The evaluation strategy includes multiple test sets with different characteristics, including a zero-shot generalization set and a homology-controlled blind set.</li>
+<li>The authors acknowledge limitations honestly, including the proxy nature of the deformation signal and the lack of experimental validation.</li>
+<li>
+<p>The use of statistical testing across multiple seeds for the primary endpoint is appropriate.</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The manuscript claims that TRACE-Net achieves a Top-1 success rate of 25.35% on the benchmark test set, 55.59% on the AF3 generalization set, and 57.63% on the ABAG blind set, with improvements over DeepRank-Ab reaching statistical significance on all held-out test sets.</li>
+<li><strong>Evidence pointer</strong> Tables 1–3 (referenced but not provided), Supporting Information Tables S2–S4 (not provided)</li>
+<li><strong>Concern</strong> The central quantitative claims of the manuscript are presented without the corresponding tables or figures being available for review. The text reports aggregate numbers but does not provide per-seed values, confidence intervals, or the full comparison against all baselines. The statistical significance claim (p = 0.031) is reported for the benchmark set only, and the text states that significance was reached on all held-out test sets without providing the corresponding p-values. Without access to the actual data tables, the magnitude of the improvements, the variance across seeds, and the performance on individual targets cannot be assessed.</li>
+<li><strong>Why it matters</strong> The core contribution of this work is a claimed improvement in ranking performance. If the underlying data are not inspectable, the central claim cannot be verified. The modest reported improvements (e.g., 25.35% vs an unreported DeepRank-Ab value on the benchmark set) require careful examination of variance and target-level consistency to determine whether the effect is robust or driven by a subset of favorable cases.</li>
+<li>
+<p><strong>Resolution test</strong> Provide the full tables with per-seed results for all models on all test sets, including confidence intervals or standard deviations, and report the exact p-values for all statistical comparisons. The tables should include per-target breakdowns or at least summary distributions to allow assessment of consistency.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The IDGF module uses the Euclidean distance between the external and internal branch coordinate predictions (D_i = ||x_i,e - x_i,i||_2) as a structural deformation signal, and the authors claim this "quantifies the localized geometric deformation of the molecule."</li>
+<li><strong>Evidence pointer</strong> Section "Internal Deformation-Aware Gated Fusion (IDGF)", Figure 2 (not provided)</li>
+<li><strong>Concern</strong> The manuscript does not explain how the coordinate predictions x_i,e and x_i,i are obtained from the two branches. In the baseline EGNN architecture, coordinates are updated equivariantly, but the text does not clarify whether these are the final coordinates after all message-passing layers, intermediate coordinates, or some other representation. The claim that D_i quantifies "localized geometric deformation" requires a clear physical or mathematical justification. A difference in predicted coordinates between two branches could reflect architectural artifacts rather than true structural deformation. The manuscript also does not discuss the scale of D_i values, how they are normalized, or how they relate to actual structural strain.</li>
+<li><strong>Why it matters</strong> The IDGF module is one of the two core architectural contributions. If the deformation signal is not rigorously defined or its physical meaning is unclear, the interpretability claim of the framework is weakened. The authors explicitly state that D_i is a "proxy signal" rather than true strain energy, which is honest, but the text does not establish what the proxy actually captures or why it should correlate with structural quality.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a precise definition of how x_i,e and x_i,i are computed, including which layer outputs are used. Include an analysis showing that D_i correlates with known measures of structural deformation (e.g., strain energy, clash scores, or deviation from native coordinates) on a validation set. If such validation is not possible, temper the interpretability claims accordingly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Comparison fairness</li>
+<li><strong>Claim pointer</strong> The manuscript states that TRACE-Net outperforms HADDOCK, FTDMP, AlphaFold3, and DeepRank-Ab across the test sets.</li>
+<li><strong>Evidence pointer</strong> Tables 1–3 (not provided), Section "Comprehensive Performance Evaluation"</li>
+<li><strong>Concern</strong> The text does not describe the exact evaluation protocol for each baseline. For HADDOCK and FTDMP, it is unclear whether the same decoy sets were scored, whether the same ranking criteria were applied, and how their raw scores were converted to rankings. For AlphaFold3, the comparison uses the native confidence score, but the text does not specify which confidence metric was used (e.g., ipTM, pTM, or a combined score). For DeepRank-Ab, the text does not state whether the same training data and splits were used, or whether the baseline was retrained under identical conditions. The statement that HADDOCK and FTDMP have "no risk of data leakage" because they rely on physical principles is reasonable but does not address whether the comparison is apples-to-apples in terms of input information.</li>
+<li><strong>Why it matters</strong> The claimed improvements over baselines are the primary evidence for the utility of TRACE-Net. If the baselines were not evaluated under identical conditions, the comparison may be biased. The manuscript should clarify the evaluation protocol for each baseline to allow readers to judge the fairness of the comparison.</li>
+<li>
+<p><strong>Resolution test</strong> Describe the exact evaluation protocol for each baseline, including input features, scoring functions, and ranking procedures. State whether all models were evaluated on identical decoy sets and whether any baseline-specific preprocessing was applied. If the baselines were evaluated by their native pipelines, justify why this is a fair comparison.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> The manuscript claims that TRACE-Net demonstrates "competitive reranking and generalization capabilities" based on results on the benchmark, AF3, and ABAG test sets.</li>
+<li><strong>Evidence pointer</strong> Section "Comprehensive Performance Evaluation", Section "Discussion and Limitations"</li>
+<li><strong>Concern</strong> The three test sets, while diverse, are all derived from antibody–antigen docking decoys. The manuscript does not discuss whether the model was tested on other types of protein–protein interactions, on antibody structures with different CDR conformations, or on antigens with different structural classes. The case study on 8U03 is described as a "remote target," but only one such case is presented. The generalization claim would be strengthened by a broader analysis of performance across target classes, difficulty levels, and structural features.</li>
+<li><strong>Why it matters</strong> The stated goal of the framework is to serve as a general scoring tool for antibody–antigen docking. If the evaluation is limited to a narrow set of targets, the generalizability claim is not fully supported. The authors acknowledge this limitation in the discussion, but the framing in the abstract and conclusions is more assertive than the evidence warrants.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a breakdown of performance by target class, difficulty level, or structural features. If additional test sets are not available, temper the generalization claims in the abstract and conclusions to match the scope of the evaluation.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Training and implementation details</li>
+<li><strong>Evidence pointer</strong> Section "Training and Implementation Details"</li>
+<li><strong>Issue</strong> The text reports the optimizer, learning rate, batch size, and epoch count, but does not specify the number of message-passing layers, hidden dimensions, number of attention heads in the CEER module, or the architecture of the gating networks in IDGF. The data set split into training and validation is described as approximately 1227 and 213 complexes, but the exact numbers are not given.</li>
+<li>
+<p><strong>Required correction</strong> Provide the full architecture hyperparameters and the exact data set split numbers. If the code is publicly available, state the repository URL.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Evaluation metric definition</li>
+<li><strong>Evidence pointer</strong> Section "Evaluation Metrics and Baselines"</li>
+<li><strong>Issue</strong> The Top-K success rate is defined as the percentage of targets with at least one valid decoy in the top-K ranked positions. However, the text does not specify how ties are handled, whether the ranking is based solely on the predicted score, or whether any post-processing was applied. The threshold of DockQ ≥ 0.23 is stated, but the rationale for this threshold is not given.</li>
+<li>
+<p><strong>Required correction</strong> Clarify the tie-breaking procedure and the source of the DockQ threshold. If the threshold follows CAPRI conventions, cite the relevant standard.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Affected element</strong> Ablation study</li>
+<li><strong>Evidence pointer</strong> Section "Ablation Study: Performance Comparison of Model Variants"</li>
+<li><strong>Issue</strong> The ablation study reports improvements from adding CEER, IDGF, and TWCRL individually and in combination, but the text does not state whether the differences between variants were tested for statistical significance. The reported numbers (e.g., Top-1 of 24.88% for the MSE-only variant vs 25.35% for the full model) appear small, and without significance testing, it is unclear whether the differences are meaningful.</li>
+<li>
+<p><strong>Required correction</strong> Report significance tests for the ablation comparisons, or state explicitly that the differences were not tested and interpret the results accordingly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation</li>
+<li><strong>Affected element</strong> Case study</li>
+<li><strong>Evidence pointer</strong> Section "Case Study and Visualization"</li>
+<li><strong>Issue</strong> The case study on 8U03 is described narratively, but the corresponding figure is not available. The claim that TRACE-Net "successfully prioritized a near-native conformation at Rank 1" is presented without the visual evidence that would allow assessment of the docking pose quality.</li>
+<li>
+<p><strong>Required correction</strong> Ensure the figure is included in the final submission and that the text describes the key visual elements that support the claim.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Data availability</li>
+<li><strong>Evidence pointer</strong> Entire manuscript</li>
+<li><strong>Issue</strong> The manuscript does not include a data availability statement or a code availability statement. Given the reliance on a specific data set and the proposed architecture, this is a significant omission for reproducibility.</li>
+<li><strong>Required correction</strong> Add statements describing where the data, trained models, and code can be accessed, or state clearly if they are available upon request.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that TRACE-Net "effectively mitigates the severe ranking inversion of near-native decoys" is not fully supported by the text alone, as the primary quantitative evidence is in tables and figures that were not provided.</li>
+<li>The claim that the IDGF module "quantifies the localized geometric deformation" is not rigorously established, as the relationship between D_i and physical deformation is not validated.</li>
+<li>The claim of "competitive reranking and generalization capabilities" is based on three test sets, but the scope of generalization is limited to antibody–antigen docking decoys and may not extend to other interaction types.</li>
+<li>The statement that the model offers "a sensitive and informative scoring strategy" is a qualitative assessment that is not directly supported by the reported metrics.</li>
+<li>The claim that TRACE-Net "retains a modest, consistent performance advantage over DeepRank-Ab across all identity intervals" is based on a single reported comparison (44.29% vs 41.43%) on the hardest subset, with the other intervals not quantified in the text.</li>
+<li>The ablation study claims that the three modules work "synergistically," but the reported differences between variants are small and no significance testing is described.</li>
+<li>The manuscript states that the model was trained on "a comprehensive data set of 1442 complexes," but the provenance, diversity, and potential biases of this data set are not discussed.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

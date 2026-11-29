@@ -1,0 +1,68 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as stated in the abstract, without access to full methods, figures, or supplementary data
+- **Shared manuscript claim summary** The authors benchmark AlphaFold3 on 115 nucleosome-containing structures deposited in the Protein Data Bank after the training cutoff, reporting strong performance on histone octamer and posttranslational modification interactions, but poor performance on DNA-binding chromatin factors such as transcription factors and remodelers, and faithful recapitulation of known PTM recognition patterns.
+- **Visible evidence base** Abstract text only; no methods, figures, tables, or supplementary materials provided
+- **Missing materials affecting confidence** Full methods, benchmark dataset details, performance metrics, statistical analyses, comparison baselines, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a timely and potentially valuable benchmarking study of AlphaFold3 applied to chromatin complexes. The claims are clear and the scope is well defined. However, the abstract alone provides insufficient detail to evaluate the rigor of the benchmark, the statistical basis for the performance differences, or the generalizability of the conclusions. The central claims are plausible but currently not verifiable from the supplied material.
+- **Who would be interested in the results, and why** Structural biologists, computational biologists, and chromatin researchers who use or develop structure prediction tools. The results would inform practical decisions about when AlphaFold3 can be trusted for chromatin-related modeling and where experimental validation remains necessary. The study also speaks to developers of prediction algorithms targeting protein-nucleic acid interactions.
+- **Major strengths** The study addresses a timely and practically important question, namely the applicability of AlphaFold3 to chromatin complexes, which are central to genome regulation. The benchmark design, using post-training-cutoff structures, is a sound approach to avoid circularity. The distinction between performance on protein-core and PTM interactions versus DNA-binding factors is a useful and actionable finding.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that AlphaFold3 "excels" at predicting interactions with the histone octamer core and PTMs, while "struggling" with DNA-binding chromatin factors, is presented as a definitive finding.
+  - **Evidence pointer** Abstract only; no quantitative metrics or statistical comparisons provided
+  - **Concern** The abstract reports qualitative performance differences without any quantitative measures, such as accuracy scores, confidence metrics, or comparison to experimental structures. No statistical tests are described to support the claim that the performance difference between protein-core and DNA-binding cases is significant.
+  - **Why it matters** Without quantitative evidence and statistical support, the central conclusion of differential performance cannot be rigorously assessed. The claim of "excels" versus "struggles" may depend heavily on the chosen metrics, thresholds, and the composition of the benchmark set.
+  - **Resolution test** Provide performance metrics (e.g., TM-score, DockQ, interface RMSD) for each category, with confidence intervals and statistical tests comparing categories. Show that the observed differences are robust to metric choice and dataset composition.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility and data availability
+  - **Claim pointer** The benchmark is based on 115 nucleosome-containing structures released after the training cutoff date.
+  - **Evidence pointer** Abstract only; dataset details not provided
+  - **Concern** The abstract does not specify how the 115 structures were selected, what criteria defined "nucleosome-containing," how the training cutoff was determined, or whether any filtering was applied (e.g., redundancy, resolution, or complex type). The reproducibility of the benchmark is therefore unclear.
+  - **Why it matters** A benchmark's validity depends on the transparency and appropriateness of the dataset construction. Selection bias or unclear inclusion criteria could materially affect the conclusions.
+  - **Resolution test** Provide a detailed description of dataset selection, including accession codes, inclusion and exclusion criteria, and a demonstration that the set is representative of the relevant structural space.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** The claim that AlphaFold3 "faithfully recapitulate[s] known PTM recognition patterns, matching experimentally determined specificity profiles."
+  - **Evidence pointer** Abstract only; no specificity data or comparison method described
+  - **Concern** The abstract asserts faithful recapitulation of PTM recognition patterns without describing how specificity profiles were defined, which PTMs were tested, how many cases were examined, or what metric was used to establish a "match" with experimental data.
+  - **Why it matters** PTM recognition is a key claimed strength. Without a clear definition of the comparison and the success threshold, the claim is not falsifiable or verifiable from the provided material.
+  - **Resolution test** Present a systematic comparison of predicted versus experimental specificity profiles for a defined set of PTM readers, with quantitative agreement metrics and a clear threshold for "faithful" recapitulation.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Scope statement
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The abstract states that AlphaFold3 "now incorporates the capability to model complexes containing nucleic acids and chemically modified side chains," but does not specify the version or any relevant parameters or limitations of the tool as used.
+  - **Required correction** Specify the exact version of AlphaFold3 used and any relevant settings or confidence thresholds applied.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** Conclusion
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The claim that the assessment "provides a roadmap for its effective application" implies general guidance, but the abstract does not indicate whether the findings extend beyond the specific benchmark set or whether they are limited to certain complex types.
+  - **Required correction** Clarify the intended scope of the roadmap, including any known limitations or conditions under which the findings may not apply.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of quantitative metrics, dataset transparency, and a defined PTM comparison protocol means the core claims are not currently established from the provided evidence.
+- **Assessment against Nature-style criteria** 
+  - Originality: The question of AlphaFold3 performance on chromatin complexes is timely and not widely addressed in the literature, giving the study potential originality.
+  - Scientific importance: Chromatin regulation is a central topic in biology, and reliable structure prediction tools would have broad utility. The findings could influence many research groups.
+  - Interdisciplinary readership: The topic bridges structural biology, computational biology, and chromatin biology, and would interest readers across these fields.
+  - Technical soundness: Not assessable from the abstract alone. The lack of quantitative detail and dataset transparency prevents evaluation of the technical rigor.
+  - Readability for nonspecialists: The abstract is clearly written and accessible, with appropriate context for a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The study addresses an important question and the design concept is sound, but the abstract does not provide sufficient quantitative or methodological detail to support the central claims. A full manuscript with detailed methods, metrics, and statistical analyses would be required to assess whether the conclusions hold.
+
+## Risk / unsupported claims
+- The claim that AlphaFold3 "excels" at histone octamer and PTM interactions is unsupported without quantitative metrics.
+- The claim that AlphaFold3 "struggles" with DNA-binding chromatin factors is unsupported without quantitative metrics and a defined comparison baseline.
+- The claim of "faithful" recapitulation of PTM recognition patterns is unsupported without a defined comparison protocol and success threshold.
+- The generalizability of the findings to all chromatin complexes, implied by the "roadmap" statement, is not assessable from the abstract.

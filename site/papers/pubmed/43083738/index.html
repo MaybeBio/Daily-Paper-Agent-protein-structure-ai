@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarking Structural Models of alpha-Conotoxin-Nicotinic Acetylcholine Receptor Complexes: Apo-Conformer Selection, Interface Information, and Deep-Learning Co-Folding. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Benchmarking Structural Models of alpha-Conotoxin-Nicotinic Acetylcholine Receptor Complexes: Apo-Conformer Selection, Interface Information, and Deep-Learning Co-Folding.</h1>
+      <div class="meta">Jung, SungYeop; Kwon, Lee-Seung</div>
+      <div class="meta muted">
+        
+        <span class="journal">Toxins</span>
+        · 2026-11-25
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43083738/">原文</a>
+      </div>
+      <p class="one-liner">该文系统基准测试了α-芋螺毒素与烟碱型乙酰胆碱受体复合物的结构建模，涵盖apo构象选择、对接及深度学习共折叠（Boltz-2），核心聚焦蛋白质复合物结构预测与构象采样问题，方法上结合物理对接与AI共折叠，虽对象为毒素-受体复合物，但方法框架对蛋白质结构计算建模有直接参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Conopeptides are a proven drug source, but translation stalls at one step: predicting how a peptide engages a human receptor before a clinical program commits. We benchmarked modelling of alpha-conotoxin-nicotinic acetylcholine receptor complexes at two deposited structures, kept separate because their data-leakage status differs: a human alpha7-ImI cryo-EM complex, rated MEDIUM leakage risk, and a non-human Aplysia acetylcholine-binding protein-RgIA crystal that lies inside the Boltz-2 training window and is therefore a positive control, not a held-out test. Apo-conformer choice fixes attainable accuracy before docking begins: the rigid-body floor spans 1.02-4.57 A across sixty deposited ImI models, and no unbound conformer of either toxin can occupy its own bound site without atomic overlap. In the rigid-body, no-refinement LightDock configuration tested here, no pose among 3144 scored swarms reached 3 A, and full disclosure of the interface gave a worse best pose than none; that ordering inverts when the receptor is truncated to its extracellular domain, so the sign of the effect belongs to the receptor construct, not the ligand class. Within that configuration, no scoring function ranked a near-native pose first, although five of nine ranked the deposited bound conformer first or within 1 A when it was inserted. Co-folding (Boltz-2) was CAPRI High at both anchors, neither a fully clean test, and recovered the loop B arginine anchor that no docked pose reached; a temporal control, Boltz-1, run at A2 only, still exceeded every docked result. Confidence did not support selection in the comparisons tested: in neither Boltz-2 nor Chai-1 did it separate the true binder from a shuffled decoy, track the measured species potency gap, or distinguish which of two opposite subunit interfaces the toxin occupied (p = 0.96). With five diffusion samples per condition, these comparisons have limited power: they show that confidence failed where it was tested, not how often it fails.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">Conopeptides是经过验证的药物来源，但转化在一步上停滞：在临床项目投入前预测肽如何与人类受体结合。我们在两个已存结构上基准测试了α-conotoxin-烟碱型乙酰胆碱受体复合物的建模，这两个结构因数据泄漏状态不同而分开处理：一个人类alpha7-ImI冷冻电镜复合物，评为MEDIUM泄漏风险，以及一个非人类Aplysia乙酰胆碱结合蛋白-RgIA晶体，该晶体位于Boltz-2训练窗口内，因此是阳性对照，而非留出测试集。Apo构象选择在对接开始前就决定了可达到的精度：刚性体下限在六十个已存ImI模型上跨度为1.02-4.57 Å，且两种毒素的任何未结合构象都无法在不发生原子重叠的情况下占据其自身结合位点。在本文测试的刚性体、无精修LightDock配置中，3144个评分群中没有任何姿态达到3 Å，而完全暴露界面给出的最佳姿态比不暴露时更差；当受体截短至其胞外域时，该排序反转，因此效应符号属于受体构建体，而非配体类别。在该配置内，没有评分函数将近天然姿态排第一，尽管九个中的五个在插入已存结合构象时将其排第一或在其1 Å以内。共折叠（Boltz-2）在两个锚点处均为CAPRI High，两者都不是完全干净的测试，并恢复了环B精氨酸锚点，而任何对接姿态都未达到；时间对照Boltz-1仅在A2运行，仍超过所有对接结果。置信度在测试的比较中不支持选择：在Boltz-2和Chai-1中，它既未区分真实结合物与打乱诱饵，也未跟踪测量的物种效力差距，或区分毒素占据两个相反亚基界面中的哪一个（p = 0.96）。每个条件下五个扩散样本使这些比较功效有限：它们显示置信度在测试处失败，而非失败频率。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Benchmarking Structural Models of α-Conotoxin–Nicotinic Acetylcholine Receptor Complexes: Apo-Conformer Selection, Interface Information, and Deep-Learning Co-Folding</li>
+<li><strong>作者与单位</strong>: Jung, SungYeop; Kwon, Lee-Seung（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: Toxins</li>
+<li><strong>年份</strong>: 2026-11-25</li>
+<li><strong>论文类型</strong>: 基准测试/方法评估研究</li>
+<li><strong>领域</strong>: 蛋白质-肽复合物结构建模、分子对接、深度学习共折叠</li>
+<li><strong>关键词</strong>: α-conotoxin; nicotinic acetylcholine receptor; docking; co-folding; benchmark; AlphaFold; Boltz; LightDock</li>
+<li><strong>DOI/arXiv 号</strong>: 10.3390/toxins18110498</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 未提供（Data Availability Statement 提及，但具体链接未在摘要中给出）</li>
+<li><strong>阅读日期</strong>: 2026-12-01</li>
+<li><strong>在该方向中的位置</strong>: 本文针对 α-conotoxin 与 nAChR 复合物这一具体体系，系统评估了 (1) apo 构象选择、(2) 界面信息（盲对接 vs. 界面约束）和 (3) 深度学习共折叠（Boltz-2）三种建模策略。该文属于「蛋白质-肽复合物结构预测 × 对接/共折叠」交叉方向的基准测试工作，其核心贡献在于揭示了 apo 构象选择对刚性对接的硬性限制、界面信息效果的构象依赖性，以及共折叠方法在此类二硫键密集小肽-膜受体体系中的优势与数据泄漏风险。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文以两个实验解析的 α-conotoxin–nAChR 复合物为基准，发现刚性对接（LightDock）无论是否提供界面信息均无法达到 3 Å 精度（最佳 4.585 Å），而深度学习共折叠（Boltz-2）在两个锚点均达到 CAPRI High 精度（1.1–3.0 Å），但置信度分数无法区分真实配体与诱饵或区分物种偏好。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 对于 α-conotoxin 与烟碱型乙酰胆碱受体（nAChR）的复合物，三种建模策略——(1) 基于 apo 构象的刚性对接、(2) 不同级别界面信息（无/跨源/天然）的刚性对接、(3) 深度学习共折叠——各自能达到怎样的精度？置信度分数能否支持前瞻性物种选择性预测？</li>
+<li><strong>为什么重要</strong>: α-conotoxin 是已获批药物（齐考诺肽）来源的肽类先导物，但临床转化（如 Vc1.1 治疗神经病理性疼痛）因物种间效力差异而失败。结构预测是理解物种选择性的前提，而此前缺乏针对该体系的系统基准测试。</li>
+<li><strong>现有方法不足</strong>: 此前 ToxDock 和 Gusevin &amp; Meiler 的工作均报告了绝对精度（0.6–1.3 Å、1.6±0.2 Å），但均为 bound-to-bound 重对接，未报告刚性对接的构象下限，也未与共折叠方法对比。</li>
+<li><strong>精确的 Can 问题</strong>: Can rigid-body docking with interface information, or deep-learning co-folding, reproduce the native α-conotoxin–nAChR interface within 3 Å from apo conformers, and can model confidence scores support prospective species discrimination?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」——基于文中引用的 ToxDock、Gusevin &amp; Meiler、AlphaFold3 等公开工作，结合本文框架整理）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同源建模 + 手动对接</td>
+<td>ToxDock (Rosetta FastRelax + FlexPepDock)</td>
+<td>首次实现 α-conotoxin–nAChR 复合物建模；可区分类似物活性</td>
+<td>依赖同源模板；bound-to-bound 验证；无构象采样评估</td>
+<td>本文指出其未报告构象下限</td>
+</tr>
+<tr>
+<td>同源建模 + 重对接</td>
+<td>Gusevin &amp; Meiler (Rosetta)</td>
+<td>11 个复合物重对接精度 1.6±0.2 Å</td>
+<td>同样为 bound-to-bound；未测试 apo 构象</td>
+<td>本文强调 apo 构象是独立限制因素</td>
+</tr>
+<tr>
+<td>约束驱动对接</td>
+<td>LightDock (GSO)</td>
+<td>支持界面残基约束；可扩展至膜蛋白</td>
+<td>刚性骨架；评分函数对肽类精度有限</td>
+<td>本文系统测试 BLIND/XDON/NATIVE 三档信息</td>
+</tr>
+<tr>
+<td>深度学习共折叠</td>
+<td>AlphaFold3, Boltz-2</td>
+<td>端到端预测复合物结构；无需对接搜索</td>
+<td>训练数据泄漏风险；置信度分数可靠性未知</td>
+<td>本文首次在 conotoxin–nAChR 体系系统评估 Boltz-2 并做泄漏审计</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>apo 构象选择决定精度上限</td>
+<td>60 个 ImI NMR 模型的刚性对接下限跨度 1.022–4.574 Å，超过 3 Å 阈值本身</td>
+<td>不同 NMR 模型代表不同的溶液构象子集，部分构象与结合态差异过大</td>
+<td>Results 图 2D；Table S6</td>
+</tr>
+<tr>
+<td>界面信息效果方向不确定</td>
+<td>在 A1 全长受体上 NATIVE 比 BLIND 更差（10.24 vs 8.20 Å），但在 A1 截短受体上 NATIVE 最好（7.10 Å）</td>
+<td>界面约束可能将搜索引向局部最优；效果取决于受体构象与配体构象的匹配度</td>
+<td>Results 图 2C；Section 5.10</td>
+</tr>
+<tr>
+<td>评分函数无法识别近天然构象</td>
+<td>9 个评分函数中无一将近天然构象排第一；排名第一的构象不重现任何天然接触</td>
+<td>评分函数对二硫键密集小肽的接触偏好与天然界面不匹配</td>
+<td>Results 图 3A–C；Tables S7–S8</td>
+</tr>
+<tr>
+<td>共折叠置信度不可靠</td>
+<td>Boltz-2 置信度无法区分真实配体与诱饵；ipConf 无法区分 α9(+)/α10(−) 与 α10(+)/α9(−) 界面（p = 0.96）</td>
+<td>置信度反映模型自洽性而非物理结合特异性</td>
+<td>Results 图 7；Table S13</td>
+</tr>
+<tr>
+<td>数据泄漏风险</td>
+<td>A2（2022 年发布）在 Boltz-2 训练窗口内；A1 有 2019 年同源结构超过 40% 序列同一性</td>
+<td>共折叠模型可能记忆了训练集中的同源界面</td>
+<td>Section 2.4；Tables S14–S15</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：以两个实验复合物为锚点，系统比较三种建模策略——(a) 刚性对接（LightDock）配以三档界面信息（BLIND/XDON/NATIVE）；(b) 深度学习共折叠（Boltz-2，Boltz-1 作为时间对照）；(c) 对共折叠输出进行置信度评估（ipConf、pTM、ipTM 等 7 个指标）。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：
+   - <strong>刚性对接的失败是双重的</strong>：既受限于 apo 构象与结合构象的差异（构象下限），也受限于搜索/评分（即使提供完整界面信息也无法达到阈值）。两者在不同锚点占比不同——A1 主要是搜索/评分限制（构象下限 2.439 Å 但搜索仅达 7.647 Å），A2 主要是构象限制（下限 4.453 Å 已超阈值）。
+   - <strong>界面信息的效果是构象依赖的</strong>：NATIVE 约束在 A1 全长受体上反而有害，但在截短受体上有益。这说明界面约束不是简单的"信息越多越好"，而是与受体构象的匹配度共同决定。
+   - <strong>共折叠的优势与局限并存</strong>：Boltz-2 在两个锚点均达 CAPRI High，但其置信度分数在区分真实配体与诱饵、区分物种偏好方面均失败。这意味着"结构准确"不等于"结合特异性可预测"。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：
+   - 对二硫键密集的小肽-膜受体体系，刚性对接的构象下限可能系统性低估——任何报告绝对精度的对接研究都应同时报告 apo 构象下限。
+   - 界面约束的效果不能跨构象外推；基准测试应至少包含一个全长受体和一个截短受体，以区分构象效应与搜索效应。
+   - 共折叠模型的置信度分数不能替代物理结合自由能计算，尤其在物种选择性预测场景中。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: </li>
+<li>锚点复合物：A1 = 人 α7–ImI（PDB 9NX0，冷冻电镜 3.06 Å，2026-02-04 发布）；A2 = 海兔 AChBP–RgIA（PDB 7EGR，X 射线 2.50 Å，2022-04-06 发布）</li>
+<li>apo 配体构象：ImI 来自 PDB 1IMI（20 个模型）、1G2G（30 个模型）、1CNL（10 个模型）；RgIA 来自 PDB 2JUT（20 个模型）</li>
+<li>受体：A1 使用链 D/E（残基 1–478，6326 重原子）；A2 使用链 H/G（残基 19–224，3276 重原子）</li>
+<li><strong>输出</strong>: 每个对接/共折叠运行的配体 pose（PDB 坐标）、评分、CAPRI 分类（DockQ、fnat、L-RMSD、I-RMSD）</li>
+<li><strong>模块</strong>:
+  1. <strong>刚性对接</strong>（LightDock 0.9.4）: GSO 算法，200 个萤火虫/群，100 步优化，vdW 评分；三档界面信息：BLIND（无约束）、XDON（跨源约束）、NATIVE（天然约束）
+  2. <strong>共折叠</strong>（Boltz-2 v2.2.1）: 5 个扩散样本，3 个循环步骤，200 采样步；Boltz-1 作为时间对照（仅 A2）
+  3. <strong>重评分</strong>：9 个评分函数（DFIRE、DFIRE2、fastDFIRE、MJ3H、PISA、SD、TOBI、cpydock、vdW）
+  4. <strong>置信度评估</strong>：7 个指标（ipConf、pTM、ipTM、复合物 pTM、界面 pAE、配体 pLDDT、界面接触数）
+  5. <strong>数据泄漏审计</strong>：训练截止日期 vs 结构发布日期的系统比较</li>
+<li><strong>训练</strong>: 无（基准测试研究，不涉及模型训练）</li>
+<li><strong>工具</strong>: LightDock 0.9.4、Boltz-2 v2.2.1、Boltz-1、Chai-1 v0.6.1、DockQ v2.1.3、Python 3</li>
+<li><strong>流程</strong>（文字描述）: 
+  1. 从 PDB 获取两个锚点复合物，确定天然界面接触（5.0 Å 重原子截断）
+  2. 对每个 apo 配体构象，分别运行 BLIND/XDON/NATIVE 三档 LightDock 对接（每档 2 个独立 GSO 种子）
+  3. 对每个对接运行，提取最佳 RMSD pose、最佳评分 pose、最佳 fnat pose
+  4. 用 9 个评分函数对固定 pose 子集重评分
+  5. 对 Boltz-2/Boltz-1 输出进行结构叠加和 CAPRI 分类
+  6. 对 α9α10 物种实验进行置信度指标比较
+  7. 对 A1 进行截短受体对照实验（去除跨膜域）</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>apo 构象选择</td>
+<td>从 NMR  ensembles 中选择对接起始构象</td>
+<td>刚性对接的精度上限由起始构象决定</td>
+<td>输入：60 个 ImI / 20 个 RgIA NMR 模型；输出：每个模型的构象下限（RMSD 到结合构象）</td>
+<td>Results 图 2D：ImI 下限跨度 1.022–4.574 Å；Table S6</td>
+<td>若移除（固定单一构象），可能高估或低估对接精度，取决于所选构象</td>
+</tr>
+<tr>
+<td>界面信息梯度（BLIND/XDON/NATIVE）</td>
+<td>测试界面信息对对接精度的影响</td>
+<td>区分"搜索限制"与"信息限制"</td>
+<td>输入：无约束/跨源约束/天然约束；输出：三档精度对比</td>
+<td>Results 图 2C：A1 全长 NATIVE 比 BLIND 差 2.04 Å；截短后反转</td>
+<td>若只测 BLIND，会低估界面信息的潜在价值；若只测 NATIVE，会高估</td>
+</tr>
+<tr>
+<td>LightDock 搜索</td>
+<td>GSO 全局搜索配体 pose</td>
+<td>刚性对接的核心搜索机制</td>
+<td>输入：受体结构 + apo 配体 + 约束；输出：pose 群</td>
+<td>Results 图 2A–B：最佳 7.647 Å（A1）/ 5.990 Å（A2）</td>
+<td>若替换为其他对接引擎，结论可能不同（本文明确限定于 LightDock 配置）</td>
+</tr>
+<tr>
+<td>重评分面板</td>
+<td>9 个评分函数独立评估 pose</td>
+<td>测试评分函数是否可识别近天然构象</td>
+<td>输入：固定 pose 子集；输出：每个函数的 top-1 选择</td>
+<td>Results 图 3A–C：无一函数将近天然构象排第一</td>
+<td>若移除，无法区分"搜索失败"与"评分失败"</td>
+</tr>
+<tr>
+<td>Boltz-2 共折叠</td>
+<td>端到端序列→复合物结构预测</td>
+<td>对比传统对接与深度学习方法</td>
+<td>输入：受体 + 配体序列；输出：5 个结构样本</td>
+<td>Results 图 4A–B：CAPRI High 双锚点</td>
+<td>若移除，无法评估深度学习方法在该体系的优势</td>
+</tr>
+<tr>
+<td>置信度评估</td>
+<td>7 个指标评估共折叠输出</td>
+<td>测试置信度是否支持前瞻性选择</td>
+<td>输入：Boltz-2/Chai-1 输出；输出：各指标值</td>
+<td>Results 图 7：ipConf 无法区分物种；p = 0.96</td>
+<td>若移除，无法揭示"结构准确≠置信度可靠"</td>
+</tr>
+<tr>
+<td>数据泄漏审计</td>
+<td>系统比较训练截止与结构发布</td>
+<td>区分泛化与记忆</td>
+<td>输入：模型训练截止日期、结构发布日期、序列同一性</td>
+<td>Section 2.4；Tables S14–S15</td>
+<td>若移除，A2 结果可能被误读为泛化证据</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>本文为基准测试研究，无新提出的数学模型。以下为理解所需的关键定义：</p>
+<ol>
+<li>
+<p><strong>Kabsch 叠加 RMSD</strong>（构象下限计算）：
+   - 对 apo 模型 M 和结合构象 B，在匹配原子集 A 上：
+   - RMSD(M, B) = √( (1/|A|) Σ_{i∈A} ||x_i^M − R x_i^B − t||² )
+   - 其中 R, t 为最优旋转和平移（Kabsch 算法）
+   - 用途：量化 apo 构象与结合构象的差异（Section 5.1）</p>
+</li>
+<li>
+<p><strong>fnat</strong>（天然接触恢复率）：
+   - fnat = |预测接触 ∩ 天然接触| / |天然接触|
+   - 接触定义：重原子对距离 ≤ 5.0 Å（Section 5.7）
+   - 用途：CAPRI 分类的核心指标</p>
+</li>
+<li>
+<p><strong>DockQ</strong>（CAPRI 综合评分）：
+   - DockQ = (fnat + 1/(1 + (L-RMSD/8.5)²) + 1/(1 + (I-RMSD/1.5)²)) / 3
+   - 其中 L-RMSD 为配体 backbone RMSD（受体叠加后），I-RMSD 为界面 backbone RMSD
+   - 用途：CAPRI 分类（High ≥ 0.80，Medium ≥ 0.49，Acceptable ≥ 0.23）</p>
+</li>
+<li>
+<p><strong>Spearman 秩相关 ρ</strong>：
+   - 用于评分-精度相关性分析（Section 5.3）
+   - 对评分 s 和 RMSD r 的秩次：ρ = cov(rank(s), rank(r)) / (σ_rank(s) · σ_rank(r))</p>
+</li>
+<li>
+<p><strong>精确置换检验</strong>（exact permutation test）：
+   - 用于物种比较（Section 5.4）
+   - p = (# 排列中检验统计量 ≥ 观测值) / 总排列数
+   - 5 样本/组时，总排列数为 C(10,5) = 252，最小可达 p = 1/252 ≈ 0.004</p>
+</li>
+</ol>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>: </li>
+<li>锚点 1（A1）：人 α7 nAChR–ImI 复合物（PDB 9NX0，冷冻电镜 3.06 Å，2026 年发布）</li>
+<li>锚点 2（A2）：海兔 AChBP–RgIA 复合物（PDB 7EGR，X 射线 2.50 Å，2022 年发布）</li>
+<li>apo 配体库：ImI 60 个 NMR 模型（1IMI、1G2G、1CNL）；RgIA 20 个 NMR 模型（2JUT）</li>
+<li>物种实验：人/大鼠 α9α10 序列（UniProt Q9UGM1、P43144、Q9GZZ6、Q9JLB5）</li>
+<li><strong>规模</strong>: 12 个 LightDock 运行（2 锚点 × 3 信息档 × 2 重复）、10 个 Boltz-2 样本（2 锚点 × 5 样本）、5 个 Boltz-1 样本（A2）、40 个 α9α10 样本（2 物种 × 2 配体 × 5 样本 × 2 模型）</li>
+<li><strong>指标</strong>: 配体 RMSD（all-atom、backbone、Cα）、fnat、DockQ、CAPRI 分类、Spearman ρ、精确置换检验 p 值</li>
+<li><strong>基线</strong>: 无显式基线（该领域首个针对 conotoxin–nAChR 的共折叠基准测试）</li>
+<li><strong>预算/算力</strong>: 未提供</li>
+<li><strong>骨干/仪器</strong>: 未提供</li>
+<li><strong>oracle 输入</strong>: 天然界面接触（用于 NATIVE 约束和 fnat 计算）；天然配体构象（用于构象下限计算）</li>
+<li><strong>评测协议</strong>: 
+  1. 构象下限：每个 apo 模型 Kabsch 叠加到结合构象，记录 RMSD
+  2. 对接精度：每个运行报告最佳 RMSD pose（oracle 选择）
+  3. 重评分：固定 pose 子集，9 个函数独立排序
+  4. 共折叠：5 样本/条件，报告全部样本而非仅最佳
+  5. 物种实验：同一种子、同设置，仅物种序列不同</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>apo 构象下限扫描</td>
+<td>构象选择决定刚性对接精度上限</td>
+<td>60 个 ImI 模型 vs 结合构象</td>
+<td>下限跨度 1.022–4.574 Å，中位数 ~2.2 Å</td>
+<td>apo 构象选择是独立于搜索/评分的精度限制因素</td>
+<td>不能确定哪个 NMR 模型"最正确"</td>
+<td>Results 图 2D；Table S6</td>
+</tr>
+<tr>
+<td>三档信息对接（A1 全长）</td>
+<td>界面信息越多精度越高</td>
+<td>BLIND vs XDON vs NATIVE，各 2 重复</td>
+<td>NATIVE 最佳 10.24 Å，BLIND 最佳 8.20 Å</td>
+<td>在 A1 全长受体上，界面信息反而损害精度</td>
+<td>不能推广到其他受体构象</td>
+<td>Results 图 2C</td>
+</tr>
+<tr>
+<td>三档信息对接（A1 截短）</td>
+<td>受体构象影响信息效果</td>
+<td>截短至胞外域，同三档</td>
+<td>NATIVE 最佳 7.10 Å，单调改善</td>
+<td>界面信息效果是受体构象依赖的</td>
+<td>不能确定截短本身是原因还是受体大小</td>
+<td>Section 5.10</td>
+</tr>
+<tr>
+<td>三档信息对接（A2）</td>
+<td>跨源约束可迁移性</td>
+<td>BLIND vs XDON vs NATIVE</td>
+<td>XDON 恢复 36.4% 天然接触；NATIVE 最佳 8.52 Å</td>
+<td>跨源约束在 A2 上效果有限</td>
+<td>不能确定 6HY7 是否是最佳供体</td>
+<td>Table S4；Results 图 2C</td>
+</tr>
+<tr>
+<td>9 函数重评分</td>
+<td>评分函数可识别近天然 pose</td>
+<td>固定 pose 子集，9 函数独立排序</td>
+<td>无一函数将近天然 pose 排第一；最佳 top-1 9.894 Å</td>
+<td>评分函数是独立于搜索的失败环节</td>
+<td>不能排除其他评分函数有效</td>
+<td>Results 图 3A–C</td>
+</tr>
+<tr>
+<td>Boltz-2 共折叠（A1）</td>
+<td>共折叠可预测 conotoxin–nAChR 复合物</td>
+<td>5 样本，无模板，无约束</td>
+<td>全部 5 样本 CAPRI High，RMSD 1.109–1.433 Å</td>
+<td>共折叠在此体系显著优于刚性对接</td>
+<td>不能排除 A1 的 MEDIUM 泄漏风险影响</td>
+<td>Results 图 4A–B；Table S13</td>
+</tr>
+<tr>
+<td>Boltz-2 共折叠（A2）</td>
+<td>共折叠在训练窗口内仍有效</td>
+<td>5 样本，A2 在训练窗口内</td>
+<td>全部 5 样本 CAPRI High，RMSD 1.57–3.04 Å</td>
+<td>共折叠在窗口内样本表现优异</td>
+<td>不能作为泛化证据</td>
+<td>Results 图 4A–B；Table S13</td>
+</tr>
+<tr>
+<td>Boltz-1 时间对照（A2）</td>
+<td>非记忆化泛化</td>
+<td>Boltz-1（截止 2021-09-30）vs Boltz-2</td>
+<td>Boltz-1 仍达 3.107–3.301 Å，优于所有对接</td>
+<td>共折叠的泛化能力超出记忆</td>
+<td>不能量化 Boltz-2 的记忆贡献</td>
+<td>Results 图 4C</td>
+</tr>
+<tr>
+<td>置信度-精度相关性</td>
+<td>置信度可指导模型选择</td>
+<td>7 指标 vs 5 样本 RMSD</td>
+<td>ρ 范围 −0.30 至 0.70，均不显著（n=5）</td>
+<td>置信度不能可靠选择最优样本</td>
+<td>不能排除更大样本量下相关</td>
+<td>Table S13</td>
+</tr>
+<tr>
+<td>物种区分实验</td>
+<td>置信度可预测物种选择性</td>
+<td>人 vs 大鼠 α9α10，Vc1.1 和 RgIA</td>
+<td>仅 1/28 比较 p &lt; 0.05（预期 1.4）；Chai-1 分离物种但方向与效力相反</td>
+<td>置信度不能支持前瞻性物种预测</td>
+<td>不能排除其他指标有效</td>
+<td>Results 图 7</td>
+</tr>
+<tr>
+<td>界面占据分类</td>
+<td>共折叠可区分两个对称界面</td>
+<td>40 样本，两界面分类</td>
+<td>24 个 α9(+)/α10(−)，12 个 α10(+)/α9(−)，4 个不明确；ipConf 无法区分（p = 0.96）</td>
+<td>共折叠对界面选择无偏好</td>
+<td>不能确定哪个界面在体内正确</td>
+<td>Section 2.7</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文结论严格限定于 (1) α-conotoxin 家族（12–13 残基、二硫键密集）与 nAChR 胞外域的结合界面；(2) LightDock 0.9.4 的特定配置（刚性、无精修）；(3) Boltz-2 v2.2.1 和 Chai-1 v0.6.1 的特定版本。</li>
+<li><strong>oracle 输入</strong>: 对接精度报告的是"oracle 最佳 pose"（即从所有输出中选 RMSD 最小的），而非用户实际获得的 pose。实际使用中用户只能依赖评分函数选择，而评分函数已被证明无法识别近天然 pose。</li>
+<li><strong>数据泄漏</strong>: A2 是 Boltz-2 训练窗口内的正对照，A1 是 MEDIUM 泄漏风险（6HY7 同源复合物超过 40% 序列同一性）。因此"共折叠优于对接"的结论不能直接推广到全新 conotoxin–受体对。</li>
+<li><strong>置信度失败</strong>: 置信度分数无法区分真实配体与诱饵、无法区分物种偏好，这一结论仅基于 5 样本/条件的低统计功效（最小可达 p = 0.004，但多数比较未达显著）。不能排除更大样本量下置信度部分有效。</li>
+<li><strong>构象下限</strong>: 1.022–4.574 Å 的下限范围是"刚性对接"的硬限制，但柔性对接或 MD 精修可能突破此限制。本文未测试这些方法。</li>
+<li><strong>有边界的复述</strong>: 在本文测试的两个锚点复合物上，刚性对接（无论信息级别）无法达到 3 Å 精度，主要受限于 apo 构象与搜索/评分的双重不足；Boltz-2 共折叠在两个锚点均达 CAPRI High，但置信度分数不支持前瞻性物种选择性预测，且 A2 结果受训练窗口限制不能作为泛化证据。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>锚点数量有限</td>
+<td>仅两个复合物（A1 人 α7–ImI，A2 海兔 AChBP–RgIA），无法代表 conotoxin–nAChR 全谱系</td>
+<td>扩展至更多已解析复合物</td>
+<td>Section 1, 4</td>
+</tr>
+<tr>
+<td>对接配置狭窄</td>
+<td>仅测试 LightDock 刚性对接，无柔性/精修阶段</td>
+<td>加入 FlexPepDock 等柔性精修</td>
+<td>Section 3</td>
+</tr>
+<tr>
+<td>统计功效低</td>
+<td>5 样本/条件，精确置换检验最小 p = 0.004，多数比较不显著</td>
+<td>增加样本量</td>
+<td>Section 2.7, 5.6</td>
+</tr>
+<tr>
+<td>数据泄漏不确定</td>
+<td>A1 的 MEDIUM 评级基于 40% 序列同一性阈值，但无法确定 Boltz-2 是否实际使用了 6HY7</td>
+<td>需要更精细的训练数据审计</td>
+<td>Section 2.4, 5.5</td>
+</tr>
+<tr>
+<td>置信度评估有限</td>
+<td>仅测试 7 个指标，未覆盖所有可能的置信度度量</td>
+<td>探索更多置信度指标</td>
+<td>Section 2.7</td>
+</tr>
+<tr>
+<td>物种实验缺乏实验验证</td>
+<td>未进行电生理实验验证预测的物种选择性</td>
+<td>提出具体实验设计（双电极电压钳）</td>
+<td>Section 2.7</td>
+</tr>
+<tr>
+<td>无结合亲和力预测</td>
+<td>未计算结合自由能，仅评估结构精度</td>
+<td>结合 MD 或端到端自由能方法</td>
+<td>Section 3</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对接精度报告 oracle 最佳 pose</td>
+<td>用户实际依赖评分函数选择，而评分函数已被证明失败。oracle 精度高估了方法的实际可用性</td>
+<td>方法部署时的真实性能可能远低于报告值</td>
+<td>报告"用户实际可获得"的精度（如 top-1 by score）</td>
+<td>Results 图 3A–C</td>
+</tr>
+<tr>
+<td>A1 全长 vs 截短的界面信息效果反转</td>
+<td>作者归因于受体构象，但全长受体的跨膜域可能引入非特异性疏水相互作用，而非构象本身</td>
+<td>若反转由跨膜域伪影导致，则截短实验不能支持"构象依赖"结论</td>
+<td>在 A2 上重复截短实验；或使用全长 A2 对照</td>
+<td>Section 5.10</td>
+</tr>
+<tr>
+<td>Boltz-1 与 Boltz-2 的架构差异未控制</td>
+<td>两者在架构、训练数据、训练策略上均有差异，时间对照不能分离"训练数据"与"模型能力"</td>
+<td>无法确定 Boltz-2 的优势来自数据还是架构</td>
+<td>使用相同架构、不同训练截止的模型对照</td>
+<td>Section 2.4</td>
+</tr>
+<tr>
+<td>置信度评估的统计功效不足</td>
+<td>5 样本/条件，ρ 值 0.70 在 n=5 时 p ≈ 0.23，无法排除真实相关</td>
+<td>结论"置信度不可靠"可能过于强烈</td>
+<td>增加样本量至 20–50/条件</td>
+<td>Table S13</td>
+</tr>
+<tr>
+<td>物种实验的 α9 亚基序列差异未讨论</td>
+<td>人/大鼠 α9 在配体结合域的关键残基差异可能影响结合模式，但作者未分析</td>
+<td>若序列差异本身导致结合模式不同，则置信度比较可能不公平</td>
+<td>序列比对和结合模式分析</td>
+<td>Section 2.7</td>
+</tr>
+<tr>
+<td>评分函数面板仅限 LightDock 内置</td>
+<td>未测试 AlphaFold 的 PAE、Rosetta 的 InterfaceScore 等外部评分函数</td>
+<td>结论"评分函数失败"可能仅适用于 LightDock 内置函数</td>
+<td>扩展评分函数面板</td>
+<td>Section 5.3</td>
+</tr>
+<tr>
+<td>构象下限计算使用 Kabsch 叠加</td>
+<td>Kabsch 最小化整体 RMSD，可能低估局部构象差异（如 loop 区域）</td>
+<td>局部构象差异可能比全局 RMSD 更能预测对接难度</td>
+<td>使用局部 RMSD 或接触图差异</td>
+<td>Section 5.1</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>Apo 构象选择必须前置报告</strong>：任何刚性对接基准测试都应先计算 apo 构象到结合构象的 RMSD 下限，否则报告的"精度"无法区分构象限制与搜索/评分限制。可迁移到本课题：在评估新的对接方法或评分函数时，先建立构象下限基线。</p>
+</li>
+<li>
+<p><strong>界面信息的效果是构象依赖的</strong>：NATIVE 约束在一种受体构象上有害、在另一种上有益，说明"信息越多越好"的直觉不成立。可迁移到本课题：在设计约束策略时，应在多个受体构象上验证，而非单一构象。</p>
+</li>
+<li>
+<p><strong>共折叠的置信度分数不能替代物理结合评估</strong>：结构预测准确（CAPRI High）与置信度分数可用于选择/排序是两回事。可迁移到本课题：在蛋白质-肽复合物预测中，应区分"结构精度"与"结合特异性"两个指标，前者用 RMSD/fnat 评估，后者需用自由能计算或实验验证。</p>
+</li>
+<li>
+<p><strong>数据泄漏审计是共折叠评估的必要环节</strong>：训练截止日期与结构发布日期的系统比较，以及同源复合物的序列同一性检查，应成为共折叠基准测试的标准流程。可迁移到本课题：任何使用 AlphaFold/Boltz 类模型的评估，都应先做泄漏审计，区分泛化与记忆。</p>
+</li>
+<li>
+<p><strong>对称界面的构象分类</strong>：α9α10 异源二聚体存在两个对称界面，共折叠模型无法区分（p = 0.96），这提示对多亚基受体-配体复合物，界面选择本身就是一个需要显式建模的问题。可迁移到本课题：在预测多亚基受体复合物时，应显式考虑界面选择的不确定性。</p>
+</li>
+<li>
+<p><strong>oracle 精度与用户实际精度的差距</strong>：报告"oracle 最佳 pose"精度会高估方法可用性。可迁移到本课题：在评估 docking/共折叠方法时，应同时报告"oracle 精度"和"用户实际可获得精度"（如 top-1 by score），两者差距反映评分函数的瓶颈。</p>
+</li>
+<li>
+<p><strong>截短受体作为对照的价值</strong>：通过截短受体（去除跨膜域）可以分离"受体构象"与"配体-受体相互作用"对对接精度的影响。可迁移到本课题：在设计膜蛋白-肽对接实验时，加入胞外域截短对照可以帮助定位精度损失的来源。</p>
+</li>
+<li>
+<p><strong>二硫键密集小肽的特殊性</strong>：α-conotoxin 的刚性二硫键框架使其 apo 构象多样性有限，但即便如此刚性对接仍失败——说明此类体系的瓶颈可能更多在评分函数而非构象采样。可迁移到本课题：对于富含二硫键的肽类配体，优先改进评分函数而非采样策略可能更有效。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text, including abstract, introduction, results, discussion, conclusions, and methods sections. No supplementary materials, figures, or tables were provided for review.</li>
+<li><strong>Assessment boundary</strong> The review assesses the scientific claims, methodological soundness, and interpretational validity of the benchmarking study as presented in the manuscript text. It does not evaluate the quality of figures, tables, or supplementary data that were not supplied.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors benchmark structural modelling of α-conotoxin–nicotinic acetylcholine receptor complexes using two deposited structures: a human α7–ImI cryo-EM complex (PDB 9NX0) and a non-human Aplysia AChBP–RgIA crystal structure (PDB 7EGR). They evaluate (1) how apo-conformer choice sets a rigid-body accuracy floor, (2) whether graded interface information improves docking results, and (3) whether deep-learning co-folding (Boltz-2, with Boltz-1 and Chai-1 as controls) closes the accuracy gap. They report that rigid-body docking fails to reach a 3 Å threshold at either anchor, that interface disclosure can help or hurt depending on receptor construct, that co-folding achieves CAPRI High at both anchors, and that confidence scores do not support selection tasks in the comparisons tested.</li>
+<li><strong>Visible evidence base</strong> The manuscript text includes quantitative results (RMSD values, fnat values, DockQ scores, p-values, residue counts, structural measurements) and methodological descriptions. No raw data, figures, tables, or code were available for independent verification.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary tables (S4, S6, S7, S8, S11, S12, S13, S14, S15, S18, S19, S23, S24, S25, S26, S27, S28), all figures (1–6, S1–S6), the deposited structures themselves, and the analysis code were not provided. These are essential for verifying the quantitative claims, particularly the docking results, co-folding outputs, and statistical analyses.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This manuscript addresses a timely and practically important question: whether current structural modelling tools can predict how a conotoxin peptide engages a human nicotinic receptor, a step that has historically stalled drug development programs. The study design is thoughtful, with careful attention to data-leakage status, apo-conformer selection rules, and the distinction between pose accuracy and confidence-based selection. The authors are appropriately cautious in scoping their claims. However, the manuscript has several significant weaknesses. The docking protocol is narrow (one engine, one configuration, no refinement), and the authors themselves acknowledge this limits generalisation. The confidence-based selection results are underpowered (five samples per condition) and the negative control panel lacks the most informative control, a verified non-binder. The data-leakage assessment for A1 is rated MEDIUM but the manuscript does not fully explore the implications of this for the co-folding result. The statistical analyses are appropriate in some places but the use of a Monte Carlo permutation test with 200,000 shuffles for a comparison of 24 versus 12 samples is over-engineered for the information content. The writing is dense but generally clear, though the Discussion is longer than necessary and repeats material from the Results. Overall, the manuscript makes a useful contribution but requires revisions to strengthen the evidence base and clarify the scope of its conclusions.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational structural biologists working on peptide–receptor complexes, particularly those developing or benchmarking docking and co-folding methods, will find the systematic comparison of apo-conformer floors, interface information, and co-folding relevant. Researchers in conotoxin pharmacology and drug discovery will be interested in the practical assessment of whether current tools can support prospective target engagement predictions. The data-leakage analysis framework, while specific to this system, offers a template for evaluating co-folding results on recently deposited structures that could interest the broader protein structure prediction community.</li>
+<li><strong>Major strengths</strong> The study design is rigorous in its separation of confounders: apo-conformer choice is fixed by a pre-stated rule, the two anchors are kept separate due to differing leakage status, and the co-folding result is interpreted with explicit caveats about training data. The distinction between pose accuracy (against a known answer) and confidence-based selection (for prospective use) is conceptually important and clearly articulated. The authors report negative results transparently, including the failure of confidence scores to separate binders from non-binders, which is valuable for the field. The technical detail in the Methods, particularly the description of the rigid-body floor calculation and the cross-donation audit, is commendable.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>R1-M1</strong> Severity: Major, Blocking: No, Axis: Technical soundness. The docking protocol is limited to a single engine (LightDock) in a single configuration (rigid receptor, no refinement). The authors acknowledge this, but the conclusion that "rigid-body docking and its rescoring functions failed" is presented as a general statement about the method class when it is actually a statement about one specific configuration. The manuscript would be strengthened by either testing an additional docking protocol or by more explicitly framing the results as a case study of one configuration.</li>
+<li><strong>R1-M2</strong> Severity: Major, Blocking: No, Axis: Statistical power. The confidence-based selection analyses in Section 2.7 rest on five diffusion samples per condition. The authors correctly note the limited power, but the interpretation of the results, particularly the pose-reproducibility asymmetry for V1.1, is given more weight than the sample size supports. The p-values reported (0.016, 0.040) are at the boundary of what could be expected by chance given the number of comparisons, and the authors' own sensitivity analysis shows the result is not robust to the superposition scheme. This should be stated more prominently.</li>
+<li><strong>R1-M3</strong> Severity: Major, Blocking: No, Axis: Evidence completeness. The negative control panel for binder discrimination lacks a verified non-binder. The authors note this, but it is a critical omission. The claim that "confidence failed where it was tested" is accurate, but the test is incomplete. A conotoxin known to be inactive at α7 would provide the strongest test of whether confidence scores can distinguish binding from non-binding, and its absence limits the practical conclusions that can be drawn.</li>
+<li><strong>R1-M4</strong> Severity: Major, Blocking: No, Axis: Interpretational validity. The data-leakage assessment for A1 is rated MEDIUM, but the manuscript does not fully explore what this means for the co-folding result. The 2019 structure 6HY7 exceeds 40% sequence identity to 9NX0 on both chains, which is the same-complex criterion used by AlphaFold3. This suggests the co-folding model may have seen a highly similar complex during training, and the CAPRI High result at A1 should be interpreted with this in mind. The authors state this, but the Discussion could more thoroughly address the implications for the practical use of co-folding on novel targets.</li>
+<li><strong>R1-M5</strong> Severity: Major, Blocking: No, Axis: Technical soundness. The statistical comparison of docking results between anchors is complicated by the unequal number of swarms per run (390–392 at A1 versus 132–134 at A2). The authors apply an equal-N bootstrap correction, which is appropriate, but the manuscript does not report the variance of the bootstrap estimates or provide confidence intervals for the key comparisons. This would strengthen the claim that the observed differences are not artefacts of sample size.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>R1-m1</strong> Severity: Minor, Axis: Clarity. The abstract states that "no pose among 3144 scored swarms reached 3 Å" but does not specify whether this is on the all-atom or backbone basis. The Results section clarifies this, but the abstract should be more precise.</li>
+<li><strong>R1-m2</strong> Severity: Minor, Axis: Reproducibility. The Methods section states that the pose-reconstruction and RMSD pipeline was cross-checked against an independent code path, but the details of this cross-check are not provided. A brief description of the independent implementation would aid reproducibility.</li>
+<li><strong>R1-m3</strong> Severity: Minor, Axis: Clarity. The Discussion is substantially longer than necessary and repeats material from the Results, particularly the description of the docking failure and the co-folding results. Condensing the Discussion would improve readability.</li>
+<li><strong>R1-m4</strong> Severity: Minor, Axis: Technical soundness. The manuscript reports that the DFIRE2 scoring function has a sign convention opposite to the other eight functions, but does not state whether this was corrected for in the analysis. If the sign was not corrected, the positive correlation for DFIRE2 may be an artefact.</li>
+<li><strong>R1-m5</strong> Severity: Minor, Axis: Clarity. The description of the "off-by-one defect" in LightWock's per-step output (Section 2.3) is confusing. It is not clear what the defect is, how it was identified, or why it affects only three of the four blind runs. This should be clarified or moved to the Methods.</li>
+<li><strong>R1-m6</strong> Severity: Minor, Axis: Reproducibility. The Methods state that the cross-donation audit is reported in Table S4, but the criteria for selecting donor structures (2BYP for A1, 6HY7 for A2) are not described in the text. A brief justification would help readers assess the appropriateness of the chosen donors.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The primary technical failing is the narrow scope of the docking evaluation, which limits the generalisability of the conclusions. The statistical power of the confidence-based selection analyses is also a concern, and the absence of a verified non-binder in the control panel weakens the binder discrimination claims. The data-leakage assessment for A1, while carefully conducted, leaves open the possibility that the co-folding result at that anchor reflects memorisation rather than generalisation, and this should be more prominently acknowledged.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The study is original in its systematic separation of apo-conformer floor, interface information, and co-folding performance on a recently deposited human receptor complex. The data-leakage assessment framework is a useful contribution. Scientific importance: The question of whether structural modelling can support prospective predictions for conotoxin–receptor engagement is practically important for drug development, and the negative results on confidence-based selection are valuable. However, the narrow scope of the docking evaluation limits the importance of the findings. Interdisciplinary readership: The manuscript will appeal to computational structural biologists, pharmacologists, and conotoxin researchers, but the dense technical detail may limit accessibility for a broader readership. Technical soundness: The methods are generally sound, but the statistical power of the confidence analyses and the single-engine docking protocol are weaknesses. Readability for nonspecialists: The manuscript is clearly written but assumes familiarity with docking terminology and CAPRI classification; the abstract is accessible, but the Results and Discussion require specialist knowledge.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The manuscript addresses a timely question with a thoughtful study design and transparent reporting of negative results. However, the narrow docking scope, limited statistical power, and incomplete control panel mean that the conclusions are not fully established from the provided evidence. Revisions that broaden the docking evaluation, strengthen the statistical analyses, and add a verified non-binder control would substantially improve the manuscript.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "no pose among 3144 scored swarms reached 3 Å" is supported by the text but cannot be verified without the underlying data.</li>
+<li>The claim that interface disclosure "helps or hurts depending on the receptor construct" is supported by the reported results but is based on a single receptor system and one docking engine.</li>
+<li>The claim that co-folding "reached CAPRI High at both anchors" is supported by the text but the leakage status of A1 means this result cannot be interpreted as evidence of generalisation.</li>
+<li>The claim that confidence scores "failed to separate the true binder from a shuffled decoy" is supported by the reported p-values but is based on five samples per condition and lacks a verified non-binder control.</li>
+<li>The claim that the rigid-body floor "ranges from 1.022 Å to 4.574 Å across sixty deposited NMR models" is reported but the underlying data are not available for verification.</li>
+<li>The claim that the DFIRE2 scoring function's sign convention is the "most likely origin" of its positive correlation is speculative and not directly tested.</li>
+<li>The claim that the extracellular-domain construct brings the nearest swarm centre closer to the native ligand is reported but the statistical significance of this difference is not assessed.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

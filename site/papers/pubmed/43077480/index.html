@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoEVFold suite: User friendly pipelines to visually represent protein coevolution. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>CoEVFold suite: User friendly pipelines to visually represent protein coevolution.</h1>
+      <div class="meta">Graham, Chris L B; Cremona, Liam; Little, Robin; Rodrigues, Christopher D A</div>
+      <div class="meta muted">
+        
+        <span class="journal">PLoS computational biology</span>
+        · 2026-11-24
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43077480/">原文</a>
+      </div>
+      <p class="one-liner">该文开发了CoEVFold套件，利用GREMLIN等直接耦合算法从MSA中识别并可视化蛋白质共进化信号，辅助预测蛋白复合物界面和相互作用网络，虽非全新方法但提供了实用的结构计算分析工具。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Multiple sequence alignment (MSA) data underlies current principles in protein folding and protein-protein interaction prediction, from which deep-learning models trained on protein sequence and structure datasets can predict protein structure. However, what is missing are user-friendly tools that enable researchers to identify and visualise coevolution, the principal signal that these MSAs encode. Here we present tools to identify and visualize coevolution, through a pipeline (CoEVFold) that uses basic direct coupling algorithms derived from GREMLIN and an input alignment of sequences from MMseqs2. We also provide notebooks to calculate coevolution with alternative methods such as CCMpred or plmc. The pipeline generates a visual representation of coevolution for a single protein but can also represent coevolution of homomeric or heteromeric protein complexes, as well as coevolution within protein networks. The input for this pipeline can be an amino acid sequence, or protein structures from AlphaFold/RoseTTAFold, the user&#39;s own files or the PDB. Using proteins from well-studied prokaryotic and eukaryotic model systems (Bacillus subtilis, Escherichia coli and Saccharomyces cerevisiae), as well as phage proteins, we show that CoEVFold detects coevolution between proteins known to interact, between protomers of known oligomers, and within known protein complexes. Benchmarked against 18 heteromeric complexes of known structure, the top-ranked inter-protein couplings identified interface contacts with a precision of 0.8 or more in 7 complexes, and CoEVMapper rankings agreed with STRING associations for an Escherichia coli cell-wall synthesis network (ROC AUC 0.72-0.74). For homo-oligomers, the top-ranked coevolution pairs not explained by the monomer structure were protomer-protomer contacts in 25% (SpoIIIE) and 47% (MlaD) of cases, against 2% or less expected by chance. The coupling calculation for a ~ 950-residue complex took 114 s with GREMLIN, compared with 116 s for CCMpred and 2,060 s for plmc. Collectively, this suite of tools, named &#39;CoEVFold suite&#39;, has broad applicability and provide a useful toolkit to those interested in dissecting protein-protein interactions and networks.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">多序列比对（MSA）数据是当前蛋白质折叠和蛋白质-蛋白质相互作用预测原理的基础，基于蛋白质序列和结构数据集训练的深度学习模型可据此预测蛋白质结构。然而，目前缺乏用户友好的工具，使研究人员能够识别和可视化共进化，这是这些MSA编码的主要信号。在此，我们提出通过一个流程（CoEVFold）来识别和可视化共进化的工具，该流程使用源自GREMLIN的基本直接耦合算法以及来自MMseqs2的序列输入比对。我们还提供笔记本，以使用CCMpred或plmc等替代方法计算共进化。该流程为单一蛋白质生成共进化的可视化表示，但也可表示同源或异源蛋白质复合物的共进化，以及蛋白质网络内的共进化。此流程的输入可以是氨基酸序列，或来自AlphaFold/RoseTTAFold的蛋白质结构、用户自己的文件或PDB。使用来自研究充分的原核和真核模型系统（枯草芽孢杆菌、大肠杆菌和酿酒酵母）以及噬菌体蛋白质，我们表明CoEVFold能检测已知相互作用的蛋白质之间、已知寡聚体的原体之间以及已知蛋白质复合物内的共进化。针对18个已知结构的异源复合物进行基准测试，排名靠前的蛋白质间耦合在7个复合物中识别出界面接触，精度达0.8或更高，且CoEVMapper排名与大肠杆菌细胞壁合成网络的STRING关联一致（ROC AUC 0.72-0.74）。对于同源寡聚体，排名靠前的共进化对中，未被单体结构解释的案例中，25%（SpoIIIE）和47%（MlaD）为原体-原体接触，而随机预期为2%或更低。对于约950个残基的复合物，GREMLIN的耦合计算耗时114秒，而CCMpred为116秒，plmc为2060秒。总体而言，这套名为“CoEVFold套件”的工具具有广泛适用性，为那些有兴趣解析蛋白质-蛋白质相互作用和网络的研究人员提供了有用的工具包。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：CoEVFold suite: User friendly pipelines to visually represent protein coevolution</li>
+<li><strong>作者</strong>：Graham, Chris L B; Cremona, Liam; Little, Robin; Rodrigues, Christopher D A</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：PLoS Computational Biology</li>
+<li><strong>年份</strong>：2026（在线日期 2026-11-24）</li>
+<li><strong>论文类型</strong>：方法/工具论文</li>
+<li><strong>领域</strong>：蛋白质共进化分析、蛋白质-蛋白质相互作用预测、结构生物信息学</li>
+<li><strong>关键词</strong>：coevolution, MSA, GREMLIN, protein-protein interaction, visualization</li>
+<li><strong>DOI/arXiv</strong>：10.1371/journal.pcbi.1014968</li>
+<li><strong>代码</strong>：未提供（文中提及 pipeline 与 notebooks，但未给出仓库地址）</li>
+<li><strong>数据</strong>：使用 Bacillus subtilis、Escherichia coli、Saccharomyces cerevisiae 及噬菌体蛋白；18 个异源复合物基准集；E. coli 细胞壁合成网络</li>
+<li><strong>阅读日期</strong>：2026-12-08</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × 物理/进化信号」交叉方向，聚焦于从 MSA 中提取共进化信号并可视化，作为 AlphaFold 等深度学习结构预测方法的补充分析工具，而非替代或增强预测模型本身。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文开发了 CoEVFold 工具套件，通过基于 GREMLIN 的 direct coupling 算法和 MMseqs2 生成的 MSA，以用户友好的可视化方式识别单蛋白、同源/异源复合物及蛋白网络中的共进化信号，并在已知互作蛋白和复合物上验证了其检测能力。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何让非专家用户方便地从 MSA 中识别和可视化共进化信号，以辅助蛋白质相互作用和复合物结构的分析？</li>
+<li><strong>为什么重要</strong>：MSA 是 AlphaFold 等深度学习结构预测模型的核心输入，共进化是其中编码的主要信号；但缺乏用户友好的工具让研究者直接利用这一信号。</li>
+<li><strong>现有方法不足</strong>：GREMLIN、CCMpred、plmc 等算法存在但需要命令行操作和编程技能；缺乏端到端、可视化、支持多种输入格式（序列、结构、PDB）的集成工具。</li>
+<li><strong>精确研究问题</strong>：Can a user-friendly pipeline based on direct coupling analysis detect known protein-protein interactions, oligomer contacts, and complex interfaces from MSA data with precision comparable to established methods?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「仅本文框架」，基于摘要中提及的引用与上下文构建，未经外部核验。）</em>
+1. <strong>阶段一：MSA 作为进化信号来源</strong>——代表性方法：BLAST/PSI-BLAST 构建 MSA；优点：捕获序列保守性；局限：未显式利用共进化。
+2. <strong>阶段二：直接耦合分析（DCA）</strong>——代表性方法：GREMLIN、CCMpred、plmc；优点：从 MSA 中提取共进化残基对，可预测接触；局限：需要命令行技能，输出为数值矩阵，缺乏可视化。
+3. <strong>阶段三：深度学习结构预测</strong>——代表性方法：AlphaFold、RoseTTAFold；优点：端到端预测结构，隐式利用共进化；局限：预测结果不直接揭示哪些残基对驱动了折叠或互作。
+4. <strong>本文位置</strong>：填补阶段二与阶段三之间的工具空白——提供从 MSA 到共进化可视化的集成 pipeline，支持多种输入（序列、AlphaFold/RoseTTAFold 结构、PDB），并兼容多种 DCA 算法。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共进化分析工具门槛高</td>
+<td>需要命令行操作和编程能力</td>
+<td>现有工具（GREMLIN、CCMpred、plmc）面向计算生物学家设计</td>
+<td>摘要：缺乏 user-friendly tools</td>
+</tr>
+<tr>
+<td>缺乏可视化</td>
+<td>输出为数值矩阵，难以直观解读</td>
+<td>工具设计未考虑生物学家的使用场景</td>
+<td>摘要：what is missing are user-friendly tools to identify and visualise coevolution</td>
+</tr>
+<tr>
+<td>输入格式不灵活</td>
+<td>用户需自行准备特定格式的 MSA</td>
+<td>未集成序列搜索和结构输入</td>
+<td>摘要：input can be an amino acid sequence, or protein structures from AlphaFold/RoseTTAFold, the user's own files or the PDB</td>
+</tr>
+<tr>
+<td>多算法支持不足</td>
+<td>不同算法各有优劣，但切换成本高</td>
+<td>未提供统一接口</td>
+<td>摘要：notebooks to calculate coevolution with alternative methods such as CCMpred or plmc</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建一个 Python-based pipeline（CoEVFold），集成 MMseqs2 进行序列搜索生成 MSA，使用 GREMLIN 的 direct coupling 算法计算共进化分数，并生成可视化输出；同时提供 notebooks 支持 CCMpred 和 plmc 作为替代算法。</li>
+<li><strong>核心洞察</strong>：共进化信号是 MSA 编码的核心信息，而 AlphaFold 等模型隐式利用了它；显式提取并可视化这一信号，可以帮助研究者理解蛋白质互作的分子决定因素，尤其是在深度学习预测结果需要生物学解释时。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：工具的可视化和易用性可以显著降低先进计算方法的采用门槛，使结构生物学研究社区更广泛地受益于计算预测的中间产物（如共进化分数），而不仅仅是最终结构。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：氨基酸序列、AlphaFold/RoseTTAFold 结构、用户自有文件或 PDB 结构</li>
+<li><strong>输出</strong>：共进化可视化图（单蛋白、同源/异源复合物、蛋白网络）</li>
+<li><strong>模块</strong>：
+  1. 序列搜索模块（MMseqs2）→ 生成 MSA
+  2. 共进化计算模块（GREMLIN 核心算法；可选 CCMpred/plmc）
+  3. 可视化模块（生成残基对共进化图）
+  4. 网络分析模块（CoEVMapper，用于蛋白网络共进化映射）</li>
+<li><strong>训练</strong>：不涉及模型训练，使用已有算法</li>
+<li><strong>工具</strong>：MMseqs2、GREMLIN、CCMpred、plmc、Jupyter notebooks</li>
+<li><strong>假设</strong>：MSA 深度足够时，direct coupling 分析能有效识别功能性共进化残基对</li>
+<li><strong>流程</strong>：用户输入序列或结构 → MMseqs2 搜索同源序列生成 MSA → GREMLIN 计算耦合分数 → 可视化模块生成共进化图 → 对复合物/网络进行 CoEVMapper 分析</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MMseqs2 序列搜索</td>
+<td>从输入序列生成 MSA</td>
+<td>共进化分析需要足够深的 MSA</td>
+<td>输入：序列；输出：MSA</td>
+<td>摘要：input alignment of sequences from MMseqs2</td>
+<td>预期影响：MSA 质量下降，共进化信号减弱 [Analysis]</td>
+</tr>
+<tr>
+<td>GREMLIN 耦合计算</td>
+<td>计算残基对 direct coupling 分数</td>
+<td>核心共进化信号提取</td>
+<td>输入：MSA；输出：耦合分数矩阵</td>
+<td>摘要：basic direct coupling algorithms derived from GREMLIN</td>
+<td>预期影响：无法识别共进化残基对 [Analysis]</td>
+</tr>
+<tr>
+<td>可视化模块</td>
+<td>生成共进化图</td>
+<td>用户友好性的核心</td>
+<td>输入：耦合分数；输出：可视化图</td>
+<td>摘要：visual representation of coevolution</td>
+<td>预期影响：工具失去易用性优势 [Analysis]</td>
+</tr>
+<tr>
+<td>CoEVMapper</td>
+<td>映射蛋白网络中的共进化</td>
+<td>支持蛋白网络分析</td>
+<td>输入：多蛋白 MSA；输出：网络共进化图</td>
+<td>摘要：CoEVMapper rankings agreed with STRING associations</td>
+<td>预期影响：无法分析蛋白网络层面的共进化 [Analysis]</td>
+</tr>
+<tr>
+<td>替代算法 notebooks</td>
+<td>支持 CCMpred/plmc</td>
+<td>提供算法选择灵活性</td>
+<td>输入：MSA；输出：耦合分数</td>
+<td>摘要：notebooks to calculate coevolution with alternative methods</td>
+<td>预期影响：用户无法对比不同算法结果 [Analysis]</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：以上「移除后的影响」均为 [Analysis] 预期效应，非实测消融结果。</em></p>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。摘要中未提供具体公式。文中提及使用 GREMLIN 的 direct coupling 算法，但未给出具体数学表达式。如需公式细节，需查阅 GREMLIN 原始文献（Kamisetty et al., 2013）或论文全文。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：</li>
+<li>验证集：Bacillus subtilis、Escherichia coli、Saccharomyces cerevisiae 及噬菌体蛋白</li>
+<li>基准集：18 个已知结构的异源复合物</li>
+<li>网络集：E. coli 细胞壁合成网络</li>
+<li><strong>规模</strong>：未提供具体蛋白数量</li>
+<li><strong>指标</strong>：precision（top-ranked inter-protein couplings 识别 interface contacts 的精度）、ROC AUC（与 STRING 关联比较）</li>
+<li><strong>基线</strong>：随机预期（homo-oligomer 分析中，与 chance 比较）</li>
+<li><strong>评测协议</strong>：对已知互作蛋白、已知寡聚体 protomer 间、已知复合物内检测共进化；对 18 个异源复合物计算 top-ranked couplings 的 interface contact precision；对 E. coli 网络与 STRING 关联做 ROC AUC</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已知互作蛋白检测</td>
+<td>CoEVFold 能检测已知互作蛋白间的共进化</td>
+<td>使用 B. subtilis、E. coli、S. cerevisiae 及噬菌体蛋白</td>
+<td>检测到已知互作蛋白间的共进化</td>
+<td>工具能识别真实互作信号</td>
+<td>不能证明对所有互作蛋白都有效</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>18 异源复合物基准</td>
+<td>top-ranked couplings 能识别 interface contacts</td>
+<td>18 个已知结构复合物</td>
+<td>7 个复合物 precision ≥ 0.8</td>
+<td>在部分复合物中具有高精度</td>
+<td>不能推广到所有复合物</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>E. coli 网络 vs STRING</td>
+<td>CoEVMapper 排名与 STRING 关联一致</td>
+<td>ROC AUC 分析</td>
+<td>AUC 0.72-0.74</td>
+<td>网络级共进化与已知功能关联一致</td>
+<td>不能证明因果性</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>Homo-oligomer 分析</td>
+<td>非单体结构解释的 top couplings 为 protomer-protomer 接触</td>
+<td>与随机预期比较</td>
+<td>SpoIIIE 25%、MlaD 47%（随机 ≤2%）</td>
+<td>能识别寡聚体界面</td>
+<td>样本量小（2 个蛋白）</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>计算时间对比</td>
+<td>GREMLIN 实现高效</td>
+<td>950 残基复合物</td>
+<td>GREMLIN 114s vs CCMpred 116s vs plmc 2060s</td>
+<td>GREMLIN 实现与 CCMpred 相当，远快于 plmc</td>
+<td>仅单个案例</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：共进化信号的可视化识别，而非结构预测或互作亲和力预测</li>
+<li><strong>oracle/真值输入</strong>：已知结构的复合物（18 个基准集）、已知互作蛋白、STRING 数据库关联</li>
+<li><strong>端到端状态</strong>：pipeline 从序列/结构输入到可视化输出是端到端的，但共进化计算本身依赖外部算法（GREMLIN/CCMpred/plmc）</li>
+<li><strong>算力成本</strong>：GREMLIN 计算 950 残基复合物需 114s，属中等成本</li>
+<li><strong>历史数据依赖</strong>：依赖 MSA 深度，即同源序列的可用性</li>
+<li><strong>模型依赖</strong>：不依赖深度学习模型，但可与 AlphaFold/RoseTTAFold 结构联合使用</li>
+<li><strong>最难情形</strong>：MSA 浅的蛋白（如孤儿蛋白）、快速进化的蛋白区域</li>
+<li><strong>群体/领域边界</strong>：适用于有足够同源序列的蛋白；对单结构域蛋白效果可能优于多结构域</li>
+<li><strong>不确定性</strong>：precision ≥ 0.8 仅在 7/18 复合物中达到，说明方法在部分案例中精度有限</li>
+<li><strong>有边界的复述</strong>：CoEVFold 能在有足够 MSA 深度的情况下，以可视化方式识别已知互作蛋白和复合物界面中的共进化信号，其精度在部分基准复合物中达到 0.8 以上，但并非所有案例均如此。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的摘要材料中未发现作者明确承认的局限。</p>
+<p><em>作者提及的相关约束（非正式局限）</em>：
+- 共进化计算依赖 MSA 质量（MMseqs2 生成）
+- 基准测试仅覆盖 18 个异源复合物，规模有限
+- Homo-oligomer 验证仅涉及 2 个蛋白（SpoIIIE、MlaD）</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准集仅 18 个复合物</td>
+<td>样本量小，precision ≥ 0.8 的 7/18 可能受选择偏差影响</td>
+<td>影响方法泛化性的判断</td>
+<td>在更大规模基准集（如 Protein Complex Benchmark）上测试</td>
+<td>摘要：Benchmarked against 18 heteromeric complexes</td>
+</tr>
+<tr>
+<td>Homo-oligomer 验证仅 2 个蛋白</td>
+<td>25% 和 47% 的 protomer-protomer 接触比例可能不代表普遍情况</td>
+<td>影响对寡聚体界面预测能力的评估</td>
+<td>在更多已知寡聚体上测试</td>
+<td>摘要：SpoIIIE 25%、MlaD 47%</td>
+</tr>
+<tr>
+<td>与 STRING 的 ROC AUC 0.72-0.74</td>
+<td>中等水平，可能反映共进化信号与功能关联的非完全对应</td>
+<td>影响网络级分析的可靠性</td>
+<td>与其他网络数据库（BioGRID、IntAct）交叉验证</td>
+<td>摘要：ROC AUC 0.72-0.74</td>
+</tr>
+<tr>
+<td>未与 AlphaFold 预测结果系统比较</td>
+<td>AlphaFold 的 pLDDT/PAE 也能提供界面信息，CoEVFold 的增量价值未量化</td>
+<td>影响工具在结构生物学工作流中的定位</td>
+<td>在相同复合物上比较 CoEVFold 与 AlphaFold 界面预测</td>
+<td>摘要：未提及与 AlphaFold 输出的比较</td>
+</tr>
+<tr>
+<td>计算时间对比仅单案例</td>
+<td>950 残基复合物的时间对比可能不具代表性</td>
+<td>影响对可扩展性的判断</td>
+<td>在不同大小蛋白上测试</td>
+<td>摘要：a ~950-residue complex</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>可迁移概念</strong>：将 DCA 共进化信号从「模型内部表示」转化为「用户可解释的可视化」，这一思路可迁移到 AlphaFold 的 attention map 或 PAE 矩阵的可视化工具开发。
+2. <strong>可迁移方法</strong>：MMseqs2 + GREMLIN 的 pipeline 组合可作为共进化分析的轻量级基线，适用于蛋白质-蛋白质相互作用预测的预处理步骤。
+3. <strong>可迁移实验设计</strong>：使用已知结构复合物作为基准，以 top-ranked couplings 的 interface contact precision 作为评估指标，这一评测框架可迁移到其他共进化或接触预测工具的比较。
+4. <strong>可迁移思路</strong>：提供多算法支持（GREMLIN/CCMpred/plmc）的 notebooks 设计，体现了「工具灵活性」的重要性，可借鉴到 MD 模拟或构象采样的分析工具开发中。
+5. <strong>对结构预测的启示</strong>：共进化信号的可视化可作为 AlphaFold 预测结果的补充验证手段，帮助识别哪些残基对驱动了预测的界面接触。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>GREMLIN</strong>（Kamisetty et al., PNAS 2013）：本文的 direct coupling 算法直接源自 GREMLIN，属于该方法的工程化封装。</li>
+<li><strong>CCMpred</strong>（Seemayer et al., Bioinformatics 2014）与 <strong>plmc</strong>（Hopf et al., Nat Biotechnol 2017）：作为替代算法集成，表明本文是对已有 DCA 方法的工具化整合。</li>
+<li><strong>AlphaFold</strong>（Jumper et al., Nature 2021）与 <strong>RoseTTAFold</strong>（Baek et al., Science 2021）：本文支持将预测结构作为输入，说明其定位为结构预测的下游分析工具。</li>
+<li><strong>MMseqs2</strong>（Steinegger &amp; Söding, Nat Commun 2017）：作为 MSA 生成工具，是共进化分析的标准前端。</li>
+<li><strong>STRING 数据库</strong>（Szklarczyk et al., Nucleic Acids Res 2021）：用于网络级验证，连接共进化信号与已知功能关联。</li>
+<li><strong>与 MD 模拟的潜在连接</strong> [Analysis]：共进化识别的界面残基可作为 MD 模拟的候选热点残基，用于设计突变或分析结合自由能。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：AlphaFold 共进化注意力可视化工具（AF-CoVis）
+   - <strong>来源局限/观察</strong>：AlphaFold 隐式利用共进化但未显式展示；CoEVFold 仅支持外部 DCA 计算
+   - <strong>核心假设</strong>：AlphaFold 的 Evoformer attention 权重中包含可提取的共进化信号，可视化后可辅助界面分析
+   - <strong>初步方法</strong>：提取 Evoformer 的 attention maps，与 CoEVFold 的 DCA 分数对比，开发可视化插件
+   - <strong>验证方式</strong>：在 18 个基准复合物上比较 attention-based 与 DCA-based 的 interface contact precision
+   - <strong>可能的失败模式</strong>：attention 权重与共进化信号相关性弱，或计算成本过高
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：共进化引导的 MD 模拟热点残基预测（CoE-MD）
+   - <strong>来源局限/观察</strong>：CoEVFold 识别共进化残基对，但未与构象动态关联
+   - <strong>核心假设</strong>：共进化分数高的残基对在 MD 模拟中表现出更强的耦合运动或更稳定的界面接触
+   - <strong>初步方法</strong>：对 CoEVFold 识别的界面残基对进行 MD 模拟，计算残基间相关性（如 dynamic cross-correlation），与 DCA 分数做相关性分析
+   - <strong>验证方式</strong>：在已知构象变化的蛋白复合物上测试，比较共进化热点与 MD 识别的动态热点
+   - <strong>可能的失败模式</strong>：共进化信号反映的是进化约束而非动态耦合，两者无显著相关
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：多算法共进化一致性评分（CoE-Consensus）
+   - <strong>来源局限/观察</strong>：CoEVFold 支持多算法但未提供一致性整合；不同 DCA 算法结果可能不一致
+   - <strong>核心假设</strong>：多算法一致的共进化残基对具有更高的界面预测可靠性
+   - <strong>初步方法</strong>：对 GREMLIN、CCMpred、plmc 的输出做 rank-based 整合，计算一致性分数，与单一算法比较 precision
+   - <strong>验证方式</strong>：在 18 个基准复合物上比较一致性评分与单一算法的 precision
+   - <strong>可能的失败模式</strong>：算法间一致性低，整合后无显著提升
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：共进化网络与 AlphaFold 结构联合的界面残基优先级排序（CoE-AF-Prioritize）
+   - <strong>来源局限/观察</strong>：CoEVFold 可输入 AlphaFold 结构，但未将共进化信号与结构特征（如溶剂可及性、界面面积）联合
+   - <strong>核心假设</strong>：结合共进化分数与结构特征（如 PAE、界面面积）可提高界面残基预测的 precision
+   - <strong>初步方法</strong>：对 AlphaFold 预测的复合物结构，提取界面残基的 DCA 分数、PAE、溶剂可及性等特征，训练轻量级排序模型
+   - <strong>验证方式</strong>：在 18 个基准复合物上做交叉验证，比较联合模型与单一特征的 precision
+   - <strong>可能的失败模式</strong>：特征间冗余，联合模型无增益
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present CoEVFold, a user-friendly pipeline for identifying and visualizing protein coevolution from multiple sequence alignments, applicable to single proteins, homo- and heteromeric complexes, and protein networks. They report validation against known interactions, benchmark precision for interface contact prediction, agreement with STRING functional associations, and runtime comparisons across coupling calculation methods.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods section, or supplementary data were supplied</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, all figures and tables, benchmark dataset details, statistical analysis, software availability and documentation, and any supplementary results</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially useful software suite for coevolution analysis and visualization, with a reasonable set of validation experiments. However, the evidence presented is insufficient to fully assess the technical soundness, reproducibility, and generalizability of the claims. The reported performance metrics are promising but lack the contextual detail needed to evaluate their significance. The manuscript may be of interest to the protein bioinformatics community, but the current abstract alone does not establish the case for broad applicability or superiority over existing tools.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians working on protein structure prediction, protein-protein interaction prediction, and coevolution analysis would be the primary audience. Researchers studying specific protein complexes or interaction networks in model organisms such as E. coli, B. subtilis, and S. cerevisiae may also find the tool useful for generating hypotheses about interaction interfaces. The emphasis on user-friendliness and visual representation could appeal to experimental biologists with limited computational expertise.</li>
+<li><strong>Major strengths</strong> The abstract addresses a genuine gap in accessible tools for coevolution visualization. The pipeline appears to integrate multiple established methods (GREMLIN, CCMpred, plmc) and accepts diverse input types, which enhances flexibility. The validation across multiple model systems and the inclusion of runtime benchmarks provide a practical perspective. The reported precision values and agreement with STRING associations suggest the tool has some predictive utility.</li>
+<li><strong>Major Concerns</strong> The abstract lacks sufficient methodological detail to evaluate the direct coupling algorithms, the criteria for selecting benchmark complexes, and the statistical treatment of results. The reported precision values are presented without confidence intervals or comparison to baseline methods beyond a single chance expectation. The runtime comparison is limited to one complex and may not generalize. The claim of broad applicability is not fully supported by the evidence described.</li>
+<li><strong>Minor Comments</strong> The abstract would benefit from clarifying the novelty of the visualization approach relative to existing tools. The relationship between CoEVFold and CoEVMapper is not clearly defined. The choice of benchmark complexes and the rationale for the 18-complex set should be stated. The abstract mentions "protein networks" but the validation appears limited to pairwise interactions and a single network.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The abstract does not provide enough information to assess the statistical robustness of the precision and ROC AUC values, the reproducibility of the pipeline across different input types, or the generalizability of the runtime benchmarks. The lack of any error analysis or comparison to state-of-the-art coevolution tools beyond runtime is a notable gap.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: moderate, as the combination of existing algorithms with a user-friendly visualization pipeline is a useful contribution but not conceptually novel. Scientific importance: moderate, as improved accessibility to coevolution analysis could benefit the field, but the abstract does not demonstrate a major advance in methodology or biological insight. Interdisciplinary readership: limited, as the work is primarily of interest to computational biologists and bioinformaticians. Technical soundness: not fully assessable from the abstract; the reported metrics are plausible but lack supporting detail. Readability for nonspecialists: the abstract is generally clear but uses technical terms without sufficient explanation for a broad audience.</li>
+</ul>
+<h2>Major Concerns</h2>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The abstract claims that "the top-ranked inter-protein couplings identified interface contacts with a precision of 0.8 or more in 7 complexes" and that "CoEVMapper rankings agreed with STRING associations for an Escherichia coli cell-wall synthesis network (ROC AUC 0.72-0.74)."</li>
+<li><strong>Evidence pointer</strong> Abstract text; no figures or tables provided</li>
+<li><strong>Concern</strong> The precision and ROC AUC values are reported without any measure of uncertainty, such as confidence intervals or standard errors, and without a clear description of how these metrics were computed. The number of complexes achieving precision above 0.8 is stated, but the distribution of precision values across all 18 complexes is not given. Similarly, the ROC AUC range of 0.72-0.74 is presented without details on the number of proteins in the network, the definition of positive and negative pairs, or the statistical significance of the result.</li>
+<li><strong>Why it matters</strong> Without uncertainty estimates and a clear description of the evaluation protocol, it is impossible to determine whether the reported performance is robust or could be due to chance or favorable dataset selection. This directly affects the credibility of the tool's predictive utility.</li>
+<li>
+<p><strong>Resolution test</strong> Provide precision values for all 18 complexes, with confidence intervals or a statistical test comparing to a null model. For the STRING agreement, report the number of protein pairs, the definition of true and false positives, and a permutation test or equivalent to establish significance.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> The abstract states that "the coupling calculation for a ~ 950-residue complex took 114 s with GREMLIN, compared with 116 s for CCMpred and 2,060 s for plmc."</li>
+<li><strong>Evidence pointer</strong> Abstract text; no methods or hardware specifications provided</li>
+<li><strong>Concern</strong> The runtime comparison is presented as a single data point without specifying the hardware, software versions, number of sequences in the alignment, or the number of replicates. It is unclear whether this is a single run or an average, and whether the comparison is fair in terms of parameter settings and convergence criteria for each method.</li>
+<li><strong>Why it matters</strong> Runtime claims are only meaningful if the experimental setup is fully described and if the comparison is conducted under controlled conditions. Without this information, the reported times cannot be reproduced or generalized to other systems.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed description of the computational environment, the input alignment characteristics, the parameter settings for each method, and the number of runs. Report mean and standard deviation across multiple runs if applicable.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> The abstract claims that "this suite of tools... has broad applicability and provide a useful toolkit to those interested in dissecting protein-protein interactions and networks."</li>
+<li><strong>Evidence pointer</strong> Abstract text; validation described for specific model systems and a limited set of complexes</li>
+<li><strong>Concern</strong> The validation is limited to a small number of well-studied prokaryotic and eukaryotic systems, plus phage proteins, and a single network. The claim of broad applicability is not supported by evidence across diverse protein families, evolutionary depths, or interaction types. The performance on the 18 benchmark complexes is variable, with only 7 achieving high precision, which suggests the tool may not perform uniformly well.</li>
+<li><strong>Why it matters</strong> Overstating generalizability could mislead potential users into applying the tool in contexts where it may not perform adequately. A more cautious claim, or additional validation across a wider range of systems, is needed.</li>
+<li><strong>Resolution test</strong> Either temper the claim to reflect the demonstrated scope, or add validation on a more diverse set of protein families and interaction types, with a discussion of performance variability.</li>
+</ul>
+<h2>Minor Comments</h2>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract text</li>
+<li><strong>Issue</strong> The relationship between "CoEVFold" and "CoEVMapper" is not defined. It is unclear whether CoEVMapper is a component of the suite, a separate tool, or a visualization module.</li>
+<li>
+<p><strong>Required correction</strong> Clarify the relationship between these two names in the abstract, or use a single consistent name for the suite and its components.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Benchmark description</li>
+<li><strong>Evidence pointer</strong> Abstract text</li>
+<li><strong>Issue</strong> The abstract mentions "18 heteromeric complexes of known structure" but does not state how these were selected, whether they represent a diverse range of protein families, or whether any were used for parameter tuning.</li>
+<li>
+<p><strong>Required correction</strong> Briefly describe the selection criteria for the benchmark set and whether any parameters were optimized on these complexes.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability</li>
+<li><strong>Affected element</strong> Technical terminology</li>
+<li><strong>Evidence pointer</strong> Abstract text</li>
+<li><strong>Issue</strong> Terms such as "direct coupling algorithms," "GREMLIN," "CCMpred," and "plmc" are used without explanation, which may limit accessibility for experimental biologists.</li>
+<li><strong>Required correction</strong> Add a brief explanation of what direct coupling analysis is and what these methods do, or provide a reference in the abstract.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "broad applicability" is not supported by the limited validation described.</li>
+<li>The precision and ROC AUC values are presented without uncertainty estimates or statistical significance testing.</li>
+<li>The runtime comparison is a single data point without sufficient experimental context.</li>
+<li>The abstract implies the tool is "user-friendly" but provides no evidence of usability testing or comparison with existing tools in terms of ease of use.</li>
+<li>The claim that the pipeline "detects coevolution between proteins known to interact" is plausible but the abstract does not specify the sensitivity or specificity of this detection beyond the reported precision values.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

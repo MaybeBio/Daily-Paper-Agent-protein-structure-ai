@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2611.34334v1",
+  "title": "PineIR: 3D molecular structures from an infrared spectrum alone",
+  "authors": "Giulio Benedini; Pierre-Paul De Breuck; Miguel A. L. Marques; Silvana Botti",
+  "journal": "",
+  "published_date": "2026-11-25",
+  "window": {
+    "start": "2026-11-22",
+    "end": "2026-11-28"
+  },
+  "score": 6,
+  "one_liner_zh": "该文提出PineIR生成模型，仅从红外光谱逐原子构建3D分子结构，虽对象为小分子而非蛋白质，但其从谱图逆向生成结构的生成式框架可迁移至蛋白质构象生成与结构预测，具有方法借鉴价值。",
+  "abstract": "Computing the infrared (IR) spectrum of a molecule from its structure is routine. The inverse problem is not. In practice, IR spectra are used to identify the functional groups present in a molecule, while the determination of its complete structure requires additional measurements. Machine-learning models that return 3D structures from IR spectra exist, but all of them need extra input, such as Raman, ultraviolet or nuclear magnetic resonance spectra, the molecular formula, or the number of atoms. In this work we present PineIR, a generative model that returns 3D molecular structures from the IR spectrum alone. PineIR builds the molecule atom by atom, and each atom is associated with its contribution to the IR spectrum. This contribution is subtracted from the input spectrum before the next atom is generated. To train it, we computed with a machine-learned interatomic potential the IR spectra of 4.6 million structures of 3.1 million molecules, including conformer ensembles. On computed spectra of held-out molecules, the best-ranked of fifty candidates has the correct connectivity in 43% of the cases, and the generated geometries reproduce the conformer and the diastereomer that produced the input spectrum. After fine-tuning on 161k spectra calculated with the hybrid functional B3LYP, the model can also be applied to spectra at this level of theory.",
+  "abstract_zh": "从分子结构计算其红外（IR）光谱是常规操作，而逆问题则不然。实践中，IR光谱用于识别分子中存在的官能团，而确定其完整结构则需要额外的测量。存在从IR光谱返回3D结构的机器学习模型，但所有这些模型都需要额外输入，如拉曼光谱、紫外光谱或核磁共振光谱、分子式或原子数。在本工作中，我们提出了PineIR，一种仅从IR光谱就能生成3D分子结构的生成模型。PineIR逐原子构建分子，每个原子与其对IR光谱的贡献相关联。在生成下一个原子之前，该贡献会从输入光谱中减去。为了训练该模型，我们使用机器学习原子间势计算了310万个分子（包括构象系综）的460万种结构的IR光谱。在保留分子的计算光谱上，五十个候选结构中排名第一的，在43%的情况下具有正确的连接性，且生成的几何结构重现了产生输入光谱的构象和非对映异构体。在161k个使用混合泛函B3LYP计算的光谱上进行微调后，该模型也可应用于该理论水平的光谱。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2611.34334v1",
+  "source_url": "https://arxiv.org/abs/2611.34334v1",
+  "paper_page_path": "papers/arxiv/2611.34334v1/index.html"
+}

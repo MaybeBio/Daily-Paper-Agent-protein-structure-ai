@@ -1,0 +1,93 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, methods, results, discussion, conclusions) as provided.
+- **Assessment boundary** Scientific and technical evaluation of the manuscript's claims, methods, and results as presented. No external data or literature verification performed.
+- **Shared manuscript claim summary** The authors present a generative AI model (bLSTMa) trained on secondary structure assignments and physicochemical properties to design peptides with custom secondary structure motifs using reduced amino acid alphabets (RAAs). They report high Q3 accuracy and ESMFold-predicted structural similarity to targets across 313 alphabets and 200 target structures, and propose a designability classifier to prefilter targets.
+- **Visible evidence base** Abstract, Introduction, Methods (Library Curation, Potential Energy Surfaces, Design Space Selection, Machine Learning Model and Training, Structure Prediction and Validation, Performance Quantification, Designability Classifier), Results (narrative text with references to figures), Discussion, Conclusions. Figures referenced but not provided. Supplementary materials referenced but not provided.
+- **Missing materials affecting confidence** Figures (main and supplementary), tables (Table 1, Table S1), detailed quantitative results (exact Q3, TM-score, RMSD distributions, ROCAUC values beyond those cited), code repository contents, and any supplementary data files. These are essential for full verification of claims.
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a timely and interesting problem: designing peptides with custom secondary structure motifs under reduced amino acid alphabets using a lightweight, physics-grounded generative model. The conceptual framing around coverage theory and early-Earth evolution is compelling and adds interdisciplinary appeal. However, the current evidence base is insufficient to fully validate the central claims. Key quantitative results are referenced to figures not provided, and the reliance on ESMFold as the sole structural validator introduces a potential circularity concern that is acknowledged but not resolved. The designability classifier is a useful addition but its practical utility is not demonstrated with concrete examples. The manuscript is well-written and accessible, but technical details and validation depth need strengthening before the case is fully established.
+- **Who would be interested in the results, and why** Researchers in protein design and engineering, particularly those interested in reduced-alphabet or xenobiotic peptides; computational biologists developing lightweight generative models; astrobiologists and evolutionary biologists studying primordial protein evolution; and synthetic biologists seeking cost-effective peptide design tools. The interdisciplinary framing and potential for extension to non-canonical alphabets broaden the appeal.
+- **Major strengths** 1) Novel integration of coverage theory with a generative AI architecture for RAA-based design. 2) Lightweight model (5.1M parameters) with low training cost, contrasting with large protein language models. 3) Systematic evaluation across a large alphabet space (313 alphabets) and 200 targets. 4) Inclusion of a designability classifier as a practical prefilter. 5) Clear discussion of implications for astrobiology and early-Earth evolution, adding conceptual depth.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence completeness
+  - **Claim pointer** The manuscript claims high Q3 accuracy and ESMFold-predicted structural similarity across alphabets and targets, with specific quantitative results (e.g., mean Q3 for alphabet sizes 19, 10, 6 equals 87, 72, 58%; TM scores 0.50–0.64 for model vs 0.27–0.29 for controls).
+  - **Evidence pointer** Results section, Figures 2, 3, 4 (not provided); Figure S1, S4 (not provided)
+  - **Concern** The central quantitative claims are presented in the text but the supporting figures and tables are not included in the provided material. Without these, it is impossible to verify the distributions, variability, or statistical significance of the reported metrics. The specific numbers cited (e.g., Q3 values, TM scores) are isolated and lack context such as error bars, sample sizes per alphabet, or per-target breakdowns.
+  - **Why it matters** The core conclusion that the model successfully designs peptides with desired secondary structures across RAAs rests entirely on these quantitative results. If the figures reveal high variance, outliers, or systematic failures for certain alphabet sizes or target types, the conclusions would need substantial qualification. The absence of this evidence prevents independent assessment of the method's reliability.
+  - **Resolution test** Provide all main and supplementary figures with full axis labels, legends, and statistical annotations. Include per-alphabet and per-target data distributions, error bars, and sample sizes. If possible, provide a data repository with raw scores for all 62,600 predictions.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validation methodology
+  - **Claim pointer** The manuscript claims that ESMFold-predicted structures are close to target structures, and uses this as evidence of successful design, while acknowledging the model was not trained on 3D information.
+  - **Evidence pointer** Methods (Structure Prediction and Validation), Results (paragraph on 3D structural propensity), Discussion (paragraph on ESMFold limitations)
+  - **Concern** The use of ESMFold as the sole validator for structural accuracy is problematic. ESMFold is a homology-based predictor trained on natural proteins, and its predictions for sequences designed with reduced alphabets may be biased or unreliable. The authors acknowledge this limitation but do not provide any alternative validation (e.g., experimental structures, molecular dynamics simulations, or comparison with other predictors). The claim that the model captures "underlying principles" of 3D folding is therefore weakly supported.
+  - **Why it matters** If ESMFold predictions are systematically optimistic or biased for RAA sequences, the reported structural accuracy may be inflated. The manuscript's central novelty is the ability to design functional-like structures, and this claim requires more robust validation than a single predictor. The lack of experimental validation, while understandable, should be supplemented with additional computational cross-checks.
+  - **Resolution test** Include a comparison of ESMFold predictions with at least one other structure prediction method (e.g., AlphaFold2, OmegaFold) for a subset of designs. Discuss potential biases and limitations more thoroughly. If possible, provide experimental validation for a small number of representative designs (e.g., circular dichroism spectroscopy for secondary structure confirmation).
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Methodological clarity
+  - **Claim pointer** The manuscript claims the model is "physics-grounded" and trained on "physicochemical properties" including van der Waals volume, log D, formal charge, and DFT-derived potential energy surfaces.
+  - **Evidence pointer** Methods (Library Curation, Potential Energy Surfaces, Machine Learning Model and Training)
+  - **Concern** The description of the model's input features and training procedure lacks sufficient detail for reproducibility. Specifically: (1) How are the six per-residue descriptors (volume, log D, charge, and three Ramachandran basin free energies) normalized and combined? (2) What is the exact architecture of the encoder-decoder (number of layers, hidden dimensions, attention heads, etc.)? (3) How is the loss function weighted (α, β, γ values are given but not justified)? (4) How are reduced alphabets mapped to the 20 canonical amino acids during training and inference? (5) The tokenization of DSSP states into nine categories is described, but the mapping of physicochemical properties to these states is unclear.
+  - **Why it matters** Reproducibility is a cornerstone of scientific contribution. Without detailed architectural and training specifications, other researchers cannot build upon or verify this work. The claim of a "lightweight" and "accessible" model is undermined if the implementation details are not fully disclosed.
+  - **Resolution test** Provide a complete description of the model architecture, hyperparameters, training procedure, and feature engineering in the main text or supplementary materials. Include a link to the code repository with clear documentation and example usage.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Control and baseline adequacy
+  - **Claim pointer** The manuscript claims the model outperforms a position-independent control (mean Q3 0.75–0.88 vs 0.44–0.52; TM score 0.50–0.64 vs 0.27–0.29).
+  - **Evidence pointer** Results (paragraph on negative controls), Methods (Performance Quantification)
+  - **Concern** The control is described as "position-independent" generation from background residue frequencies per DSSP state, but the exact procedure is not detailed. It is unclear whether the control accounts for alphabet composition, sequence length, or target complexity. Additionally, no comparison is made against other generative models (e.g., a simple LSTM without attention, or a Markov chain model) to establish the incremental value of the specific architecture.
+  - **Why it matters** A weak control can inflate the apparent performance of the proposed model. Without a stronger baseline, it is unclear whether the bLSTMa architecture and attention mechanism are necessary, or whether a simpler model would perform equally well. This affects the claim of architectural novelty.
+  - **Resolution test** Describe the control generation procedure in full detail. Add additional baselines (e.g., a unidirectional LSTM, a feedforward network, or a random sequence generator with the same alphabet constraints) and compare performance across all metrics.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of writing
+  - **Affected element** Abstract and Introduction
+  - **Evidence pointer** Abstract, Introduction (first two paragraphs)
+  - **Issue** The abstract and introduction use terms like "coverage theory" and "early 10" without defining them clearly for a general scientific audience. The connection between coverage theory and the model design is stated but not explained in sufficient depth.
+  - **Required correction** Provide brief definitions of coverage theory and the E10 alphabet in the introduction, and explicitly state how these concepts motivated the model architecture and feature selection.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Figure quality
+  - **Affected element** All figures
+  - **Evidence pointer** Figures 1-4 (not provided)
+  - **Issue** Figures are referenced extensively but not provided. Based on the text, it is unclear whether Figure 1 (model architecture) includes a schematic of the bLSTMa with attention, and whether Figure 2-4 include appropriate statistical annotations.
+  - **Required correction** Ensure all figures are self-contained with clear labels, legends, and statistical details. Consider adding a schematic of the model architecture in Figure 1.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Data availability
+  - **Affected element** Code and data repository
+  - **Evidence pointer** Methods (Machine Learning Model and Training), Data Availability statement (not present)
+  - **Issue** The manuscript mentions a Zenodo repository for code but does not provide a data availability statement for the training data, evaluation set, or generated sequences.
+  - **Required correction** Add a Data Availability section detailing where the training data (PDB subset), evaluation set, and all generated sequences can be accessed.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Terminology consistency
+  - **Affected element** Results and Discussion
+  - **Evidence pointer** Results (paragraph on 3D structural propensity), Discussion (paragraph on implications)
+  - **Issue** The terms "secondary structure" and "tertiary structure" are used interchangeably in some places, which could confuse readers. For example, "accurate reproduction of secondary structure" is sometimes conflated with "3D structural similarity."
+  - **Required correction** Use consistent terminology throughout, clearly distinguishing between secondary structure (DSSP states) and tertiary structure (3D coordinates).
+- **Technical failings that need to be addressed before the case is established** R1-M1 (missing figures and quantitative data), R1-M2 (validation circularity with ESMFold), R1-M3 (insufficient methodological detail for reproducibility). These are blocking because the core claims cannot be independently verified or reproduced.
+- **Assessment against Nature-style criteria** 
+  - **Originality** The integration of coverage theory with a lightweight generative model for RAA-based design is a novel contribution. The focus on reduced alphabets, rather than the full 20-amino-acid set, distinguishes this work from most protein design studies. However, the architectural components (LSTM, attention) are well-established, and the novelty lies primarily in the application domain.
+  - **Scientific importance** The work has potential significance for synthetic biology, astrobiology, and evolutionary biology by enabling design with non-canonical alphabets. However, the lack of experimental validation limits the immediate impact. The designability classifier is a practical tool that could be broadly useful.
+  - **Interdisciplinary readership** The manuscript is likely to appeal to researchers in computational biology, protein engineering, and origin-of-life studies. The writing is generally accessible, but the methods section assumes familiarity with machine learning and biophysics.
+  - **Technical soundness** The technical approach is plausible, but the validation is incomplete. The reliance on ESMFold as the sole structural validator is a significant weakness. The statistical analysis of results is not presented in sufficient detail. The model architecture and training procedure are not fully specified.
+  - **Readability for nonspecialists** The abstract and introduction are clear, but the results and methods sections are dense and may be challenging for readers without a computational biology background. The interdisciplinary implications are well-articulated in the discussion.
+- **Recommendation posture** Supportive if technical concerns are resolved. The core idea is promising and the interdisciplinary framing is valuable, but the manuscript currently lacks the quantitative evidence and methodological detail needed to fully establish the claims. Addressing the blocking concerns (providing figures/data, strengthening validation, and detailing methods) would make this a strong contribution.
+
+## Risk / unsupported claims
+- The claim that the model "captures underlying principles" of 3D folding is unsupported given the reliance on ESMFold and the absence of alternative validation.
+- The claim that the model is "physics-grounded" is only partially supported; the use of DFT-derived PES is described, but the extent to which these influence predictions is not quantified.
+- The claim that the designability classifier can "significantly improve downstream design outcomes" is based on a single ROCAUC value (0.81) without demonstration on independent test sets or real-world design tasks.
+- The claim that the model is extensible to xenobiotic alphabets is speculative and not tested.
+- The statement that "the only available data for ESMFold was all of life's proteins" is an oversimplification and not directly relevant to the validation.
+- The claim that "accurate designs are present for every alphabet tested" is not verifiable without the full data distributions.

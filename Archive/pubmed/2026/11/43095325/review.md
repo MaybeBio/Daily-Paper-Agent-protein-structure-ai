@@ -1,0 +1,79 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, main text, references cited within text)
+- **Assessment boundary** Scientific soundness, methodological rigor, reproducibility claims, and evidentiary support as presented in the provided text. No external data, code, or supplementary materials were accessed.
+- **Shared manuscript claim summary** The manuscript presents a reproducibility audit of a previously deposited computational package for erinacine A, covering docking (Vina), deep-learning structure prediction (DiffDock-L, Boltz-2), and PBPK simulation (PK-Sim). It reports that archived values are not uniquely reproducible, that docking re-executions fail a prespecified geometric criterion, that PBPK files encode a human rather than porcine physiology, and that cross-tool rankings do not concord. The authors propose a prospective G0–G8 gate-based decision architecture and a 12-domain reporting checklist as the principal transferable outputs.
+- **Visible evidence base** Text descriptions of results, figure and table references (Figures 1–9, Tables 1–10), methodological descriptions, and cited literature. No raw data, code, or supplementary files were available for independent verification.
+- **Missing materials affecting confidence** Supplementary material, deposited code and data, complete Vina input files, Boltz-2 YAML and environment records, PK-Sim project files, and the 12-domain checklist itself are not accessible. Without these, quantitative claims (e.g., RMSD values, sensitivity ranges, AUC ratios) cannot be independently verified.
+
+## Reviewer
+- **Overall assessment** The manuscript is a methodologically focused audit that correctly identifies serious evidentiary flaws in a previously deposited computational package. The distinction between internal reproducibility and external validity is well articulated, and the proposed gate-based architecture is a sensible governance framework. However, the manuscript's contribution is primarily procedural rather than scientific: it does not generate new biological or pharmacological knowledge, and the worked example is explicitly not a validation. The central claims about non-identifiability and failed re-execution rest on materials that are not fully visible, and the prospective framework is not tested. The writing is clear but the manuscript would benefit from a more explicit statement of what a reader should do differently after reading it.
+- **Who would be interested in the results, and why** Computational pharmacologists, reproducibility researchers, and journal editors or reviewers seeking standards for translational computational work. The 12-domain checklist and G0–G8 gates could be adopted as reporting or review tools. Researchers working on natural-product pharmacology may also find the cautionary example useful, though the manuscript does not advance their specific science.
+- **Major strengths** 1. Clear separation of evidence types (provenance classes) and native-scale constraints. 2. Honest reporting of negative results, including failed re-executions and non-concordant rankings. 3. The gate-based architecture is prescriptive and actionable, with explicit stop criteria. 4. The manuscript avoids overclaiming: it repeatedly states what the audit does not prove. 5. The provenance-correction example (Weibull values) is a good illustration of versioned record-keeping.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The manuscript claims that "all three complete Vina re-executions failed the prespecified protocol-specific 5 Å geometric adequacy rule" and that the archived 8TKL value "cannot be uniquely assigned to one score/receptor footing."
+  - **Evidence pointer** Results 1, Figures 3–4, Tables 3–4; location not provided for raw outputs
+  - **Concern** The quantitative basis for these claims is not verifiable from the provided text. The manuscript states minimum clearances of −0.125 Å, 4.814 Å, and 3.384 Å, but does not show how these were computed, which receptor atoms were included, or how the search box was defined. The claim of non-unique footing for the −3.221 value rests on proximity to two different footings (Vinardo pose 2 and DNA-free Vina pose 8), but the manuscript does not report the full score distributions or the number of poses considered. Without access to the deposited inputs and logs, a reader cannot confirm that the re-executions were faithful or that the failure is not an artifact of the specific protocol chosen.
+  - **Why it matters** The core negative result of the audit is that the archived docking value is not reproducible. If this claim is not robustly evidenced, the manuscript's primary scientific finding is undermined. The prespecified 5 Å rule is central to the gate-based framework, so its application must be transparent.
+  - **Resolution test** Provide the full re-execution logs, search-box definitions, and pose lists for all three complete Vina runs. Show the distribution of scores and RMSDs across all poses for each footing. Demonstrate that the 5 Å rule was applied identically across runs and that the failures are not due to a single outlier atom or a box-boundary artifact.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim–evidence alignment
+  - **Claim pointer** The manuscript states that "the deposited PK-Sim files encoded a human individual, not porcine physiology" and that "the observed concentration–time data, parameter-estimation history, objective function, and residual diagnostics were not deposited."
+  - **Evidence pointer** Methods, PBPK section; Results 2, Figures 6–8, Tables 6–7; location not provided for XML inspection
+  - **Concern** The claim that the files encode a human individual is stated but not demonstrated. The manuscript does not show which XML fields were inspected, what values were found, or how the human parameter set was identified. The absence of calibration data is noted, but the manuscript does not explain why the files were accepted for deposit in the first place or what quality-control checks were applied. The sensitivity analysis (0–100% attainment ranges) is described but the versioned anchors S1–S5 are not defined in the visible text.
+  - **Why it matters** The PBPK finding is a major part of the audit's negative results. If the human-vs-porcine identification is not transparently evidenced, the claim is not falsifiable. The sensitivity ranges are presented as a key outcome, but without anchor definitions, they cannot be interpreted.
+  - **Resolution test** Show the specific XML fields and values that identify the individual as human. Provide the definitions of S1–S5 and the exact formula used for the conditional CNS-band calculation. State whether the PK-Sim files were inspected manually or via script, and make the inspection script available.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scope and generalizability
+  - **Claim pointer** The manuscript claims that the G0–G8 gate-based architecture and 12-domain checklist are "the principal transferable contribution of this work."
+  - **Evidence pointer** Methods, G0–G8 section; Discussion; Table 9; location not provided for the checklist itself
+  - **Concern** The proposed framework is described in text but not tested or demonstrated. The manuscript explicitly states that "no new pilot decoy screen, replicated MD, SPR/BLI, conditional QM/MM, or quantum-hardware result was generated in this audit." The 12-domain checklist is referenced but not shown in the visible text. A framework that is not applied to any new case, and whose checklist is not visible, cannot be assessed for feasibility, usability, or effectiveness.
+  - **Why it matters** The manuscript's stated contribution is the framework, not the audit results. If the framework is not demonstrated, the manuscript is essentially a proposal. The checklist is the "principal transferable contribution," so its absence from the visible text is a significant gap.
+  - **Resolution test** Include the full 12-domain checklist in the main text or supplement. Apply the G0–G8 gates retrospectively to the erinacine A case, showing which gates would have been passed or failed and what decisions would have been made. Provide a worked example of how a user would complete the checklist for a new compound.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Methods, G1 decoy selection
+  - **Evidence pointer** Methods, G1 section; location not provided
+  - **Issue** The decoy selection criteria are described with specific thresholds (e.g., MW difference ≤ 0.05 MWe, log P difference ≤ max(0.25, 0.05 log Pe), Morgan Tanimoto < 0.40), but the rationale for these specific values is not given. The text notes that the 100-decoy set is a "pilot" and cannot support stable EF1% or ROC, which is appropriate, but the choice of 100 is not justified.
+  - **Required correction** State whether the 100-decoy size and the threshold values are derived from prior literature, pilot testing, or convention. If they are arbitrary, say so explicitly.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Results 1, RMSD metrics
+  - **Evidence pointer** Results 1, Figure 3; location not provided
+  - **Issue** The manuscript reports "direct 31-heavy-atom RMSD" and "Kabsch-fitted shape RMSD" but does not define which atoms were used for the Kabsch fit or why 31 atoms were selected. The distinction between placement RMSD and shape RMSD is useful, but the reader needs to know whether the Kabsch fit was performed on all 31 atoms or a subset.
+  - **Required correction** Define the atom selection for both RMSD calculations. State whether the Kabsch fit used the same 31 atoms or a different set.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Results 2, sensitivity analysis
+  - **Evidence pointer** Results 2, Figure 7; location not provided
+  - **Issue** The manuscript states that "sensitivity to the assumed Cmax coefficient of variation is shown in Figure 7," but the range of CV values tested and the outcome metric (e.g., attainment probability) are not described in the text.
+  - **Required correction** State the CV range tested and the metric plotted in Figure 7.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods, Boltz-2
+  - **Evidence pointer** Methods, Deep-learning co-folding; location not provided
+  - **Issue** The manuscript notes that the deposited Boltz-2 record "states only pip install boltz and preserves neither a pinned package release nor a commit." This is a valid criticism of the original deposit, but the manuscript does not state which Boltz-2 version was used for the audit's own re-analysis.
+  - **Required correction** State the exact Boltz-2 version and environment used for the audit's computations.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the central negative claims (docking non-reproducibility and PBPK species mismatch) are not verifiable from the provided evidence. R1-M3 is not blocking but is significant because the manuscript's stated contribution is not demonstrated.
+- **Assessment against Nature-style criteria** Originality: Moderate. The gate-based framework is a useful synthesis of existing reproducibility principles, but it is not conceptually novel. Scientific importance: Low to moderate. The audit corrects a specific case but does not generate new biological knowledge. Interdisciplinary readership: Limited. The manuscript will appeal to computational pharmacologists and reproducibility specialists, but not to a broad biological or clinical audience. Technical soundness: The audit logic is sound, but the evidence base is incomplete, and the quantitative claims are not fully supported. Readability for nonspecialists: The text is clear and avoids jargon, but the significance of the findings requires domain knowledge.
+- **Recommendation posture** Supportive if technical concerns are resolved. The manuscript has a valid core message, but the blocking concerns must be addressed by making the evidence base transparent and by demonstrating the proposed framework.
+
+## Risk / unsupported claims
+- The claim that the archived 8TKL value of −3.221 has "no unique recoverable origin" is not fully supported because the full score distributions and pose lists are not shown.
+- The claim that "all three complete Vina re-executions failed the prespecified protocol-specific 5 Å geometric adequacy rule" is not verifiable without the re-execution logs and box definitions.
+- The claim that the PK-Sim files "encoded a human individual" is stated but not evidenced with specific XML field values.
+- The claim that the 12-domain checklist is the "principal transferable contribution" is unsupported because the checklist is not visible in the provided text.
+- The statement that "conditional CNS-band attainment ranged from 0% to 80.2%" is presented without definition of the anchors S1–S5 or the exact calculation, making it uninterpretable.
+- The claim that "DiffDock top poses retained steric conflicts" is not quantified (e.g., number of clashes, severity), and the table reference (Table 5) is not accessible.

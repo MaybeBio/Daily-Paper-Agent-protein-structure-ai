@@ -1,0 +1,87 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose a two-tiered model for alkaline tolerance in the GH10 xylanase 2UWF from *Bacillus halodurans* S7, wherein surface-exposed acidic residues contribute to global structural stability and residues surrounding the catalytic center modulate the local physicochemical environment for catalytic competence at elevated pH. This model is supported by site-directed mutagenesis, activity assays under various salt conditions, molecular dynamics simulations, and PROPKA pKa predictions.
+- **Visible evidence base** Abstract text only; no numerical data, statistical analyses, sequence alignments, structural coordinates, or methodological details are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, experimental protocols, statistical details, MD simulation parameters, mutagenesis validation data, and raw activity measurements
+
+## Reviewer
+- **Overall assessment** The abstract presents a mechanistically plausible and potentially useful model for alkaline adaptation in GH10 xylanases. The two-tiered framework distinguishing global surface charge effects from local catalytic-site microenvironment effects is conceptually attractive and could inform enzyme engineering. However, the abstract alone provides insufficient quantitative evidence to evaluate the robustness of the claims. Key assertions regarding pH shifts, salt sensitivity, conformational dynamics, and pKa perturbations are stated without supporting data. The relationship between the two proposed tiers is not experimentally dissected, and the causal chain from surface charge neutralization to conformational flexibility to activity loss remains inferential. The work may be of interest to enzyme engineers and protein biochemists, but the case as presented is not fully established from the abstract alone.
+- **Who would be interested in the results, and why** Researchers in industrial enzymology and biocatalysis, particularly those working on lignocellulosic biomass processing under alkaline conditions, would find this work relevant. Protein engineers seeking rational design principles for pH-activity optimization in glycoside hydrolases would also be interested. The proposed two-tiered model offers a testable framework that could be applied to other GH10 family members and related enzymes.
+- **Major strengths** The conceptual framework distinguishing global and local determinants of alkaline tolerance is clear and potentially generalizable. The combination of experimental mutagenesis with computational approaches (MD simulations and PROPKA analysis) provides a multi-pronged investigative strategy. The use of progressive multi-site Glu-to-Gln substitutions to titrate surface charge is a thoughtful experimental design. The inclusion of multiple salt conditions (NaCl, KCl, NaNO3) for activity assessment adds practical relevance for industrial applications.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "Progressive neutralization of surface Glu residues through Glu-to-Gln substitutions shifted the optimum pH of 2UWF from 9.0 to 5.0 (14EQ and 24EQ variants)"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports a dramatic pH optimum shift of 4 pH units resulting from surface Glu neutralization, but provides no quantitative activity-pH profiles, no statistical comparisons, and no information on the magnitude of activity retained at the new optimum. It is unclear whether the 14EQ and 24EQ variants represent 14 and 24 individual substitutions respectively, and whether these were introduced cumulatively or independently.
+  - **Why it matters** A pH optimum shift of this magnitude is striking and would be a central finding of the paper. Without seeing the actual pH-activity curves, residual activity levels, and replicate variability, the robustness of this effect cannot be assessed. The interpretation that surface charge neutralization alone drives this shift requires ruling out unintended structural perturbations from multiple simultaneous substitutions.
+  - **Resolution test** Provide pH-activity profiles for wild-type and all variants with error bars and replicate numbers. Clarify the mutagenesis strategy (cumulative versus individual) and include structural validation (e.g., circular dichroism or crystal structures) confirming that the substitutions do not globally destabilize the fold.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Mechanistic support
+  - **Claim pointer** "Molecular dynamics simulations further revealed increased conformational flexibility and solvent exposure following surface charge neutralization"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The MD simulation results are stated as a single sentence with no methodological context. No information is provided on simulation length, force field, number of replicas, convergence criteria, or which specific residues or regions showed increased flexibility. The connection between simulated conformational changes and experimentally observed activity loss is asserted but not demonstrated.
+  - **Why it matters** The MD simulations are presented as key evidence linking surface charge neutralization to structural destabilization. Without details on simulation quality and the magnitude and location of flexibility changes, it is impossible to judge whether the observed effects are biologically meaningful or simulation artifacts. The causal link from flexibility to reduced catalytic activity is not established.
+  - **Resolution test** Provide simulation parameters, convergence metrics, per-residue RMSF comparisons, and solvent-accessible surface area calculations. Correlate specific flexible regions with known functional elements. Include experimental validation of increased flexibility where feasible.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Causal inference
+  - **Claim pointer** "PROPKA analysis suggested that these substitutions altered the predicted pKa values of the catalytic residues, consistent with perturbation of their local physicochemical microenvironment"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The PROPKA predictions are used to support a mechanistic link between local substitutions and catalytic residue pKa shifts, but the abstract does not report the predicted pKa values, the magnitude of the shifts, or which specific substitutions produced the largest effects. PROPKA is a rapid empirical method with known limitations, and its predictions require experimental validation.
+  - **Why it matters** The pKa perturbation mechanism is the central explanatory framework for how local substitutions affect alkaline activity. If the predicted pKa shifts are small or inconsistent with the observed activity changes, the proposed mechanism would be weakened. The abstract does not establish that the pKa changes are the cause rather than a correlate of the activity differences.
+  - **Resolution test** Report predicted pKa values for catalytic residues in wild-type and all variants. Correlate pKa shifts with experimentally determined pH-activity profiles. Where feasible, validate with experimental pKa determination or kinetic analysis across pH.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Claim scope
+  - **Claim pointer** "These results support a two-tiered model of alkaline adaptation in 2UWF, wherein surface acidic residues contribute to global structural stability through protein-solvent and intramolecular interactions, while residues surrounding the catalytic center modulate the local environment for catalytic competence at elevated pH"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The two-tiered model is presented as a unified framework, but the abstract does not describe any experiments that directly test the interaction or independence of the two tiers. It is unclear whether surface charge neutralization and catalytic-site substitutions have additive, synergistic, or antagonistic effects. The model is inferred from two separate lines of investigation rather than demonstrated through combinatorial experiments.
+  - **Why it matters** A two-tiered model implies that the two mechanisms operate at different scales and potentially independently. Without combinatorial mutagenesis or other integrative experiments, the model remains a descriptive summary rather than a tested hypothesis. The practical value for engineering would be enhanced by knowing whether the two tiers can be optimized independently.
+  - **Resolution test** Include combinatorial variants addressing both tiers simultaneously. Compare observed phenotypes with predictions from the independent two-tiered model. Discuss whether the two mechanisms are truly independent or coupled.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Variant nomenclature
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The variant names "14EQ" and "24EQ" are introduced without explanation of the numbering scheme or the number of substitutions involved.
+  - **Required correction** Define the nomenclature explicitly, including the positions and number of Glu-to-Gln substitutions in each variant.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Salt condition results
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that activity was reduced in the presence of NaCl, KCl, and NaNO3 but does not report the magnitude of reduction or whether the effect was specific to the variants or also observed in wild-type.
+  - **Required correction** Provide quantitative activity data under each salt condition for wild-type and variants, with appropriate statistical comparisons.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "Alkaline tolerance" definition
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "alkaline tolerance" is used without a clear operational definition, making it ambiguous whether it refers to pH optimum, pH stability, or activity retention at high pH over time.
+  - **Required correction** Define alkaline tolerance operationally in the methods or introduction, and ensure the results are interpreted consistently with that definition.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** Model scope
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states the findings "provide a mechanistic basis for the rational engineering of GH10 xylanases" but does not discuss whether the two-tiered model is expected to apply broadly across the GH10 family or is specific to 2UWF.
+  - **Required correction** Add a brief statement on the expected generalizability of the model, referencing sequence or structural conservation where relevant.
+
+## Risk / unsupported claims
+- The claim that surface Glu neutralization shifts the pH optimum from 9.0 to 5.0 is unsupported without quantitative pH-activity data and statistical analysis.
+- The claim that MD simulations revealed increased conformational flexibility and solvent exposure is unsupported without simulation details and quantitative metrics.
+- The claim that PROPKA analysis showed altered pKa values of catalytic residues is unsupported without reported pKa values and shift magnitudes.
+- The two-tiered model of alkaline adaptation is presented as a conclusion but is not directly tested through integrative experiments.
+- The statement that surface acidic residues contribute to "global structural stability through protein-solvent and intramolecular interactions" is mechanistic speculation not directly evidenced in the abstract.
+- The claim that findings "provide a mechanistic basis for the rational engineering of GH10 xylanases" is an extrapolation beyond the presented evidence.
+- The relevance of salt sensitivity results to alkaline tolerance is asserted but not mechanistically connected.
+- The abstract does not report whether the 14EQ and 24EQ variants retain sufficient structural integrity to make the pH shift interpretation unambiguous.

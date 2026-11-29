@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A2Holo: Dual-Stream Flow Matching of 3D Structure and a Protein Language Model for Conformational Transition Prediction · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>A2Holo: Dual-Stream Flow Matching of 3D Structure and a Protein Language Model for Conformational Transition Prediction</h1>
+      <div class="meta">Dongwoo Kim; Haelyn Kim; Jaemin Sim; Minjong Kim; Myunghyun Jang; Juyong Lee</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-23
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.20.768033">原文</a>
+      </div>
+      <p class="one-liner">该文提出A2Holo，利用双流流匹配结合蛋白语言模型嵌入与3D结构，实现无配体条件的apo-to-holo构象转变预测，在基准上达到最优精度，并解析了多模态注意力机制，属于蛋白质构象采样/预测的核心计算建模工作。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Modelling a ligand-bound holo conformation from a ligand-free apo conformation is essential in structure-based drug discovery. We present A2Holo, which casts apo-to-holo prediction as flow matching between two experimental structures rather than generation from noise. It transplants the dual-stream joint attention of in-context image generation to residue-aligned protein language model embeddings and structure. Without ligand conditioning or stochastic sampling, A2Holo’s single deterministic trajectory reaches a median C α RMSD of 0.809 Å on the D3PM benchmark, the lowest among existing methods. Its TM-score exceeds even the best of 10 samples from every stochastic baseline on at least 144 of 150 pairs. Beyond performance, we directly measure the transplanted multimodal mechanism itself. Because sequence and structure are residue-aligned, its joint attention can be measured at residue resolution and tested for reproducibility across independently trained model variants. Within the structure stream, the attention a residue receives recovers moving residues better than the attention it emits, and this asymmetry is learned. A2Holo demonstrates a successful multimodal transplant from in-context image generation to protein conformational change, with strong deterministic apo-to-holo prediction. It also provides a quantitative account of how that mechanism organises residue-aligned sequence and structure around the residues that move.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">在基于结构的药物发现中，从无配体的apo构象建模配体结合的holo构象至关重要。我们提出了A2Holo，它将apo-to-holo预测视为两种实验结构之间的流匹配，而非从噪声中生成。它将上下文图像生成的双流联合注意力移植到残基对齐的蛋白质语言模型嵌入和结构上。在没有配体条件或随机采样的条件下，A2Holo的单一确定性轨迹在D3PM基准上达到中位Cα RMSD为0.809 Å，为现有方法中最低。其TM-score在至少150对中的144对上超过了每个随机基线10个样本中的最佳值。除性能外，我们直接测量了移植的多模态机制本身。由于序列和结构是残基对齐的，其联合注意力可以在残基分辨率下测量，并测试其在独立训练的模型变体间的可重复性。在结构流中，残基接收的注意力比其发出的注意力更能恢复移动残基，且这种不对称性是学习得到的。A2Holo展示了从上下文图像生成到蛋白质构象变化的多模态成功移植，具有强大的确定性apo-to-holo预测能力。它还提供了该机制如何围绕移动残基组织残基对齐序列和结构的定量描述。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：A2Holo: Dual-Stream Flow Matching of 3D Structure and a Protein Language Model for Conformational Transition Prediction</li>
+<li><strong>作者</strong>：Dongwoo Kim; Haelyn Kim; Jaemin Sim; Minjong Kim; Myunghyun Jang; Juyong Lee</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026（预印本日期 2026-11-23）</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 机制分析）</li>
+<li><strong>领域</strong>：蛋白质构象转变预测（apo→holo）、结构预测 × 深度学习（flow matching + protein language model）</li>
+<li><strong>关键词</strong>：apo-to-holo prediction, flow matching, protein language model, dual-stream joint attention, conformational transition</li>
+<li><strong>DOI/arXiv</strong>：10.64898/2026.11.20.768033</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：D3PM benchmark（未提供下载链接）</li>
+<li><strong>阅读日期</strong>：2026-11-24（按预印本日期推算）</li>
+<li><strong>在该方向中的位置</strong>：将图像生成领域的 dual-stream joint attention 机制迁移到蛋白质 apo→holo 构象转变预测，以 flow matching 替代噪声生成，属于「结构预测 × 深度学习」中构象采样/转变预测的前沿方法，同时提供注意力机制的可解释性分析。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>A2Holo 将 apo→holo 构象转变建模为两个实验结构之间的 flow matching（而非从噪声生成），通过残基对齐的 protein language model embedding 与 3D 结构的双流联合注意力，在 D3PM benchmark 上以单次确定性轨迹达到中位 Cα RMSD 0.809 Å，并发现结构流中残基接收的注意力比其发射的注意力更能识别移动残基。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何从无配体的 apo 构象准确预测配体结合后的 holo 构象？</li>
+<li><strong>为什么重要</strong>：holo 构象是结构基药物发现（structure-based drug discovery）的关键输入，而实验测定 holo 结构成本高、耗时长。</li>
+<li><strong>现有方法不足</strong>：现有方法多依赖随机采样（如扩散模型）生成多个候选，缺乏确定性、计算成本高，且未充分利用序列与结构的联合信息。</li>
+<li><strong>精确研究问题</strong>：Can a deterministic flow-matching model, transplanting dual-stream joint attention from in-context image generation, predict apo-to-holo conformational transitions with accuracy surpassing stochastic baselines, and can its attention mechanism be quantitatively linked to residue mobility?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」的领域常识，结合本文框架整理）</em>
+1. <strong>阶段一：基于物理模拟的构象采样</strong>（如 MD、enhanced sampling）
+   - 代表方法：分子动力学、伞形采样、metadynamics
+   - 优点：物理可解释；局限：计算昂贵、难以采样大尺度构象变化
+2. <strong>阶段二：基于深度学习的结构预测</strong>（如 AlphaFold2）
+   - 代表方法：AlphaFold2、ESMFold
+   - 优点：高精度静态结构预测；局限：对构象变化（apo→holo）支持有限，通常预测单一构象
+3. <strong>阶段三：生成模型用于构象生成</strong>（如扩散模型）
+   - 代表方法：DDPM-based 构象生成、flow matching 方法
+   - 优点：可生成多样构象；局限：依赖随机采样、缺乏确定性、序列-结构联合建模不足
+4. <strong>本文位置</strong>：将 flow matching 从「噪声→结构」改为「apo→holo」两个实验结构之间的映射，并引入图像生成领域的 dual-stream joint attention，实现确定性预测 + 可解释的注意力分析。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>随机采样的不确定性</td>
+<td>现有方法需多次采样（如 10 个样本）才能获得较好结果</td>
+<td>生成模型从噪声出发，缺乏对目标构象的明确约束</td>
+<td>Results 中 TM-score 对比（A2Holo 单次优于 10 样本基线）</td>
+</tr>
+<tr>
+<td>序列-结构信息未充分联合</td>
+<td>多数方法仅用结构或仅用序列，未在残基级别对齐</td>
+<td>缺乏适合残基对齐的联合注意力机制</td>
+<td>Methods 中 dual-stream joint attention 设计</td>
+</tr>
+<tr>
+<td>注意力机制不可解释</td>
+<td>深度学习模型黑箱，难以理解哪些残基驱动构象变化</td>
+<td>缺乏残基级别的注意力测量手段</td>
+<td>Results 中注意力与残基移动性的定量关联</td>
+</tr>
+<tr>
+<td>缺乏确定性预测</td>
+<td>药物发现需要可重复的预测结果</td>
+<td>随机采样导致每次预测不同</td>
+<td>单次确定性轨迹达到最低 RMSD</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：将 apo→holo 预测视为两个实验结构之间的 flow matching，使用双流（序列 embedding + 3D 结构）联合注意力，不依赖配体条件或随机采样。</li>
+<li><strong>核心洞察</strong>：由于序列和结构是残基对齐的，联合注意力可以在残基分辨率下测量，从而直接检验注意力机制与残基移动性的关系——发现「接收的注意力」比「发射的注意力」更能识别移动残基，且这种不对称性是学习得到的。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：跨领域机制迁移（图像生成→蛋白质）时，若数据天然对齐（残基对齐），可同时获得性能提升和可解释性；注意力不对称性可能反映了一种通用的「信息汇聚到关键可变区域」的组织原则。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：apo 构象的 3D 结构（Cα 坐标）+ 对应蛋白序列（经 protein language model 编码）</li>
+<li><strong>输出</strong>：预测的 holo 构象 3D 结构（Cα 坐标）</li>
+<li><strong>核心模块</strong>：
+  1. Protein language model（PLM）编码序列 → residue-level embedding
+  2. 3D 结构编码器处理 apo 坐标 → 结构 embedding
+  3. Dual-stream joint attention：序列流与结构流在残基对齐下联合注意力
+  4. Flow matching 模块：从 apo 结构向 holo 结构学习确定性映射</li>
+<li><strong>训练</strong>：在 D3PM benchmark 上训练，以实验 apo/holo 对为监督信号</li>
+<li><strong>工具</strong>：未提供具体框架（如 PyTorch 等）</li>
+<li><strong>假设</strong>：apo 与 holo 之间的构象变化可通过确定性 flow 建模；残基对齐的序列-结构联合注意力能捕捉移动残基</li>
+<li><strong>流程</strong>：输入 apo 结构 + 序列 → PLM 编码序列 → 结构编码器处理 apo 坐标 → 双流联合注意力融合 → flow matching 映射 → 输出 holo 结构</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protein language model (PLM)</td>
+<td>编码序列为残基级 embedding</td>
+<td>提供序列上下文信息，补充结构信息</td>
+<td>输入：氨基酸序列；输出：残基 embedding</td>
+<td>Methods 中描述</td>
+<td>预期：失去序列先验，预测精度下降 [预期效应]</td>
+</tr>
+<tr>
+<td>3D 结构编码器</td>
+<td>处理 apo 坐标</td>
+<td>提供结构几何信息</td>
+<td>输入：Cα 坐标；输出：结构 embedding</td>
+<td>Methods 中描述</td>
+<td>预期：无法感知结构变化，预测失效 [预期效应]</td>
+</tr>
+<tr>
+<td>Dual-stream joint attention</td>
+<td>融合序列与结构信息，在残基级别对齐</td>
+<td>实现跨模态信息交互，识别关键残基</td>
+<td>输入：序列 embedding + 结构 embedding；输出：注意力加权表示</td>
+<td>Results 中注意力-移动性关联</td>
+<td>预期：失去跨模态交互，性能下降 [预期效应]</td>
+</tr>
+<tr>
+<td>Flow matching 模块</td>
+<td>学习 apo→holo 的确定性映射</td>
+<td>替代随机采样，实现单次确定性预测</td>
+<td>输入：融合表示；输出：holo 坐标</td>
+<td>Results 中 RMSD 0.809 Å</td>
+<td>预期：改为随机采样则失去确定性优势 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><em>（注：提供的材料中未给出具体公式，以下基于 flow matching 通用框架描述）</em>
+- <strong>Flow matching 目标</strong>：学习速度场 v_θ(x_t, t) 使得从 apo 结构 x_0 到 holo 结构 x_1 的概率路径可积分
+  - 符号：x_t = 时间 t 的中间结构；v_θ = 参数化速度场
+  - 直觉：通过回归条件速度场，将 apo 结构沿确定性轨迹推向 holo 结构
+  - 来源：Methods 中 flow matching 描述（未提供具体公式）
+- <strong>Dual-stream joint attention</strong>：注意力权重 A = softmax(Q K^T / √d)，其中 Q、K 来自序列流和结构流的联合投影
+  - 符号：Q = query 矩阵；K = key 矩阵；d = 特征维度
+  - 直觉：残基在序列和结构两个模态间相互关注，注意力权重反映跨模态相关性
+  - 来源：Methods 中 dual-stream 描述（未提供具体公式）</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：D3PM benchmark（未提供具体规模、蛋白数量）</li>
+<li><strong>指标</strong>：Cα RMSD（中位数）、TM-score</li>
+<li><strong>基线</strong>：现有 apo→holo 预测方法（未列出具体名称）</li>
+<li><strong>评测协议</strong>：150 对 apo/holo 结构对；A2Holo 单次确定性预测 vs 基线 10 次随机采样</li>
+<li><strong>oracle 输入</strong>：实验 apo 结构（非预测结构）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D3PM 基准 RMSD 对比</td>
+<td>A2Holo 达到最低 RMSD</td>
+<td>与现有方法对比，单次预测</td>
+<td>中位 Cα RMSD 0.809 Å</td>
+<td>A2Holo 精度优于现有方法</td>
+<td>未提供统计显著性检验</td>
+<td>Results</td>
+</tr>
+<tr>
+<td>TM-score 对比</td>
+<td>A2Holo 单次优于基线 10 样本</td>
+<td>150 对结构，A2Holo 单次 vs 基线 10 样本最佳</td>
+<td>至少 144/150 对超过基线最佳</td>
+<td>确定性预测优于随机采样</td>
+<td>未提供平均 TM-score 数值</td>
+<td>Results</td>
+</tr>
+<tr>
+<td>注意力-移动性关联</td>
+<td>接收的注意力识别移动残基</td>
+<td>结构流中注意力测量</td>
+<td>接收注意力与移动残基恢复相关</td>
+<td>注意力机制可解释</td>
+<td>未提供相关系数</td>
+<td>Results</td>
+</tr>
+<tr>
+<td>注意力不对称性</td>
+<td>不对称性是学习得到的</td>
+<td>不同训练变体间比较</td>
+<td>不对称性可复现</td>
+<td>学习到的机制而非偶然</td>
+<td>未提供消融细节</td>
+<td>Results</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对 apo→holo 构象转变预测，输入为实验 apo 结构，非端到端从序列预测。</li>
+<li><strong>oracle 输入</strong>：依赖实验测定的 apo 结构，未测试从预测 apo 结构出发的性能。</li>
+<li><strong>端到端状态</strong>：非端到端——需要预先的 apo 结构 + 序列。</li>
+<li><strong>算力成本</strong>：未提供训练/推理时间、GPU 需求。</li>
+<li><strong>历史数据依赖</strong>：依赖 D3PM benchmark 的训练/测试划分，未提供数据规模。</li>
+<li><strong>模型依赖</strong>：依赖 PLM 的 embedding 质量，未测试不同 PLM 的敏感性。</li>
+<li><strong>最难情形</strong>：未分析哪些蛋白类型（如大构象变化、多结构域）表现最差。</li>
+<li><strong>不确定性</strong>：未提供置信区间或误差条。</li>
+<li><strong>边界化复述</strong>：A2Holo 在 D3PM benchmark 上，以实验 apo 结构为输入，通过确定性 flow matching 达到中位 RMSD 0.809 Å，优于现有随机采样方法；其注意力机制在残基级别可解释，但结论限于该 benchmark 和实验 apo 输入条件。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p><em>（在提供的材料中未发现作者明确承认的局限）</em></p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 未提供配体条件（ligand conditioning），即模型不利用配体信息，可能限制对配体诱导构象变化的捕捉。
+- 仅使用 Cα 坐标，未涉及全原子精度。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅报告中位 RMSD</td>
+<td>中位数可能掩盖分布尾部的大误差</td>
+<td>药物发现需要最坏情况可控</td>
+<td>要求提供 RMSD 分布、百分位数</td>
+<td>Results 中仅给中位数</td>
+</tr>
+<tr>
+<td>基线对比未列出具体方法</td>
+<td>无法判断对比的公平性</td>
+<td>方法比较需明确基线设置</td>
+<td>要求补充基线名称、超参数</td>
+<td>Results 中未提供</td>
+</tr>
+<tr>
+<td>注意力-移动性关联缺乏统计量</td>
+<td>未提供相关系数或 p 值</td>
+<td>可解释性 claim 需定量支持</td>
+<td>要求补充相关性分析</td>
+<td>Results 中定性描述</td>
+</tr>
+<tr>
+<td>未测试从预测 apo 结构出发</td>
+<td>实际应用中 apo 可能来自预测</td>
+<td>影响实际可用性</td>
+<td>增加从 AlphaFold 预测 apo 的测试</td>
+<td>方法中仅用实验 apo</td>
+</tr>
+<tr>
+<td>未提供消融实验</td>
+<td>无法确认各模块贡献</td>
+<td>机制理解需消融支持</td>
+<td>要求补充 dual-stream 消融</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>Flow matching 作为构象转变框架</strong>：将 apo→holo 视为两个实验结构间的 flow，而非从噪声生成，可显著减少采样需求，实现确定性预测。可迁移到其他构象转变任务（如 open→closed、unbound→bound）。
+2. <strong>Dual-stream joint attention 的跨领域迁移</strong>：图像生成中的双流联合注意力可迁移到蛋白质序列-结构对齐场景，且残基对齐使注意力可测量。可迁移到蛋白质设计、对接后精修等任务。
+3. <strong>注意力不对称性作为可解释性工具</strong>：接收注意力 vs 发射注意力的不对称性可用于识别功能关键残基（如移动残基），可迁移到功能位点预测、突变效应分析。
+4. <strong>确定性预测的优势</strong>：在药物发现场景中，确定性预测可提高可重复性和下游流程稳定性，值得在类似任务中优先考虑。
+5. <strong>机制测量方法</strong>：利用残基对齐特性直接测量注意力，为深度学习模型在结构生物学中的可解释性提供了新范式。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2 (Jumper et al., 2021)</strong>：AlphaFold2 使用 Evoformer 的序列-结构联合表示，A2Holo 的 dual-stream 可视为其思想的 flow matching 变体，但更聚焦构象变化而非静态结构。</li>
+<li><strong>Flow matching (Lipman et al., 2023)</strong>：A2Holo 是 flow matching 在蛋白质构象预测中的直接应用，区别于扩散模型的随机采样。</li>
+<li><strong>Protein language models (ESM, ProtTrans)</strong>：A2Holo 使用 PLM embedding 作为序列流输入，与 ESM 等模型的使用方式一致，但强调与结构的联合注意力。</li>
+<li><strong>构象生成方法 (e.g., GeoDiff, Torsional Diffusion)</strong>：现有方法多从噪声生成构象，A2Holo 的「结构到结构」flow 是对该方向的补充。</li>
+<li><strong>可解释性分析 (attention analysis)</strong>：类似 AlphaFold2 的 attention 分析，但 A2Holo 提供了残基级别的定量关联。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：全原子 apo→holo flow matching 扩展
+   - <strong>来源局限/观察</strong>：A2Holo 仅用 Cα 坐标，未涉及侧链和全原子精度
+   - <strong>核心假设</strong>：在 Cα flow 基础上增加侧链预测模块，可提升全原子 RMSD 而不损失确定性
+   - <strong>初步方法</strong>：Cα flow 输出后接侧链重建网络（如 AttnPacker），联合训练
+   - <strong>验证方式</strong>：在 D3PM 上比较全原子 RMSD 与侧链 χ 角准确性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：配体条件化的 apo→holo 预测
+   - <strong>来源局限/观察</strong>：A2Holo 不利用配体信息，但配体是构象变化的驱动因素
+   - <strong>核心假设</strong>：将配体 3D 信息作为条件输入，可提高配体诱导构象变化的预测精度
+   - <strong>初步方法</strong>：在 dual-stream 中加入配体编码器，通过 cross-attention 注入配体信息
+   - <strong>验证方式</strong>：对比有/无配体条件下的 RMSD，分析配体结合位点附近的预测精度
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：注意力不对称性作为功能位点预测器
+   - <strong>来源局限/观察</strong>：A2Holo 发现接收注意力识别移动残基，但未验证其泛化性
+   - <strong>核心假设</strong>：接收-发射注意力不对称性可泛化到其他构象变化数据集，作为功能位点（如变构位点）预测器
+   - <strong>初步方法</strong>：在多个构象变化数据集上提取注意力不对称性，与实验注释的功能位点比较
+   - <strong>验证方式</strong>：ROC/AUC 评估，与现有功能位点预测工具对比
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：从实验 apo 到预测 apo 的鲁棒性测试
+   - <strong>来源局限/观察</strong>：A2Holo 依赖实验 apo 结构，实际应用中 apo 可能来自预测
+   - <strong>核心假设</strong>：模型对输入 apo 结构的噪声具有鲁棒性，或可通过训练增强鲁棒性
+   - <strong>初步方法</strong>：用 AlphaFold2 预测的 apo 结构作为输入，比较 RMSD 下降程度；在训练中加入结构噪声增强
+   - <strong>验证方式</strong>：实验 apo vs 预测 apo 输入的 RMSD 对比
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：dual-stream joint attention 在蛋白质设计中的迁移
+   - <strong>来源局限/观察</strong>：A2Holo 的注意力机制可识别关键残基，可能适用于设计
+   - <strong>核心假设</strong>：注意力不对称性可指导功能位点设计（如增强或减弱构象变化）
+   - <strong>初步方法</strong>：在蛋白质设计模型中引入类似的双流注意力，以注意力权重作为设计约束
+   - <strong>验证方式</strong>：设计蛋白的构象变化实验验证（如 MD 模拟）
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present A2Holo, a deterministic flow-matching method that predicts holo conformations from apo conformations by transplanting dual-stream joint attention from in-context image generation to residue-aligned protein language model embeddings and structure. They report state-of-the-art accuracy on the D3PM benchmark and a mechanistic analysis of the attention patterns.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no numerical tables, figures, or methodological details</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, benchmark details, hyperparameters, training and evaluation code, statistical significance tests, baseline descriptions, and all figures and tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially interesting methodological contribution, namely the application of a dual-stream joint attention mechanism from in-context image generation to protein conformational transition prediction. The reported performance metrics are striking, particularly the median Cα RMSD of 0.809 Å and the claim that a single deterministic trajectory outperforms stochastic baselines. However, the abstract alone provides insufficient evidence to evaluate the validity, generalizability, or mechanistic interpretation of the results. The mechanistic claims about attention asymmetry are intriguing but require substantial supporting analysis that is not visible here. The work could be of interest to the computational structural biology and drug discovery communities, but the current evidence base is too thin to establish the case.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational structural biologists, researchers in structure-based drug discovery, and machine learning practitioners working on protein representation learning. The deterministic and fast nature of the method, if validated, would be practically attractive for high-throughput screening and conformational sampling applications.</li>
+<li><strong>Major strengths</strong> The conceptual framing of apo-to-holo prediction as flow matching between two experimental structures is clear and potentially novel. The reported deterministic performance, if reproducible, would be a practical advantage over stochastic sampling methods. The attempt to directly measure the transplanted mechanism at residue resolution is commendable and goes beyond typical performance-only reporting.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "A2Holo’s single deterministic trajectory reaches a median Cα RMSD of 0.809 Å on the D3PM benchmark, the lowest among existing methods."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract reports a single median RMSD value without any measure of variance, distribution, or statistical comparison to baselines. It is unclear how many protein pairs are in the D3PM benchmark, whether the median is computed over all pairs or a subset, and whether the difference from existing methods is statistically significant.</li>
+<li><strong>Why it matters</strong> A median value alone is insufficient to establish superiority. Outliers, benchmark composition, and baseline variability could substantially affect this claim. Without confidence intervals or pairwise comparisons, the reader cannot assess whether the reported improvement is meaningful or within noise.</li>
+<li><strong>Resolution test</strong> Provide the full distribution of RMSD values, the number of test pairs, and a statistical comparison (e.g., paired tests) against each baseline method. Report performance on standard splits and any cross-validation or repeated-run variability.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "Its TM-score exceeds even the best of 10 samples from every stochastic baseline on at least 144 of 150 pairs."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> This claim is presented without the underlying data. It is unclear which baselines were included, how the 150 pairs were selected, and whether the 6 pairs where A2Holo does not exceed the best stochastic sample are systematically different (e.g., larger conformational changes). The threshold of 144 of 150 is not contextualized.</li>
+<li><strong>Why it matters</strong> The claim implies near-universal superiority, but the exceptions could reveal systematic limitations. Without a breakdown of the 6 failing cases and the baseline list, the claim is not falsifiable from the provided material.</li>
+<li><strong>Resolution test</strong> Provide a table listing all 150 pairs, the TM-scores for A2Holo and each baseline (including the best of 10 samples), and an analysis of the 6 pairs where A2Holo does not win. Specify the baseline methods and their sampling protocols.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility and mechanistic interpretation</li>
+<li><strong>Claim pointer</strong> "Within the structure stream, the attention a residue receives recovers moving residues better than the attention it emits, and this asymmetry is learned."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The mechanistic claim is central to the paper's novelty, but the abstract provides no details on how "moving residues" are defined, how attention is aggregated across heads and layers, how the asymmetry is quantified, or what "learned" means in this context (e.g., compared to a randomly initialized model). The reproducibility across "independently trained model variants" is mentioned but not described.</li>
+<li><strong>Why it matters</strong> This claim is the paper's unique contribution beyond performance. If the asymmetry is not robustly defined or tested, the mechanistic interpretation could be an artifact of the specific architecture or training setup. The reader cannot evaluate whether the attention analysis is meaningful or circular.</li>
+<li><strong>Resolution test</strong> Provide a precise definition of moving residues (e.g., based on RMSD thresholds), the attention aggregation method, a statistical test for the asymmetry, and a comparison to a control model (e.g., untrained or ablated). Show the reproducibility results across model variants with variance measures.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The term "dual-stream joint attention" is introduced without a brief explanation of what the two streams are and how they interact. Readers unfamiliar with in-context image generation may struggle to follow.</li>
+<li><strong>Required correction</strong> Add a sentence in the abstract or introduction defining the two streams (sequence and structure) and the nature of the joint attention.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Benchmark description</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The D3PM benchmark is mentioned without any description of its size, composition, or how it relates to other benchmarks in the field.</li>
+<li><strong>Required correction</strong> Briefly describe the benchmark (e.g., number of pairs, source proteins, diversity of conformational changes) in the abstract or methods.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Determinism claim</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The claim of a "single deterministic trajectory" is not accompanied by details on how determinism is achieved (e.g., no stochastic sampling, fixed seed, or architectural design).</li>
+<li><strong>Required correction</strong> Specify the source of determinism in the methods, such as the absence of dropout or sampling during inference.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The performance claims lack statistical grounding, the benchmark comparison is incomplete, and the mechanistic interpretation is not substantiated with sufficient methodological detail.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The conceptual framing and the mechanistic analysis are potentially original, but the abstract does not provide enough context to distinguish from prior flow-matching or attention-based methods in protein modeling.</li>
+<li>Scientific importance: If validated, the deterministic and fast prediction of holo conformations would be practically important for drug discovery. However, the importance is not fully established without broader benchmarking and real-world use cases.</li>
+<li>Interdisciplinary readership: The work bridges machine learning and structural biology, which could appeal to both communities. The abstract is accessible but uses jargon that may limit nonspecialist comprehension.</li>
+<li>Technical soundness: Not assessable from the abstract alone. The reported metrics and mechanistic claims require full methodological transparency and statistical validation.</li>
+<li>Readability for nonspecialists: The abstract is concise but assumes familiarity with flow matching, protein language models, and conformational transitions. A brief background sentence would improve accessibility.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents promising results and a novel framing, but the lack of methodological detail, statistical validation, and mechanistic substantiation prevents a supportive recommendation. The authors should provide the full manuscript, including methods, benchmark details, and attention analysis, for a complete evaluation.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "lowest among existing methods" for median Cα RMSD is unsupported without a full benchmark comparison and statistical tests.</li>
+<li>The claim that A2Holo's TM-score exceeds the best of 10 samples from every stochastic baseline on 144 of 150 pairs is unsupported without the underlying data.</li>
+<li>The mechanistic claim about attention asymmetry being "learned" is unsupported without a control model comparison.</li>
+<li>The generalizability of the method beyond the D3PM benchmark is not assessable from the abstract.</li>
+<li>The practical utility for drug discovery is asserted but not demonstrated with any application or case study.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

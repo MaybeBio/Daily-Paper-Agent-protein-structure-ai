@@ -1,0 +1,103 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, methods, results, discussion, conclusion, supplementary references)
+- **Assessment boundary** Scientific soundness, internal consistency, and support of claims based solely on the provided manuscript text. No external literature or unpublished data were consulted.
+- **Shared manuscript claim summary** The authors propose that the molecular architecture of surface-active ionic liquids (SAILs), when immobilized on carbon quantum dots (CQDs), governs the structural integrity of lysozyme (LYZ) and its subsequent recognition of the drug donepezil (DON). They report that SAIL functionalization enhances DON binding affinity up to approximately 4.7-fold relative to native LYZ, that this enhancement does not correlate with LYZ–nanoparticle binding strength, and that structural preservation of LYZ (e.g., 43.5% α-helix retention for LYZ–CQD–TDPB vs. 12.2% for pristine LYZ–CQD) underpins efficient ligand recognition.
+- **Visible evidence base** Steady-state and time-resolved fluorescence spectroscopy, synchronous fluorescence spectroscopy, circular dichroism, FTIR, DLS, SANS, and 100 ns MD simulations. Data are presented in Figures 1–10, Tables 1–6, and Supplementary Figures S1–S18 and Tables S1–S10.
+- **Missing materials affecting confidence** Raw data files, error bars or statistical significance tests for key comparisons, full MD simulation parameters (force field validation, water model justification, system size, equilibration details), SANS fitting residuals, and the complete supplementary figures and tables referenced but not provided in the manuscript text.
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a timely and relevant question in nano–bio interface science: whether the molecular architecture of surface-active ionic liquids, when immobilized on nanoparticles, can independently modulate protein structural integrity and subsequent drug recognition. The experimental design is logical and the combination of spectroscopic, scattering, and computational methods is appropriate. However, the central claim that ligand recognition is governed by interfacial organization rather than binding strength is not fully established from the provided evidence. Key quantitative comparisons lack statistical treatment, the MD simulations are described with insufficient methodological detail to assess convergence and validity, and the mechanistic link between structural preservation and enhanced DON affinity remains correlative rather than causal. The manuscript is well written and accessible, but the evidence base as presented does not yet support the strength of the conclusions.
+- **Who would be interested in the results, and why** Researchers in nanomedicine, protein engineering, and biomaterials science would be interested. The work speaks to the design of functional nanocarriers where protein stability and ligand recognition must be simultaneously controlled. The concept of using SAIL architecture as a tunable interfacial parameter is of potential interest to those working on drug delivery systems, biosensors, and enzyme stabilization on nanomaterials.
+- **Major strengths**
+  1. The systematic variation of SAIL headgroup and alkyl chain length is a well-designed approach to probe structure–property relationships.
+  2. The combination of multiple complementary techniques (fluorescence, CD, FTIR, SANS, DLS, MD) provides a broad view of the protein–nanoparticle interface.
+  3. The observation that ligand recognition does not correlate with binding strength is an interesting and potentially important insight.
+  4. The manuscript is clearly written and logically structured, with appropriate attention to methodological caveats (e.g., inner-filter correction, method-dependent secondary structure estimates).
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical rigor and quantitative support
+  - **Claim pointer** The manuscript reports specific fold-changes in binding affinity (e.g., 1.3-fold for CQD, 4.7-fold for TDPB) and specific α-helical contents (e.g., 43.5% vs. 12.2%) as key quantitative evidence.
+  - **Evidence pointer** Tables 2, 5, 6; Figures 8, 10; location not provided for error bars or statistical tests
+  - **Concern** The manuscript states that values are reported as mean ± standard error of the mean from three independent runs, but no error bars, confidence intervals, or statistical significance tests are presented for the key comparisons. It is impossible to assess whether the reported differences (e.g., 4.7-fold vs. 1.3-fold enhancement; 43.5% vs. 12.2% α-helix) are statistically meaningful or within experimental noise.
+  - **Why it matters** The central conclusions rest on quantitative differences between systems. Without statistical treatment, the claim that SAIL architecture governs recognition and structural preservation is not rigorously supported.
+  - **Resolution test** Provide error bars and statistical tests (e.g., t-tests or ANOVA with appropriate corrections) for all key comparisons, including binding affinities, α-helical contents, and FRET parameters. State the number of independent replicates and the statistical significance of each reported difference.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Mechanistic causality
+  - **Claim pointer** The manuscript claims that "ligand recognition is governed primarily by the structural organization and physicochemical properties of the engineered nano–bio interface rather than by the strength of protein–nanoparticle adsorption."
+  - **Evidence pointer** Section 3.3, Discussion section 4.3; Tables 2 and 5; location not provided
+  - **Concern** The observation that the strongest LYZ–nanoparticle binder (CQD-TDIB) does not yield the highest DON affinity (CQD-TDPB) is interpreted as evidence that interfacial organization, not binding strength, governs recognition. However, no direct measurement of interfacial organization (e.g., surface charge, hydrophobicity, ligand orientation, or local packing) is provided. The claim is inferred from indirect structural data (CD, FTIR) and binding constants, which are not sufficient to establish the proposed mechanistic distinction.
+  - **Why it matters** The central conceptual advance of the paper is the decoupling of adsorption strength from recognition. Without direct evidence of the proposed interfacial organization, the claim remains speculative.
+  - **Resolution test** Provide direct measurements or simulations of interfacial properties (e.g., surface charge density, water dynamics, SAIL packing density, or residue-level contact maps) that correlate with DON affinity. Alternatively, perform a controlled experiment where interfacial organization is varied independently of binding strength.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** MD simulation validity and reporting
+  - **Claim pointer** The manuscript states that "MD simulations revealed localized interfacial rearrangements consistent with enhanced ligand recognition without compromising the overall structural stability of the protein."
+  - **Evidence pointer** Section 2.6, Section 3.1.3, Section 3.2.3; Figures 4–7; Supplementary Figures S4, S5, S10–S13; location not provided for simulation parameters
+  - **Concern** The MD simulation methods are described with insufficient detail to assess their validity. The force field (AMBER-IDNL) is not standard and no citation or validation is provided. The number of SAIL molecules for the LYZ–CQD-IL systems is stated (eight per CQD), but the CQD model itself, its size, surface chemistry, and charge distribution are not described. The simulation length (100 ns) is short for assessing protein–nanoparticle interactions, and no convergence criteria, block averaging, or replicate simulations are reported. The DSSP analysis is referenced but the results are not shown in the main text.
+  - **Why it matters** The MD simulations are used to support the central mechanistic interpretation. If the simulations are not reproducible or the model is not validated, the computational evidence is not reliable.
+  - **Resolution test** Provide full simulation parameters, force field citations and validation, CQD model construction details, convergence analysis, and replicate simulations. Show DSSP results and residue-level contact maps in the main text or supplementary.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** SANS data interpretation
+  - **Claim pointer** The manuscript states that SANS results confirm "insignificant structural perturbation of the protein structure" in the presence of SAILs.
+  - **Evidence pointer** Section 3.1.2, Figure 3d, Table 1; location not provided for fitting details
+  - **Concern** The SANS data are presented as a single figure panel with fitted parameters in Table 1, but no details are given on the fitting procedure, the model used, the quality of the fits (e.g., chi-squared values), or the uncertainty in the extracted parameters. The statement that changes are "insignificant" is not supported by any statistical comparison.
+  - **Why it matters** SANS is a key technique for assessing protein shape and size in solution. If the data are not rigorously analyzed, the conclusion that SAILs preserve protein structure is weakened.
+  - **Resolution test** Provide SANS fitting details, model selection criteria, fit residuals, and uncertainties on all extracted parameters. State the statistical significance of any differences between samples.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Reproducibility of sample preparation
+  - **Affected element** Methods, Section 2.1
+  - **Evidence pointer** Section 2.1, location not provided
+  - **Issue** The manuscript states that SAIL synthesis and CQD functionalization were described previously, but no details are provided on the CQD size distribution, surface charge, or the density of SAIL functionalization for the batches used here.
+  - **Required correction** Provide a brief description of CQD characterization (e.g., TEM size, zeta potential) and SAIL loading density, or cite the specific characterization data from the previous study.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Fluorescence data analysis
+  - **Affected element** Section 2.2, Equation 4
+  - **Evidence pointer** Section 2.2, Equation 4; location not provided
+  - **Issue** The Klotz binding model assumes a specific binding stoichiometry and independent sites. The manuscript does not justify this model choice for the LYZ–CQD or LYZ–CQD-IL systems, where multivalent or cooperative binding may occur.
+  - **Required correction** Justify the use of the Klotz model or discuss alternative models (e.g., Hill equation) and their fit quality.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** FRET assumptions
+  - **Affected element** Section 2.2, Equations 5–7
+  - **Evidence pointer** Section 2.2, Equations 5–7; Table 3; location not provided
+  - **Issue** The FRET analysis assumes a dipole-dipole interaction with an orientation factor of 2/3. This is a standard assumption but may not hold for a protein–nanoparticle system where the donor and acceptor are not freely rotating.
+  - **Required correction** Acknowledge the limitation of the orientation factor assumption and discuss its potential impact on the calculated distances.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** DLS data interpretation
+  - **Affected element** Section 3.1.2, Figure 3c
+  - **Evidence pointer** Figure 3c; location not provided
+  - **Issue** The DLS data show the hydrodynamic diameter of LYZ in the presence of SAILs, but the manuscript does not report the polydispersity index or the intensity-weighted vs. number-weighted distributions.
+  - **Required correction** Report the polydispersity index and specify the type of distribution used for the reported hydrodynamic diameters.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Consistency of α-helix estimates
+  - **Affected element** Tables 1, 4, 6
+  - **Evidence pointer** Tables 1, 4, 6; location not provided
+  - **Issue** The α-helical content of native LYZ differs between Table 1 (CD), Table 4 (CD), and Table 6 (CD), and the FTIR estimates differ from the CD estimates. The manuscript acknowledges method-dependent differences but does not provide a quantitative reconciliation.
+  - **Required correction** Provide a brief discussion of the expected differences between CD and FTIR estimates and state which method is considered more reliable for the conclusions drawn.
+  - **Concern ID** R1-m6
+  - **Severity** Minor
+  - **Axis** Figure quality
+  - **Affected element** Figures 1–10
+  - **Evidence pointer** Figures 1–10; location not provided
+  - **Issue** The manuscript references supplementary figures extensively, but the main text figures do not include error bars or statistical annotations.
+  - **Required correction** Add error bars to all quantitative figure panels and indicate statistical significance where comparisons are made.
+
+## Risk / unsupported claims
+- The claim that ligand recognition is governed by interfacial organization rather than binding strength is not directly supported by the provided evidence. No direct measurement of interfacial organization is presented.
+- The claim that SAIL functionalization "substantially preserved" the secondary structure of LYZ is based on CD and FTIR data without statistical comparison between conditions.
+- The MD simulation results are used to support mechanistic conclusions, but the simulation methods are insufficiently described to assess their validity or reproducibility.
+- The reported fold-changes in binding affinity (1.3-fold, 4.7-fold) are presented without error bars or statistical tests, making their significance unclear.
+- The SANS data are presented without sufficient fitting details or uncertainty estimates to support the claim of insignificant structural perturbation.
+- The manuscript states that "the local physicochemical organization of the IL-modified nano–bio interface, rather than binding strength alone, governs molecular recognition," but no experimental or computational evidence directly characterizing this organization is provided.

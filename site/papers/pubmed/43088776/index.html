@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hierarchy-Aware Protein Domain Similarity Learning Through Ranking and Distance Supervision. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Hierarchy-Aware Protein Domain Similarity Learning Through Ranking and Distance Supervision.</h1>
+      <div class="meta">Gao, Yuanbo; Cai, Weiran</div>
+      <div class="meta muted">
+        
+        <span class="journal">Biology</span>
+        · 2026-11-26
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43088776/">原文</a>
+      </div>
+      <p class="one-liner">该文提出层次化排序与距离学习的蛋白质结构域相似性嵌入框架，利用ProtT5特征和几何监督在CATH/SCOPe上提升多层级结构比较，虽非直接的结构预测或生成，但属于蛋白质结构计算建模，方法可借鉴。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Accurately distinguishing protein-domain relationships across multiple hierarchical levels, from broad structural similarities to close homologous relationships, remains challenging. We propose hierarchical ranking and distance learning (HRD), a framework that translates nested domain classifications into coordinated sampling and geometric supervision. Its central idea is to use five ordered relationship groups both to construct informative training batches and to organize a unified similarity space. Specifically, relation-covering sampling exposes coarse-to-fine comparisons, while joint ranking and distance supervision enforces hierarchical ordering and provides consistent geometric references across queries. Learned-query attention aggregates frozen ProtT5 residue features into compact 512-dimensional embeddings for multilevel comparison. On CATH and SCOPe, HRD achieves the highest mean across all 24 dataset-level-metric comparisons against nine official-weight configurations and four retrained baselines, with average improvements of 14.42 and 5.80 percentage points, respectively. Ablations substantiate the contributions of learned aggregation, relationship coverage, and geometric supervision. HRD hence provides an effective approach to preserving graded protein-domain relationships in a shared embedding space.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">准确区分跨多个层级水平的蛋白质结构域关系，从广泛的相似性到紧密的同源关系，仍具挑战性。我们提出层级排序与距离学习（HRD），一个将嵌套域分类转化为协调采样和几何监督的框架。其核心思想是利用五个有序关系组，既构建信息丰富的训练批次，又组织统一的相似性空间。具体而言，关系覆盖采样暴露从粗到细的比较，而联合排序与距离监督强制层级顺序，并为查询提供一致的几何参考。学习查询注意力将冻结的ProtT5残基特征聚合为紧凑的512维嵌入，用于多层级比较。在CATH和SCOPe上，HRD在全部24项数据集级指标比较中，针对九个官方权重配置和四个重训练基线，实现了最高平均值，分别平均提升14.42和5.80个百分点。消融实验证实了学习聚合、关系覆盖和几何监督的贡献。因此，HRD提供了一种在共享嵌入空间中保留分级蛋白质域关系的有效方法。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Hierarchy-Aware Protein Domain Similarity Learning Through Ranking and Distance Supervision</li>
+<li><strong>作者与单位</strong>：Gao, Yuanbo; Cai, Weiran（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Biology</li>
+<li><strong>年份</strong>：2026-11-26</li>
+<li><strong>论文类型</strong>：方法学研究（含实验验证）</li>
+<li><strong>领域</strong>：蛋白质结构域相似性学习 × 层次化分类监督 × 表示学习</li>
+<li><strong>关键词</strong>：protein domain；hierarchical similarity；ranking supervision；distance supervision；ProtT5；CATH；SCOPe</li>
+<li><strong>DOI/arXiv 号</strong>：10.3390/biology15222136</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：CATHS40 (v4.4)、SCOPe40 (v2.08)（公开数据集）</li>
+<li><strong>阅读日期</strong>：2026-12-01</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的表示学习/相似性检索子方向。其核心贡献在于将层次化分类信息（CATH/SCOPe）同时用于训练样本选择（relation-covering sampling）和几何监督（ranking + distance），在统一嵌入空间中编码多层级结构域关系。与 ProtTucker（层次化对比学习）相比，HRD 显式组织跨层级的距离结构；与 TM-Vec、PLMSearch 等结构监督方法相比，HRD 不依赖结构输入，仅使用序列。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出 HRD（Hierarchical Ranking and Distance learning）方法，利用 CATH/SCOPe 分类体系定义五级关系组（R0–R4），通过关系覆盖采样、排序损失和距离损失联合监督，将蛋白质结构域序列映射为 512 维嵌入，在 24 个数据集–层级–指标比较中全部超过基线，平均提升 CATH 14.42、SCOPe 5.80 个百分点。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在统一嵌入空间中忠实编码蛋白质结构域的多层级相似关系（从粗粒度结构类别到细粒度同源家族）？</li>
+<li><strong>为何重要</strong>：蛋白质结构域关系本质上是层次化的（CATH: Class→Architecture→Topology→H Superfamily；SCOPe: Class→Fold→Superfamily→Family）。现有方法要么只做二元正负区分，要么未显式组织跨层级的距离结构，导致中间层级（如 Architecture、Topology）的区分能力不足。</li>
+<li><strong>现有方法不足</strong>：</li>
+<li>层次化对比学习（如 ProtTucker）主要做相对排序，未显式约束不同关系层级的绝对距离；</li>
+<li>通用嵌入方法（knnProtT5、PROST 等）未利用分类层次信息；</li>
+<li>结构监督方法（TM-Vec 等）需要结构输入，且未利用分类层次。</li>
+<li><strong>精确研究问题</strong>：Can a unified embedding space, supervised by both ranking and distance constraints derived from hierarchical classification, simultaneously resolve protein domain relationships at all four classification levels?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文 Introduction 的叙述框架，标注为「仅本文框架」，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列嵌入检索</td>
+<td>knnProtT5、PROST、DCT</td>
+<td>利用预训练语言模型，计算高效</td>
+<td>无任务特定监督，层级区分弱</td>
+<td>作为基线</td>
+</tr>
+<tr>
+<td>结构监督嵌入</td>
+<td>TM-Vec、PLMSearch、RProt-Vec</td>
+<td>利用结构信息提升相似性语义</td>
+<td>需要结构输入或结构预测</td>
+<td>作为基线</td>
+</tr>
+<tr>
+<td>层次化对比学习</td>
+<td>ProtTucker</td>
+<td>利用 CATH 分类构造对比三元组</td>
+<td>主要做相对排序，未组织跨层级距离</td>
+<td>最接近的前作</td>
+</tr>
+<tr>
+<td>层次化排序+距离监督</td>
+<td><strong>HRD（本文）</strong></td>
+<td>同时利用分类层次做样本选择与几何监督</td>
+<td>依赖分类体系完整性</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中间层级区分困难</td>
+<td>CATH Architecture、Topology 层级的 AP 显著低于 Superfamily</td>
+<td>共享同一父类别的候选对在嵌入空间中距离接近，现有方法未显式区分</td>
+<td>Results 3.1，图 2</td>
+</tr>
+<tr>
+<td>层次关系未编码为几何结构</td>
+<td>不同关系层级的嵌入距离未呈现单调递减</td>
+<td>现有对比学习仅做相对排序，无跨查询共享的距离参考</td>
+<td>Introduction 第 1 段；Methods 2.4</td>
+</tr>
+<tr>
+<td>训练样本覆盖不均</td>
+<td>细粒度关系（R3/R4）样本远少于粗粒度（R0/R1），导致训练偏向</td>
+<td>自然分布中同源对远少于非同源对</td>
+<td>Methods 2.3</td>
+</tr>
+<tr>
+<td>单一嵌入难以同时服务多层级</td>
+<td>现有方法需为不同层级训练不同模型</td>
+<td>未在统一空间显式组织多层级距离</td>
+<td>Introduction 第 2 段；Methods 2.2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：用冻结 ProtT5 提取残基级特征，通过可学习 query 做 cross-attention 池化得到 512 维嵌入；训练时联合优化 ranking loss（层次化对比）和 distance loss（加权 MSE 到固定目标距离）；采样时保证每个 query 覆盖所有可用的五级关系组。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：
+   - 分类层次不仅是标签，更是<strong>几何约束的来源</strong>——将离散的层次关系映射为单调递减的目标距离（R0 最远、R4 最近），使嵌入空间具有跨查询一致的语义尺度；
+   - <strong>样本选择与损失函数同等重要</strong>——relation-covering sampling 确保每个 batch 覆盖所有关系层级，避免细粒度关系被粗粒度关系淹没；
+   - 排序损失提供查询相关的相对顺序，距离损失提供跨查询共享的绝对参考，两者互补。</p>
+</li>
+<li>
+<p><strong>[Analysis] 可能的普适教训</strong>：
+   - 在生物层次化分类任务中，将分类层次显式编码为几何约束（而非仅做正负区分）可显著提升中间层级的区分度；
+   - 训练样本的层级覆盖比单纯增加数据量更关键；
+   - 冻结预训练模型 + 轻量可学习池化，可以在保持表示质量的同时实现任务特定适应。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：蛋白质结构域氨基酸序列（CATH/SCOPe 域序列）</p>
+<p><strong>输出</strong>：512 维 L2 归一化嵌入向量，可用于任意层级的相似性检索</p>
+<p><strong>模块</strong>：
+1. <strong>特征提取</strong>：冻结 ProtT5（1024 维残基级特征）
+2. <strong>池化</strong>：可学习 query 的 cross-attention 池化 → 2048 维 → MLP（2048→4096→512）→ L2 归一化
+3. <strong>采样</strong>：relation-covering sampling，每个主序列在每个关系组（R0–R4）至多采样一个支持序列
+4. <strong>排序损失</strong>：层次化对比损失，对每个关系层级 i，正样本为 Ri 对，负样本为 R0–R(i-1) 对
+5. <strong>距离损失</strong>：加权 MSE，将 Ri 对的嵌入距离拉向预设目标 ci（单调递减序列）</p>
+<p><strong>训练</strong>：AdamW，lr=3×10⁻⁴，batch=64 主序列，CATH 至多 10 epochs，SCOPe 至多 20 epochs，checkpoint 按 12 个验证指标均值选择</p>
+<p><strong>文字流程</strong>：</p>
+<pre><code>输入序列 → ProtT5（冻结）→ 残基特征 → cross-attention 池化 → MLP → L2 归一化 → 512 维嵌入
+     ↑                                                                           ↓
+relation-covering sampling ←—— 联合损失 L = L_rank + L_dist ←—— 嵌入用于相似性计算
+</code></pre>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冻结 ProtT5 特征提取</td>
+<td>提供丰富的残基级语义特征</td>
+<td>预训练语言模型编码了结构/功能相关信息</td>
+<td>输入：序列；输出：1024 维/残基</td>
+<td>Methods 2.2</td>
+<td>替换为其他 PLM 可能改变性能（未测试）</td>
+</tr>
+<tr>
+<td>Cross-attention 池化</td>
+<td>将变长残基特征聚合为固定长度</td>
+<td>不同域长度不同，需长度不变表示</td>
+<td>输入：残基特征；输出：2048 维</td>
+<td>Table 4：learned pooling 优于 mean pooling（CATH +0.54 AUROC，+0.79 AP；SCOPe +0.78 AUROC，+1.07 AP）</td>
+<td>替换为 mean pooling 导致性能下降（实测消融）</td>
+</tr>
+<tr>
+<td>Relation-covering sampling</td>
+<td>每个 batch 覆盖所有五级关系组</td>
+<td>避免细粒度关系样本不足导致的训练偏差</td>
+<td>输入：训练集；输出：每个主序列的至多 5 个支持序列</td>
+<td>Table 4：relation-covering 优于 random sampling（CATH +0.59 qAP，SCOPe +1.78 qAP）</td>
+<td>替换为随机采样导致 qAP 下降（实测消融）</td>
+</tr>
+<tr>
+<td>Ranking loss</td>
+<td>保持同一层级内正样本得分高于负样本</td>
+<td>实现查询相关的相对排序</td>
+<td>输入：query 嵌入、正负样本嵌入；输出：标量损失</td>
+<td>Methods 2.4；Table 4</td>
+<td>移除后仅剩距离监督，AP 下降（预期，见 Table 4 单距离监督结果）</td>
+</tr>
+<tr>
+<td>Distance loss</td>
+<td>将不同关系层级的距离拉向单调递减目标</td>
+<td>提供跨查询共享的几何参考</td>
+<td>输入：query-support 对嵌入；输出：加权 MSE</td>
+<td>Methods 2.4；Table 4</td>
+<td>移除后仅剩排序监督，AUROC 下降（预期，见 Table 4 单排序监督结果）</td>
+</tr>
+<tr>
+<td>层次化损失平均</td>
+<td>各关系层级损失等权平均</td>
+<td>避免细粒度层级被粗粒度层级淹没</td>
+<td>输入：各层级损失；输出：平均损失</td>
+<td>Table 4：hierarchical averaging 优于 flat averaging（CATH +1.31 qAP，SCOPe +0.87 qAP）</td>
+<td>替换为 flat averaging 导致 qAP 下降（实测消融）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>公式 1：相似度与距离</strong></p>
+<pre><code>s(q,p) = z(q)ᵀ z(p)
+d(q,p) = 1 − s(q,p)
+</code></pre>
+<ul>
+<li>z(q), z(p)：L2 归一化后的 512 维嵌入向量</li>
+<li>s：余弦相似度（因归一化）</li>
+<li>d：距离，范围 [0, 2]</li>
+</ul>
+<p><strong>公式 2：层级排序损失（per positive sample）</strong></p>
+<pre><code>ℓᵢ(q,p) = log[ 1 + Σ_{x∈Nᵢ(q)} exp( (s(q,x) − s(q,p)) / τ ) ]
+</code></pre>
+<ul>
+<li>i ∈ {1,2,3,4}：关系层级</li>
+<li>Pᵢ(q)：与 q 共享恰好 i 层分类路径的候选（正样本）</li>
+<li>Nᵢ(q)：与 q 共享少于 i 层分类路径的候选（负样本，即 R0–R(i-1)）</li>
+<li>τ = 0.05：温度参数</li>
+</ul>
+<p><strong>公式 3：排序损失（层级平均）</strong></p>
+<pre><code>L_rank = (1/|I|) Σ_{i∈I} (1/|Qᵢ|) Σ_{q∈Qᵢ} (1/|Pᵢ(q)|) Σ_{p∈Pᵢ(q)} ℓᵢ(q,p)
+</code></pre>
+<ul>
+<li>I ⊆ {1,2,3,4}：有非空正负样本的层级集合</li>
+<li>Qᵢ：有非空正负样本的 query 集合</li>
+</ul>
+<p><strong>公式 4：距离损失</strong></p>
+<pre><code>L_dist = (1/|J|) Σ_{i∈J} (1/|Bᵢ|) Σ_{(q,p)∈Bᵢ} λ (d(q,p) − cᵢ)²
+</code></pre>
+<ul>
+<li>J ⊆ {0,1,2,3,4}：有采样样本的关系组集合</li>
+<li>Bᵢ：关系组 i 的采样对集合</li>
+<li>λ = 20：距离损失权重</li>
+<li>cᵢ：关系组 i 的目标距离，单调递减：c₄=0，cᵢ = cᵢ₊₁ + Δᵢ（Δᵢ &gt; 0）</li>
+</ul>
+<p><strong>公式 5：总损失</strong></p>
+<pre><code>L = L_rank + L_dist
+</code></pre>
+<p><strong>直觉</strong>：排序损失保证「同层级内正样本得分高于弱关系负样本」；距离损失保证「不同层级的平均距离单调递减」，两者共同将分类层次编码为嵌入空间的几何结构。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：
+- CATHS40 (v4.4)，仅 canonical classes 1–4
+- SCOPe40 (v2.08)，全部域
+- 划分：约 70% 训练 / 10% 验证 / 20% 测试，按 Class 分层，随机种子 0</p>
+<p><strong>基线</strong>：
+- 官方配置（9 个）：knnProtT5、PROST、DCTglobal、ProtTucker、TM-Vec CATH base、PLMSearch、DHR v1、Gaia、ProTrek 650M
+- 重训练基线（4 个）：ProtTucker、PLMSearch、TM-Vec、RProt-Vec（相同数据划分）</p>
+<p><strong>指标</strong>：AUROC、AP、query 平均 AP（qAP），每个指标在 4 个层级分别计算</p>
+<p><strong>评测协议</strong>：每个 query 的候选集为测试集中共享其父类别但属于不同子类别的域对；所有方法使用相同的 eligible pairs 和 query 候选</p>
+<p><strong>骨干/仪器</strong>：GeForce RTX 4090 D GPU；Python 3.12、PyTorch 2.8.0</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主实验（24 个比较）</td>
+<td>HRD 在所有层级和指标上优于所有基线</td>
+<td>9 个官方配置 + 4 个重训练基线，相同数据划分</td>
+<td>HRD 在全部 24 个比较中最高；CATH 平均提升 14.42 pp，SCOPe 平均提升 5.80 pp</td>
+<td>层次化排序+距离监督有效</td>
+<td>未证明在更大规模或更 diverse 数据上同样有效</td>
+<td>Table 2、3；Figure 2</td>
+</tr>
+<tr>
+<td>层级消融</td>
+<td>各组件贡献</td>
+<td>5 个单组件消融 + 1 个组合消融</td>
+<td>见 Table 4（learned pooling +0.79 AP CATH；relation-covering +0.59 qAP CATH；hierarchical avg +1.31 qAP CATH）</td>
+<td>每个组件均有独立贡献</td>
+<td>未做交叉组合的完整消融矩阵</td>
+<td>Table 4；Tables S5、S6</td>
+</tr>
+<tr>
+<td>距离目标敏感性</td>
+<td>固定目标距离的鲁棒性</td>
+<td>不同目标距离配置</td>
+<td>见 Section S6</td>
+<td>目标距离在一定范围内鲁棒</td>
+<td>未提供详细数值</td>
+<td>Section S6</td>
+</tr>
+<tr>
+<td>超家族泛化</td>
+<td>对未见超家族的泛化能力</td>
+<td>766 CATH / 231 SCOPe 测试域属于训练中未见的超家族</td>
+<td>结果见 Section S7</td>
+<td>有一定泛化能力</td>
+<td>未与专门做 zero-shot 泛化的方法对比</td>
+<td>Section S7</td>
+</tr>
+<tr>
+<td>表示几何分析</td>
+<td>嵌入距离与层次关系一致</td>
+<td>比较 ProtT5 mean 与 HRD 的 R0–R4 平均距离</td>
+<td>HRD 的 R0–R4 距离单调递减；ProtT5 mean 的 R1/R2 几乎重合</td>
+<td>距离监督有效组织了几何结构</td>
+<td>未做更复杂的几何分析（如内在维度）</td>
+<td>Figure 4</td>
+</tr>
+<tr>
+<td>结构相关性</td>
+<td>嵌入相似度与结构相似度相关</td>
+<td>与 TM-align 比较</td>
+<td>Spearman 0.730（CATH）/ 0.818（SCOPe）</td>
+<td>嵌入具有结构语义</td>
+<td>相关性不等于因果性</td>
+<td>Figure 5</td>
+</tr>
+<tr>
+<td>检索示例</td>
+<td>实际检索质量</td>
+<td>单个 query 的 top 检索结果</td>
+<td>CATH Architecture query 7jsnA02 AP 47.12%→93.61%；SCOPe Superfamily query d1w8oa1 AP 16.77%→57.84%</td>
+<td>检索质量显著提升</td>
+<td>示例数量有限</td>
+<td>Figure 9</td>
+</tr>
+<tr>
+<td>序列长度鲁棒性</td>
+<td>不同长度 query 的性能</td>
+<td>按长度分层统计 qAP</td>
+<td>HRD 在全部 32 个长度–层级–数据集组合中领先</td>
+<td>长度不影响优势</td>
+<td>未测试极短/极长序列</td>
+<td>Figure S1</td>
+</tr>
+<tr>
+<td>计算效率</td>
+<td>推理开销</td>
+<td>与 ProtTucker、knnProtT5 对比</td>
+<td>池化/投影 2.293 ms/千序列（CATH），打分 0.186 ms/千 query</td>
+<td>计算开销低</td>
+<td>未与全部基线对比</td>
+<td>Figure 10</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限蛋白质结构域序列的相似性学习，不涉及结构预测、折叠识别或功能注释。</li>
+<li><strong>数据范围</strong>：CATH（4 类）和 SCOPe（全类）的域序列；CATH 排除了非 canonical 类。</li>
+<li><strong>oracle/真值输入</strong>：使用 CATH/SCOPe 分类标签作为监督信号，分类标签本身是人工/半自动构建的，存在标注误差可能。</li>
+<li><strong>端到端状态</strong>：特征提取（ProtT5）是冻结的，仅池化和投影层可学习；不是端到端训练。</li>
+<li><strong>算力成本</strong>：训练至多 10（CATH）/20（SCOPe）epochs，单 GPU（RTX 4090 D）；推理时需预计算 ProtT5 特征。</li>
+<li><strong>历史数据依赖</strong>：依赖 ProtT5 预训练语料；分类标签来自 CATH/SCOPe 特定版本（v4.4/v2.08）。</li>
+<li><strong>模型依赖</strong>：结果可能依赖 ProtT5 表示质量；替换其他 PLM 未测试。</li>
+<li><strong>最难情形</strong>：Family 层级（最细粒度）提升最小；SCOPe Family AP 仅从 49.98% 提升到 52.38%。</li>
+<li><strong>边界化复述</strong>：HRD 在 CATH/SCOPe 四个分类层级上，使用统一 512 维嵌入，在所有 24 个数据集–层级–指标比较中超过现有基线；平均提升 CATH 14.42、SCOPe 5.80 个百分点；嵌入距离与 TM-align 结构相似度相关（Spearman 0.73–0.82）；但提升幅度随层级变细而减小，且未在更广泛的数据集或任务上验证。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定距离目标可能不最优</td>
+<td>目标距离为数据集特定超参数，需粗搜索</td>
+<td>自适应几何约束，可能由连续结构相似度（如 TM-score）驱动</td>
+<td>Discussion 第 4 段；Section S6</td>
+</tr>
+<tr>
+<td>域边界依赖</td>
+<td>方法假设输入是已划分的域序列</td>
+<td>使用自动域划分工具（DPAM-AI、Merizo、SWORD2、FUpred）扩展</td>
+<td>Discussion 第 5 段</td>
+</tr>
+<tr>
+<td>最细层级区分仍有限</td>
+<td>Family 层级提升最小</td>
+<td>更细粒度的几何约束或额外监督</td>
+<td>Results 3.1；Discussion 第 3 段</td>
+</tr>
+<tr>
+<td>未与结构方法直接对比</td>
+<td>未与 Foldseek、DALI 等结构比对方法比较</td>
+<td>将 HRD 嵌入作为结构比对前的候选筛选</td>
+<td>Discussion 第 6 段</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基线比较的公平性</td>
+<td>重训练基线仅 4 个，官方配置可能未针对该任务调优</td>
+<td>若基线未充分调优，14.42 pp 的提升可能被高估</td>
+<td>对所有基线做超参数搜索；报告每个基线的调优预算</td>
+<td>Methods 2.6</td>
+</tr>
+<tr>
+<td>距离目标为手动设定</td>
+<td>cᵢ 值通过验证集搜索，可能过拟合特定数据集</td>
+<td>泛化性存疑；不同分类体系的最优目标可能不同</td>
+<td>在更多数据集上测试；报告目标距离的敏感度曲线</td>
+<td>Methods 2.4；Section S6</td>
+</tr>
+<tr>
+<td>仅使用 ProtT5</td>
+<td>未测试其他 PLM（ESM-2 等）</td>
+<td>结论可能依赖 ProtT5 的特定表示特性</td>
+<td>替换为 ESM-2、Ankh 等重复实验</td>
+<td>Methods 2.2</td>
+</tr>
+<tr>
+<td>消融实验粒度</td>
+<td>仅报告 5 个单组件消融，未做完整因子设计</td>
+<td>组件间交互效应未知</td>
+<td>做 2^k 因子设计或至少关键组合消融</td>
+<td>Table 4</td>
+</tr>
+<tr>
+<td>检索评估的单一性</td>
+<td>仅用 AUROC/AP/qAP，未用 ndcg@k、Recall@k 等检索指标</td>
+<td>实际检索场景可能更关注 top-k 质量</td>
+<td>补充 top-k 指标和人工评估</td>
+<td>Methods 2.5</td>
+</tr>
+<tr>
+<td>与结构方法的关系未量化</td>
+<td>声称可作候选筛选，但未实验验证</td>
+<td>实际工作流中的增益未知</td>
+<td>在 Foldseek/DALI 前加 HRD 筛选，测量加速比和召回率</td>
+<td>Discussion 第 6 段</td>
+</tr>
+<tr>
+<td>类别不平衡问题</td>
+<td>未报告各层级的正负样本比例</td>
+<td>若某些层级正样本极少，AUROC 可能不可靠</td>
+<td>报告各层级样本分布；用 PR 曲线补充</td>
+<td>Methods 2.5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>层次化分类信息可同时用于采样和几何监督</strong>：本文最核心的可迁移思想——分类层次不仅是标签，还可以转化为（a）训练样本选择策略（relation-covering sampling）和（b）嵌入空间的几何约束（单调递减目标距离）。对于蛋白质结构预测/设计中涉及层次化标签的任务（如 fold 分类、结合位点层级注释），可直接借鉴此双通道利用方式。</p>
+</li>
+<li>
+<p><strong>排序损失 + 距离损失的互补性</strong>：排序损失提供 query 相关的相对顺序，距离损失提供跨 query 共享的绝对参考。这种组合在需要统一嵌入空间服务多粒度任务时（如先粗筛后细筛的检索流程）具有普适价值。</p>
+</li>
+<li>
+<p><strong>冻结 PLM + 轻量可学习池化的高效范式</strong>：仅训练 cross-attention 池化和投影层（约 2048→4096→512），即可在冻结 ProtT5 之上实现任务特定适应。对于计算资源有限的蛋白质计算研究，这是一种低成本适配预训练模型的有效模式。</p>
+</li>
+<li>
+<p><strong>层级化评估协议</strong>：在每一层级分别计算 AUROC/AP/qAP，且正负样本定义随层级变化（共享父类别、不同子类别），这种评估方式能精细刻画模型在不同粒度上的区分能力，值得在结构域/结合位点等层次化预测任务中复用。</p>
+</li>
+<li>
+<p><strong>嵌入几何与生物学语义的对齐验证</strong>：通过检查 R0–R4 距离的单调性、与 TM-score 的相关性来验证嵌入的生物学有效性，这种「几何验证」思路可迁移到任何声称编码了生物学关系的嵌入方法评估中。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>ProtT5（Elnaggar et al., 2022, IEEE TPAMI）</strong>：本文使用冻结 ProtT5 作为特征提取器，属于蛋白质语言模型作为通用表示来源的延续工作。与 ProtT5 直接做相似性检索（knnProtT5）相比，HRD 通过任务特定监督显著提升了层级区分能力。</li>
+<li><strong>ProtTucker（Heinzinger et al., 2023）</strong>：最接近的前作，同样使用 CATH 分类构造对比三元组。HRD 的增量在于显式距离监督和关系覆盖采样。</li>
+<li><strong>TM-Vec（Hamamsy et al., 2023）</strong>：使用结构比对（TM-score）作为监督信号学习序列嵌入。HRD 与 TM-Vec 互补——HRD 使用分类层次而非连续结构相似度，且不依赖结构输入。</li>
+<li><strong>CATH（Sillitoe et al., 2021）与 SCOPe（Fox et al., 2014）</strong>：本文使用的分类体系，是蛋白质结构域层次化关系的主要来源。</li>
+<li><strong>对比学习在蛋白质表示中的应用（如 ESM-1b 的对比训练、CPCProt 等）</strong>：本文的 ranking loss 属于对比学习家族，但引入了层级化负样本定义。</li>
+<li><strong>[Analysis] 与 AlphaFold 的潜在连接</strong>：AlphaFold 的 MSA 表示和结构模块编码了层次化结构信息，HRD 的层次化监督思路或可迁移到 AlphaFold 嵌入空间的微调中，用于结构比对/检索任务。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：HRD-结构感知扩展（Structure-Aware HRD）
+   - <strong>来源局限/观察</strong>：HRD 仅使用序列输入，虽与 TM-score 相关（Spearman 0.73–0.82），但未显式利用结构信息。
+   - <strong>核心假设</strong>：将 AlphaFold 预测结构或实验结构的编码（如结构模块嵌入）与 HRD 的层次化监督结合，可进一步提升层级区分能力，尤其在 Family 层级。
+   - <strong>初步方法</strong>：在 HRD 框架中引入结构编码器（如 GVP-GNN 或 ESM-IF 的结构分支），将序列嵌入与结构嵌入拼接或融合，保持层次化排序+距离监督不变。
+   - <strong>验证方式</strong>：在 CATH/SCOPe 上对比 HRD 与结构感知变体；重点检查 Family 层级 AP 是否提升。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：层次化距离目标的自适应学习（Adaptive Hierarchical Distance Targets）
+   - <strong>来源局限/观察</strong>：作者承认固定目标距离可能不最优，且需数据集特定搜索。
+   - <strong>核心假设</strong>：用可学习的单调函数（如 softplus 参数化）替代固定目标距离，在训练中自适应调整，可消除超参数搜索并提升泛化。
+   - <strong>初步方法</strong>：将 cᵢ 参数化为可学习变量，加入单调性约束（如排序损失或重参数化），与主损失联合优化。
+   - <strong>验证方式</strong>：在 CATH/SCOPe 上对比固定目标与自适应目标；测试对目标初始化的敏感性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：HRD 嵌入用于结构域检索的候选筛选（HRD as Pre-Filter for Structural Search）
+   - <strong>来源局限/观察</strong>：作者提出 HRD 可用于候选筛选，但未实验验证。
+   - <strong>核心假设</strong>：HRD 嵌入作为预过滤器，可在保持高召回率的同时大幅减少需要结构比对（Foldseek/DALI/TM-align）的候选对数量。
+   - <strong>初步方法</strong>：在 CATH/SCOPe 测试集上，用 HRD 嵌入做 top-k 检索，然后对 top-k 做结构比对，测量与全量结构比对的召回率差异和计算加速比。
+   - <strong>验证方式</strong>：报告 recall@k、加速比、与 Foldseek 单独使用的对比。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：跨分类体系的层次化迁移（Cross-Taxonomy Hierarchical Transfer）
+   - <strong>来源局限/观察</strong>：HRD 在 CATH 和 SCOPe 上分别训练和评估，未测试跨体系迁移。
+   - <strong>核心假设</strong>：CATH 和 SCOPe 的层次结构虽有差异，但共享底层的结构-进化关系；在一个体系上训练的 HRD 嵌入可迁移到另一个体系。
+   - <strong>初步方法</strong>：在 CATH 上训练 HRD，在 SCOPe 上零样本评估（或仅微调距离目标）；反之亦然。
+   - <strong>验证方式</strong>：报告跨体系评估的 AUROC/AP/qAP，与体系内训练对比。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：HRD 嵌入用于设计任务的条件生成（HRD-Conditioned Domain Generation）
+   - <strong>来源局限/观察</strong>：HRD 嵌入编码了层次化结构关系，可能包含可用于条件生成的结构语义。
+   - <strong>核心假设</strong>：HRD 嵌入可作为扩散模型或自回归模型的条件输入，生成具有指定层级关系（如特定 Architecture 但新 Topology）的结构域序列。
+   - <strong>初步方法</strong>：将 HRD 嵌入作为条件注入到蛋白质扩散模型（如 FrameFlow、RFdiffusion 的序列设计变体）中，训练条件生成模型。
+   - <strong>验证方式</strong>：生成序列的 CATH 分类一致性、结构多样性、可折叠性（AlphaFold 预测结构验证）。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (title, abstract, main text, figure legends, references cited in text)</li>
+<li><strong>Assessment boundary</strong> Scientific soundness, methodological validity, claims vs. evidence, reproducibility, and suitability for the stated journal scope</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose HRD, a method for learning fixed-dimensional protein domain embeddings that preserve hierarchical relationships from CATH and SCOPe classifications. HRD uses relation-covering sampling, ranking supervision, and distance supervision with learned query pooling. The authors claim consistent improvements over nine official-weight configurations and four retrained baselines across all 24 dataset–level–metric comparisons, with average gains of 14.42 and 5.80 percentage points on CATH and SCOPe, respectively.</li>
+<li><strong>Visible evidence base</strong> Main text tables (Tables 1–4), figures (Figures 1–10), and referenced supplementary sections (S2, S6, S7, Tables S1, S5, S6, Figure S1, S2)</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary Materials (Sections S2, S6, S7, Tables S1, S5, S6, Figures S1, S2) were not provided. Code, trained model weights, and hyperparameter configurations were not provided. Full training details and validation curves referenced in Section S2 and Figure S2 were not available for inspection.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript presents a well-motivated approach to hierarchical protein domain similarity learning. The core idea of using graded relationship groups for both sampling and geometric supervision is sensible and potentially useful. However, the evidence base provided is insufficient to fully evaluate the claims. The reported performance gains are large, but the absence of supplementary materials, code, and detailed experimental protocols limits verification. The comparison methodology, particularly regarding the retrained baselines and the choice of evaluation metrics, requires closer scrutiny. The manuscript is technically competent but the strength of the claims currently exceeds what can be verified from the provided materials.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians working on protein structure and function prediction, protein embedding methods, and similarity search. Researchers developing hierarchical classification or metric learning approaches may also find the methodological contributions relevant. The potential for efficient large-scale domain comparison could interest those working on structural genomics and protein function annotation.</li>
+<li><strong>Major strengths</strong> The problem is well-defined and biologically meaningful. The methodological design is coherent, with clear motivation for each component. The evaluation across two major classification systems (CATH and SCOPe) and multiple hierarchy levels is thorough in scope. The reported gains are substantial and consistent across many comparisons. The analysis of representation geometry (Figure 4) and correlation with structural similarity (Figure 5) provides useful insight into what the model learns.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> The authors claim HRD achieves the highest mean score in all 24 dataset–level–metric comparisons (Section 3.1).</li>
+<li><strong>Evidence pointer</strong> Section 2.6, Section 3.1, Tables 2 and 3</li>
+<li><strong>Concern</strong> The full experimental details required to reproduce the results are not available in the provided materials. The supplementary sections (S2, S6, S7) containing training configurations, validation curves, hyperparameter sensitivity, and superfamily-held-out evaluation are referenced but not provided. Code and trained model weights are not mentioned as being available. Without these, the reported results cannot be independently verified or reproduced.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for computational methods. The claims of consistent superiority over baselines depend on exact training protocols, data splits, and evaluation procedures. The absence of these details prevents assessment of whether the results are robust or an artifact of specific implementation choices.</li>
+<li><strong>Resolution test</strong> Provide the supplementary materials, code repository, and trained model weights. Include detailed hyperparameter settings, data split definitions, and the exact evaluation protocol. Ideally, provide a reproducible pipeline that others can run to verify the reported numbers.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Validity of comparison</li>
+<li><strong>Claim pointer</strong> The authors claim HRD exceeds "nine official-weight configurations and four baselines retrained on identical partitions" (Section 1, Section 3.1).</li>
+<li><strong>Evidence pointer</strong> Section 2.6, Tables 2 and 3</li>
+<li><strong>Concern</strong> The comparison methodology raises questions. For the nine official-weight configurations, it is unclear whether these models were evaluated under identical conditions (e.g., same data splits, same preprocessing, same scoring rules) as HRD. For the four retrained baselines, the details of retraining (e.g., hyperparameter tuning, number of epochs, early stopping criteria) are not provided. If baselines were not optimally tuned or if official weights were evaluated under suboptimal conditions, the reported gains could be inflated.</li>
+<li><strong>Why it matters</strong> Fair comparison is essential for establishing that HRD offers genuine improvements over existing methods. If the baselines are disadvantaged by the evaluation protocol, the central claim of superiority is weakened.</li>
+<li><strong>Resolution test</strong> Provide detailed descriptions of how each baseline was configured and evaluated. For official weights, specify the exact preprocessing and scoring pipeline. For retrained baselines, report hyperparameter search ranges, selection criteria, and final configurations. Consider reporting results with confidence intervals or statistical significance tests across multiple data splits.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> The authors claim HRD "produces reusable compact 512-dimensional representations for all categories" and that these support "rapid comparison of large protein-domain collections" (Section 1, Section 4).</li>
+<li><strong>Evidence pointer</strong> Section 3.5, Section 3.6, Figure S1</li>
+<li><strong>Concern</strong> The generalization of HRD to unseen protein domains, particularly those from novel folds or superfamilies, is not adequately demonstrated in the provided materials. The main evaluation uses a random split, which may overestimate performance on truly novel domains. The superfamily-held-out evaluation is referenced (Section S7) but not provided. The length-stratified analysis (Figure S1) is also not available.</li>
+<li><strong>Why it matters</strong> For practical use in large-scale protein annotation, the method must perform well on domains that differ from training examples. If HRD only works well on domains similar to those seen during training, its utility is limited.</li>
+<li><strong>Resolution test</strong> Provide the superfamily-held-out evaluation results. Consider additional held-out evaluations at the fold or architecture level. Report performance on domains from recently discovered proteins or those with low sequence similarity to training data.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Metric interpretation</li>
+<li><strong>Claim pointer</strong> The authors use AUROC, AP, and qAP as evaluation metrics and report "average gains of 14.42 and 5.80 percentage points" (Section 1, Section 3.1).</li>
+<li><strong>Evidence pointer</strong> Section 2.5, Tables 2 and 3</li>
+<li><strong>Concern</strong> The choice of AUROC and AP as primary metrics for similarity ranking may not fully capture the practical utility of the method. AUROC is insensitive to the top of the ranking, which is often what matters in retrieval tasks. AP is global and may be dominated by easy positives. The qAP metric is more appropriate but its interpretation depends on the distribution of positives across queries. The reported average gains across levels and metrics may obscure variability; it would be useful to see per-level, per-metric breakdowns with variance.</li>
+<li><strong>Why it matters</strong> The practical value of the method depends on whether it improves retrieval precision at the top of the ranking, not just overall ranking quality. If gains are concentrated in easy cases, the method may not offer real-world benefits.</li>
+<li><strong>Resolution test</strong> Report precision at fixed recall levels (e.g., P@10, P@100) or normalized discounted cumulative gain (NDCG). Provide per-level, per-metric results with standard deviations. Consider analyzing performance stratified by query difficulty (e.g., number of positives, sequence length).</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Section 2.4, Equation 4</li>
+<li><strong>Evidence pointer</strong> Section 2.4</li>
+<li><strong>Issue</strong> The distance targets ci are described as "dataset-specific hyperparameters" selected via "a coarse validation-set search around the uniform preset." The rationale for the specific values (1.1, 0.8, 0.6, 0.3, 0) for CATH and (0.9, 0.7, 0.4, 0.1, 0) for SCOPe is not explained. The sensitivity analysis is referenced to Section S6, which is not provided.</li>
+<li><strong>Required correction</strong> Provide the sensitivity analysis results and explain the selection procedure more clearly. Justify why these specific target values are appropriate for each dataset.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Section 2.6</li>
+<li><strong>Evidence pointer</strong> Section 2.6</li>
+<li><strong>Issue</strong> The manuscript states that "HRD, the four retrained baselines, and the ablation variants are each trained independently using five random seeds." However, the results in Tables 2 and 3 are reported as mean ± standard deviation, but it is unclear whether the standard deviation reflects variation across seeds or across some other source of variability.</li>
+<li><strong>Required correction</strong> Clarify what the standard deviation represents. If it is across seeds, state this explicitly. Consider reporting the full range or confidence intervals.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation</li>
+<li><strong>Affected element</strong> Figure 10</li>
+<li><strong>Evidence pointer</strong> Section 3.6</li>
+<li><strong>Issue</strong> The computational efficiency comparison is limited to HRD, ProtTucker, and knnProtT5. It would be informative to include other baselines, particularly those with similar embedding-based approaches, to provide a more complete picture of computational trade-offs.</li>
+<li><strong>Required correction</strong> Consider adding efficiency measurements for additional baselines, or at least discuss why these three were chosen for the comparison.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Language</li>
+<li><strong>Affected element</strong> Section 4, Discussion</li>
+<li><strong>Evidence pointer</strong> Section 4</li>
+<li><strong>Issue</strong> The discussion of "domain delineation" as a practical route for extension is brief and somewhat speculative. The authors mention several tools (DPAM-AI, Merizo, SWORD2, FUPred) but do not provide any preliminary results or analysis of how domain boundary errors might affect performance.</li>
+<li><strong>Required correction</strong> Either provide preliminary results on the impact of domain boundary quality or temper the claims about practical applicability.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The primary technical failing is the lack of access to supplementary materials, code, and detailed experimental protocols. Without these, the reproducibility and robustness of the reported results cannot be assessed. The comparison methodology, particularly for baselines, needs more transparency. The generalizability claims require the superfamily-held-out evaluation to be provided.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The approach of using graded relationship groups for both sampling and geometric supervision is a reasonable contribution, though it builds on existing hierarchical contrastive learning ideas. Scientific importance: The problem of hierarchical protein domain similarity is relevant, and the reported gains are potentially significant, but the importance depends on the robustness of the results, which cannot be fully verified. Interdisciplinary readership: The work is primarily of interest to computational biologists and bioinformaticians; the broader biological significance is discussed but not deeply demonstrated. Technical soundness: The methodology appears sound in principle, but the lack of full experimental details prevents a complete assessment. Readability for nonspecialists: The manuscript is generally well-written and accessible, though some methodological details may be challenging for non-experts.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The core claims are plausible and the approach is interesting, but the missing supplementary materials, code, and detailed experimental protocols prevent verification of the reported results. The comparison methodology needs clarification. I would be supportive if the authors provide the missing materials and address the concerns raised.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "consistent improvements in all 24 dataset–level–metric comparisons" cannot be fully verified without the supplementary tables and detailed experimental protocols.</li>
+<li>The claim that HRD "produces reusable compact 512-dimensional representations for all categories" is supported by the main text but the generalizability to unseen domains is not demonstrated without the superfamily-held-out evaluation.</li>
+<li>The claim that HRD's gains "extend across sequence lengths" (Section 3.5) is based on Figure S1, which was not provided.</li>
+<li>The sensitivity analysis of distance targets (Section S6) is referenced but not provided, so the robustness of the chosen hyperparameters cannot be assessed.</li>
+<li>The computational efficiency comparison (Section 3.6) is limited and may not be representative of all deployment scenarios.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

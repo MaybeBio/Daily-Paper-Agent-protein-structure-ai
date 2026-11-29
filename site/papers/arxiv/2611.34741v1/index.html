@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ELMO: Emergent Representations In Imitation Learning Via Dynamic Hierarchical Action Chunking · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-low">0</span>
+    <div>
+      <h1>ELMO: Emergent Representations In Imitation Learning Via Dynamic Hierarchical Action Chunking</h1>
+      <div class="meta">Jasper Gerigk; Yang Xu; Nicholas Rhinehart; Igor Gilitschenski</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-25
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.34741v1">原文</a>
+      </div>
+      <p class="one-liner">该文研究机器人模仿学习中的潜在动作表征，不涉及蛋白质结构计算，与课题无关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Robot trajectories naturally decompose into variable-length phases with distinct semantic intents, such as reaching, grasping, and lifting. However, training policies to minimize MSE treats all actions as equal, obscuring their semantic structure. While latent action models attempt to create a structured prediction target by compressing action chunks into latent representations, existing approaches rely on two-stage training and context-blind decoders. Consequently, their representations are context-agnostic motion codes (e.g., &#34;move down&#34;) which fail to capture behavioural intent (e.g., &#34;pick up the block&#34;). To overcome these bottlenecks, we introduce the Emergent Latent-action MOdel (ELMO), an end-to-end framework that encodes robot trajectories as grounded semantic codes -- representations that ground task-level behavioural intent in the current environment. ELMO jointly trains a VLA planner and an observation-conditioned decoder over dynamically chunked trajectories, learning a semantically grounded action space without separate pretraining. Across standard benchmarks, ELMO outperforms comparable prior methods by 9.6 percentage points on LIBERO-Plus and by 0.75 in average task length on CALVIN. Furthermore, on Blocks -- our shortcut-free simulation and real-world generalization benchmark -- ELMO reaches a 38.6% success rate while all baselines remain below 5%, demonstrating its ability to capture the semantic structure of demonstrations. Website: https://uoft-isl.github.io/elmo.github.io/</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">机器人轨迹自然地分解为具有不同语义意图的可变长度阶段，例如伸手、抓取和举起。然而，训练策略以最小化均方误差会将所有动作视为等同，从而掩盖其语义结构。虽然潜在动作模型试图通过将动作块压缩为潜在表示来创建结构化预测目标，但现有方法依赖于两阶段训练和上下文无关的解码器。因此，它们的表示是上下文无关的运动代码（例如，“向下移动”），未能捕捉行为意图（例如，“拿起积木”）。为克服这些瓶颈，我们引入了涌现潜在动作模型（ELMO），这是一个端到端框架，将机器人轨迹编码为基于语义的代码——这些表示将任务级行为意图扎根于当前环境中。ELMO联合训练一个VLA规划器和一个基于观测条件的解码器，处理动态分块的轨迹，无需单独预训练即可学习语义扎根的动作空间。在标准基准测试中，ELMO在LIBERO-Plus上比同类先前方法高出9.6个百分点，在CALVIN上平均任务长度缩短0.75。此外，在Blocks——我们的无捷径模拟和现实世界泛化基准——上，ELMO达到38.6%的成功率，而所有基线均低于5%，展示了其捕捉演示语义结构的能力。网站：https://uoft-isl.github.io/elmo.github.io/</div>
+  </section>
+  
+  
+  
+</article>
+</main>
+</body>
+</html>

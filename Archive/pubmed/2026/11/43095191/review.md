@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose a convex hull-based geometric method to detect conserved local structural topologies in enzymes of the flavonoid/anthocyanin biosynthesis pathway. Using AlphaFold2-predicted structures of ten enzymes, validated by Ramachandran analysis and 100 ns molecular docking, they report that seven enzymes share fully conserved topological similarity in two peptide segments, one within PROSITE pattern PS51471 and one upstream, the latter not detected by sequence-based methods. They conclude the method identifies novel structurally conserved regions and is suitable for analyzing exonized protein isoforms.
+- **Visible evidence base** Abstract text only; no methodological details, numerical results, figures, or tables
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, statistical analyses, validation data, and any supplementary information
+
+## Reviewer
+- **Overall assessment** The abstract presents an interesting concept with potential utility for structural bioinformatics, but the evidence provided is insufficient to evaluate the validity, robustness, or novelty of the proposed method. Key methodological details, quantitative results, and comparative analyses are absent. The claims regarding functional significance and methodological superiority over sequence-based approaches are not supported by the visible evidence.
+- **Who would be interested in the results, and why** Structural biologists, bioinformaticians, and researchers in protein function prediction would be interested if the method is validated. Those studying flavonoid biosynthesis enzymes or enzyme evolution might also find the specific application relevant. However, interest depends on demonstration of generalizability and superiority over existing tools.
+- **Major strengths** The concept of using convex hull geometry to detect structurally conserved regions independent of sequence conservation is conceptually appealing. The application to a biologically relevant pathway with potential functional implications is a reasonable choice. The proposed method could address a genuine gap in detecting non-sequence-conserved structural motifs.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The convex hull method identifies conserved local structural topologies and detects potentially novel functional domains
+  - **Evidence pointer** Abstract, Results and Conclusions sections; location not provided
+  - **Concern** The abstract provides no quantitative description of the method's performance, such as sensitivity, specificity, false positive rates, or comparison against established structural alignment tools. The claim that the method "identifies" conserved topologies and "detects" novel functional domains is asserted without supporting metrics or validation against known ground truth.
+  - **Why it matters** Without quantitative validation and benchmarking, the method's reliability and utility cannot be assessed. The core contribution of the paper depends on demonstrating that the convex hull approach performs at least comparably to existing methods and that the identified regions are biologically meaningful.
+  - **Resolution test** Provide benchmarking results against established methods (e.g., DALI, TM-align, or structural motif databases) on a test set with known annotations, including measures of precision and recall. Demonstrate statistical significance of the identified conserved regions against a null model.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** Seven of ten enzymes showed fully conserved topological similarity in two peptide segments, one hypothesized to be responsible for flavonoid backbone recognition
+  - **Evidence pointer** Abstract, Results section; location not provided
+  - **Concern** The abstract states that seven of ten enzymes show "fully conserved topological similarity" but provides no details on which enzymes, what constitutes "fully conserved," the statistical significance of the similarity scores, or how the threshold for conservation was determined. The functional hypothesis linking the segments to flavonoid backbone recognition is presented without experimental or docking-based evidence specific to those segments.
+  - **Why it matters** The central biological claim depends on the reliability of the similarity assessment and the functional interpretation. Without clarity on criteria and significance, the result could be an artifact of the method or threshold choice. The functional hypothesis requires direct evidence, not just positional correlation.
+  - **Resolution test** Specify the similarity metrics and thresholds used, report per-enzyme results, and provide statistical tests showing the observed conservation is unlikely by chance. Include docking or mutagenesis evidence directly implicating the identified segments in substrate recognition.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The convex hull algorithm was used with a sliding window approach on 30-residue segments, and two metrics (ST and AST) were calculated
+  - **Evidence pointer** Abstract, Results section; location not provided
+  - **Concern** The abstract lacks essential methodological details required for reproducibility, including the exact definition of the convex hull construction, the criteria for defining "shared" triangles, the handling of gaps or insertions, the alignment procedure (if any) before comparison, and the computational complexity. The validation via Ramachandran analysis and 100 ns molecular docking is mentioned but not described in terms of what was validated or what results were obtained.
+  - **Why it matters** A method paper must provide sufficient detail for others to implement and test the approach. The absence of these details prevents independent verification and limits the scientific contribution.
+  - **Resolution test** Provide a complete methods section with algorithmic pseudocode, parameter choices, and validation protocols. Include code availability statement and ideally a public repository.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Originality and context
+  - **Claim pointer** The upstream segment was not identified by PROSITE pattern matching, suggesting it represents a structurally conserved region without sequence conservation
+  - **Evidence pointer** Abstract, Results section; location not provided
+  - **Concern** The abstract implies novelty of the structural approach over sequence methods, but no comparison is made with existing structure-based tools that already detect conserved structural motifs without sequence conservation, such as those based on geometric hashing, graph matching, or evolutionary trace analysis. The claim of novelty is therefore not contextualized.
+  - **Why it matters** For a methods paper, situating the contribution within the existing literature is essential. If comparable tools already exist, the novelty claim is weakened; if not, the authors should explicitly state the gap.
+  - **Resolution test** Add a comparative discussion or benchmark against at least one or two existing structure-based motif detection methods, and clarify the specific advantages of the convex hull approach.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, Results section; location not provided
+  - **Issue** The terms "Shared Triangles" and "Adjacent Shared Triangles" are introduced without formal definitions or intuitive explanation of what they measure geometrically.
+  - **Required correction** Provide clear definitions, possibly with a schematic figure, and explain the biological or structural meaning of these metrics.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Enzyme list
+  - **Evidence pointer** Abstract, Results section; location not provided
+  - **Issue** The ten enzymes are not named, and the three that did not show conservation are not identified or discussed.
+  - **Required correction** List all enzymes studied and discuss possible reasons for the lack of conservation in the three exceptions, as this could inform method limitations.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Validation scope
+  - **Affected element** Docking validation
+  - **Evidence pointer** Abstract, Results section; location not provided
+  - **Issue** The 100 ns molecular docking is mentioned but its purpose and findings are unclear. Docking typically does not involve 100 ns simulations; this may refer to molecular dynamics, which is a different validation.
+  - **Required correction** Clarify whether docking or molecular dynamics was performed, what was validated, and report key results (e.g., binding energies, stability metrics).
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** Claim of suitability for exonized isoforms
+  - **Evidence pointer** Abstract, Conclusions section; location not provided
+  - **Issue** The conclusion states the method is "particularly suitable for analyzing exonized protein isoforms," but no evidence or argument in the abstract supports this specific claim.
+  - **Required correction** Either provide supporting evidence or temper the claim to reflect that this is a potential application rather than a demonstrated one.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (no quantitative validation), R1-M2 (no statistical significance or functional evidence), R1-M3 (insufficient methodological detail for reproducibility)
+- **Assessment against Nature-style criteria** 
+  - Originality: The convex hull approach to structural motif detection is somewhat novel, but the abstract does not demonstrate how it differs from or improves upon existing structure-based methods. Originality is plausible but not established.
+  - Scientific importance: The potential to detect non-sequence-conserved functional regions is important, but the abstract does not show broad applicability or significant biological insight beyond a single pathway.
+  - Interdisciplinary readership: The topic bridges structural biology, bioinformatics, and enzymology, which could attract a broad audience, but the abstract is too technical and lacks context for nonspecialists.
+  - Technical soundness: Not assessable from the abstract. The method's validity, robustness, and statistical basis are not described.
+  - Readability for nonspecialists: The abstract assumes familiarity with convex hulls, PROSITE, and structural biology terminology. It is not accessible to a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The concept is interesting, but the abstract alone does not provide sufficient methodological detail, quantitative results, or validation to support the claims. A full manuscript with complete methods, benchmarking, and statistical analysis would be required to assess the contribution.
+
+## Risk / unsupported claims
+- The claim that the convex hull method "identifies conserved local structural topologies" is unsupported without quantitative performance metrics.
+- The claim that the upstream segment "represents a structurally conserved region without sequence conservation" is unsupported without statistical evidence that the conservation is significant and not an artifact.
+- The hypothesis that the two segments are "responsible for flavonoid backbone recognition" is unsupported by direct experimental or docking evidence.
+- The claim that the method is "particularly suitable for analyzing exonized protein isoforms" is unsupported by any evidence in the abstract.
+- The statement that structures were "validated" using Ramachandran analysis and 100 ns molecular docking is unverifiable without results or details.

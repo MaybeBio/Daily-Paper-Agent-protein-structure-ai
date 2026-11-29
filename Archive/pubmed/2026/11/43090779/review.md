@@ -1,0 +1,115 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, main text, tables, figure legends)
+- **Assessment boundary** Scientific content, conceptual framing, evidence quality, and internal consistency of the review as provided. No external literature verification was performed.
+- **Shared manuscript claim summary** The manuscript argues that metalloenzymes serve as effective "biosynthetic hooks" for RiPP natural product discovery, integrating genome mining, catalytic innovation, and biological function into a unified framework. It surveys major metalloenzyme families, genome-mining strategies, validation approaches, and functional/translational implications.
+- **Visible evidence base** The manuscript cites primary literature throughout, but specific bibliographic entries were not provided in the submitted text. Tables 1-12 are referenced but their contents were not included in the supplied material.
+- **Missing materials affecting confidence** Reference list, all table contents, all figure contents, and any supplementary information. The methodology section contains placeholder text ("[insert the screening procedures actually performed]" and "[N]"/"[M]") that prevents assessment of the review's systematicity.
+
+## Reviewer
+- **Overall assessment** This is a well-written, conceptually ambitious narrative review that addresses a timely and important topic. The central thesis, that metalloenzymes can serve as discovery hooks for RiPP natural products, is compelling and reasonably well supported by the examples discussed. The manuscript is strongest in its conceptual organization, particularly the progression from catalytic anchor to genomic context to functional validation. However, the review suffers from several significant weaknesses: the methodology section is incomplete, the treatment of some topics is uneven, and the absence of tables and figures makes it impossible to evaluate the completeness of the comparative analyses. The discussion of biological function is thoughtful but somewhat speculative in places, and the translational section, while interesting, feels somewhat disconnected from the core metalloenzyme theme. Overall, this is a useful contribution that could become a strong review with revisions.
+- **Who would be interested in the results, and why** Natural product chemists and microbiologists interested in RiPP discovery and genome mining would find this review valuable. Bioinorganic chemists studying metalloenzyme catalysis would appreciate the comparative treatment of metal-dependent RiPP-modifying enzymes. Researchers in microbiome science and host-pathogen interactions would be interested in the functional connections drawn between RiPP biosynthesis and metal homeostasis or virulence. The review could also serve as a useful teaching resource for graduate courses in natural product biosynthesis and genome mining.
+- **Major strengths** The conceptual framework of "biosynthetic hooks" is a useful organizing principle that distinguishes this review from prior RiPP-focused reviews. The manuscript effectively bridges multiple subfields (genome mining, bioinorganic chemistry, enzymology, microbial ecology) that are often treated separately. The discussion of MNIO enzymes is current and well-informed, and the emphasis on distinguishing experimentally demonstrated transformations from predicted ones is scientifically responsible. The treatment of precursor recovery as a critical filter in genome mining is practical and insightful. The writing is clear and accessible to nonspecialists.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodology completeness
+  - **Claim pointer** The manuscript claims to be a "structured narrative literature review" with defined search and screening procedures.
+  - **Evidence pointer** Section 2 (Review Methodology)
+  - **Concern** The methodology section contains placeholder text: "[insert the screening procedures actually performed]" and "[N] primary research studies were included" with "[M] publications" for context. This is not a complete methodology. The search strategy is described, but the screening process, inclusion/exclusion decisions, and the actual number of studies are not provided. For a review that makes claims about the state of the field and the relative maturity of different metalloenzyme families, the absence of a transparent methodology undermines reproducibility and the reader's ability to assess potential selection bias.
+  - **Why it matters** Without a complete methodology, the review's claims about the distribution and maturity of metalloenzyme-associated RiPP pathways cannot be independently evaluated. The reader cannot determine whether the examples discussed are representative or cherry-picked. This is particularly important given the review's stated goal of providing a "unified framework" for the field.
+  - **Resolution test** Provide the actual screening procedures, the number of records identified, screened, and included, and the number of primary research studies versus review articles used. If the review is intended as a narrative rather than systematic review, state this explicitly and justify the selection approach.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Evidence completeness
+  - **Claim pointer** The manuscript references Tables 1-12 and Figures 1-5 as supporting evidence for comparative analyses of metalloenzyme families, genome-mining strategies, functional examples, and translational approaches.
+  - **Evidence pointer** Tables 1-12, Figures 1-5 (contents not provided)
+  - **Concern** The tables and figures are referenced extensively throughout the text, but their contents were not included in the submitted material. This makes it impossible to evaluate whether the comparative analyses are accurate, complete, or appropriately selective. For example, Table 1 is described as comparing representative rSAM systems, but without the table contents, the reader cannot assess whether the selection is balanced or whether the comparisons are informative. Similarly, Figure 1 is described as illustrating the integrated discovery framework, but its content cannot be evaluated.
+  - **Why it matters** The tables and figures appear to carry substantial analytical weight in this review. If they are incomplete, inaccurate, or misleading, the review's conclusions could be compromised. The absence of this material prevents a full assessment of the manuscript's scholarly contribution.
+  - **Resolution test** Provide the complete tables and figures, or revise the text to reduce reliance on them. If the tables are intended as comprehensive summaries, ensure they are complete and accurate. If they are illustrative, state this explicitly.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Conceptual coherence
+  - **Claim pointer** The manuscript claims that metalloenzymes are "biosynthetic hooks" that can guide discovery, and that this framework unifies genome mining, catalytic innovation, and biological function.
+  - **Evidence pointer** Sections 3, 4, 5
+  - **Concern** The "biosynthetic hook" concept is introduced as the central organizing principle, but its definition remains somewhat diffuse. At times it refers to the enzyme as a genomic marker (Section 4), at other times to the catalytic capability (Section 3), and at still other times to the functional connection (Section 5). The relationship between these different senses of "hook" is not made explicit. Additionally, the review does not critically examine cases where metalloenzyme-based discovery has failed or underperformed, which would strengthen the framework by defining its limits.
+  - **Why it matters** The review's stated contribution is a unified framework. If the central concept is not precisely defined and its limitations not explored, the framework risks being a rhetorical device rather than a substantive analytical tool.
+  - **Resolution test** Provide an explicit definition of "biosynthetic hook" that distinguishes the different senses in which the term is used. Add a discussion of cases where metalloenzyme-guided discovery has not succeeded, and what that reveals about the framework's boundaries.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Functional evidence
+  - **Claim pointer** The manuscript states that "unusual chemistry should not itself be interpreted as evidence of antimicrobial activity" and that functional assignments should be distinguished by evidence quality.
+  - **Evidence pointer** Section 5
+  - **Concern** The discussion of biological function is thoughtful in its caution, but the treatment is uneven. The methanobactin example is well developed, and the NTHi/oxazolin example is intriguing. However, the review does not systematically apply the proposed evidence hierarchy to the examples it discusses. For instance, the antimicrobial functions of thuricin CD and microcins are presented as established, but the review does not clearly indicate which of these have been validated in vivo versus in vitro, or which have direct versus indirect evidence for their ecological roles. The proposed four-level confidence framework (chemical capability, physiological association, causal phenotype, ecological function) is introduced but not systematically applied to the surveyed examples.
+  - **Why it matters** The review's contribution to the functional understanding of RiPPs depends on its ability to distinguish established functions from hypotheses. Without systematic application of the proposed evidence hierarchy, the review risks perpetuating the very conflation it warns against.
+  - **Resolution test** Apply the four-level confidence framework explicitly to the major examples discussed in Section 5, and consider adding a summary table that classifies each example by evidence level.
+  - **Concern ID** R1-M5
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Translational relevance
+  - **Claim pointer** The manuscript discusses translational applications including formulation, delivery, and monitoring, and suggests that metalloenzyme-guided discovery could connect to these applications.
+  - **Evidence pointer** Section 5.4
+  - **Concern** The translational section, while interesting, feels disconnected from the core theme of metalloenzyme-guided discovery. The examples discussed (nisin formulations, metal-organic frameworks, sensing) are not specifically tied to metalloenzyme-associated RiPPs, and the connection to the review's central thesis is not made explicit. The discussion of ZIF-8 encapsulation of nisin is relevant to RiPP delivery generally, but the specific relevance to metalloenzyme-derived RiPPs is unclear. The section reads more like a general review of RiPP delivery than a discussion of how metalloenzyme-guided discovery informs translational development.
+  - **Why it matters** The review claims to provide a unified framework from discovery to function to application. If the translational section does not connect to the metalloenzyme theme, the framework is incomplete.
+  - **Resolution test** Either strengthen the connection between metalloenzyme-guided discovery and translational development, or reframe the section as a general discussion of RiPP delivery challenges that may apply to metalloenzyme-derived products.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Citation completeness
+  - **Affected element** Section 2 (Review Methodology)
+  - **Evidence pointer** Section 2
+  - **Issue** The methodology states that searches covered "studies published up to September 2026," which is a future date relative to the manuscript's stated publication date of November 2026. This is internally consistent, but the search date should be verified for accuracy.
+  - **Required correction** Verify the search cutoff date and ensure it is consistent with the actual date of the literature search.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology consistency
+  - **Affected element** Section 3.1
+  - **Evidence pointer** Section 3.1
+  - **Issue** The term "rSAM" is used throughout, but the first use in Section 3.1 does not define the abbreviation. The abstract uses "radical S-adenosylmethionine" in full, but the main text abbreviation is introduced without definition.
+  - **Required correction** Define "rSAM" at first use in the main text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Figure citation
+  - **Affected element** Section 1 (Introduction)
+  - **Evidence pointer** Section 1
+  - **Issue** Figure 1 is referenced in the introduction, but the figure legend is not provided. The text states "As illustrated in Figure 1," but the reader cannot verify the content.
+  - **Required correction** Ensure figure legends are included in the final submission and that the figure content matches the text description.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Reference formatting
+  - **Affected element** Throughout
+  - **Evidence pointer** Throughout
+  - **Issue** Citations are numbered in brackets (e.g., [1], [2]), but the reference list was not provided. This is likely a formatting issue in the submission, but it should be verified.
+  - **Required correction** Ensure the reference list is complete and correctly formatted.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Redundancy
+  - **Affected element** Section 4.3
+  - **Evidence pointer** Section 4.3
+  - **Issue** The paragraph describing the sequential integration of tools (RiPPER, RRE-Finder, NeuRiPP, BiG-SCAPE, MIBiG, GNPS, NPLinker) is somewhat redundant with the earlier discussion of these tools in Sections 4.1-4.3. The example could be shortened or moved to a figure.
+  - **Required correction** Consider condensing this paragraph or moving the workflow description to a figure.
+  - **Concern ID** R1-m6
+  - **Severity** Minor
+  - **Axis** Scope clarity
+  - **Affected element** Section 5.4
+  - **Evidence pointer** Section 5.4
+  - **Issue** The section title "Translational Interfaces: Formulation, Delivery, and Real-World Monitoring" suggests a broad scope, but the content focuses primarily on food preservation applications. The relevance to clinical or environmental applications is not discussed.
+  - **Required correction** Either broaden the discussion to include other translational contexts or narrow the section title to reflect the actual scope.
+  - **Concern ID** R1-m7
+  - **Severity** Minor
+  - **Axis** Figure quality
+  - **Affected element** Figures 1-5
+  - **Evidence pointer** Figures 1-5 (contents not provided)
+  - **Issue** The manuscript acknowledges using "Figure Labs Plus" for figure modification. The extent of modification and the original sources of the figures should be clarified to ensure proper attribution.
+  - **Required correction** Clarify the nature of the figure modifications and ensure proper attribution to original sources.
+
+## Risk / unsupported claims
+- The claim that MNIO sequence classification "currently predicts the likelihood of chemically unusual RiPP maturation better than it predicts the mature structure itself" is presented as a general conclusion but is supported by only a limited number of examples. This is a reasonable inference but should be framed as an emerging pattern rather than an established principle.
+- The statement that "the strongest signal instead emerges from the combination of the rSAM enzyme with precursor-peptide genes, SPASM/twitch domains, RiPP recognition elements, conserved local sequence motifs, or repeated pathway architecture" is plausible but is not systematically demonstrated across the surveyed literature.
+- The discussion of the NTHi/oxazolin example implies a connection between metal-binding RiPPs and virulence, but the causal relationship is not fully established in the text. The review appropriately notes the chronological reversal (phenotype before chemistry) but should be careful not to overstate the functional significance.
+- The translational section makes claims about the potential of metal-organic frameworks for RiPP delivery, but the evidence base for this specific application is limited to one example (nisin in ZIF-8). The broader applicability to metalloenzyme-derived RiPPs is speculative.
+- The four-level confidence framework for functional assignment (chemical capability, physiological association, causal phenotype, ecological function) is introduced but not validated or applied systematically. This is a useful proposal but should be presented as a proposal rather than an established framework.
+- The claim that "the most valuable biosynthetic hooks may not necessarily be those that provide the most precise structural predictions" is an interesting argument but is not supported by specific comparative evidence.

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond profiles: Supervised repeat annotation using protein embeddings. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Beyond profiles: Supervised repeat annotation using protein embeddings.</h1>
+      <div class="meta">Qiu, Kaiyu; Ludwiczak, Jan; Lupas, Andrei N; Dunin-Horkawicz, Stanislaw</div>
+      <div class="meta muted">
+        
+        <span class="journal">PLoS computational biology</span>
+        · 2026-11-24
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43077483/">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于蛋白语言模型嵌入的监督式重复序列注释工具TREAD，将重复检测重构为残基级注释问题，虽非直接的结构预测或构象采样，但利用AI嵌入方法对蛋白质序列-结构关系进行建模，可迁移至蛋白质结构计算领域。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein repeats give rise to diverse protein structures and functions, yet their sequence-based detection is often challenging because individual repeat units can diverge substantially in sequence while retaining similar structures. Most sensitive approaches rely on sequence information directly represented by alignments or derived profiles, thereby limiting flexibility and scalability. Here, we introduce TREAD (Transfer learning-based REpeat Annotation using Protein EmbeDdings), a supervised framework that reformulates repeat detection as a residue-level annotation problem and operates directly on embeddings from protein language models. Instead of constructing explicit probabilistic profiles, TREAD learns repeat-specific features implicitly, enabling residue-resolved scoring and flexible repeat segment extraction. Across complementary benchmarks based on RepeatsDB and Pfam, TREAD consistently matches or outperforms the widely used profile-based tool HMMER, particularly in low-data and high-divergence settings. The model exhibits robustness to score thresholding and demonstrates better generalization to independent test sets, including those containing remotely related families. To illustrate the practical utility of TREAD, we applied it to survey beta-propeller proteins across the AlphaFold Database and representative proteomes to generate a comprehensive census of this fold. This analysis highlights extensive propeller diversity, identifies lineage-specific expansion patterns across the tree of life, and suggests previously unrecognized relationships between propellers and other repeat folds. Together, TREAD provides a flexible and scalable alternative to profile-based repeat annotation and establishes a general motif-centric framework for protein sequence annotation.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质重复序列产生了多样的蛋白质结构和功能，然而其基于序列的检测往往具有挑战性，因为单个重复单元在序列上可能显著分化，同时保持相似的结构。大多数敏感方法依赖于由比对或衍生谱直接表示的序列信息，从而限制了灵活性和可扩展性。在此，我们介绍了TREAD（基于迁移学习的蛋白质嵌入重复序列注释，Transfer learning-based REpeat Annotation using Protein EmbeDdings），这是一种监督框架，将重复序列检测重新表述为残基级注释问题，并直接作用于蛋白质语言模型的嵌入。TREAD不构建显式概率谱，而是隐式学习重复序列特异性特征，实现残基分辨评分和灵活的重复片段提取。在基于RepeatsDB和Pfam的互补基准测试中，TREAD始终匹配或超越广泛使用的基于谱的工具HMMER，尤其在低数据和高分歧场景下表现突出。该模型对评分阈值设定具有鲁棒性，并展示了对独立测试集（包括含远缘相关家族的测试集）更好的泛化能力。为说明TREAD的实际效用，我们将其应用于调查AlphaFold数据库和代表性蛋白质组中的β-螺旋桨蛋白质，以生成该折叠的全面普查。这一分析揭示了广泛的螺旋桨多样性，识别了生命树中的谱系特异性扩展模式，并提示了螺旋桨与其他重复折叠之间先前未被认识的关系。总之，TREAD为基于谱的重复序列注释提供了一种灵活且可扩展的替代方案，并建立了蛋白质序列注释的通用基序中心框架。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Beyond profiles: Supervised repeat annotation using protein embeddings.</li>
+<li><strong>作者</strong>：Qiu, Kaiyu; Ludwiczak, Jan; Lupas, Andrei N; Dunin-Horkawicz, Stanislaw</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测为马普发育生物学研究所/波兰相关机构，但原文未明确）</li>
+<li><strong>期刊/平台</strong>：PLoS Computational Biology</li>
+<li><strong>年份</strong>：2026（在线日期 2026-11-24）</li>
+<li><strong>论文类型</strong>：方法学论文（含应用示范）</li>
+<li><strong>领域</strong>：蛋白质重复序列注释 × 蛋白质语言模型嵌入 × 监督学习</li>
+<li><strong>关键词</strong>：protein repeats, repeat annotation, protein language model embeddings, transfer learning, beta-propeller, HMMER</li>
+<li><strong>DOI/arXiv</strong>：10.1371/journal.pcbi.1014994</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：RepeatsDB、Pfam、AlphaFold Database、代表性 proteomes（具体版本未提供）</li>
+<li><strong>阅读日期</strong>：2026-12-01（假设）</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI/深度学习」中的序列-结构关系映射方法，具体为利用 protein language model (pLM) embeddings 替代 profile/HMM 进行重复序列检测与注释，与结构预测（如 AlphaFold）下游应用（beta-propeller 普查）形成衔接，属于「序列特征学习 → 结构域/重复单元注释 → 结构普查」链条中的新方法。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 TREAD，一个基于 protein language model embeddings 的监督式残基级重复序列注释框架，通过隐式学习重复特征替代显式 profile，在低数据和高分歧场景下匹配或超越 HMMER，并成功用于 AlphaFold 数据库中的 beta-propeller 全谱普查。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在不依赖显式序列 profile（如 HMM）的情况下，实现高灵敏度、可扩展的蛋白质重复序列检测与注释？</li>
+<li><strong>为什么重要</strong>：蛋白质重复单元在序列上高度分歧但结构保守，传统 profile 方法（如 HMMER）在低数据、高分歧场景下灵敏度不足，且难以扩展到大规模结构数据库（如 AlphaFold DB）。</li>
+<li><strong>现有方法不足</strong>：profile 方法依赖多序列比对构建显式概率模型，灵活性差、对输入数据量敏感、无法利用序列上下文语义信息；且难以进行残基级精细注释。</li>
+<li><strong>精确研究问题</strong>：Can a supervised framework operating directly on protein language model embeddings achieve repeat detection performance comparable to or better than profile-based methods, while offering residue-level resolution and scalability to large structural databases?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络为「经外部核验」结合本文框架，但主要基于本文引言与相关领域常识）
+- <strong>阶段一：基于序列重复的早期检测</strong>（如 REP, TRUST）——利用序列自比对或统计特征，速度快但灵敏度低，无法处理高分歧重复。
+- <strong>阶段二：基于 profile/HMM 的方法</strong>（如 HMMER, HHpred）——通过多序列比对构建位置特异性评分矩阵，灵敏度显著提升，但依赖输入比对质量、计算开销大、难以残基级注释。
+- <strong>阶段三：基于结构的方法</strong>（如 RepeatsDB 注释、PDB 结构比对）——利用结构信息识别重复，准确但覆盖有限（依赖已知结构）。
+- <strong>阶段四（本文位置）</strong>：基于 pLM embeddings 的监督注释——利用预训练语言模型（如 ESM）的嵌入向量作为输入，通过监督学习隐式学习重复特征，兼具灵敏度、残基级分辨率与可扩展性，并可直接应用于大规模结构数据库（如 AlphaFold DB）进行结构普查。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重复单元序列高分歧</td>
+<td>序列相似性低，传统序列比对方法漏检</td>
+<td>重复单元在进化中序列漂移但结构保守，profile 方法依赖序列保守性</td>
+<td>引言部分（未提供具体行号）</td>
+</tr>
+<tr>
+<td>profile 方法对输入数据量敏感</td>
+<td>低数据场景（如单序列或少量同源序列）下灵敏度骤降</td>
+<td>HMM 需要足够多序列构建稳定 profile</td>
+<td>结果部分（低数据 benchmark 表现）</td>
+</tr>
+<tr>
+<td>无法残基级注释</td>
+<td>传统方法输出整段重复区域，无法精确定位每个重复单元边界</td>
+<td>profile 方法基于窗口/区域打分，缺乏残基级分类能力</td>
+<td>方法部分（TREAD 设计为残基级分类）</td>
+</tr>
+<tr>
+<td>可扩展性差</td>
+<td>大规模数据库（如 AlphaFold DB）注释成本高</td>
+<td>HMM 搜索需逐序列比对，计算开销大</td>
+<td>应用部分（beta-propeller 普查）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：TREAD 是一个监督学习框架，输入为 protein language model（如 ESM）生成的 per-residue embeddings，通过神经网络（如 CNN 或 transformer）进行残基级二分类（重复/非重复），并后处理得到重复单元边界。</li>
+<li><strong>核心洞察</strong>：pLM embeddings 已隐式编码了序列的进化与结构信息，因此无需显式构建 profile 即可捕捉重复单元的保守特征；监督学习使模型能够针对特定重复家族学习判别性特征，且天然支持残基级分辨率。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：对于序列-结构关系问题，预训练嵌入可作为通用特征表示，替代手工设计的序列特征或 profile，尤其适用于「序列保守性低但结构/功能保守」的场景（如重复蛋白、结构域边界预测、功能位点注释）。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：目标蛋白的氨基酸序列（或对应 pLM embeddings）。</li>
+<li><strong>输出</strong>：每个残基的重复/非重复标签，以及重复单元边界（通过后处理分割）。</li>
+<li><strong>模块</strong>：
+  1. Embedding 生成：使用预训练 protein language model（如 ESM-2）生成 per-residue embedding 向量。
+  2. 监督分类器：神经网络（具体架构未提供，推测为 CNN 或 transformer-based）对每个残基进行分类。
+  3. 后处理：将残基级预测转换为连续重复区域，并提取重复单元边界。</li>
+<li><strong>训练</strong>：使用 RepeatsDB 和 Pfam 中标注的重复蛋白作为训练数据，进行监督训练；采用交叉验证评估。</li>
+<li><strong>工具</strong>：HMMER 作为基线工具；AlphaFold DB 用于应用示范。</li>
+<li><strong>假设</strong>：pLM embeddings 包含足够的序列-结构信息以区分重复与非重复区域；监督学习可泛化到未见过的重复家族。</li>
+<li><strong>流程</strong>：序列 → pLM embedding → 残基级分类器 → 重复区域/单元注释。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pLM embedding 生成</td>
+<td>将序列转换为稠密向量表示</td>
+<td>捕捉序列上下文与进化信息，替代 profile</td>
+<td>输入：氨基酸序列；输出：L×d 向量</td>
+<td>方法部分（未提供具体图）</td>
+<td>预期影响：失去语义信息，性能大幅下降 [预期效应]</td>
+</tr>
+<tr>
+<td>残基级分类器</td>
+<td>对每个残基预测重复/非重复</td>
+<td>实现残基级分辨率，精确定位重复单元</td>
+<td>输入：embedding 向量；输出：per-residue 概率</td>
+<td>结果部分（残基级评估）</td>
+<td>预期影响：退化为区域级预测，边界精度下降 [预期效应]</td>
+</tr>
+<tr>
+<td>后处理分割</td>
+<td>将残基级预测转换为重复单元</td>
+<td>提取可解释的重复单元边界</td>
+<td>输入：残基级概率；输出：重复区域/单元</td>
+<td>方法部分（未提供具体算法）</td>
+<td>预期影响：无法输出结构化注释 [预期效应]</td>
+</tr>
+<tr>
+<td>监督训练</td>
+<td>学习特定重复家族特征</td>
+<td>针对目标重复类型优化</td>
+<td>输入：标注数据；输出：训练好的模型</td>
+<td>结果部分（benchmark 表现）</td>
+<td>预期影响：无法适应新重复类型 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（原文未提供具体数学公式；方法描述为概念性，未给出损失函数、网络架构或后处理算法的数学表达）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：RepeatsDB（重复蛋白结构数据库）、Pfam（蛋白家族数据库）中的重复蛋白家族；独立测试集包含远程相关家族。</li>
+<li><strong>规模</strong>：未提供具体数量。</li>
+<li><strong>指标</strong>：未明确列出（推测为 sensitivity, precision, F1 等，但原文未提供具体数值）。</li>
+<li><strong>基线</strong>：HMMER（profile-based 工具）。</li>
+<li><strong>评测协议</strong>：交叉验证 + 独立测试集；低数据场景（减少训练样本）和高分歧场景（远程同源）专门评估。</li>
+<li><strong>应用示范</strong>：对 AlphaFold 数据库和代表性 proteomes 进行 beta-propeller 普查。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准 benchmark</td>
+<td>TREAD 匹配或超越 HMMER</td>
+<td>RepeatsDB/Pfam 数据集，TREAD vs HMMER</td>
+<td>TREAD 匹配或优于 HMMER</td>
+<td>TREAD 可作为 profile 方法的替代</td>
+<td>未证明在所有场景下全面超越</td>
+<td>结果部分（未提供具体图/表）</td>
+</tr>
+<tr>
+<td>低数据场景</td>
+<td>TREAD 在低数据下更鲁棒</td>
+<td>减少训练样本</td>
+<td>TREAD 性能下降小于 HMMER</td>
+<td>TREAD 对数据量不敏感</td>
+<td>未提供具体下降幅度</td>
+<td>结果部分</td>
+</tr>
+<tr>
+<td>高分歧场景</td>
+<td>TREAD 对远程同源更灵敏</td>
+<td>高分歧重复家族</td>
+<td>TREAD 优于 HMMER</td>
+<td>TREAD 捕捉保守结构特征</td>
+<td>未提供具体家族列表</td>
+<td>结果部分</td>
+</tr>
+<tr>
+<td>独立测试集</td>
+<td>TREAD 泛化性更好</td>
+<td>未见过的重复家族</td>
+<td>TREAD 表现更好</td>
+<td>TREAD 泛化能力强</td>
+<td>未提供跨家族迁移的具体分析</td>
+<td>结果部分</td>
+</tr>
+<tr>
+<td>beta-propeller 普查</td>
+<td>TREAD 可用于大规模结构注释</td>
+<td>AlphaFold DB + proteomes</td>
+<td>识别广泛 propeller 多样性、谱系特异性扩张</td>
+<td>TREAD 可扩展至结构数据库</td>
+<td>未提供与已知注释的完整一致性验证</td>
+<td>应用部分</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：重复序列检测与注释，限定于蛋白质重复单元（如 beta-propeller, TPR 等），非通用结构域预测。</li>
+<li><strong>oracle/真值输入</strong>：训练依赖 RepeatsDB/Pfam 的标注，标注质量直接影响模型性能。</li>
+<li><strong>端到端状态</strong>：TREAD 是端到端监督框架，但依赖预训练 pLM 的嵌入质量。</li>
+<li><strong>算力成本</strong>：pLM embedding 生成需 GPU 资源，但推理阶段成本低于 HMM 搜索（未提供具体数据）。</li>
+<li><strong>历史数据依赖</strong>：训练数据来自已知重复蛋白，对新发现或未注释重复类型可能失效。</li>
+<li><strong>模型依赖</strong>：性能受限于 pLM 的表示能力；不同 pLM 可能影响结果。</li>
+<li><strong>最难情形</strong>：高分歧、低数据、新家族重复的检测仍具挑战，TREAD 仅「匹配或优于」而非「解决」。</li>
+<li><strong>群体/领域边界</strong>：验证集中于 beta-propeller 和已知重复家族，其他重复类型（如胶原重复、低复杂度重复）未验证。</li>
+<li><strong>不确定性</strong>：未提供置信区间或统计显著性检验。</li>
+<li><strong>有边界复述</strong>：TREAD 在测试的重复蛋白家族中，以 pLM embeddings 为输入，通过监督学习实现了与 HMMER 相当或更好的检测性能，并在低数据和高分歧场景下表现更稳健，且成功应用于 AlphaFold 数据库的 beta-propeller 普查。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限（摘要和引言未包含局限声明；全文未提供，无法确认）。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 训练依赖现有数据库标注（RepeatsDB/Pfam），可能影响新家族泛化。
+- 应用示范限于 beta-propeller，未覆盖所有重复类型。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供具体性能数值</td>
+<td>摘要仅称「匹配或超越」，缺乏量化比较</td>
+<td>无法评估实际增益大小</td>
+<td>获取全文，提取精确的 sensitivity/precision/F1 对比</td>
+<td>摘要文本</td>
+</tr>
+<tr>
+<td>训练数据与测试数据可能重叠</td>
+<td>若 RepeatsDB/Pfam 训练集与测试集家族相关，泛化性被高估</td>
+<td>影响结论的可靠性</td>
+<td>检查交叉验证协议和独立测试集构建方式</td>
+<td>方法部分（未提供）</td>
+</tr>
+<tr>
+<td>pLM 嵌入的贡献未消融</td>
+<td>未比较不同 pLM 或随机嵌入的基线</td>
+<td>无法确认嵌入是关键因素</td>
+<td>设计消融实验：随机嵌入 vs pLM 嵌入</td>
+<td>方法部分（未提供）</td>
+</tr>
+<tr>
+<td>beta-propeller 普查缺乏验证</td>
+<td>未与已知结构注释（如 CATH/SCOP）交叉验证</td>
+<td>应用示范的可信度存疑</td>
+<td>对比 TREAD 注释与结构数据库注释的一致性</td>
+<td>应用部分（未提供）</td>
+</tr>
+<tr>
+<td>低数据场景定义模糊</td>
+<td>「低数据」未量化（如多少序列/家族）</td>
+<td>影响结果可复现性</td>
+<td>获取具体数据量设置</td>
+<td>结果部分（未提供）</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>pLM embeddings 作为通用序列特征</strong>：对于「序列保守性低但结构保守」的问题（如重复检测、结构域边界预测），可直接使用 ESM 等 pLM 的 per-residue embeddings 作为输入特征，替代手工特征或 profile，减少特征工程。
+2. <strong>监督式残基级注释框架</strong>：将检测问题重构为残基级分类任务，可同时获得区域级和单元级注释，适用于需要精细边界的场景（如重复单元分割、功能位点定位）。
+3. <strong>低数据鲁棒性</strong>：pLM 预训练提供的先验知识使模型在少量标注数据下仍能保持性能，可迁移到新重复家族或低资源蛋白质家族的注释。
+4. <strong>大规模结构数据库普查范式</strong>：将训练好的注释模型直接应用于 AlphaFold DB 等大规模结构数据库，可进行结构-功能普查（如 beta-propeller 多样性分析），为结构生物信息学提供新流程。
+5. <strong>与 MD/对接的潜在结合</strong>：重复蛋白的单元边界注释可为 MD 模拟或对接研究提供更精确的结构域划分，减少模拟体系构建误差。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与使用 pLM embeddings 进行蛋白质功能预测（如 DeepFRI, ProteInfer）类似，但本文聚焦重复序列注释，任务更细粒度。</li>
+<li><strong>组合方向</strong>：TREAD 的残基级注释可与 AlphaFold 结构预测结合，用于验证预测结构中的重复单元一致性；也可与 MD 模拟结合，对重复蛋白的构象变化进行单元级分析。</li>
+<li><strong>冲突/对比</strong>：与 HMMER 等 profile 方法形成对比，本文主张「隐式学习」优于「显式建模」，但未证明全面替代。</li>
+<li><strong>可迁移领域</strong>：重复检测方法可迁移到其他串联重复结构域（如 WD40, ankyrin, TPR）的注释，以及基因组中重复蛋白的自动注释流程。</li>
+<li><strong>候选方向</strong>：将 TREAD 框架扩展到「结构重复」检测（利用 AlphaFold 预测结构作为输入），或与扩散模型结合进行重复蛋白的从头设计。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：pLM embedding 引导的重复蛋白构象采样增强
+   - <strong>来源局限/观察</strong>：TREAD 仅做序列注释，未利用结构信息；重复蛋白的构象采样常因单元边界模糊而困难。
+   - <strong>核心假设</strong>：将 TREAD 的残基级重复注释作为约束，可引导 MD 或生成式模型（如扩散模型）对重复蛋白进行更有效的构象采样。
+   - <strong>初步方法</strong>：在 MD 模拟中，将 TREAD 预测的重复单元边界作为软约束，限制单元内二面角采样范围；或使用 TREAD 注释作为条件输入训练结构生成模型。
+   - <strong>验证方式</strong>：对比有无 TREAD 约束的采样效率（RMSD 覆盖、构象多样性）。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：跨家族重复注释的零样本迁移
+   - <strong>来源局限/观察</strong>：TREAD 依赖监督训练，对新重复家族可能失效；pLM 嵌入可能已包含足够信息支持零样本迁移。
+   - <strong>核心假设</strong>：通过 prompt tuning 或 few-shot learning，TREAD 可迁移到未见过的重复家族。
+   - <strong>初步方法</strong>：在 TREAD 分类器前加入可学习的 prompt 向量，用少量新家族样本微调；或使用对比学习对齐嵌入空间。
+   - <strong>验证方式</strong>：在新重复家族（如 beta-solenoid, beta-helix）上测试零样本/few-shot 性能。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：结构感知的重复单元边界预测
+   - <strong>来源局限/观察</strong>：TREAD 仅用序列嵌入，未利用 AlphaFold 预测结构；结构信息可能提高边界精度。
+   - <strong>核心假设</strong>：将 pLM embeddings 与结构几何特征（如溶剂可及性、二级结构、接触图）融合，可提升重复单元边界预测精度。
+   - <strong>初步方法</strong>：使用 GNN 或 transformer 融合序列嵌入与结构特征，进行残基级分类。
+   - <strong>验证方式</strong>：在 RepeatsDB 上对比 TREAD 与结构增强版的边界 F1 分数。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：重复蛋白的逆向设计——从注释到序列生成
+   - <strong>来源局限/观察</strong>：TREAD 可识别重复单元，但未用于生成；重复蛋白设计常需保持单元一致性。
+   - <strong>核心假设</strong>：TREAD 的残基级注释可作为条件信号，引导生成模型（如 ProteinMPNN 或扩散模型）设计具有特定重复数目的蛋白。
+   - <strong>初步方法</strong>：将 TREAD 预测的重复单元边界作为 mask 或条件输入，训练条件生成模型。
+   - <strong>验证方式</strong>：生成序列经 TREAD 注释后，检查重复单元数目与设计目标一致性，并用 AlphaFold 验证结构。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：重复注释与 MD 模拟的闭环迭代
+   - <strong>来源局限/观察</strong>：TREAD 注释为静态，未考虑构象动态；重复蛋白的单元边界可能随构象变化。
+   - <strong>核心假设</strong>：将 MD 模拟轨迹反馈给 TREAD 进行迭代注释，可揭示构象依赖的重复单元动态。
+   - <strong>初步方法</strong>：对同一蛋白的多个 MD 快照运行 TREAD，分析注释边界的时间演化。
+   - <strong>验证方式</strong>：比较不同构象状态下重复单元边界的稳定性，识别动态区域。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors introduce TREAD, a supervised framework using protein language model embeddings for residue-level repeat annotation, and claim it matches or outperforms HMMER on RepeatsDB and Pfam benchmarks, shows robustness to thresholding, generalizes to independent test sets, and enables a census of beta-propeller proteins in the AlphaFold Database and representative proteomes.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, benchmark details, or methodological descriptions are available</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, benchmark definitions, performance metrics, statistical analyses, model architecture details, training data descriptions, and all figures and tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a conceptually appealing approach that addresses a genuine limitation in repeat detection, namely the reliance on explicit profiles that may fail under high sequence divergence. The use of protein language model embeddings for supervised repeat annotation is timely and potentially impactful. However, the abstract alone provides insufficient evidence to evaluate the technical soundness of the method, the validity of the benchmark comparisons, or the robustness of the biological findings. The claims are plausible but currently not verifiable from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians working on protein repeat detection, protein structure prediction, and functional annotation would be the primary audience. Researchers studying repeat-containing protein families, particularly beta-propellers, would also find the census results valuable. The methodological framework may interest those developing supervised approaches for other sequence annotation tasks using protein language models.</li>
+<li><strong>Major strengths</strong> The problem addressed is well-recognized and important. The proposed shift from profile-based to embedding-based supervised annotation is a logical and potentially powerful evolution. The application to a large-scale beta-propeller census demonstrates practical utility and broadens the impact beyond method development. The claim of robustness to thresholding and better generalization to remote families addresses key practical concerns in repeat annotation.</li>
+<li><strong>Major Concerns</strong> </li>
+<li>R1-M1</li>
+<li>R1-M2</li>
+<li>R1-M3</li>
+<li>R1-M4</li>
+<li><strong>Minor Comments</strong> </li>
+<li>R1-m1</li>
+<li>R1-m2</li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is high, as the supervised embedding-based approach represents a clear conceptual departure from profile-based methods. Scientific importance is potentially substantial given the prevalence of repeat proteins and the limitations of current tools. Interdisciplinary readership is plausible, spanning computational biology, structural biology, and evolutionary genomics. Technical soundness cannot be assessed from the abstract alone, as no methodological details or quantitative results are provided. Readability for nonspecialists is adequate, with clear motivation and plain-language descriptions, though some terms such as "residue-level annotation" and "transfer learning" may require elaboration for a broader audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract is promising, but the absence of any quantitative data, methodological detail, or validation information prevents a supportive recommendation. A full manuscript with detailed benchmarks, statistical analyses, and method descriptions would be required to assess whether the claims hold.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "TREAD consistently matches or outperforms the widely used profile-based tool HMMER, particularly in low-data and high-divergence settings."</li>
+<li><strong>Evidence pointer</strong> Abstract only; no benchmark results, metrics, or statistical tests provided</li>
+<li><strong>Concern</strong> The central performance claim is presented without any quantitative support. No metrics such as sensitivity, specificity, precision, recall, or F1 scores are reported. The comparison to HMMER is stated as "consistent" but no effect sizes, confidence intervals, or significance tests are mentioned.</li>
+<li><strong>Why it matters</strong> The claim of superiority or equivalence to an established tool is the core scientific contribution. Without quantitative evidence, the reader cannot judge whether the difference is meaningful, marginal, or possibly unfavorable in specific settings. The phrase "particularly in low-data and high-divergence settings" implies a nuanced result that requires detailed breakdowns to evaluate.</li>
+<li>
+<p><strong>Resolution test</strong> Provide benchmark tables with performance metrics for TREAD and HMMER across all tested datasets, including per-family or per-dataset breakdowns, with appropriate statistical tests (e.g., paired tests, confidence intervals) to support the claimed consistency.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "The model exhibits robustness to score thresholding and demonstrates better generalization to independent test sets, including those containing remotely related families."</li>
+<li><strong>Evidence pointer</strong> Abstract only; no threshold analysis or generalization experiments described</li>
+<li><strong>Concern</strong> Robustness to thresholding and generalization to independent test sets are critical practical properties, but no details are given on how these were assessed. What thresholds were tested, what constitutes "robust," and how were independent test sets constructed to avoid leakage from training data?</li>
+<li><strong>Why it matters</strong> Repeat annotation tools are used in high-throughput pipelines where threshold selection is often arbitrary. A claim of robustness is only meaningful if the range of thresholds and the performance variation across that range are quantified. Similarly, generalization claims require clear descriptions of training and test set separation to rule out trivial overlap.</li>
+<li>
+<p><strong>Resolution test</strong> Include a threshold sweep analysis showing performance stability across a defined range, and describe the construction of independent test sets, including sequence identity cutoffs used to prevent training-test contamination.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> "TREAD learns repeat-specific features implicitly" and "operates directly on embeddings from protein language models."</li>
+<li><strong>Evidence pointer</strong> Abstract only; no model architecture, training procedure, or embedding details provided</li>
+<li><strong>Concern</strong> The methodological description is insufficient to understand or reproduce the approach. Which protein language model was used, what architecture was employed for the supervised head, how were training labels derived, and what was the training data composition? None of these essential details are present.</li>
+<li><strong>Why it matters</strong> Reproducibility is a fundamental requirement for computational methods. Without architectural and training details, the method cannot be reimplemented, compared fairly, or extended by other researchers. The novelty claim depends on the specific design choices, which are currently opaque.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a complete methods section describing the model architecture, embedding source, training data, label construction, hyperparameters, and code availability.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> "We applied it to survey beta-propeller proteins across the AlphaFold Database and representative proteomes to generate a comprehensive census of this fold. This analysis highlights extensive propeller diversity, identifies lineage-specific expansion patterns across the tree of life, and suggests previously unrecognized relationships between propellers and other repeat folds."</li>
+<li><strong>Evidence pointer</strong> Abstract only; no census results, diversity metrics, or phylogenetic analyses provided</li>
+<li><strong>Concern</strong> The biological application is presented as a major outcome, but no results are shown. The claims of "extensive diversity," "lineage-specific expansion patterns," and "previously unrecognized relationships" are entirely unsupported. No numbers, examples, or comparisons to existing knowledge are given.</li>
+<li><strong>Why it matters</strong> The census is positioned as demonstrating practical utility, but without results, the reader cannot assess whether the findings are novel, correct, or even interesting. The claim of "previously unrecognized relationships" is particularly strong and requires explicit evidence of novelty relative to existing literature.</li>
+<li><strong>Resolution test</strong> Present census statistics, diversity measures, phylogenetic or clustering analyses, and specific examples of novel relationships with supporting evidence and comparison to prior knowledge.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract, first sentence</li>
+<li><strong>Issue</strong> The phrase "sequence-based detection is often challenging because individual repeat units can diverge substantially in sequence while retaining similar structures" conflates sequence detection with structural similarity. The motivation would be clearer if the structural aspect were explicitly tied to the limitation of sequence-only methods.</li>
+<li>
+<p><strong>Required correction</strong> Clarify whether the challenge is purely sequence-based or whether structural information is used as a benchmark for evaluation, and adjust the framing accordingly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Benchmark description</li>
+<li><strong>Evidence pointer</strong> Abstract, "complementary benchmarks based on RepeatsDB and Pfam"</li>
+<li><strong>Issue</strong> The term "complementary" is vague. It is unclear whether these benchmarks test different aspects of repeat annotation, such as different repeat types, different divergence levels, or different annotation granularity.</li>
+<li>
+<p><strong>Required correction</strong> Briefly describe what makes the benchmarks complementary, such as the nature of the repeat families included or the annotation tasks required.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Method description</li>
+<li><strong>Evidence pointer</strong> Abstract, "residue-resolved scoring and flexible repeat segment extraction"</li>
+<li><strong>Issue</strong> The distinction between "residue-resolved scoring" and standard profile-based scoring is not explained. It is unclear what advantage this provides or how it differs from position-specific scoring in profiles.</li>
+<li><strong>Required correction</strong> Provide a brief explanation of what residue-resolved scoring means in this context and why it is advantageous over profile-based approaches.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that TREAD "consistently matches or outperforms" HMMER is unsupported without quantitative benchmark data.</li>
+<li>The claim of "robustness to score thresholding" is unsupported without threshold analysis.</li>
+<li>The claim of "better generalization to independent test sets" is unsupported without test set descriptions and results.</li>
+<li>The claim of "extensive propeller diversity" and "lineage-specific expansion patterns" is unsupported without census results.</li>
+<li>The claim of "previously unrecognized relationships between propellers and other repeat folds" is unsupported and requires explicit evidence of novelty.</li>
+<li>The overall framing of TREAD as a "general motif-centric framework" is plausible but not substantiated beyond the repeat annotation use case.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

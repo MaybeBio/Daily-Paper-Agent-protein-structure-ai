@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors present A2Holo, a deterministic flow-matching method that predicts holo conformations from apo conformations by transplanting dual-stream joint attention from in-context image generation to residue-aligned protein language model embeddings and structure. They report state-of-the-art accuracy on the D3PM benchmark and a mechanistic analysis of the attention patterns.
+- **Visible evidence base** Abstract text only; no numerical tables, figures, or methodological details
+- **Missing materials affecting confidence** Full methods, benchmark details, hyperparameters, training and evaluation code, statistical significance tests, baseline descriptions, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting methodological contribution, namely the application of a dual-stream joint attention mechanism from in-context image generation to protein conformational transition prediction. The reported performance metrics are striking, particularly the median Cα RMSD of 0.809 Å and the claim that a single deterministic trajectory outperforms stochastic baselines. However, the abstract alone provides insufficient evidence to evaluate the validity, generalizability, or mechanistic interpretation of the results. The mechanistic claims about attention asymmetry are intriguing but require substantial supporting analysis that is not visible here. The work could be of interest to the computational structural biology and drug discovery communities, but the current evidence base is too thin to establish the case.
+- **Who would be interested in the results, and why** Computational structural biologists, researchers in structure-based drug discovery, and machine learning practitioners working on protein representation learning. The deterministic and fast nature of the method, if validated, would be practically attractive for high-throughput screening and conformational sampling applications.
+- **Major strengths** The conceptual framing of apo-to-holo prediction as flow matching between two experimental structures is clear and potentially novel. The reported deterministic performance, if reproducible, would be a practical advantage over stochastic sampling methods. The attempt to directly measure the transplanted mechanism at residue resolution is commendable and goes beyond typical performance-only reporting.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "A2Holo’s single deterministic trajectory reaches a median Cα RMSD of 0.809 Å on the D3PM benchmark, the lowest among existing methods."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract reports a single median RMSD value without any measure of variance, distribution, or statistical comparison to baselines. It is unclear how many protein pairs are in the D3PM benchmark, whether the median is computed over all pairs or a subset, and whether the difference from existing methods is statistically significant.
+  - **Why it matters** A median value alone is insufficient to establish superiority. Outliers, benchmark composition, and baseline variability could substantially affect this claim. Without confidence intervals or pairwise comparisons, the reader cannot assess whether the reported improvement is meaningful or within noise.
+  - **Resolution test** Provide the full distribution of RMSD values, the number of test pairs, and a statistical comparison (e.g., paired tests) against each baseline method. Report performance on standard splits and any cross-validation or repeated-run variability.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Its TM-score exceeds even the best of 10 samples from every stochastic baseline on at least 144 of 150 pairs."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** This claim is presented without the underlying data. It is unclear which baselines were included, how the 150 pairs were selected, and whether the 6 pairs where A2Holo does not exceed the best stochastic sample are systematically different (e.g., larger conformational changes). The threshold of 144 of 150 is not contextualized.
+  - **Why it matters** The claim implies near-universal superiority, but the exceptions could reveal systematic limitations. Without a breakdown of the 6 failing cases and the baseline list, the claim is not falsifiable from the provided material.
+  - **Resolution test** Provide a table listing all 150 pairs, the TM-scores for A2Holo and each baseline (including the best of 10 samples), and an analysis of the 6 pairs where A2Holo does not win. Specify the baseline methods and their sampling protocols.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility and mechanistic interpretation
+  - **Claim pointer** "Within the structure stream, the attention a residue receives recovers moving residues better than the attention it emits, and this asymmetry is learned."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The mechanistic claim is central to the paper's novelty, but the abstract provides no details on how "moving residues" are defined, how attention is aggregated across heads and layers, how the asymmetry is quantified, or what "learned" means in this context (e.g., compared to a randomly initialized model). The reproducibility across "independently trained model variants" is mentioned but not described.
+  - **Why it matters** This claim is the paper's unique contribution beyond performance. If the asymmetry is not robustly defined or tested, the mechanistic interpretation could be an artifact of the specific architecture or training setup. The reader cannot evaluate whether the attention analysis is meaningful or circular.
+  - **Resolution test** Provide a precise definition of moving residues (e.g., based on RMSD thresholds), the attention aggregation method, a statistical test for the asymmetry, and a comparison to a control model (e.g., untrained or ablated). Show the reproducibility results across model variants with variance measures.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "dual-stream joint attention" is introduced without a brief explanation of what the two streams are and how they interact. Readers unfamiliar with in-context image generation may struggle to follow.
+  - **Required correction** Add a sentence in the abstract or introduction defining the two streams (sequence and structure) and the nature of the joint attention.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Benchmark description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The D3PM benchmark is mentioned without any description of its size, composition, or how it relates to other benchmarks in the field.
+  - **Required correction** Briefly describe the benchmark (e.g., number of pairs, source proteins, diversity of conformational changes) in the abstract or methods.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Determinism claim
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The claim of a "single deterministic trajectory" is not accompanied by details on how determinism is achieved (e.g., no stochastic sampling, fixed seed, or architectural design).
+  - **Required correction** Specify the source of determinism in the methods, such as the absence of dropout or sampling during inference.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The performance claims lack statistical grounding, the benchmark comparison is incomplete, and the mechanistic interpretation is not substantiated with sufficient methodological detail.
+- **Assessment against Nature-style criteria** 
+  - Originality: The conceptual framing and the mechanistic analysis are potentially original, but the abstract does not provide enough context to distinguish from prior flow-matching or attention-based methods in protein modeling.
+  - Scientific importance: If validated, the deterministic and fast prediction of holo conformations would be practically important for drug discovery. However, the importance is not fully established without broader benchmarking and real-world use cases.
+  - Interdisciplinary readership: The work bridges machine learning and structural biology, which could appeal to both communities. The abstract is accessible but uses jargon that may limit nonspecialist comprehension.
+  - Technical soundness: Not assessable from the abstract alone. The reported metrics and mechanistic claims require full methodological transparency and statistical validation.
+  - Readability for nonspecialists: The abstract is concise but assumes familiarity with flow matching, protein language models, and conformational transitions. A brief background sentence would improve accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents promising results and a novel framing, but the lack of methodological detail, statistical validation, and mechanistic substantiation prevents a supportive recommendation. The authors should provide the full manuscript, including methods, benchmark details, and attention analysis, for a complete evaluation.
+
+## Risk / unsupported claims
+- The claim of "lowest among existing methods" for median Cα RMSD is unsupported without a full benchmark comparison and statistical tests.
+- The claim that A2Holo's TM-score exceeds the best of 10 samples from every stochastic baseline on 144 of 150 pairs is unsupported without the underlying data.
+- The mechanistic claim about attention asymmetry being "learned" is unsupported without a control model comparison.
+- The generalizability of the method beyond the D3PM benchmark is not assessable from the abstract.
+- The practical utility for drug discovery is asserted but not demonstrated with any application or case study.

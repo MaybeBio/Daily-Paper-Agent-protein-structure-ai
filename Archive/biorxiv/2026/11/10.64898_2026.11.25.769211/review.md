@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** The assessment is limited to the claims and evidence presented in the abstract. No figures, tables, methods details, or supplementary materials were provided.
+- **Shared manuscript claim summary** The authors propose a new method for clustering conformations from molecular dynamics (MD) simulations by treating projected free energy surfaces as images and applying a gradient flow segmentation approach originally developed for cell nuclei segmentation in microscopy. The method groups conformations based on free energy basin structure, boundary comparisons, and core distance tests, and maps the resulting regions back to the original trajectories to recover conformational ensembles and select representative structures. The method is applied to three systems: SARS-CoV-2 spike protein, the leucine transporter LeuT, and a small-molecule drug bound to the PP2A scaffold PR65.
+- **Visible evidence base** Abstract text only. No quantitative results, performance metrics, comparisons to existing methods, or validation details are provided.
+- **Missing materials affecting confidence** Full manuscript, methods section, figures, tables, supplementary information, and any quantitative validation data. The absence of these materials severely limits the ability to assess the technical soundness and validity of the proposed method.
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting idea that bridges statistical mechanics and computer vision for MD trajectory analysis. The adaptation of an image segmentation method to free energy landscapes is a novel and potentially useful contribution. However, the abstract provides no quantitative evidence, no validation against established clustering methods, and no details on the implementation or performance of the approach. The claims of successful application to three systems are unsubstantiated in the provided material. The core methodological novelty and its demonstrated utility cannot be evaluated from the abstract alone.
+- **Who would be interested in the results, and why** Computational biophysicists and chemists working on MD simulation analysis, particularly those studying protein conformational dynamics, allosteric regulation, and ligand binding. Researchers developing trajectory analysis tools and clustering algorithms for high-dimensional biomolecular data would also find the method relevant. The cross-disciplinary nature of the approach may appeal to researchers at the interface of computer vision and molecular simulation.
+- **Major strengths** The conceptual framing of free energy surfaces as images is creative and opens the door to a rich set of image processing tools. The method addresses a real and persistent challenge in MD analysis, namely the objective identification of conformational states from continuous trajectories. The use of gradient flow and boundary free energy comparisons is physically motivated and grounded in statistical mechanics. The application to diverse systems, including a large protein complex, a transporter, and a protein-ligand system, suggests potential broad applicability.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract claims that the method successfully clusters conformations by following gradient flow toward free energy minima and grouping regions based on boundary free energy comparisons and core distance tests.  
+  - **Evidence pointer** Abstract only, location not provided  
+  - **Concern** No details are provided on how the gradient flow is computed numerically, how the boundary free energy is estimated, what threshold or criterion is used to decide whether two regions should be merged, or how the core distance test is implemented. The abstract states the method is adapted from cell nuclei segmentation, but the specific algorithmic steps and parameters are not described.  
+  - **Why it matters** Without a clear description of the algorithm, the method cannot be reproduced or evaluated. The technical validity of the approach, including its sensitivity to parameters and its robustness across different free energy landscape topologies, is entirely unknown.  
+  - **Resolution test** The full methods section must provide a step-by-step algorithmic description, including the numerical schemes for gradient flow, boundary free energy estimation, and the merging criteria. The authors should also report parameter choices and sensitivity analyses.
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Validation and benchmarking  
+  - **Claim pointer** The abstract claims the method was applied to conformational changes in SARS-CoV-2 spike protein, LeuT, and binding conformations of a drug with PR65, implying successful and meaningful clustering.  
+  - **Evidence pointer** Abstract only, location not provided  
+  - **Concern** No quantitative results are presented. There are no comparisons to known conformational states, no metrics of clustering quality, no benchmarks against established methods such as k-means, hierarchical clustering, or Markov state models, and no assessment of whether the recovered ensembles match experimental or previously computed states.  
+  - **Why it matters** The utility of a new clustering method depends on its ability to recover physically meaningful states accurately and efficiently. Without validation, the claims of successful application are unsupported. The reader cannot judge whether the method outperforms, matches, or underperforms existing approaches.  
+  - **Resolution test** The manuscript must include quantitative comparisons with reference methods, metrics such as cluster purity or mutual information against known states, and a discussion of computational cost. For each system, the authors should demonstrate that the identified states correspond to known functional or structural states.
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Reproducibility and generalizability  
+  - **Claim pointer** The abstract implies the method is general and applicable to a range of MD simulation analyses, including conformational changes and ligand binding.  
+  - **Evidence pointer** Abstract only, location not provided  
+  - **Concern** The abstract does not specify the dimensionality of the principal component projections used, the number of components, or how the free energy surface is constructed. It is unclear whether the method requires a specific number of dimensions to be effective, how it handles rugged landscapes with many shallow minima, or how it scales to very large trajectories.  
+  - **Why it matters** The generalizability of the method is a key claim. If the method only works for low-dimensional projections with well-separated basins, its practical utility is limited. The lack of detail prevents assessment of its applicability to a broader class of problems.  
+  - **Resolution test** The methods section should specify the projection dimensionality, the free energy estimation procedure, and the computational scaling. The authors should also test the method on systems with varying landscape complexity and report failure modes or limitations.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity of terminology  
+  - **Affected element** The term "gradient flow segmentation"  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Issue** The term is introduced without definition. It is unclear whether this refers to a specific numerical scheme or a general concept.  
+  - **Required correction** Define the term explicitly in the abstract or introduction, and clarify the relationship to the original cell nuclei segmentation method.
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Representative structure selection  
+  - **Affected element** The claim that a representative conformation can be selected directly from the simulation  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Issue** The abstract does not explain how the representative conformation is chosen from the ensemble. Is it the structure closest to the free energy minimum, the centroid of the cluster, or some other criterion?  
+  - **Required correction** Specify the selection criterion for the representative conformation in the methods or results.
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Comparison to existing methods  
+  - **Affected element** The novelty claim relative to existing free energy landscape analysis tools  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Issue** The abstract does not discuss how this method differs from or improves upon existing approaches that also use free energy landscapes for state identification, such as Markov state models or density-based clustering.  
+  - **Required correction** Add a brief comparison to existing methods in the introduction or discussion to contextualize the novelty.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of algorithmic details, quantitative validation, and generalizability assessment means the core claims of the method's utility and success are not established from the provided material.
+- **Assessment against Nature-style criteria**  
+  - **Originality** The conceptual transfer of image segmentation methods to free energy surfaces is original and potentially creative. However, the abstract does not demonstrate how this differs fundamentally from existing clustering approaches beyond the specific algorithmic origin.  
+  - **Scientific importance** The problem of objective state identification in MD simulations is of high importance to the biophysics community. If the method proves robust and general, it could be a valuable tool. However, the importance is not yet demonstrated.  
+  - **Interdisciplinary readership** The approach bridges statistical mechanics and computer vision, which could attract readers from both fields. The abstract is written in a way that is accessible to a broad scientific audience, though some terms may require more explanation.  
+  - **Technical soundness** Not assessable from the abstract. The lack of algorithmic detail and validation prevents any judgment on technical correctness.  
+  - **Readability for nonspecialists** The abstract is generally readable, but terms such as "gradient flow segmentation" and "projected free energy landscapes" may be opaque to nonspecialists. A brief explanation of these concepts would improve accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual idea is promising, but the abstract alone does not provide sufficient information to assess the technical soundness, validation, or generalizability of the method. A full review of the complete manuscript would be required to determine whether the claims are supported. The recommendation is supportive in principle if the technical concerns are resolved with detailed methods and quantitative validation.
+
+## Risk / unsupported claims
+- The claim that the method successfully recovers conformational ensembles in each state or substate for the three test systems is unsupported, as no results are presented.
+- The claim that the method provides a structural interpretation of how sampled conformational populations are organized is unsupported, as no interpretive results are shown.
+- The general applicability of the method to MD simulations beyond the three test systems is unsubstantiated.
+- The novelty of the method relative to existing free energy landscape analysis approaches is not established, as no comparison is provided.

@@ -1,0 +1,97 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, methods, results and discussion, conclusions, data availability) and metadata (title, authors, journal, DOI, URL). No figures, tables, or supplementary material were provided.
+- **Assessment boundary** Scientific soundness, methodological clarity, validity of claims relative to the provided evidence, and alignment with Nature-style criteria. No assessment of grammar or style beyond readability.
+- **Shared manuscript claim summary** The authors present AlphaPPM, an automated pipeline and web server that identifies single-pass (bitopic) transmembrane proteins from AlphaFold models, remodels problematic structural regions, and positions the models in lipid bilayers. They apply this method to 18 proteomes, producing a database (MembranomeX) of 16,697 bitopic proteins and 7,966 complexes, and report identification of 1,225 bitopic proteins absent from established databases.
+- **Visible evidence base** Methods description (workflow, criteria for bitopic classification, use of PPM/FMAP, manual curation steps), results summary (counts, classifications, comparisons with UniProt and TmAlphaFold), and descriptions of web server and database features. No quantitative validation metrics, no benchmark comparisons, no statistical analyses, no figures or tables.
+- **Missing materials affecting confidence** All figures and tables (including Figure 1 workflow, Figure 2 examples, Tables 1 and S1, Figure S1–S3), supplementary data, validation datasets, benchmark results, and any quantitative performance metrics. The manuscript references these extensively but they are not available for review.
+
+## Reviewer
+- **Overall assessment** The manuscript describes a potentially valuable computational resource for the membrane protein community. The methodological concept is sound and builds on established tools (PPM, FMAP). However, the provided text is largely descriptive and lacks quantitative validation. The central claims of accurate identification, correct membrane positioning, and novelty of 1,225 proteins are not substantiated with data in the visible material. The comparison with existing databases is described qualitatively but no metrics are given. The manuscript reads as a resource paper, but the evidence base provided is insufficient to assess technical performance or scientific impact.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on membrane protein structure prediction, annotation, and database development. Experimental membrane biologists studying bitopic proteins (receptors, adhesion proteins, enzymes) who need structural models for hypothesis generation, mutagenesis design, or molecular dynamics simulations. Researchers interested in evolutionary analysis of membrane proteomes across kingdoms of life.
+- **Major strengths**
+  - Addresses a genuine gap: bitopic proteins are underrepresented in structural databases, and automated tools for their identification and membrane positioning are lacking.
+  - Builds on established, well-validated methods (PPM, FMAP), lending credibility to the underlying approach.
+  - The scope is ambitious and useful: 18 proteomes spanning six kingdoms, with a publicly accessible database and web server.
+  - The authors acknowledge limitations (e.g., low-stability TM helices, AlphaFold inaccuracies for multidomain proteins) and describe manual curation steps, indicating awareness of potential errors.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness / validation
+  - **Claim pointer** "We applied and validated the method across complete sets of bitopic proteins from 18 organisms."
+  - **Evidence pointer** Results and Discussion, "Bitopic Proteins from 18 Proteomes"; no validation data visible
+  - **Concern** The claim of validation is not supported by any quantitative evidence in the provided text. No benchmarks, accuracy metrics, sensitivity/specificity analyses, or comparisons against experimentally determined structures are presented. The phrase "validated" is used but no validation methodology or results are described.
+  - **Why it matters** For a method that identifies and repositions proteins, validation against known structures or curated datasets is essential to establish reliability. Without it, users cannot assess the error rate or trust the database contents.
+  - **Resolution test** Provide validation results, e.g., comparison of AlphaPPM classifications against experimentally verified bitopic proteins, receiver operating characteristic or precision-recall analyses, and assessment of membrane positioning accuracy against known structures (e.g., OPM database).
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness / methodology
+  - **Claim pointer** "AlphaPPM automatically removes low-confidence unstructured regions and signal sequences, separates structural domains, and then reassembles and orients extracellular, intracellular, and TM domains relative to membrane boundaries."
+  - **Evidence pointer** Methods, "The AlphaPPM Pipeline"; no figures or detailed algorithmic description visible
+  - **Concern** The methodological description is high-level and lacks algorithmic detail. Key steps such as domain separation, reassembly, and orientation are described only conceptually. The criteria for "low-confidence" (pLDDT thresholds) are mentioned but the decision rules for domain parsing and reassembly are not specified. The statement that "∼48% of models cannot be inserted correctly" is presented without explanation of how this was determined or how the remodeling procedure resolves these cases.
+  - **Why it matters** Reproducibility is a core requirement for computational methods. Without precise algorithmic specifications, parameters, and decision rules, other researchers cannot implement or independently verify the method.
+  - **Resolution test** Provide a detailed algorithmic description, pseudocode, or a versioned software release with documentation. Specify all thresholds, scoring functions, and decision rules used in each step.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance / novelty
+  - **Claim pointer** "Notably, the workflow identified 1225 bitopic proteins absent from established databases."
+  - **Evidence pointer** Results and Discussion, "Bitopic Proteins from 18 Proteomes"; no list or analysis provided
+  - **Concern** The claim of 1,225 novel proteins is a headline result but is not substantiated. No list of these proteins, their species distribution, or evidence that they are genuine bitopic proteins (rather than false positives) is provided. The comparison with "established databases" is vague; it is unclear which databases were used and what criteria defined "absence."
+  - **Why it matters** Novelty is a key claim of the paper. If these 1,225 proteins are not verified or at least characterized (e.g., by domain architecture, sequence features, or literature support), the claim is unverifiable and potentially misleading.
+  - **Resolution test** Provide a supplementary table listing the 1,225 proteins with species, identifiers, and evidence supporting their bitopic classification. Describe the comparison databases and the exact criteria for "absence."
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness / comparison
+  - **Claim pointer** "MembranomeX contains 16,697 bitopic proteins across 18 reference proteomes, slightly more than UniProt (16,349 proteins)... For the 14 species shared with TmAlphaFold, MembranomeX includes 14,857 proteins versus 13,144 in TmAlphaFold."
+  - **Evidence pointer** Results and Discussion, "Comparison of MembranomeX Bitopic Protein Sets with Other Databases"; no detailed comparison data visible
+  - **Concern** The comparison with UniProt and TmAlphaFold is presented as counts and overlap percentages, but no analysis of the discrepancies is provided. The authors state that disagreements reflect "differences in annotation pipelines" but do not show examples or quantify the types of errors in each resource. The claim that MembranomeX is more accurate is implied but not demonstrated.
+  - **Why it matters** A resource paper must demonstrate that its annotations are at least as reliable as existing ones. Without error analysis or case studies, the advantage of MembranomeX over existing resources is unclear.
+  - **Resolution test** Provide a detailed comparison, including examples of proteins classified differently by each resource, with manual inspection or experimental evidence to adjudicate.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability / clarity
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract, "Although thousands of predicted protein structures from hundreds of proteomes are available, accurately identifying bitopic proteins and determining their orientations within a lipid bilayer remain challenging."
+  - **Issue** The abstract does not state the number of proteomes analyzed or the total number of proteins identified. This information is central to the resource and should be in the abstract.
+  - **Required correction** Add the number of proteomes (18) and the total count of bitopic proteins (16,697) to the abstract.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness / methodology
+  - **Affected element** Methods, "The AlphaPPM Pipeline"
+  - **Evidence pointer** Methods, "For proteins exceeding 5000 residues, overlapping 5000-residue segments were modeled, and one representative segment containing a TM α-helix was selected for MembranomeX."
+  - **Issue** The selection of "one representative segment" for proteins over 5000 residues is arbitrary and could introduce bias. The criteria for selecting the representative segment are not specified.
+  - **Required correction** Specify the selection criteria (e.g., highest confidence, longest TM helix, or most complete domain coverage) and discuss potential limitations.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance / completeness
+  - **Affected element** Results and Discussion, "Evolutionary Trends of Bitopic Proteins"
+  - **Evidence pointer** Results and Discussion, "In prokaryotes, bitopic proteins constitute a relatively small fraction of each proteome (approximately 4–6%; Table and Figure A,B)"
+  - **Issue** The evolutionary analysis is presented as a series of observations without statistical testing. No confidence intervals, significance tests, or correction for phylogenetic non-independence are mentioned.
+  - **Required correction** Add statistical analyses to support evolutionary claims, or explicitly state that the observations are descriptive.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Readability / clarity
+  - **Affected element** Methods, "Data Compilation and Integration into the Database"
+  - **Evidence pointer** Methods, "All web tools, along with current versions of the underlying software, databases, and web services are publicly available and distributed under a CC BY 4.0 license"
+  - **Issue** The statement "scripts used in this work are available upon request" in the Data Availability section conflicts with the open-source claim. If the code is distributed under CC BY 4.0, it should be publicly accessible, not "available upon request."
+  - **Required correction** Clarify the availability status of the scripts. If they are open source, provide a repository link. If not, remove the CC BY 4.0 claim for the scripts.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (validation), R1-M2 (methodological detail), R1-M3 (novelty substantiation). These are blocking because the core claims of the paper cannot be assessed without them.
+- **Assessment against Nature-style criteria**
+  - **Originality** Moderate. The combination of AlphaFold-based identification with PPM/FMAP-based membrane positioning is a reasonable integration of existing tools, but the individual components are not new. The novelty lies in the scale and the database resource, not in the underlying algorithms.
+  - **Scientific importance** Potentially high for the membrane protein community. A comprehensive, curated database of bitopic proteins with membrane-oriented models would be a valuable resource. However, the importance depends on the reliability of the annotations, which is not demonstrated in the provided text.
+  - **Interdisciplinary readership** Moderate. The work is primarily computational and will appeal to bioinformaticians and computational biologists. Experimental membrane biologists may find the database useful, but the manuscript does not provide clear examples of biological insights that would attract a broad readership.
+  - **Technical soundness** Not assessable from the provided text. The methods are described at a high level, and no validation or benchmarking data are presented. The reliance on AlphaFold predictions, which the authors acknowledge can be inaccurate for multidomain proteins, raises concerns that are not quantitatively addressed.
+  - **Readability for nonspecialists** The manuscript is generally well-written and accessible, but the lack of figures and tables makes it difficult to follow the workflow and results. The abstract is too vague about the scale of the resource.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript describes a potentially useful resource, but the core claims of validation, novelty, and accuracy are unsubstantiated in the visible material. The authors must provide quantitative validation, detailed methodology, and evidence for the 1,225 novel proteins before the case is made.
+
+## Risk / unsupported claims
+- "We applied and validated the method across complete sets of bitopic proteins from 18 organisms" — validation is claimed but no validation data are provided.
+- "Notably, the workflow identified 1225 bitopic proteins absent from established databases" — no list, analysis, or verification of these proteins is provided.
+- "MembranomeX contains 16,697 bitopic proteins... slightly more than UniProt (16,349 proteins)" — counts are stated but the comparison methodology and error analysis are not described.
+- "∼48% of models cannot be inserted correctly" — this statistic is presented without supporting data or explanation of how it was derived.
+- "For most proteins (∼94%), the automated AlphaPPM workflow generates either the original or a remodeled 3D structure that is properly arranged relative to the membrane" — no data or criteria for "properly arranged" are provided.
+- "A structural superposition of AF2 models with the corresponding experimental structures for 947 bitopic proteins in our previous work yielded an average RMSD below 2 Å" — this refers to previous work, not the current manuscript, and the relevance to the current dataset is unclear.

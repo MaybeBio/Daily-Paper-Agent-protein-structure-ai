@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VS-Suite: Automated Consensus Virtual Screening Platform for Improved Screening of Small Molecules · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>VS-Suite: Automated Consensus Virtual Screening Platform for Improved Screening of Small Molecules</h1>
+      <div class="meta">Purohith Kumar G; Giri Lakshman N; Devikala S; Subramanian V</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-25
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.17.766942">原文</a>
+      </div>
+      <p class="one-liner">该文开发了整合Boltz-2结构预测与Vina/GNINA对接的自动化虚拟筛选平台VS-Suite，用于小分子筛选，虽以蛋白-配体复合物结构预测和对接为核心，但方法偏工程化集成，创新性有限。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Growing the recent advances in artificial intelligence and machine leaning (AI&amp;ML) approaches accelerated small molecules screening against targeted proteins with limited computational resources and time. Finding accurate binding pose and affinity prediction is challenges task and traditional docking tools and lacks the reproducibility. Development of the Co-folding model is paradigm shift in drug discovery and development, allowing to predict protein ligand complexes without experimental crystal structures. Notably Boltz-2 predicts the complex structure along with binding affinity directly using protein FASTA sequence and ligand SMILES. Our previous studies confirmed that Boltz-2 is classify binder non-binders effectively. Autodock Vina and GNINA are widely used docking with knowledge and CNN based scoring functions allows to screen potential small molecules. We developed in-house VS-suite (Virtual Screening Suite) multi-environment conda orchestration designed to automate the docking workflow only using FASTA and SMILES string as inputs via streamlit-based browser GUI which integrates the boltz-2 for the complex structure prediction followed docking using AutoDock Vina for Gnina. Validation on 58 antiviral nucleoside analogues screened against SARS-CoV-2 main protease (Mpro). VS-Suite is available at https://github.com/Vsubuchem-lab/Virtual-screening-suite-VS-Suite . This consensus approaches helpful in rapid screening of small molecules against selected targets. The findings and VS-suite support its utility as a rapid and reliable tool for hit identification and rational drug development.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">近年来，人工智能和机器学习（AI&amp;ML）方法的进展加速了针对目标蛋白质的小分子筛选，同时减少了计算资源和时间消耗。准确预测结合姿态和亲和力是一项挑战性任务，而传统的对接工具缺乏可重复性。共折叠模型（Co-folding model）的发展是药物发现和开发中的范式转变，使得无需实验晶体结构即可预测蛋白质-配体复合物。值得注意的是，Boltz-2 直接利用蛋白质 FASTA 序列和配体 SMILES 预测复合物结构及结合亲和力。我们先前的研究证实，Boltz-2 能有效区分结合剂和非结合剂。AutoDock Vina 和 GNINA 是广泛使用的对接工具，结合基于知识和 CNN 的评分函数，可用于筛选潜在小分子。我们开发了内部 VS-suite（虚拟筛选套件），这是一种多环境 conda 编排工具，旨在通过基于 Streamlit 的浏览器图形界面，仅使用 FASTA 和 SMILES 字符串作为输入，自动化对接工作流程，该流程整合了 boltz-2 进行复合物结构预测，随后使用 AutoDock Vina 或 Gnina 进行对接。针对 SARS-CoV-2 主蛋白酶（Mpro）筛选了 58 种抗病毒核苷类似物进行验证。VS-Suite 可在 https://github.com/Vsubuchem-lab/Virtual-screening-suite-VS-Suite 获取。这种共识方法有助于针对选定靶标快速筛选小分子。研究结果和 VS-suite 支持其作为快速可靠的工具，用于命中识别和合理药物开发。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：VS-Suite: Automated Consensus Virtual Screening Platform for Improved Screening of Small Molecules</li>
+<li><strong>作者</strong>：Purohith Kumar G; Giri Lakshman N; Devikala S; Subramanian V</li>
+<li><strong>单位</strong>：未提供（推测为 Vsubuchem-lab 所属机构）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026（预印本日期 2026-11-25）</li>
+<li><strong>论文类型</strong>：方法/工具类预印本</li>
+<li><strong>领域</strong>：虚拟筛选、分子对接、AI 辅助药物发现</li>
+<li><strong>关键词</strong>：虚拟筛选、共识对接、Boltz-2、AutoDock Vina、GNINA、SARS-CoV-2 Mpro</li>
+<li><strong>DOI/arXiv</strong>：10.64898/2026.11.17.766942</li>
+<li><strong>代码</strong>：https://github.com/Vsubuchem-lab/Virtual-screening-suite-VS-Suite</li>
+<li><strong>数据</strong>：58 个抗病毒核苷类似物（针对 SARS-CoV-2 Mpro）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>方向定位</strong>：本文属于「蛋白质-配体复合物结构预测（Boltz-2 共折叠模型）× 传统对接（Vina/GNINA）× 共识打分」的自动化工作流整合，处于 AI 结构预测与物理/知识基对接的交叉点，面向虚拟筛选场景。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文构建了一个名为 VS-Suite 的自动化虚拟筛选平台，以蛋白质 FASTA 序列和配体 SMILES 为唯一输入，通过 Boltz-2 预测蛋白-配体复合物结构，再依次用 AutoDock Vina 和 GNINA 进行对接与共识打分，并在 58 个抗病毒核苷类似物对 SARS-CoV-2 Mpro 的筛选中验证了其快速命中识别的实用性。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何构建一个仅需 FASTA 和 SMILES 输入、无需实验晶体结构、自动化完成复合物结构预测与对接打分、且结果可复现的虚拟筛选流程？</li>
+<li><strong>为什么重要</strong>：传统虚拟筛选依赖实验晶体结构，且不同对接工具的打分函数差异大、可复现性差；AI 共折叠模型（如 Boltz-2）可直接预测复合物结构，但尚未与经典对接工具形成标准化、自动化的共识流程。</li>
+<li><strong>现有方法不足</strong>：传统对接工具（如 AutoDock Vina）需要预先准备受体结构，且打分精度有限；GNINA 虽引入 CNN 打分，仍需结构输入；缺乏将 AI 结构预测与对接打分无缝衔接的自动化平台。</li>
+<li><strong>精确研究问题</strong>：Can a fully automated pipeline (FASTA + SMILES → Boltz-2 complex → Vina/GNINA consensus docking) provide rapid and reliable hit identification for small molecule screening without experimental structures?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文框架，未做外部系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统对接</td>
+<td>AutoDock Vina</td>
+<td>快速、开源、广泛使用</td>
+<td>需实验结构、打分精度有限</td>
+<td>作为共识对接组件之一</td>
+</tr>
+<tr>
+<td>机器学习打分</td>
+<td>GNINA（CNN 打分）</td>
+<td>比知识基打分更准确</td>
+<td>仍需受体结构、训练数据依赖</td>
+<td>作为共识对接组件之二</td>
+</tr>
+<tr>
+<td>AI 共折叠</td>
+<td>AlphaFold3 / Boltz-2</td>
+<td>直接从序列预测复合物结构，无需晶体</td>
+<td>结构精度与亲和力预测可靠性待验证</td>
+<td>作为结构预测前端</td>
+</tr>
+<tr>
+<td>自动化工作流</td>
+<td>VS-Suite（本文）</td>
+<td>端到端自动化、仅需 FASTA/SMILES、共识打分</td>
+<td>验证规模小（58 分子）、单靶点</td>
+<td>本文贡献</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统对接缺乏可复现性</td>
+<td>不同工具/参数下结果不一致</td>
+<td>打分函数差异与结构准备步骤不标准化</td>
+<td>引言部分（作者主张）</td>
+</tr>
+<tr>
+<td>依赖实验晶体结构</td>
+<td>无晶体结构时无法对接</td>
+<td>传统对接需受体 3D 结构</td>
+<td>引言部分（作者主张）</td>
+</tr>
+<tr>
+<td>结合姿态与亲和力预测困难</td>
+<td>对接姿态不准确、打分不可靠</td>
+<td>打分函数近似与构象采样不充分</td>
+<td>引言部分（作者主张）</td>
+</tr>
+<tr>
+<td>AI 模型与对接工具未整合</td>
+<td>缺乏自动化衔接流程</td>
+<td>工具链碎片化、需手动处理中间文件</td>
+<td>全文核心动机（作者主张）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：构建一个 conda 多环境编排的自动化平台，以 FASTA 和 SMILES 为输入，调用 Boltz-2 预测复合物结构，再依次运行 AutoDock Vina 和 GNINA 对接，最后进行共识打分排序。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：将 AI 共折叠模型（Boltz-2）作为结构预测前端，替代实验晶体结构需求，同时利用两个互补的打分函数（知识基 Vina + CNN 基 GNINA）形成共识，以抵消单一打分函数的偏差，提高筛选可靠性。</p>
+</li>
+<li>
+<p><strong>[Analysis] 可能的普适教训</strong>：在结构生物学计算研究中，将「AI 生成的结构」与「传统物理/知识基打分」串联形成共识流程，是一种低成本、高可迁移性的范式——AI 负责扩展结构覆盖范围，传统方法负责提供可解释的物理化学约束，二者互补而非替代。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质 FASTA 序列 + 配体 SMILES 字符串</li>
+<li><strong>输出</strong>：对接打分（Vina score + GNINA score）、共识排序的候选分子列表</li>
+<li><strong>模块</strong>：
+  1. Streamlit 浏览器 GUI（用户交互层）
+  2. Conda 多环境编排层（环境隔离与依赖管理）
+  3. Boltz-2 共折叠模块（复合物结构预测）
+  4. AutoDock Vina 对接模块（知识基打分）
+  5. GNINA 对接模块（CNN 打分）
+  6. 共识打分模块（结果整合排序）</li>
+<li><strong>训练</strong>：无（所有组件均为已有工具，本文不涉及训练）</li>
+<li><strong>工具</strong>：Boltz-2、AutoDock Vina、GNINA、Streamlit、Conda</li>
+<li><strong>反馈回路</strong>：无显式反馈回路（单次前向流程）</li>
+<li><strong>假设</strong>：Boltz-2 预测的复合物结构可作为对接的可靠起始构象；Vina 与 GNINA 打分的共识可提高命中率</li>
+<li><strong>流程</strong>：用户输入 FASTA/SMILES → GUI 提交 → 环境编排 → Boltz-2 预测复合物 → 结构预处理 → Vina 对接 → GNINA 对接 → 共识打分 → 结果展示</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boltz-2 共折叠</td>
+<td>从序列预测蛋白-配体复合物结构</td>
+<td>无需实验晶体结构即可获得对接起始构象</td>
+<td>输入：FASTA+SMILES；输出：复合物 PDB</td>
+<td>作者前期研究证实 Boltz-2 可有效区分 binder/non-binder（作者主张）</td>
+<td>预期影响：无法处理无晶体结构靶点（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>AutoDock Vina 对接</td>
+<td>知识基打分函数进行对接与打分</td>
+<td>提供快速、可解释的物理化学打分</td>
+<td>输入：受体+配体；输出：Vina score</td>
+<td>广泛使用、开源（作者主张）</td>
+<td>预期影响：失去单一知识基打分参考（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>GNINA 对接</td>
+<td>CNN 打分函数进行对接与打分</td>
+<td>提供比知识基更精细的机器学习打分</td>
+<td>输入：受体+配体；输出：GNINA score</td>
+<td>基于 CNN 的先进打分（作者主张）</td>
+<td>预期影响：失去机器学习打分维度（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>共识打分模块</td>
+<td>整合 Vina 与 GNINA 结果</td>
+<td>抵消单一打分函数偏差，提高可靠性</td>
+<td>输入：两个打分列表；输出：共识排序</td>
+<td>共识策略在筛选中常用（作者主张）</td>
+<td>预期影响：降低单一打分偏差风险（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>Streamlit GUI</td>
+<td>用户交互与任务提交</td>
+<td>降低使用门槛，实现自动化</td>
+<td>输入：用户输入；输出：任务参数</td>
+<td>作者设计（作者主张）</td>
+<td>预期影响：降低自动化程度与易用性（[Analysis] 预期效应）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。本文为工具/平台类论文，未提供形式化数学公式或打分函数的具体方程。Vina 与 GNINA 的打分函数公式见其原始文献，本文未复述。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：58 个抗病毒核苷类似物</li>
+<li><strong>靶点</strong>：SARS-CoV-2 主蛋白酶（Mpro）</li>
+<li><strong>规模</strong>：58 个分子，单靶点</li>
+<li><strong>指标</strong>：未提供定量指标（如 AUC、enrichment factor 等未在摘要中给出）</li>
+<li><strong>基线</strong>：未提供（未与随机筛选或其他工具对比）</li>
+<li><strong>评测协议</strong>：未提供详细协议（如交叉验证、独立测试集等）</li>
+<li><strong>oracle 输入</strong>：仅 FASTA 和 SMILES，无实验结构输入</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>58 个核苷类似物对 Mpro 的筛选</td>
+<td>VS-Suite 可自动化完成虚拟筛选</td>
+<td>无对比基线（未提供）</td>
+<td>未提供定量结果</td>
+<td>平台可运行、流程可行（作者主张）</td>
+<td>无法证明优于其他筛选方法</td>
+<td>摘要（未提供具体图表）</td>
+</tr>
+<tr>
+<td>Boltz-2 分类能力（前期研究）</td>
+<td>Boltz-2 可区分 binder/non-binder</td>
+<td>前期研究（未提供细节）</td>
+<td>有效分类（作者主张）</td>
+<td>Boltz-2 适合作为前端</td>
+<td>未提供定量指标</td>
+<td>作者前期研究（未提供引用细节）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅验证了 58 个核苷类似物对 Mpro 的筛选流程可行性，未扩展到其他靶点或更大化合物库。</li>
+<li><strong>oracle/真值输入</strong>：仅依赖 FASTA 和 SMILES，无实验结构输入，但未提供与实验结合亲和力数据的对比验证。</li>
+<li><strong>端到端状态</strong>：平台为端到端自动化流程，但验证规模小、单靶点、无定量指标。</li>
+<li><strong>算力成本</strong>：未提供运行时间或资源消耗数据。</li>
+<li><strong>历史数据依赖</strong>：Boltz-2 和 GNINA 依赖其训练数据，本文未讨论其泛化边界。</li>
+<li><strong>模型依赖</strong>：结果高度依赖 Boltz-2 结构预测质量与 Vina/GNINA 打分准确性。</li>
+<li><strong>最难情形</strong>：未测试无晶体结构同源靶点、柔性配体、共价抑制剂等复杂场景。</li>
+<li><strong>群体/领域边界</strong>：仅适用于小分子虚拟筛选，未涉及肽、核酸或其他分子类型。</li>
+<li><strong>不确定性</strong>：未提供置信区间、误差分析或重复性统计。</li>
+</ul>
+<p><strong>有边界的复述</strong>：VS-Suite 在 58 个核苷类似物对 Mpro 的筛选中展示了自动化流程的可行性，但未提供定量性能指标，不能据此断言其筛选准确性优于现有工具。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 验证规模有限（58 分子、单靶点）
+- 平台依赖 Boltz-2 的结构预测能力
+- 共识策略的增益未与单一工具对比量化</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证规模仅 58 分子、单靶点</td>
+<td>可能无法代表一般虚拟筛选场景；结果可能过拟合于 Mpro 体系</td>
+<td>小规模验证不足以支撑「rapid and reliable」的普适性主张</td>
+<td>在多个靶点、更大化合物库（如 &gt;1000 分子）上测试，并与已知活性数据对比</td>
+<td>摘要中未提供更多验证信息</td>
+</tr>
+<tr>
+<td>未提供定量指标</td>
+<td>无法评估共识策略相对单一工具的增益</td>
+<td>共识打分的核心价值主张缺乏量化证据</td>
+<td>计算 Vina-only vs GNINA-only vs consensus 的 enrichment factor / AUC</td>
+<td>摘要未提供任何数值</td>
+</tr>
+<tr>
+<td>Boltz-2 结构质量未独立评估</td>
+<td>若 Boltz-2 预测结构偏差大，后续对接结果可能不可靠</td>
+<td>结构预测误差会向下游传播</td>
+<td>将 Boltz-2 预测结构与实验晶体结构对接结果对比</td>
+<td>作者仅引用前期分类研究，未提供结构质量分析</td>
+</tr>
+<tr>
+<td>无运行时间/资源数据</td>
+<td>无法评估「limited computational resources」主张</td>
+<td>自动化平台的实用性与计算成本直接相关</td>
+<td>报告单分子平均运行时间与硬件配置</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>共识策略未与随机/基线对比</td>
+<td>无法排除「任何流程都能得到类似结果」的替代解释</td>
+<td>需证明共识策略本身带来增益</td>
+<td>设置随机打分或单一工具基线对比</td>
+<td>未提供对比实验</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li><strong>AI 共折叠 + 传统对接的串联范式</strong>：Boltz-2 等共折叠模型可作为无晶体结构靶点的结构来源，与 Vina/GNINA 对接串联，这一思路可直接迁移到其他靶点筛选项目，尤其适用于新发传染病靶点（如本文的 Mpro）。</li>
+<li><strong>共识打分的工程化实现</strong>：多打分函数共识是抵消单一函数偏差的实用策略，可迁移到 MD 模拟后的结合自由能重打分、或 AlphaFold 结构 + 分子动力学（MD）的联合筛选流程。</li>
+<li><strong>Conda 多环境编排模式</strong>：不同 AI 工具依赖环境冲突是常见痛点，conda 多环境编排 + GUI 封装是提高工具链可复现性的工程方案，可迁移到其他多步骤计算流程（如 MD 模拟 + 自由能计算）。</li>
+<li><strong>FASTA + SMILES 作为统一输入接口</strong>：以序列级输入替代结构级输入，大幅降低用户门槛，这一设计理念可迁移到结构预测、对接、MD 模拟的整合平台设计中。</li>
+<li><strong>验证设计的警示</strong>：小规模单靶点验证不足以支撑普适性结论——在设计类似工具论文时，应至少包含多靶点、定量指标（AUC/EF）和基线对比。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>Boltz-2</strong>：与 AlphaFold3 同属共折叠模型家族，本文将其从「结构预测」工具重新定位为「虚拟筛选前端」，这一用法可与其他共折叠模型（如 AlphaFold3、Chai-1）对比验证。</li>
+<li><strong>AutoDock Vina</strong>：经典开源对接工具，其知识基打分函数与 GNINA 的 CNN 打分形成互补，这一组合策略与文献中「consensus docking」思路一致（如结合 Glide + GOLD 的共识策略）。</li>
+<li><strong>GNINA</strong>：基于 CNN 的对接打分工具，其训练数据来自 PDBbind 等数据库，本文未讨论其训练集与 Mpro 体系的领域差异。</li>
+<li><strong>SARS-CoV-2 Mpro 筛选</strong>：与 COVID-19 期间大量虚拟筛选工作（如 Docking@Home、COVID Moonshot）形成对照，本文的差异化在于自动化流程而非新打分函数。</li>
+<li><strong>可迁移领域</strong>：本文的「AI 结构预测 + 传统打分共识」框架可迁移到蛋白质-蛋白质相互作用（PPI）抑制剂筛选、共价抑制剂对接、以及 AlphaFold 预测结构 + MD 模拟的联合工作流。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：多靶点共识虚拟筛选基准测试（Multi-Target Consensus VS Benchmark）
+   - <strong>来源局限/观察</strong>：本文仅验证单靶点（Mpro）、58 分子，无定量指标
+   - <strong>核心假设</strong>：VS-Suite 的共识策略在多个靶点上的 enrichment 显著优于单一 Vina 或 GNINA
+   - <strong>初步方法</strong>：选取 5-10 个具有公开活性数据的靶点（如 DUD-E 子集），运行 VS-Suite 流程，计算 AUC、EF1%、EF5% 并与单一工具对比
+   - <strong>验证方式</strong>：与 DUD-E 基准的已知 decoy 集对比，统计显著性检验
+   - <strong>可能的失败模式</strong>：共识策略在某些靶点上无增益甚至劣于单一工具（如 GNINA 在特定靶点已足够好）
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Boltz-2 结构质量对下游对接打分的误差传播分析（Error Propagation from Boltz-2 to Docking Scores）
+   - <strong>来源局限/观察</strong>：本文未独立评估 Boltz-2 预测结构质量对对接结果的影响
+   - <strong>核心假设</strong>：Boltz-2 预测结构的 RMSD 与对接打分准确性呈负相关，且存在质量阈值
+   - <strong>初步方法</strong>：对同一靶点，比较 Boltz-2 预测结构 vs 实验晶体结构作为对接输入的 Vina/GNINA 打分差异；分析 Boltz-2 的 per-residue confidence（pLDDT）与对接 pose 质量的关系
+   - <strong>验证方式</strong>：与已知共晶结构的配体-靶点对（如 PDBbind）对比，计算 pose RMSD 与打分相关性
+   - <strong>可能的失败模式</strong>：Boltz-2 结构质量对对接打分影响不大，因为对接过程本身会优化构象
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：共识打分权重自适应优化（Adaptive Weight Optimization for Consensus Scoring）
+   - <strong>来源局限/观察</strong>：本文的共识策略为简单并列使用 Vina + GNINA，未涉及权重优化
+   - <strong>核心假设</strong>：不同靶点/配体类型下，Vina 与 GNINA 的相对可靠性不同，自适应权重可提升筛选性能
+   - <strong>初步方法</strong>：在训练集上学习靶点特征（如结合口袋疏水性、配体柔性）到最优权重的映射，在测试集上验证
+   - <strong>验证方式</strong>：与等权共识对比，在多个靶点上比较 EF/AUC
+   - <strong>可能的失败模式</strong>：靶点特征与最优权重的映射关系不稳定，过拟合风险高
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：VS-Suite 扩展到 MD 模拟后重打分流程（VS-Suite + MD Refinement Pipeline）
+   - <strong>来源局限/观察</strong>：本文流程止步于对接打分，未涉及 MD 模拟精修
+   - <strong>核心假设</strong>：对 VS-Suite 初筛 top 分子进行短 MD 模拟 + MM-PBSA 重打分，可进一步提升命中率
+   - <strong>初步方法</strong>：在 VS-Suite 输出 top 10% 分子上运行 10-50 ns MD 模拟，计算 MM-PBSA/MM-GBSA 结合自由能，与对接打分共识排序对比
+   - <strong>验证方式</strong>：在已知活性/非活性数据集上比较重打分前后的 enrichment
+   - <strong>可能的失败模式</strong>：MD 精修的计算成本远高于筛选收益，且 MM-PBSA 精度有限
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：无结构靶点的共折叠 + 对接 + MD 联合筛选框架（Structure-Free VS: Co-folding + Docking + MD）
+   - <strong>来源局限/观察</strong>：本文仅用 Boltz-2 替代结构来源，未充分利用共折叠模型的亲和力预测能力
+   - <strong>核心假设</strong>：Boltz-2 的亲和力预测 + Vina/GNINA 共识 + MD 验证的三级筛选可最大化无结构靶点的筛选精度
+   - <strong>初步方法</strong>：设计三级级联筛选流程，每级用不同方法过滤，评估累积 enrichment 与计算成本
+   - <strong>验证方式</strong>：在 2-3 个无晶体结构但有实验活性数据的靶点上测试
+   - <strong>可能的失败模式</strong>：三级级联的召回率过低，早期过滤误删真阳性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the supplied abstract text</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present VS-Suite, an automated consensus virtual screening platform that integrates Boltz-2 for protein-ligand complex structure prediction with AutoDock Vina and GNINA for docking, using only FASTA and SMILES inputs via a Streamlit-based GUI. They report validation on 58 antiviral nucleoside analogues screened against SARS-CoV-2 main protease (Mpro) and claim the platform is rapid, reliable, and useful for hit identification.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods details, or validation results are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, quantitative validation results, benchmark comparisons, software documentation, and reproducibility details</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially useful software tool that addresses a real need for automated, reproducible virtual screening workflows. However, the evidence presented is insufficient to evaluate the platform's performance, reliability, or novelty. The validation claim is stated without any quantitative results, and the technical details of the integration are not described. The abstract contains several typographical and grammatical errors that obscure meaning. The case for the platform's utility is not established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational chemists, structural biologists, and drug discovery researchers who use virtual screening and seek automated, user-friendly pipelines. The integration of co-folding models with traditional docking tools is timely and could appeal to groups without extensive computational expertise.</li>
+<li><strong>Major strengths</strong> The concept of automating a consensus workflow from sequence and SMILES inputs is practical and addresses reproducibility concerns in docking. The use of Boltz-2 for complex prediction is current and relevant. The availability of the tool on GitHub is a positive step for community adoption.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract claims that validation on 58 antiviral nucleoside analogues against SARS-CoV-2 Mpro supports the platform's utility as a rapid and reliable tool.</li>
+<li><strong>Evidence pointer</strong> Abstract text, validation statement; location not provided</li>
+<li><strong>Concern</strong> No quantitative results are reported. There are no metrics such as enrichment factors, AUC values, hit rates, or comparison against other methods. The claim of reliability is unsupported.</li>
+<li><strong>Why it matters</strong> Without quantitative validation, the reader cannot assess whether the consensus approach improves screening performance over existing tools or whether the platform produces meaningful results.</li>
+<li><strong>Resolution test</strong> Provide a results section with clear metrics, including but not limited to binding affinity distributions, known active versus decoy separation, and comparison to standard docking baselines.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical clarity</li>
+<li><strong>Claim pointer</strong> The abstract states that VS-Suite integrates Boltz-2 for complex structure prediction followed by docking using AutoDock Vina and GNINA.</li>
+<li><strong>Evidence pointer</strong> Abstract text, workflow description; location not provided</li>
+<li><strong>Concern</strong> The workflow is described ambiguously. It is unclear whether both Vina and GNINA are run on the same Boltz-2 generated complexes, how consensus is defined, and how the outputs are combined. The phrase "docking using AutoDock Vina for Gnina" is grammatically unclear.</li>
+<li><strong>Why it matters</strong> Reproducibility and usability depend on a precise description of the pipeline. Ambiguity prevents others from implementing or evaluating the method.</li>
+<li><strong>Resolution test</strong> Provide a detailed workflow diagram and step-by-step description of the integration, including input preparation, parameter settings, and consensus scoring logic.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Novelty and comparative assessment</li>
+<li><strong>Claim pointer</strong> The abstract implies that the consensus approach is improved and useful for rapid screening.</li>
+<li><strong>Evidence pointer</strong> Abstract text, overall claims; location not provided</li>
+<li><strong>Concern</strong> No comparison to existing virtual screening platforms or to the individual components is provided. The claim of improvement is not substantiated.</li>
+<li><strong>Why it matters</strong> The field has many docking platforms and pipelines. Without a benchmark against existing tools or against Vina and GNINA alone, the added value of VS-Suite is unclear.</li>
+<li><strong>Resolution test</strong> Include a comparative study with at least one established platform and with the individual docking tools, using standard benchmark sets and reporting statistical significance.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Language and clarity</li>
+<li><strong>Affected element</strong> Abstract text, first sentence</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Issue</strong> The sentence "Growing the recent advances in artificial intelligence and machine leaning (AI&amp;ML) approaches accelerated small molecules screening against targeted proteins with limited computational resources and time" is grammatically incorrect and unclear.</li>
+<li><strong>Required correction</strong> Rewrite for clarity, for example "Recent advances in artificial intelligence and machine learning (AI&amp;ML) have accelerated small molecule screening against target proteins with limited computational resources and time."</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Language and clarity</li>
+<li><strong>Affected element</strong> Abstract text, validation sentence</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Issue</strong> The sentence "Validation on 58 antiviral nucleoside analogues screened against SARS-CoV-2 main protease (Mpro)" is incomplete and lacks a verb.</li>
+<li><strong>Required correction</strong> Complete the sentence, for example "Validation was performed on 58 antiviral nucleoside analogues screened against SARS-CoV-2 main protease (Mpro)."</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical accuracy</li>
+<li><strong>Affected element</strong> Abstract text, docking tool description</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Issue</strong> The phrase "Autodock Vina and GNINA are widely used docking with knowledge and CNN based scoring functions" is imprecise. AutoDock Vina uses an empirical scoring function, not a knowledge-based one.</li>
+<li><strong>Required correction</strong> Correct the description, for example "AutoDock Vina uses an empirical scoring function, while GNINA employs a convolutional neural network based scoring function."</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Abstract text, software availability</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Issue</strong> The GitHub link is provided, but there is no mention of versioning, dependencies, or usage examples.</li>
+<li><strong>Required correction</strong> State the software version, provide installation instructions, and include a usage example in the full manuscript.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The concept of integrating a co-folding model with docking tools in an automated platform is moderately original, but similar pipelines are emerging. Scientific importance: Potentially relevant to drug discovery, but the importance is not demonstrated without validation data. Interdisciplinary readership: The tool could appeal to computational and medicinal chemists, but the abstract is not accessible to nonspecialists due to unclear writing. Technical soundness: Cannot be assessed from the abstract; the workflow description is ambiguous and validation is absent. Readability for nonspecialists: Poor, due to grammatical errors and undefined terms.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The concept is promising, but the abstract lacks the quantitative validation and technical clarity needed to support the claims. A revised manuscript with full results and a clear workflow description could change this assessment.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that VS-Suite is "rapid and reliable" is unsupported by any quantitative data.</li>
+<li>The claim that the consensus approach is "improved" is unsupported without comparative benchmarks.</li>
+<li>The claim that Boltz-2 "classifies binders and non-binders effectively" is referenced as prior work but not substantiated in this abstract.</li>
+<li>The validation on 58 antiviral nucleoside analogues is stated but no results are provided, making the outcome unassessable.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

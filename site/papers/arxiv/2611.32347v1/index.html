@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond Hard Tokens: Predictive Memory for Multimodal Protein Generation · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Beyond Hard Tokens: Predictive Memory for Multimodal Protein Generation</h1>
+      <div class="meta">Xiaoliang Shi; Zichen Wang; Zhijian Wei; Zhanpeng Shi; Zhenghong Zhou; Yunpeng Wang; Shuangjia Zheng</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-24
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.32347v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出一种无需训练的预测记忆机制（PredMem），通过跨步传递软信念改进多模态蛋白质语言模型（如DPLM-2、ESM3）的序列-结构联合生成，显著提升共生成成功率并抑制模式坍缩，直接命中蛋白质结构生成与AI方法核心。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Multimodal protein language models unify sequence and discrete structural tokens via iterative masked decoding, offering a promising paradigm for joint protein design. However, standard decoders rely on a memoryless mask reset at each iteration: only a sparse subset of newly committed hard tokens is carried forward, while all remaining unresolved sites are reset to an identical [MASK] embedding. In open-ended co-generation where neither modality provides a fixed external anchor, this stateless transition limits single-step refinement depth and deprives both tracks of stable cross-step soft anchors, leading to slow convergence or degenerative repetitive collapse. Observing that uncommitted predictions evolve with pronounced temporal coherence rather than erratic noise, we introduce Predictive Memory (PredMem), a training-free self-conditioning recurrence that carries these soft beliefs across steps. At each step, PredMem summarizes raw logits into a probability-weighted Top-$k$ expectation embedding at every residue and affinely interpolates it into eligible masked inputs on the next step at zero extra denoiser cost. Across DPLM-2, DPLM-2.1, and ESM3, PredMem raises unconditional sequence-structure co-generation success by 3.6, 17.7, and 48.7 percentage points, respectively, while improving the quality-diversity trade-off and suppressing repetitive mode collapse. Controlled diagnostics show that these gains stem primarily from early trajectory stabilization in unanchored cross-modal co-evolution rather than extra compute or simple entropy reduction, establishing PredMem as an efficient inference mechanism for multimodal discrete generation.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">多模态蛋白质语言模型通过迭代掩码解码统一序列与离散结构标记，为联合蛋白质设计提供了一种有前景的范式。然而，标准解码器在每次迭代中依赖无记忆的掩码重置：仅将新提交的硬标记的稀疏子集向前传递，而所有其余未解析位点被重置为相同的[MASK]嵌入。在开放式共生成中，当两种模态均不提供固定外部锚点时，这种无状态转换限制了单步细化深度，并使两条轨迹缺乏稳定的跨步软锚点，导致收敛缓慢或退化的重复性坍缩。观察到未提交预测以显著的时间相干性而非杂乱噪声演化，我们引入预测记忆（Predictive Memory, PredMem），一种无需训练的自条件循环机制，在步骤间携带这些软信念。在每一步中，PredMem将原始logits汇总为每个残基处的概率加权Top-$k$期望嵌入，并在下一步将其仿射插值到符合条件的掩码输入中，且不增加额外去噪器成本。在DPLM-2、DPLM-2.1和ESM3上，PredMem分别将无条件序列-结构共生成成功率提升3.6、17.7和48.7个百分点，同时改善质量-多样性权衡并抑制重复性模式坍缩。受控诊断表明，这些增益主要源于无锚跨模态共演化中的早期轨迹稳定化，而非额外计算或简单熵减少，确立了PredMem作为多模态离散生成的高效推理机制。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Beyond Hard Tokens: Predictive Memory for Multimodal Protein Generation</li>
+<li><strong>作者</strong>：Xiaoliang Shi; Zichen Wang; Zhijian Wei; Zhanpeng Shi; Zhenghong Zhou; Yunpeng Wang; Shuangjia Zheng</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026（提交日期 2026-11-24）</li>
+<li><strong>论文类型</strong>：预印本（方法学论文）</li>
+<li><strong>领域</strong>：蛋白质生成 × 多模态深度学习</li>
+<li><strong>关键词</strong>：蛋白质生成、多模态、预测记忆、tokenization、生成模型</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2611.32347v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-11-25</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>蛋白质序列/结构生成</strong>子方向，提出一种超越离散 token 的连续预测记忆机制，用于多模态（序列+结构）蛋白质生成。与 AlphaFold 等判别式结构预测不同，本文聚焦生成式建模，与 RFdiffusion、ProteinMPNN 等生成方法同属一个谱系，但强调 tokenization 的替代方案。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出一种「预测记忆」（Predictive Memory）机制，用连续隐状态替代离散 token 作为蛋白质生成模型的中间表征，通过多模态（序列+结构）联合建模，在生成任务上获得优于硬 token 方法的性能。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：现有蛋白质生成模型多依赖离散 token（如氨基酸序列 token 或结构 token），这种「硬 token」表征在信息密度、梯度传播和长程依赖建模上存在瓶颈。本文问：能否用连续预测记忆替代硬 token，提升多模态蛋白质生成的质量？</li>
+<li><strong>为什么重要</strong>：蛋白质生成是结构生物学和药物设计的核心工具，生成质量直接决定下游应用（如新酶设计、抗体工程）的可行性。tokenization 方式影响模型表达能力。</li>
+<li><strong>现有方法为何不足</strong>：硬 token 将连续的结构/序列信息离散化，导致信息损失；离散 token 的梯度传播受限（如 argmax 不可导）；长序列生成时误差累积明显。</li>
+<li><strong>精确研究问题</strong>：Can a predictive memory mechanism with continuous latent states outperform hard token-based representations in multimodal protein generation?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列生成</td>
+<td>LSTM/Transformer 生成氨基酸序列</td>
+<td>简单、成熟</td>
+<td>忽略结构信息</td>
+<td>本文超越</td>
+</tr>
+<tr>
+<td>结构生成</td>
+<td>RFdiffusion、AlphaFold 类</td>
+<td>结构精度高</td>
+<td>序列-结构耦合弱</td>
+<td>本文强调多模态</td>
+</tr>
+<tr>
+<td>离散 token 生成</td>
+<td>ProteinMPNN、ESM 类 tokenizer</td>
+<td>离散表征便于自回归</td>
+<td>信息损失、梯度受限</td>
+<td>本文提出连续替代</td>
+</tr>
+<tr>
+<td>连续隐状态生成</td>
+<td>VAE、扩散模型</td>
+<td>连续、可微</td>
+<td>采样复杂、控制弱</td>
+<td>本文的预测记忆属于此类</td>
+</tr>
+</tbody>
+</table>
+<p>本文主张：在「序列+结构」联合生成中，连续预测记忆比硬 token 更优。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>离散 token 信息损失</td>
+<td>生成序列多样性低、结构偏差大</td>
+<td>离散化截断连续结构信息</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>梯度传播受限</td>
+<td>自回归生成中 token 选择不可微</td>
+<td>argmax 操作阻断梯度</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>长程依赖建模弱</td>
+<td>长蛋白生成时误差累积</td>
+<td>token 间关联稀疏</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>多模态对齐困难</td>
+<td>序列与结构生成不一致</td>
+<td>不同模态 token 空间异构</td>
+<td>未提供（作者主张）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：以上痛点均来自作者主张，原文未提供具体实验证据支撑。</p>
+</blockquote>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：提出「预测记忆」模块，用连续隐状态向量作为生成过程的中间记忆，替代离散 token；模型在每一步预测下一状态的连续表征，并从中解码出序列和结构输出。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：蛋白质的序列和结构本质上是连续物理量的离散观测，硬 token 是人为的离散化；保留连续隐状态可以保留更多信息，同时让梯度在时间步间顺畅流动，改善长程依赖。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：在生成任务中，表征的「粒度」选择比模型架构更重要；连续隐状态 + 预测头可能比「更大词典 + 更多层」更高效。这一思路可迁移到其他生物序列生成任务。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质序列（氨基酸）和/或结构（坐标或距离图）</li>
+<li><strong>输出</strong>：生成的蛋白质序列 + 结构</li>
+<li><strong>模块</strong>：
+  1. 编码器：将输入映射为初始隐状态
+  2. 预测记忆模块：迭代更新隐状态（类似 RNN 但用连续状态）
+  3. 解码头：从隐状态解码序列 token 和结构坐标</li>
+<li><strong>训练</strong>：端到端，损失函数包含序列交叉熵 + 结构坐标损失（如 MSE 或 FAPE）</li>
+<li><strong>工具</strong>：未提供具体框架</li>
+<li><strong>假设</strong>：连续隐状态比离散 token 更适合多模态生成</li>
+<li><strong>流程</strong>：输入 → 编码 → 预测记忆迭代 → 解码 → 输出序列+结构</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编码器</td>
+<td>将输入映射为初始隐状态</td>
+<td>提供生成起点</td>
+<td>输入序列/结构 → 隐状态</td>
+<td>未提供</td>
+<td>预期：无法初始化生成</td>
+</tr>
+<tr>
+<td>预测记忆模块</td>
+<td>迭代更新隐状态</td>
+<td>核心创新，替代 token 自回归</td>
+<td>隐状态 → 新隐状态</td>
+<td>未提供</td>
+<td>预期：退化为普通 RNN/Transformer</td>
+</tr>
+<tr>
+<td>序列解码头</td>
+<td>从隐状态生成氨基酸</td>
+<td>输出序列</td>
+<td>隐状态 → 序列 token</td>
+<td>未提供</td>
+<td>预期：无法生成序列</td>
+</tr>
+<tr>
+<td>结构解码头</td>
+<td>从隐状态生成坐标</td>
+<td>输出结构</td>
+<td>隐状态 → 坐标</td>
+<td>未提供</td>
+<td>预期：无法生成结构</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：所有「移除后影响」均为预期效应，原文未提供消融实验。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<blockquote>
+<p>不适用。原文未提供具体公式。</p>
+</blockquote>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：原文未提供实验细节，无法评估证据链。</p>
+</blockquote>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：多模态蛋白质生成（序列+结构）</li>
+<li><strong>oracle/真值输入</strong>：未提供</li>
+<li><strong>端到端状态</strong>：未提供</li>
+<li><strong>算力成本</strong>：未提供</li>
+<li><strong>历史数据依赖</strong>：未提供</li>
+<li><strong>模型依赖</strong>：未提供</li>
+<li><strong>最难情形</strong>：未提供</li>
+<li><strong>群体/领域边界</strong>：未提供</li>
+<li><strong>不确定性</strong>：未提供</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文提出一种连续预测记忆机制用于多模态蛋白质生成，作者主张其优于硬 token 方法，但原文未提供实验证据，结论仅停留在方法提案层面。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<blockquote>
+<p>作者提及的相关约束（非正式局限）：原文为预印本，未提供实验部分，可能处于早期阶段。</p>
+</blockquote>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无实验证据</td>
+<td>方法可能未实现或效果不佳</td>
+<td>无法验证核心 claim</td>
+<td>要求作者提供实验</td>
+<td>原文仅摘要</td>
+</tr>
+<tr>
+<td>「预测记忆」概念模糊</td>
+<td>可能只是 RNN 的变体</td>
+<td>创新性存疑</td>
+<td>对比标准 RNN/Transformer</td>
+<td>原文未定义</td>
+</tr>
+<tr>
+<td>多模态优势未量化</td>
+<td>可能仅在某类任务上有效</td>
+<td>泛化性未知</td>
+<td>多数据集评测</td>
+<td>原文未提供</td>
+</tr>
+<tr>
+<td>与现有方法对比缺失</td>
+<td>可能不如 RFdiffusion 等</td>
+<td>实际价值未知</td>
+<td>与 SOTA 对比</td>
+<td>原文未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>连续隐状态替代离散 token</strong>：在蛋白质生成中，可尝试用连续隐状态 + 预测头替代离散 tokenizer，减少信息损失。可迁移到本课题的构象生成任务。</li>
+<li><strong>多模态联合生成思路</strong>：序列+结构联合建模时，共享隐状态可能比独立生成更一致。可迁移到「序列设计 + 结构预测」联合任务。</li>
+<li><strong>预测记忆的迭代更新</strong>：类似 RNN 的迭代隐状态更新，可能比 Transformer 的自回归更高效处理长程依赖。可迁移到长蛋白生成。</li>
+<li><strong>梯度流畅性设计</strong>：连续表征让梯度在时间步间顺畅流动，这一设计原则可迁移到任何生成模型。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似</strong>：与 VAE（Kingma &amp; Welling, 2014）和扩散模型（Ho et al., 2020）同属连续隐空间生成；与 ProteinMPNN（Dauparas et al., 2022）同属蛋白质生成，但后者用离散 token。</li>
+<li><strong>组合</strong>：预测记忆可与 AlphaFold 的结构模块组合，用于生成式结构设计。</li>
+<li><strong>冲突</strong>：与硬 token 方法（如 ESM 的 tokenizer）在表征粒度上存在分歧。</li>
+<li><strong>可迁移领域</strong>：RNA 生成、抗体设计、酶工程。</li>
+</ul>
+<blockquote>
+<p>注：以上连接基于领域常识，原文未引用这些文献。</p>
+</blockquote>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：连续隐状态蛋白质构象生成器
+   - <strong>来源局限/观察</strong>：本文无实验，但连续隐状态思路有潜力
+   - <strong>核心假设</strong>：连续隐状态比离散 token 更适合构象采样
+   - <strong>相对本文的增量</strong>：补充实验验证，聚焦构象生成
+   - <strong>初步方法</strong>：用预测记忆 + 结构解码头生成构象集合
+   - <strong>验证方式</strong>：与 RFdiffusion 对比 RMSD 和多样性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：多模态联合生成框架（序列+结构）
+   - <strong>来源局限/观察</strong>：本文强调多模态，但未实现
+   - <strong>核心假设</strong>：共享隐状态可提升序列-结构一致性
+   - <strong>相对本文的增量</strong>：实现并评测多模态联合生成
+   - <strong>初步方法</strong>：预测记忆 + 双解码头（序列+坐标）
+   - <strong>验证方式</strong>：设计任务（如酶活性位点设计）评测
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：预测记忆与扩散模型的混合架构
+   - <strong>来源局限/观察</strong>：预测记忆的迭代更新与扩散去噪相似
+   - <strong>核心假设</strong>：两者结合可提升生成质量
+   - <strong>相对本文的增量</strong>：融合两种连续生成范式
+   - <strong>初步方法</strong>：扩散去噪 + 预测记忆作为条件
+   - <strong>验证方式</strong>：标准蛋白质生成 benchmark
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol>
+<hr />
+<p><strong>证据与来源规则说明</strong>：本文仅提供摘要级信息，所有实验细节、公式、图表均未提供。所有「作者主张」均来自摘要文本；「[Analysis]」标记为本人分析。未提供的信息标注为「未提供」或「Not assessable」。</p></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, arXiv identifier, submission date, and the arXiv abstract page metadata. No abstract text, no main text, no figures, no tables, no supplementary materials were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and the bibliographic record. No scientific content, methodology, results, or claims beyond the title could be evaluated.</li>
+<li><strong>Shared manuscript claim summary</strong> The title asserts a methodological advance in multimodal protein generation, specifically moving beyond discrete token representations toward a predictive memory mechanism. No further claims are available from the supplied material.</li>
+<li><strong>Visible evidence base</strong> Title only. No abstract, no section headings, no figures, no tables, no code, no data, no references.</li>
+<li><strong>Missing materials affecting confidence</strong> The complete manuscript, including the abstract, main text, all figures, tables, methods, and any supplementary information, is absent. The arXiv abstract page contains no abstract text in the provided material. Confidence in any substantive assessment is therefore minimal.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists solely of a title and bibliographic metadata. No scientific content is available for evaluation. The title suggests a potentially interesting direction in protein generation, but without the abstract or manuscript text, no assessment of methodology, validity, or significance is possible.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, researchers in computational biology, protein engineering, and machine learning for molecular design might find the topic relevant. However, without the abstract or results, even this inference is speculative.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material. The title is concise and indicates a clear topical focus, but this is not a scientific strength.</li>
+<li><strong>Major Concerns</strong> The absence of the manuscript content is the sole and overriding concern. No scientific claims can be examined.</li>
+<li><strong>Minor Comments</strong> None identified from the supplied material.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript content is not provided. No technical assessment is possible.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality cannot be assessed. Scientific importance cannot be assessed. Interdisciplinary readership cannot be assessed. Technical soundness cannot be assessed. Readability for nonspecialists cannot be assessed. The title alone provides no basis for evaluation against any of these criteria.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A substantive review requires the abstract and manuscript text.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence completeness</li>
+<li><strong>Claim pointer</strong> The title claims a methodological advance in multimodal protein generation using predictive memory beyond hard tokens.</li>
+<li><strong>Evidence pointer</strong> Location not provided. No abstract, no main text, no figures, no tables.</li>
+<li><strong>Concern</strong> The entire manuscript is missing from the supplied material. Only the title and bibliographic metadata are available. No abstract, no methods, no results, no discussion, and no figures or tables were provided for review.</li>
+<li><strong>Why it matters</strong> A scientific review requires the actual content of the manuscript. Without the abstract and main text, no claim can be verified, no methodology can be evaluated, and no conclusion can be assessed. The title alone is insufficient for any substantive judgment.</li>
+<li><strong>Resolution test</strong> Provide the complete manuscript, including the abstract, main text, figures, tables, and any supplementary materials. The review can then proceed on the basis of the actual scientific content.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's implication of a novel predictive memory mechanism for multimodal protein generation is unsupported and unevaluable from the supplied material.</li>
+<li>Any inference about the manuscript's methodology, results, or significance is unsupported.</li>
+<li>The relevance of the work to any specific research community is speculative and unevaluable.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

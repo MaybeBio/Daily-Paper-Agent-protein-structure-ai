@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DASTevolve: Evolving executable protein-design programs with large language models · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>DASTevolve: Evolving executable protein-design programs with large language models</h1>
+      <div class="meta">Yiyang Zhao; Zijun Gao; Jinghao Wang; Kewen Wang; Jihong Chen; Chunbin Gu; Pheng-Ann Heng; Chang-Yu Hsieh</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-28
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.25.769346">原文</a>
+      </div>
+      <p class="one-liner">该文提出DASTevolve，利用大语言模型将蛋白质设计任务表示为双抽象语法树并迭代修订设计程序，结合序列优化器实现可追踪的蛋白质结构/序列设计，属于AI驱动的蛋白质设计方法创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein engineering often requires improving one property while preserving others across multiple regions or molecular states. An aggregate score can reveal a poor design yet offer little guidance about which decision to revise. We introduce DASTevolve, which represents a design task as two linked abstract syntax trees. The functional tree specifies objectives and state relationships, and its links to the structural tree identify where edits are permitted for each objective. A large language model (LLM), as inspired by the recent works on coding agents, proposes program revisions from evaluation feedback, and a sequence optimizer searches within the compiled constraints. In an α-synuclein binder-design ablation with 2,000 candidate evaluations per method, the best feasible DASTevolve candidate achieved an ESMFold binder-chain confidence score (pLDDT) of 63.1, compared with 52.9 for the strongest of three controls, a single-tree controller. In an enzyme-scaffold redesign comparison with one retained trajectory per condition, four of the first ten accepted proposals under region- and objective-specific feedback revised editing rules or functional mappings. Neither control trajectory showed such revisions over the same window. Additional case studies illustrate how the representation accommodates antibody design, peptide selectivity, and ligand-responsive design. Together, these results show how an LLM can use evaluation feedback to revise an executable protein design program while preserving a traceable link from functional objectives to individual sequence edits.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质工程通常需要在多个区域或分子状态下改进某一性质，同时保持其他性质不变。一个综合评分可能揭示设计不佳，却对应修改哪个决策提供很少指导。我们引入DASTevolve，它将设计任务表示为两个关联的抽象语法树。功能树指定目标和状态关系，其与结构树的链接标识每个目标允许编辑的位置。受近期编码智能体工作启发，大语言模型（LLM）根据评估反馈提出程序修订，序列优化器在编译后的约束内进行搜索。在α-突触核蛋白结合体设计消融实验中，每种方法评估2,000个候选，DASTevolve最佳可行候选的ESMFold结合链置信度评分（pLDDT）达到63.1，而三个对照组中最强的单树控制器为52.9。在酶支架重新设计比较中，每种条件保留一条轨迹，在区域和目标特定反馈下，前十个接受提案中有四个修订了编辑规则或功能映射。两个对照轨迹在同一窗口内均未显示此类修订。额外案例研究展示了该表示如何适应抗体设计、肽选择性和配体响应设计。综合来看，这些结果展示了LLM如何利用评估反馈修订可执行的蛋白质设计程序，同时保持从功能目标到单个序列编辑的可追溯链接。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：DASTevolve: Evolving executable protein-design programs with large language models</li>
+<li><strong>作者</strong>：Yiyang Zhao; Zijun Gao; Jinghao Wang; Kewen Wang; Jihong Chen; Chunbin Gu; Pheng-Ann Heng; Chang-Yu Hsieh</li>
+<li><strong>单位</strong>：未提供（作者所属机构未在摘要中列出）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 实验验证）</li>
+<li><strong>领域</strong>：蛋白质设计 × 大语言模型（LLM）驱动的程序化设计</li>
+<li><strong>关键词</strong>：蛋白质设计、抽象语法树（AST）、LLM 编码代理、序列优化、可执行设计程序</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.25.769346</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-01（假设）</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>序列设计</strong>子方向，核心创新在于将蛋白质设计任务表示为<strong>双抽象语法树（DAST）</strong>——功能树与结构树——并用 LLM 作为编码代理，基于评估反馈迭代修订可执行设计程序。与 AlphaFold 等结构预测方法不同，本文聚焦于<strong>设计决策的可解释性与可追溯性</strong>，而非预测精度本身；与 MD 模拟或分子对接不同，本文不涉及物理采样，而是将设计约束编译为可搜索空间。该文处于「LLM 驱动的蛋白质设计」与「程序化生物设计」的交叉前沿。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出 DASTevolve，将蛋白质设计任务表示为功能树与结构树链接的双抽象语法树，用 LLM 基于评估反馈迭代修订可执行设计程序，并在 α-synuclein 结合物设计中使最佳可行候选的 ESMFold pLDDT 达到 63.1（对照为 52.9），同时展示了该方法在抗体设计、肽选择性和配体响应设计中的适用性。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：蛋白质工程常需在多个区域或多个分子状态下同时优化一个性质并保持其他性质，但聚合评分只能揭示设计不佳，却无法指出应修改哪个决策。如何让设计过程既保持可执行性，又能从评估反馈中定位并修订具体的编辑规则？</li>
+<li><strong>为什么重要</strong>：蛋白质设计是多目标、多约束的决策问题。现有端到端生成模型（如扩散模型、自回归生成）缺乏对设计决策的显式表示，难以在失败后定位问题；而人工专家迭代又受限于速度与规模。若能让 LLM 像修改代码一样修改设计程序，则可实现可解释、可追溯、可自动化的设计闭环。</li>
+<li><strong>现有方法为何不足</strong>：单一评分函数或单一树结构控制器无法区分「改哪个区域」「改哪个目标」；端到端模型缺乏中间表示，无法支持细粒度修订；传统序列优化（如遗传算法）缺乏语义层面的目标-编辑映射。</li>
+<li><strong>精确研究问题</strong>：Can an LLM, given evaluation feedback, revise an executable protein-design program represented as linked abstract syntax trees, such that the revised program yields feasible designs with improved target properties while preserving traceability from functional objectives to individual sequence edits?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文摘要与引言推断，标注为「仅本文框架」——因未提供全文，无法核验外部文献引用细节。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 物理模拟时代</td>
+<td>MD、对接、Rosetta</td>
+<td>高精度、物理可解释</td>
+<td>计算昂贵、难以覆盖大序列空间</td>
+<td>本文不依赖物理模拟，但可与其结合</td>
+</tr>
+<tr>
+<td>2. 深度学习预测时代</td>
+<td>AlphaFold、ESMFold</td>
+<td>高精度结构预测</td>
+<td>预测≠设计，无法直接生成满足多约束的序列</td>
+<td>本文用 ESMFold 作为评估器（oracle）</td>
+</tr>
+<tr>
+<td>3. 生成式设计时代</td>
+<td>扩散模型、自回归生成、GAN</td>
+<td>可生成新颖序列</td>
+<td>缺乏可解释性、难以定位失败原因、多目标控制弱</td>
+<td>本文的对比对象</td>
+</tr>
+<tr>
+<td>4. 程序化设计时代</td>
+<td>编码代理（coding agents）、LLM 程序合成</td>
+<td>可执行、可调试、可追溯</td>
+<td>尚未系统应用于蛋白质设计</td>
+<td><strong>本文位置</strong>：将双 AST 表示 + LLM 修订引入蛋白质设计</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：在「生成式设计」与「程序化设计」之间架桥——用 AST 表示设计决策，用 LLM 模拟人类专家的修订行为，用序列优化器在编译约束内搜索。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>聚合评分缺乏可操作性</td>
+<td>一个评分低，但不知道改哪里</td>
+<td>单一标量无法编码多区域、多目标的编辑许可</td>
+<td>摘要：「An aggregate score can reveal a poor design yet offer little guidance about which decision to revise」</td>
+</tr>
+<tr>
+<td>多目标冲突难以调和</td>
+<td>改进一个性质破坏另一个</td>
+<td>不同目标可能作用于不同区域或不同分子状态，缺乏显式映射</td>
+<td>摘要：「often requires improving one property while preserving others across multiple regions or molecular states」</td>
+</tr>
+<tr>
+<td>现有生成模型不可调试</td>
+<td>端到端生成无法定位失败原因</td>
+<td>缺乏中间表示，决策过程不可见</td>
+<td>摘要：「little guidance about which decision to revise」暗示现有方法无此能力</td>
+</tr>
+<tr>
+<td>设计决策不可追溯</td>
+<td>无法从功能目标追溯到具体序列编辑</td>
+<td>缺乏功能树到结构树的链接</td>
+<td>摘要：「preserving a traceable link from functional objectives to individual sequence edits」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>将蛋白质设计任务编码为<strong>双抽象语法树（DAST）</strong>：
+- <strong>功能树</strong>：定义设计目标（objectives）与状态关系（state relationships）
+- <strong>结构树</strong>：定义序列/结构上的可编辑位置
+- <strong>链接</strong>：功能树节点与结构树节点之间的边，指明每个目标允许编辑哪些区域</p>
+<p>LLM 作为编码代理，接收评估反馈（evaluation feedback），提出程序修订（program revisions）；序列优化器在编译后的约束内搜索候选序列。</p>
+<h3>2) 核心洞察</h3>
+<p><strong>设计决策可以像代码一样被表示、调试和修订。</strong> 将蛋白质设计从「黑箱生成」转化为「可执行程序 + 反馈驱动修订」，使得：
+- 失败时可定位到具体编辑规则或功能映射
+- 多目标约束可显式编码为树结构中的链接
+- LLM 的代码修订能力可迁移到生物设计领域</p>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>表示决定可调试性</strong>：任何 AI 辅助设计系统，若希望从失败中学习，必须有一个可分解、可定位的中间表示。AST 是一种通用选择，其他领域（如分子设计、材料设计）也可借鉴。</li>
+<li><strong>LLM 的「编码智能」可迁移</strong>：LLM 在代码修订上的能力（理解反馈、定位 bug、提出修复）可被重新用于任何「程序化」任务，蛋白质设计只是其中一例。</li>
+<li><strong>双树结构解耦「目标」与「操作」</strong>：将「要优化什么」与「能改哪里」分离，是处理多目标约束的通用策略。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：设计任务描述（目标、状态关系、可编辑区域）、初始设计程序（或模板）</li>
+<li><strong>输出</strong>：修订后的可执行设计程序 + 优化后的候选序列</li>
+<li><strong>模块</strong>：
+  1. <strong>DAST 表示模块</strong>：将任务解析为功能树 + 结构树 + 链接
+  2. <strong>LLM 修订模块</strong>：接收评估反馈，提出程序修订（修改编辑规则、功能映射等）
+  3. <strong>序列优化器</strong>：在编译后的约束内搜索序列
+  4. <strong>评估器（oracle）</strong>：如 ESMFold，计算候选序列的结构置信度（pLDDT）</li>
+<li><strong>训练</strong>：未提及显式训练过程；LLM 为预训练模型，通过提示（prompting）驱动修订</li>
+<li><strong>工具</strong>：LLM（具体型号未提供）、ESMFold（作为评估器）、序列优化器（具体算法未提供）</li>
+<li><strong>反馈回路</strong>：候选序列 → 评估器打分 → 反馈给 LLM → LLM 修订程序 → 新候选序列</li>
+<li><strong>假设</strong>：</li>
+<li>设计任务可被充分表示为双 AST 结构</li>
+<li>LLM 能理解评估反馈并生成有效的程序修订</li>
+<li>序列优化器能在编译约束内找到可行解</li>
+</ul>
+<p><strong>文字流程</strong>：</p>
+<pre><code>设计任务描述 → 构建 DAST（功能树 + 结构树 + 链接）
+→ 初始程序 → 序列优化器生成候选序列
+→ 评估器（ESMFold）打分 → 反馈给 LLM
+→ LLM 提出程序修订（修改编辑规则/功能映射）
+→ 更新 DAST → 重新优化 → 迭代直至满足条件
+</code></pre>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAST 表示</td>
+<td>将设计任务编码为功能树+结构树+链接</td>
+<td>提供可定位、可修订的中间表示</td>
+<td>输入：任务描述；输出：双树结构</td>
+<td>摘要：「represents a design task as two linked abstract syntax trees」</td>
+<td>预期影响：失去可追溯性，退化为黑箱生成（[Analysis] 预期效应，未实测）</td>
+</tr>
+<tr>
+<td>LLM 修订模块</td>
+<td>基于评估反馈提出程序修订</td>
+<td>模拟人类专家的迭代修订行为</td>
+<td>输入：评估反馈+当前程序；输出：修订后的程序</td>
+<td>酶支架重设计中「four of the first ten accepted proposals under region- and objective-specific feedback revised editing rules or functional mappings」</td>
+<td>实测影响：移除后无修订能力，对照轨迹无此类修订</td>
+</tr>
+<tr>
+<td>序列优化器</td>
+<td>在编译约束内搜索序列</td>
+<td>将程序转化为具体候选序列</td>
+<td>输入：编译后的约束；输出：候选序列</td>
+<td>摘要：「a sequence optimizer searches within the compiled constraints」</td>
+<td>预期影响：无优化器则只能依赖 LLM 直接生成序列，搜索空间受限（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>评估器（ESMFold）</td>
+<td>计算候选序列的结构置信度</td>
+<td>提供量化反馈信号</td>
+<td>输入：候选序列；输出：pLDDT 分数</td>
+<td>α-synuclein 实验中 pLDDT 63.1 vs 52.9</td>
+<td>预期影响：无评估器则无反馈信号，LLM 无法迭代（[Analysis] 预期效应）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用——本文摘要中未提供任何数学公式。方法核心为 AST 表示与 LLM 修订，不涉及显式数学公式。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<h3>数据集/群体、规模、指标、基线、预算、骨干/仪器、oracle 输入、评测协议</h3>
+<ul>
+<li><strong>实验 1：α-synuclein 结合物设计消融</strong></li>
+<li>规模：2,000 次候选评估/方法</li>
+<li>指标：ESMFold binder-chain pLDDT</li>
+<li>基线：三种对照方法（最强为「单树控制器」single-tree controller）</li>
+<li>Oracle：ESMFold</li>
+<li>
+<p>评测协议：比较各方法的最佳可行候选的 pLDDT</p>
+</li>
+<li>
+<p><strong>实验 2：酶支架重设计对比</strong></p>
+</li>
+<li>规模：每个条件保留一条轨迹</li>
+<li>指标：前十个被接受提案中修订编辑规则或功能映射的数量</li>
+<li>基线：两种对照轨迹</li>
+<li>
+<p>评测协议：比较 DASTevolve 与对照在相同窗口内的修订行为</p>
+</li>
+<li>
+<p><strong>实验 3：案例研究</strong></p>
+</li>
+<li>范围：抗体设计、肽选择性、配体响应设计</li>
+<li>规模：未提供具体数字</li>
+<li>指标：定性展示表示方法的适用性</li>
+</ul>
+<h3>实验表格</h3>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>α-synuclein 消融</td>
+<td>DAST 表示 + LLM 修订优于单树控制器</td>
+<td>2,000 次评估/方法；对照为单树控制器等三种</td>
+<td>DASTevolve 最佳可行候选 pLDDT 63.1 vs 对照最强 52.9</td>
+<td>双树表示 + 反馈修订能产生更优的可行设计</td>
+<td>未证明在多种蛋白/多种指标上普遍更优；仅一个靶点</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>酶支架重设计</td>
+<td>区域/目标特定反馈能触发程序修订</td>
+<td>每个条件保留一条轨迹；对照为无特定反馈的轨迹</td>
+<td>前十个接受提案中 4 个修订了编辑规则或功能映射；对照为 0</td>
+<td>特定反馈能引导 LLM 修订设计程序</td>
+<td>样本量极小（每条轨迹），无法统计显著；未报告最终设计质量</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>案例研究</td>
+<td>DAST 表示可泛化到多种设计任务</td>
+<td>无定量对比</td>
+<td>定性展示抗体设计、肽选择性、配体响应设计</td>
+<td>表示方法具有任务通用性</td>
+<td>无定量指标，无法评估实际性能</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文方法适用于「多区域、多状态、多目标」的蛋白质设计任务，尤其是需要同时优化一个性质并保持其他性质的情形。</li>
+<li><strong>Oracle 输入</strong>：评估器为 ESMFold（结构预测模型），其 pLDDT 分数作为反馈信号。这意味着结论受限于 ESMFold 的预测精度——pLDDT 高不等于实验验证的结合亲和力高。</li>
+<li><strong>端到端状态</strong>：本文并非端到端「序列→实验验证」的闭环，而是「序列→结构置信度」的闭环。实验验证（如表面等离子体共振、ITC）未在摘要中提及。</li>
+<li><strong>算力成本</strong>：未提供 LLM 推理与序列优化的具体计算成本。</li>
+<li><strong>历史数据依赖</strong>：LLM 为预训练模型，其修订能力依赖于预训练语料中的编码知识；未提及针对蛋白质设计的微调。</li>
+<li><strong>最难情形</strong>：摘要未报告失败案例或方法失效的条件。</li>
+<li><strong>群体/领域边界</strong>：验证仅覆盖 α-synuclein 结合物、酶支架、抗体、肽、配体响应设计；未涉及膜蛋白、 intrinsically disordered proteins 等复杂体系。</li>
+<li><strong>不确定性</strong>：未提供置信区间、重复实验次数或统计检验。</li>
+</ul>
+<p><strong>有边界的复述</strong>：在 α-synuclein 结合物设计任务中，DASTevolve 在 2,000 次候选评估预算下，其最佳可行候选的 ESMFold pLDDT 达到 63.1，高于单树控制器对照的 52.9；在酶支架重设计中，区域/目标特定反馈能触发 LLM 修订设计程序（4/10 vs 0/10）。这些结果支持「双 AST 表示 + LLM 反馈修订」在特定设计任务中的可行性，但不支持其在所有蛋白质设计任务中的普遍优越性。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。作者未在摘要中列出 Limitations 部分。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 摘要中「with 2,000 candidate evaluations per method」暗示评估预算有限，但未明确说明这是否为局限。
+- 「four of the first ten accepted proposals」的表述暗示样本量小，但作者未将其标注为局限。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅一个靶点（α-synuclein）的定量验证</td>
+<td>63.1 vs 52.9 的差异可能不具泛化性；可能该靶点恰好适合 AST 表示</td>
+<td>若方法仅对特定靶点有效，则其宣称的通用性不成立</td>
+<td>在 5-10 个不同靶点（不同大小、不同二级结构、不同结合界面）上重复消融实验</td>
+<td>摘要仅报告一个靶点的定量结果</td>
+</tr>
+<tr>
+<td>酶支架重设计样本量极小（每条轨迹 10 个提案）</td>
+<td>4/10 vs 0/10 的差异可能由随机性导致</td>
+<td>小样本下无法排除偶然性</td>
+<td>增加轨迹数量（≥10 条），报告分布与置信区间</td>
+<td>摘要：「four of the first ten accepted proposals」</td>
+</tr>
+<tr>
+<td>ESMFold pLDDT 作为唯一评估指标</td>
+<td>pLDDT 是结构置信度，非结合亲和力或功能活性；高 pLDDT 不等于实验成功</td>
+<td>若 pLDDT 与实验相关性弱，则结论的实际价值有限</td>
+<td>对 DASTevolve 与对照的候选进行实验验证（SPR、ITC、细胞实验）</td>
+<td>摘要仅提及 ESMFold 分数</td>
+</tr>
+<tr>
+<td>未报告失败案例</td>
+<td>方法可能在哪些条件下失效？</td>
+<td>了解失败模式对实际应用至关重要</td>
+<td>系统性地改变任务复杂度、目标数量、状态数量，记录失败率</td>
+<td>摘要未提及失败分析</td>
+</tr>
+<tr>
+<td>LLM 修订的「智能」来源不透明</td>
+<td>修订可能只是表面语法调整，而非真正的设计逻辑改进</td>
+<td>若 LLM 不理解蛋白质设计原理，则方法的上限有限</td>
+<td>分析修订前后程序的结构差异，检查是否涉及非平凡的编辑规则变化</td>
+<td>摘要仅报告「修订了编辑规则或功能映射」，未提供具体示例</td>
+</tr>
+<tr>
+<td>与现有方法（扩散模型、遗传算法）的对比不完整</td>
+<td>仅对比了「单树控制器」，未与 SOTA 生成模型对比</td>
+<td>无法判断 DASTevolve 是否优于现有最佳方法</td>
+<td>在相同靶点与预算下对比扩散模型、遗传算法、贝叶斯优化等</td>
+<td>摘要仅提及三种对照，最强为单树控制器</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>双 AST 表示（DAST）</strong>：将设计任务分解为「功能树」（目标与状态关系）与「结构树」（可编辑位置），并用链接显式编码「哪个目标可改哪里」。这一表示可迁移到任何多目标、多区域的蛋白质设计任务，尤其是需要同时优化结合亲和力与特异性、稳定性等场景。</p>
+</li>
+<li>
+<p><strong>LLM 作为设计程序的「调试器」</strong>：将 LLM 从「直接生成序列」的角色转变为「基于反馈修订设计程序」的角色。这利用了 LLM 在代码修订上的既有能力，可迁移到分子对接参数调整、MD 模拟力场选择、AlphaFold 输入特征工程等任务。</p>
+</li>
+<li>
+<p><strong>区域/目标特定反馈的设计</strong>：酶支架实验中，区域和目标特定的反馈（而非聚合分数）能触发更有效的程序修订。这提示：在设计任何 AI 辅助蛋白质设计系统时，反馈信号应尽量分解到「哪个区域、哪个目标」的粒度，而非仅提供单一标量。</p>
+</li>
+<li>
+<p><strong>可执行程序作为中间表示</strong>：将设计决策编码为可执行程序（而非隐式潜变量），使得每一步决策可审计、可回滚、可复用。这对需要可重复性的蛋白质设计流程（如工业酶改造）尤其有价值。</p>
+</li>
+<li>
+<p><strong>评估器（oracle）选择</strong>：本文用 ESMFold 作为快速评估器。可迁移思路：在 MD 模拟或对接流程中，可用轻量级预测器（如 AlphaFold 的 pLDDT、对接打分函数）作为快速筛选器，再用高精度方法（如 FEP、增强采样 MD）验证少量候选。</p>
+</li>
+<li>
+<p><strong>消融设计</strong>：本文通过「单树控制器」作为对照，隔离了「双树表示」的贡献。这种消融策略可迁移到其他蛋白质设计方法评估中，用于区分「表示」与「优化器」各自的贡献。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold / ESMFold</strong>：本文使用 ESMFold 作为评估器，与 AlphaFold 系列的结构预测能力直接相关。可连接 AlphaFold 的 pLDDT 作为置信度指标在蛋白质设计中的应用（如 AlphaFold 引导的序列设计）。</li>
+<li><strong>编码代理（Coding Agents）</strong>：本文明确提到「inspired by the recent works on coding agents」，可连接 GitHub Copilot、SWE-agent 等 LLM 编码代理的迭代调试范式。</li>
+<li><strong>程序合成（Program Synthesis）</strong>：将设计任务表示为 AST 并迭代修订，与程序合成领域的「语法引导合成」（Syntax-Guided Synthesis）有方法论上的亲缘性。</li>
+<li><strong>蛋白质设计中的表示学习</strong>：与隐式表示（如扩散模型、VAE）相比，本文的显式 AST 表示更接近「可解释 AI」路线，可连接可解释机器学习在蛋白质设计中的应用。</li>
+<li><strong>多目标优化</strong>：本文处理的多区域、多状态优化问题，可连接蛋白质工程中的 Pareto 前沿方法、多目标进化算法（如 NSGA-II）。</li>
+<li><strong>定向进化（Directed Evolution）</strong>：本文的「评估-修订」循环在概念上类似于定向进化的「突变-筛选」循环，但将突变从序列层面提升到程序/规则层面。</li>
+<li><strong>分子对接与 MD 模拟</strong>：本文的「功能树-结构树」链接思想可迁移到对接中的柔性残基选择、MD 模拟中的约束设置等场景，作为「哪些区域可动、哪些区域固定」的显式表示。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<h3>候选 1：DAST-MD——将双 AST 表示引入 MD 模拟的约束管理</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：MD 模拟中，柔性区域与约束区域的选择通常依赖人工经验，且难以在模拟过程中动态调整。</li>
+<li><strong>核心假设</strong>：将 MD 模拟的约束设置编码为双 AST（功能树=模拟目标如结合自由能、构象采样；结构树=可动残基/原子），LLM 可基于模拟反馈（如 RMSD、能量漂移）修订约束规则。</li>
+<li><strong>增量</strong>：将本文的「程序修订」思想从序列设计扩展到 MD 模拟的协议设计。</li>
+<li><strong>初步方法</strong>：构建 MD 模拟的 AST 表示，用 LLM 基于轨迹分析反馈修订约束；用 FEP 或增强采样结果作为评估器。</li>
+<li><strong>验证方式</strong>：在 2-3 个已知体系（如蛋白-配体结合、构象开关）上对比 DAST-MD 与固定约束模拟的采样效率与精度。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 2：DAST-Dock——可解释的分子对接柔性残基选择</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：分子对接中，柔性残基的选择显著影响结果，但现有方法多为启发式或全柔性，缺乏目标导向的选择策略。</li>
+<li><strong>核心假设</strong>：用双 AST 表示对接任务（功能树=对接目标如结合位点、特异性；结构树=可柔性化残基），LLM 可基于对接打分反馈迭代修订柔性区域。</li>
+<li><strong>增量</strong>：将本文方法从序列设计迁移到构象采样/对接参数优化。</li>
+<li><strong>初步方法</strong>：将对接任务编码为 AST，用 LLM 基于 docking score 反馈修订柔性残基集合；用 AutoDock Vina 或 Glide 作为评估器。</li>
+<li><strong>验证方式</strong>：在标准对接基准集（如 DUD-E 子集）上对比 DAST-Dock 与固定柔性/全柔性对接的富集因子。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 3：多目标 Pareto DAST——显式处理目标冲突</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：本文的 DAST 虽能编码多目标，但未讨论目标冲突时的权衡策略。</li>
+<li><strong>核心假设</strong>：在 DAST 中引入 Pareto 层，LLM 修订时不仅考虑单一聚合分数，还考虑目标间的权衡关系。</li>
+<li><strong>增量</strong>：将多目标优化理论（Pareto 前沿）与 LLM 程序修订结合。</li>
+<li><strong>初步方法</strong>：扩展功能树以编码目标优先级与冲突关系；LLM 修订时生成多个 Pareto 候选程序；用 NSGA-II 或 MOEA/D 作为对比基线。</li>
+<li><strong>验证方式</strong>：在 α-synuclein 结合物设计任务中，对比 DAST-Pareto 与单目标 DAST 的 Pareto 前沿覆盖率。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 4：DAST 与 AlphaFold 的闭环——用结构预测反馈驱动设计修订</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：本文用 ESMFold 作为评估器，但未探索与 AlphaFold 的深度集成。</li>
+<li><strong>核心假设</strong>：AlphaFold 的 pLDDT 与 PAE 可提供比 ESMFold 更丰富的反馈信号（如域间相对位置不确定性），从而指导更精准的程序修订。</li>
+<li><strong>增量</strong>：将 AlphaFold 的多维输出（pLDDT、PAE、pTM）作为 LLM 修订的结构化反馈。</li>
+<li><strong>初步方法</strong>：在 DAST 的评估环节引入 AlphaFold 的 PAE 矩阵，LLM 基于域间不确定性修订结构树中的编辑位置。</li>
+<li><strong>验证方式</strong>：在多域蛋白设计任务中，对比 ESMFold 反馈与 AlphaFold 反馈下的设计成功率。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 5：DAST 的可迁移性评估——跨任务泛化测试</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：本文验证了 α-synuclein 结合物、酶支架、抗体、肽、配体响应设计，但未系统评估跨任务迁移能力。</li>
+<li><strong>核心假设</strong>：DAST 表示在不同蛋白质设计任务间具有可迁移性，LLM 在一个任务上学到的修订策略可迁移到另一任务。</li>
+<li><strong>增量</strong>：系统评估 DAST 的跨任务泛化能力，为「蛋白质设计基础模型」提供证据。</li>
+<li><strong>初步方法</strong>：在多个设计任务（结合物、酶活性、稳定性、特异性）上训练/提示 LLM，测试任务间迁移效果。</li>
+<li><strong>验证方式</strong>：设计「源任务→目标任务」迁移实验，对比零样本迁移与任务内训练的差距。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose DASTevolve, a framework that represents protein design tasks as two linked abstract syntax trees (functional and structural), uses an LLM to propose program revisions from evaluation feedback, and employs a sequence optimizer within compiled constraints. They report improved performance over controls in an α-synuclein binder-design ablation and evidence of program-level revisions in an enzyme-scaffold redesign comparison, with additional case studies in antibody design, peptide selectivity, and ligand-responsive design.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; specific numerical results for the binder-design ablation and qualitative observations for the enzyme-scaffold comparison</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, all figures and tables, control definitions, hyperparameters, statistical analyses, case study details, and code availability</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a conceptually interesting framework that combines program synthesis with protein design, and the reported results suggest potential utility. However, the evidence provided is insufficient to establish the core claims. The primary comparison relies on a single metric from one ablation, and the enzyme-scaffold result is qualitative with no statistical backing. The representation's claimed advantages over existing methods are not rigorously demonstrated. The work may be of interest to the protein design and AI-for-science communities, but the current evidence base does not support the strength of the conclusions drawn.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in computational protein design, particularly those working on multi-objective optimization and design-space exploration, would find the program-based representation and LLM-driven revision loop relevant. The broader AI-for-science community, especially those interested in LLM agents for scientific tasks, may also find the approach novel. Practitioners in antibody engineering and enzyme design could benefit if the method's advantages are confirmed with stronger evidence.</li>
+<li><strong>Major strengths</strong> The conceptual framing of design tasks as linked abstract syntax trees is a potentially useful abstraction that could improve interpretability and traceability. The use of LLMs to revise executable programs from evaluation feedback is timely and aligns with recent advances in coding agents. The explicit separation of functional objectives from structural edit locations is a thoughtful design choice that may address a real limitation in current methods.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "the best feasible DASTevolve candidate achieved an ESMFold binder-chain confidence score (pLDDT) of 63.1, compared with 52.9 for the strongest of three controls"</li>
+<li><strong>Evidence pointer</strong> Abstract, binder-design ablation; location not provided</li>
+<li><strong>Concern</strong> The primary quantitative claim rests on a single metric (pLDDT) from a single ablation with 2,000 candidate evaluations per method. No variance, replication, or statistical significance is reported. The difference of 10.2 points is presented without any measure of uncertainty, and it is unclear whether this difference is reproducible across seeds or initial conditions.</li>
+<li><strong>Why it matters</strong> Without statistical rigor, the observed improvement could be within run-to-run variability. The claim that DASTevolve outperforms controls is central to the paper's contribution, and a single point estimate is insufficient to support it.</li>
+<li><strong>Resolution test</strong> Provide multiple independent runs with variance estimates and a statistical test (e.g., bootstrap or permutation test) demonstrating that the improvement is significant. Report distributions rather than single best values.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "four of the first ten accepted proposals under region- and objective-specific feedback revised editing rules or functional mappings. Neither control trajectory showed such revisions over the same window."</li>
+<li><strong>Evidence pointer</strong> Abstract, enzyme-scaffold redesign comparison; location not provided</li>
+<li><strong>Concern</strong> This comparison uses "one retained trajectory per condition," meaning a sample size of one per condition. The observation that four of ten proposals in the DASTevolve trajectory involved revisions, while none did in controls, is anecdotal. With a single trajectory, this could reflect stochastic variation in LLM sampling rather than a systematic property of the method.</li>
+<li><strong>Why it matters</strong> The claim that DASTevolve enables program-level revisions is a key differentiator from controls. A single trajectory per condition cannot establish that this behavior is characteristic of the method rather than a chance occurrence.</li>
+<li><strong>Resolution test</strong> Run multiple trajectories per condition and report the frequency of revision-type proposals across replicates, with a statistical comparison (e.g., Fisher's exact test or a mixed-effects model).</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Claim scope</li>
+<li><strong>Claim pointer</strong> "Additional case studies illustrate how the representation accommodates antibody design, peptide selectivity, and ligand-responsive design."</li>
+<li><strong>Evidence pointer</strong> Abstract, case studies; location not provided</li>
+<li><strong>Concern</strong> The case studies are mentioned only in passing with no results, metrics, or comparisons. It is impossible to assess whether they demonstrate genuine utility or merely feasibility.</li>
+<li><strong>Why it matters</strong> The abstract implies broad applicability, but without evidence, these claims are unverifiable. If the case studies are meant to show generality, they need at least summary metrics or clear qualitative outcomes.</li>
+<li><strong>Resolution test</strong> Provide quantitative or clearly defined qualitative outcomes for each case study, ideally with comparison to a baseline method.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract, first paragraph; location not provided</li>
+<li><strong>Issue</strong> The term "executable protein design program" is introduced without a precise definition. It is unclear what "executable" means in this context, whether the program is run by a simulator, an optimizer, or something else.</li>
+<li><strong>Required correction</strong> Define the term explicitly, including what constitutes execution and how the program's output is evaluated.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Method description</li>
+<li><strong>Evidence pointer</strong> Abstract, method description; location not provided</li>
+<li><strong>Issue</strong> The abstract does not specify which LLM is used, how it is prompted, or how evaluation feedback is formatted. These details are critical for reproducibility.</li>
+<li><strong>Required correction</strong> Include the LLM model, prompting strategy, and feedback format in the methods or supplementary materials, and reference them in the abstract.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Metric validity</li>
+<li><strong>Affected element</strong> Evaluation metric</li>
+<li><strong>Evidence pointer</strong> Abstract, binder-design ablation; location not provided</li>
+<li><strong>Issue</strong> pLDDT from ESMFold is a confidence score, not a direct measure of binding affinity or functional performance. The abstract does not clarify whether any functional assay or binding prediction was used.</li>
+<li><strong>Required correction</strong> State explicitly what pLDDT measures in this context and whether any additional validation (e.g., docking, experimental binding data) was performed.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 and R1-M2 are blocking because the central quantitative and qualitative claims lack statistical support. R1-M3 is non-blocking but should be addressed to substantiate the generality claim.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The linked-tree representation and LLM-driven program revision loop are conceptually novel in the protein design context. This is a strength.</li>
+<li>Scientific importance: If the method's advantages are confirmed, it could offer a new paradigm for multi-objective protein design. However, the current evidence does not yet demonstrate a clear advance over existing methods.</li>
+<li>Interdisciplinary readership: The work bridges protein engineering, machine learning, and program synthesis, which could appeal to a broad audience. The abstract is accessible to nonspecialists in its framing.</li>
+<li>Technical soundness: The technical approach is plausible, but the evidence presented is insufficient to assess soundness rigorously. The lack of statistical rigor and single-trajectory comparisons are significant weaknesses.</li>
+<li>Readability for nonspecialists: The abstract is generally clear, though terms like "executable protein design program" and "compiled constraints" may require elaboration for a general audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual framework is promising, and the work could become publishable if the authors provide rigorous statistical evidence, multiple replicates, and detailed method descriptions. I would be supportive if these technical concerns are resolved.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that DASTevolve outperforms controls in the binder-design ablation is unsupported due to lack of variance and statistical testing.</li>
+<li>The claim that DASTevolve enables program-level revisions more frequently than controls is unsupported due to single-trajectory comparisons.</li>
+<li>The claim that the representation accommodates antibody design, peptide selectivity, and ligand-responsive design is unverifiable without case study results.</li>
+<li>The general claim that the method "preserves a traceable link from functional objectives to individual sequence edits" is plausible but not demonstrated with concrete examples in the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

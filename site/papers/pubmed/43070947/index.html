@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarking Machine Learning Models for Viral Nanobody Epitope Prediction. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Benchmarking Machine Learning Models for Viral Nanobody Epitope Prediction.</h1>
+      <div class="meta">Penhallurick, Ryan W; Dean, Scott</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of chemical information and modeling</span>
+        · 2026-11-23
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43070947/">原文</a>
+      </div>
+      <p class="one-liner">该文系统评测Boltz-2、Chai-1和AlphaFold3在病毒纳米抗体表位预测中的性能，并建立置信度阈值与最佳实践，直接服务于蛋白-蛋白复合物结构预测与抗体设计，属于蛋白质结构计算建模的工程化应用与基准测试。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Rapid development of therapeutics against emerging viral pathogens increasingly depends on machine learning (ML), both to generate candidate binders and for structural validation. Nanobodies (Nbs), or single-domain antibodies, are promising antiviral therapeutics, but accurate in silico prediction of viral epitopes remains challenging. Here we benchmark three ML-based structure prediction models, Boltz-2, Chai-1 and AlphaFold3 (AF3), against a curated data set of viral antigen-nanobody complexes deposited after the AF3 training cutoff. AF3 outperformed the other models: success (interface DockQ &gt; 0.23) rose from 33% with a single seed to 50% and 65% with 10 and 100 seeds-per-target, respectively, compared with 18% for Boltz-2 and 30% for Chai-1. Using an expanded data set, we evaluated confidence metrics and found that a strict ipTM cutoff of 0.8, or a combination of ipTM &gt;/= 0.6 with a CDR3 loop pLDDT &gt;/= 60, reliably excluded incorrect predictions while retaining most successful ones. We further establish best practices for two AF3-specific capabilities, the choice of antigen multimeric state and the inclusion of N-glycosylation, both of which can be decisive for epitope success depending on the target. Finally, we apply these guidelines to two design problems: ranking a library of VEEV-neutralizing nanobodies and mapping the epitope of the broadly neutralizing nanobody CC3 across homologous alphavirus antigens. These results provide a practical framework for ML-based viral nanobody epitope prediction and design.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">针对新兴病毒病原体的治疗药物快速开发日益依赖于机器学习（machine learning, ML），既用于生成候选结合剂，也用于结构验证。纳米抗体（Nanobodies, Nbs），即单域抗体，是有前景的抗病毒治疗药物，但病毒表位的准确计算机模拟预测仍具挑战性。在此，我们针对AF3训练截止日期后沉积的病毒抗原-纳米抗体复合物精选数据集，对三种基于ML的结构预测模型Boltz-2、Chai-1和AlphaFold3（AF3）进行了基准测试。AF3表现优于其他模型：成功率（界面DockQ &gt; 0.23）从单一种子时的33%提升至每个靶标10种和100种种子时的50%和65%，而Boltz-2为18%，Chai-1为30%。利用扩展数据集，我们评估了置信度指标，发现严格的ipTM截断值0.8，或ipTM ≥ 0.6与CDR3环pLDDT ≥ 60的组合，能可靠排除错误预测，同时保留大多数成功预测。我们进一步确立了AF3两项特有功能的最佳实践，即抗原多聚体状态的选择和N-糖基化的纳入，这两者根据靶标不同可能对表位成功与否起决定性作用。最后，我们将这些指南应用于两个设计问题：对VEEV中和纳米抗体文库进行排序，以及绘制广泛中和纳米抗体CC3在同源甲病毒抗原上的表位图谱。这些结果为基于ML的病毒纳米抗体表位预测和设计提供了实用框架。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Benchmarking Machine Learning Models for Viral Nanobody Epitope Prediction</li>
+<li><strong>作者</strong>：Penhallurick, Ryan W; Dean, Scott</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：Journal of Chemical Information and Modeling</li>
+<li><strong>年份</strong>：2026（在线日期 2026-11-23）</li>
+<li><strong>论文类型</strong>：基准测试（Benchmarking）/ 方法评估研究</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 抗体/纳米抗体表位预测 × 病毒抗原</li>
+<li><strong>关键词</strong>：nanobody, epitope prediction, AlphaFold3, Boltz-2, Chai-1, viral antigen, DockQ, ipTM, glycosylation</li>
+<li><strong>DOI/arXiv</strong>：10.1021/acs.jcim.6c02430</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：40 个后 AF3 训练截止日期的病毒抗原-纳米抗体复合物（PDB 手动筛选）；扩展集 n=71</li>
+<li><strong>阅读日期</strong>：2026-11-23</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>结构预测模型基准测试</strong>子方向，聚焦病毒抗原-纳米抗体复合物的表位预测，系统比较 Boltz-2、Chai-1 与 AlphaFold3 三种主流 ML 结构预测模型，并建立置信度阈值与最佳实践指南。与课题直接相关：纳米抗体表位预测是抗体设计流程中结构验证的关键环节，本文提供的置信度筛选策略、多聚体状态选择与糖基化处理指南可直接迁移至抗体/纳米抗体设计管线。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过构建 40 个 AF3 训练截止日期后沉积的病毒抗原-纳米抗体复合物基准集，系统比较 Boltz-2、Chai-1 与 AlphaFold3 的表位预测能力，发现 AF3 在 100 seeds-per-target 时达到 65% 成功率（DockQ &gt; 0.23），并建立 ipTM ≥ 0.6 联合 CDR3 pLDDT ≥ 60 的置信度筛选标准，同时阐明抗原多聚体状态与 N-糖基化包含对预测成功率的靶标依赖性影响。</p>
+<hr />
+<h2>03 研究问题</h2>
+<p><strong>具体问题</strong>：三种主流 ML 结构预测模型（Boltz-2、Chai-1、AlphaFold3）在病毒抗原-纳米抗体复合物的表位预测中表现如何？如何建立可靠的置信度筛选标准与最佳实践？</p>
+<p><strong>为什么重要</strong>：纳米抗体作为抗病毒治疗药物具有广阔前景，但传统开发流程（免疫、筛选、冷冻电镜结构解析）耗时数月到数年。ML 结构预测可加速表位预测与候选分子筛选，但缺乏针对病毒抗原-纳米抗体体系的系统基准测试与使用指南。</p>
+<p><strong>现有方法不足</strong>：
+- 已有基准测试多聚焦于抗体-抗原复合物，对纳米抗体（单域抗体）这一特殊类别关注不足；
+- 病毒抗原常为多聚体且高度糖基化，现有基准未系统评估多聚体状态选择与糖基化包含的影响；
+- 置信度指标（如 ipTM）在纳米抗体体系中的适用性缺乏验证。</p>
+<p><strong>精确研究问题</strong>：Can AlphaFold3, Boltz-2, and Chai-1 reliably predict viral nanobody epitopes, and can confidence metrics (ipTM, CDR3 pLDDT) effectively distinguish correct from incorrect predictions?</p>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文 Introduction 与引用文献整理，标注为「仅本文框架」——即作者在文中呈现的领域发展叙事，未经外部独立核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期抗体-抗原结构预测</td>
+<td>传统对接 + 同源建模</td>
+<td>可解释性</td>
+<td>精度低，无法处理 CDR 环构象多样性</td>
+</tr>
+<tr>
+<td>AF2-M 时代</td>
+<td>AlphaFold2-Multimer</td>
+<td>对常规抗体-抗原复合物有较好精度</td>
+<td>对 CDR-H3 高变环预测精度不足；病毒抗原多聚体/糖基化处理有限</td>
+</tr>
+<tr>
+<td>新一代通用模型</td>
+<td>Boltz-2、Chai-1、AlphaFold3</td>
+<td>支持多聚体、可包含糖基化、扩散模型采样</td>
+<td>缺乏针对纳米抗体-病毒抗原体系的系统评估；置信度指标未验证</td>
+</tr>
+<tr>
+<td>生成式设计兴起</td>
+<td>序列语言模型、结构扩散模型</td>
+<td>可大规模生成候选 binder</td>
+<td>生成候选需结构预测验证，预测精度成为瓶颈</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：在 AF3 训练截止日期（2021-09-30）之后沉积的病毒抗原-纳米抗体复合物上，对三种最新模型进行独立基准测试，建立针对该体系的置信度筛选标准与最佳实践，填补该领域的系统评估空白。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>病毒抗原-纳米抗体预测精度低于常规抗体-抗原</td>
+<td>单 seed 成功率仅 33%（AF3），低于其他基准测试报道</td>
+<td>病毒抗原常为多聚体、高度糖基化，结构复杂度高；纳米抗体 CDR3 环构象多样性大</td>
+<td>Results 图 2；Introduction 引用 prior benchmarking</td>
+</tr>
+<tr>
+<td>CDR3 环构象预测不确定性高</td>
+<td>CDR3 平均 pLDDT 与整体预测成功率相关，但单独使用不足以筛选</td>
+<td>CDR3 构象（extended/kinked）高度依赖种系，结构变异大</td>
+<td>Results "CDR3 Conformation Confidence" 节</td>
+</tr>
+<tr>
+<td>多聚体状态选择影响预测结果</td>
+<td>部分靶标单体预测失败但多聚体预测成功，反之亦然</td>
+<td>表位可能跨越抗原-抗原界面，单体无法呈现完整表位</td>
+<td>Results "Effect of Antigen Multimeric State" 节</td>
+</tr>
+<tr>
+<td>糖基化包含与否影响表位可及性</td>
+<td>包含糖基化可改善邻近糖基化位点的表位预测，但增加计算成本</td>
+<td>糖基化可能屏蔽表位或参与结合（glycoepitope）</td>
+<td>Results "Viral Antigen Glycosylation" 节</td>
+</tr>
+<tr>
+<td>置信度指标与预测质量相关性有限</td>
+<td>ipTM 与 DockQ 相关性中等（ρ=0.68），单独使用 ipTM 0.8 阈值排除 19% 成功预测</td>
+<td>现有置信度指标未针对纳米抗体-病毒抗原体系优化</td>
+<td>Results 图 3c；Table 1</td>
+</tr>
+<tr>
+<td>生成式设计候选难以通过结构预测验证</td>
+<td>6 个生成式设计纳米抗体全部预测失败</td>
+<td>生成序列可能偏离天然抗体分布，结构预测模型外推能力有限</td>
+<td>Results "Applications" 节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+- 构建 40 个后 AF3 训练截止日期的病毒抗原-纳米抗体复合物基准集；
+- 使用 Boltz-2、Chai-1、AF3 三种模型进行结构预测，以 DockQ &gt; 0.23 定义成功；
+- 评估多种置信度指标（ipTM、ipSAE、pDockQ、CDR3 pLDDT）的筛选能力；
+- 系统测试抗原多聚体状态（单体 vs 天然多聚体）与 N-糖基化包含的影响；
+- 将最佳实践应用于两个实际设计问题（VEEV 纳米抗体库排序、CC3 广谱中和纳米抗体表位定位）。</p>
+<p><strong>2) 核心洞察</strong>：
+- <strong>AF3 在纳米抗体-病毒抗原预测中显著优于 Boltz-2 和 Chai-1</strong>，且增加 seeds-per-target 可大幅提升成功率（33% → 65%），说明采样多样性对成功率至关重要；
+- <strong>单一置信度指标不足以筛选预测结果</strong>，ipTM ≥ 0.6 联合 CDR3 pLDDT ≥ 60 的组合策略可在排除错误预测的同时保留大部分成功预测；
+- <strong>多聚体状态与糖基化的影响是靶标依赖性的</strong>，不存在普适的最优设置，需要根据表位位置与靶标特性进行选择；
+- <strong>生成式设计纳米抗体的结构预测失败率极高</strong>，提示当前结构预测模型对非天然序列的外推能力存在明显边界。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 结构预测模型的基准测试必须使用训练截止日期之后的新数据，否则会高估模型泛化能力——本文严格遵循此原则，值得课题内其他基准测试借鉴；
+- 对于高变异区域（如 CDR3），需要专门的置信度评估而非仅依赖全局指标；
+- 多聚体状态与翻译后修饰（糖基化）是病毒抗原预测中不可忽视的因素，类似问题在膜蛋白、分泌蛋白等其他体系同样存在；
+- 生成式设计（AI 生成序列）与结构预测（AI 验证结构）之间存在分布偏移，两者联合使用时需额外谨慎。</p>
+<hr />
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：纳米抗体氨基酸序列 + 病毒抗原氨基酸序列（可含多聚体组装信息、N-糖基化位点信息）</p>
+<p><strong>输出</strong>：预测的抗原-纳米抗体复合物结构（PDB 格式）、置信度分数（ipTM、pTM、CDR3 pLDDT）、预测表位残基</p>
+<p><strong>模块</strong>：
+1. <strong>数据筛选模块</strong>：从 PDB 手动筛选 40 个后 AF3 训练截止日期（2021-09-30）的复合物；序列修剪（去除 His 标签、无序区域）；扩展集 31 个训练截止前复合物（用于置信度评估，n=71）
+2. <strong>结构预测模块</strong>：
+   - Boltz-2 v2.2.1：默认参数，单 seed，3 recycling steps，1 diffusion sample/seed
+   - Chai-1 v0.6.1：Chai Discovery server，单 seed，3 recycling steps，5 diffusion samples/seed，MMseqs2 MSA，启用 templates 与 restraints
+   - AlphaFold3 v3.0.1：默认设置，1/10/100 随机 seeds，10 recycling steps，5 diffusion samples/seed
+3. <strong>评估模块</strong>：DockQ v2.1.3 计算接口质量（DockQ &gt; 0.23 为成功）；SASA &lt; 1.0 Å² 定义接触残基（ChimeraX）；d_min 计算表位-糖基化位点距离
+4. <strong>置信度评估模块</strong>：ipTM、ipSAE、ipSAEmin、ipSAEd0dom、pDockQ、pDockQ2、CDR3 pLDDT 与 DockQ 的相关性分析
+5. <strong>应用模块</strong>：VEEV 纳米抗体库排序（9 个中和纳米抗体 + 2 个非中和）；CC3 广谱中和纳米抗体对 6 种甲病毒属的表位预测</p>
+<p><strong>流程</strong>：</p>
+<pre><code>序列输入 → 多聚体状态选择（单体/天然多聚体）→ 糖基化设置（无/NAG/核心寡甘露糖）→ 
+结构预测（Boltz-2/Chai-1/AF3，多 seeds）→ DockQ 评估 → 置信度筛选（ipTM ≥ 0.6 + CDR3 pLDDT ≥ 60）→ 
+表位定位与保守性分析
+</code></pre>
+<p><strong>关键假设</strong>：
+- DockQ &gt; 0.23 作为成功阈值（与 CAPRI 标准一致）；
+- 参考结构（PDB 实验结构）为金标准；
+- AF3 训练截止日期为 2021-09-30，之后沉积的结构视为"未见数据"。</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>后截止日期基准集构建</td>
+<td>确保测试数据不在模型训练集内</td>
+<td>避免数据泄漏导致的性能高估</td>
+<td>输入：PDB 检索；输出：40 个复合物列表</td>
+<td>Methods "Benchmarking Data Set Selection" 节</td>
+<td>若使用训练集内数据，成功率可能被显著高估 [Analysis]</td>
+</tr>
+<tr>
+<td>多 seed 采样</td>
+<td>通过增加随机种子提升找到正确构象的概率</td>
+<td>单次采样可能陷入局部最优</td>
+<td>输入：序列 + seed 数；输出：多个预测结构</td>
+<td>Results 图 2：33%→50%→65%（1→10→100 seeds）</td>
+<td>移除后 AF3 成功率从 65% 降至 33%，接近 Boltz-2 水平</td>
+</tr>
+<tr>
+<td>置信度筛选策略</td>
+<td>从多个预测中筛选正确结构</td>
+<td>多 seed 产生大量候选，需自动筛选</td>
+<td>输入：ipTM、CDR3 pLDDT；输出：通过/不通过</td>
+<td>Results 图 3c：ipTM ≥ 0.6 + CDR3 pLDDT ≥ 60 排除 0% 错误预测，仅排除 10% 成功预测</td>
+<td>无筛选时需人工检查所有预测，效率极低</td>
+</tr>
+<tr>
+<td>多聚体状态选择</td>
+<td>测试单体 vs 天然多聚体对预测的影响</td>
+<td>病毒抗原常为多聚体，表位可能跨亚基界面</td>
+<td>输入：抗原序列 + 多聚体 stoichiometry；输出：不同组装下的预测</td>
+<td>Results "Effect of Antigen Multimeric State" 节：PDB 8DQU、9MW5、8TNG 无差异；8EN5 单体 0% vs 二聚体 90%</td>
+<td>若默认单体预测，跨界面表位（如 NoV 8EN5）将完全失败</td>
+</tr>
+<tr>
+<td>N-糖基化包含</td>
+<td>在预测中包含糖基化修饰</td>
+<td>糖基化可屏蔽表位或形成 glycoepitope</td>
+<td>输入：糖基化位点 + 糖型（NAG/核心寡甘露糖）；输出：含糖预测结构</td>
+<td>Results "Viral Antigen Glycosylation" 节：N425 表位预测改善；EBOV GP 显著改善</td>
+<td>移除后邻近糖基化位点的表位预测精度下降</td>
+</tr>
+<tr>
+<td>CDR3 构象分类与置信度</td>
+<td>评估 CDR3 环预测的可靠性</td>
+<td>CDR3 是纳米抗体结合特异性的关键决定区域</td>
+<td>输入：预测结构；输出：extended/kinked 分类 + pLDDT</td>
+<td>Results "CDR3 Conformation Confidence" 节：AF3 可复现两种构象，CDR3 pLDDT 与整体成功率相关</td>
+<td>无 CDR3 专项评估将遗漏结合关键区域的错误预测</td>
+</tr>
+<tr>
+<td>应用验证模块</td>
+<td>将最佳实践应用于实际设计问题</td>
+<td>验证指南的实用性</td>
+<td>输入：VEEV 纳米抗体库 / CC3 + 甲病毒抗原；输出：表位图谱、排序</td>
+<td>Results "Applications" 节</td>
+<td>无实际应用验证则指南可信度不足</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>DockQ 评分</strong>（用于评估预测复合物质量）：</p>
+<p>$$\text{DockQ} = \frac{1}{N} \sum_{i,j} \left( \frac{1}{3} + \frac{f_{nat}}{1 + \left(\frac{iRMSD}{1.5}\right)^2} + \frac{1}{1 + \left(\frac{LRMSD}{8.5}\right)^2} \right)$$</p>
+<p>其中：
+- $N$：抗原-纳米抗体链对总数
+- $i, j$：抗原链 $i$ 与纳米抗体链 $j$ 的索引
+- $f_{nat}$：天然接触（native contacts）中被正确预测的比例
+- $iRMSD$：接口 RMSD（interface RMSD），单位 Å
+- $LRMSD$：配体 RMSD（ligand RMSD），单位 Å
+- 1.5 Å 和 8.5 Å 为归一化常数</p>
+<p><strong>成功阈值</strong>：DockQ &gt; 0.23 定义为成功预测（与 CAPRI 可接受标准一致）</p>
+<p><strong>ipTM（interface predicted Template Modeling）</strong>：AF3 输出的接口预测模板建模分数，用于评估接口预测置信度。本文建议严格阈值 ipTM ≥ 0.8 可排除所有错误预测；ipTM ≥ 0.6 联合 CDR3 pLDDT ≥ 60 为更优策略。</p>
+<p><strong>CDR3 pLDDT</strong>：CDR3 环区域所有残基 pLDDT 的平均值，pLDDT 为每个残基的预测局部距离差异测试分数（0-100）。</p>
+<p><strong>d_min</strong>：表位原子到最近糖基化位点 Cα 的最短距离，用于评估表位-糖基化位点邻近性。</p>
+<p><strong>结合亲和力估计</strong>：ΔG_b（预测结合自由能，来自 Prodigy），单位 kcal/mol。</p>
+<p><strong>氢键定义</strong>：供体原子 $i$ 与受体原子 $j$ 距离 &lt; 2.40 Å，且 D–H···A 角度 &gt; 130°。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：
+- 基准集：40 个后 AF3 训练截止日期（2021-09-30）的病毒抗原-纳米抗体复合物，来自 PDB 手动筛选；覆盖多种病毒（甲病毒属、冠状病毒、丝状病毒、慢病毒、亨尼帕病毒、诺如病毒、流感等）；分辨率阈值 3.8 Å；每个抗原不超过 5 个复合物
+- 扩展集：31 个训练截止前复合物，用于置信度评估（合计 n=71）
+- 应用集 1：9 个 VEEV 中和纳米抗体 + 2 个非中和纳米抗体（针对 VEEV E1/E2）
+- 应用集 2：CC3 广谱中和纳米抗体，针对 6 种甲病毒属（CHKV、MAYV、RRV、VEEV、WEEV、EEEV、TONV、CAAV）</p>
+<p><strong>基线</strong>：三种模型互为基线（Boltz-2 vs Chai-1 vs AF3），无传统对接基线。</p>
+<p><strong>评测协议</strong>：
+- 成功定义：DockQ &gt; 0.23（接口质量）
+- 置信度指标：ipTM、ipSAE、ipSAEmin、ipSAEd0dom、pDockQ、pDockQ2、CDR3 pLDDT
+- 相关性分析：Pearson 相关系数（ρ）
+- 多聚体测试：单体 vs 天然多聚体（二聚体/三聚体）
+- 糖基化测试：无糖基化 vs NAG vs 核心寡甘露糖</p>
+<p><strong>计算资源</strong>：未提供具体 GPU 型号与耗时。</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三模型基准比较</td>
+<td>AF3 优于 Boltz-2 和 Chai-1</td>
+<td>单 seed，40 个复合物</td>
+<td>AF3 33%，Chai-1 30%，Boltz-2 18%</td>
+<td>AF3 在单 seed 下略优于 Chai-1，显著优于 Boltz-2</td>
+<td>差异是否统计显著未报告</td>
+<td>Results 图 2</td>
+</tr>
+<tr>
+<td>多 seed 效应</td>
+<td>增加 seeds 提升 AF3 成功率</td>
+<td>1 vs 10 vs 100 seeds</td>
+<td>33% → 50% → 65%</td>
+<td>采样多样性显著提升成功率</td>
+<td>100 seeds 是否达到饱和未测试</td>
+<td>Results 图 2</td>
+</tr>
+<tr>
+<td>置信度阈值评估</td>
+<td>ipTM 0.8 可排除错误预测</td>
+<td>n=71，AF3 100 seeds</td>
+<td>ipTM ≥ 0.8 排除 0% 错误预测，排除 19% 成功预测</td>
+<td>严格 ipTM 阈值有效</td>
+<td>不同数据集间阈值可迁移性未验证</td>
+<td>Results 图 3c</td>
+</tr>
+<tr>
+<td>组合阈值策略</td>
+<td>ipTM ≥ 0.6 + CDR3 pLDDT ≥ 60 更优</td>
+<td>n=71</td>
+<td>排除 0% 错误预测，仅排除 10% 成功预测</td>
+<td>组合阈值优于单一 ipTM 0.8</td>
+<td>阈值是否过拟合此数据集未验证</td>
+<td>Results 图 3c</td>
+</tr>
+<tr>
+<td>多聚体状态测试</td>
+<td>多聚体状态影响预测成功</td>
+<td>单体 vs 天然多聚体</td>
+<td>部分靶标单体失败但多聚体成功（如 NoV 8EN5：0% vs 90%）；部分无差异</td>
+<td>多聚体状态选择是靶标依赖性的</td>
+<td>无法预先判断何时需要多聚体</td>
+<td>Results "Effect of Antigen Multimeric State" 节</td>
+</tr>
+<tr>
+<td>糖基化包含测试</td>
+<td>糖基化影响表位预测</td>
+<td>无 vs NAG vs 核心寡甘露糖</td>
+<td>N425 NiV G 表位预测改善；EBOV GP 显著改善；部分靶标无差异</td>
+<td>糖基化包含可改善邻近糖基化位点的表位预测</td>
+<td>糖基化包含的收益无法从序列特征预测</td>
+<td>Results "Viral Antigen Glycosylation" 节</td>
+</tr>
+<tr>
+<td>VEEV 纳米抗体库排序</td>
+<td>结构预测可区分中和/非中和纳米抗体</td>
+<td>9 中和 + 2 非中和，AF3 + 置信度阈值</td>
+<td>所有生成式设计纳米抗体预测失败；天然纳米抗体部分成功</td>
+<td>当前结构预测对生成式设计序列外推能力有限</td>
+<td>预测亲和力与中和能力相关性弱（ρ=0.50）</td>
+<td>Results "Applications" 节</td>
+</tr>
+<tr>
+<td>CC3 表位映射</td>
+<td>AF3 可预测广谱中和纳米抗体表位</td>
+<td>6 种甲病毒属</td>
+<td>预测表位位于 E1/E2 界面；MAYV/RRV 预测 glycoepitope</td>
+<td>AF3 可提供跨物种表位保守性信息</td>
+<td>预测表位未经实验验证</td>
+<td>Results "Applications" 节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>：本文仅评估三种 ML 结构预测模型在<strong>病毒抗原-纳米抗体复合物</strong>上的表位预测能力，不涉及其他蛋白-蛋白相互作用类型、非病毒抗原、或非纳米抗体形式的抗体（如 Fab、scFv）。</p>
+<p><strong>oracle/真值输入</strong>：评估使用 PDB 实验结构作为金标准；预测输入为序列（不含共进化信息以外的实验约束）。AF3 的糖基化输入需要用户指定糖基化位点与糖型。</p>
+<p><strong>端到端状态</strong>：本文评估的是<strong>结构预测</strong>环节，不包含生成式设计、序列优化、实验验证等上下游环节。预测亲和力（ΔG_b）来自 Prodigy 快速估算，未经过 MD 模拟或实验亲和力测量验证。</p>
+<p><strong>算力成本</strong>：AF3 100 seeds/靶标的计算成本显著高于单 seed，但本文未提供具体 GPU 耗时数据。实际应用中需权衡采样多样性与计算成本。</p>
+<p><strong>历史数据依赖</strong>：基准集严格限定为 AF3 训练截止日期（2021-09-30）之后沉积的结构，避免了数据泄漏。但扩展集（n=31）包含训练集内数据，仅用于置信度评估而非模型比较。</p>
+<p><strong>模型依赖</strong>：结论基于 2024-2025 年发布的模型版本（Boltz-2 v2.2.1、Chai-1 v0.6.1、AF3 v3.0.1）。后续版本可能改变结论。</p>
+<p><strong>最难情形</strong>：生成式设计纳米抗体（AI 生成序列）的结构预测失败率极高（6/6 失败），提示当前模型对偏离天然序列分布的抗体外推能力有限。此外，跨亚基界面表位（如 NoV 8EN5）在单体预测中完全失败。</p>
+<p><strong>群体/领域边界</strong>：数据集仅包含 40 个复合物，样本量有限；病毒种类覆盖较广但每种病毒样本数少；未包含人类自身抗原或非感染性疾病相关抗原。</p>
+<p><strong>不确定性</strong>：预测亲和力与实验中和能力相关性弱（ρ=0.50），说明结构预测的亲和力估算不能直接替代实验测量。glycoepitope 预测（CC3-MAYV/RRV）未经实验验证。</p>
+<p><strong>有边界的复述</strong>：在 40 个后 AF3 训练截止日期的病毒抗原-纳米抗体复合物上，AF3 以 100 seeds/靶标达到 65% 的接口预测成功率（DockQ &gt; 0.23），显著优于 Boltz-2（18%）和 Chai-1（30%）；通过 ipTM ≥ 0.6 联合 CDR3 pLDDT ≥ 60 的筛选标准，可在排除所有错误预测的同时保留约 90% 的成功预测；多聚体状态与糖基化包含的影响因靶标而异，需个案评估。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据集规模有限</td>
+<td>基准集仅 40 个复合物，扩展集 71 个</td>
+<td>未明确提及，但暗示更大规模基准的必要性</td>
+<td>Methods "Benchmarking Data Set Selection" 节</td>
+</tr>
+<tr>
+<td>预测亲和力与实验相关性弱</td>
+<td>ΔG_b 与中和能力 Pearson ρ=0.50</td>
+<td>建议结合 MD 模拟或实验测量进行进一步优化</td>
+<td>Results "Applications" 节</td>
+</tr>
+<tr>
+<td>生成式设计纳米抗体预测失败</td>
+<td>6 个生成式设计纳米抗体全部预测失败</td>
+<td>未明确提及，但指出需谨慎使用结构预测验证生成式设计候选</td>
+<td>Results "Applications" 节</td>
+</tr>
+<tr>
+<td>糖基化处理的计算成本</td>
+<td>包含糖基化增加计算时间</td>
+<td>未明确提及</td>
+<td>Results "Viral Antigen Glycosylation" 节</td>
+</tr>
+<tr>
+<td>模型版本时效性</td>
+<td>基准测试基于当前公开版本，后续版本可能改变结论</td>
+<td>建议随新模型发布重新评估</td>
+<td>Conclusion 节</td>
+</tr>
+<tr>
+<td>甲病毒属样本偏差</td>
+<td>CC3 应用分析中部分病毒（EEEV、TONV）缺乏实验结构验证</td>
+<td>建议实验验证预测表位</td>
+<td>Results "Applications" 节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成功阈值 DockQ &gt; 0.23 较低</td>
+<td>0.23 为 CAPRI "acceptable" 标准下限，可能包含大量低质量预测</td>
+<td>高成功率可能掩盖接口精度不足</td>
+<td>报告更高阈值（如 DockQ ≥ 0.49 medium）下的成功率</td>
+<td>Methods "Predictive Success Evaluation" 节</td>
+</tr>
+<tr>
+<td>数据集手动筛选可能存在选择偏差</td>
+<td>作者未说明筛选标准是否系统化；优先选择"多样化"可能引入主观性</td>
+<td>影响基准的客观性与可重复性</td>
+<td>提供完整筛选流程与排除列表</td>
+<td>Methods "Benchmarking Data Set Selection" 节</td>
+</tr>
+<tr>
+<td>多 seed 策略未与其他模型对比</td>
+<td>仅 AF3 测试了多 seed，Boltz-2 和 Chai-1 固定单 seed</td>
+<td>多 seed 可能同样提升其他模型表现，比较不公平</td>
+<td>对 Boltz-2 和 Chai-1 也进行多 seed 测试</td>
+<td>Results 图 2</td>
+</tr>
+<tr>
+<td>置信度阈值可能过拟合</td>
+<td>ipTM ≥ 0.6 + CDR3 pLDDT ≥ 60 的阈值在 n=71 上优化，未在独立测试集验证</td>
+<td>阈值可能不具泛化性</td>
+<td>在独立数据集上验证阈值</td>
+<td>Results 图 3c</td>
+</tr>
+<tr>
+<td>糖基化测试仅限 AF3</td>
+<td>未测试 Boltz-2 和 Chai-1 的糖基化处理能力</td>
+<td>无法判断糖基化收益是否模型特有</td>
+<td>对三种模型均进行糖基化测试</td>
+<td>Results "Viral Antigen Glycosylation" 节</td>
+</tr>
+<tr>
+<td>预测亲和力（Prodigy）未经过 MD 精化</td>
+<td>Prodigy 为快速粗粒化估算，未考虑构象系综</td>
+<td>排序结果可能不可靠</td>
+<td>对 top 候选进行 MD 模拟或实验验证</td>
+<td>Results "Applications" 节</td>
+</tr>
+<tr>
+<td>未报告计算资源与耗时</td>
+<td>无法评估 100 seeds 策略的实际成本</td>
+<td>实际应用中成本是关键因素</td>
+<td>报告 GPU 型号、运行时间</td>
+<td>全文未提供</td>
+</tr>
+<tr>
+<td>生成式设计纳米抗体失败原因未深入分析</td>
+<td>是序列分布偏移、模型缺陷还是抗原复杂性导致？</td>
+<td>理解失败机制对改进生成-验证管线至关重要</td>
+<td>分析失败案例的序列特征与预测结构</td>
+<td>Results "Applications" 节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<blockquote>
+<p>以下为面向「蛋白质结构相关计算研究 × AI/物理模拟」课题方向的可迁移知识。</p>
+</blockquote>
+<p><strong>1. 严格的时间截止基准设计</strong>：使用模型训练截止日期之后沉积的结构作为测试集，避免数据泄漏。这一原则适用于所有 ML 结构预测模型的评估，包括 AlphaFold 系列、ESMFold 等。本课题中任何基准测试都应明确记录训练截止日期并据此划分数据。</p>
+<p><strong>2. 多 seed 采样是低成本高收益的策略</strong>：AF3 从 1 seed 到 100 seeds 成功率从 33% 提升至 65%，且不改变模型权重。对于计算资源允许的场景，多 seed 采样应作为默认策略。本课题中构象采样相关研究可借鉴此思路，将多 seed 视为一种廉价的构象多样性增强手段。</p>
+<p><strong>3. 组合置信度指标优于单一指标</strong>：ipTM ≥ 0.6 联合 CDR3 pLDDT ≥ 60 优于单独使用 ipTM ≥ 0.8。对于抗体/纳米抗体体系，CDR 环的局部置信度是整体预测可靠性的关键信号。本课题中设计筛选管线时，应同时考虑全局（ipTM/pTM）与局部（CDR pLDDT）置信度。</p>
+<p><strong>4. 多聚体状态与翻译后修饰不可忽视</strong>：病毒抗原的多聚体状态和糖基化对表位预测有显著影响，且影响是靶标依赖性的。本课题中涉及多聚体蛋白（如三聚体刺突蛋白）或糖蛋白时，应明确测试不同组装状态与修饰包含的影响。</p>
+<p><strong>5. 生成式设计与结构预测之间存在分布偏移</strong>：AI 生成的纳米抗体序列无法被结构预测模型可靠折叠，这是生成-验证管线中的关键瓶颈。本课题中若涉及 AI 生成抗体/蛋白，应预期结构预测精度下降，并考虑针对性微调或专用验证策略。</p>
+<p><strong>6. 预测亲和力的粗粒化估算需谨慎</strong>：Prodigy 等快速估算工具与实验中和能力相关性弱（ρ=0.50），仅适合初步排序，不适合作为最终筛选依据。本课题中涉及候选分子排序时，应结合 MD 模拟或实验验证。</p>
+<p><strong>7. 基准测试应报告失败案例</strong>：本文对生成式设计纳米抗体的失败分析（虽然不深入）提供了重要信息。本课题中任何方法评估都应包含失败案例分析，而非仅报告平均性能。</p>
+<hr />
+<h2>15 与已有知识连接</h2>
+<p><strong>相似工作</strong>：
+- <strong>AF2-M 抗体-抗原基准测试</strong>：已有研究系统评估 AlphaFold2-Multimer 在抗体-抗原复合物预测中的表现，本文将其扩展至纳米抗体-病毒抗原体系，并引入更新的模型（AF3、Boltz-2、Chai-1）。[外部文献，未在本文中详细引用]
+- <strong>AlphaFold3 通用基准</strong>：AF3 发布时附带的多聚体预测基准主要涵盖一般蛋白复合物，本文补充了病毒抗原-纳米抗体这一特殊但重要的子集。[外部文献]
+- <strong>纳米抗体结构预测专用工具</strong>：如 IgFold、ABlooper 等抗体结构预测工具，本文未直接比较，但可作为后续工作方向。[外部文献]</p>
+<p><strong>组合/冲突</strong>：
+- 本文结果与「AF3 在抗体-抗原预测中表现优异」的普遍认知一致，但指出病毒抗原（多聚体、糖基化）比可溶性蛋白抗原更具挑战性。
+- 本文对生成式设计纳米抗体的失败发现，与「AI 生成抗体 + AI 验证」闭环管线的乐观预期形成张力，提示需要更谨慎的验证策略。</p>
+<p><strong>可迁移领域</strong>：
+- <strong>置信度阈值策略</strong>：ipTM + 局部 pLDDT 的组合筛选可迁移至其他抗体形式（Fab、scFv）或一般蛋白-蛋白相互作用预测。
+- <strong>多聚体状态测试</strong>：本文的系统测试方法可迁移至其他多聚体抗原（如 HIV Env 三聚体、流感 HA 三聚体）的抗体表位预测。
+- <strong>糖基化处理</strong>：AF3 的糖基化包含功能及其对表位预测的影响，可迁移至其他糖蛋白抗原（如 HIV gp120、SARS-CoV-2 Spike）的抗体设计。</p>
+<p><strong>候选方向（未验证）</strong>：
+- 将本文的基准测试方法扩展至 TCR-肽-MHC 复合物预测。
+- 将多 seed 策略与置信度筛选结合，构建自动化的抗体表位预测管线。
+- 探索 MD 模拟精化对预测结构（尤其是 CDR 环区域）的改善效果。</p>
+<hr />
+<h2>16 研究想法</h2>
+<blockquote>
+<p>以下为面向「蛋白质结构相关计算研究 × AI/物理模拟」课题方向的研究候选。</p>
+</blockquote>
+<h3>候选 1：生成式纳米抗体序列的结构预测失败机制分析</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：本文发现 6 个生成式设计纳米抗体全部预测失败，但未深入分析原因。</li>
+<li><strong>核心假设</strong>：生成式模型产生的序列偏离天然抗体序列分布（如 CDR 环长度、疏水核心组成），导致结构预测模型外推失败。</li>
+<li><strong>初步方法</strong>：对生成式 vs 天然纳米抗体进行序列特征对比（氨基酸组成、CDR 长度分布、理化性质）；分析预测失败案例的 pLDDT 分布与构象采样情况；测试序列微调（如回复突变）是否能恢复预测精度。</li>
+<li><strong>验证方式</strong>：在更大规模生成式纳米抗体库上验证失败率；与实验结构（如晶体结构、冷冻电镜）对比。</li>
+<li><strong>创新状态</strong>：unverified</li>
+<li><strong>与课题关联</strong>：直接面向「AI 生成 + 结构验证」管线中的关键瓶颈，对纳米抗体设计具有直接指导意义。</li>
+</ul>
+<h3>候选 2：多 seed 采样与置信度筛选的自动化管线构建</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：本文证明多 seed 显著提升成功率，但未提供自动化筛选策略的完整实现。</li>
+<li><strong>核心假设</strong>：结合多 seed 采样与组合置信度阈值（ipTM + CDR3 pLDDT），可构建高精度的自动化纳米抗体表位预测管线。</li>
+<li><strong>初步方法</strong>：开发基于 AF3 的多 seed 并行采样 + 自动筛选脚本；在独立测试集上验证管线精度与召回率；与人工专家筛选对比。</li>
+<li><strong>验证方式</strong>：在本文 40 个复合物基准集上交叉验证；扩展至其他抗体-抗原体系。</li>
+<li><strong>创新状态</strong>：unverified</li>
+<li><strong>与课题关联</strong>：为抗体设计流程提供可复用的计算基础设施。</li>
+</ul>
+<h3>候选 3：糖基化对表位预测影响的系统表征</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：本文初步测试了糖基化包含的影响，但样本量有限，未系统分析糖基化位点位置、糖型复杂度与预测成功率的关系。</li>
+<li><strong>核心假设</strong>：糖基化对表位预测的影响取决于糖基化位点与表位的空间距离、糖型大小以及抗原的构象动态性。</li>
+<li><strong>初步方法</strong>：构建包含不同糖基化模式（位点数量、糖型复杂度）的病毒抗原-纳米抗体数据集；系统比较有无糖基化条件下的预测成功率与接口精度；分析失败案例中糖基化与表位的空间关系。</li>
+<li><strong>验证方式</strong>：在独立数据集上验证结论；与分子动力学模拟的糖基化构象系综对比。</li>
+<li><strong>创新状态</strong>：unverified</li>
+<li><strong>与课题关联</strong>：为糖蛋白抗原的抗体设计提供糖基化处理指南。</li>
+</ul>
+<h3>候选 4：跨物种表位保守性分析用于广谱中和抗体设计</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：本文对 CC3 的跨甲病毒属表位预测展示了 AF3 在广谱中和抗体表位定位中的潜力。</li>
+<li><strong>核心假设</strong>：结合 AF3 结构预测与序列保守性分析，可系统识别广谱中和抗体的保守表位。</li>
+<li><strong>初步方法</strong>：对多种病毒属（甲病毒、黄病毒、冠状病毒）进行跨物种表位预测；结合序列保守性打分与结构比对，识别保守表位区域；验证已知广谱中和抗体的表位是否被正确识别。</li>
+<li><strong>验证方式</strong>：与已知广谱中和抗体的实验表位对比；设计新抗体进行实验验证。</li>
+<li><strong>创新状态</strong>：unverified</li>
+<li><strong>与课题关联</strong>：直接面向广谱抗病毒抗体设计，具有重要应用价值。</li>
+</ul>
+<h3>候选 5：结构预测置信度与实验可验证性的关联研究</h3>
+<ul>
+<li><strong>来源局限/观察</strong>：本文的置信度阈值基于结构预测内部一致性，未与实验验证结果关联。</li>
+<li><strong>核心假设</strong>：高置信度预测（ipTM ≥ 0.8）的表位更可能被实验验证（如突变扫描、冷冻电镜）。</li>
+<li><strong>初步方法</strong>：收集具有实验表位验证的病毒抗原-纳米抗体复合物；比较预测置信度与实验验证结果的一致性；建立置信度-可验证性映射。</li>
+<li><strong>验证方式</strong>：在独立数据集上验证映射关系；前瞻性预测新表位并进行实验验证。</li>
+<li><strong>创新状态</strong>：unverified</li>
+<li><strong>与课题关联</strong>：为计算预测结果的可信度提供实验依据，弥合计算与实验之间的鸿沟。</li>
+</ul></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text, including abstract, introduction, results and discussion, conclusion, methods, and supplementary material description.</li>
+<li><strong>Assessment boundary</strong> Scientific soundness, methodological rigor, validity of claims relative to the presented evidence, and clarity of presentation. No assessment of editorial fit or journal-specific policy.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors benchmark three ML-based structure prediction models (Boltz-2, Chai-1, AlphaFold3) for viral nanobody epitope prediction, report AF3 as the best performer, propose confidence thresholds (ipTM ≥ 0.8 or ipTM ≥ 0.6 with CDR3 pLDDT ≥ 60) to filter predictions, evaluate the impact of multimeric state and glycosylation on prediction success, and apply these guidelines to two design problems involving VEEV nanobodies and the broadly neutralizing nanobody CC3.</li>
+<li><strong>Visible evidence base</strong> Abstract, full results and discussion, conclusion, methods, and supplementary material description. No figures, tables, or supplementary data files were provided.</li>
+<li><strong>Missing materials affecting confidence</strong> All figures, tables, supplementary figures (Figure S1, S4, S5, S6, S7, S8, S10), supplementary tables, and the actual data sets (n = 40 and n = 71) are not available. Statistical test details and exact numerical values for many reported results are absent.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript addresses a timely and practically relevant question, namely how well current ML-based structure prediction tools perform on viral nanobody epitope prediction, and provides a set of practical guidelines. The benchmarking design is reasonable, and the inclusion of confidence metrics, multimer choice, and glycosylation is thoughtful. However, the evidence base as provided is insufficient to fully evaluate the strength of the claims. Key figures and tables are missing, statistical analyses are not described in sufficient detail, and several claims appear to extend beyond what the described methods can support. The manuscript has potential, but the current version does not establish the case convincingly.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational structural biologists, antibody and nanobody engineers, and researchers developing ML-based tools for protein structure prediction would be interested. The practical guidelines for AF3 usage, particularly regarding seed numbers, confidence thresholds, multimer choice, and glycosylation, are directly actionable for those using such models in therapeutic antibody discovery pipelines.</li>
+<li><strong>Major strengths</strong> The study addresses a specific and practically important gap, namely viral nanobody epitope prediction, rather than generic antibody-antigen prediction. The benchmarking uses a post-training-cutoff data set, which reduces the risk of data leakage. The exploration of AF3-specific features (multimer state, glycosylation) is a useful contribution. The application to two real design problems demonstrates potential utility.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The claim that AF3 outperforms Boltz-2 and Chai-1, with success rates of 33%, 50%, and 65% at 1, 10, and 100 seeds, respectively, versus 18% and 30% for Boltz-2 and Chai-1.</li>
+<li><strong>Evidence pointer</strong> Results and Discussion, "Benchmarking between Structure Prediction Models"; Figure 1 (not provided)</li>
+<li><strong>Concern</strong> The central benchmarking claim is presented without the corresponding figure or underlying data. The reader cannot assess the distribution of DockQ scores, the variance across targets, or whether the differences are statistically significant. The sample size (n = 40) is modest, and no confidence intervals or statistical tests are reported. Without the figure and raw data, this claim is not verifiable.</li>
+<li><strong>Why it matters</strong> This is the primary result of the paper. If the performance differences are not robust or are driven by a few outliers, the recommended workflow would be on shaky ground.</li>
+<li><strong>Resolution test</strong> Provide Figure 1 and a supplementary table with per-target DockQ scores for all models and seed counts. Report statistical significance (e.g., paired tests) and effect sizes.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The claim that a strict ipTM cutoff of 0.8, or a combination of ipTM ≥ 0.6 with CDR3 pLDDT ≥ 60, reliably excludes incorrect predictions while retaining most successful ones.</li>
+<li><strong>Evidence pointer</strong> Results and Discussion, "Comparison of Confidence Metrics"; Figure 2 (not provided); Table 1 (not provided)</li>
+<li><strong>Concern</strong> The confidence metric analysis is described only in text. The receiver-operating-characteristic or precision-recall style analysis that would justify specific cutoffs is not shown. The numbers of true positives, false positives, true negatives, and false negatives at the proposed thresholds are not reported. The claim of "reliably excludes" is therefore not supported by the visible evidence.</li>
+<li><strong>Why it matters</strong> These thresholds are a key practical output of the paper. If they are not well-calibrated, users may either discard valid predictions or accept invalid ones.</li>
+<li><strong>Resolution test</strong> Provide the full confusion matrix or a plot of sensitivity/specificity versus threshold for ipTM and CDR3 pLDDT. Report the exact counts of correct and incorrect predictions retained and excluded at the proposed cutoffs.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Methodological clarity</li>
+<li><strong>Claim pointer</strong> The claim that the choice of antigen multimeric state and inclusion of N-glycosylation can be decisive for epitope success, with specific examples given (e.g., Nb 56, V2C3, Nanosota-EB2).</li>
+<li><strong>Evidence pointer</strong> Results and Discussion, "Viral Antigen Glycosylation" and "Applications of In Silico Structure Prediction and Design"; Figures 3, 4, 5 (not provided)</li>
+<li><strong>Concern</strong> The text describes target-specific effects but does not provide a systematic analysis. For example, the claim that glycosylation improved prediction for Nanosota-EB2 but not for Nanosota-MB1 is presented as a single observation. The criteria for selecting the five glycoproteins for the glycosylation analysis are not stated. The relationship between d_min, SASA, and the benefit of glycosylation is discussed qualitatively but not tested quantitatively.</li>
+<li><strong>Why it matters</strong> The practical recommendation to include glycosylation depends on knowing when it helps and when it does not. Anecdotal evidence is insufficient for a general guideline.</li>
+<li><strong>Resolution test</strong> Provide a systematic comparison across all targets with and without glycosylation, with quantitative metrics (e.g., DockQ improvement) and a statistical test of the effect of d_min or SASA on improvement.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Claim support</li>
+<li><strong>Claim pointer</strong> The claim that all generative deep learning-derived VEEV nanobodies yielded unsuccessful predictions, while all naturally derived nanobodies yielded successful predictions.</li>
+<li><strong>Evidence pointer</strong> Results and Discussion, "Applications of In Silico Structure Prediction and Design"; Figure 5 (not provided)</li>
+<li><strong>Concern</strong> This is a striking and potentially important observation, but it is based on a small number of nanobodies (n = 9, of which 4 generative and 5 natural). The text does not discuss possible confounders, such as differences in target epitope, sequence length, or framework regions between the two groups. The claim as stated is too strong for the sample size.</li>
+<li><strong>Why it matters</strong> If this finding is robust, it has major implications for generative nanobody design. If it is an artifact of small sample size or confounding variables, it could mislead.</li>
+<li><strong>Resolution test</strong> Acknowledge the small sample size explicitly. Provide per-nanobody details (origin, target, DockQ score) in a supplementary table. Discuss potential confounders and temper the claim accordingly.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract and Results, "Benchmarking between Structure Prediction Models"</li>
+<li><strong>Evidence pointer</strong> Abstract; Results and Discussion, "Benchmarking between Structure Prediction Models"</li>
+<li><strong>Issue</strong> The abstract states AF3 success "rose from 33% with a single seed to 50% and 65% with 10 and 100 seeds-per-target." The Results section repeats this. It is unclear whether the 33% figure for a single seed is statistically distinguishable from the 30% for Chai-1. The text says "nearly equivalent" but does not provide a test.</li>
+<li><strong>Required correction</strong> Add a brief statement on whether the single-seed difference between AF3 and Chai-1 is within sampling error, or remove the implication of equivalence.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Methods, "Benchmarking Data Set Selection"</li>
+<li><strong>Evidence pointer</strong> Methods, "Benchmarking Data Set Selection"</li>
+<li><strong>Issue</strong> The data set selection criteria are described, but the actual list of PDB IDs is not provided in the text. The reader cannot reproduce the data set without going to the supplementary material, which was not supplied.</li>
+<li><strong>Required correction</strong> Include the list of PDB IDs in a supplementary table and reference it explicitly in the text.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Affected element</strong> Results and Discussion, "Comparison of Confidence Metrics"</li>
+<li><strong>Evidence pointer</strong> Results and Discussion, "Comparison of Confidence Metrics"; Table 1 (not provided)</li>
+<li><strong>Issue</strong> The correlation coefficients (Pearson rho) for ipSAE and ipSAEd0dom are reported, but no confidence intervals or p-values are given. The comparison to ipTM is qualitative.</li>
+<li><strong>Required correction</strong> Report confidence intervals for the correlation coefficients and state whether the differences between metrics are statistically significant.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interpretation</li>
+<li><strong>Affected element</strong> Results and Discussion, "Viral Antigen Glycosylation"</li>
+<li><strong>Evidence pointer</strong> Results and Discussion, "Viral Antigen Glycosylation"; Figure 4 (not provided)</li>
+<li><strong>Issue</strong> The text states that including glycosylation "led to a more distinct epitope away from the canonical glycosylation sites" for Nb N425. It is unclear whether "more distinct" means more accurate relative to the reference structure, or simply different. The subsequent sentence references Figure 4b, which is not available.</li>
+<li><strong>Required correction</strong> Clarify whether the predicted epitope with glycosylation is closer to the reference epitope, and quantify the improvement.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> Results and Discussion, "Applications of In Silico Structure Prediction and Design"</li>
+<li><strong>Evidence pointer</strong> Results and Discussion, "Applications of In Silico Structure Prediction and Design"</li>
+<li><strong>Issue</strong> The term "handshake glycosylation" is used without a definition or citation. It is not a standard term in the field.</li>
+<li><strong>Required correction</strong> Define the term on first use, or replace with a more standard description (e.g., "interprotomer glycosylation").</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 and R1-M2 are blocking. The central performance claims and the proposed confidence thresholds cannot be evaluated without the corresponding figures, tables, and raw data. The statistical basis for the thresholds is not described. R1-M3 and R1-M4, while not blocking, require substantial additional evidence or tempering of claims.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: moderate. The specific focus on viral nanobody epitopes and the systematic evaluation of AF3-specific features (multiseed, glycosylation, multimer) is a useful niche contribution, but the general approach of benchmarking AF3 against other models is not new. Scientific importance: moderate. The results are practically useful for the nanobody engineering community, but the impact is incremental rather than transformative. Interdisciplinary readership: limited. The work is primarily of interest to computational structural biologists and antibody engineers. Technical soundness: not fully assessable from the provided material. The methods are described, but the absence of figures, tables, and statistical details prevents verification. Readability for nonspecialists: the manuscript is written for a specialist audience and is generally clear, though some terms (e.g., "handshake glycosylation") need definition.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript addresses a relevant question and the described workflow is sensible, but the central quantitative claims are not verifiable without the missing figures, tables, and data. The authors should be invited to resubmit a revised version that includes the full evidence base, statistical analyses, and a more cautious interpretation of the generative nanobody finding.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that AF3 outperforms Boltz-2 and Chai-1 at specific success rates is unsupported without Figure 1 and per-target data.</li>
+<li>The claim that ipTM ≥ 0.8 or ipTM ≥ 0.6 + CDR3 pLDDT ≥ 60 "reliably excludes" incorrect predictions is unsupported without the confusion matrix or equivalent analysis.</li>
+<li>The claim that all generative nanobodies failed while all natural nanobodies succeeded is unsupported given the small sample size and lack of confounder analysis.</li>
+<li>The claim that glycosylation improves prediction for some targets but not others is presented anecdotally and is not systematically tested.</li>
+<li>The prediction of CC3 binding to EEEV and TONV is speculative and is not supported by experimental validation, which the authors do not claim, but the language in the Results section could be read as implying more confidence than is warranted.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

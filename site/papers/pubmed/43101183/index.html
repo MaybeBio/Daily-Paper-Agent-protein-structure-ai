@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLAb2: Benchmarking reveals that protein AI models cannot yet consistently predict developability properties. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>FLAb2: Benchmarking reveals that protein AI models cannot yet consistently predict developability properties.</h1>
+      <div class="meta">Chungyoun, Michael; Gray, Jeffrey J</div>
+      <div class="meta muted">
+        
+        <span class="journal">Patterns (New York, N.Y.)</span>
+        · 2026-11-27
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43101183/">原文</a>
+      </div>
+      <p class="one-liner">该文构建了大规模抗体可开发性基准FLAb2，系统评估30种AI与生物物理模型对多种属性的预测能力，虽非直接结构预测，但涉及蛋白结构相关模型（如IgFold、Chai-1）与序列-结构-功能关系，对蛋白质结构计算建模有重要参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">We introduce the Fitness Landscape for Antibodies (FLAb2), the largest public benchmark for therapeutic antibody design, comprising developability data for over 4 million antibodies across 32 studies and covering 7 properties: thermostability, expression, aggregation, binding affinity, pharmacokinetics, polyreactivity, and immunogenicity. Evaluating 30 AI and biophysical models, we find that most (80%) fail to produce statistically significant correlations. No model performs well across all properties. Some pretrained models (IgLM, ProGen2, Chai-1, ESM2, ISM, and IgFold) show significant zero-shot correlations for select properties. Fine-tuning with &gt;/=10(2) points helps for thermostability, aggregation, and binding though polyreactivity and pharmacokinetics lack sufficient data. With enough data (10(3) points), a fine-tuned one-hot encoding model matches billion-parameter models. Training data matters more than architecture, and intrinsic properties (thermostability) are predicted more readily than extrinsic ones (immunogenicity and pharmacokinetics). Partial correlation analysis shows that germline distance accounts for  approximately 37% of language models&#39; apparent predictive power.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">我们推出了抗体适应性景观（FLAb2），这是治疗性抗体设计领域最大的公共基准，包含来自32项研究中超过400万种抗体的可开发性数据，覆盖7种特性：热稳定性、表达、聚集、结合亲和力、药代动力学、多反应性和免疫原性。评估了30种AI和生物物理模型后，我们发现大多数（80%）未能产生统计学上显著的相关性。没有模型在所有特性上表现优异。一些预训练模型（IgLM、ProGen2、Chai-1、ESM2、ISM和IgFold）在特定特性上显示出显著的零样本相关性。使用≥10²个数据点进行微调有助于改善热稳定性、聚集和结合，但多反应性和药代动力学缺乏足够的数据。当数据量充足（10³个数据点）时，微调的单热编码模型可与数十亿参数模型相媲美。训练数据比架构更重要，内在特性（如热稳定性）比外在特性（如免疫原性和药代动力学）更容易预测。偏相关分析显示，种系距离约占语言模型表观预测能力的37%。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: FLAb2: Benchmarking reveals that protein AI models cannot yet consistently predict developability properties</li>
+<li><strong>作者与单位</strong>: Chungyoun, Michael; Gray, Jeffrey J.（Johns Hopkins University，Gray Lab）</li>
+<li><strong>期刊/预印本平台</strong>: Patterns (New York, N.Y.)</li>
+<li><strong>年份</strong>: 2026-11-27</li>
+<li><strong>论文类型</strong>: 基准测试/评估研究（Benchmarking study）</li>
+<li><strong>领域</strong>: 蛋白质结构相关计算研究 × AI/深度学习（抗体可开发性预测）</li>
+<li><strong>关键词</strong>: 抗体设计、可开发性、基准测试、蛋白质语言模型、零样本预测、少样本预测</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1016/j.patter.2026.101713</li>
+<li><strong>代码</strong>: https://github.com/Graylab/FLAb/releases/tag/v1.0.0</li>
+<li><strong>数据</strong>: https://zenodo.org/records/21580361</li>
+<li><strong>阅读日期</strong>: 未提供</li>
+<li><strong>在课题方向中的位置</strong>: 本文是抗体可开发性（developability）预测方向的系统性基准测试，覆盖 7 种性质、30 个模型、400 万抗体数据点。与蛋白质结构预测（AlphaFold 等）不同，本文聚焦于治疗性抗体的"可开发性"（稳定性、表达、聚集、结合、药代、多反应性、免疫原性），是连接蛋白质 AI 模型与实验开发流程的关键评估工作。对课题方向的意义在于：系统揭示了当前蛋白质 AI 模型在抗体性质预测上的能力边界，并指出"种系距离"（germline distance）作为混淆变量的重要性。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文构建了包含 400 万抗体、覆盖 7 种可开发性性质的公开基准 FLAb2，评估 30 个 AI 与生物物理模型后发现：80% 的模型无法产生统计显著的预测相关性，且没有模型能在所有性质上表现良好；微调（≥10² 数据点）可提升性能，但种系距离解释了语言模型约 37% 的表观预测能力。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 蛋白质 AI 模型能否可靠预测治疗性抗体的可开发性（developability）性质？哪些模型、架构、训练策略在哪些性质上有效？</li>
+<li><strong>为什么重要</strong>: 治疗性抗体开发需要同时优化多种生物物理性质（稳定性、表达、聚集、结合亲和力、药代动力学、多反应性、免疫原性），这些性质之间存在权衡。AI 模型被广泛用于抗体设计与筛选，但缺乏系统性的基准测试来验证其预测能力。</li>
+<li><strong>现有方法为何不足</strong>: 已有基准（如 FLIP、ProteinGym）主要针对一般蛋白质功能预测，且明确排除了抗体数据；已有的抗体基准（如 FLAb 初版）规模有限，且未系统覆盖多种可开发性性质。此外，现有评估多采用单一数据集、单一模型，缺乏跨模型、跨性质的系统比较。</li>
+<li><strong>精确研究问题</strong>: "Can protein AI models consistently predict antibody developability properties across diverse datasets and properties, in both zero-shot and few-shot settings?"</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」——基于文中引用的已有基准与领域共识）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法/工作</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列数据库</td>
+<td>OAS（Olsen et al.）、NaturalAntibody AbNGS</td>
+<td>提供数亿条抗体序列</td>
+<td>仅序列，无功能/性质标注</td>
+<td>本文数据来源之一</td>
+</tr>
+<tr>
+<td>结构数据库</td>
+<td>SAbDab</td>
+<td>提供抗体-抗原复合物结构</td>
+<td>仅覆盖少数性质（结合）</td>
+<td>本文数据来源之一</td>
+</tr>
+<tr>
+<td>一般蛋白质基准</td>
+<td>CAFA、TAPE、FLIP、ProteinGym</td>
+<td>系统评估模型在功能/稳定性预测上的表现</td>
+<td>明确排除抗体数据；未覆盖可开发性</td>
+<td>本文扩展至抗体领域</td>
+</tr>
+<tr>
+<td>抗体结合基准</td>
+<td>AbRank、AbDesign、AbAgym、AbBiBench</td>
+<td>聚焦结合亲和力预测</td>
+<td>仅覆盖单一性质；规模有限</td>
+<td>本文扩展至 7 种性质</td>
+</tr>
+<tr>
+<td>抗体可开发性基准</td>
+<td>FLAb 初版（38,000 数据点）</td>
+<td>首次系统覆盖 6 种可开发性性质</td>
+<td>规模有限；模型覆盖不足</td>
+<td>本文为 FLAb2，扩展至 400 万数据点、30 个模型</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>: FLAb2 是当前最大的公开抗体可开发性基准，首次系统评估 30 个模型（涵盖序列语言模型、结构语言模型、逆折叠模型、结构预测模型、生物物理模型）在 7 种性质上的零样本与少样本预测能力。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型预测能力普遍不足</td>
+<td>80% 的模型无法产生统计显著的 Spearman 相关性</td>
+<td>可开发性性质由多种生物物理机制决定，单一模型难以全面捕捉</td>
+<td>Results 图 5A：多数模型在多数数据集上无显著相关性</td>
+</tr>
+<tr>
+<td>无模型在所有性质上表现良好</td>
+<td>每个性质的最优模型不同</td>
+<td>不同性质由不同生物物理机制主导（如电荷、疏水性、构象稳定性）</td>
+<td>Results 图 6B–6G：各性质最优模型不同</td>
+</tr>
+<tr>
+<td>种系距离混淆</td>
+<td>语言模型约 37% 的表观预测能力来自种系距离</td>
+<td>抗体序列与种系序列的相似性编码了进化信息，而非可开发性机制</td>
+<td>Results 图 7、表 S15：偏相关分析显示 37.4% 能力损失</td>
+</tr>
+<tr>
+<td>数据规模与多样性不足</td>
+<td>多数数据集 &lt;100 数据点；结合数据集中于少数抗原</td>
+<td>实验测量成本高；公开数据有限</td>
+<td>Results 图 2C：数据规模分布不均</td>
+</tr>
+<tr>
+<td>批次效应</td>
+<td>不同研究间测量系统差异</td>
+<td>实验条件、抗体格式（IgG vs. scFv）、测量技术不同</td>
+<td>Discussion：Jain2017 vs. Rosace2023 的 Tm 差异达 13°C</td>
+</tr>
+<tr>
+<td>内在 vs 外在性质预测难度差异</td>
+<td>热稳定性（内在）比免疫原性（外在）更易预测</td>
+<td>内在性质由序列/结构决定，外在性质依赖宿主免疫系统等外部因素</td>
+<td>Results 图 6：热稳定性预测优于免疫原性</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>:
+- 构建 FLAb2 基准：从 32 项研究收集 400 万抗体序列及对应的 7 种可开发性测量数据（热稳定性、表达、聚集、结合亲和力、药代动力学、多反应性、免疫原性）
+- 评估 30 个模型：包括序列语言模型（IgLM、ProGen2、ESM2、AntiBERTy、AbLang-2）、结构语言模型（ISM）、逆折叠模型（AbMPNN、ESM-IF、ProteinMPNN）、结构预测模型（IgFold、ABodyBuilder2、Boltz-2、Chai-1）及生物物理模型（PyRosetta、DeepSP、BioPython 电荷/疏水性等）
+- 零样本评估：模型困惑度（perplexity）与实验测量值的 Spearman 相关性
+- 少样本评估：用 10²–10³ 数据点微调模型嵌入，训练两层全连接网络回归</p>
+<p><strong>2) 核心洞察</strong>:
+- <strong>种系距离作为混淆变量</strong>：语言模型的"预测能力"很大程度上来自对种系序列相似性的编码，而非对可开发性机制的深层理解。偏相关分析显示，控制种系距离后，语言模型平均损失 37.4% 的表观预测能力。
+- <strong>内在 vs 外在性质</strong>：可开发性性质可分为内在（由序列/结构决定，如热稳定性）和外在（依赖环境/宿主，如免疫原性、药代动力学），前者更易被模型捕捉。
+- <strong>数据量比模型规模更重要</strong>：微调后，简单模型（如 one-hot 编码 + MLP）在数据充足时能匹配甚至超越十亿参数模型。
+- <strong>架构差异在少样本设置中更显著</strong>：零样本时架构影响不大，但少样本微调时架构选择影响明显。</p>
+<p><strong>3) 可能的普适教训</strong> [Analysis]:
+- 蛋白质 AI 模型的评估必须控制混淆变量（如种系距离、序列相似性），否则会高估模型能力。
+- 模型规模不是万能药：在数据有限时，简单模型 + 充足数据可能优于大模型 + 有限数据。
+- 基准测试应覆盖多种性质、多种数据规模，单一数据集上的表现不能推广。
+- 对蛋白质结构-功能关系研究而言，区分"模型学到了什么"（如进化信号）与"模型需要学什么"（如生物物理机制）是评估的关键。</p>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>: 抗体重链和轻链可变区序列（VH + VL）；部分模型额外输入预测结构（Chai-1 预测）</p>
+<p><strong>输出</strong>: 每种可开发性性质的预测分数（连续值），与实验测量值计算 Spearman 相关性</p>
+<p><strong>模块</strong>:
+1. <strong>数据收集与标准化</strong>：从 32 项研究收集数据，统一序列格式（IMGT 编号），标准化测量值方向（如聚集度取反使高值=好）
+2. <strong>零样本评估</strong>：对每个模型，计算抗体序列的困惑度（语言模型）或能量/分数（生物物理模型），与实验值计算 Spearman 相关性
+3. <strong>少样本评估</strong>：提取模型嵌入（embedding），训练两层全连接网络（MLP）回归，80/10/10 训练/验证/测试划分
+4. <strong>偏相关分析</strong>：控制种系距离（Levenshtein 距离），计算偏 Spearman 相关性
+5. <strong>统计显著性</strong>：p &lt; 0.05 为显著，仅报告至少 5 个模型显著相关的数据集</p>
+<p><strong>工具</strong>: PyRosetta（能量计算）、BioPython（序列特征）、DeepSP（空间电荷图）、各预训练模型（HuggingFace 等）</p>
+<p><strong>训练</strong>: 少样本微调使用各数据集的训练集（最小测试集 10 个数据点），3 个随机种子平均</p>
+<p><strong>假设</strong>:
+- 困惑度/能量可作为可开发性的代理指标
+- 嵌入特征包含可开发性相关信息
+- Spearman 相关性适合捕捉单调关系</p>
+<p><strong>文字流程</strong>:
+1. 收集 32 项研究的抗体序列与测量数据 → 2. 按 7 种性质分类整理 → 3. 对每个模型计算零样本分数 → 4. 对每个模型提取嵌入并训练 MLP → 5. 计算 Spearman 相关性与显著性 → 6. 偏相关分析控制种系距离 → 7. 汇总各性质、各模型表现</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FLAb2 数据收集</td>
+<td>整合 32 项研究、400 万抗体、7 种性质数据</td>
+<td>提供系统评估的基础</td>
+<td>输入：文献/数据库；输出：标准化数据集</td>
+<td>Results 图 2、表 S1</td>
+<td>无此模块则无法进行系统评估</td>
+</tr>
+<tr>
+<td>零样本评估管线</td>
+<td>计算模型困惑度/能量与实验值的相关性</td>
+<td>评估模型无需微调的预测能力</td>
+<td>输入：抗体序列+模型；输出：Spearman ρ</td>
+<td>Results 图 5、6</td>
+<td>移除后无法评估模型的直接预测能力</td>
+</tr>
+<tr>
+<td>少样本微调管线</td>
+<td>训练 MLP 于模型嵌入上</td>
+<td>评估嵌入特征的可学习性</td>
+<td>输入：嵌入+标签；输出：微调模型预测</td>
+<td>Results 图 8、9</td>
+<td>移除后无法评估嵌入质量</td>
+</tr>
+<tr>
+<td>偏相关分析</td>
+<td>控制种系距离后的相关性</td>
+<td>识别混淆变量</td>
+<td>输入：模型分数+种系距离；输出：偏相关系数</td>
+<td>Results 图 7、表 S15</td>
+<td>移除后会高估模型能力（37% 偏差）</td>
+</tr>
+<tr>
+<td>统计显著性过滤</td>
+<td>仅保留 ≥5 模型显著相关的数据集</td>
+<td>避免小样本/噪声数据误导结论</td>
+<td>输入：所有相关性；输出：过滤后数据集</td>
+<td>Results 表 S3、S16–S18</td>
+<td>移除后结论不稳定（最优模型随阈值变化）</td>
+</tr>
+<tr>
+<td>批次效应分析</td>
+<td>比较跨研究重复序列的测量值</td>
+<td>评估数据整合的可靠性</td>
+<td>输入：重复序列测量值；输出：相关性</td>
+<td>Discussion：Jain2017 vs. Rosace2023</td>
+<td>移除后无法评估数据质量</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1. Spearman 秩相关系数</strong>:
+ρ = 1 - (6 Σ dᵢ²) / (n(n² - 1))
+- dᵢ: 第 i 个样本的秩差
+- n: 样本数
+- 用途: 评估模型预测与实验值的单调关系
+- 直觉: 将数据转换为秩后计算 Pearson 相关，对异常值更稳健</p>
+<p><strong>2. 困惑度（Perplexity）</strong>:
+PPL = exp(-(1/N) Σ log p(xᵢ | x&lt;ᵢ))
+- N: 序列长度
+- p(xᵢ | x&lt;ᵢ): 模型对第 i 个 token 的条件概率
+- 用途: 语言模型对序列的置信度，低困惑度=高置信度
+- 直觉: 模型认为序列"越像"训练分布，困惑度越低</p>
+<p><strong>3. 偏相关（Partial Correlation）</strong>:
+ρ_XY·Z = (ρ_XY - ρ_XZ · ρ_YZ) / √((1 - ρ_XZ²)(1 - ρ_YZ²))
+- X: 模型分数
+- Y: 实验测量值
+- Z: 种系距离
+- 用途: 控制种系距离后，模型分数与实验值的真实相关性
+- 直觉: 去除 Z 对 X 和 Y 的线性影响后的剩余相关性</p>
+<p><strong>4. Precision@k</strong>:
+P@k = (前 k 个预测中正确数) / k
+- k = 5%, 10%, 20% 的数据集大小
+- 用途: 评估模型在筛选场景下的实用性
+- 直觉: 模型推荐的前 k% 候选中有多少是真正的高质量抗体</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>:
+- 223 个数据集，来自 32 项研究
+- 400 万抗体序列
+- 7 种性质：热稳定性、表达、聚集、结合亲和力、药代动力学、多反应性、免疫原性
+- 数据集规模从 2 到 10⁵ 不等（图 2C）</p>
+<p><strong>指标</strong>: Spearman 相关性（主要）、Precision@k（辅助）</p>
+<p><strong>基线</strong>: 随机预测（ρ=0）、one-hot 编码 + MLP（少样本基线）</p>
+<p><strong>评测协议</strong>: 
+- 零样本：模型困惑度 vs 实验值
+- 少样本：嵌入 + MLP，80/10/10 划分，3 个随机种子
+- 显著性：p &lt; 0.05
+- 过滤：仅保留 ≥5 模型显著相关的数据集</p>
+<p><strong>骨干/仪器</strong>: 各预训练模型（IgLM、ProGen2、ESM2、AntiBERTy、AbLang-2、ISM、IgFold、ABodyBuilder2、Boltz-2、Chai-1、AbMPNN、ESM-IF、ProteinMPNN）、PyRosetta、DeepSP、BioPython</p>
+<p><strong>oracle 输入</strong>: 无（所有模型仅使用序列或预测结构，不提供实验信息）</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>零样本全模型评估</td>
+<td>模型困惑度与可开发性相关</td>
+<td>30 模型 × 223 数据集</td>
+<td>80% 模型无显著相关；最优模型因性质而异</td>
+<td>当前模型不能一致预测可开发性</td>
+<td>不能说明所有模型在所有任务上无效</td>
+<td>Results 图 5、6</td>
+</tr>
+<tr>
+<td>少样本微调评估</td>
+<td>嵌入特征可学习</td>
+<td>MLP on embeddings vs one-hot</td>
+<td>微调后性能提升；one-hot 在数据充足时匹配大模型</td>
+<td>数据量比模型规模更重要</td>
+<td>不能说明微调总是有效（部分性质仍难预测）</td>
+<td>Results 图 8、9</td>
+</tr>
+<tr>
+<td>偏相关分析</td>
+<td>种系距离混淆预测</td>
+<td>控制种系距离前后对比</td>
+<td>语言模型平均损失 37.4% 预测能力</td>
+<td>模型主要依赖种系信号</td>
+<td>不能说明所有模型都完全依赖种系距离</td>
+<td>Results 图 7、表 S15</td>
+</tr>
+<tr>
+<td>架构对比</td>
+<td>架构影响性能</td>
+<td>序列 vs 结构 vs 生物物理模型</td>
+<td>结构模型在热稳定性上略优；生物物理模型在电荷相关性质上优</td>
+<td>不同架构捕捉不同信号</td>
+<td>不能说明某架构全面最优</td>
+<td>表 S5、S27</td>
+</tr>
+<tr>
+<td>数据规模效应</td>
+<td>数据量影响微调效果</td>
+<td>不同规模训练集</td>
+<td>数据量增加提升性能，但收益递减</td>
+<td>数据量是关键因素</td>
+<td>不能说明数据量是唯一因素</td>
+<td>图 2C、图 9</td>
+</tr>
+<tr>
+<td>批次效应验证</td>
+<td>跨研究数据可整合</td>
+<td>重复序列测量值比较</td>
+<td>高相关性（ρ=0.97/0.91/0.92）</td>
+<td>部分研究间数据可整合</td>
+<td>不能推广到所有研究</td>
+<td>Discussion</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>: 本文仅评估抗体可变区序列/结构对 7 种可开发性性质的预测能力，不涉及全长抗体、翻译后修饰、糖基化等复杂因素。</p>
+<p><strong>oracle/真值输入</strong>: 所有模型仅使用序列或预测结构，无实验信息输入。因此结论仅适用于"从序列/结构预测可开发性"这一任务设置。</p>
+<p><strong>端到端状态</strong>: 本文评估的是预测相关性，而非端到端的抗体设计成功率。高相关性不等于设计出的抗体一定可开发。</p>
+<p><strong>算力成本</strong>: 未提供具体算力需求，但评估 30 个模型 × 223 数据集的计算量较大。</p>
+<p><strong>历史数据依赖</strong>: 所有数据来自已发表研究，存在发表偏倚（成功案例多于失败案例）；数据质量参差不齐（不同实验条件、不同测量方法）。</p>
+<p><strong>模型依赖</strong>: 结论基于 2024-2025 年可用的模型。新模型（如更强大的结构预测模型）可能改变结论。</p>
+<p><strong>最难情形</strong>: 免疫原性和药代动力学是最难预测的性质（数据最少、机制最复杂）；聚集预测在多数模型上为负相关。</p>
+<p><strong>群体/领域边界</strong>: 结论仅适用于治疗性抗体（IgG 为主），不适用于其他蛋白质类型；数据主要来自公开文献，可能不代表工业界内部数据分布。</p>
+<p><strong>有边界的复述</strong>: 在 FLAb2 基准（400 万抗体、7 种性质、32 项研究）上，当前蛋白质 AI 模型（截至 2025 年）在零样本设置下无法一致预测抗体可开发性；少样本微调可提升性能，但种系距离是重要的混淆变量，控制后模型能力显著下降。简单模型（one-hot + MLP）在数据充足时可匹配大模型。</p>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据质量参差不齐</td>
+<td>不同研究使用不同实验条件、测量方法；部分数据集仅 2-20 个数据点</td>
+<td>标准化实验协议；增加重复测量</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>数据分布偏差</td>
+<td>结合数据集中于少数抗原（如 SARS-CoV-2、流感）；缺乏低质量抗体数据</td>
+<td>收集更多样化的抗体数据集</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>批次效应</td>
+<td>跨研究整合存在系统差异</td>
+<td>利用重复序列进行批次校正</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>模型覆盖不完整</td>
+<td>未包含所有可能的模型架构；部分模型因算力限制未评估</td>
+<td>扩展模型覆盖范围</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>仅评估相关性</td>
+<td>Spearman 相关性不捕捉预测误差的绝对大小</td>
+<td>增加 RMSE 等绝对误差指标</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>种系距离混淆</td>
+<td>语言模型的能力部分来自种系信号</td>
+<td>开发去偏训练策略</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>少样本设置简化</td>
+<td>仅使用嵌入 + MLP，未探索更复杂的微调策略</td>
+<td>探索全模型微调、适配器等</td>
+<td>Discussion</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种系距离作为混淆变量的解释</td>
+<td>种系距离可能不是"混淆"而是"中介"——种系距离近的抗体天然更稳定（进化选择），模型捕捉的是真实的生物物理信号</td>
+<td>如果种系距离是中介而非混淆，控制它可能低估模型能力</td>
+<td>比较控制种系距离前后，模型在"种系距离-可开发性"关系较弱的数据子集上的表现</td>
+<td>Results 图 7、表 S15</td>
+</tr>
+<tr>
+<td>数据质量差异可能影响结论</td>
+<td>低质量数据集（小样本、高噪声）可能拉低所有模型的表现，导致"80% 模型无效"的结论过于悲观</td>
+<td>如果仅用高质量数据集评估，结论可能不同</td>
+<td>按数据质量分层分析；仅用 ≥100 数据点的数据集重新评估</td>
+<td>Results 图 2C</td>
+</tr>
+<tr>
+<td>少样本评估的公平性</td>
+<td>不同模型嵌入维度不同，MLP 容量未针对模型调整</td>
+<td>大模型嵌入维度高，MLP 可能过拟合小数据集</td>
+<td>对不同嵌入维度使用不同 MLP 容量；增加正则化</td>
+<td>Methods 节</td>
+</tr>
+<tr>
+<td>困惑度作为代理指标的局限性</td>
+<td>困惑度衡量的是"序列似然"而非"可开发性"，高似然序列可能因训练数据偏倚而得分高</td>
+<td>如果困惑度与可开发性无因果关系，零样本评估的效度存疑</td>
+<td>比较困惑度与随机序列打乱后的相关性分布</td>
+<td>Results 图 4C</td>
+</tr>
+<tr>
+<td>未报告置信区间</td>
+<td>仅报告点估计的 Spearman 相关性，未报告置信区间</td>
+<td>小数据集的相关性估计不稳定</td>
+<td>使用 bootstrap 计算置信区间</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>模型选择偏倚</td>
+<td>选择的 30 个模型可能不代表所有可用模型；某些未评估的模型可能表现更好</td>
+<td>结论的普适性受限于模型选择</td>
+<td>扩展模型覆盖；纳入更多近期模型</td>
+<td>Methods 节</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:</p>
+<ol>
+<li>
+<p><strong>种系距离作为控制变量</strong>：在评估蛋白质语言模型对抗体性质的预测能力时，必须控制种系距离（或序列相似性），否则会高估模型能力。可迁移到任何基于序列的蛋白质性质预测评估中。</p>
+</li>
+<li>
+<p><strong>内在 vs 外在性质的区分框架</strong>：将可开发性性质分为内在（序列/结构决定）和外在（环境依赖）两类，有助于理解模型预测能力的边界。可迁移到其他蛋白质性质预测任务（如酶活性 vs 表达量）。</p>
+</li>
+<li>
+<p><strong>简单基线的重要性</strong>：one-hot 编码 + MLP 在数据充足时能匹配十亿参数模型，说明复杂模型并非总是必要。在开发新模型时，应始终与简单基线对比。</p>
+</li>
+<li>
+<p><strong>数据量阈值效应</strong>：约 10² 数据点开始有微调效果，10³ 数据点可达到较好性能。这为实验设计提供了数据收集的参考规模。</p>
+</li>
+<li>
+<p><strong>多性质、多数据集评估的必要性</strong>：单一数据集上的表现不能推广；最优模型因性质而异。在评估蛋白质 AI 模型时，应覆盖多种性质、多种数据规模。</p>
+</li>
+<li>
+<p><strong>结构信息的价值</strong>：结构感知模型（如 Chai-1、IgFold）在热稳定性预测上优于序列模型，说明结构信息对某些性质有增量价值。可迁移到其他结构-功能关系研究。</p>
+</li>
+<li>
+<p><strong>困惑度作为零样本代理的局限性</strong>：语言模型困惑度与可开发性的相关性弱且不稳定，不能作为可靠的筛选工具。在零样本场景下，应谨慎使用困惑度作为预测指标。</p>
+</li>
+<li>
+<p><strong>批次效应管理</strong>：跨研究数据整合时，需评估批次效应；利用重复序列可量化并校正系统差异。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li>
+<p><strong>ProteinGym（Notin et al., 2024）</strong>: 本文多次引用 ProteinGym 的结论——"结构信息提升零样本预测"——但发现该结论在抗体可开发性上不完全成立，说明 ProteinGym 的结论可能不适用于抗体领域。<em>（文中 Results 节）</em></p>
+</li>
+<li>
+<p><strong>FLIP（Dallago et al., 2022）</strong>: FLIP 是本文的基准框架参考，但 FLIP 明确排除抗体数据，本文填补了这一空白。<em>（文中 Introduction 节）</em></p>
+</li>
+<li>
+<p><strong>Olsen et al. 对抗体语言模型种系偏倚的观察</strong>: 本文直接验证并量化了该偏倚（37.4% 能力来自种系距离），将观察性发现转化为可量化的评估指标。<em>（文中 Results 节）</em></p>
+</li>
+<li>
+<p><strong>Chai-1（2024）</strong>: 作为结构预测模型被用于生成抗体结构，本文发现其结构预测在热稳定性预测上有优势，但在其他性质上无显著提升。<em>（文中 Methods 节）</em></p>
+</li>
+<li>
+<p><strong>IgLM（Gray Lab 自研）</strong>: 本文作者之一（Gray）是 IgLM 的发明人，本文对 IgLM 的评估具有利益冲突风险，但结果并未偏向 IgLM（IgLM 并非最优模型）。<em>（文中 Declaration of interests 节）</em></p>
+</li>
+<li>
+<p><strong>AbAgym、AbBiBench、AbRank</strong>: 这些抗体结合基准仅覆盖亲和力，本文扩展至 7 种性质，且发现结合亲和力并非最难预测的性质。<em>（文中 Introduction 节）</em></p>
+</li>
+<li>
+<p><strong>候选方向</strong>: 本文的种系距离偏倚分析可推广至其他蛋白质家族（如 TCR、MHC 肽）；内在/外在性质框架可指导其他蛋白质工程任务的模型选择。</p>
+</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>种系距离去偏的微调策略</strong>
+   - 名称: Germline-Debiased Fine-tuning for Antibody Developability Prediction
+   - 来源局限/观察: 语言模型 37.4% 的预测能力来自种系距离，而非可开发性机制
+   - 核心假设: 在微调时显式控制种系距离（如作为协变量或对抗训练目标），可提升模型对非种系信号的捕捉能力
+   - 初步方法: 在 MLP 微调时加入种系距离作为输入特征或对抗正则项；比较去偏前后的预测性能
+   - 验证方式: 在 FLAb2 数据集上评估去偏模型的 Spearman 相关性，特别关注种系距离与可开发性弱相关的子集
+   - 创新状态: unverified</p>
+</li>
+<li>
+<p><strong>内在 vs 外在性质的统一预测框架</strong>
+   - 名称: Intrinsic-Extrinsic Decomposition for Protein Property Prediction
+   - 来源局限/观察: 内在性质（热稳定性）比外在性质（免疫原性）更易预测
+   - 核心假设: 将性质分解为内在（序列/结构决定）和外在（环境依赖）两部分，分别建模可提升整体预测性能
+   - 初步方法: 对每种性质，训练两个预测器（序列/结构预测器 + 环境特征预测器），加权组合；环境特征包括表达宿主、测量条件等
+   - 验证方式: 在 FLAb2 上比较分解模型与单一模型的预测性能；分析不同性质的分解权重
+   - 创新状态: unverified</p>
+</li>
+<li>
+<p><strong>数据规模-性能曲线的系统刻画</strong>
+   - 名称: Scaling Laws for Antibody Developability Prediction
+   - 来源局限/观察: 微调效果在 10²–10³ 数据点出现，但具体曲线形状未知
+   - 核心假设: 不同性质的数据规模-性能曲线形状不同，存在可预测的饱和点
+   - 初步方法: 对每种性质，用不同规模训练子集（10¹–10⁴）微调模型，拟合幂律曲线
+   - 验证方式: 比较不同性质的幂律指数和饱和点；为实验设计提供数据收集优先级建议
+   - 创新状态: unverified</p>
+</li>
+<li>
+<p><strong>结构信息增量的条件分析</strong>
+   - 名称: When Does Structure Help? Conditional Analysis of Structural Information in Protein Property Prediction
+   - 来源局限/观察: 结构模型在热稳定性上优于序列模型，但在其他性质上无显著优势
+   - 核心假设: 结构信息的增量价值取决于性质对构象的敏感度，可通过性质-结构相关性预测
+   - 初步方法: 计算每种性质与结构特征（如溶剂可及性、二级结构、接触图）的相关性，预测结构模型的增量价值
+   - 验证方式: 在 FLAb2 上比较结构模型与序列模型的性能差异，与性质-结构相关性对照
+   - 创新状态: unverified</p>
+</li>
+<li>
+<p><strong>跨研究批次效应的主动学习框架</strong>
+   - 名称: Batch-Aware Active Learning for Developability Data Collection
+   - 来源局限/观察: 跨研究数据存在批次效应，但部分研究间相关性高（ρ&gt;0.9）
+   - 核心假设: 利用重复序列可主动选择高信息量的新实验，最大化数据整合价值
+   - 初步方法: 基于重复序列的测量差异估计批次效应；用主动学习选择能最小化批次效应的新数据点
+   - 验证方式: 模拟实验：从 FLAb2 中移除部分数据，用主动学习选择补充数据，比较整合后的预测性能
+   - 创新状态: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, methods, results, discussion, resource availability, declarations)</li>
+<li><strong>Assessment boundary</strong> Scientific claims, methodological soundness, benchmark design, statistical interpretation, and reproducibility as presented in the provided text</li>
+<li><strong>Shared manuscript claim summary</strong> The authors introduce FLAb2, a large public benchmark of antibody developability data, and evaluate 30 AI and biophysical models for zero-shot and few-shot prediction across seven developability properties. They report that most models fail to produce statistically significant correlations, that no model performs well across all properties, that fine-tuning with sufficient data helps for some properties, that simple one-hot encodings can match billion-parameter models with enough data, and that germline distance accounts for a substantial fraction of apparent predictive power in language models.</li>
+<li><strong>Visible evidence base</strong> Main text figures referenced (Figures 1–9), supplementary tables and figures referenced (Tables S1–S36, Figures S1–S14), Methods S1, and GitHub/Zenodo data availability statements</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary figures and tables not provided; Methods S1 not provided; exact dataset compositions and per-dataset statistics not fully described in main text; statistical methodology for partial correlation not detailed; fine-tuning hyperparameters and computational resources only partially described</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> This manuscript addresses a timely and important question: whether current protein AI models can reliably predict antibody developability properties. The scale of the curated benchmark (over 4 million antibodies, 32 studies, 7 properties) represents a substantial community resource. The central finding, that most models fail to produce statistically significant correlations and that no model excels across all properties, is sobering and likely to influence future work in the field. The analysis of germline distance as a confounder is particularly valuable. However, several methodological details are not fully visible from the provided text, and the statistical framework for comparing models across heterogeneous datasets requires clarification. The manuscript would benefit from a more explicit treatment of multiple testing, dataset quality weighting, and the practical implications of the observed performance levels.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Researchers developing protein language models and antibody design tools will find the benchmark and evaluation protocol directly relevant to their work. Experimental antibody engineers seeking computational filters for developability screening will be interested in the practical performance estimates. The finding that simple one-hot encodings can match billion-parameter models with sufficient data has implications for practitioners with limited computational resources. The germline distance analysis will interest those studying what protein language models actually learn. The benchmark itself will serve as a standard evaluation resource for the antibody design community.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong>
+  1. The scale and diversity of the curated benchmark data represent a significant community contribution.
+  2. The evaluation spans a broad range of model architectures, including language models, inverse folding models, structure predictors, and physics-based baselines.
+  3. The distinction between intrinsic and extrinsic developability properties provides a useful conceptual framework.
+  4. The germline distance partial correlation analysis offers a mechanistic explanation for apparent predictive power.
+  5. The few-shot evaluation with fine-tuning provides practical guidance for practitioners.
+  6. The sensitivity analyses (threshold variation, jackknife resampling) demonstrate methodological care.</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Claim pointer</strong> "Most (80%) fail to produce statistically significant correlations" and "No model performs well across all properties"</li>
+<li><strong>Evidence pointer</strong> Figure 5, Tables S1, S3</li>
+<li><strong>Concern</strong> The manuscript reports counts of statistically significant correlations across datasets but does not describe how multiple testing is handled. With 30 models evaluated across 223 datasets, the expected number of false-positive correlations at p &lt; 0.05 is substantial. The threshold-based filtering (e.g., requiring five significant model-dataset correlations per dataset) partially mitigates this, but the overall false discovery rate across the full matrix of model-dataset pairs is not reported. Additionally, the p-values are described as "raw" and not corrected, which is acknowledged, but the implications for the headline claim that "80% fail" are not discussed. If the significance threshold were adjusted for multiple comparisons, the failure rate could be even higher, which would strengthen the conclusion, but this analysis is not presented.</li>
+<li><strong>Why it matters</strong> The central quantitative claim of the paper depends on the statistical significance framework. Without a clear treatment of multiple testing, readers cannot assess whether the reported failure rate is robust or an artifact of the chosen threshold.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a multiple-testing correction analysis (e.g., Benjamini-Hochberg FDR) across all model-dataset pairs and report the proportion of models with at least one significant correlation after correction. Alternatively, justify why raw p-values are appropriate for this benchmark context.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Benchmark validity</li>
+<li><strong>Claim pointer</strong> "FLAb2, the largest public benchmark for therapeutic antibody design, comprising developability data for over 4 million antibodies across 32 studies"</li>
+<li><strong>Evidence pointer</strong> Figure 2, Table S1, Methods S1</li>
+<li><strong>Concern</strong> The manuscript states that most datasets are small (2–20 sequences) and that no collected datasets are both large and diverse. The benchmark aggregates data from 32 studies with different assays, measurement protocols, and quality levels. The authors acknowledge this heterogeneity but do not describe how dataset quality is assessed or weighted in the analysis. The claim that FLAb2 is "the largest public benchmark" is based on total data points, but the usable data for meaningful model evaluation may be considerably smaller once quality filters and minimum size thresholds are applied. The relationship between total data volume and the effective evaluation power is not quantified.</li>
+<li><strong>Why it matters</strong> The benchmark's value as a community resource depends on the quality and usability of the data, not just the raw count. If most datasets are too small or noisy for reliable evaluation, the headline claim of scale may overstate the practical utility.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a breakdown of dataset sizes after quality filtering, report the number of datasets meeting minimum thresholds for reliable correlation estimation, and describe any quality scoring or weighting scheme applied to the data.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Interpretability of findings</li>
+<li><strong>Claim pointer</strong> "Partial correlation analysis shows that germline distance accounts for ∼37% of language models' apparent predictive power"</li>
+<li><strong>Evidence pointer</strong> Figure 7, Tables S14, S15, Methods S1</li>
+<li><strong>Concern</strong> The partial correlation analysis is a key finding, but the methodology is not fully described in the main text. It is unclear how germline distance is computed (which germline reference, which distance metric, whether the distance is computed per-chain or for the full antibody), how the partial correlation is calculated (Pearson or Spearman partial correlation), and whether the analysis controls for other potential confounders beyond germline distance. The 37.4% figure is presented as an average across models and datasets, but the variance across conditions is not reported. The statement that physics-based models were "significantly less affected" (12.5%) lacks a statistical test for the difference.</li>
+<li><strong>Why it matters</strong> This finding has important implications for interpreting what language models learn and for designing better models. If the methodology is not transparent, the result cannot be reproduced or extended by other groups.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed description of the germline distance calculation, the partial correlation method, and the statistical comparison between language models and physics-based models. Report the distribution of partial correlation reductions across models and datasets.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Practical relevance</li>
+<li><strong>Claim pointer</strong> "With enough data (10^3 points), a fine-tuned one-hot encoding model matches billion-parameter models"</li>
+<li><strong>Evidence pointer</strong> Figure 9, Tables S27–S32</li>
+<li><strong>Concern</strong> This is a practically important finding, but the conditions under which it holds are not fully specified. The statement "with enough data" is vague: the threshold of 10^3 points is mentioned, but it is unclear whether this applies uniformly across all developability properties, whether the comparison controls for model capacity and training compute, and whether the one-hot model performance is evaluated on the same datasets as the billion-parameter models. The practical recommendation that "training an MLP on one-hot encodings may suffice" for large datasets needs qualification regarding which properties and which data regimes this applies to.</li>
+<li><strong>Why it matters</strong> Practitioners may use this finding to choose between simple and complex models. If the conditions are not clearly specified, the recommendation could be misapplied.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a more detailed breakdown of the data threshold effect by property, report the variance across datasets at each size range, and clarify whether the comparison controls for training compute and hyperparameter optimization.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M5</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Completeness of evaluation</li>
+<li><strong>Claim pointer</strong> "Evaluating 30 AI and biophysical models"</li>
+<li><strong>Evidence pointer</strong> Table S2, Methods S1</li>
+<li><strong>Concern</strong> The manuscript evaluates 30 models, but the selection criteria are not described. It is unclear whether these represent all publicly available models suitable for this task, a curated subset, or a convenience sample. The absence of certain model families (e.g., recent large language models such as ESM3, or antibody-specific models released after a certain date) is not discussed. The computational feasibility of running each model is mentioned as a consideration, but the trade-off between model coverage and computational cost is not quantified.</li>
+<li><strong>Why it matters</strong> The generalizability of the conclusions depends on the representativeness of the model set. If important model families are missing, the claim that "protein AI models cannot yet consistently predict developability properties" may be too broad.</li>
+<li>
+<p><strong>Resolution test</strong> Describe the model selection criteria, discuss any excluded model families and the reasons for exclusion, and acknowledge the temporal cutoff for model inclusion.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Throughout</li>
+<li><strong>Issue</strong> The term "developability" is used to encompass both intrinsic biophysical properties (thermostability, aggregation) and extrinsic properties (immunogenicity, pharmacokinetics). The authors acknowledge this simplification but the term is used inconsistently in places, sometimes referring to all seven properties and sometimes to a subset.</li>
+<li>
+<p><strong>Required correction</strong> Define the scope of "developability" explicitly at first use and use consistent terminology throughout, or introduce a distinction between "intrinsic" and "extrinsic" developability properties in the abstract and results.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Data availability</li>
+<li><strong>Evidence pointer</strong> Data and code availability section</li>
+<li><strong>Issue</strong> The manuscript states that some datasets cannot be redistributed and must be accessed directly from the providers. The instructions for accessing these datasets are brief and may not be sufficient for full reproduction.</li>
+<li>
+<p><strong>Required Correction</strong> Provide more detailed instructions for accessing the non-redistributable datasets, including any registration requirements or approval processes.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Effect sizes</li>
+<li><strong>Evidence pointer</strong> Figures 5–8, Tables S5–S32</li>
+<li><strong>Issue</strong> The manuscript focuses on statistical significance (p &lt; 0.05) and reports correlation coefficients, but does not consistently report confidence intervals for the correlation estimates. Given the small size of many datasets, confidence intervals would help readers assess the precision of the reported correlations.</li>
+<li>
+<p><strong>Required Correction</strong> Report confidence intervals for key correlation estimates, particularly for the headline findings regarding best-performing models.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interpretation</li>
+<li><strong>Affected element</strong> Negative results</li>
+<li><strong>Evidence pointer</strong> Results section</li>
+<li><strong>Issue</strong> The manuscript reports that most models fail to produce significant correlations but does not discuss whether this reflects model limitations, data quality issues, or fundamental unpredictability of the properties. The discussion touches on this but could be more explicit about the alternative explanations.</li>
+<li>
+<p><strong>Required Correction</strong> Add a paragraph in the discussion that explicitly considers data quality, assay noise, and fundamental limits of predictability as alternative explanations for the observed poor performance.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation</li>
+<li><strong>Affected element</strong> Figures</li>
+<li><strong>Evidence pointer</strong> Figures 5–9</li>
+<li><strong>Issue</strong> The manuscript references multiple supplementary figures and tables but the main text figures do not include error bars or measures of variability for the reported correlations. This makes it difficult to assess the stability of the model rankings.</li>
+<li>
+<p><strong>Required Correction</strong> Add error bars or shaded regions to key figures where feasible, or explicitly state in the figure legends where variability is not shown.</p>
+</li>
+<li>
+<p><strong>Technical failings that need to be addressed before the case is established</strong>
+  1. Multiple testing correction across the model-dataset correlation matrix is not described (R1-M1).
+  2. Dataset quality assessment and weighting are not described (R1-M2).
+  3. Germline distance calculation and partial correlation methodology are not fully specified (R1-M3).
+  4. The conditions for the one-hot encoding finding are not fully specified (R1-M4).
+  5. Model selection criteria are not described (R1-M5).</p>
+</li>
+<li>
+<p><strong>Assessment against Nature-style criteria</strong></p>
+</li>
+<li><strong>Originality</strong>: The benchmark itself is a novel contribution, and the systematic evaluation of a large model set across multiple developability properties is not available elsewhere. The germline distance analysis provides a new mechanistic insight. The finding that simple models match large models with sufficient data is an important and non-obvious result.</li>
+<li><strong>Scientific importance</strong>: The question of whether AI models can predict antibody developability is of direct relevance to therapeutic antibody development, a multi-billion dollar industry. The negative results reported here are important for calibrating expectations and guiding future research. The benchmark will be a lasting resource.</li>
+<li><strong>Interdisciplinary readership</strong>: The work bridges machine learning, protein engineering, and biopharmaceutical development. The findings are likely to be of interest to researchers in all three communities. The writing is generally accessible, though some sections assume familiarity with protein language model architectures.</li>
+<li><strong>Technical soundness</strong>: The evaluation protocol is generally well-designed, with appropriate use of Spearman correlations, threshold-based filtering, and sensitivity analyses. However, the statistical framework has gaps (multiple testing, dataset quality weighting) that need to be addressed. The partial correlation analysis requires more methodological detail.</li>
+<li>
+<p><strong>Readability for nonspecialists</strong>: The abstract and introduction are accessible. The results section is dense but organized by property and model type. The discussion provides useful context. Some figures are complex and may be difficult for nonspecialists to interpret without careful study.</p>
+</li>
+<li>
+<p><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The benchmark is a valuable contribution, and the main findings are likely to be robust, but the statistical framework needs to be clarified and the partial correlation methodology must be fully described before the case is fully established. The manuscript would be strengthened by addressing the multiple testing issue and providing more detail on dataset quality and model selection.</p>
+</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

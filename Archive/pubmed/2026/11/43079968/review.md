@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no full-text methods, figures, or tables were available for verification
+- **Shared manuscript claim summary** The authors test whether pLDDT predicts AlphaFold contact error using a homology-controlled benchmark of 231 chains, report weak predictive power, decompose error types, and conclude that refinement targeting low-confidence regions would miss most errors
+- **Visible evidence base** Abstract text only; no methods section, figures, tables, or supplementary materials provided
+- **Missing materials affecting confidence** Full methods, benchmark construction details, statistical procedures, refiner architecture and training details, all figures and tables, and code availability verification
+
+## Reviewer
+- **Overall assessment** The abstract presents a well-motivated question and a clear quantitative framework, but the evidence base is insufficient to evaluate the rigor of the benchmark, the validity of the statistical corrections, or the strength of the practical conclusions. The central claims about pLDDT's weak predictive power and the refiner's indistinguishability from baseline are plausible but cannot be fully assessed without methodological detail.
+- **Who would be interested in the results, and why** Structural biologists and computational protein scientists developing or using structure refinement tools; researchers interpreting AlphaFold confidence scores in downstream applications; method developers in protein structure prediction and error estimation
+- **Major strengths** The question is directly relevant to a widely used assumption in the field; the use of a homology-controlled benchmark is appropriate; the decomposition of error types and the attention to pair dependence are thoughtful; the practical conclusion is clearly stated and potentially impactful
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical validity
+  - **Claim pointer** The claim that pLDDT predicts contact error only weakly, with AUC 0.672 and enrichment 3.70x, and that capping residue contributions lowers enrichment to 1.9-2.7x and AUC to 0.56-0.63
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract reports multiple statistical quantities but provides no description of how the capping procedure was implemented, how the bootstrap CIs were computed, or whether the AUC estimates account for the hierarchical structure of the data. The effective sample size of 231 chains is acknowledged, but the methods for handling within-protein pair dependence are not described.
+  - **Why it matters** The central conclusion that pLDDT is a weak predictor depends critically on the statistical treatment of non-independent pairs. Without a clear description of the capping and bootstrap procedures, the reported confidence intervals and the comparison between raw and capped estimates cannot be verified.
+  - **Resolution test** Provide a detailed methods section describing the capping procedure, the bootstrap resampling scheme (e.g., resampling chains vs. pairs), and any corrections for multiple testing or dependence. Show that the reported CIs are robust to alternative dependence structures.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Benchmark validity
+  - **Claim pointer** The claim that the benchmark is homology-controlled and that AlphaFold-model (AFDB) inputs are matched to experimental (PDB) targets
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states that inputs are "matched" but does not specify the matching criteria, the sequence identity thresholds, the redundancy reduction procedure, or how the 231 chains were selected. Without this information, the generalizability of the results to other protein families or to lower-quality models is unclear.
+  - **Why it matters** The homology-controlled design is the foundation of the study's validity. If the matching is not sufficiently stringent or the chain selection is biased, the error rates and pLDDT associations could be unrepresentative.
+  - **Resolution test** Provide a full description of the benchmark construction, including sequence identity cutoffs, clustering methods, and the distribution of chain lengths and families. Show that the results are stable across subsets of the benchmark.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Refiner evaluation
+  - **Claim pointer** The claim that a hybrid transformer-geometric refiner cannot be distinguished from a copy-input baseline on a common subset of chains
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract provides no details on the refiner architecture, training data, validation procedure, or the metric used for "validation precision." The statement that the refiner was "selected on validation precision" suggests potential overfitting to the validation set, but the abstract does not describe how the common subset was chosen or how the paired bootstrap was performed.
+  - **Why it matters** The conclusion that refinement is ineffective is a major practical claim. Without details on the refiner's capacity, training, and evaluation, the null result could be due to an underpowered or poorly designed refiner rather than a fundamental limitation of the input data.
+  - **Resolution test** Provide full details of the refiner architecture, training and validation splits, hyperparameter selection, and the exact paired bootstrap procedure. Report the distribution of performance differences and the power of the test to detect a meaningful effect.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, first paragraph
+  - **Issue** The phrase "the effective sample is 231 chains since pairs are pseudo-replicated within proteins" is awkward and could be misinterpreted as a limitation rather than a statistical note.
+  - **Required correction** Rephrase to clarify that the analysis accounts for within-protein dependence and that the chain-level sample size is the basis for inference.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reporting completeness
+  - **Affected element** Error decomposition
+  - **Evidence pointer** Abstract, results section
+  - **Issue** The abstract reports false-positive and false-negative proportions (44% and 56%) but does not state whether these are proportions of all errors or of contact-relevant errors, nor does it report the absolute counts.
+  - **Required correction** Clarify the denominator and provide absolute counts or rates for each error type.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Code and data release
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The abstract states that the benchmark, pipeline, and code are released but does not provide a repository URL or a data availability statement.
+  - **Required correction** Include a data availability statement with a persistent identifier or repository link.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (statistical validity), R1-M2 (benchmark validity), R1-M3 (refiner evaluation)
+- **Assessment against Nature-style criteria** 
+  - Originality: The question is not entirely novel, but the systematic, homology-controlled characterization of pLDDT as a contact-error predictor is a useful contribution. The originality is moderate.
+  - Scientific importance: The findings have practical implications for the refinement community and for users of AlphaFold confidence scores. The importance is moderate to high, depending on the robustness of the results.
+  - Interdisciplinary readership: The topic is relevant to structural biology, computational biology, and machine learning for protein science. The abstract is accessible to these audiences.
+  - Technical soundness: Cannot be fully assessed from the abstract. The statistical and benchmark details are insufficient to judge technical rigor.
+  - Readability for nonspecialists: The abstract is dense but generally clear. Some terms (e.g., pLDDT, AFDB, ESM-2) are used without definition, which may limit accessibility for nonspecialists.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible and potentially important finding, but the lack of methodological detail prevents verification of the central claims. A full manuscript with detailed methods and results would be required to assess whether the case is established.
+
+## Risk / unsupported claims
+- The claim that "most contact errors (54%) in fact involve two high-confidence residues" is presented without a clear definition of "high-confidence" in this context, and the threshold used is not stated.
+- The claim that "anchor-based correction is a direction worth pursuing" is speculative and not directly supported by the reported data.
+- The claim that the refiner "cannot be distinguished from a copy-input baseline" is unverifiable without details on the refiner and the statistical test.
+- The overall conclusion that "useful refinement will need error-specific, evolutionarily grounded signal" is a reasonable inference but is not directly tested in the abstract.

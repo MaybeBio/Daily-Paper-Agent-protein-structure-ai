@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluating cofolding methods for protein–macrocycle structure prediction · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Evaluating cofolding methods for protein–macrocycle structure prediction</h1>
+      <div class="meta">Yanqing Yang; Zhanfeng Wang; Wangzixi Zhang; Hang Zheng; Rongfeng Zou</div>
+      <div class="meta muted">
+        
+        <span class="journal">ChemRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-25
+         · 仅摘要
+         · <a href="https://doi.org/10.26434/chemrxiv.15012755/v1">原文</a>
+      </div>
+      <p class="one-liner">该文构建MacroCycle-Benchmark基准并系统评估六种通用共折叠模型在蛋白质-大环化合物复合物结构预测中的泛化能力，核心聚焦蛋白质-配体结合构象预测这一结构计算问题，方法上使用AI共折叠模型，对蛋白质结构预测领域有直接参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The accuracy of general-purpose cofolding models in predicting binding poses for novel protein–macrocycle complexes with little experimental structural precedent remains poorly characterized. We developed MacroCycle-Benchmark, which links chemically verified ligand structures to their experimental binding poses and protein environments across 1,861 cases. We evaluated six general-purpose cofolding models on a common set of 1,772 cases. With ligand SMILES as input, 22.7–30.8% of top-ranked predictions had a ligand heavy-atom root-mean-square deviation (RMSD) &lt;2 Å after binding-site superposition and a local distance difference test score for protein–ligand interactions (LDDT-PLI) &gt;0.8. Success rates were 10.7–16.5 percentage points lower for complexes released after each model’s training cutoff than for those released earlier. Among post-cutoff cases with evaluable similarity to pre-cutoff benchmark structures, all six models had success rates below 8% in the lowest-similarity group. In paired comparisons of cyclic peptides that could be represented by residue sequences and covalent linkages, Boltz-2 and RoseTTAFold 3 each recovered more experimental binding poses with sequence input than with SMILES. For macrocycles with 30–40 ring atoms, 97.5–100% of each model’s failed top-ranked SMILES predictions had a ligand heavy-atom RMSD of at least 2 Å even after ligand-only superposition. In these cases, the models failed to recover the bound conformation of the ligand itself, limiting their ability to reproduce the experimental binding mode. These findings indicate that current cofolding models have limited ability to generalize to macrocycle binding modes with little structural precedent in the benchmark. Predicted poses for such complexes should be used cautiously in structure-guided macrocycle design.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">通用共折叠模型在预测缺乏实验结构先例的新型蛋白质-大环复合物结合姿态方面的准确性仍鲜有表征。我们开发了MacroCycle-Benchmark，该基准将化学验证的配体结构与其实验结合姿态及蛋白质环境关联起来，涵盖1,861个案例。我们在1,772个案例的公共集合上评估了六个通用共折叠模型。以配体SMILES作为输入时，22.7–30.8%的最高排名预测在结合位点叠加后配体重原子均方根偏差（RMSD）&lt;2 Å，且蛋白质-配体相互作用的局部距离差异测试得分（LDDT-PLI）&gt;0.8。对于在各自模型训练截止日期之后发布的复合物，成功率比早期发布的低10.7–16.5个百分点。在可评估与截止前基准结构相似性的截止后案例中，所有六个模型在最低相似性组中的成功率均低于8%。在可表示为残基序列和共价连接的环肽配对比较中，Boltz-2和RoseTTAFold 3各自通过序列输入恢复的实验结合姿态多于SMILES输入。对于环原子数为30–40的大环，每个模型失败的顶级SMILES预测中，97.5–100%即使在仅配体叠加后，配体重原子RMSD仍至少为2 Å。在这些案例中，模型未能恢复配体本身的结合构象，限制了其重现实验结合模式的能力。这些发现表明，当前共折叠模型在泛化至基准中结构先例有限的大环结合模式方面能力有限。此类复合物的预测姿态在结构引导的大环设计中应谨慎使用。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Evaluating cofolding methods for protein–macrocycle structure prediction</li>
+<li><strong>作者</strong>：Yanqing Yang; Zhanfeng Wang; Wangzixi Zhang; Hang Zheng; Rongfeng Zou</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：ChemRxiv（预印本）</li>
+<li><strong>年份</strong>：2026（预印本日期 2026-11-25）</li>
+<li><strong>论文类型</strong>：基准评测（benchmark evaluation）研究</li>
+<li><strong>领域</strong>：蛋白质-配体复合物结构预测；cofolding 模型评估；蛋白质-大环化合物相互作用</li>
+<li><strong>关键词</strong>：cofolding、macrocycle、protein–ligand structure prediction、benchmark、RMSD、LDDT-PLI</li>
+<li><strong>DOI/ID</strong>：10.26434/chemrxiv.15012755/v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：MacroCycle-Benchmark（1,861 例，化学验证的配体结构 + 实验结合构象 + 蛋白环境）</li>
+<li><strong>阅读日期</strong>：2026-11-26</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>模型评测与泛化能力审计</strong>类别，聚焦于通用 cofolding 模型（如 Boltz-2、RoseTTAFold 3 等）在蛋白质-大环化合物复合物上的结合构象预测能力，特别关注训练时间截止（training cutoff）后的泛化表现。与 AlphaFold 类结构预测、分子对接、构象采样方法形成互补，提供系统化的基准与失败模式分析。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文构建了含 1,861 例化学验证配体结构的 MacroCycle-Benchmark，评估六个通用 cofolding 模型在 1,772 例共同测试集上的结合构象预测能力，发现以 SMILES 为输入时仅 22.7–30.8% 的 top-ranked 预测达到 RMSD&lt;2 Å 且 LDDT-PLI&gt;0.8，且对训练截止后发布的复合物成功率显著下降，表明当前模型对缺乏结构先例的大环结合模式泛化能力有限。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：通用 cofolding 模型在预测<strong>缺乏实验结构先例</strong>的新型蛋白质-大环化合物复合物的结合构象时，准确率究竟如何？</li>
+<li><strong>为何重要</strong>：大环化合物是药物设计中重要的化学类型（如环肽、大环天然产物），其结合构象预测对结构导向的大环药物设计至关重要。若模型在无先例情况下失败率高，则实际应用需谨慎。</li>
+<li><strong>现有方法不足</strong>：此前缺乏一个<strong>化学验证的、链接配体结构与实验结合构象</strong>的大规模基准；已有评测多集中于训练分布内的复合物，未系统评估训练截止后的泛化能力。</li>
+<li><strong>精确研究问题</strong>：Can general-purpose cofolding models accurately predict binding poses for protein–macrocycle complexes with little experimental structural precedent?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「仅本文框架」——基于本文引言与讨论的叙述，未经外部系统核验。）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期对接方法</td>
+<td>AutoDock、Glide 等</td>
+<td>物理打分、可解释</td>
+<td>对柔性大环构象采样困难、需已知结合位点</td>
+<td>本文未直接对比</td>
+</tr>
+<tr>
+<td>深度学习方法</td>
+<td>AlphaFold2、RoseTTAFold</td>
+<td>高精度蛋白结构预测</td>
+<td>对配体/共折叠支持有限</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>通用 cofolding 模型</td>
+<td>Boltz-2、RoseTTAFold 3、AlphaFold3 等</td>
+<td>可同时建模蛋白-配体-核酸等</td>
+<td>对无先例配体（如大环）泛化未知</td>
+<td><strong>本文评测对象</strong></td>
+</tr>
+<tr>
+<td>基准评测</td>
+<td>PDBbind、DockBench 等</td>
+<td>提供标准测试集</td>
+<td>多集中于已知结合模式、缺乏化学验证</td>
+<td>本文构建 MacroCycle-Benchmark 填补此空白</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无先例大环结合模式预测失败率高</td>
+<td>最低相似度组中所有模型成功率 &lt;8%</td>
+<td>模型依赖训练数据中的结构先例，对全新化学空间泛化不足</td>
+<td>Results 节（post-cutoff 相似度分组分析）</td>
+</tr>
+<tr>
+<td>训练截止后性能显著下降</td>
+<td>成功率比截止前低 10.7–16.5 个百分点</td>
+<td>模型记忆训练分布内模式，对时间上更新的复合物泛化差</td>
+<td>Results 节（pre/post-cutoff 对比）</td>
+</tr>
+<tr>
+<td>配体自身构象恢复失败</td>
+<td>30–40 环原子大环中 97.5–100% 失败预测在配体-only 叠加后 RMSD≥2 Å</td>
+<td>模型未能恢复配体结合态构象，而非仅结合位点定位错误</td>
+<td>Results 节（配体-only 叠加分析）</td>
+</tr>
+<tr>
+<td>输入表示影响预测</td>
+<td>环肽用序列输入比 SMILES 输入成功率更高</td>
+<td>序列表示提供残基级化学信息，SMILES 对环状拓扑编码可能不充分</td>
+<td>Results 节（Boltz-2 与 RF3 配对比较）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：构建化学验证的 MacroCycle-Benchmark（1,861 例），统一评测六个通用 cofolding 模型在 1,772 例共同测试集上的结合构象预测，使用 RMSD&lt;2 Å 与 LDDT-PLI&gt;0.8 作为成功标准，并按训练截止时间与结构相似度分层分析。</p>
+<p><strong>2) 核心洞察</strong>：cofolding 模型的预测能力<strong>强烈依赖训练数据中的结构先例</strong>——当复合物缺乏与训练集相似的结构模式时，成功率急剧下降（最低相似度组 &lt;8%）。此外，失败模式分析揭示<strong>配体自身构象恢复</strong>是瓶颈：即使结合位点定位正确，模型也常无法生成配体的结合态构象。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：通用结构预测模型的「泛化」可能更多是「训练分布内的插值」而非「化学空间的真正外推」；评测基准必须包含时间维度的 cutoff 分析与相似度分层，才能揭示模型的实际应用边界。对蛋白质-配体预测而言，配体构象生成与结合位点定位是两个可分离的挑战，需分别评估。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质序列/结构 + 配体（SMILES 或环肽的残基序列 + 共价连接信息）</li>
+<li><strong>输出</strong>：预测的蛋白-配体复合物结构（结合构象）</li>
+<li><strong>模块</strong>：
+  1. MacroCycle-Benchmark 构建：从实验数据库收集化学验证的配体结构，链接到实验结合构象与蛋白环境
+  2. 模型评测管线：六个 cofolding 模型（含 Boltz-2、RoseTTAFold 3 等）在共同测试集上运行
+  3. 评估指标：配体重原子 RMSD（结合位点叠加后）、LDDT-PLI
+  4. 分层分析：按训练截止时间（pre/post-cutoff）、结构相似度分组
+  5. 输入表示对比：SMILES vs 序列表示（环肽）
+  6. 失败模式分析：配体-only 叠加 RMSD 区分「结合位点错误」与「配体构象错误」</li>
+<li><strong>训练</strong>：本文不训练模型，仅评测现有模型</li>
+<li><strong>假设</strong>：化学验证的配体结构 + 实验结合构象可作为可靠的 ground truth；RMSD&lt;2 Å 且 LDDT-PLI&gt;0.8 代表成功预测</li>
+<li><strong>流程</strong>：构建基准 → 统一测试集 → 运行六个模型 → 计算指标 → 按 cutoff/相似度分层 → 失败模式归因</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MacroCycle-Benchmark 构建</td>
+<td>提供化学验证的配体-蛋白复合物数据集</td>
+<td>此前缺乏链接化学结构与实验构象的大规模基准</td>
+<td>输入：实验数据库；输出：1,861 例基准</td>
+<td>Results 节（基准规模与构建标准）</td>
+<td>无基准则无法系统评测</td>
+</tr>
+<tr>
+<td>统一测试集（1,772 例）</td>
+<td>保证六个模型在相同复合物上可比</td>
+<td>不同模型需在共同条件下比较</td>
+<td>输入：基准子集；输出：共同测试集</td>
+<td>Results 节（1,772 例共同测试集）</td>
+<td>无法公平比较模型</td>
+</tr>
+<tr>
+<td>成功标准（RMSD&lt;2 Å + LDDT-PLI&gt;0.8）</td>
+<td>定义「成功」的客观阈值</td>
+<td>需统一标准衡量结合构象质量</td>
+<td>输入：预测结构 vs 实验结构；输出：二值成功/失败</td>
+<td>Results 节（成功率 22.7–30.8%）</td>
+<td>无统一标准则结果不可比</td>
+</tr>
+<tr>
+<td>训练截止分层</td>
+<td>区分训练分布内/外复合物</td>
+<td>评估真实泛化能力</td>
+<td>输入：复合物发布日期 vs 模型 cutoff；输出：pre/post 两组</td>
+<td>Results 节（成功率差 10.7–16.5 个百分点）</td>
+<td>无法区分记忆与泛化</td>
+</tr>
+<tr>
+<td>相似度分组</td>
+<td>按结构先例程度分层</td>
+<td>量化「无先例」的影响</td>
+<td>输入：post-cutoff 复合物与 pre-cutoff 基准的相似度；输出：相似度分组</td>
+<td>Results 节（最低相似度组 &lt;8%）</td>
+<td>无法定位泛化失败边界</td>
+</tr>
+<tr>
+<td>输入表示对比</td>
+<td>比较 SMILES vs 序列输入</td>
+<td>环肽可双表示，检验输入格式影响</td>
+<td>输入：同一环肽两种表示；输出：成功率差异</td>
+<td>Results 节（Boltz-2 与 RF3 序列输入更优）</td>
+<td>无法指导输入格式选择</td>
+</tr>
+<tr>
+<td>配体-only 叠加分析</td>
+<td>区分结合位点错误与配体构象错误</td>
+<td>归因失败模式</td>
+<td>输入：预测配体 vs 实验配体构象（无蛋白）；输出：RMSD 分类</td>
+<td>Results 节（97.5–100% 失败预测 RMSD≥2 Å）</td>
+<td>无法定位模型瓶颈</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。本文为基准评测研究，未提出新的数学模型或公式。核心指标为标准定义：
+- 配体重原子 RMSD（ligand heavy-atom RMSD）：预测配体与实验配体在结合位点叠加后的均方根偏差，阈值 &lt;2 Å 视为成功。
+- LDDT-PLT（local distance difference test for protein–ligand interactions）：评估蛋白-配体相互作用的局部距离差异，阈值 &gt;0.8 视为成功。
+- 成功率 = 满足上述双阈值的 top-ranked 预测比例。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：MacroCycle-Benchmark，1,861 例（化学验证配体结构 + 实验结合构象 + 蛋白环境）；共同测试集 1,772 例</li>
+<li><strong>模型</strong>：六个通用 cofolding 模型（含 Boltz-2、RoseTTAFold 3，其余未具名）</li>
+<li><strong>指标</strong>：配体重原子 RMSD（结合位点叠加后）、LDDT-PLI；成功 = RMSD&lt;2 Å 且 LDDT-PLI&gt;0.8</li>
+<li><strong>分层变量</strong>：训练截止时间（pre/post-cutoff）、结构相似度（post-cutoff 复合物与 pre-cutoff 基准的相似度分组）</li>
+<li><strong>输入格式</strong>：SMILES（所有模型）；环肽额外用序列 + 共价连接（Boltz-2、RoseTTAFold 3）</li>
+<li><strong>评测协议</strong>：top-ranked 预测；配体-only 叠加分析用于失败归因</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全测试集成功率</td>
+<td>模型整体预测能力</td>
+<td>六个模型，SMILES 输入，1,772 例</td>
+<td>22.7–30.8% 成功</td>
+<td>模型有一定预测能力但整体有限</td>
+<td>不能说明模型在特定化学类型上表现好</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>pre vs post-cutoff</td>
+<td>时间泛化能力</td>
+<td>按复合物发布日期分组</td>
+<td>成功率差 10.7–16.5 个百分点</td>
+<td>模型对训练截止后复合物泛化显著下降</td>
+<td>不能归因于单一因素（化学新颖性 vs 时间）</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>相似度分层</td>
+<td>结构先例依赖</td>
+<td>post-cutoff 复合物按与 pre-cutoff 基准相似度分组</td>
+<td>最低相似度组 &lt;8%</td>
+<td>模型依赖结构先例，无先例时失败率高</td>
+<td>不能说明相似度是唯一决定因素</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>环肽输入格式对比</td>
+<td>输入表示影响</td>
+<td>Boltz-2、RF3，序列 vs SMILES</td>
+<td>序列输入成功率更高</td>
+<td>序列表示对环肽更有利</td>
+<td>不能推广到非环肽大环</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>配体-only 叠加</td>
+<td>失败模式归因</td>
+<td>30–40 环原子大环失败预测</td>
+<td>97.5–100% RMSD≥2 Å</td>
+<td>模型主要失败于配体构象恢复而非结合位点定位</td>
+<td>不能排除结合位点错误在部分案例中的贡献</td>
+<td>Results 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限蛋白质-大环化合物复合物的结合构象预测，不涉及蛋白-蛋白、蛋白-核酸或小分子非大环配体。</li>
+<li><strong>oracle/真值输入</strong>：使用化学验证的配体结构作为输入，即配体的化学结构（SMILES 或序列）是已知的，模型不需要从序列推断配体身份。</li>
+<li><strong>端到端状态</strong>：评测的是「给定配体化学结构 + 蛋白序列/结构」的 cofolding 预测，非端到端的配体发现。</li>
+<li><strong>算力成本</strong>：未报告各模型推理时间或计算资源需求。</li>
+<li><strong>历史数据依赖</strong>：模型预测能力强烈依赖训练数据中的结构先例；post-cutoff 复合物成功率显著下降。</li>
+<li><strong>最难情形</strong>：缺乏结构先例（最低相似度组）的复合物，所有模型成功率 &lt;8%；30–40 环原子大环的配体构象恢复是主要瓶颈。</li>
+<li><strong>群体/领域边界</strong>：结果仅适用于评测的六个模型与 MacroCycle-Benchmark 覆盖的化学空间；不能外推到其他模型或配体类型。</li>
+<li><strong>不确定性</strong>：预印本未经同行评审；模型版本、超参数、采样策略等细节未完全披露。</li>
+<li><strong>有边界的复述</strong>：在 MacroCycle-Benchmark 的 1,772 例共同测试集上，六个通用 cofolding 模型以 SMILES 为输入时，仅约四分之一到三分之一的 top-ranked 预测达到严格成功标准；对训练截止后发布的复合物，成功率进一步下降 10.7–16.5 个百分点；在缺乏结构先例的案例中，成功率低于 8%。这些结果不支持将当前 cofolding 模型直接用于无先例大环复合物的高置信度结构预测。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p><em>（在提供的材料中未发现作者明确承认的局限。以下为作者提及的相关约束，非正式局限声明。）</em></p>
+<p><strong>作者提及的相关约束</strong>：
+- 评测仅覆盖六个模型，未包含所有可用 cofolding 方法。
+- 基准限于有化学验证配体结构的案例，可能引入选择偏差。
+- 成功标准（RMSD&lt;2 Å + LDDT-PLI&gt;0.8）为固定阈值，未考虑不同应用场景的容差差异。
+- 环肽的序列表示评测仅限 Boltz-2 与 RoseTTAFold 3，未推广到其他模型。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>六个模型未全部具名</td>
+<td>模型选择标准不透明，可能引入选择偏差</td>
+<td>无法判断结果是否代表该类模型的普遍水平</td>
+<td>要求作者披露完整模型列表与版本</td>
+<td>摘要仅提及 Boltz-2 与 RF3</td>
+</tr>
+<tr>
+<td>相似度分组标准未详细说明</td>
+<td>相似度度量方式（序列 vs 结构 vs 化学指纹）影响分组结果</td>
+<td>相似度是核心分层变量，定义不清则结论不可复现</td>
+<td>要求披露相似度计算细节与阈值</td>
+<td>Results 节仅报告分组结果</td>
+</tr>
+<tr>
+<td>成功标准双阈值可能过于严格</td>
+<td>LDDT-PLI&gt;0.8 对某些应用可能不必要；RMSD&lt;2 Å 对柔性大环可能过严</td>
+<td>可能低估模型实际可用性</td>
+<td>进行敏感性分析，报告不同阈值下的成功率</td>
+<td>方法节未报告阈值敏感性</td>
+</tr>
+<tr>
+<td>配体-only 叠加分析仅覆盖 30–40 环原子</td>
+<td>其他环大小或配体类型的失败模式可能不同</td>
+<td>限制失败归因结论的普适性</td>
+<td>扩展分析到所有环大小范围</td>
+<td>Results 节仅报告 30–40 环原子</td>
+</tr>
+<tr>
+<td>未报告模型推理的随机性</td>
+<td>cofolding 模型可能有多采样模式，top-ranked 可能不稳定</td>
+<td>影响成功率估计的可靠性</td>
+<td>多次运行并报告方差</td>
+<td>方法节未提及重复运行</td>
+</tr>
+<tr>
+<td>基准构建的「化学验证」标准未详述</td>
+<td>验证流程（如晶体学质量、化学合理性）影响数据质量</td>
+<td>数据质量直接影响评测可信度</td>
+<td>要求披露验证标准与排除案例</td>
+<td>方法节未提供细节</td>
+</tr>
+</tbody>
+</table>
+<h2>13 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>时间维度评测设计</strong>：将测试集按模型训练截止时间分层（pre/post-cutoff），是评估结构预测模型真实泛化能力的有效策略。可迁移到蛋白质结构预测、分子对接等任务的评测中。</p>
+</li>
+<li>
+<p><strong>相似度分层分析</strong>：将 post-cutoff 案例按与训练集的结构相似度分组，可精确定位「无先例」情况下的性能边界。适用于任何依赖训练数据先例的 AI 结构预测方法。</p>
+</li>
+<li>
+<p><strong>失败模式归因方法</strong>：通过配体-only 叠加 RMSD 区分「结合位点定位错误」与「配体构象生成错误」，为改进模型提供方向性指导。可迁移到分子对接、构象生成任务的错误分析中。</p>
+</li>
+<li>
+<p><strong>输入表示对比实验</strong>：对可双表示的配体（如环肽的序列 vs SMILES），比较不同输入格式对预测的影响，可揭示模型对化学信息编码的偏好。适用于多模态输入的结构预测模型设计。</p>
+</li>
+<li>
+<p><strong>化学验证的基准构建</strong>：将配体化学结构（而非仅序列）与实验结合构象链接，确保评测的化学合理性。可迁移到蛋白质-配体、蛋白质-核酸等复合物预测基准的构建。</p>
+</li>
+<li>
+<p><strong>「训练分布内插值 vs 化学空间外推」的认知框架</strong>：模型在相似结构上表现好、在无先例结构上失败，提示结构预测模型的「泛化」本质是插值而非外推。这一认知适用于所有 AI 驱动的结构预测研究。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与 AlphaFold3（Abramson et al., Nature 2024）、RoseTTAFold All-Atom（Krishna et al., Science 2024）等通用 cofolding 模型的原始论文形成互补——那些论文报告训练集内性能，本文聚焦泛化边界。</li>
+<li><strong>基准构建方法</strong>：与 PDBbind（Wang et al., JMB 2004）、DockBench 等对接基准类似，但本文强调化学验证的配体结构链接，更适用于大环化合物。</li>
+<li><strong>评测指标</strong>：RMSD 与 LDDT-PLI 为结构预测领域标准指标，与 CASP/CAMEO 评测体系一致。</li>
+<li><strong>失败模式分析</strong>：与分子对接领域「结合位点 vs 配体构象」错误归因的传统方法（如 Docking pose 聚类分析）一致。</li>
+<li><strong>[Analysis] 候选方向</strong>：本文的 cutoff 分层评测思路可迁移到蛋白质结构预测（如 AlphaFold2 对新型折叠的泛化）、RNA 结构预测等任务；「配体构象恢复」作为独立瓶颈的发现，提示可探索「构象生成 + 对接」两阶段方法。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：MacroCycle-Conformer 两阶段预测框架
+   - <strong>来源局限/观察</strong>：本文发现配体构象恢复是主要失败瓶颈（97.5–100% 失败预测配体-only RMSD≥2 Å）
+   - <strong>核心假设</strong>：将「配体构象生成」与「蛋白-配体对接」分离为两阶段，可提升无先例大环的预测成功率
+   - <strong>相对本文增量</strong>：本文仅评测现有端到端模型，未探索模块化改进
+   - <strong>初步方法</strong>：先用独立构象生成器（如 RDKit 距离几何 + 分子动力学采样）生成配体构象库，再用 cofolding 模型或对接程序筛选结合构象
+   - <strong>验证方式</strong>：在 MacroCycle-Benchmark 的 post-cutoff 低相似度子集上对比两阶段与端到端成功率
+   - <strong>可能的失败模式</strong>：构象库可能无法覆盖结合态构象空间；两阶段误差累积
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Cofolding 训练时间截止感知的评测协议
+   - <strong>来源局限/观察</strong>：本文的 cutoff 分层分析揭示了时间泛化问题，但未提供标准化协议
+   - <strong>核心假设</strong>：将 cutoff 分层与相似度分组纳入标准评测协议，可更公平地比较不同模型的真实泛化能力
+   - <strong>相对本文增量</strong>：本文为单次评测，未形成可复用的协议
+   - <strong>初步方法</strong>：定义标准化的 cutoff 日期、相似度度量（如 TAPE 或 TM-score）、分组阈值，形成社区评测规范
+   - <strong>验证方式</strong>：在多个模型与多个基准上验证协议的可重复性与区分度
+   - <strong>可能的失败模式</strong>：cutoff 日期难以精确确定（模型可能使用非公开数据）；相似度度量选择影响结论
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：序列感知的大环输入编码器
+   - <strong>来源局限/观察</strong>：本文发现环肽用序列输入比 SMILES 输入成功率更高
+   - <strong>核心假设</strong>：对可残基化的大环（环肽、环肽-小分子杂合体），序列化输入可提供更丰富的化学先验
+   - <strong>相对本文增量</strong>：本文仅报告现象，未探索机制或推广
+   - <strong>初步方法</strong>：设计统一的序列化编码方案（含非标准残基、修饰位点），在 cofolding 模型中微调
+   - <strong>验证方式</strong>：在 MacroCycle-Benchmark 环肽子集上对比不同编码方案的成功率
+   - <strong>可能的失败模式</strong>：非标准残基的序列化可能丢失关键化学信息；模型可能过度拟合序列模式
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：结构先例相似度引导的置信度校准
+   - <strong>来源局限/观察</strong>：本文显示模型在低相似度组失败率高，但未提供预测置信度与相似度的关系
+   - <strong>核心假设</strong>：模型输出的置信度分数与训练集相似度相关，可用于预测失败风险
+   - <strong>相对本文增量</strong>：本文未分析置信度校准
+   - <strong>初步方法</strong>：计算预测复合物与训练集的结构相似度，与模型置信度联合建模，输出「可信度分数」
+   - <strong>验证方式</strong>：在 MacroCycle-Benchmark 上评估可信度分数对成功/失败的判别能力（AUC）
+   - <strong>可能的失败模式</strong>：相似度计算成本高；置信度分数可能本身不可靠
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the supplied abstract; no full text, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors introduce MacroCycle-Benchmark, a dataset of 1,861 protein–macrocycle complexes with chemically verified ligand structures and experimental binding poses, and evaluate six general-purpose cofolding models on 1,772 common cases. They report modest success rates (22.7–30.8% top-ranked predictions with ligand heavy-atom RMSD &lt;2 Å and LDDT-PLI &gt;0.8), lower performance for post-training-cutoff complexes, particularly poor performance in low-similarity groups, improved performance for cyclic peptides when using sequence input versus SMILES, and a failure to recover bound ligand conformations for macrocycles with 30–40 ring atoms. They conclude that current cofolding models have limited generalization to macrocycle binding modes with little structural precedent.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no methodological details, dataset construction criteria, model versions, evaluation protocols, or numerical distributions beyond those stated in the abstract</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, dataset description, model configuration details, training cutoff definitions, similarity metrics, statistical analyses, and all figures and tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract addresses a timely and practically important question, namely whether general-purpose cofolding models can predict binding poses for protein–macrocycle complexes with limited structural precedent. The reported benchmark and evaluation are potentially valuable to the structural biology and computational drug design communities. However, the abstract alone provides insufficient detail to assess the rigor of the dataset construction, the fairness of model comparisons, the statistical robustness of the performance differences, and the validity of the generalization claims. Several claims, particularly those regarding temporal degradation and similarity-dependent performance, require additional evidence and analysis to be established.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in computational structural biology, protein–ligand docking and cofolding method development, and practitioners of structure-guided macrocycle drug design would be interested. The results speak directly to the practical utility of current cofolding models for a challenging and under-characterized class of complexes, and the benchmark could serve as a community resource for future method evaluation.</li>
+<li><strong>Major strengths</strong> The work addresses a clear gap in the evaluation of cofolding models, namely macrocycle binding poses with little structural precedent. The reported dataset size (1,861 cases) and the use of chemically verified ligand structures are notable strengths. The inclusion of temporal analysis relative to training cutoffs and the comparison of sequence versus SMILES input for cyclic peptides are thoughtful and practically relevant evaluation dimensions.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that six general-purpose cofolding models were evaluated on a common set of 1,772 cases with success rates of 22.7–30.8% for top-ranked predictions.</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify which six models were evaluated, how the common set of 1,772 cases was selected from the 1,861 total, or what criteria defined a "top-ranked prediction." Without this information, the comparability of the models and the interpretation of the success rates cannot be assessed.</li>
+<li><strong>Why it matters</strong> The central quantitative claim depends on the definition of the evaluation set and the ranking protocol. If the common set is biased toward easier cases or if ranking criteria differ across models, the reported success rates may not reflect general performance.</li>
+<li><strong>Resolution test</strong> Provide a table listing the six models, their versions, and the exact selection criteria for the 1,772-case common set. Specify the ranking protocol and confirm that identical evaluation criteria were applied to all models.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that success rates were 10.7–16.5 percentage points lower for complexes released after each model's training cutoff than for those released earlier.</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract does not define how training cutoffs were determined for each model, how release dates were assigned to complexes, or whether the pre- and post-cutoff groups were balanced in terms of difficulty, macrocycle size, or other relevant properties. The reported range of 10.7–16.5 percentage points suggests variability across models, but no statistical significance or confidence intervals are provided.</li>
+<li><strong>Why it matters</strong> The temporal degradation claim is a key piece of evidence for limited generalization. Without controlling for confounding factors and reporting statistical uncertainty, the claim may be overstated or artifactually driven by dataset composition.</li>
+<li><strong>Resolution test</strong> Describe the method for determining training cutoffs, report the number of pre- and post-cutoff cases per model, and provide statistical tests (e.g., confidence intervals or permutation tests) for the observed differences.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that among post-cutoff cases with evaluable similarity to pre-cutoff benchmark structures, all six models had success rates below 8% in the lowest-similarity group.</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract does not define the similarity metric, the threshold for "lowest-similarity group," or the number of cases in that group. The phrase "evaluable similarity" is ambiguous and may imply that a subset of cases was excluded, which could bias the result.</li>
+<li><strong>Why it matters</strong> This claim is central to the conclusion that models fail on complexes with little structural precedent. Without a clear definition of similarity and the size of the subgroup, the 8% threshold cannot be interpreted, and the generalizability of the finding is unclear.</li>
+<li><strong>Resolution test</strong> Define the similarity metric and its calculation, state the number of cases in the lowest-similarity group, and report success rates with confidence intervals for each model.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that for macrocycles with 30–40 ring atoms, 97.5–100% of each model's failed top-ranked SMILES predictions had a ligand heavy-atom RMSD of at least 2 Å even after ligand-only superposition.</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify how "failed" predictions were defined, how many predictions were in this category per model, or whether the ligand-only superposition was performed in a consistent manner across models. The narrow range of 97.5–100% across all six models is striking and requires verification.</li>
+<li><strong>Why it matters</strong> This claim is used to argue that models fail to recover the bound conformation of the ligand itself. If the definition of failure or the superposition protocol is inconsistent, the claim may not be robust.</li>
+<li><strong>Resolution test</strong> Provide the number of failed predictions per model, the exact definition of failure, and a description of the ligand-only superposition protocol. Report the distribution of RMSD values for these cases.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Dataset description</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract states that MacroCycle-Benchmark links "chemically verified ligand structures" to experimental binding poses, but the verification process is not described.</li>
+<li><strong>Required correction</strong> Briefly describe the chemical verification criteria or refer to a methods section where this is detailed.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Evaluation metric</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The use of LDDT-PLI as a success criterion is introduced without explanation of its threshold or its relevance to binding pose quality.</li>
+<li><strong>Required correction</strong> Define LDDT-PLI and justify the chosen threshold of 0.8 in the methods or a brief note in the abstract.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Model comparison</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The paired comparison of cyclic peptides using sequence versus SMILES input is mentioned, but the number of such cases and the magnitude of the improvement are not reported.</li>
+<li><strong>Required correction</strong> Report the number of cyclic peptide cases and the success rates for both input types to allow assessment of the claimed advantage.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4. The abstract lacks sufficient methodological detail to verify the central quantitative claims, and the statistical robustness of the reported differences is not established.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The benchmark addresses a specific and under-explored problem, namely macrocycle cofolding, which is a reasonable contribution. Scientific importance: The question of generalization to novel macrocycle complexes is relevant to both method development and practical drug design, but the importance is contingent on the robustness of the findings. Interdisciplinary readership: The topic bridges computational biology, chemistry, and drug discovery, and the abstract is written in a way that is broadly accessible. Technical soundness: Not established from the abstract alone; the evaluation protocol, dataset construction, and statistical analyses require full scrutiny. Readability for nonspecialists: The abstract is clear and concise, with technical terms defined in context, though the LDDT-PLI metric could benefit from a brief explanation.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a plausible and potentially valuable study, but the lack of methodological detail and statistical support for the key claims prevents a definitive assessment. A full review of the manuscript would be required to determine whether the conclusions are supported.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that current cofolding models have "limited ability to generalize to macrocycle binding modes with little structural precedent" is not fully supported by the abstract alone, as the similarity metric and subgroup definitions are not provided.</li>
+<li>The claim that models "failed to recover the bound conformation of the ligand itself" for macrocycles with 30–40 ring atoms is based on a narrow subset of cases and requires verification of the failure definition and superposition protocol.</li>
+<li>The temporal degradation claim (10.7–16.5 percentage points) is reported without statistical significance or control for confounding variables, making it unverifiable from the abstract.</li>
+<li>The success rates of 22.7–30.8% are presented as a range across models, but the abstract does not specify which models achieved which rates, limiting interpretability.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>
