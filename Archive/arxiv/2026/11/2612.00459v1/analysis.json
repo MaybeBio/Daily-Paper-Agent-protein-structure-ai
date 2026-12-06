@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.00459v1",
+  "title": "Random forest-guided trust-region Bayesian optimisation for constrained structural design in mixed-variable, conditional design spaces",
+  "authors": "Tom van der Wee; Raluca-Ioana Ciobotia; Saullo G. P. Castro",
+  "journal": "",
+  "published_date": "2026-11-30",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 2,
+  "one_liner_zh": "该文研究随机森林引导的贝叶斯优化用于约束结构设计，对象为工程结构（如碰撞管、桁架），不涉及蛋白质结构计算，方法虽含AI但不可直接迁移至蛋白质结构建模。",
+  "abstract": "Crashworthiness design combines expensive, non-smooth simulations with constraints and mixed or conditional variables. Gaussian processes (GPs) need dedicated kernels for conditional variables, whereas tree-based models handle them natively but lack a reliable uncertainty estimate. This work extends Bayesian Optimisation inside a Grove (BOinG), a global random forest with a local GP, to constrained, conditional problems and separates its router, which selects the conditional branch, from its region builder, which places the local trust region. Of three variants, BOinG-cEI routes by a constrained expected improvement, BOinG-inc by Thompson sampling, and FuRBO-Tree also builds the region from inspector points ranked by gradient-boosted trees. On the constrained 15D Ackley function, FuRBO-Tree spends 75.9% of its evaluations in the feasible region, against 24.0% for BOinG-cEI and 12.5% for a GP. On a 46-topology conditional truss, BOinG-cEI finds a feasible design in all 30 seeds, against 23 for a hierarchical GP. Neither router dominates: greedy routing is best on well-separated branches, and Thompson sampling finds the optimal branch more often on overlapping ones. In 80 crash-tube mass-minimisation problems, the GP has the best mean rank at every level, but the lightest designs lie on the crushing-distance limit: only 13% to 35% of the final GP designs remain feasible on a finer mesh, against 23% to 47% for the tree-based variants. BOinG-cEI is recommended for constrained, conditional problems, FuRBO-Tree when feasibility is hard to find in a continuous space, and the GP for the crash tube, after a check on a finer mesh.",
+  "abstract_zh": "耐撞性设计结合了昂贵的非光滑仿真与约束条件以及混合或条件变量。高斯过程（Gaussian processes, GPs）需要专门针对条件变量的核函数，而基于树的模型能原生处理这些变量，但缺乏可靠的不确定性估计。本研究将Grove内贝叶斯优化（Bayesian Optimisation inside a Grove, BOinG）——一种结合局部GP的全局随机森林——扩展到受约束的条件问题，并将其路由器（选择条件分支）与区域构建器（放置局部信任区域）分离。在三种变体中，BOinG-cEI通过约束期望改进进行路由，BOinG-inc通过汤普森采样（Thompson sampling）进行，而FuRBO-Tree则从由梯度提升树排序的检查点构建区域。在受约束的15维Ackley函数上，FuRBO-Tree将75.9%的评估用于可行区域，而BOinG-cEI为24.0%，GP为12.5%。在46拓扑条件桁架上，BOinG-cEI在所有30个种子中均找到可行设计，而层次GP仅为23个。两种路由器均无绝对优势：贪心路由在分支分离良好时表现最佳，而汤普森采样在分支重叠时更常找到最优分支。在80个碰撞管质量最小化问题中，GP在每个水平上均具有最佳平均排名，但最轻设计位于压溃距离极限处：在更细网格上，最终GP设计中仅有13%至35%保持可行，而基于树的变体为23%至47%。建议在受约束的条件问题中使用BOinG-cEI，在连续空间中难以找到可行解时使用FuRBO-Tree，而对于碰撞管问题，在更细网格上检查后推荐使用GP。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "",
+  "review_path": "",
+  "url": "https://arxiv.org/abs/2612.00459v1",
+  "source_url": "https://arxiv.org/abs/2612.00459v1",
+  "paper_page_path": "papers/arxiv/2612.00459v1/index.html"
+}

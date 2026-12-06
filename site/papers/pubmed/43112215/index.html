@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sequence control of hydration structure and dynamics in peptide condensates. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Sequence control of hydration structure and dynamics in peptide condensates.</h1>
+      <div class="meta">Ramachandran, Vysakh; Brown, William; Ibrahim, Tuqa; Potoyan, Davit A</div>
+      <div class="meta muted">
+        
+        <span class="journal">PLoS computational biology</span>
+        · 2026-11-30
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43112215/">原文</a>
+      </div>
+      <p class="one-liner">该文通过全原子分子动力学模拟研究肽凝聚体中序列如何调控水合结构与动力学，虽对象为凝聚体而非单一蛋白质结构，但涉及蛋白/肽体系的结构计算模拟，方法上使用MD，对蛋白质结构计算有参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Water is central to the fluidity, dynamics, and function of biomolecular condensates, yet how sequence and composition of their constituent biomolecules shape water&#39;s spatial organization and exchange remains poorly understood. Here, we use all-atom molecular dynamics simulations of fourteen peptide systems to systematically disentangle the contributions of amino acid composition, chain length, and sticker patterning to condensate hydration. We show that highly dynamic condensates retain more water, whereas reduced water content leads to a more arrested and rigid condensate state. By partitioning each condensate into an inner core and an outer interfacial layer, we quantify water content, water-bridged contacts, water residence, and contact lifetimes as a function of sequence design. Less dynamic condensates exhibit a higher fraction of inner-core water accompanied by longer residence times, reflecting tighter integration of water into the condensate network. Crucially, the structure of water itself is significantly remodeled by the condensate environment, revealing a strong coupling between the condensate&#39;s physicochemical character and the local organization of water molecules. Together, our results reveal how sequence features tune structure and hydration architecture of peptide based condensates, with implications for understanding and engineering condensate material properties.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">水对于生物分子凝聚体的流动性、动态性和功能至关重要，然而其组成生物分子的序列和组成如何塑造水的空间组织与交换仍知之甚少。在此，我们利用十四个肽系统的全原子分子动力学模拟，系统性地解构氨基酸组成、链长和贴纸图案对凝聚体水合作用的贡献。我们表明，高度动态的凝聚体保留更多水分，而水分含量减少则导致更停滞和刚性的凝聚体状态。通过将每个凝聚体划分为内核和外部界面层，我们量化了水含量、水桥接触、水驻留时间以及接触寿命随序列设计的变化。动态性较低的凝聚体表现出更高比例的内核水，伴随更长的驻留时间，反映出水更紧密地整合到凝聚体网络中。关键在于，水自身的结构被凝聚体环境显著重塑，揭示了凝聚体的物理化学特性与水分子的局部组织之间的强耦合。综合来看，我们的结果揭示了序列特征如何调节基于肽的凝聚体的结构和 hydration 架构，对理解和工程化凝聚体材料性质具有重要意义。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Sequence control of hydration structure and dynamics in peptide condensates</li>
+<li><strong>作者</strong>: Ramachandran, Vysakh; Brown, William; Ibrahim, Tuqa; Potoyan, Davit A</li>
+<li><strong>单位</strong>: 未提供（基于作者姓名和期刊类型推测为学术研究机构，但原文未列出）</li>
+<li><strong>期刊/平台</strong>: PLoS Computational Biology</li>
+<li><strong>年份</strong>: 2026（在线发表日期 2026-11-30）</li>
+<li><strong>论文类型</strong>: 研究论文（计算模拟研究）</li>
+<li><strong>领域</strong>: 生物分子凝聚体（biomolecular condensates）水合作用； intrinsically disordered regions (IDRs) 相分离；蛋白质序列-水合关系</li>
+<li><strong>关键词</strong>: 肽凝聚体、水合结构、水合动力学、全原子分子动力学、序列设计、相分离</li>
+<li><strong>DOI/arXiv</strong>: 10.1371/journal.pcbi.1014978</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 未提供（模拟轨迹数据未公开）</li>
+<li><strong>阅读日期</strong>: 2026-12-08</li>
+<li><strong>在该方向中的位置</strong>: 本文属于「蛋白质结构相关计算研究 × 物理模拟 (MD)」方向，聚焦于短肽凝聚体（一种生物分子凝聚体的简化模型）中水合作用的结构与动力学，系统解析氨基酸组成、链长和 sticker 排列模式如何调控凝聚体内部水的空间组织与交换行为。该工作为理解 IDR 相分离的分子机制提供了原子级分辨率的水合视角，与 AlphaFold 等结构预测方法互补——后者预测静态结构，本文关注动态凝聚态中的水合环境。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过 14 个肽系统的全原子分子动力学模拟，系统解析了氨基酸组成、链长和 sticker 排列模式对肽凝聚体水合结构和水动力学的影响，发现动态凝聚体保留更多水、水合结构在凝聚体内部被显著重塑，且 sticker 排列可解耦凝聚体动力学与核心水合稳定性。</p>
+<hr />
+<h2>03 研究问题</h2>
+<p><strong>具体问题</strong>: 肽凝聚体中，氨基酸组成、链长和 sticker 排列模式如何分别调控水的空间组织（水合结构）和水的交换动力学（水合动力学）？特别是，凝聚体的内部核心与外部界面层是否受相同的序列特征控制？</p>
+<p><strong>为什么重要</strong>: 水是生物分子凝聚体流动性、动力学和功能的核心介质。超过 30% 的蛋白质含有 intrinsically disordered regions (IDRs)，这些区域是相分离的主要驱动力。理解序列如何控制凝聚体内部的水合环境，是解释和工程化凝聚体材料性质（如粘度、流动性、物质分配）的关键前提。然而，此前缺乏原子级分辨率下序列-水合关系的系统解析。</p>
+<p><strong>现有方法为何不足</strong>: 
+- 实验方法（如 2D IR 光谱）能测量水动力学，但难以提供空间分辨的原子级水合结构信息；
+- 已有模拟研究多聚焦于单一或少数肽系统，缺乏系统性的序列变化扫描；
+- 大多数研究将凝聚体视为均匀介质，忽略了内部核心与界面层的结构异质性。</p>
+<p><strong>精确研究问题</strong>: "Does sequence control global hydration and interior hydration through the same handles?"（序列是否通过相同的调控手段控制整体水合与内部水合？）</p>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>注：以下脉络基于本文引言及引用文献构建，标注为「经外部核验」的部分基于文中引用的已发表工作。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法/工作</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验观察阶段</td>
+<td>短肽（二肽、四肽）相分离实验 [18,19]；GXG 肽混合物研究 [16]</td>
+<td>证明短肽可相分离，提供序列语法线索</td>
+<td>缺乏原子级分辨率；难以区分组成与排列的独立贡献</td>
+<td>本文以 GXG 和 G4XG4 为模型系统，系统扫描组成与排列</td>
+</tr>
+<tr>
+<td>光谱动力学阶段</td>
+<td>2D IR 光谱研究 poly-L-arginine [20]；精氨酸/赖氨酸水动力学对比 [21,22]</td>
+<td>直接测量凝聚体内水动力学</td>
+<td>缺乏空间分辨；难以关联序列特征</td>
+<td>本文提供原子级空间分辨的水动力学</td>
+</tr>
+<tr>
+<td>模拟研究阶段</td>
+<td>全原子 MD 模拟 IDR 相分离 [30]；amber99SB-ILDN-Q 力场验证 [27,28,31]</td>
+<td>原子级分辨率；可系统控制序列</td>
+<td>力场偏差；计算成本限制系统规模</td>
+<td>本文用 14 个系统系统解耦组成、链长、排列的贡献</td>
+</tr>
+<tr>
+<td>结构异质性阶段</td>
+<td>凝聚体核心/界面层结构解析 [23,24]；GITIM 界面识别 [38]</td>
+<td>认识到凝聚体非均匀</td>
+<td>水合作用的空间异质性未系统研究</td>
+<td>本文首次将核心/界面分解应用于水合分析</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>: 在短肽凝聚体模型中，通过系统变化的 14 个序列，首次在原子级分辨率下解耦氨基酸组成、链长和 sticker 排列对水合结构与动力学的独立贡献，并揭示核心水合与整体水合可由不同序列特征控制。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>凝聚体水合缺乏系统序列扫描</td>
+<td>已有研究多聚焦单一或少数系统，无法分离组成与排列的贡献</td>
+<td>全原子 MD 计算成本高；实验缺乏原子级分辨率</td>
+<td>引言："how sequence and composition ... shape water's spatial organization and exchange remains poorly understood"</td>
+</tr>
+<tr>
+<td>凝聚体内部结构异质性被忽视</td>
+<td>多数研究将凝聚体视为均匀介质</td>
+<td>缺乏适用于凝聚体的界面识别工具</td>
+<td>引言引用 [23,24] 指出凝聚体具有径向组织架构</td>
+</tr>
+<tr>
+<td>水合与凝聚体动力学的关系不明确</td>
+<td>水含量与凝聚体流动性之间的关系存在矛盾（如聚电解质凝聚体同时高水合且高粘弹）</td>
+<td>未区分"参与承力网络的水"与"仅起塑化作用的水"</td>
+<td>Results："hydration alone does not set network strength; what matters is whether the retained water participates in the load-bearing network or merely plasticizes it"</td>
+</tr>
+<tr>
+<td>链长效应与末端电荷密度混淆</td>
+<td>GXG 与 G4XG4 的链长差异伴随末端电荷密度差异</td>
+<td>未封端肽段每残基末端电荷密度随链长变化</td>
+<td>Methods："chain length and terminal charge density therefore covary by construction"</td>
+</tr>
+<tr>
+<td>力场对水动力学的影响</td>
+<td>TIP3P 水模型过度活跃化水分子</td>
+<td>TIP3P 的已知偏差</td>
+<td>Methods："TIP3P over-mobilizes water relative to TIP4P/2005 or OPC"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>对 14 个肽系统进行全原子 MD 模拟（amber99SB-ILDN-Q 力场 + TIP3P 水模型），系统变化三个维度：氨基酸组成（带电/芳香/极性/非极性富集）、链长（三肽 vs 九肽）、sticker 排列（X2、X2S、X3、X3S 四种模式）。用 DBSCAN 识别凝聚体，用 GITIM 将凝聚体分为内部核心与外部界面层，分别量化水含量、水桥接触、水驻留时间、四面体序参数等指标。</p>
+<h3>2) 核心洞察</h3>
+<p><strong>洞察一：水合与凝聚体动力学呈负相关，但水合结构（而非水含量）是更本质的调控变量。</strong> 动态凝聚体保留更多水，但水的结构有序度（四面体序参数）更低；水的"质量"（结构有序度）比"数量"（水含量）更能反映凝聚体状态。</p>
+<p><strong>洞察二：sticker 排列可解耦凝聚体动力学与核心水合稳定性。</strong> 均匀排列的 sticker（X3S）产生最慢的凝聚体动力学，但聚集排列的 sticker（X3）最有效地稳定核心水。这意味着"凝聚体流动性"和"核心水合稳定性"是两个可独立设计的维度。</p>
+<p><strong>洞察三：核心水与界面水受不同序列特征控制。</strong> 核心水驻留时间主要由局部电荷/氢键基团密度决定（三肽因末端电荷密度高而核心水驻留更长），而界面水交换主要由整体链长和堆积密度决定。</p>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<p><strong>教训一：在凝聚体研究中，"水含量"和"水结构"应作为独立变量处理。</strong> 许多实验研究仅测量凝聚体含水量，但本文表明水的结构有序度（四面体序）与水的含量可以解耦，且结构有序度与凝聚体动力学的关系更直接。</p>
+<p><strong>教训二：序列设计应区分"全局性质"与"局部性质"的调控手段。</strong> 本文证明同一序列特征（如 sticker 排列）可以同时产生相反的效应（X3S 最慢动力学但非最强核心水合），说明设计凝聚体材料性质时需要明确目标维度。</p>
+<p><strong>教训三：短肽模型系统的价值在于可系统性扫描，但需注意末端效应。</strong> 未封端短肽的末端电荷密度与链长耦合，这既是本文明确指出的局限，也是短肽模型系统固有的设计约束。</p>
+<hr />
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>: 14 个肽序列（5 个三肽混合物 + 5 个九肽混合物 + 4 个九肽排列变体），每个系统约 90 mg/mL 密度，100 mM NaCl，~10 nm 立方盒</p>
+<p><strong>输出</strong>: 凝聚体水合结构指标（水含量、水桥接触数、四面体序参数 q、RDF）和水动力学指标（水驻留时间、肽-水接触寿命），以及凝聚体动力学指标（接触寿命、渗流参数）</p>
+<p><strong>模块</strong>:
+1. <strong>系统构建</strong>: PeptideBuilder 生成初始结构，Packmol 随机分布
+2. <strong>MD 模拟</strong>: OpenMM v7.5，NVT 平衡 100 ns，NPT 生产运行 5 μs（单 sticker 系统）/ 2 μs（多 sticker 系统），300 K，1 atm
+3. <strong>凝聚体识别</strong>: DBSCAN 聚类（eps=9 Å, min_samples=2）
+4. <strong>区域划分</strong>: GITIM 算法将凝聚体分为内部核心（layer 2+）与外部界面层（layer 1）
+5. <strong>水合分析</strong>: 水-肽质量比、水桥接触（GITIM 分配）、水驻留时间（生存概率函数）、四面体序参数 q
+6. <strong>动力学分析</strong>: 接触自相关函数 C(τ) 多指数拟合提取接触寿命；水生存概率 S(τ) 多指数拟合提取水驻留时间
+7. <strong>统计分析</strong>: 线性回归（Pearson 相关系数）关联序列特征与凝聚体性质</p>
+<p><strong>文字流程</strong>: 构建 14 个肽系统 → 全原子 MD 模拟至收敛 → DBSCAN 识别凝聚体 → GITIM 划分核心/界面 → 分别计算水合结构指标（水含量、水桥、q、RDF）和动力学指标（水驻留、接触寿命）→ 回归分析关联序列特征与凝聚体性质 → 比较核心/界面差异 → 得出序列-水合关系图谱</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系统设计（14 序列）</td>
+<td>解耦组成、链长、排列三个维度</td>
+<td>单一系统无法分离变量贡献</td>
+<td>输入：3 个设计维度；输出：14 个序列</td>
+<td>Results 图 2D 显示系统在聚类大小-SASA 空间分离</td>
+<td>无法得出序列-性质关系图谱</td>
+</tr>
+<tr>
+<td>DBSCAN 凝聚体识别</td>
+<td>区分凝聚相与稀相</td>
+<td>需定义凝聚体边界才能分析内部水合</td>
+<td>输入：Cα 坐标轨迹；输出：凝聚体成员</td>
+<td>Methods："eps=9 Å, min_samples=2 提供最有效分离"</td>
+<td>无法定义分析区域</td>
+</tr>
+<tr>
+<td>GITIM 核心/界面划分</td>
+<td>区分内部核心与外部界面层的水合环境</td>
+<td>核心与界面物理化学环境不同</td>
+<td>输入：凝聚体原子坐标；输出：layer 1（界面）/ layer 2+（核心）</td>
+<td>Results 图 5A 可视化核心/界面划分</td>
+<td>无法揭示核心与界面水合差异</td>
+</tr>
+<tr>
+<td>水驻留时间分析</td>
+<td>量化水分子在凝聚体内的停留时长</td>
+<td>水动力学是凝聚体流动性的关键指标</td>
+<td>输入：水分子轨迹；输出：生存概率 S(τ) 及多指数拟合参数</td>
+<td>Results 图 6A 显示链长和组成的系统差异</td>
+<td>无法关联水动力学与序列</td>
+</tr>
+<tr>
+<td>四面体序参数 q</td>
+<td>量化水的局部结构有序度</td>
+<td>水结构有序度反映水合环境的"质量"</td>
+<td>输入：水分子周围四个最近邻氧原子角度；输出：q ∈ [0,1]</td>
+<td>Results 图 5E, 5F 显示 Bulk &gt; Outer &gt; Inner 趋势</td>
+<td>无法区分水含量与水结构</td>
+</tr>
+<tr>
+<td>接触寿命分析</td>
+<td>量化凝聚体内部网络动力学</td>
+<td>接触寿命反映凝聚体粘弹性</td>
+<td>输入：残基间接触矩阵；输出：C(τ) 及多指数拟合参数</td>
+<td>Results 图 2F 显示链长和排列的系统差异</td>
+<td>无法关联网络动力学与水合</td>
+</tr>
+<tr>
+<td>线性回归</td>
+<td>关联序列特征与凝聚体性质</td>
+<td>量化各序列维度的独立贡献</td>
+<td>输入：标准化序列特征 + 凝聚体性质；输出：Pearson R</td>
+<td>Results 图 3A 显示 SASA+cluster size 预测接触寿命 R=0.92</td>
+<td>无法得出定量设计规则</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>1. 接触自相关函数</strong>（Methods, Condensate contact dynamics）:</p>
+<p>$$C(\tau) = \langle C_{ij}(t_0) \cdot C_{ij}(t_0 + \tau) \rangle_{i,j,t_0}$$</p>
+<ul>
+<li>$C_{ij}(t)$: 二值接触矩阵，Cα 距离 &lt; 8 Å 时为 1，否则为 0</li>
+<li>$\tau$: 滞后时间</li>
+<li>用途：量化凝聚体内残基间接触的持久性</li>
+</ul>
+<p><strong>2. 多指数拟合</strong>（Methods, Condensate contact dynamics）:</p>
+<p>$$C(\tau) = \sum_k A_k \exp(-\tau / \tau_k), \quad \sum_k A_k = 1$$</p>
+<ul>
+<li>$A_k$: 第 k 个过程的振幅</li>
+<li>$\tau_k$: 第 k 个过程的特征衰减时间</li>
+<li>用途：分解不同时间尺度的动力学过程</li>
+</ul>
+<p><strong>3. 平均接触寿命</strong>（Methods, Condensate contact dynamics）:</p>
+<p>$$\langle \tau_c \rangle = \int_0^\infty C(\tau) \, d\tau$$</p>
+<ul>
+<li>用途：从拟合函数积分得到平均接触寿命</li>
+</ul>
+<p><strong>4. 水生存概率</strong>（Methods, Water residence dynamics）:</p>
+<p>$$S(\tau) = \frac{1}{N(t_0)} \sum_{i=1}^{N(t_0)} H_i(t_0, t_0 + \tau)$$</p>
+<ul>
+<li>$N(t_0)$: 初始时刻水合壳层内的水分子数</li>
+<li>$H_i$: 指示函数，水分子 i 在 $[t_0, t_0+\tau]$ 内持续位于水合壳层内则为 1</li>
+<li>用途：量化水分子在凝聚体内的驻留行为</li>
+</ul>
+<p><strong>5. 水驻留时间</strong>（Methods, Water residence dynamics）:</p>
+<p>$$\langle \tau_w \rangle = \int_0^\infty S(\tau) \, d\tau$$</p>
+<ul>
+<li>用途：从生存概率积分得到平均水驻留时间</li>
+</ul>
+<p><strong>6. 四面体序参数</strong>（Methods, Tetrahedral order parameter）:</p>
+<p>$$q = 1 - \frac{3}{8} \sum_{j=1}^{3} \sum_{k=j+1}^{4} \left( \cos \theta_{jk} + \frac{1}{3} \right)^2$$</p>
+<ul>
+<li>$\theta_{jk}$: 中心水分子与其第 j 和第 k 个最近邻氧原子之间的角度</li>
+<li>q = 1 表示完美四面体排列；q = 0 表示完全无序</li>
+<li>用途：量化水的局部结构有序度</li>
+</ul>
+<p><strong>7. 线性回归</strong>（Methods, Linear regression analysis）:</p>
+<p>$$\tau = a \cdot \text{SASA} + b \cdot \text{cluster size} + c$$</p>
+<ul>
+<li>a, b: 回归优化权重（变量先标准化至零均值单位方差）</li>
+<li>用途：关联结构特征与动力学性质</li>
+</ul>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>: 14 个肽系统，分为三组：
+- 三肽混合物（3E, 3C, 3A, 3P, 3N）：GXG 形式，X 分别为 20 种氨基酸等摩尔混合物（3E）、带电富集（3C）、芳香富集（3A）、极性富集（3P）、非极性富集（3N）
+- 九肽混合物（9E, 9C, 9A, 9P, 9N）：G4XG4 形式，同样的富集方案
+- 九肽排列变体（X2, X2S, X3, X3S）：X 为芳香残基，位置分别为 [GGGXGXGGG]、[GXGGGGGXG]、[GGGXXXGGG]、[GXGGXGGXG]</p>
+<p><strong>规模</strong>: 每个系统 1 个独立模拟，三肽 5 μs，九肽 2 μs</p>
+<p><strong>指标</strong>: 聚类大小、SASA/原子、接触寿命 ⟨τc⟩、水-肽质量比、水桥接触/残基、水驻留时间 ⟨τw⟩、四面体序参数 q、渗流参数</p>
+<p><strong>基线</strong>: 3E（等摩尔 20 种氨基酸混合物）作为组成基线；9E 作为链长基线；X2/X2S 作为排列基线</p>
+<p><strong>评测协议</strong>: 收敛性通过 bootstrap 重采样聚类大小和水-肽质量比时间序列评估（S1 Text 图 A, B）；所有比较为系统间相对比较</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>组成效应（三肽）</td>
+<td>氨基酸组成调控凝聚体形成和动力学</td>
+<td>3E vs 3C/3A/3P/3N</td>
+<td>非极性富集（3N）形成最小聚类、最高 SASA/原子、最快动力学</td>
+<td>非极性残基是弱凝聚驱动者</td>
+<td>不能推广到所有非极性残基（仅甘氨酸背景）</td>
+<td>Results 图 2D, 2F</td>
+</tr>
+<tr>
+<td>链长效应</td>
+<td>链长增加增强凝聚和动力学持久性</td>
+<td>三肽 vs 九肽（同组成）</td>
+<td>九肽系统形成更大、更致密、更慢的凝聚体</td>
+<td>链长通过增加多价性增强凝聚</td>
+<td>链长与末端电荷密度混淆</td>
+<td>Results 图 2D, 2F</td>
+</tr>
+<tr>
+<td>排列效应</td>
+<td>sticker 排列调控凝聚体性质</td>
+<td>X2/X2S/X3/X3S</td>
+<td>X3S（均匀排列）最慢动力学；X3（聚集排列）最强核心水合</td>
+<td>排列可解耦动力学与水合</td>
+<td>仅测试了芳香 sticker</td>
+<td>Results 图 2F, 7</td>
+</tr>
+<tr>
+<td>水含量-动力学关联</td>
+<td>水含量与凝聚体流动性正相关</td>
+<td>所有 14 系统</td>
+<td>水-肽质量比与接触寿命负相关</td>
+<td>水促进凝聚体流动性</td>
+<td>相关性不等于因果性</td>
+<td>Results 图 4D</td>
+</tr>
+<tr>
+<td>核心 vs 界面水合</td>
+<td>核心与界面水合受不同因素控制</td>
+<td>所有 14 系统，GITIM 分区</td>
+<td>三肽核心水驻留时间更长（因末端电荷密度高）；九肽界面水交换更快</td>
+<td>核心水合由局部电荷密度控制，界面水合由堆积密度控制</td>
+<td>分区依赖 GITIM 参数选择</td>
+<td>Results 图 7</td>
+</tr>
+<tr>
+<td>水结构序</td>
+<td>凝聚体环境重塑水结构</td>
+<td>Bulk vs Outer vs Inner</td>
+<td>q 趋势：Bulk &gt; Outer &gt; Inner；9N 内层水 q 最低</td>
+<td>非极性环境最大程度破坏水结构</td>
+<td>q 仅反映四面体序，不反映全部水结构</td>
+<td>Results 图 5E, 5F</td>
+</tr>
+<tr>
+<td>回归预测</td>
+<td>结构特征预测动力学</td>
+<td>SASA + cluster size → τ</td>
+<td>R = 0.92</td>
+<td>结构特征可预测动力学</td>
+<td>仅 14 个系统，过拟合风险</td>
+<td>Results 图 3A</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>: 本文仅研究短肽（3-9 残基）在 ~90 mg/mL 浓度下的凝聚体水合行为，不涉及全长 IDR 或天然蛋白质。结论的适用范围是"短肽模型系统"。</p>
+<p><strong>Oracle/真值输入</strong>: 无实验 oracle。所有结论基于 MD 模拟（amber99SB-ILDN-Q + TIP3M 水模型），力场选择影响绝对数值。</p>
+<p><strong>端到端状态</strong>: 模拟-分析流程完整，但未与实验直接对接（如未比较模拟预测与实验测定的水驻留时间）。</p>
+<p><strong>算力成本</strong>: 每系统 2-5 μs 全原子模拟，14 个系统，总模拟时间约 50 μs。未报告具体 GPU 时数。</p>
+<p><strong>历史数据依赖</strong>: 无机器学习或历史数据依赖，纯物理模拟。</p>
+<p><strong>模型依赖</strong>: 
+- 力场依赖：amber99SB-ILDN-Q 已知可能过度稳定紧凑构象和蛋白质-蛋白质相互作用（作者在 Discussion 中承认）
+- 水模型依赖：TIP3P 已知过度活跃化水分子，绝对水驻留时间应视为相对比较指标
+- 末端效应：未封端肽段的末端电荷密度与链长耦合</p>
+<p><strong>最难情形</strong>: 非极性富集系统（3N, 9N）凝聚最弱，聚类小且动力学快，统计噪声可能较大。</p>
+<p><strong>群体/领域边界</strong>: 结论适用于甘氨酸背景的短肽系统。作者明确提到其他 spacer 残基（如丙氨酸、脯氨酸）可能改变行为。</p>
+<p><strong>不确定性</strong>: 作者未报告误差棒或重复模拟的变异性；bootstrap 仅用于收敛性评估。</p>
+<p><strong>有边界的复述</strong>: 在甘氨酸背景的短肽凝聚体中，氨基酸组成、链长和 sticker 排列分别调控水合的不同维度：非极性残基产生更干、更动态的凝聚体；带电/极性残基增强水桥网络；sticker 排列可独立调控凝聚体动力学（均匀排列最慢）与核心水合稳定性（聚集排列最强）。水合结构（四面体序）在凝聚体内部被系统性破坏，且这种破坏程度与凝聚体动力学相关。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>力场选择影响</td>
+<td>amber99SB-ILDN-Q + TIP3P 可能过度稳定紧凑构象、过度活跃化水分子</td>
+<td>未明确提及，但指出相对趋势应稳健</td>
+<td>Discussion："could lead to denser condensates and, in turn, affect absolute hydration levels and water lifetimes"</td>
+</tr>
+<tr>
+<td>短肽模型限制</td>
+<td>短肽缺乏全长 IDR 的复杂序列背景</td>
+<td>探索其他 spacer 残基（如丙氨酸、脯氨酸）</td>
+<td>Discussion："Other spacer residues, such as alanine or proline, would introduce additional hydrophobic and steric effects"</td>
+</tr>
+<tr>
+<td>未与实验直接对接</td>
+<td>模拟预测未与实验测量（如水驻留时间）直接比较</td>
+<td>建立序列-水合关系与功能输出的联系</td>
+<td>Discussion："A key next step is to establish how sequence-dependent water organization and exchange influence solute partitioning, molecular transport, and reaction kinetics"</td>
+</tr>
+<tr>
+<td>末端电荷密度混淆</td>
+<td>链长效应与末端电荷密度在未封端肽段中耦合</td>
+<td>未明确提及</td>
+<td>Methods："chain length and terminal charge density therefore covary by construction"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每个系统仅 1 次模拟</td>
+<td>无重复模拟，无法评估系统间差异的统计显著性</td>
+<td>14 个系统间的比较可能受初始条件影响</td>
+<td>对关键系统（如 3N vs 3C）进行 3-5 次独立重复模拟，报告均值±标准差</td>
+<td>Methods 未提及重复</td>
+</tr>
+<tr>
+<td>水驻留时间的力场敏感性</td>
+<td>TIP3P 已知过度活跃化水分子，绝对驻留时间可能偏低</td>
+<td>若换用 OPC 或 TIP4P/2005，系统间排序可能改变</td>
+<td>用不同水模型重跑 2-3 个关键系统，比较相对排序</td>
+<td>Methods 明确承认 TIP3P 局限</td>
+</tr>
+<tr>
+<td>GITIM 参数选择的敏感性</td>
+<td>layer 数量（max_layers=2）和探针半径（α=4.0）的选择可能影响核心/界面划分</td>
+<td>核心/界面水合差异可能是参数选择的产物</td>
+<td>对 α 和 max_layers 进行敏感性分析，检验结论是否稳健</td>
+<td>Methods 仅说明"系统变化后目视检查"</td>
+</tr>
+<tr>
+<td>浓度固定为 ~90 mg/mL</td>
+<td>未测试浓度对水合的影响</td>
+<td>实际凝聚体浓度可能远高于此，水合行为可能浓度依赖</td>
+<td>在 50-200 mg/mL 范围内扫描浓度</td>
+<td>Methods 未提及浓度扫描</td>
+</tr>
+<tr>
+<td>甘氨酸背景的普适性</td>
+<td>所有序列以甘氨酸为 spacer，可能不适用于其他 spacer</td>
+<td>真实 IDR 的 spacer 序列多样</td>
+<td>测试丙氨酸、丝氨酸等 spacer 的系统</td>
+<td>Discussion 承认此局限</td>
+</tr>
+<tr>
+<td>水桥接触的定义依赖距离截断</td>
+<td>3.3 Å/3.0 Å 截断可能遗漏或包含不相关的水分子</td>
+<td>水桥计数可能受截断选择影响</td>
+<td>对截断距离进行敏感性分析</td>
+<td>Methods 未讨论截断选择依据</td>
+</tr>
+<tr>
+<td>回归分析仅 14 个数据点</td>
+<td>R=0.92 可能过拟合</td>
+<td>预测能力可能被高估</td>
+<td>留一法交叉验证或增加系统数量</td>
+<td>Results 图 3A 未报告交叉验证</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>可迁移概念：核心/界面水合解耦</strong>。本文证明凝聚体内部核心与外部界面层的水合行为受不同序列特征控制（核心由局部电荷密度主导，界面由堆积密度主导）。这一"分区分析"框架可直接迁移到其他凝聚体系统（如天然 IDR、RNA-蛋白凝聚体）的水合研究。</p>
+</li>
+<li>
+<p><strong>可迁移方法：GITIM 界面识别 + 分区水合分析</strong>。将 GITIM 算法应用于凝聚体水合分析，可量化不同空间区域的水含量、水结构和动力学。该方法可迁移至分子对接后复合物界面水合分析、MD 模拟中蛋白质-配体界面水分子驻留时间研究。</p>
+</li>
+<li>
+<p><strong>可迁移概念：水含量 vs 水结构作为独立变量</strong>。本文区分了水的"数量"（水-肽质量比）和"质量"（四面体序参数 q），并表明二者可解耦。在蛋白质结构预测和设计中，水合环境的"质量"（结构有序度）可能比"数量"（水分子数）更能反映功能状态。</p>
+</li>
+<li>
+<p><strong>可迁移方法：多指数拟合提取多时间尺度动力学</strong>。接触自相关和水生存概率的多指数拟合可分解快/慢动力学组分，适用于 MD 模拟中蛋白质构象转变、配体结合/解离的多时间尺度分析。</p>
+</li>
+<li>
+<p><strong>可迁移概念：sticker 排列作为独立设计维度</strong>。本文证明 sticker 的排列模式（均匀 vs 聚集）可独立调控凝聚体动力学与水合稳定性。在蛋白质序列设计中，功能残基的排列模式（而非仅组成）可作为独立设计变量。</p>
+</li>
+<li>
+<p><strong>可迁移方法：系统化序列扫描设计</strong>。14 个系统覆盖组成 × 链长 × 排列三个维度，这种"最小充分设计"策略可迁移到其他序列-性质关系研究，以最少模拟量获得最大信息量。</p>
+</li>
+<li>
+<p><strong>可迁移概念：末端效应作为设计约束</strong>。未封端肽段的末端电荷密度与链长耦合，这既是局限也是设计杠杆。在肽段设计中，可通过封端策略或末端修饰独立调控电荷密度。</p>
+</li>
+<li>
+<p><strong>可迁移方法：bootstrap 收敛性评估</strong>。对聚类大小和水-肽质量比进行 bootstrap 重采样评估收敛性，适用于 MD 模拟中凝聚体/聚集体的平衡判断。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (Abstract, Introduction, Methods, Results, Discussion, Supporting Information file list)</li>
+<li><strong>Assessment boundary</strong> Scientific content, methodological soundness, internal consistency, and support of claims by presented evidence. No line numbers were provided; references to sections and figures are based on the manuscript structure.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors use all-atom molecular dynamics simulations of fourteen peptide systems to show that amino acid composition, chain length, and sticker patterning control condensate hydration structure and dynamics. They report that more dynamic condensates retain more water, that inner-core water is more structured and slower than outer-layer water, and that sticker patterning decouples global condensate dynamics from core-specific water retention.</li>
+<li><strong>Visible evidence base</strong> Main text figures (Fig 1 through Fig 7), supplementary figures referenced as Figs A–P in S1 Text, Methods section describing simulation and analysis protocols.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary figures and tables (S1 Text) were not provided. Force field parameter files, simulation input files, and analysis scripts were not provided. Convergence data shown only in supplementary figures. Raw trajectory data not available.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This manuscript addresses a timely and important question in the biomolecular condensate field, namely how sequence features control water structure and dynamics within peptide-based condensates. The systematic design of fourteen peptide systems is a strength, and the use of all-atom MD simulations is appropriate. The central claims, that hydration correlates with condensate dynamics and that sticker patterning can decouple global dynamics from core hydration, are interesting and potentially impactful. However, the manuscript has several technical issues that need to be addressed before the case is fully established. The covariation of chain length with terminal charge density is acknowledged but not fully disentangled. The water assignment scheme for inner versus outer regions relies on a cutoff that may bias results. The comparison to experimental FUS LC hydration is cursory. The force field limitations are discussed but the potential impact on the specific claims is not quantitatively assessed. The statistical treatment of the reported correlations is not described. Overall, the work is promising but requires revision to fully support its conclusions.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers studying biomolecular condensates, particularly those interested in the molecular determinants of material properties such as viscosity, fluidity, and molecular transport. The work is also relevant to the broader community studying protein hydration, intrinsically disordered proteins, and the role of water in soft matter. The findings on sticker patterning as a design variable for tuning hydration could inform efforts in synthetic biology and biomaterials engineering.</li>
+<li><strong>Major strengths</strong> The systematic design of fourteen peptide systems is a clear strength, allowing the authors to disentangle composition, chain length, and patterning effects. The use of multiple complementary metrics (water content, water-bridged contacts, residence times, contact lifetimes, tetrahedral order) provides a rich picture of hydration. The inner-core/outer-layer decomposition is a useful conceptual framework. The finding that sticker patterning decouples global dynamics from core hydration is novel and potentially significant. The authors are appropriately cautious about force field limitations and the covariation of chain length with terminal charge density.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The manuscript claims that chain length is the dominant control on water residence time, with nine-residue systems exhibiting higher residence times than tripeptides.</li>
+<li><strong>Evidence pointer</strong> Fig 6A, Fig G in S1 Text, Methods section</li>
+<li><strong>Concern</strong> The authors acknowledge that chain length and terminal charge density covary by construction, since GXG chains carry one NH3+/COO- pair per three residues while G4XG4 chains carry the same pair per nine residues. This means the observed chain-length effect on water residence time could be due to either chain length or charge density, or both. The authors flag this but do not attempt to disentangle these factors. This is a significant confound for a central claim of the paper.</li>
+<li><strong>Why it matters</strong> The claim that chain length is the dominant control on water dynamics is a key finding. If the effect is actually driven by charge density, the interpretation changes substantially. The design of the peptide systems makes this confound unavoidable, but the authors should either acknowledge this limitation more prominently in the abstract and conclusions, or perform additional simulations to separate these effects.</li>
+<li><strong>Resolution test</strong> The authors should either (a) perform additional simulations with capped termini to remove the charge density difference, (b) include a clear statement in the abstract and conclusions that the chain-length effect is conflated with terminal charge density, or (c) provide a quantitative estimate of the relative contributions of chain length and charge density to the observed effect.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The manuscript claims that inner-core water exhibits substantially longer residence times than outer-layer water, and that this separation is clear in all systems.</li>
+<li><strong>Evidence pointer</strong> Fig 7A, 7B, Methods section</li>
+<li><strong>Concern</strong> The assignment of water molecules to inner core versus outer layer relies on proximity to peptide residues with cutoffs of 3.3 Å and 3.0 Å, respectively. The choice of these cutoffs is not justified, and the sensitivity of the results to these values is not tested. Water molecules within 3.3 Å of any inner-core residue are assigned to the core, but the distinction between core and outer layer is based on the peptide residue assignment from GITIM, not on the water position itself. This could lead to artifacts, particularly for small condensates where the distinction between core and interface is blurred.</li>
+<li><strong>Why it matters</strong> The core versus outer-layer distinction is central to the paper's claim that sticker patterning decouples global dynamics from core hydration. If the assignment is sensitive to arbitrary cutoffs, the conclusions may not be robust.</li>
+<li><strong>Resolution test</strong> The authors should perform a sensitivity analysis varying the cutoffs and the GITIM parameters, and show that the qualitative conclusions are unchanged. Alternatively, they could use a more physical definition of core versus interface based on water density profiles or a Voronoi tessellation approach.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> The manuscript claims that the results have implications for understanding and engineering condensate material properties, and that hydration could serve as a design variable.</li>
+<li><strong>Evidence pointer</strong> Discussion section</li>
+<li><strong>Concern</strong> The connection between the simulation results and experimentally relevant material properties is not well developed. The authors compare their water-to-peptide ratios to FUS LC but do not discuss how the differences in hydration would manifest in measurable properties such as viscosity, surface tension, or molecular diffusivity. The claim that hydration could serve as a design variable is plausible but not supported by any direct evidence or quantitative framework.</li>
+<li><strong>Why it matters</strong> The broader impact of the work depends on the relevance to experimental systems and material properties. Without a clearer link, the significance of the findings is diminished.</li>
+<li><strong>Resolution test</strong> The authors should either (a) provide a more quantitative discussion of how the observed hydration differences would affect experimentally measurable properties, (b) perform additional simulations to compute properties such as water diffusivity or viscosity, or (c) temper the claims about engineering implications in the abstract and conclusions.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The manuscript claims that the force field choice is appropriate and that relative trends should be robust to force field variation.</li>
+<li><strong>Evidence pointer</strong> Discussion section</li>
+<li><strong>Concern</strong> The authors acknowledge that AMBER99SB-ILDN-Q with TIP3P can overstabilize compact conformations and protein-protein interactions, but they argue that their short peptides do not display helical biases or overly collapsed states. This argument is not supported by any data shown in the main text. The authors do not provide any validation of the force field for their specific systems, such as comparison to experimental data or to simulations with an alternative force field.</li>
+<li><strong>Why it matters</strong> The reliability of the conclusions depends on the accuracy of the force field. If the force field biases the results toward overly compact or overly hydrated states, the quantitative findings could be affected.</li>
+<li><strong>Resolution test</strong> The authors should either (a) provide evidence that their systems do not exhibit the known artifacts of this force field, (b) perform a subset of simulations with an alternative force field to confirm the trends, or (c) more prominently acknowledge this limitation in the abstract and conclusions.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The abstract uses terms such as "sticker patterning" and "water-bridged contacts" without defining them. While these terms are standard in the field, the abstract could be more accessible to a broader readership.</li>
+<li><strong>Required correction</strong> Briefly define or rephrase these terms in the abstract, or provide a short parenthetical explanation.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Methods, water residence dynamics</li>
+<li><strong>Evidence pointer</strong> Methods section</li>
+<li><strong>Issue</strong> The cutoff for water residence (dw=4.0 Å) is stated, but the sensitivity of the results to this value is not discussed. Different cutoffs could lead to different residence times.</li>
+<li><strong>Required correction</strong> Add a brief statement about the sensitivity of the results to the choice of cutoff, or cite previous work that used a similar value.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Methods, linear regression analysis</li>
+<li><strong>Evidence pointer</strong> Methods section</li>
+<li><strong>Issue</strong> The linear regression analysis reports R values but no confidence intervals or p-values. It is unclear whether the reported correlations are statistically significant given the small number of systems (fourteen).</li>
+<li><strong>Required correction</strong> Report confidence intervals or p-values for the correlations, or state that the analysis is exploratory given the small sample size.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Results, Fig 2D</li>
+<li><strong>Evidence pointer</strong> Fig 2D</li>
+<li><strong>Issue</strong> The two-dimensional representation of cluster size versus SASA per atom is described as separating systems into distinct regimes, but the figure is not shown in the provided text. The description is difficult to follow without the figure.</li>
+<li><strong>Required correction</strong> Ensure the figure is clear and self-explanatory, and consider adding a brief explanation of how to interpret the regimes in the figure legend.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Results, water dynamics</li>
+<li><strong>Evidence pointer</strong> Fig 6C</li>
+<li><strong>Issue</strong> The positive correlation between water residence time and condensate contact lifetime is reported, but the causal direction is not discussed. It is unclear whether longer water residence causes longer contact lifetimes or vice versa.</li>
+<li><strong>Required correction</strong> Add a brief discussion of the potential causal relationship or note that the correlation does not imply causation.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (chain length vs. charge density confound), R1-M2 (cutoff sensitivity for core/outer-layer assignment), R1-M4 (force field validation).</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The work is original in its systematic approach to disentangling sequence determinants of hydration in peptide condensates. The finding that sticker patterning decouples global dynamics from core hydration is novel. Scientific importance: The work addresses a fundamental question about the role of water in biomolecular condensates, which is of broad interest. However, the connection to experimentally relevant material properties is not fully developed, limiting the immediate impact. Interdisciplinary readership: The work should appeal to researchers in biophysics, physical chemistry, and soft matter physics. The writing is generally accessible, though some terms could be better defined for nonspecialists. Technical soundness: The simulation methodology is appropriate, but the confound between chain length and charge density, the arbitrary cutoffs for core/outer-layer assignment, and the lack of force field validation are significant concerns. Readability for nonspecialists: The manuscript is generally well-written, but the abstract and some figure descriptions assume familiarity with condensate terminology.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The manuscript addresses an important question with a systematic approach, and the central findings are potentially significant. However, the confound between chain length and terminal charge density, the sensitivity of the core/outer-layer assignment to arbitrary cutoffs, and the lack of force field validation need to be addressed before the conclusions can be fully supported.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that chain length is the dominant control on water residence time is not fully supported because chain length and terminal charge density covary by construction.</li>
+<li>The claim that inner-core water is more structured and slower than outer-layer water relies on arbitrary cutoffs for region assignment that are not justified or tested for sensitivity.</li>
+<li>The claim that the results have implications for engineering condensate material properties is not supported by direct evidence or a quantitative framework.</li>
+<li>The claim that the force field choice is appropriate for these systems is not validated by comparison to experimental data or alternative force fields.</li>
+<li>The comparison to experimental FUS LC hydration is cursory and does not account for differences in sequence composition, chain length, or experimental conditions.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

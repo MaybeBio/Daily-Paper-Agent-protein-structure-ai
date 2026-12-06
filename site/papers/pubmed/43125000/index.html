@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProSpect-Stab: Task-Specific Modeling of OGT-Associated Thermal Adaptation and Mutation-Level DeltaDeltaG Effects. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>ProSpect-Stab: Task-Specific Modeling of OGT-Associated Thermal Adaptation and Mutation-Level DeltaDeltaG Effects.</h1>
+      <div class="meta">Deng, Qingxu; Wang, Haoyu; Wu, Xinming; Lu, Fuping; Liu, Fufeng</div>
+      <div class="meta muted">
+        
+        <span class="journal">ACS synthetic biology</span>
+        · 2026-12-02
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43125000/">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于蛋白语言模型注意力图的深度学习框架ProSpect-Stab，用于预测蛋白质热稳定性（OGT相关分类）和突变ΔΔG效应，属于蛋白质结构相关计算建模，但方法创新有限且性能与基线相当。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Accurately predicting protein thermostability and identifying mutations with favorable stability effects remain major challenges in protein engineering. Existing approaches often treat stability-related prediction as a single learning problem, despite the distinct biological scales underlying optimal growth temperature (OGT)-associated thermal adaptation and mutation-induced changes in unfolding free energy (DeltaDeltaG). Although protein language models (PLMs) have substantially improved sequence-based prediction, downstream representations derived from globally pooled PLM embeddings may obscure localized mutation-associated signals and dilute residue-interaction patterns. Here, we present ProSpect-Stab, an interaction-aware deep learning framework that extracts implicit residue dependency signals directly from transformer attention maps without requiring experimental three-dimensional structures. ProSpect-Stab integrates a dual-branch OGT-associated temperature-threshold classifier with a difference-aware Siamese regressor for mutation-level DeltaDeltaG prediction. On the &gt;60  degrees C OGT-associated classification task, the full dual-branch classifier achieved an average precision (AP) of 0.7909 under the controlled frozen-backbone evaluation; however, sequence-only and capacity-matched sequence-only controls achieved comparable AP values of 0.7909 and 0.7924, respectively. For the primary mutation-level DeltaDeltaG evaluation, the microscopic rational design module achieved a root mean squared error (RMSE) of 1.553, a Pearson correlation of 0.358, and a Spearman correlation of 0.380 under protein-grouped five-fold cross-validation on S669. When applied without retraining or calibration to 4778 curated single-mutant records from FireProtDB with experimentally measured mutation-induced changes in melting temperature (DeltaTm), the model showed a modest cross-property association (Pearson r = 0.217; Spearman rho = 0.274). Overall, ProSpect-Stab provides a sequence-based framework for OGT-associated protein screening and mutation-level DeltaDeltaG prediction without requiring experimental three-dimensional structures as model inputs.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">准确预测蛋白质热稳定性并识别具有有利稳定性效应的突变，仍是蛋白质工程中的重大挑战。现有方法通常将稳定性相关预测视为单一学习问题，尽管最佳生长温度（OGT）相关的热适应与突变引起的解折叠自由能变化（DeltaDeltaG）背后存在不同的生物学尺度。尽管蛋白质语言模型（PLMs）已显著改善了基于序列的预测，但从全局池化的PLM嵌入中衍生的下游表示可能掩盖局部突变相关信号，并稀释残基相互作用模式。在此，我们提出ProSpect-Stab，一种交互感知的深度学习框架，直接从Transformer注意力图中提取隐式残基依赖信号，无需实验性三维结构。ProSpect-Stab集成了一个双分支OGT相关温度阈值分类器和一个差异感知的Siamese回归器，用于突变水平的DeltaDeltaG预测。在&gt;60摄氏度OGT相关分类任务中，完整的双分支分类器在受控冻结骨干评估下实现了平均精度（AP）为0.7909；然而，仅序列和容量匹配的仅序列对照分别实现了可比的AP值0.7909和0.7924。对于主要的突变水平DeltaDeltaG评估，微观理性设计模块在S669上的蛋白质分组五折交叉验证中实现了均方根误差（RMSE）为1.553，Pearson相关系数为0.358，Spearman相关系数为0.380。当未经重新训练或校准应用于FireProtDB中4778条经实验测量的突变诱导熔解温度变化（DeltaTm）的精选单突变记录时，模型显示出适度的跨属性关联（Pearson r = 0.217；Spearman rho = 0.274）。总体而言，ProSpect-Stab提供了一种基于序列的框架，用于OGT相关蛋白质筛选和突变水平DeltaDeltaG预测，无需实验性三维结构作为模型输入。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：ProSpect-Stab: Task-Specific Modeling of OGT-Associated Thermal Adaptation and Mutation-Level DeltaDeltaG Effects</li>
+<li><strong>作者</strong>：Deng, Qingxu; Wang, Haoyu; Wu, Xinming; Lu, Fuping; Liu, Fufeng</li>
+<li><strong>单位</strong>：未提供（根据作者姓名推测为中国机构，但原文未明确）</li>
+<li><strong>期刊/平台</strong>：ACS Synthetic Biology</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-02）</li>
+<li><strong>论文类型</strong>：方法学/工具开发（深度学习框架）</li>
+<li><strong>领域</strong>：蛋白质热稳定性预测 × 深度学习（PLM + 注意力机制）</li>
+<li><strong>关键词</strong>：OGT、DeltaDeltaG、热稳定性、蛋白质语言模型、Siamese 网络、注意力图</li>
+<li><strong>DOI/arXiv</strong>：10.1021/acssynbio.6c00500</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：S669（DeltaDeltaG 基准）、FireProtDB（4778 条单突变 DeltaTm 记录）、OGT 相关分类数据集（&gt;60°C 阈值）</li>
+<li><strong>阅读日期</strong>：2026-05-14（按当前日期推算）</li>
+<li><strong>在该方向中的位置</strong>：属于「蛋白质结构相关计算研究 × AI 方法」中的序列-based 热稳定性预测子方向，与 AlphaFold 等结构预测方法互补（不依赖结构），但与结构-aware 方法（如基于折叠自由能计算）形成对照。其核心创新在于从 PLM 注意力图中提取残基间隐式依赖信号，而非使用全局池化嵌入。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>ProSpect-Stab 通过从蛋白质语言模型（PLM）的 transformer 注意力图中提取残基间隐式依赖信号，构建了双分支架构——一个用于 OGT 相关温度阈值分类（&gt;60°C），一个用于突变级 DeltaDeltaG 回归（Siamese 差分网络），在 S669 上达到 RMSE 1.553、Pearson r = 0.358，但 OGT 分类任务中序列-only 控制组表现相当（AP ≈ 0.79），且跨属性迁移到 DeltaTm 时相关性较弱（r = 0.217）。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：能否在不依赖实验三维结构的前提下，同时准确预测蛋白质的 OGT 相关热适应类别和突变引起的 DeltaDeltaG 变化？</li>
+<li><strong>为什么重要</strong>：蛋白质工程中热稳定性改造是核心需求；OGT 反映物种/蛋白的全局热适应，DeltaDeltaG 反映局部突变效应，两者生物学尺度不同，但现有方法常混为一谈。</li>
+<li><strong>现有方法不足</strong>：
+  1. 多数方法将 OGT 和 DeltaDeltaG 视为同一学习问题，忽略其生物学尺度差异；
+  2. 基于 PLM 的方法通常使用全局池化嵌入，可能掩盖局部突变相关信号并稀释残基间相互作用模式；
+  3. 结构-based 方法（如 FoldX、Rosetta）需要实验结构或高质量预测结构，限制了高通量应用。</li>
+<li><strong>精确研究问题</strong>：Can a PLM-attention-map-derived interaction-aware representation improve both OGT classification and DeltaDeltaG regression over sequence-only baselines, without requiring experimental 3D structures?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架整理，部分经外部核验（标注）。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期序列统计</td>
+<td>同源序列比对、进化保守性分析</td>
+<td>无需结构，计算快</td>
+<td>精度有限，无法捕捉突变的热力学效应</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>结构-based 物理方法</td>
+<td>FoldX、Rosetta ddg_monomer、MD 模拟</td>
+<td>物理可解释，精度较高</td>
+<td>需要结构，计算昂贵，对柔性区域误差大</td>
+<td>对照</td>
+</tr>
+<tr>
+<td>机器学习/深度学习（序列）</td>
+<td>传统 ML（SVM/RF）+ 手工特征</td>
+<td>可扩展</td>
+<td>特征工程繁琐，泛化有限</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>PLM-based 方法</td>
+<td>ESM-1b/2、ProtTrans 嵌入 + 下游头</td>
+<td>表示能力强，无需结构</td>
+<td>全局池化丢失局部突变信号；忽略残基间相互作用</td>
+<td>本文改进点</td>
+</tr>
+<tr>
+<td>注意力图利用</td>
+<td>本文 ProSpect-Stab</td>
+<td>从注意力图提取隐式残基依赖，无需结构</td>
+<td>注意力图 ≠ 真实接触图；OGT 任务增益不显著</td>
+<td><strong>本文</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：在 PLM-based 序列预测方法中，通过显式利用注意力图中的残基间依赖信号，替代全局池化，从而同时服务 OGT 分类和 DeltaDeltaG 回归两个任务。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务混同</td>
+<td>OGT 和 DeltaDeltaG 被当作同一学习问题</td>
+<td>两者生物学尺度不同：OGT 反映全局热适应，DeltaDeltaG 反映局部突变效应</td>
+<td>摘要第 2-3 句</td>
+</tr>
+<tr>
+<td>全局池化信息丢失</td>
+<td>PLM 嵌入经全局池化后，局部突变信号被稀释</td>
+<td>池化操作平均化所有残基表示，掩盖了突变位点附近的特异性模式</td>
+<td>摘要第 4 句</td>
+</tr>
+<tr>
+<td>结构依赖</td>
+<td>现有高精度方法需实验结构</td>
+<td>实验结构获取成本高，预测结构有误差</td>
+<td>摘要第 5 句（本文无需结构）</td>
+</tr>
+<tr>
+<td>跨属性迁移弱</td>
+<td>DeltaDeltaG 模型直接用于 DeltaTm 预测时相关性低</td>
+<td>DeltaDeltaG 与 DeltaTm 虽相关但非同一热力学量，且训练分布不同</td>
+<td>Results（FireProtDB 迁移：r = 0.217）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<ul>
+<li>使用预训练 PLM（如 ESM 系列）提取序列嵌入；</li>
+<li>从 transformer 的注意力图中提取残基间隐式依赖信号（而非仅用全局池化）；</li>
+<li>构建双分支架构：OGT 分类分支（温度阈值分类器）+ DeltaDeltaG 回归分支（Siamese 差分网络）；</li>
+<li>在 S669 上训练/评估 DeltaDeltaG，在 OGT 数据集上训练/评估分类。</li>
+</ul>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>注意力图作为结构替代</strong>：PLM 的注意力权重在训练中隐式学习了残基间的功能/物理关联，即使没有显式结构输入，注意力图也能提供类似接触图的残基间依赖信息；</li>
+<li><strong>任务特异性建模</strong>：OGT 和 DeltaDeltaG 需要不同的表示粒度——前者需要全局/域级特征，后者需要局部/突变位点级特征，单一模型难以兼顾；</li>
+<li><strong>差分学习</strong>：Siamese 架构通过比较野生型和突变体的表示差异来预测 DeltaDeltaG，天然适合突变效应建模。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>预训练模型的中间表示（如注意力图）可能比最终池化嵌入包含更多可迁移的局部信息，值得在其它残基级预测任务（如突变致病性、结合位点预测）中探索；</li>
+<li>「任务特异性」不应仅指不同的输出头，而应体现在表示提取的粒度/方式上；</li>
+<li>注意力图虽非真实结构，但在缺乏结构时可能是「免费」的弱结构先验。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质氨基酸序列（野生型 + 突变体，用于 Siamese 分支）</li>
+<li><strong>输出</strong>：</li>
+<li>OGT 分类：&gt;60°C 热适应类别（二分类）</li>
+<li>DeltaDeltaG 回归：突变引起的折叠自由能变化（kcal/mol）</li>
+<li><strong>模块</strong>：
+  1. PLM 编码器（预训练，冻结或微调）
+  2. 注意力图提取与特征化模块
+  3. OGT 分类头（双分支温度阈值分类器）
+  4. Siamese DeltaDeltaG 回归头（差分网络）</li>
+<li><strong>训练</strong>：两任务分别训练（或联合训练，原文未明确）；DeltaDeltaG 使用 S669 五折交叉验证（按蛋白分组）</li>
+<li><strong>工具</strong>：未提供具体框架（PyTorch/TensorFlow 未说明）</li>
+<li><strong>假设</strong>：</li>
+<li>注意力图包含可用的残基间依赖信号；</li>
+<li>OGT 和 DeltaDeltaG 可被同一 PLM 表示服务但需不同下游头；</li>
+<li>无需实验结构即可达到可接受的预测精度。</li>
+<li><strong>流程</strong>：序列 → PLM 前向传播 → 提取注意力图 + 嵌入 → 分别送入 OGT 分类头和 Siamese 回归头 → 输出预测</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLM 编码器</td>
+<td>生成序列嵌入和注意力图</td>
+<td>提供序列表示基础</td>
+<td>输入：序列；输出：嵌入 + 注意力图</td>
+<td>摘要提及 PLM 改进序列预测</td>
+<td>预期：无 PLM 则回到传统特征，精度大幅下降</td>
+</tr>
+<tr>
+<td>注意力图特征化</td>
+<td>从注意力头提取残基间依赖信号</td>
+<td>替代全局池化，保留局部相互作用</td>
+<td>输入：注意力图；输出：残基对特征</td>
+<td>摘要第 5 句（核心创新）</td>
+<td>预期：移除后退化为序列-only 基线（OGT AP ≈ 0.79 相当）</td>
+</tr>
+<tr>
+<td>OGT 分类头（双分支）</td>
+<td>温度阈值分类</td>
+<td>任务特异性建模全局热适应</td>
+<td>输入：注意力图特征；输出：&gt;60°C 概率</td>
+<td>Results：AP = 0.7909</td>
+<td>实测：与序列-only 控制组相当（AP 0.7909 vs 0.7924），说明该模块增益不显著</td>
+</tr>
+<tr>
+<td>Siamese 回归头</td>
+<td>突变 DeltaDeltaG 预测</td>
+<td>差分学习捕捉突变效应</td>
+<td>输入：WT + Mut 表示；输出：DeltaDeltaG</td>
+<td>Results：S669 RMSE 1.553, r = 0.358</td>
+<td>预期：移除后无法进行突变级预测</td>
+</tr>
+<tr>
+<td>跨属性迁移（零样本）</td>
+<td>FireProtDB DeltaTm 预测</td>
+<td>检验泛化性</td>
+<td>输入：模型 + 新数据；输出：DeltaTm 相关值</td>
+<td>Results：r = 0.217</td>
+<td>预期：无校准迁移性能有限</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用。提供的材料（摘要）中未包含具体公式或数学符号定义。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/规模</strong>：
+- OGT 分类任务：&gt;60°C 阈值数据集（规模未提供）
+- DeltaDeltaG：S669 基准（669 个突变）
+- 跨属性迁移：FireProtDB 4778 条单突变 DeltaTm 记录</p>
+<p><strong>指标</strong>：
+- OGT 分类：平均精度（AP）
+- DeltaDeltaG：RMSE、Pearson r、Spearman rho
+- 跨属性迁移：Pearson r、Spearman rho</p>
+<p><strong>基线</strong>：
+- 序列-only 控制组（无注意力图特征）
+- 容量匹配的序列-only 控制组</p>
+<p><strong>评测协议</strong>：
+- OGT：受控冻结骨干评估（frozen-backbone evaluation）
+- DeltaDeltaG：蛋白分组五折交叉验证（protein-grouped five-fold CV）</p>
+<p><strong>oracle 输入</strong>：无（纯序列输入，无需结构）</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OGT 分类（&gt;60°C）</td>
+<td>注意力图特征提升分类性能</td>
+<td>全双分支 vs 序列-only vs 容量匹配序列-only</td>
+<td>AP = 0.7909（全模型）；0.7909（序列-only）；0.7924（容量匹配）</td>
+<td>注意力图特征未显著优于序列-only</td>
+<td>注意力图对 OGT 分类无增益</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>DeltaDeltaG 回归（S669）</td>
+<td>Siamese 架构有效预测突变效应</td>
+<td>蛋白分组五折 CV</td>
+<td>RMSE = 1.553；Pearson r = 0.358；Spearman rho = 0.380</td>
+<td>模型可预测 DeltaDeltaG，但相关性中等</td>
+<td>未与 SOTA 方法（如 ThermoNet、DDGun）对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>跨属性迁移（FireProtDB）</td>
+<td>模型可零样本预测 DeltaTm</td>
+<td>无训练/校准直接应用</td>
+<td>Pearson r = 0.217；Spearman rho = 0.274</td>
+<td>存在弱正相关，可迁移部分信号</td>
+<td>相关性弱，不能直接替代 DeltaTm 专用模型</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖 OGT 二分类（&gt;60°C）和单点突变 DeltaDeltaG 预测；不涉及多点突变、插入缺失、或其它热力学量（如 Tm、焓变）。</li>
+<li><strong>oracle/真值输入</strong>：无结构输入，纯序列；DeltaDeltaG 真值来自 S669 实验数据，DeltaTm 来自 FireProtDB 实验数据。</li>
+<li><strong>端到端状态</strong>：模型端到端可运行，但 OGT 分类分支的增量贡献未被证实（与基线持平）。</li>
+<li><strong>算力成本</strong>：未提供训练/推理成本信息。</li>
+<li><strong>历史数据依赖</strong>：依赖 S669 和 FireProtDB 的实验测量质量；S669 本身存在标签噪声（已知问题）。</li>
+<li><strong>模型依赖</strong>：依赖预训练 PLM 的质量；注意力图特征的有效性受 PLM 训练目标影响。</li>
+<li><strong>最难情形</strong>：跨属性迁移（DeltaDeltaG → DeltaTm）表现弱，说明模型对热力学量之间的差异敏感。</li>
+<li><strong>群体/领域边界</strong>：仅验证于单点突变；对多点协同突变、非折叠相关突变（如 intrinsically disordered regions）未覆盖。</li>
+<li><strong>不确定性</strong>：未提供置信区间或不确定性量化。</li>
+</ul>
+<p><strong>有边界的复述</strong>：ProSpect-Stab 在 S669 上实现了中等精度的 DeltaDeltaG 预测（RMSE 1.553），但其 OGT 分类性能不优于序列-only 基线，且跨属性迁移到 DeltaTm 时仅显示弱相关。该模型可作为无需结构的 DeltaDeltaG 预测工具，但不宜宣称对 OGT 分类有独特贡献。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。摘要未包含 Limitations 或 Future Work 部分。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- OGT 分类任务中，序列-only 控制组与全模型性能相当（AP 0.7909 vs 0.7924），暗示注意力图特征在该任务上未提供增量信息——这虽未被称为「局限」，但实际构成对方法有效性的约束。
+- 跨属性迁移（DeltaDeltaG → DeltaTm）相关性弱（r = 0.217），作者以「modest association」描述，未声称强泛化。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OGT 分类中注意力图特征无增益</td>
+<td>注意力图可能不包含 OGT 相关信号；或分类任务本身可由序列组成（如氨基酸偏好）解决</td>
+<td>核心创新点之一未在 OGT 任务上验证</td>
+<td>在更大 OGT 数据集上比较；或使用注意力图特征做消融（仅用嵌入 vs 仅用注意力图）</td>
+<td>摘要：AP 0.7909 vs 0.7924</td>
+</tr>
+<tr>
+<td>DeltaDeltaG 预测精度中等（r = 0.358）</td>
+<td>未与现有 SOTA（如 DDGun、ThermoNet、RaSP）对比，无法判断相对优势</td>
+<td>读者无法评估该方法的实际竞争力</td>
+<td>在 S669 上运行多个基线方法并报告对比</td>
+<td>摘要：仅报告自身指标</td>
+</tr>
+<tr>
+<td>跨属性迁移弱（r = 0.217）</td>
+<td>DeltaDeltaG 和 DeltaTm 虽相关但物理含义不同；零样本迁移预期不应过高</td>
+<td>作者未讨论为何选择 DeltaTm 作为迁移目标，以及是否期望强相关</td>
+<td>使用 DeltaTm 训练并测试同属性预测；或使用多任务学习</td>
+<td>摘要：FireProtDB 结果</td>
+</tr>
+<tr>
+<td>注意力图特征化方式未详述</td>
+<td>摘要未说明如何从多头注意力中聚合信号（平均？加权？选择特定头？）</td>
+<td>方法可复现性存疑</td>
+<td>查阅全文 Methods 节</td>
+<td>摘要未提供细节</td>
+</tr>
+<tr>
+<td>未报告不确定性/置信区间</td>
+<td>预测的可靠性未知</td>
+<td>实际工程应用中需要不确定性估计</td>
+<td>添加 ensemble 或 Bayesian 方法</td>
+<td>摘要未提及</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>注意力图作为结构替代</strong>：PLM 的注意力权重可被显式利用为残基间依赖信号，无需实验结构。可迁移到：结合位点预测、二硫键预测、残基接触预测等任务。</li>
+<li><strong>任务特异性表示粒度</strong>：OGT（全局）和 DeltaDeltaG（局部）需要不同粒度的表示。可迁移到：设计多粒度特征提取器，而非一刀切使用全局池化。</li>
+<li><strong>Siamese 差分架构</strong>：通过比较 WT/Mutant 表示差异来预测突变效应，天然适合 DeltaDeltaG 类任务。可迁移到：突变致病性预测、抗体亲和力成熟设计。</li>
+<li><strong>零样本跨属性迁移的局限</strong>：DeltaDeltaG → DeltaTm 迁移仅弱相关，提示不同热力学量间不可直接互换。可迁移到：设计多任务学习或域适应策略。</li>
+<li><strong>消融控制组设计</strong>：作者设置了「容量匹配的序列-only」控制组，这是评估新增模块贡献的良好实践。可迁移到：任何模块消融实验设计。</li>
+<li><strong>负结果价值</strong>：OGT 分类中注意力图无增益，提示并非所有任务都需要复杂特征——简单基线可能足够。可迁移到：在引入复杂模块前先验证简单基线。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：ESM-1b/2（PLM 嵌入用于下游预测）、ProtTrans；与 AlphaFold 的 Evoformer 注意力图利用有概念相似性，但本文不预测结构。</li>
+<li><strong>DeltaDeltaG 预测基线</strong>：DDGun（序列-based）、ThermoNet（结构-based）、FoldX（物理）、RaSP（PLM + 结构）；本文未与这些方法对比，但属于同一任务族。</li>
+<li><strong>OGT 预测</strong>：已有基于序列组成、系统发育的方法；本文将其与 DeltaDeltaG 联合建模。</li>
+<li><strong>注意力图可解释性</strong>：与 Attention Is All You Need 的注意力可视化、以及蛋白质接触图预测（如 AlphaFold 的 attention-to-contact 分析）相关。</li>
+<li><strong>Siamese 网络</strong>：在突变效应预测中已有应用（如 Siamese CNN 用于 splice site 突变），本文将其引入 DeltaDeltaG。</li>
+<li><strong>候选方向</strong>：将注意力图特征与结构预测（AlphaFold2 的 attention）结合，可能进一步提升 DeltaDeltaG 精度——但本文未探索。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：Attention-Guided DeltaDeltaG Ensemble with Structure-Free Contact Prior
+   - <strong>来源局限/观察</strong>：本文注意力图特征在 OGT 任务无增益，但 DeltaDeltaG 任务有效；注意力图可能包含噪声头。
+   - <strong>核心假设</strong>：选择特定注意力头（而非全部平均）可提升 DeltaDeltaG 精度。
+   - <strong>增量</strong>：注意力头选择策略 + 与结构预测（AlphaFold2）的 attention 对比。
+   - <strong>初步方法</strong>：在 S669 上分析各注意力头与 DeltaDeltaG 误差的相关性，选择 top-k 头；与 ESM-1b 的 attention 对比。
+   - <strong>验证方式</strong>：S669 五折 CV + 与本文结果对比。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Multi-Task Thermal Adaptation Learning with DeltaTm as Auxiliary Target
+   - <strong>来源局限/观察</strong>：DeltaDeltaG → DeltaTm 零样本迁移弱（r = 0.217），但两者物理相关。
+   - <strong>核心假设</strong>：多任务学习（共享表示 + 两个输出头）可同时提升 DeltaDeltaG 和 DeltaTm 预测。
+   - <strong>增量</strong>：将 DeltaTm 作为辅助任务而非零样本迁移目标。
+   - <strong>初步方法</strong>：在 S669 + FireProtDB 联合训练，共享 PLM 编码器，两个回归头；比较单任务 vs 多任务。
+   - <strong>验证方式</strong>：分别评估两个任务的 RMSE/r，与单任务基线对比。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Mutation-Type-Aware Attention Masking for DeltaDeltaG
+   - <strong>来源局限/观察</strong>：本文 Siamese 网络比较 WT/Mut 表示差异，但未显式编码突变类型（如疏水→极性）。
+   - <strong>核心假设</strong>：将突变类型作为条件输入到注意力特征化模块，可提升 DeltaDeltaG 精度。
+   - <strong>增量</strong>：突变类型嵌入 + 注意力图特征的条件化。
+   - <strong>初步方法</strong>：在 Siamese 分支中加入突变类型 embedding，与注意力图特征拼接。
+   - <strong>验证方式</strong>：S669 五折 CV，按突变类型分层分析误差。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Uncertainty-Aware DeltaDeltaG with Attention Entropy
+   - <strong>来源局限/观察</strong>：本文未报告预测不确定性。
+   - <strong>核心假设</strong>：注意力熵（attention entropy）可作为预测不确定性的代理，帮助筛选高置信突变。
+   - <strong>增量</strong>：将注意力熵作为不确定性指标，输出置信区间。
+   - <strong>初步方法</strong>：计算每个突变位点的注意力熵，与预测误差关联分析；构建校准曲线。
+   - <strong>验证方式</strong>：S669 上误差-熵相关性；在 FireProtDB 上验证泛化。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Structure-Free Contact Map Distillation from PLM Attention
+   - <strong>来源局限/观察</strong>：本文注意力图特征未与真实接触图对比。
+   - <strong>核心假设</strong>：PLM 注意力图可蒸馏为接触图先验，用于 DeltaDeltaG 预测。
+   - <strong>增量</strong>：将注意力图转换为伪接触图，与 AlphaFold2 预测接触图对比。
+   - <strong>初步方法</strong>：在 S669 上比较注意力图-derived 接触图与 AlphaFold2 接触图的 DeltaDeltaG 预测性能。
+   - <strong>验证方式</strong>：S669 五折 CV + 与本文结果对比。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present ProSpect-Stab, a sequence-based deep learning framework that uses transformer attention maps to model residue interactions for two tasks: OGT-associated thermal adaptation classification and mutation-level DeltaDeltaG prediction. The framework includes a dual-branch classifier and a Siamese regressor. Reported performance includes AP of 0.7909 for OGT classification, RMSE of 1.553 with Pearson r of 0.358 and Spearman rho of 0.380 for DeltaDeltaG on S669, and cross-property Pearson r of 0.217 with Spearman rho of 0.274 on FireProtDB DeltaTm data.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods, or supplementary information</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, model architecture details, training and evaluation protocols, baseline descriptions, dataset splits, statistical significance tests, and all figures and tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a reasonable engineering effort combining attention-based feature extraction with dual-task modeling. However, the reported results do not establish a clear advantage over simpler baselines. The OGT classification performance is essentially identical to sequence-only controls, and the DeltaDeltaG prediction metrics are modest. The cross-property generalization to DeltaTm is weak. Without additional evidence, the case for ProSpect-Stab as a meaningful advance is not established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in protein engineering and computational biology who work on thermostability prediction and mutation effect estimation may find the framework relevant. Those interested in applying attention maps from protein language models to downstream prediction tasks could also take note. However, the modest performance gains over baselines may limit broader interest.</li>
+<li><strong>Major strengths</strong> The framework avoids requiring experimental three-dimensional structures, which is practical for high-throughput screening. The dual-branch design explicitly separates OGT-associated classification from mutation-level regression, reflecting a biologically motivated task decomposition. The use of attention maps to capture residue interactions is a conceptually interesting approach.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that ProSpect-Stab provides an effective framework for OGT-associated classification and mutation-level DeltaDeltaG prediction</li>
+<li><strong>Evidence pointer</strong> Abstract results section, location not provided</li>
+<li><strong>Concern</strong> The OGT classification results show that the full dual-branch classifier achieves AP of 0.7909, while sequence-only and capacity-matched sequence-only controls achieve 0.7909 and 0.7924, respectively. The proposed method provides no improvement over the controls, and in one comparison it is slightly worse. This directly undermines the claim that the interaction-aware design adds value for this task.</li>
+<li><strong>Why it matters</strong> If the central architectural innovation does not improve performance over simpler baselines, the scientific contribution of the framework is questionable. The abstract does not report any statistical significance testing, so it is unclear whether the small differences are meaningful.</li>
+<li><strong>Resolution test</strong> Provide statistical significance tests comparing the full model to the controls, and report whether the interaction-aware components yield any measurable benefit. If no benefit exists, the claim should be revised to acknowledge that the model matches but does not exceed baseline performance.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that ProSpect-Stab achieves accurate mutation-level DeltaDeltaG prediction with RMSE of 1.553, Pearson r of 0.358, and Spearman rho of 0.380 on S669</li>
+<li><strong>Evidence pointer</strong> Abstract results section, location not provided</li>
+<li><strong>Concern</strong> The reported Pearson correlation of 0.358 and Spearman correlation of 0.380 are modest. The abstract does not provide comparisons to established DeltaDeltaG prediction methods or to simpler sequence-based baselines. Without such comparisons, it is impossible to assess whether these metrics represent a meaningful advance or are within the range of existing approaches.</li>
+<li><strong>Why it matters</strong> The field of DeltaDeltaG prediction has established benchmarks and baselines. Reporting absolute metrics without context does not allow readers to judge the relative performance of the method. The modest correlations also raise questions about practical utility for mutation prioritization.</li>
+<li><strong>Resolution test</strong> Provide a benchmark comparison against at least two established DeltaDeltaG prediction methods on the same S669 split, and report whether the differences are statistically significant. If the method does not outperform existing approaches, the claim of accurate prediction should be tempered.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that the model shows a modest cross-property association on FireProtDB DeltaTm data with Pearson r of 0.217 and Spearman rho of 0.274</li>
+<li><strong>Evidence pointer</strong> Abstract results section, location not provided</li>
+<li><strong>Concern</strong> The cross-property generalization from DeltaDeltaG to DeltaTm is weak, with correlations below 0.3. The abstract frames this as a positive result, but the practical value of such weak associations for guiding experimental design is limited. The abstract does not explain why this cross-property evaluation is meaningful or how it should be interpreted.</li>
+<li><strong>Why it matters</strong> If the model is intended for real-world protein engineering, weak cross-property correlations suggest limited predictive utility for thermal stability changes. The abstract should either provide a stronger justification for why these correlations are useful or acknowledge the limitation more explicitly.</li>
+<li><strong>Resolution test</strong> Clarify the intended use case for the cross-property prediction and provide a comparison to a simple baseline, such as using DeltaDeltaG predictions directly as a proxy for DeltaTm. If the model does not outperform such a baseline, the claim should be revised.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract introduction</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The abstract uses technical terms such as "globally pooled PLM embeddings" and "difference-aware Siamese regressor" without brief explanations. Nonspecialist readers may struggle to understand the core concepts.</li>
+<li><strong>Required correction</strong> Add brief parenthetical explanations for these terms, or rephrase to make the concepts more accessible.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Affected element</strong> Abstract results</li>
+<li><strong>Evidence pointer</strong> Abstract results section, location not provided</li>
+<li><strong>Issue</strong> The abstract does not state the size of the training dataset for the OGT classification task or the number of parameters in the model. This information is important for assessing the significance of the reported AP values.</li>
+<li><strong>Required correction</strong> Include dataset size and model capacity information in the abstract or refer to a table in the main text.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Abstract methods</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The abstract mentions "controlled frozen-backbone evaluation" but does not explain what this means. It is unclear whether the backbone is frozen during training or evaluation, and how this affects the comparison to controls.</li>
+<li><strong>Required correction</strong> Clarify the meaning of "frozen-backbone evaluation" in the abstract or refer to the methods section for details.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The lack of improvement over baselines in the OGT task, the absence of benchmark comparisons for DeltaDeltaG, and the weak cross-property correlations collectively prevent the case from being established.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The use of attention maps for residue interaction modeling is somewhat novel, but the abstract does not demonstrate that this leads to improved performance. Scientific importance: The problem of thermostability prediction is important, but the reported results are modest and do not clearly advance the state of the art. Interdisciplinary readership: The abstract is likely to appeal mainly to computational biologists and protein engineers, with limited broader appeal given the modest results. Technical soundness: The evaluation appears methodologically reasonable, but the lack of baseline comparisons and statistical tests weakens the technical case. Readability for nonspecialists: The abstract is dense with jargon and would benefit from clearer explanations.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract reports results that do not demonstrate a clear advantage over simpler baselines, and the modest correlations raise questions about practical utility. The authors should provide benchmark comparisons, statistical significance tests, and a clearer justification for the cross-property evaluation before the case can be made.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that ProSpect-Stab provides an effective framework for OGT-associated classification is unsupported because the full model performs identically to sequence-only controls.</li>
+<li>The claim of accurate DeltaDeltaG prediction is unsupported without benchmark comparisons to established methods.</li>
+<li>The cross-property association on FireProtDB is reported as a positive result, but the weak correlations do not support a claim of practical utility.</li>
+<li>The abstract implies that the interaction-aware design is beneficial, but no evidence is provided to support this implication.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

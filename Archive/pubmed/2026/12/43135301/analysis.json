@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43135301",
+  "title": "StructGRPO: Structure-Feedback Reinforcement Learning for Fixed-Backbone Protein Sequence Design.",
+  "authors": "Li, Yuxi; Dong, Benzhi; Wang, Xiduo; Xu, Dali",
+  "journal": "Computational and structural biotechnology journal",
+  "published_date": "2026-12-04",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 9,
+  "one_liner_zh": "该文提出StructGRPO，利用结构预测反馈的强化学习框架进行固定骨架蛋白质序列设计，直接优化生成序列与目标骨架的结构自洽性，属于蛋白质结构计算与AI方法的核心创新工作。",
+  "abstract": "Fixed-backbone protein sequence design aims to generate amino acid sequences that can fold into a target conformation, a key task in protein engineering, functional protein design, and drug development. Existing deep learning methods largely rely on natural-sequence supervision and optimize sequence recovery or conditional likelihood, which do not directly ensure structural self-consistency. Because one backbone may correspond to multiple foldable sequences, these objectives can be misaligned with the actual design goal. We propose StructGRPO, a reinforcement learning framework driven by structure-prediction feedback for fixed-backbone protein sequence design. An attention-enhanced hypergraph neural network models backbone geometry through spatial neighborhoods and contact relationships, capturing local structural constraints and long-range interactions. A ProteinMPNN-style policy network generates candidate sequences for refolding with ESMFold. Rewards based on target-structure similarity, spatial deviation, structural confidence, and hydrophobic-core plausibility guide policy fine-tuning through a task-adapted objective inspired by group relative policy optimization. This closed loop integrates sequence generation, structure prediction, and reward optimization, directly optimizing the predicted structural self-consistency of generated sequences with the target backbone. Computational experiments on the CATH 4.2 dataset show that StructGRPO achieves good predicted structural self-consistency while maintaining high candidate-sequence diversity. For proteins with 150 to 300 residues, StructGRPO achieved a self-consistency TM-score of 0.863, a self-consistency root-mean-square deviation of 1.364 A, and a sequence diversity of 0.443. Ablation studies support the contributions of supervised pretraining, structure-feedback reinforcement learning, and multihead attention. Overall, StructGRPO balances sequence recovery, predicted structural self-consistency, and candidate diversity, offering a new closed-loop strategy for fixed-backbone protein sequence design.",
+  "abstract_zh": "固定骨架蛋白质序列设计旨在生成能够折叠成目标构象的氨基酸序列，这是蛋白质工程、功能蛋白设计和药物开发中的关键任务。现有深度学习方法主要依赖天然序列监督，并优化序列恢复率或条件似然，但这些目标并不直接确保结构自洽性。由于一个骨架可能对应多个可折叠序列，这些目标可能与实际设计目标不一致。我们提出StructGRPO，一种由结构预测反馈驱动的强化学习框架，用于固定骨架蛋白质序列设计。一个注意力增强的超图神经网络通过空间邻域和接触关系建模骨架几何，捕捉局部结构约束和长程相互作用。一个ProteinMPMP风格的策略网络生成候选序列，并使用ESMFold进行重折叠。基于目标结构相似性、空间偏差、结构置信度和疏水核心合理性的奖励，通过受组相对策略优化启发的任务适应目标指导策略微调。这一闭环集成了序列生成、结构预测和奖励优化，直接优化生成序列与目标骨架的预测结构自洽性。在CATH 4.2数据集上的计算实验表明，StructGRPO在保持高候选序列多样性的同时，实现了良好的预测结构自洽性。对于150至300个残基的蛋白质，StructGRPO实现了0.863的自洽性TM-score、1.364 Å的自洽性均方根偏差和0.443的序列多样性。消融研究支持了监督预训练、结构反馈强化学习和多头注意力的贡献。总体而言，StructGRPO平衡了序列恢复率、预测结构自洽性和候选多样性，为固定骨架蛋白质序列设计提供了一种新的闭环策略。",
+  "has_fulltext": true,
+  "fulltext_source": "pmc",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43135301/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43135301/",
+  "paper_page_path": "papers/pubmed/43135301/index.html"
+}

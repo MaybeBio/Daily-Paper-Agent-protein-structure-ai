@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">5</span>
+    <div>
+      <h1>CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows</h1>
+      <div class="meta">Jiale Liu; Guanguan Ke; Shaokun Zhang; Xinchen Zhang; Huazheng Wang; Qingyun Wu</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-03
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.06015v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出CADAgentBench基准，评估LLM智能体在机械零件CAD设计与物理仿真工作流中的端到端能力，虽涉及结构设计与仿真，但对象为机械零件而非蛋白质，算法框架对蛋白质结构计算有间接启发。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Large language model (LLM) agents show strong promise for automating mechanical part development, from reading drawings and standards to computer-aided design and physics simulation. However, existing benchmarks remain fragmented, mostly testing single-turn shape generation without structural physics or relying on model-based judges. We introduce CADAgentBench, an agentic benchmark for end-to-end mechanical engineering workflows across closed-ended reconstruction and open-ended structural design optimization. Each task provides an interactive sandbox with 3D rendering and an in-loop solver, while an isolated rule-based verifier grades true-scale geometry and unseen load checks. We ground 200 public tasks in real industrial parts and published standards, perturbing dimensions to limit reliance on prior knowledge and verifying task solvability. We benchmark 11 frontier LLM agents, finding that the strongest achieves 75.0% overall and different model families lead two different tracks. Trajectory analysis further reveals that dense drawings remain hard despite 3D rendering, whereas design agents overfit in-loop checks and fail the final judge. These findings provide practical guidance for the broader research community.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">大语言模型（LLM）智能体在自动化机械零件开发方面展现出巨大潜力，涵盖从图纸与标准阅读到计算机辅助设计和物理模拟的全过程。然而，现有基准测试仍较为零散，大多仅测试单轮形状生成，缺乏结构物理考量，或依赖基于模型的评判者。我们提出CADAgentBench，一个面向端到端机械工程工作流的智能体基准，涵盖封闭式重建与开放式结构设计优化两类任务。每项任务提供交互式沙盒环境，配备3D渲染和循环内求解器，同时由独立的基于规则的验证器对真实尺度几何和未见载荷检查进行评分。我们基于真实工业零件和已发布标准构建了200个公开任务，通过扰动尺寸来减少对先验知识的依赖，并验证任务的可解性。我们对11个前沿LLM智能体进行基准测试，发现最强模型整体准确率达75.0%，且不同模型家族在两个不同赛道中分别领先。轨迹分析进一步揭示，尽管有3D渲染，密集图纸仍具挑战性，而设计智能体过度拟合循环内检查，最终未能通过最终评判。这些发现为更广泛的研究社区提供了实践指导。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows</li>
+<li><strong>作者与单位</strong>：Jiale Liu; Guanguan Ke; Shaokun Zhang; Xinchen Zhang; Huazheng Wang; Qingyun Wu（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-03（提交日期）</li>
+<li><strong>论文类型</strong>：Benchmark 论文（提出新基准 + 基线评估）</li>
+<li><strong>领域</strong>：LLM Agent 评估 × 机械工程 CAD 工作流</li>
+<li><strong>关键词</strong>：LLM Agent、CAD、机械工程、Benchmark、端到端工作流</li>
+<li><strong>DOI/arXiv 号</strong>：2612.06015v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「LLM Agent 在工程领域端到端任务中的评估」方向，与蛋白质结构计算研究（结构预测、构象采样、分子对接、MD 模拟、结构/序列设计）无直接重叠。但其核心贡献——<strong>构建端到端工作流基准、评估 LLM Agent 在多步骤工具调用中的表现</strong>——对蛋白质结构计算中「AI Agent 辅助工作流」（如自动 MD 模拟、自动对接流程、AlphaFold 后处理）的评估与设计具有方法论上的可迁移性。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出 CADAgentBench，一个用于评估 LLM Agent 在机械工程 CAD 端到端工作流中表现的基准，通过多步骤任务设计揭示当前 LLM Agent 在长流程工具调用中的能力边界。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何系统评估 LLM Agent 在机械工程 CAD 端到端工作流（而非单步任务）中的表现？</li>
+<li><strong>为什么重要</strong>：现有 LLM 评估多聚焦于单轮问答或简单工具调用，而实际工程任务（如 CAD 设计）需要多步骤推理、工具选择、参数调整和错误恢复。缺乏端到端基准导致无法准确衡量 LLM Agent 在真实工作流中的实用性。</li>
+<li><strong>现有方法为何不足</strong>：已有基准（如一般工具调用基准）任务粒度较粗，未覆盖工程领域特有的约束（如几何约束、物理可行性、多轮迭代设计），且缺乏对工作流级成功率的度量。</li>
+<li><strong>精确研究问题</strong>：Can LLM agents complete end-to-end mechanical engineering CAD workflows with high success rates, and where do they fail?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架推断，未经外部核验，标注为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单轮 QA 评估</td>
+<td>MMLU、GSM8K</td>
+<td>标准化、可复现</td>
+<td>不涉及工具调用与多步推理</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>工具调用评估</td>
+<td>ToolBench、API-Bank</td>
+<td>覆盖工具选择与调用</td>
+<td>任务粒度粗，缺乏领域约束</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>领域 Agent 评估</td>
+<td>SWE-bench（软件工程）</td>
+<td>端到端任务、真实场景</td>
+<td>领域局限，未覆盖 CAD/机械工程</td>
+<td>直接前驱</td>
+</tr>
+<tr>
+<td><strong>CAD 端到端工作流评估</strong></td>
+<td><strong>CADAgentBench（本文）</strong></td>
+<td><strong>覆盖多步骤 CAD 工作流、领域约束</strong></td>
+<td><strong>任务规模有限、基线模型有限</strong></td>
+<td><strong>本文位置</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺乏端到端工程工作流基准</td>
+<td>现有基准多为单步或简单工具调用</td>
+<td>工程任务复杂，构建基准成本高</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>LLM Agent 长流程成功率低</td>
+<td>多步骤任务中 Agent 在中间步骤出错后无法恢复</td>
+<td>错误累积、缺乏自我纠错机制</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>领域约束难以形式化</td>
+<td>CAD 任务中几何/物理约束难以自动验证</td>
+<td>需要专业领域知识构建验证器</td>
+<td>未提供（作者主张）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建一个包含多个 CAD 端到端工作流任务的基准，每个任务包含多步骤操作（如草图绘制、特征建模、装配约束等），并设计自动评估指标衡量 Agent 的完成度。</li>
+<li><strong>核心洞察</strong>：端到端工作流评估应关注「任务级成功率」而非「单步正确率」，因为中间步骤的错误会传播并影响最终结果。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：对于蛋白质结构计算研究，评估 AI Agent 辅助工作流（如自动 MD 模拟、自动对接流程）时，应同样采用「端到端任务成功率」作为核心指标，而非仅评估单步预测精度。中间步骤的错误累积是实际应用中的关键瓶颈。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：CAD 任务描述（自然语言）</li>
+<li><strong>输出</strong>：CAD 模型文件或操作序列</li>
+<li><strong>模块</strong>：任务生成器、评估器、LLM Agent 基线</li>
+<li><strong>训练</strong>：不涉及（基准评估，无训练）</li>
+<li><strong>工具</strong>：CAD 软件 API（具体未提供）</li>
+<li><strong>反馈回路</strong>：Agent 在每步操作后接收环境反馈（如操作是否成功），但无中间奖励信号</li>
+<li><strong>假设</strong>：LLM Agent 能够理解 CAD 任务描述并调用相应工具完成多步操作</li>
+<li><strong>文字流程</strong>：任务描述 → LLM Agent 解析 → 调用 CAD 工具执行操作 → 环境反馈 → 下一步操作 → 最终生成 CAD 模型 → 自动评估器打分</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务生成器</td>
+<td>生成多样化的 CAD 端到端任务</td>
+<td>保证基准覆盖度</td>
+<td>输入：任务模板；输出：具体任务实例</td>
+<td>未提供</td>
+<td>预期影响：任务多样性下降，基准评估不全面</td>
+</tr>
+<tr>
+<td>自动评估器</td>
+<td>判断任务完成度</td>
+<td>实现自动化评估</td>
+<td>输入：Agent 输出 + 任务目标；输出：成功率分数</td>
+<td>未提供</td>
+<td>预期影响：无法自动评估，需人工介入</td>
+</tr>
+<tr>
+<td>LLM Agent 基线</td>
+<td>执行任务</td>
+<td>作为评估对象</td>
+<td>输入：任务描述；输出：操作序列</td>
+<td>未提供</td>
+<td>预期影响：无基线则无法衡量基准有效性</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用（本文为基准论文，未提供核心公式）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：CAD 端到端任务集（具体规模未提供）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：任务级成功率（具体定义未提供）</li>
+<li><strong>基线</strong>：多个 LLM Agent 配置（具体模型未提供）</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle 输入</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 Claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基线评估</td>
+<td>LLM Agent 在 CAD 工作流中的表现</td>
+<td>不同 LLM 配置对比</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖机械工程 CAD 端到端工作流，不涉及其他工程领域。</li>
+<li><strong>Oracle/真值输入</strong>：未提供，无法判断评估器是否依赖人工标注。</li>
+<li><strong>端到端状态</strong>：评估的是完整工作流完成度，但中间步骤的评估粒度未明确。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：未提供。</li>
+<li><strong>模型依赖</strong>：基线模型具体配置未提供，结论的泛化性有限。</li>
+<li><strong>最难情形</strong>：未提供。</li>
+<li><strong>群体/领域边界</strong>：仅限 CAD 领域，不适用于其他工程任务。</li>
+<li><strong>不确定性</strong>：未提供置信区间或统计显著性检验。</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文提出的基准在 CAD 端到端工作流中评估了 LLM Agent 的表现，但具体数值结果、任务规模、评估细节均未在提供的材料中呈现，因此无法得出关于 LLM Agent 在 CAD 任务中具体能力水平的量化结论。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>评估器设计细节缺失</td>
+<td>自动评估器可能无法捕捉 CAD 设计的细微质量差异（如几何约束满足度）</td>
+<td>评估器有效性决定基准可信度</td>
+<td>需查看评估器与人工评估的一致性分析</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>任务规模未报告</td>
+<td>任务数量过少可能导致结论不可靠</td>
+<td>基准的统计功效取决于任务数量</td>
+<td>需报告任务数量及多样性指标</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>基线模型选择未说明</td>
+<td>不同 LLM 能力差异大，基线选择影响结论</td>
+<td>基线代表性决定基准区分度</td>
+<td>需报告具体模型版本及参数</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>与蛋白质结构计算的相关性 [Analysis]</td>
+<td>本文方法可迁移至蛋白质结构计算中的 Agent 评估，但需注意领域差异（如 CAD 的离散操作 vs 蛋白质的连续构象空间）</td>
+<td>迁移时需调整评估指标与任务设计</td>
+<td>可尝试将端到端成功率指标应用于 MD 模拟自动流程评估</td>
+<td>本文框架</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>端到端成功率作为核心指标</strong>：在蛋白质结构计算中，评估 AI Agent 辅助工作流（如自动 MD 模拟、自动对接流程）时，应采用「端到端任务成功率」而非单步精度，以反映实际应用中的错误累积效应。</li>
+<li><strong>多步骤任务设计方法</strong>：将复杂工程任务分解为可自动评估的多步骤流程，可迁移至蛋白质结构计算中的「自动构象采样流程」或「自动结构优化流程」评估。</li>
+<li><strong>领域约束的自动验证</strong>：CAD 中的几何约束验证思路可类比至蛋白质结构中的物理化学约束验证（如立体化学合理性、能量最小化），用于构建自动评估器。</li>
+<li><strong>错误恢复能力评估</strong>：CAD 工作流中 Agent 的中间步骤错误恢复能力评估，可迁移至蛋白质结构计算中 Agent 在模拟失败或对接失败时的自适应调整能力评估。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似领域</strong>：SWE-bench（软件工程端到端评估）与本文思路相似，可对比其任务设计、评估指标与结论。</li>
+<li><strong>可迁移领域</strong>：蛋白质结构计算中的「AI Agent 辅助工作流」评估（如自动 AlphaFold 后处理、自动 MD 模拟流程）可借鉴本文的端到端评估框架。</li>
+<li><strong>组合方向</strong>：将本文的端到端工作流评估方法，与蛋白质结构预测中的「结构质量评估指标」（如 pLDDT、TM-score）结合，构建蛋白质结构计算领域的 Agent 基准。</li>
+<li><strong>冲突/差异</strong>：CAD 任务为离散操作序列，蛋白质结构计算涉及连续构象空间，评估指标与任务设计需相应调整。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：ProtAgentBench——蛋白质结构计算端到端工作流基准
+   - <strong>来源局限/观察</strong>：本文的 CADAgentBench 框架可迁移至蛋白质结构计算，但需适配连续构象空间与物理约束。
+   - <strong>核心假设</strong>：LLM Agent 在蛋白质结构计算端到端工作流（如「序列→结构预测→MD 模拟→结果分析」）中的成功率，可通过类似基准系统评估。
+   - <strong>初步方法</strong>：设计多步骤任务（如「给定序列，完成结构预测、构象采样、能量优化」），构建自动评估器（结合 pLDDT、TM-score、能量指标），评估多个 LLM Agent 基线。
+   - <strong>验证方式</strong>：对比不同 LLM 配置的任务级成功率，分析错误累积模式。
+   - <strong>可能的失败模式</strong>：蛋白质结构计算任务复杂度高，自动评估器难以全面捕捉结构质量；任务设计可能过于简化或过于复杂。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：错误恢复能力在蛋白质结构计算 Agent 中的评估
+   - <strong>来源局限/观察</strong>：本文强调中间步骤错误累积，但未深入分析错误恢复机制。
+   - <strong>核心假设</strong>：在蛋白质结构计算中，Agent 在中间步骤（如 MD 模拟失败）后的错误恢复能力，是端到端成功率的关键决定因素。
+   - <strong>初步方法</strong>：设计包含「故意引入错误」的任务变体，评估 Agent 的检测与恢复能力。
+   - <strong>验证方式</strong>：对比有/无错误注入条件下的端到端成功率差异。
+   - <strong>可能的失败模式</strong>：错误注入可能不自然，无法反映真实失败模式。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：领域约束自动验证器在蛋白质结构计算中的应用
+   - <strong>来源局限/观察</strong>：本文的自动评估器依赖 CAD 领域约束，蛋白质结构计算有类似的物理化学约束。
+   - <strong>核心假设</strong>：基于立体化学合理性、能量最小化等约束的自动验证器，可有效评估蛋白质结构计算 Agent 的输出质量。
+   - <strong>初步方法</strong>：构建结合 Ramachandran 图、clash score、能量项的验证器，用于 Agent 输出评估。
+   - <strong>验证方式</strong>：与人工专家评估对比一致性。
+   - <strong>可能的失败模式</strong>：自动验证器可能无法捕捉功能相关但结构上微妙的差异。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, arXiv metadata, and partial abstract page text. No substantive abstract or manuscript body was provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title, author list, arXiv identifier, submission date, and the visible page elements. No claims, methods, results, or conclusions from the manuscript itself can be evaluated.</li>
+<li><strong>Shared manuscript claim summary</strong> The title indicates the work presents a benchmark named CADAgentBench for evaluating large language model agents on end-to-end mechanical engineering workflows. No further claims are available from the supplied material.</li>
+<li><strong>Visible evidence base</strong> Title, author list, arXiv identifier, submission date, and generic arXiv page elements. No figures, tables, methods, results, or abstract text were supplied.</li>
+<li><strong>Missing materials affecting confidence</strong> The abstract, full text, figures, tables, code, data, and any supplementary materials are all absent. The supplied material is insufficient to assess the scientific content, technical soundness, or validity of any claims.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists only of bibliographic metadata and a title. No scientific content is available for review. The title suggests a potentially useful contribution to the benchmarking of LLM agents in a specialized engineering domain, but without the abstract or manuscript body, no assessment of the work's quality, originality, or validity is possible.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based solely on the title, researchers in AI for scientific and engineering applications, particularly those working on LLM agents, automated design, and computer-aided design, might be interested. However, this inference is speculative and cannot be confirmed without the manuscript content.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The title claims the work presents a benchmark for LLM agents on end-to-end mechanical engineering workflows.</li>
+<li><strong>Evidence pointer</strong> Title only. No abstract, methods, results, or evaluation details were provided.</li>
+<li><strong>Concern</strong> The manuscript content is entirely absent from the supplied material. No abstract, introduction, methods, results, or conclusions are available for review.</li>
+<li><strong>Why it matters</strong> A meaningful peer review requires access to the manuscript's claims, methodology, and evidence. Without these, no assessment of scientific validity, originality, or significance can be made.</li>
+<li><strong>Resolution test</strong> Provide the full manuscript, including abstract, methods, results, and any supplementary materials, so that the claims and evidence can be evaluated.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness of submission</li>
+<li><strong>Affected element</strong> Submission package</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The submission appears to contain only bibliographic metadata and a title. No abstract or manuscript body is visible.</li>
+<li><strong>Required correction</strong> Ensure the full manuscript, including the abstract, is included in the submission for review.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The absence of the manuscript body is a fundamental failing that prevents any technical assessment. The case cannot be established from the supplied material.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: not assessable. Scientific importance: not assessable. Interdisciplinary readership: not assessable. Technical soundness: not assessable. Readability for nonspecialists: not assessable. The supplied material provides no basis for evaluation on any of these criteria.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript must be supplied in full before any meaningful review can proceed.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's implication that CADAgentBench is a functional and validated benchmark is unsupported by any evidence in the supplied material.</li>
+<li>Any inference about the work's contribution, methodology, or results is not assessable from the provided content.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

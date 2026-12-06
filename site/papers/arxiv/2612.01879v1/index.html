@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control Trajectory Learning for World Action Models via Hierarchical Action-Structured Predictive Alignment · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-low">2</span>
+    <div>
+      <h1>Control Trajectory Learning for World Action Models via Hierarchical Action-Structured Predictive Alignment</h1>
+      <div class="meta">Yuxuan Yan; Na Lu; Zexing Wu; Zhuohao Li; Ruofan Yan; Zhilin Zhao</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-01
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.01879v1">原文</a>
+      </div>
+      <p class="one-liner">该文研究机器人世界动作模型中的控制轨迹学习，核心对象为机器人控制与视频生成，不涉及蛋白质结构计算，与课题无关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">A common design in world action models feeds action chunks into a video generation model for joint denoising, with each action token encoding all control channels at a single timestep. However, this layout mixes control channels within token vectors and spreads their waveforms across the time sequence, leaving channel-specific motion patterns and cross-channel dependencies implicit in mixed timestep representations. We introduce AsPa, a world action model that learns a trajectory-level policy through hierarchical Action-structured Predictive alignment. AsPa structures the action chunk by control channel, encoding each channel&#39;s waveform over the full prediction horizon as a single action token. We extend this trajectory structure across multiple levels of temporal detail and use auxiliary inverse dynamics models to provide hierarchical supervision for visual learning. The auxiliary networks predict discrete cosine transform coefficients of structured action trajectories from intermediate video features at multiple layers. Increasing the coefficient budget with network depth provides nested supervision targets, from broad motion trends to finer temporal variations. By combining trajectory-level context within action tokens with coarse-to-fine supervision, AsPa introduces an inductive bias for learning coordinated motion across channels and capturing control-relevant visual dynamics. Experiments show that AsPa achieves an average success rate of 94.17% on RoboTwin and improves manipulation performance on real-world tasks.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">世界动作模型中的一种常见设计是将动作块输入视频生成模型进行联合去噪，每个动作令牌在单个时间步编码所有控制通道。然而，这种布局在令牌向量内混合了控制通道，并将其波形分布在时间序列上，使得通道特定的运动模式和跨通道依赖在混合时间步表示中隐含不清。我们引入AsPa，一种世界动作模型，通过层次化动作结构预测对齐学习轨迹级策略。AsPa按控制通道结构化动作块，将每个通道在完整预测范围内的波形编码为单个动作令牌。我们将这种轨迹结构扩展到多个时间细节层次，并使用辅助逆动力学模型为视觉学习提供层次化监督。辅助网络从多层中间视频特征预测结构化动作轨迹的离散余弦变换系数。随着网络深度增加系数预算，提供从广泛运动趋势到更精细时间变化的嵌套监督目标。通过将动作令牌内的轨迹级上下文与从粗到细的监督相结合，AsPa引入了学习跨通道协调运动和捕捉控制相关视觉动态的归纳偏置。实验表明，AsPa在RoboTwin上实现了94.17%的平均成功率，并在真实世界任务中提升了操作性能。</div>
+  </section>
+  
+  
+  
+</article>
+</main>
+</body>
+</html>

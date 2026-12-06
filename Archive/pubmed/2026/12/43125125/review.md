@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors propose EnsemblePAE, a structure-based coarse-grained model that uses AlphaFold predicted aligned error (PAE) to define heterogeneous native interactions. They claim that an optimal PAE rescaling scheme balances stability and flexibility, that the model improves prediction of alternative conformations over conventional structure-based models on allosteric proteins and 106 DynDom proteins, that it achieves performance comparable to BioEmu with only minutes of simulation on a single GPU, and that it captures folding dynamics and metastable intermediates absent in conventional models.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or numerical results were provided
+- **Missing materials affecting confidence** Full manuscript, methods description, benchmark details, comparison protocols, simulation parameters, PAE rescaling formulations, and all quantitative results
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting idea, namely using AlphaFold PAE to parameterize coarse-grained structure-based models for conformational sampling. The concept is timely and the claimed computational efficiency is attractive. However, the abstract alone provides insufficient detail to evaluate the technical soundness of the approach, the validity of the benchmarking, or the strength of the claims. Several claims, particularly those regarding performance comparable to BioEmu and the capture of folding intermediates, require substantial evidence that is not visible here. The work may be of interest to the computational biophysics and protein modeling community, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational biophysicists and structural biologists interested in conformational ensembles, allostery, and protein dynamics would be the primary audience. Researchers developing or using coarse-grained models, as well as those applying AlphaFold-derived information beyond static structure prediction, would find the approach relevant. The claimed efficiency on a single GPU may also appeal to practitioners who need rapid conformational sampling without specialized hardware.
+- **Major strengths** The idea of repurposing PAE, which is typically used only as a confidence metric, into a physically meaningful interaction parameter is conceptually appealing and potentially novel. The abstract claims a systematic evaluation of rescaling schemes, which suggests methodological care. The reported efficiency, minutes of simulation on a single GPU, is practically attractive. The extension beyond conformational transitions to folding dynamics broadens the potential impact.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that "an optimal formulation" of PAE rescaling balances structural stability and conformational flexibility.
+  - **Evidence pointer** Location not provided
+  - **Concern** The abstract states that different PAE rescaling schemes were systematically evaluated and an optimal one identified, but provides no information on what schemes were tested, what metric defined "optimal," or how stability and flexibility were quantified. Without this information, the optimality claim is not assessable.
+  - **Why it matters** The rescaling scheme is the core methodological contribution. If the optimality criterion is circular or dataset-specific, the generalizability of the approach is questionable. The reader cannot judge whether the chosen formulation is principled or merely the best among a limited set of ad hoc options.
+  - **Resolution test** Provide a description of the rescaling schemes tested, the objective function used for optimization, and a sensitivity analysis showing that the chosen scheme is robust across different protein families and not overfit to the benchmark set.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that EnsemblePAE "achieves performance comparable to BioEmu" on conformational sampling benchmarks.
+  - **Evidence pointer** Location not provided
+  - **Concern** No quantitative comparison metrics are reported. It is unclear what "comparable" means in this context, whether the comparison used identical benchmark sets, what metrics were used (e.g., RMSD coverage, ensemble overlap, transition path sampling), and whether statistical significance was assessed. BioEmu is a deep generative model with a fundamentally different architecture, so a direct comparison requires careful protocol matching.
+  - **Why it matters** This is a strong comparative claim that positions EnsemblePAE against a state-of-the-art deep learning method. If the comparison is not rigorous, the claim could mislead readers about the relative merits of the two approaches. The computational efficiency claim is only meaningful if the accuracy comparison is fair.
+  - **Resolution test** Report the exact benchmark protocols, metrics, and numerical values for both methods, including error bars or confidence intervals. Specify whether the same proteins, the same reference ensembles, and the same evaluation criteria were used. Provide a statistical test for equivalence or non-inferiority.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** The authors claim that EnsemblePAE "captures complex protein folding dynamics and reveals metastable folding intermediates absent in conventional structure-based models."
+  - **Evidence pointer** Location not provided
+  - **Concern** This is a strong mechanistic claim. The abstract provides no details on which proteins were studied, how folding was simulated, what order parameter was used to identify intermediates, or how metastability was defined. The claim that intermediates are "absent" in conventional models requires a direct comparison under identical simulation conditions.
+  - **Why it matters** Folding intermediates are notoriously difficult to characterize experimentally and computationally. If the claim is based on a small number of examples or on subjective identification of intermediates, it may not be generalizable. This claim substantially extends the scope of the work beyond conformational transitions and needs robust evidence.
+  - **Resolution test** Provide a detailed description of the folding simulations, the criteria for identifying metastable intermediates, and a direct comparison with conventional structure-based models under identical conditions. Show that the intermediates are reproducible across multiple trajectories and that their populations are statistically significant.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Benchmark description
+  - **Evidence pointer** Location not provided
+  - **Issue** The abstract mentions "a diverse set of allosteric proteins and 106 proteins from the DynDom database" but does not specify how the allosteric set was chosen or whether the DynDom set overlaps with the allosteric set.
+  - **Required correction** Clarify the composition of the benchmark sets, including the number of allosteric proteins, the selection criteria, and whether the DynDom set was used exclusively for conformational transition benchmarks or also for folding simulations.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "PAE-guided structure-based model"
+  - **Evidence pointer** Location not provided
+  - **Issue** The term "structure-based model" is standard in the coarse-grained simulation community, but the abstract does not clarify whether the model retains the native topology as the primary energy determinant or whether PAE-derived interactions can override native contacts.
+  - **Required correction** Define the functional form of the model, specifically how PAE-derived interactions are combined with or replace the standard native contact potential.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Computational cost claim
+  - **Evidence pointer** Location not provided
+  - **Issue** The claim of "minutes of simulation on a single GPU" is vague. It is unclear whether this refers to wall-clock time for a single trajectory, for the entire benchmark, or for a specific protein size.
+  - **Required correction** Specify the system size, simulation length, number of trajectories, and hardware details for the timing claim.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, and R1-M3 are all blocking. The core methodological detail (rescaling scheme), the key comparative claim (versus BioEmu), and the extended scope claim (folding intermediates) are all unsupported by the abstract alone. Without these, the central thesis that PAE encodes physically meaningful information about energy landscapes is not established.
+- **Assessment against Nature-style criteria** Originality: The concept of using PAE as a source of heterogeneous interaction strengths in coarse-grained models appears novel and potentially creative. Scientific importance: If validated, the approach could provide a lightweight alternative to deep learning-based ensemble prediction, which would be practically useful. Interdisciplinary readership: The work sits at the interface of structural biology, computational chemistry, and machine learning, and could appeal to a broad audience if the claims are substantiated. Technical soundness: Not assessable from the abstract; the lack of methodological detail and quantitative results prevents evaluation. Readability for nonspecialists: The abstract is reasonably clear for a technical audience, but terms such as "PAE," "structure-based model," and "coarse-grained simulations" assume domain familiarity.
+- **Recommendation posture** Currently not established from the provided evidence. The idea is promising and the direction is worth pursuing, but the abstract alone does not provide sufficient methodological detail or quantitative support for the major claims. A full manuscript with detailed methods, benchmark protocols, and numerical results would be required to assess whether the case can be made.
+
+## Risk / unsupported claims
+- The claim that an "optimal" PAE rescaling scheme exists is unsupported without a description of the search space and objective function.
+- The claim of performance "comparable to BioEmu" is unsupported without quantitative metrics and protocol details.
+- The claim that EnsemblePAE captures folding intermediates "absent" in conventional models is unsupported without direct comparative simulations and defined intermediate criteria.
+- The claim that PAE "encodes physically meaningful information about protein energy landscapes" is an interpretation that extends beyond the presented evidence.
+- The computational efficiency claim ("minutes on a single GPU") is not quantitatively defined and is therefore not assessable.

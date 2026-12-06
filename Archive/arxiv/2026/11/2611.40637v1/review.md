@@ -1,0 +1,88 @@
+## Review setup
+- **Input scope** Full manuscript text (preprint, arXiv:2611.40637v1)
+- **Assessment boundary** Scientific and technical soundness of the proposed method, experimental design, and claims as presented in the provided text. No external code, data, or supplementary materials were assessed.
+- **Shared manuscript claim summary** The authors propose an adaptive layered CVaR-VQE framework for RNA secondary structure prediction, benchmark seven classical optimization algorithms against three baselines, and report that population-based methods (GA, PSO, PS) outperform gradient-based ones, with intermediate circuit depths yielding the best accuracy.
+- **Visible evidence base** Text of Sections 1–4, including descriptions of Figures 1–14 and Tables 1–3. No actual figures, tables, or numerical data were provided in the submitted material.
+- **Missing materials affecting confidence** All figures, tables, numerical results, statistical test outputs, and the full Hamiltonian formulation are absent. The manuscript text references these items but their content cannot be verified. This substantially limits the ability to assess the validity of the reported results.
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a timely and relevant problem, namely the application of variational quantum algorithms to RNA secondary structure prediction, and the idea of combining an adaptive layered ansatz with CVaR optimization is reasonable. However, the current submission is a description of a framework and its claimed results without the actual data, figures, or derivations needed to evaluate the work. The central claims, including the superiority of GA/PSO/PS and the benefit of intermediate circuit depths, rest entirely on results that are not visible in the provided material. The manuscript also contains inconsistencies in the reported numbers and lacks a rigorous comparison with classical state-of-the-art methods beyond the chosen baselines. As presented, the case is not established.
+- **Who would be interested in the results, and why** Researchers in quantum computing for bioinformatics, particularly those working on variational quantum eigensolvers, QUBO formulations of biological problems, and hybrid quantum-classical optimization. The comparative benchmarking of optimizers may also interest practitioners in quantum optimization more broadly, as the findings on optimizer suitability for noisy, discrete landscapes could generalize beyond RNA folding.
+- **Major strengths** The problem is well-motivated and the choice of a layered, adaptive ansatz is a sensible response to the fixed-depth limitations of prior work. The benchmarking of seven optimizers is a useful contribution in principle, as optimizer selection is often under-examined in VQE studies. The authors also correctly identify the importance of amplitude concentration and the risk of trivial solutions such as the all-zero bitstring.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality
+  - **Claim pointer** The manuscript claims that GA, PSO, and PS achieve the highest mean sensitivity (70%, 70%, 67%) and specificity (66%, 70%, 61%) against ViennaRNA, and that intermediate circuit depths (Layer 2 or 3) consistently outperform Layer 1.
+  - **Evidence pointer** Figures 6–14, Tables 2–3; location not provided in the submitted text
+  - **Concern** All quantitative results, including the mean sensitivity and specificity values, the layer-wise comparisons, the statistical test outputs, and the probability distributions, are presented only as references to figures and tables that were not included in the submitted material. The reader cannot verify any of the reported numbers or the statistical significance claims.
+  - **Why it matters** The central conclusions of the paper, namely the superiority of certain optimizers and the benefit of adaptive layering, are entirely dependent on these missing results. Without the actual data, the claims are unverifiable and the scientific case is not established.
+  - **Resolution test** Provide all figures and tables with full numerical data, including per-sequence results, distributions, and the exact p-values from the Wilcoxon tests. The claims should be reproducible from the presented data.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The Hamiltonian in Section 2.1 is described as rewarding valid base pairs and penalizing unphysical conformations, with terms for base pair stability, stacking, reuse, and crossing.
+  - **Evidence pointer** Section 2.1, Equation (2); location not provided
+  - **Concern** The full Hamiltonian is not written out. The text describes four terms but the actual mathematical expression is missing. It is therefore impossible to assess whether the QUBO mapping is correct, whether the penalty coefficients are appropriately scaled, or whether the formulation is equivalent to the classical minimum free energy problem.
+  - **Why it matters** The Hamiltonian is the core of the quantum formulation. If the mapping is flawed, the entire optimization is solving the wrong problem. The reader cannot evaluate the correctness of the approach without the explicit Hamiltonian.
+  - **Resolution test** Provide the complete Hamiltonian with all terms and coefficients, and demonstrate that its ground state corresponds to the correct minimum free energy structure on small test cases where the classical answer is known.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Comparison with baselines
+  - **Claim pointer** The manuscript claims the proposed framework is competitive with classical baselines ViennaRNA, MATLAB MFE, and ProbKnot.
+  - **Evidence pointer** Section 3.4, Figures 6–8; location not provided
+  - **Concern** The comparison with baselines is described only in terms of sensitivity and specificity against the baselines themselves. It is unclear what the reference structure is for computing sensitivity and specificity. If the baselines are used as ground truth, then the comparison is circular and does not establish absolute accuracy. If a known reference structure is used, it is not stated. Moreover, the baselines are classical algorithms that run in seconds on a laptop; the quantum approach requires a simulator and the reported accuracy is at best comparable, not superior.
+  - **Why it matters** The claim of competitiveness is central to the paper's contribution. Without a clear definition of the reference standard and a discussion of computational cost, the comparison is not meaningful.
+  - **Resolution test** Clearly define the reference structure used for sensitivity and specificity. Report the computational cost of the quantum approach versus the baselines. Discuss whether the quantum method offers any advantage in accuracy or scaling over classical methods.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Reproducibility
+  - **Claim pointer** The manuscript states that the framework was implemented using the MATLAB Quantum Computing Toolbox (R2024a) with a statevector-based simulator and 1000 shots per evaluation.
+  - **Evidence pointer** Section 3.3; location not provided
+  - **Concern** The description of the experimental setup is incomplete. The benchmark dataset of 23 RNA sequences is mentioned but the sequences themselves are not listed. The hyperparameters in Table 3 are referenced but not shown. The initialization strategy for the variational parameters, the convergence criteria, and the handling of the CVaR objective are not described in sufficient detail.
+  - **Why it matters** Reproducibility is a fundamental requirement for scientific claims. Without the full experimental details, other researchers cannot replicate the results or build on the work.
+  - **Resolution test** Provide the full list of benchmark sequences, the complete hyperparameter table, the initialization and convergence criteria, and any code or pseudocode needed to reproduce the experiments.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Section 2.1, Equation (1)
+  - **Evidence pointer** Section 2.1; location not provided
+  - **Issue** The Schrödinger equation is written in a generic form without specifying the Hamiltonian or the system. This is unnecessary for the intended audience and does not add information.
+  - **Required correction** Remove or replace with a brief statement that the variational principle is used to approximate the ground state of the RNA Hamiltonian.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Consistency
+  - **Affected element** Section 3.2 versus Section 3.4
+  - **Evidence pointer** Section 3.2, Section 3.4; location not provided
+  - **Issue** The case study in Section 3.2 uses a five-layer circuit, while the benchmark results in Section 3.4 use a three-layer circuit. The relationship between these two settings is not explained. It is unclear whether the case study is meant to illustrate the adaptive selection process or to provide evidence for the choice of depth.
+  - **Required correction** Clarify the purpose of the case study and how it relates to the benchmark experiments. If the case study is illustrative, state so explicitly.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Section 3.5
+  - **Evidence pointer** Section 3.5; location not provided
+  - **Issue** The term "barren plateaus" is used to explain performance degradation at deeper circuit depths. However, the experiments were run on a noiseless statevector simulator, where barren plateaus are a property of the optimization landscape, not of noise. The explanation conflates noise-induced issues with landscape-induced ones.
+  - **Required correction** Distinguish between noise accumulation and barren plateaus. On a noiseless simulator, the degradation is due to landscape flatness, not gate errors.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Section 3.7
+  - **Evidence pointer** Section 3.7; location not provided
+  - **Issue** The observation that the surrogate optimizer converges to the all-zero bitstring is presented as a warning, but no explanation is given for why this occurs or how it could be avoided. This is an interesting failure mode that deserves discussion.
+  - **Required correction** Add a brief discussion of why the all-zero state is a local minimum and what modifications to the Hamiltonian or optimizer could mitigate this issue.
+- **Technical failings that need to be addressed before the case is established** The absence of all figures, tables, and numerical data is the primary failing. The Hamiltonian is not fully specified. The comparison with baselines lacks a clear reference standard. The experimental setup is insufficiently detailed for reproducibility.
+- **Assessment against Nature-style criteria** Originality: The combination of a layered adaptive ansatz with CVaR optimization for RNA folding is a reasonable incremental contribution, but the approach builds directly on existing work (Liu et al. Layer VQE, CVaR-VQE) and the novelty is limited to the application domain. Scientific importance: RNA secondary structure prediction is an important problem, but the reported results do not demonstrate a clear advantage over classical methods, and the quantum approach is limited to very short sequences. Interdisciplinary readership: The topic bridges quantum computing and bioinformatics, which could attract interest from both communities, but the manuscript is written in a way that assumes familiarity with both fields without providing sufficient context for either. Technical soundness: Cannot be assessed due to missing data and incomplete method description. Readability for nonspecialists: The manuscript is reasonably structured, but the missing figures and equations make it difficult to follow the technical details.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript describes a plausible framework, but the absence of all experimental data, the incomplete Hamiltonian specification, and the unclear comparison with baselines prevent any assessment of the validity of the claims. The authors should be invited to resubmit with the full data, complete method details, and a clearer definition of the evaluation protocol.
+
+## Risk / unsupported claims
+- The claim that GA, PSO, and PS achieve the highest mean sensitivity and specificity is unsupported because the underlying figures and tables were not provided.
+- The claim that intermediate circuit depths (Layer 2 and 3) consistently outperform Layer 1 is unsupported for the same reason.
+- The claim that the proposed framework is competitive with classical baselines is unsupported because the reference standard for sensitivity and specificity is not defined.
+- The claim that this is the first comprehensive comparative study of optimization algorithms for quantum RNA secondary structure prediction is plausible but cannot be verified from the provided references.
+- The claim that the adaptive layered approach is the first application to RNA secondary structure prediction is plausible but depends on the completeness of the literature review, which cannot be fully assessed.
+- The description of the Hamiltonian and its terms is incomplete, so any claim about the correctness of the QUBO mapping is unverifiable.

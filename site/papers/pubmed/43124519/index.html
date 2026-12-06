@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CROWN: Curated Repository of Well-Resolved Noncovalent Interactions. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>CROWN: Curated Repository of Well-Resolved Noncovalent Interactions.</h1>
+      <div class="meta">Poelmans, Robin; Van Eynde, Wout; Bruncsics, Bence; Bruncsics, Balint; Arany, Adam; Moreau, Yves; Voet, Arnout</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of chemical information and modeling</span>
+        · 2026-12-02
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43124519/">原文</a>
+      </div>
+      <p class="one-liner">该文构建了面向蛋白质-配体识别的机器学习数据集CROWN，通过修复优先的流程处理PDB结构并生成统一几何表示，用于打分函数、对接和配体生成等结构计算任务，与蛋白质结构计算课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The usefulness of structural data sets for machine-learning models of protein-ligand recognition depends not only on their size, but also on how structural imperfections are handled. Existing resources typically trade structural rigor for scale. Recent data sets such as SPINDR improve large-scale structural data through systematic preprocessing, but restrictive inclusion criteria still discard much of the chemical and biological complexity represented in the Protein Data Bank (PDB). Here, we present Curated Repository Of Well-resolved Noncovalent interactions (CROWN), a machine-learning-ready data set built around a repair-first curation philosophy: structural inconsistencies are corrected whenever this can be done without compromising experimental evidence at the binding interface, while filtering is reserved for cases that cannot be repaired conservatively. Starting directly from deposited PDB structures, CROWN resolves alternate conformers and connectivity errors, reconstructs complete interaction environments, repairs missing or nonstandard regions outside the binding pocket, assigns protonation states at physiological pH and applies constrained energy minimization using flat-bottomed restraints to relieve local strain while preserving experimentally supported geometry. This strategy yields 193,374 protein-ligand complexes spanning 81,606 PDB entries and 18,516 UniProt accessions, representing more than a 5-fold increase in both complex count and protein diversity relative to SPINDR while retaining a uniform structural representation. Rather than organizing the data set around sparsely available binding-affinity measurements, CROWN adopts a geometry-centric design in which the three-dimensional arrangement of atoms at the binding interface provides the primary source of information. On CASF-2016, CROWN-trained knowledge-based potentials achieved the highest scoring and ranking performance among five training resources, while matching PDBbind- and HiQBind-trained models in docking and screening and consistently outperforming SPINDR-trained counterparts. Together with multiaxis similarity annotations and a companion web interface, CROWN provides a scalable resource for scoring-function development, pose prediction, binder generation, ligand-conditioned protein design, and other structure-based machine-learning applications.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">结构数据集对蛋白质-配体识别机器学习模型的有用性不仅取决于其规模，还取决于结构缺陷的处理方式。现有资源通常以结构严谨性换取规模。近期数据集如SPINDR通过系统性预处理改进了大规模结构数据，但严格的纳入标准仍丢弃了蛋白质数据银行（PDB）中大量化学和生物学复杂性。在此，我们提出精选良好解析非共价相互作用库（CROWN），这是一个以“修复优先”策展理念构建的机器学习就绪数据集：在结合界面不损害实验证据的前提下，尽可能纠正结构不一致性，而过滤仅用于无法保守修复的情况。直接从沉积的PDB结构出发，CROWN解析交替构象和连接性错误，重建完整相互作用环境，修复结合口袋外缺失或非标准区域，在生理pH下分配质子化状态，并应用使用平底约束的受限能量最小化以缓解局部应变，同时保留实验支持的几何结构。该策略生成193,374个蛋白质-配体复合物，涵盖81,606个PDB条目和18,516个UniProt登录号，相对于SPINDR，复合物数量和蛋白质多样性均增加超过5倍，同时保持统一的结构表示。CROWN不围绕稀疏可用的结合亲和力测量组织数据集，而是采用几何中心设计，其中结合界面原子的三维排列提供主要信息来源。在CASF-2016上，CROWN训练的知识基势能在五个训练资源中实现了最高评分和排序性能，同时在对接和筛选中与PDBbind和HiQBind训练的模型相当，并持续优于SPINDR训练的对应模型。结合多轴相似性注释和配套网络界面，CROWN为评分函数开发、姿态预测、结合物生成、配体条件蛋白质设计及其他基于结构的机器学习应用提供了可扩展资源。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：CROWN: Curated Repository Of Well-resolved Noncovalent interactions</li>
+<li><strong>作者</strong>：Poelmans, Robin; Van Eynde, Wout; Bruncsics, Bence; Bruncsics, Balint; Arany, Adam; Moreau, Yves; Voet, Arnout</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测为 KU Leuven 相关机构，但原文未明确）</li>
+<li><strong>期刊/平台</strong>：Journal of Chemical Information and Modeling</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-02）</li>
+<li><strong>论文类型</strong>：数据资源/方法学论文</li>
+<li><strong>领域</strong>：结构生物信息学、蛋白质-配体识别、机器学习数据集构建</li>
+<li><strong>关键词</strong>：非共价相互作用、蛋白质-配体复合物、结构数据集、机器学习、打分函数、PDB 预处理</li>
+<li><strong>DOI/arXiv</strong>：10.1021/acs.jcim.6c03343</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：CROWN 数据集（193,374 个复合物，81,606 个 PDB 条目，18,516 个 UniProt accession），伴随多轴相似性注释与 Web 界面</li>
+<li><strong>阅读日期</strong>：2026-05-13（按当前日期推算）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的数据基础设施方向，聚焦于为蛋白质-配体识别相关的机器学习模型（打分函数、pose 预测、binder 生成、配体条件蛋白设计）提供大规模、结构严谨的训练数据。其核心贡献在于提出「repair-first」的 curation 哲学，在保留 PDB 化学与生物学复杂性的同时实现结构统一化，与 SPINDR、PDBbind、HiQBind 等现有资源形成直接对比。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>为解决现有蛋白质-配体结构数据集在规模与结构严谨性之间的权衡问题，CROWN 采用「先修复、后过滤」的 curation 策略，从 PDB 原始沉积结构出发，通过解析交替构象、修复连接性错误、重建完整相互作用环境、修复结合口袋外缺失/非标准区域、分配生理 pH 质子化状态并施加平底约束能量最小化，构建了 193,374 个结构统一且保留实验界面证据的蛋白质-配体复合物数据集，并在 CASF-2016 上训练的基于知识的势函数取得优于 SPINDR、匹配 PDBbind 与 HiQBind 的打分与排序性能。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何构建一个既具备大规模覆盖（保留 PDB 中化学与生物学多样性）又具备结构严谨性（适合机器学习直接消费）的蛋白质-配体相互作用数据集？</li>
+<li><strong>为什么重要</strong>：蛋白质-配体识别是药物发现与蛋白设计的核心环节，机器学习模型的性能高度依赖训练数据的质量与规模。现有数据集要么规模大但结构粗糙（如直接从 PDB 提取），要么结构严谨但规模受限（如 PDBbind 的精修子集），缺乏两者兼得的资源。</li>
+<li><strong>现有方法为何不足</strong>：SPINDR 通过系统预处理提升了大规模结构数据质量，但其 restrictive inclusion criteria 丢弃了大量 PDB 中存在的化学与生物学复杂性（如非常规残基、修饰、多构象等）；PDBbind 和 HiQBind 依赖稀疏的结合亲和力测量，限制了覆盖范围。</li>
+<li><strong>精确研究问题</strong>：Can a repair-first curation strategy, which corrects structural inconsistencies without compromising experimental evidence at the binding interface, produce a large-scale protein-ligand structure dataset that matches or exceeds the utility of existing resources for training structure-based machine learning models?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>标注：此脉络基于本文框架，未经外部系统核验。</em>
+| 阶段 | 代表性方法 | 优点 | 局限 | 本文位置 |
+|------|-----------|------|------|----------|
+| 早期 | PDB 原始结构直接使用 | 规模大、覆盖广 | 结构错误多、表示不统一，不适合直接训练 | 超越 |
+| 中期 | PDBbind（精修子集） | 结构质量较高、有亲和力标注 | 规模有限、依赖稀疏的亲和力数据、覆盖化学多样性不足 | 对比 |
+| 近期 | SPINDR | 大规模系统预处理、结构统一 | 过滤标准过严，丢弃大量化学/生物学复杂性 | 直接对比 |
+| 本文 | CROWN（repair-first） | 大规模 + 结构统一 + 保留实验界面证据 | 修复过程复杂、依赖自动化判断 | 本文主张的位置 |</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规模与严谨性的权衡</td>
+<td>现有数据集要么大而粗糙，要么小而精</td>
+<td>传统 curation 采用 filter-first 策略，为保质量牺牲覆盖</td>
+<td>摘要：「Existing resources typically trade structural rigor for scale」</td>
+</tr>
+<tr>
+<td>过滤导致化学多样性丢失</td>
+<td>SPINDR 等数据集丢弃大量 PDB 中的非常规化学实体</td>
+<td>restrictive inclusion criteria 无法处理非标准残基、修饰、多构象等</td>
+<td>摘要：「restrictive inclusion criteria still discard much of the chemical and biological complexity」</td>
+</tr>
+<tr>
+<td>结构不一致性阻碍 ML 训练</td>
+<td>原始 PDB 结构存在交替构象、连接性错误、缺失区域</td>
+<td>沉积结构未经统一化处理，不适合直接作为 ML 输入</td>
+<td>摘要：「structural inconsistencies are corrected」</td>
+</tr>
+<tr>
+<td>亲和力数据稀疏限制覆盖</td>
+<td>PDBbind 等以亲和力为中心的数据集覆盖有限</td>
+<td>结合亲和力测量稀疏且昂贵，无法覆盖 PDB 全谱</td>
+<td>摘要：「Rather than organizing the data set around sparsely available binding-affinity measurements」</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建一个大规模蛋白质-配体结构数据集，通过自动化 pipeline 对 PDB 原始结构进行系统修复（交替构象解析、连接性修复、环境重建、口袋外区域修复、质子化分配、约束能量最小化），最终输出结构统一的复合物集合。</li>
+<li><strong>核心洞察</strong>：结构数据集的 curation 不应以「过滤掉问题结构」为默认策略，而应优先「修复可修复的问题」。只要修复过程不损害结合界面的实验证据，就应保留该结构。这一「repair-first」哲学使得数据集能够在保持结构严谨性的同时，最大化保留 PDB 的化学与生物学多样性。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：在构建科学 ML 数据集时，「数据清洗」的目标不应是消除所有异常，而是区分「可修复的噪声」与「不可修复的错误」。前者应通过保守修复保留，后者才应过滤。这一原则可迁移到其他结构生物学数据集（如蛋白质-蛋白质复合物、核酸-配体复合物）的构建中。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：PDB 全部沉积的蛋白质-配体复合物结构（原始 deposited structures）</li>
+<li><strong>输出</strong>：CROWN 数据集——193,374 个蛋白质-配体复合物，结构统一、ML-ready，附带多轴相似性注释</li>
+<li><strong>模块</strong>：
+  1. 交替构象解析（resolve alternate conformers）
+  2. 连接性错误修复（connectivity errors）
+  3. 完整相互作用环境重建（reconstruct complete interaction environments）
+  4. 结合口袋外缺失/非标准区域修复（repair missing or nonstandard regions outside the binding pocket）
+  5. 生理 pH 质子化状态分配（assign protonation states at physiological pH）
+  6. 平底约束能量最小化（constrained energy minimization using flat-bottomed restraints）</li>
+<li><strong>训练</strong>：不涉及模型训练（数据集构建），但下游验证中训练了基于知识的势函数</li>
+<li><strong>工具</strong>：未提供具体软件栈</li>
+<li><strong>反馈回路</strong>：无显式反馈回路（一次性 pipeline）</li>
+<li><strong>假设</strong>：结合界面的实验证据（电子密度支撑的原子位置）是 curation 中不可妥协的约束；口袋外区域的修复不会影响界面相互作用的关键几何</li>
+<li><strong>流程</strong>：PDB 原始结构 → 交替构象解析 → 连接性修复 → 环境重建 → 口袋外修复 → 质子化分配 → 约束能量最小化 → 结构统一的复合物集合 → 多轴相似性注释 → CROWN 数据集</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交替构象解析</td>
+<td>统一多构象残基/配体为单一表示</td>
+<td>原始 PDB 中交替构象导致表示不一致，影响 ML 输入</td>
+<td>输入：含交替构象的结构；输出：单一构象结构</td>
+<td>摘要：「resolves alternate conformers」</td>
+<td>预期：保留交替构象会导致特征空间不一致，降低模型泛化 [Analysis]</td>
+</tr>
+<tr>
+<td>连接性错误修复</td>
+<td>修正原子连接性标注错误</td>
+<td>PDB 沉积中连接性错误会误导图神经网络等模型</td>
+<td>输入：连接性错误结构；输出：修正后结构</td>
+<td>摘要：「connectivity errors」</td>
+<td>预期：不修复则模型学到错误化学键信息 [Analysis]</td>
+</tr>
+<tr>
+<td>相互作用环境重建</td>
+<td>补全配体周围完整相互作用残基</td>
+<td>部分结构缺失配体附近残基，导致相互作用信息不完整</td>
+<td>输入：不完整环境结构；输出：完整环境结构</td>
+<td>摘要：「reconstructs complete interaction environments」</td>
+<td>预期：环境不完整则打分函数无法正确评估界面贡献 [Analysis]</td>
+</tr>
+<tr>
+<td>口袋外区域修复</td>
+<td>修复结合口袋外的缺失/非标准区域</td>
+<td>口袋外区域不影响界面，但影响整体结构统一性</td>
+<td>输入：口袋外缺失结构；输出：修复后结构</td>
+<td>摘要：「repairs missing or nonstandard regions outside the binding pocket」</td>
+<td>预期：不修复则结构表示不统一，影响批量处理 [Analysis]</td>
+</tr>
+<tr>
+<td>质子化分配</td>
+<td>在生理 pH 下分配质子化状态</td>
+<td>不同 pH 下质子化状态影响氢键/静电相互作用计算</td>
+<td>输入：未质子化结构；输出：生理 pH 质子化结构</td>
+<td>摘要：「assigns protonation states at physiological pH」</td>
+<td>预期：错误质子化导致静电计算偏差 [Analysis]</td>
+</tr>
+<tr>
+<td>约束能量最小化</td>
+<td>平底约束下缓解局部应变</td>
+<td>修复后结构可能存在局部几何应变，需松弛但不偏离实验坐标</td>
+<td>输入：修复后结构；输出：能量最小化结构</td>
+<td>摘要：「constrained energy minimization using flat-bottomed restraints」</td>
+<td>预期：无约束最小化会偏离实验几何；无最小化则保留应变 [Analysis]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用。本文为数据集构建论文，未提供形式化数学公式。核心方法为结构修复 pipeline 与约束能量最小化（flat-bottomed restraints），但原文未给出具体势函数形式或约束方程。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：CROWN（193,374 个复合物，81,606 个 PDB 条目，18,516 个 UniProt accession）；对比资源：SPINDR、PDBbind、HiQBind</li>
+<li><strong>规模</strong>：CROWN 复合物数量为 SPINDR 的 5 倍以上（「more than a 5-fold increase in both complex count and protein diversity relative to SPINDR」）</li>
+<li><strong>指标</strong>：CASF-2016 上的打分（scoring）、排序（ranking）、对接（docking）、筛选（screening）性能</li>
+<li><strong>基线</strong>：PDBbind- 和 HiQBind-trained 模型、SPINDR-trained 模型</li>
+<li><strong>评测协议</strong>：在 CASF-2016 基准上训练基于知识的势函数（knowledge-based potentials），比较不同训练资源的性能</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>oracle 输入</strong>：不适用（数据集构建，无 oracle）</li>
+<li><strong>评测流程</strong>：CROWN 训练的势函数 vs. 其他资源训练的势函数，在 CASF-2016 的 scoring、ranking、docking、screening 四个任务上比较</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CASF-2016 scoring</td>
+<td>CROWN 训练的势函数打分性能优于其他资源</td>
+<td>CROWN vs. SPINDR/PDBbind/HiQBind 训练的势函数</td>
+<td>CROWN 达到最高 scoring 性能</td>
+<td>CROWN 作为训练资源在打分任务上最优</td>
+<td>未提供具体数值，无法判断优势幅度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>CASF-2016 ranking</td>
+<td>CROWN 训练的势函数排序性能优于其他资源</td>
+<td>同上</td>
+<td>CROWN 达到最高 ranking 性能</td>
+<td>CROWN 在排序任务上最优</td>
+<td>未提供具体数值</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>CASF-2016 docking</td>
+<td>CROWN 训练的势函数对接性能匹配 PDBbind/HiQBind</td>
+<td>CROWN vs. PDBbind/HiQBind</td>
+<td>匹配（matching）</td>
+<td>CROWN 在对接任务上与精修数据集相当</td>
+<td>未提供具体数值</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>CASF-2016 screening</td>
+<td>CROWN 训练的势函数筛选性能匹配 PDBbind/HiQBind</td>
+<td>同上</td>
+<td>匹配</td>
+<td>CROWN 在筛选任务上与精修数据集相当</td>
+<td>未提供具体数值</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>规模对比</td>
+<td>CROWN 覆盖度显著高于 SPINDR</td>
+<td>复合物数量、PDB 条目数、UniProt accession 数</td>
+<td>5 倍以上增长</td>
+<td>CROWN 在规模上显著优于 SPINDR</td>
+<td>未提供精确数值</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文结论仅限于「作为训练资源用于基于知识的势函数在 CASF-2016 上的表现」，不涉及其他模型架构（如深度学习）或更广泛的药物发现任务。</li>
+<li><strong>oracle/真值输入</strong>：不适用（数据集构建，无 oracle）。</li>
+<li><strong>端到端状态</strong>：CROWN 是数据集资源，非端到端模型。下游验证仅覆盖基于知识的势函数，未验证在深度学习模型（如 Graph Neural Network、Transformer）上的表现。</li>
+<li><strong>算力成本</strong>：未提供数据集构建的计算成本。</li>
+<li><strong>历史数据依赖</strong>：CROWN 完全依赖 PDB 沉积结构，其质量受限于 PDB 的原始实验数据质量。</li>
+<li><strong>模型依赖</strong>：验证结果仅针对基于知识的势函数，不能外推至其他模型类型。</li>
+<li><strong>最难情形</strong>：未提供 CROWN 在哪些情况下表现不佳的分析。</li>
+<li><strong>群体/领域边界</strong>：CROWN 覆盖蛋白质-配体复合物，不涉及蛋白质-蛋白质、蛋白质-核酸等相互作用类型。</li>
+<li><strong>不确定性</strong>：未提供性能差异的统计显著性检验或置信区间。</li>
+<li><strong>有边界的复述</strong>：CROWN 通过 repair-first curation 构建了 193,374 个结构统一的蛋白质-配体复合物数据集，在 CASF-2016 上训练的基于知识的势函数在打分和排序任务上优于 SPINDR 训练的对应模型，在对接和筛选任务上与 PDBbind/HiQBind 训练的模型相当。该结论仅适用于基于知识的势函数，且未提供具体性能数值。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。作者提及的相关约束（非正式局限）：
+- 摘要中未讨论 CROWN 的潜在偏差（如 PDB 本身的沉积偏差）、修复 pipeline 的失败模式、或对深度学习模型的适用性。这些可视为隐含约束，但作者未明确表述。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证仅覆盖基于知识的势函数</td>
+<td>CROWN 的「ML-ready」声明可能过度推广；深度学习模型对数据噪声的鲁棒性可能不同</td>
+<td>数据集声称面向「machine-learning models」，但验证仅限一种模型类型</td>
+<td>在 GNN、Transformer 等架构上重复训练与评测</td>
+<td>摘要：「CROWN-trained knowledge-based potentials achieved...」</td>
+</tr>
+<tr>
+<td>未提供具体性能数值</td>
+<td>「最高」「匹配」等定性描述无法评估效应量</td>
+<td>无法判断 CROWN 的优势是否具有实际意义</td>
+<td>获取全文中的具体指标（如 Pearson r、AUC）</td>
+<td>摘要仅定性描述</td>
+</tr>
+<tr>
+<td>「repair-first」的边界条件不明确</td>
+<td>哪些结构问题被判定为「不可修复」而过滤？标准是否可复现？</td>
+<td>影响数据集的透明性与可复现性</td>
+<td>检查全文中的 curation pipeline 详细规则</td>
+<td>摘要：「filtering is reserved for cases that cannot be repaired conservatively」</td>
+</tr>
+<tr>
+<td>与 SPINDR 的 5 倍增长可能包含冗余</td>
+<td>复合物数量增加可能来自同一蛋白的多个相似配体，而非真正的多样性提升</td>
+<td>影响对「多样性」声明的解读</td>
+<td>分析序列/结构相似性聚类后的独立样本数</td>
+<td>摘要：「5-fold increase in both complex count and protein diversity」</td>
+</tr>
+<tr>
+<td>未讨论 PDB 沉积偏差的影响</td>
+<td>PDB 本身偏向可结晶、热稳定、特定蛋白家族，CROWN 继承此偏差</td>
+<td>影响模型泛化到非 PDB 分布的能力</td>
+<td>在外部测试集（如 DUD-E、MERCK）上评估</td>
+<td>摘要未提及偏差分析</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>Repair-first curation 哲学</strong>：在构建结构数据集时，优先修复可修复的结构问题（交替构象、连接性、缺失区域），而非直接过滤。这一策略可迁移到蛋白质-蛋白质复合物、核酸-配体复合物等数据集的构建中，尤其适用于需要保留稀有化学修饰或非常规界面的场景。
+2. <strong>几何中心设计（geometry-centric design）</strong>：不依赖稀疏的亲和力标签，而是以结合界面的三维原子排列为主要信息源。这一思路可迁移到无标签或弱标签场景下的结构模型预训练，如自监督学习利用 CROWN 这类大规模结构数据。
+3. <strong>平底约束能量最小化</strong>：在修复后使用 flat-bottomed restraints 进行能量最小化，既缓解局部应变又不偏离实验坐标。这一方法可迁移到 MD 模拟的初始结构准备、或结构预测后的局部优化步骤。
+4. <strong>多轴相似性注释</strong>：为数据集提供多维度相似性注释（推测包括序列、结构、配体化学相似性），便于下游任务的数据划分与偏差控制。可迁移到其他结构数据集的构建中，支持更合理的 train/test 划分。
+5. <strong>与现有资源的直接对比验证</strong>：在 CASF-2016 上同时对比多个训练资源（SPINDR、PDBbind、HiQBind），而非仅报告自身性能。这种「资源对比」实验设计可迁移到其他数据集构建论文中，增强说服力。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>SPINDR</strong>：本文直接对比的近期数据集，同样致力于大规模结构数据预处理，但采用 filter-first 策略。CROWN 的 repair-first 是对 SPINDR 方法的直接改进。</li>
+<li><strong>PDBbind</strong>：经典的蛋白质-配体亲和力数据集，以亲和力标注为核心。CROWN 的 geometry-centric 设计是对 PDBbind 以亲和力为中心的组织方式的替代。</li>
+<li><strong>CASF-2016</strong>：标准打分函数评测基准，本文用于验证 CROWN 作为训练资源的有效性。</li>
+<li><strong>AlphaFold 相关</strong>：AlphaFold 的预测结构也可作为 CROWN 类数据集的补充来源，但 CROWN 强调实验结构，避免预测误差传播 [Analysis]。</li>
+<li><strong>候选方向</strong>：CROWN 的 repair-first 策略可迁移到蛋白质-蛋白质复合物数据集（如 Docking Benchmark）的重新构建中；其 geometry-centric 设计可启发无标签结构预训练方法。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：CROWN-Deep：深度学习架构在 CROWN 数据集上的系统评测
+   - <strong>来源局限/观察</strong>：CROWN 验证仅覆盖基于知识的势函数，未测试深度学习模型
+   - <strong>核心假设</strong>：CROWN 的结构统一性对 GNN/Transformer 类模型的收益大于对传统势函数的收益
+   - <strong>初步方法</strong>：在 CROWN、SPINDR、PDBbind 上分别训练多个深度学习打分函数（如 GraphDTA、Holoprot），在 CASF-2016 和外部测试集上对比
+   - <strong>验证方式</strong>：CASF-2016 scoring/docking + DUD-E screening
+   - <strong>可能的失败模式</strong>：深度学习模型对数据噪声鲁棒，CROWN 优势不显著
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Repair-first 策略向蛋白质-蛋白质复合物数据集的迁移
+   - <strong>来源局限/观察</strong>：CROWN 仅覆盖蛋白质-配体，但 repair-first 哲学可推广
+   - <strong>核心假设</strong>：对蛋白质-蛋白质复合物采用 repair-first curation 可提升 docking 模型性能
+   - <strong>初步方法</strong>：构建 PP-CROWN 数据集，对 Docking Benchmark 5.5 的结构进行类似修复，训练基于知识的势函数或深度学习模型
+   - <strong>验证方式</strong>：Docking Benchmark 5.5 上的 docking 成功率
+   - <strong>可能的失败模式</strong>：蛋白质-蛋白质界面更大，修复复杂度高，自动化 pipeline 难以处理
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：CROWN 作为自监督预训练数据源的结构语言模型
+   - <strong>来源局限/观察</strong>：CROWN 的 geometry-centric 设计适合无标签预训练
+   - <strong>核心假设</strong>：在 CROWN 上预训练的结构编码器可提升下游配体亲和力预测性能
+   - <strong>初步方法</strong>：用 CROWN 的复合物结构训练掩码坐标预测或对比学习模型，再在 PDBbind 上微调
+   - <strong>验证方式</strong>：PDBbind 回归任务 + CASF-2016
+   - <strong>可能的失败模式</strong>：CROWN 的结构多样性虽大，但可能缺乏足够的亲和力标签进行有效微调
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：CROWN 中「不可修复」结构的失败模式分析
+   - <strong>来源局限/观察</strong>：摘要未说明哪些结构被过滤及原因
+   - <strong>核心假设</strong>：被过滤的结构存在系统性偏差（如特定蛋白家族、特定配体类型），影响数据集代表性
+   - <strong>初步方法</strong>：分析 CROWN pipeline 的过滤记录，对被过滤结构进行聚类分析
+   - <strong>验证方式</strong>：对比被过滤结构与保留结构的序列/结构/化学空间分布
+   - <strong>可能的失败模式</strong>：过滤标准可能过于保守或激进，但难以量化
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：CROWN 与 AlphaFold 预测结构的混合训练策略
+   - <strong>来源局限/观察</strong>：CROWN 仅使用实验结构，但 AlphaFold 可扩展覆盖
+   - <strong>核心假设</strong>：在 CROWN 基础上加入 AlphaFold 预测结构（经质量过滤）可进一步提升模型泛化
+   - <strong>初步方法</strong>：用 AlphaFold 预测 CROWN 中未覆盖的蛋白-配体复合物，经 pLDDT 过滤后加入训练集
+   - <strong>验证方式</strong>：CASF-2016 + 外部测试集
+   - <strong>可能的失败模式</strong>：预测结构误差传播，反而降低性能
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no access to methods, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present CROWN, a machine-learning-ready dataset of protein-ligand complexes derived from the PDB, built on a repair-first curation philosophy. They claim 193,374 complexes from 81,606 PDB entries and 18,516 UniProt accessions, a greater than 5-fold increase in complex count and protein diversity relative to SPINDR, and superior or comparable performance of CROWN-trained knowledge-based potentials on CASF-2016 benchmarks.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative benchmark tables, methodological details, or dataset statistics beyond those stated in the abstract</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, dataset construction pipeline, validation protocols, benchmark results with statistical significance, comparison details with SPINDR, PDBbind, and HiQBind, and any code or data availability statements</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially valuable resource for structure-based machine learning in drug discovery. The repair-first curation philosophy is a sensible and timely contribution, addressing a recognized limitation of existing datasets. However, the abstract alone provides insufficient evidence to evaluate the technical soundness of the curation pipeline, the validity of the performance claims, or the practical utility of the dataset. Several claims are presented without supporting quantitative detail, and the absence of methodological transparency limits the ability to assess reproducibility and generalizability.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers developing scoring functions, docking tools, and generative models for ligand design would find CROWN relevant. The dataset's scale and diversity, combined with geometry-centric annotations, could appeal to the machine learning for chemistry and structural biology communities. The repair-first approach may also interest curators of structural databases and those studying the impact of data quality on model performance.</li>
+<li><strong>Major strengths</strong> The repair-first curation philosophy is a clear conceptual advance over filter-heavy approaches. The reported scale increase relative to SPINDR is substantial and could meaningfully expand training data diversity. The geometry-centric design, decoupled from sparse affinity measurements, is a pragmatic choice for many structure-based tasks. The inclusion of multiaxis similarity annotations and a web interface suggests attention to usability.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The claim that CROWN achieves the highest scoring and ranking performance on CASF-2016 among five training resources, while matching PDBbind- and HiQBind-trained models in docking and screening and outperforming SPINDR-trained counterparts.  </li>
+<li><strong>Evidence pointer</strong> Abstract, benchmark results section (location not provided)  </li>
+<li><strong>Concern</strong> The abstract reports performance outcomes without any quantitative values, statistical measures, or details on the evaluation protocol. It is unclear how many benchmark targets were used, whether differences are statistically significant, and what specific metrics define "scoring," "ranking," "docking," and "screening" performance.  </li>
+<li><strong>Why it matters</strong> Performance claims are central to the dataset's utility argument. Without quantitative evidence and significance testing, readers cannot assess whether observed differences are meaningful or within noise. This is particularly important given the claim of superiority over SPINDR, which requires careful benchmarking to rule out confounding factors.  </li>
+<li><strong>Resolution test</strong> Provide benchmark tables with exact metric values, standard deviations or confidence intervals, and a description of the statistical tests used. Specify the number of CASF-2016 targets and the exact evaluation protocols for each task.  </li>
+<li><strong>Concern ID</strong> R1-M2  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Reproducibility and transparency  </li>
+<li><strong>Claim pointer</strong> The claim that CROWN resolves alternate conformers and connectivity errors, reconstructs complete interaction environments, repairs missing or nonstandard regions, assigns protonation states, and applies constrained energy minimization.  </li>
+<li><strong>Evidence pointer</strong> Abstract, curation pipeline description (location not provided)  </li>
+<li><strong>Concern</strong> The abstract lists several curation steps but provides no details on the algorithms, parameters, or validation of these steps. For example, how are alternate conformers resolved, what criteria define "conservative" repair, and how is the flat-bottomed restraint energy minimization parameterized? Without this information, the reproducibility of the pipeline is questionable.  </li>
+<li><strong>Why it matters</strong> The dataset's value depends on the reliability and consistency of its curation. If the repair steps are not fully specified and validated, users cannot trust that the structures are uniformly processed or that the reported scale does not come at the cost of introduced artifacts.  </li>
+<li><strong>Resolution test</strong> Provide a detailed methods section describing each curation step, including software versions, parameter choices, and validation checks. Include examples of repaired structures and an assessment of how often each repair type is applied.  </li>
+<li><strong>Concern ID</strong> R1-M3  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Claim substantiation  </li>
+<li><strong>Claim pointer</strong> The claim that CROWN represents a greater than 5-fold increase in both complex count and protein diversity relative to SPINDR.  </li>
+<li><strong>Evidence pointer</strong> Abstract, dataset statistics (location not provided)  </li>
+<li><strong>Concern</strong> The abstract states a 5-fold increase in complex count and protein diversity but does not define how "protein diversity" is measured. Is it the number of unique UniProt accessions, sequence similarity clusters, or something else? The comparison to SPINDR also lacks context on how SPINDR's counts are defined.  </li>
+<li><strong>Why it matters</strong> This claim is a key selling point for the dataset. If the diversity metric is not clearly defined, the comparison may be misleading, and readers cannot evaluate whether the increase is meaningful for training generalizable models.  </li>
+<li><strong>Resolution test</strong> Define the exact metric for protein diversity and provide a direct comparison table with SPINDR, including the number of complexes, PDB entries, and diversity measure for both datasets.  </li>
+<li><strong>Concern ID</strong> R1-M4  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Generalizability and applicability  </li>
+<li><strong>Claim pointer</strong> The claim that CROWN provides a scalable resource for scoring-function development, pose prediction, binder generation, ligand-conditioned protein design, and other structure-based machine-learning applications.  </li>
+<li><strong>Evidence pointer</strong> Abstract, applications discussion (location not provided)  </li>
+<li><strong>Concern</strong> The abstract lists several downstream applications but provides no evidence that CROWN is suitable for tasks beyond knowledge-based potential training. For example, no results are shown for pose prediction or generative modeling.  </li>
+<li><strong>Why it matters</strong> The stated applications broaden the dataset's appeal, but unsupported claims of general utility may overstate its readiness. Users in these areas need evidence that the dataset's structure and annotations support their specific tasks.  </li>
+<li><strong>Resolution test</strong> Provide at least one proof-of-concept result for a second application, or temper the claims to reflect that these are intended uses rather than validated capabilities.</li>
+<li><strong>Minor Comments</strong>  </li>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Dataset name and acronym  </li>
+<li><strong>Evidence pointer</strong> Abstract, title  </li>
+<li><strong>Issue</strong> The acronym CROWN is defined as "Curated Repository Of Well-resolved Noncovalent interactions," but the capitalization in the expansion is inconsistent with the acronym.  </li>
+<li><strong>Required correction</strong> Align the expansion with the acronym, for example, "Curated Repository of Well-resolved Noncovalent interactions" or adjust the acronym accordingly.  </li>
+<li><strong>Concern ID</strong> R1-m2  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Data availability statement  </li>
+<li><strong>Evidence pointer</strong> Abstract (location not provided)  </li>
+<li><strong>Issue</strong> The abstract does not mention where the dataset, code, or web interface can be accessed, nor any licensing terms.  </li>
+<li><strong>Required correction</strong> Add a data availability statement specifying the repository URL, access conditions, and any relevant licenses.  </li>
+<li><strong>Concern ID</strong> R1-m3  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Benchmark rigor  </li>
+<li><strong>Affected element</strong> Comparison with existing datasets  </li>
+<li><strong>Evidence pointer</strong> Abstract, CASF-2016 results (location not provided)  </li>
+<li><strong>Issue</strong> The comparison with PDBbind and HiQBind is described as "matching" performance, but it is unclear whether this means statistically equivalent or merely not significantly worse.  </li>
+<li><strong>Required correction</strong> Clarify the statistical interpretation of "matching" and report effect sizes or equivalence tests where appropriate.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 and R1-M2 are blocking. The performance claims require quantitative evidence and statistical validation, and the curation pipeline must be fully specified to establish reproducibility. Without these, the dataset's core value proposition cannot be assessed.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li>Originality: The repair-first philosophy is a novel contribution relative to existing filter-heavy datasets, and the geometry-centric design is a reasonable alternative to affinity-centric organization.  </li>
+<li>Scientific importance: The dataset could have broad impact on structure-based machine learning, but the importance is contingent on demonstrated reliability and performance, which are not yet established from the abstract.  </li>
+<li>Interdisciplinary readership: The work bridges structural biology, cheminformatics, and machine learning, and the abstract is written accessibly for these communities.  </li>
+<li>Technical soundness: Not assessable from the abstract alone. The curation pipeline and benchmark protocols require full methodological disclosure.  </li>
+<li>Readability for nonspecialists: The abstract is clear and well-structured, with technical terms introduced in context. The acronym-heavy style may challenge some readers, but the core message is understandable.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The concept is promising and the scale claim is intriguing, but the abstract lacks the quantitative and methodological detail needed to support the central performance and reproducibility claims. A revised manuscript with full methods, benchmark tables, and statistical analysis could change this assessment.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of highest scoring and ranking performance on CASF-2016 is unsupported without quantitative results and statistical tests.</li>
+<li>The claim of matching PDBbind- and HiQBind-trained models in docking and screening is unsupported without defined metrics and significance testing.</li>
+<li>The claim of a greater than 5-fold increase in protein diversity is unverifiable without a clear definition of the diversity metric.</li>
+<li>The suitability of CROWN for pose prediction, binder generation, and ligand-conditioned protein design is asserted without any supporting evidence.</li>
+<li>The reproducibility of the curation pipeline is not assessable from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

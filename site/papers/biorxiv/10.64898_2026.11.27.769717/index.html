@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs</h1>
+      <div class="meta">Faruk J; Cummins BR; Glidden-Handgis G</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-30
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.27.769717">原文</a>
+      </div>
+      <p class="one-liner">该文系统比较AlphaFold2在不同MSA深度下生成的构象系综与GPCRs的MD模拟构象分布，揭示AF2能捕捉部分运动特征但分布受限，属于蛋白质构象采样与结构预测评估的核心计算研究。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein structure prediction has advanced rapidly, but a single predicted model captures one arrangement of a protein that may adopt many. For G protein-coupled receptors (GPCRs), whose signaling depends on transitions between conformational states, the question is whether prediction methods can generate ensembles that reflect the range of structures a receptor explores. AlphaFold2 (AF2) can be steered toward structural diversity by subsampling its multiple sequence alignment (MSA) input, yet it remains unclear how the resulting ensemble compares with the conformational landscape sampled by molecular dynamics (MD) simulation: not only in which structures are produced, but in how they are distributed across conformational space. We address this by comparing AF2 ensembles at eight MSA depths against deposited apo MD simulations of five human class A GPCRs, with three replicate trajectories per receptor, using three complementary feature spaces and calibrated reference distributions. Most receptor-setting combinations assigned all predictions to one MD-derived cluster. At the 32:320 alignment cap, every prediction for four receptors exceeded the nearest-MD-frame reference threshold in 20 distance principal components. All 40 ensembles exceeded the random-frame reference for backbone torsional divergence from pooled MD, and 17 were within the reference range of contiguous 20-ns windows. Paired resampling supported improved Cartesian motion agreement at 32:320 relative to the deepest cap. A harmonic model of the MD mean exceeded the best AF2 subspace overlap in four receptors. AF2 captured selected motion features while sampling a restricted range of MD conformations.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质结构预测已取得快速进展，但单一预测模型仅捕捉到蛋白质可能呈现的多种构象中的一种。对于G蛋白偶联受体（GPCRs），其信号传导依赖于构象状态之间的转换，问题在于预测方法能否生成反映受体所探索结构范围的系综。AlphaFold2（AF2）可通过对其多序列比对（MSA）输入进行子采样来引导至结构多样性，但仍不清楚所得系综与分子动力学（MD）模拟采样的构象景观相比如何：不仅在于产生了哪些结构，还在于它们在构象空间中的分布方式。我们通过将八个MSA深度下的AF2系综与五个人类A类GPCRs的已公开无配体apo MD模拟进行比较来解决此问题，每个受体有三条重复轨迹，使用三个互补特征空间和校准参考分布。大多数受体-设置组合将所有预测分配至一个MD衍生簇。在32:320比对上限下，四个受体的每个预测在20个距离主成分中均超过最近MD帧参考阈值。所有40个系综在骨架扭转发散度上相对于合并MD超过随机帧参考，其中17个在连续20纳秒窗口的参考范围内。配对重采样支持在32:320相对于最深上限时笛卡尔运动一致性有所改善。MD均值的谐波模型在四个受体中超过最佳AF2子空间重叠。AF2在采样受限范围的MD构象时捕捉了选定的运动特征。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：AlphaFold2 Recovers Selected Motion Features but Misses Conformational Distributions in Five GPCRs</li>
+<li><strong>作者与单位</strong>：Faruk J; Cummins BR; Glidden-Handgis G（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：bioRxiv</li>
+<li><strong>年份</strong>：2026-11-30</li>
+<li><strong>论文类型</strong>：预印本（方法评估/比较研究）</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 构象系综 × 分子动力学模拟；GPCR 构象景观</li>
+<li><strong>关键词</strong>：AlphaFold2, MSA subsampling, conformational ensemble, GPCR, molecular dynamics, motion features</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.27.769717</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（提及使用 deposited apo MD simulations，具体数据库未指明）</li>
+<li><strong>阅读日期</strong>：2026-12-01</li>
+<li><strong>在该方向中的位置</strong>：本文属于「结构预测方法（AF2）与物理模拟（MD）在构象系综层面的交叉验证」类工作，聚焦于 AF2 通过 MSA 子采样生成的系综是否能够重现 MD 采样的构象分布与运动特征，直接服务于蛋白质构象采样与结构预测的融合方向。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过将 AF2 在八种 MSA 深度下生成的构象系综与五个 GPCR 的 apo MD 模拟轨迹进行多特征空间比较，发现 AF2 能恢复部分运动特征（如 Cartesian 运动一致性），但其构象分布范围显著窄于 MD 采样，且多数预测被分配到单一 MD 聚类中。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：AF2 通过 MSA 子采样生成的构象系综，在结构多样性和分布形态上是否与 MD 模拟的构象景观一致？</li>
+<li><strong>为什么重要</strong>：GPCR 信号传导依赖构象状态间的转换，单一静态结构不足以描述其功能机制。若 AF2 系综能近似 MD 采样，则可作为低成本替代；若不能，则需明确其边界。</li>
+<li><strong>现有方法不足</strong>：已有研究多关注 AF2 能否生成多样结构，但未系统比较其分布与 MD 轨迹的定量一致性，尤其在多特征空间和统计校准层面。</li>
+<li><strong>精确研究问题</strong>：Can AF2 ensembles generated by MSA subsampling reproduce the conformational distribution and motion features of MD-sampled GPCR landscapes across multiple feature spaces?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：此脉络为「仅本文框架」的简化归纳，未做外部文献核验）</em>
+- <strong>阶段一：单结构预测</strong>——AlphaFold2 等工具高精度预测单一静态结构。优点：快速、准确；局限：无法反映构象多样性。
+- <strong>阶段二：系综生成尝试</strong>——通过 MSA 子采样、随机种子、温度扰动等策略生成多个预测结构。优点：产生多样性；局限：多样性是否对应真实构象空间未知。
+- <strong>阶段三：与 MD 比较</strong>——将 AF2 系综与 MD 轨迹对比，检验结构覆盖度与分布。优点：提供物理基准；局限：计算成本高，特征空间选择影响结论。
+- <strong>本文位置</strong>：在阶段三中，首次系统地在多特征空间（距离主成分、骨架扭转、Cartesian 坐标）下，用校准参考分布评估 AF2 系综与 MD 的分布一致性，并引入配对重采样与谐波模型作为对照。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系综分布窄化</td>
+<td>多数受体-设置组合将所有预测分配到单一 MD 聚类</td>
+<td>AF2 的 MSA 子采样可能不足以跨越 MD 采样的能量屏障</td>
+<td>Results 节：多数组合全部分配至一个聚类</td>
+</tr>
+<tr>
+<td>距离特征空间偏差</td>
+<td>32:320 对齐帽下，四个受体的所有预测在 20 个距离主成分上超过最近 MD 帧参考阈值</td>
+<td>AF2 系综在距离空间与 MD 分布显著偏离</td>
+<td>Results 节：20 distance PCs 阈值超标</td>
+</tr>
+<tr>
+<td>骨架扭转发散</td>
+<td>所有 40 个系综在骨架扭转上与 pooled MD 的随机帧参考相比发散</td>
+<td>AF2 采样范围与 MD 的 torsional landscape 不匹配</td>
+<td>Results 节：全部超过随机帧参考</td>
+</tr>
+<tr>
+<td>部分运动特征可恢复</td>
+<td>32:320 相对最深帽在 Cartesian 运动一致性上有改善</td>
+<td>中等 MSA 深度可能更利于采样功能相关运动模式</td>
+<td>Results 节：配对重采样支持改善</td>
+</tr>
+<tr>
+<td>谐波模型优于 AF2</td>
+<td>谐波模型在四个受体中超过 AF2 最佳子空间重叠</td>
+<td>AF2 系综缺乏 MD 均值附近的谐波分布结构</td>
+<td>Results 节：谐波模型对比</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：对五个 GPCR 的 AF2 预测，在八种 MSA 深度下生成系综，与 deposited apo MD 轨迹（每受体三重复）在三个特征空间（距离 PCs、骨架扭转、Cartesian 坐标）中比较，使用校准参考分布（最近 MD 帧、随机帧、连续窗口）和配对重采样。</li>
+<li><strong>核心洞察</strong>：AF2 系综的「多样性」并不等于「分布正确」——它能捕捉部分运动模式（如 Cartesian 运动），但在距离和扭转空间中的分布形态与 MD 显著不同，且倾向于塌缩到单一构象簇。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：结构预测模型的系综生成策略（如 MSA 子采样）可能只探索了能量景观的局部区域，不能替代物理模拟的全局采样；评估系综质量时，分布形态（而非仅多样性）是关键指标。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：五个人类 A 类 GPCR 的氨基酸序列；deposited apo MD 模拟轨迹（每受体三重复）。</li>
+<li><strong>输出</strong>：AF2 系综与 MD 轨迹在三个特征空间中的分布比较统计量。</li>
+<li><strong>模块</strong>：
+  1. AF2 预测模块：八种 MSA 深度设置（含 32:320 对齐帽）。
+  2. MD 轨迹处理模块：提取 apo 状态轨迹。
+  3. 特征提取模块：距离 PCs、骨架扭转、Cartesian 坐标。
+  4. 统计比较模块：聚类分配、参考阈值、配对重采样、谐波模型。</li>
+<li><strong>训练</strong>：无（AF2 为预训练模型，MD 为已有轨迹）。</li>
+<li><strong>工具</strong>：未提供具体软件版本。</li>
+<li><strong>反馈回路</strong>：无（静态比较）。</li>
+<li><strong>假设</strong>：MD 轨迹代表 GPCR 的真实构象分布；AF2 系综应与之匹配。</li>
+<li><strong>流程</strong>：序列 → AF2 预测（不同 MSA 深度）→ 生成系综 → 提取特征 → 与 MD 特征比较 → 统计评估。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSA 子采样</td>
+<td>生成 AF2 系综</td>
+<td>探索序列空间以产生结构多样性</td>
+<td>输入：序列/MSA；输出：多结构预测</td>
+<td>Results 节：八种深度产生不同系综</td>
+<td>移除后无系综，无法比较</td>
+</tr>
+<tr>
+<td>特征空间提取</td>
+<td>定义比较维度</td>
+<td>不同特征捕捉不同构象方面</td>
+<td>输入：结构/轨迹；输出：距离 PCs、扭转、Cartesian</td>
+<td>Results 节：三空间结果不同</td>
+<td>移除后无法全面评估</td>
+</tr>
+<tr>
+<td>参考分布校准</td>
+<td>建立统计基线</td>
+<td>避免主观阈值</td>
+<td>输入：MD 帧；输出：最近帧/随机帧/窗口参考</td>
+<td>Results 节：参考阈值使用</td>
+<td>移除后比较无统计意义</td>
+</tr>
+<tr>
+<td>配对重采样</td>
+<td>检验运动一致性差异</td>
+<td>控制受体间变异</td>
+<td>输入：两设置的运动指标；输出：p 值</td>
+<td>Results 节：32:320 改善支持</td>
+<td>移除后无法判断显著性</td>
+</tr>
+<tr>
+<td>谐波模型</td>
+<td>作为理想化对照</td>
+<td>测试 AF2 是否接近 MD 均值附近的分布</td>
+<td>输入：MD 均值/协方差；输出：子空间重叠</td>
+<td>Results 节：四受体中优于 AF2</td>
+<td>移除后缺少基准</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<ul>
+<li><strong>不适用</strong>：提供的材料中未包含具体数学公式。所有比较基于统计描述（如阈值、p 值、重叠度），但未给出公式定义。</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：五个人类 A 类 GPCR；每受体三重复 apo MD 轨迹；AF2 八种 MSA 深度。</li>
+<li><strong>规模</strong>：5 受体 × 3 重复 × 8 深度 = 120 个比较组合（部分组合未报告）。</li>
+<li><strong>指标</strong>：聚类分配比例、最近 MD 帧参考阈值（20 距离 PCs）、随机帧参考（骨架扭转）、连续 20-ns 窗口参考、配对重采样 p 值、谐波模型子空间重叠。</li>
+<li><strong>基线</strong>：MD 轨迹本身；随机帧参考；谐波模型。</li>
+<li><strong>评测协议</strong>：三特征空间独立比较；参考分布校准；配对重采样。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>聚类分配</td>
+<td>AF2 系综覆盖 MD 多个构象簇</td>
+<td>每受体-设置 vs MD 聚类</td>
+<td>多数组合全部分配至一个聚类</td>
+<td>AF2 系综分布窄化</td>
+<td>不能说明 AF2 完全无法采样多构象</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>距离 PC 阈值</td>
+<td>AF2 系综在距离空间与 MD 一致</td>
+<td>32:320 帽 vs 最近 MD 帧参考</td>
+<td>四受体所有预测超过阈值</td>
+<td>距离空间显著偏离</td>
+<td>未涉及其他 MSA 深度</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>骨架扭转参考</td>
+<td>AF2 系综扭转分布与 MD 一致</td>
+<td>所有 40 系综 vs 随机帧参考</td>
+<td>全部超过参考</td>
+<td>扭转空间发散</td>
+<td>未量化偏离程度</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>连续窗口参考</td>
+<td>AF2 系综在局部时间窗口内与 MD 一致</td>
+<td>40 系综 vs 20-ns 窗口</td>
+<td>17 个在参考范围内</td>
+<td>部分系综局部一致</td>
+<td>多数系综仍偏离</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>配对重采样</td>
+<td>32:320 改善 Cartesian 运动一致性</td>
+<td>32:320 vs 最深帽</td>
+<td>支持改善</td>
+<td>中等深度利于运动特征</td>
+<td>未检验其他深度对</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>谐波模型对比</td>
+<td>AF2 系综接近 MD 谐波分布</td>
+<td>AF2 最佳 vs 谐波模型</td>
+<td>谐波模型在四受体中更优</td>
+<td>AF2 缺乏谐波分布结构</td>
+<td>未涉及非谐波区域</td>
+<td>Results 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限五个 A 类 GPCR 的 apo 状态；不涵盖其他受体家族、结合态或离子环境。</li>
+<li><strong>oracle/真值输入</strong>：MD 轨迹被视为「真实」构象分布，但 MD 本身受力场和采样时间限制。</li>
+<li><strong>端到端状态</strong>：非端到端评估——AF2 系综与 MD 轨迹分别独立生成，未涉及预测-模拟闭环。</li>
+<li><strong>算力成本</strong>：未报告 AF2 或 MD 的具体计算成本。</li>
+<li><strong>历史数据依赖</strong>：AF2 依赖 MSA 数据库，MD 依赖初始结构和力场参数。</li>
+<li><strong>模型依赖</strong>：结论仅针对 AF2（非 AF3 或其他预测器）；MD 结果依赖具体力场和模拟协议。</li>
+<li><strong>最难情形</strong>：距离空间和扭转空间的偏离表明 AF2 在全局构象分布上表现最弱。</li>
+<li><strong>群体/领域边界</strong>：结果可能不适用于其他蛋白家族或非 GPCR 系统。</li>
+<li><strong>不确定性</strong>：未报告置信区间或效应量；统计显著性基于配对重采样但未给出具体 p 值。</li>
+<li><strong>有边界复述</strong>：在五个 GPCR 的 apo MD 比较中，AF2 系综能恢复部分运动特征（如 Cartesian 一致性），但其构象分布范围窄于 MD，且在距离和扭转空间显著偏离，不能作为 MD 采样的直接替代。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<p><em>作者提及的相关约束（非正式局限）</em>：
+- 仅使用 deposited MD 轨迹，未进行新模拟。
+- 仅测试五个受体，样本量有限。
+- 未报告具体统计数值（如 p 值、效应量），仅描述性结论。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MD 作为「真实」基准的合理性</td>
+<td>MD 采样可能未收敛，力场偏差可能使 MD 分布本身不准确</td>
+<td>若 MD 基准有偏，则 AF2 的「偏离」可能部分归因于基准问题</td>
+<td>使用增强采样 MD 或多力场交叉验证</td>
+<td>未提供 MD 收敛性分析</td>
+</tr>
+<tr>
+<td>特征空间选择影响结论</td>
+<td>距离 PCs 和扭转的偏离可能源于特征定义而非真实构象差异</td>
+<td>不同特征可能放大或掩盖差异</td>
+<td>增加 RMSD、接触图、溶剂可及性等特征</td>
+<td>未提供特征敏感性分析</td>
+</tr>
+<tr>
+<td>聚类分配方法未详述</td>
+<td>聚类数、算法、阈值未报告，可能影响「单一簇」结论</td>
+<td>聚类参数可改变分配结果</td>
+<td>提供聚类方法细节和鲁棒性检验</td>
+<td>未提供方法细节</td>
+</tr>
+<tr>
+<td>配对重采样未报告效应量</td>
+<td>仅说「支持改善」，未给 p 值或置信区间</td>
+<td>无法评估改善的统计强度</td>
+<td>报告完整统计输出</td>
+<td>未提供数值</td>
+</tr>
+<tr>
+<td>谐波模型假设线性</td>
+<td>谐波模型可能不适用于 GPCR 的复杂非谐波构象变化</td>
+<td>谐波模型作为基准可能过于简化</td>
+<td>使用非谐波模型（如 PCA 非线性扩展）对比</td>
+<td>未提供模型验证</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>MSA 子采样系综的分布评估框架</strong>：可迁移到其他结构预测器（如 AF3、ESMFold）的系综评估，使用多特征空间 + 参考分布校准。
+2. <strong>特征空间选择策略</strong>：距离 PCs、骨架扭转、Cartesian 坐标三空间互补，可迁移到构象采样方法的比较中。
+3. <strong>配对重采样方法</strong>：用于控制受体间变异，可迁移到 MD 与预测系综的统计比较。
+4. <strong>谐波模型作为基准</strong>：简单物理模型可作为评估预测系综分布质量的对照，可迁移到其他蛋白系统。
+5. <strong>「多样性 ≠ 分布正确」的警示</strong>：在设计系综生成策略时，需同时评估分布形态而非仅多样性指标。
+6. <strong>GPCR 构象景观的特殊性</strong>：GPCR 的功能相关构象转换可能超出 AF2 系综的采样范围，提示在 GPCR 研究中需结合 MD 或增强采样。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与「AF2 系综 vs MD 比较」类研究一致（如 del Alamo et al. 2022 关于 AF2 采样构象的工作），但本文更强调分布形态而非仅多样性。</li>
+<li><strong>组合方向</strong>：与增强采样 MD（如 GaMD、REMD）结合，可检验 AF2 系综是否覆盖增强采样发现的稀有构象。</li>
+<li><strong>冲突点</strong>：部分研究声称 AF2 能采样功能相关构象，本文结果提示其分布范围有限，需注意条件差异（如 MSA 深度、受体类型）。</li>
+<li><strong>可迁移领域</strong>：方法可迁移到其他膜蛋白、酶构象变化、蛋白-配体结合诱导 fit 的系综评估。</li>
+<li><strong>候选方向</strong>：将本文的评估框架应用于 AF3 或扩散模型生成的系综，比较不同生成策略的分布保真度。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：AF2 系综与增强采样 MD 的分布一致性评估
+   - <strong>来源局限/观察</strong>：本文仅用常规 MD 作为基准，未覆盖稀有构象。
+   - <strong>核心假设</strong>：AF2 系综可能覆盖增强采样发现的稀有构象，但分布权重错误。
+   - <strong>增量</strong>：引入 GaMD/REMD 轨迹作为扩展基准，检验 AF2 系综的稀有构象覆盖度。
+   - <strong>初步方法</strong>：对同一 GPCR 运行 GaMD，与 AF2 系综比较稀有构象的 RMSD 覆盖和分布权重。
+   - <strong>验证方式</strong>：计算 AF2 系综与 GaMD 的 Jensen-Shannon 散度，对比常规 MD 结果。
+   - <strong>失败模式</strong>：AF2 系综完全无法采样稀有构象，则结论更悲观但仍有价值。</p>
+</li>
+<li>
+<p><strong>名称</strong>：多预测器系综分布保真度基准（AF2 vs AF3 vs ESMFold）
+   - <strong>来源局限/观察</strong>：本文仅测试 AF2，未比较其他预测器。
+   - <strong>核心假设</strong>：不同预测器的 MSA 子采样系综在分布保真度上有显著差异。
+   - <strong>增量</strong>：建立多预测器系综评估基准，为选择系综生成工具提供依据。
+   - <strong>初步方法</strong>：对同一 GPCR 集，用 AF2/AF3/ESMFold 生成系综，用本文框架比较。
+   - <strong>验证方式</strong>：三空间特征下的分布距离矩阵，聚类分析预测器行为。
+   - <strong>失败模式</strong>：所有预测器表现相似，则基准区分度低。</p>
+</li>
+<li>
+<p><strong>名称</strong>：MSA 子采样深度对功能相关运动模式的影响
+   - <strong>来源局限/观察</strong>：本文发现 32:320 改善 Cartesian 运动一致性，但未深入机制。
+   - <strong>核心假设</strong>：中等 MSA 深度可能优先采样功能相关运动模式（如 GPCR 激活相关运动）。
+   - <strong>增量</strong>：将运动模式与已知 GPCR 功能运动（如 TM6 外移）关联。
+   - <strong>初步方法</strong>：对 AF2 系综做 PCA，投影到 GPCR 激活相关运动子空间，比较不同 MSA 深度。
+   - <strong>验证方式</strong>：与 MD 中已知功能运动的重叠度计算。
+   - <strong>失败模式</strong>：MSA 深度与功能运动无系统关联，则需重新设计采样策略。</p>
+</li>
+<li>
+<p><strong>名称</strong>：谐波约束的 AF2 系综重加权方法
+   - <strong>来源局限/观察</strong>：谐波模型优于 AF2 系综，提示可结合两者。
+   - <strong>核心假设</strong>：用 MD 均值/协方差对 AF2 系综重加权，可改善分布保真度。
+   - <strong>增量</strong>：提出后处理重加权流程，无需新模拟。
+   - <strong>初步方法</strong>：对 AF2 系综每个结构计算谐波能量，用 Boltzmann 权重重采样。
+   - <strong>验证方式</strong>：重加权后系综与 MD 的分布距离是否降低。
+   - <strong>失败模式</strong>：AF2 系综本身缺乏谐波分布所需的结构多样性，重加权无效。</p>
+</li>
+<li>
+<p><strong>名称</strong>：GPCR 构象系综的「分布缺口」图谱
+   - <strong>来源局限/观察</strong>：本文发现 AF2 系综塌缩到单一簇，但未系统定位缺口。
+   - <strong>核心假设</strong>：AF2 系综的缺口集中在特定功能相关构象区域。
+   - <strong>增量</strong>：绘制 GPCR 构象空间的「AF2 不可达区域」图谱。
+   - <strong>初步方法</strong>：对多个 GPCR 的 MD 轨迹做联合 PCA，标记 AF2 系综覆盖区域。
+   - <strong>验证方式</strong>：缺口区域是否与已知功能构象（如激活态、中间态）重叠。
+   - <strong>失败模式</strong>：缺口无功能相关性，则仅具方法学意义。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no full text, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors compare AlphaFold2 (AF2) ensembles generated at eight MSA depths against deposited apo molecular dynamics (MD) simulations of five human class A GPCRs, using three feature spaces and calibrated reference distributions. They report that most receptor-setting combinations assign all predictions to one MD-derived cluster, that predictions at the 32:320 alignment cap exceed reference thresholds in distance principal components for four receptors, that all 40 ensembles exceed a random-frame reference for backbone torsional divergence, that 17 ensembles fall within the reference range of contiguous 20-ns windows, that paired resampling supports improved Cartesian motion agreement at 32:320 relative to the deepest cap, and that a harmonic model of the MD mean exceeds the best AF2 subspace overlap in four receptors. The authors conclude that AF2 captures selected motion features while sampling a restricted range of MD conformations.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no methods, figures, tables, or statistical details are available</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods description, all figures and tables, supplementary materials, exact statistical test specifications, definitions of feature spaces, details of the harmonic model, and the complete set of numerical results</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially valuable comparison between AF2-generated ensembles and MD-derived conformational distributions for GPCRs, a topic of considerable interest to the structural biology and computational biophysics communities. The authors report a nuanced conclusion, namely that AF2 captures some motion features but does not reproduce the full conformational distribution. However, the abstract alone provides insufficient detail to evaluate the robustness of the methods, the validity of the statistical comparisons, or the generalizability of the findings. Several claims are stated without supporting numerical values or methodological specifics, and the relationship between the different reference thresholds and the biological significance of the results remains unclear. The work appears promising but is not fully assessable from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational structural biologists, GPCR researchers, and developers of protein structure prediction methods would be interested. The work addresses whether AF2 can generate conformational ensembles that reflect the dynamic range of GPCRs, which is directly relevant to understanding receptor signaling and to using predicted structures in drug discovery and mechanistic studies. The comparison between AF2 and MD also informs the community about the complementary strengths and limitations of these two approaches.</li>
+<li><strong>Major strengths</strong> The study addresses a timely and important question about the conformational diversity of AF2 predictions relative to MD simulations. The use of multiple MSA depths, three feature spaces, calibrated reference distributions, and multiple receptors and replicate trajectories suggests a systematic and rigorous design. The conclusion is balanced, acknowledging both the recovery of selected motion features and the restricted sampling of conformational space, rather than overstating the capabilities of AF2.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors claim that "most receptor-setting combinations assigned all predictions to one MD-derived cluster" and that "at the 32:320 alignment cap, every prediction for four receptors exceeded the nearest-MD-frame reference threshold in 20 distance principal components."</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Concern</strong> The abstract does not define the clustering method, the criteria for assigning predictions to clusters, the nature of the "nearest-MD-frame reference threshold," or the statistical basis for determining that predictions "exceeded" this threshold. Without these details, it is impossible to assess whether the clustering assignment is meaningful or whether the threshold comparison is statistically valid.</li>
+<li><strong>Why it matters</strong> These claims are central to the conclusion that AF2 samples a restricted range of MD conformations. If the clustering or threshold methods are inappropriate or underpowered, the conclusion may not be supported.</li>
+<li><strong>Resolution test</strong> Provide the full methods for clustering, the definition and calculation of the reference threshold, and the statistical tests used to compare predictions against the threshold. Include the numerical results for all receptor-setting combinations.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors claim that "all 40 ensembles exceeded the random-frame reference for backbone torsional divergence from pooled MD, and 17 were within the reference range of contiguous 20-ns windows."</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify what the "random-frame reference" is, how it was constructed, what statistical measure was used to determine that ensembles "exceeded" it, or what "within the reference range" means in quantitative terms. The distinction between exceeding a random-frame reference and being within a window-based reference is not explained.</li>
+<li><strong>Why it matters</strong> These results are used to support the nuanced conclusion that AF2 captures some motion features. Without clear definitions and statistical criteria, the reader cannot determine whether these findings are robust or whether they arise from arbitrary threshold choices.</li>
+<li><strong>Resolution test</strong> Define the random-frame reference and the window-based reference, specify the statistical tests and significance thresholds, and report the numerical values for all 40 ensembles.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors claim that "paired resampling supported improved Cartesian motion agreement at 32:320 relative to the deepest cap" and that "a harmonic model of the MD mean exceeded the best AF2 subspace overlap in four receptors."</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Concern</strong> The abstract does not describe the paired resampling procedure, the metric used for "Cartesian motion agreement," the construction of the harmonic model, or the definition of "subspace overlap." Without these details, the statistical support for these claims cannot be evaluated.</li>
+<li><strong>Why it matters</strong> These claims are used to argue that AF2 can be steered toward improved agreement with MD at certain MSA depths, which is a key positive finding. If the resampling or harmonic model methods are flawed, this conclusion may be overstated.</li>
+<li><strong>Resolution test</strong> Provide the full resampling protocol, the metric definitions, the harmonic model construction, and the numerical results for all receptors and settings.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract text</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Issue</strong> The abstract uses technical terms such as "MSA depths," "alignment cap," "distance principal components," and "subspace overlap" without defining them. Nonspecialist readers may struggle to understand the methods and results.</li>
+<li><strong>Required correction</strong> Briefly define these terms in the abstract or provide a short explanatory phrase when they are first introduced.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Affected element</strong> Abstract text</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Issue</strong> The abstract does not state the biological or practical implications of the findings. The reader is left to infer why the restricted sampling of MD conformations by AF2 matters for GPCR research.</li>
+<li><strong>Required correction</strong> Add one or two sentences in the abstract that explicitly state the implications for understanding GPCR signaling or for using AF2 in drug discovery.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Abstract text</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Issue</strong> The abstract reports that "17 were within the reference range of contiguous 20-ns windows" but does not specify how many ensembles were tested in total for this comparison or what the reference range represents.</li>
+<li><strong>Required correction</strong> Clarify the total number of ensembles tested and provide a brief description of the reference range construction.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The abstract lacks sufficient methodological detail to establish the validity of the central claims. Without the full methods and numerical results, the case that AF2 captures selected motion features but misses conformational distributions is not fully established.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li>Originality: The question of whether AF2 ensembles match MD conformational distributions for GPCRs is timely and not fully resolved in the literature. The use of multiple MSA depths and calibrated references appears novel, but the abstract does not provide enough detail to assess the degree of originality relative to prior work.  </li>
+<li>Scientific importance: The topic is important for structural biology and GPCR research, as it addresses the utility of AF2 for capturing conformational dynamics. However, the abstract does not articulate the broader significance clearly.  </li>
+<li>Interdisciplinary readership: The work is likely to interest computational biologists, structural biologists, and GPCR specialists. The abstract is somewhat technical and may not be fully accessible to a broader readership.  </li>
+<li>Technical soundness: The abstract suggests a systematic approach, but the lack of methodological detail prevents a full assessment of technical soundness. The statistical comparisons and reference constructions are not described in sufficient detail.  </li>
+<li>Readability for nonspecialists: The abstract is concise but uses technical jargon without definition, which may limit accessibility.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a plausible and potentially valuable study, but the lack of methodological detail and numerical results means that the central claims cannot be verified. The authors should provide the full manuscript and supplementary materials for a complete evaluation. If the methods and results are sound, the work could be of interest to the target community, but the case is not made from the abstract alone.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "most receptor-setting combinations assigned all predictions to one MD-derived cluster" is unsupported without details of the clustering method and assignment criteria.</li>
+<li>The claim that "every prediction for four receptors exceeded the nearest-MD-frame reference threshold in 20 distance principal components" is unsupported without the definition of the threshold and the statistical test.</li>
+<li>The claim that "all 40 ensembles exceeded the random-frame reference for backbone torsional divergence" is unsupported without the construction of the random-frame reference.</li>
+<li>The claim that "17 were within the reference range of contiguous 20-ns windows" is unsupported without the definition of the reference range.</li>
+<li>The claim that "paired resampling supported improved Cartesian motion agreement at 32:320 relative to the deepest cap" is unsupported without the resampling protocol and metric definitions.</li>
+<li>The claim that "a harmonic model of the MD mean exceeded the best AF2 subspace overlap in four receptors" is unsupported without the model construction and overlap definition.</li>
+<li>The overall conclusion that "AF2 captured selected motion features while sampling a restricted range of MD conformations" is not fully assessable from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

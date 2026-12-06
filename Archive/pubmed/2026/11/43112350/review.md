@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, methods description, results, conclusions) without figures, tables, or supplementary files
+- **Assessment boundary** Scientific claims, methodological soundness, evidence quality, and internal consistency as presented in the provided text
+- **Shared manuscript claim summary** The authors present ciMIST, a computational framework that infers discrete whole-residue conformational states from atomistic molecular dynamics simulations and models their joint distribution using a maximum-likelihood tree-structured network. They claim this approach enables prediction of allosteric hotspots, local entropies, and global entropy changes that agree with experimental data across PDZ3 and estrogen receptor ligand-binding domains, and that comparing entropy networks across steroid receptors recovers phylogenetic relationships.
+- **Visible evidence base** Text descriptions of results, statistical correlations, and comparisons to experimental data; references to figures and supplementary materials that were not provided
+- **Missing materials affecting confidence** All figures, tables, supplementary files, methods details, simulation parameters, and experimental datasets referenced in the text; the full Methods section is not included
+
+## Reviewer
+- **Overall assessment** The manuscript presents an ambitious and potentially valuable framework for extracting thermodynamic information from molecular dynamics simulations. The core idea of using tree-structured probabilistic models to capture sparse networks of conformational coupling is conceptually appealing and the authors demonstrate several correlations with experimental data. However, the provided text lacks the methodological detail and figure evidence necessary to evaluate the technical soundness of the approach. The claims of quantitative agreement with calorimetry, correlation with HDX and NMR data, and phylogenetic recapitulation are stated but cannot be verified from the supplied material. The conceptual framing of "geometric bits" and "digital signals" is provocative but the evidence that fluctuations are truly digital rather than continuous is not established.
+- **Who would be interested in the results, and why** Computational biophysicists and protein chemists studying allostery, molecular dynamics method developers, and researchers interested in information-theoretic approaches to biomolecular function. The framework could also interest experimentalists studying allosteric regulation in PDZ domains and nuclear receptors, as it offers a route to interpret simulation data in terms of experimentally testable predictions.
+- **Major strengths** The conceptual framework addresses a real gap in the field by attempting to connect atomistic simulations to experimentally measurable thermodynamic quantities through a tractable probabilistic model. The use of tree-structured networks is computationally efficient and provides interpretable decompositions of entropy. The authors demonstrate awareness of limitations, such as the need to compare with calorimetry through differences between states to cancel solvent contributions. The application to multiple protein systems and the attempt to connect entropy networks to phylogeny is ambitious and potentially impactful.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that ciMIST provides "self-consistent calculation of entropy contributions of arbitrary amino acid subsets" and that global entropy predictions agree with calorimetry "to within measurement uncertainty"
+  - **Evidence pointer** Abstract; Results sections on PDZ3 and ERα; Figure 2F and Figure 3F (not provided)
+  - **Concern** The text states that ciMIST-predicted entropy differences are "within 1–2 kcal mol–1 of experimental values" for ERα and that TΔΔS "falls within statistical uncertainty of experiment," but the methods for calculating entropy from the tree model, the uncertainty quantification, and the comparison to calorimetry are not described in sufficient detail in the provided text. The relationship between the tree-structured model's entropy and the full thermodynamic entropy of the protein is not established. The text acknowledges that only conformational entropy is estimated, but the magnitude of neglected contributions (vibrational, solvent, ligand) is not discussed.
+  - **Why it matters** The central quantitative claim of the paper is that ciMIST predictions match experimental thermodynamics. Without a clear derivation of how the tree model's entropy relates to measurable quantities, and without details on how uncertainties are propagated, the agreement could be coincidental or the uncertainty estimates could be overly optimistic.
+  - **Resolution test** Provide a complete derivation of the entropy calculation, including how the tree approximation bounds the true entropy, and show explicit comparisons with experimental values including error bars on both simulation and experimental sides. Demonstrate that the uncertainty quantification captures finite-sampling effects and model-selection uncertainty.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality
+  - **Claim pointer** The claim that ciMIST identifies "allosteric hotspots at residue-scale precision across a saturation mutagenesis library" for PDZ3
+  - **Evidence pointer** Results section on PDZ3; Figure 2E (not provided)
+  - **Concern** The text reports a Bayesian GLM with credible intervals for coefficients, but the actual correlation coefficient between ciMIST features and experimental allosteric propensities is not stated. The text says "excellent correlation" but does not provide the value. The choice of features (marginal entropy and neighbor-summed MI) is justified post hoc, and it is unclear whether these features were selected based on the experimental data or a priori.
+  - **Why it matters** The predictive claim is central to the paper's thesis that entropy networks encode allosteric function. Without a quantitative correlation value and a clear statement of feature selection methodology, the strength of the claim cannot be assessed.
+  - **Resolution test** Report the correlation coefficient and its uncertainty, describe the model selection procedure, and ideally validate on held-out data or a second protein system.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that comparing entropy networks across steroid receptors "recovers phylogeny" and that this indicates evolutionary conservation of information-processing networks
+  - **Evidence pointer** Results section on steroid receptors; Figure 6B and 6C (not provided)
+  - **Concern** The text states that entropy-based distances recapitulate the accepted phylogeny, but the method for comparing entropy vectors across proteins with different sequences is not described. The alignment of entropy contributions is mentioned but the details of how residues are matched, how gaps are handled, and how the distance metric is defined are absent. The claim that RMSF and TM-scores do not recover phylogeny is stated without quantitative comparison.
+  - **Why it matters** This is the most speculative claim in the paper and the one most likely to be contested. If the entropy-based phylogeny is trivially related to sequence similarity (e.g., through alignment artifacts), the claim would be circular.
+  - **Resolution test** Describe the alignment and distance calculation in detail, show the actual trees, and demonstrate that the entropy-based tree is not simply a recapitulation of sequence similarity by controlling for sequence identity.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Conceptual framing
+  - **Claim pointer** The claim that protein fluctuations encode "geometric bits" and that proteins transmit "digital signals"
+  - **Evidence pointer** Abstract; Conclusions
+  - **Concern** The digital/analog framing is used throughout the paper, but the evidence that conformational states are discrete and that information transmission is digital rather than graded is not presented. The authors note that residues typically have fewer than 10 conformations, but this does not establish that the system operates in a digital regime. The relationship between the tree model's discrete states and the continuous energy landscape is not discussed.
+  - **Why it matters** The title and framing of the paper depend on this digital interpretation. If the discreteness is an artifact of the clustering procedure rather than a physical property, the central metaphor would be misleading.
+  - **Resolution test** Provide evidence that the discrete states correspond to physically meaningful basins (e.g., metastable states in the free energy landscape) and that information transmission is robust to perturbations in a way that is characteristic of digital rather than analog systems.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Introduction, description of existing methods
+  - **Evidence pointer** Introduction, paragraph 3
+  - **Issue** The text states that "we leverage the discreteness of free energy wells in dihedral angle degrees of freedom" and "sparsity of intra-protein couplings" as building on past work, but the specific prior work is not cited in the provided text.
+  - **Required correction** Add citations to the specific prior work on discrete dihedral states and sparse coupling inference.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods description
+  - **Evidence pointer** Results section on ciMIST; "Materials and Methods" referenced but not provided
+  - **Issue** The text mentions "over-parameterized von Mises mixture models" and DBSCAN clustering with "minimum cluster probability of 0.01" but does not describe how these parameters were chosen or whether results are sensitive to them.
+  - **Required correction** Provide a sensitivity analysis or justify the parameter choices in the Methods section.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Statistical rigor
+  - **Affected element** Correlation analyses
+  - **Evidence pointer** Results sections on PDZ3 and ERα; Figures 2E, 3E, 5D
+  - **Issue** The text reports Pearson correlation coefficients and p-values for comparisons with HDX and NMR data, but does not state whether these correlations are corrected for multiple comparisons or whether the data points are independent.
+  - **Required correction** State the number of comparisons made and whether corrections were applied, or justify the absence of correction.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Discussion of limitations
+  - **Evidence pointer** Conclusions
+  - **Issue** The text acknowledges that the tree approximation may not be exact but does not discuss the potential impact of the approximation on the biological conclusions.
+  - **Required correction** Add a paragraph discussing the limitations of the tree approximation and the conditions under which it might fail.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Abstract and throughout
+  - **Evidence pointer** Abstract
+  - **Issue** The term "geometric bits" is introduced without a formal definition. The relationship between conformational states and bits is not made precise.
+  - **Required correction** Define the term formally or replace with more standard terminology.
+
+## Risk / unsupported claims
+- The claim that ciMIST predictions agree with calorimetry "to within measurement uncertainty" is not verifiable from the provided text, as the comparison methodology and uncertainty estimates are not described.
+- The claim that entropy networks recover phylogeny is stated without showing the actual trees or describing the distance metric.
+- The claim that "residue-level fluctuations encode geometric bits" implies a digital information-processing framework that is not established by the evidence presented.
+- The claim that the tree approximation is "a good approximation for all proteins studied" is stated without quantitative criteria for what constitutes "good."
+- The claim that ciMIST provides "self-consistent calculation of entropy contributions of arbitrary amino acid subsets" is not supported by a derivation or validation in the provided text.
+- The claim that the framework "enables direct prediction of diverse experimental measurements" is overstated given that only correlations with specific datasets are reported, and the predictive power is not demonstrated on held-out data.

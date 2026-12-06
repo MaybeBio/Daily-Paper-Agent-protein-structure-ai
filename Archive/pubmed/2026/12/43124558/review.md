@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract, without access to full methods, data, or figures
+- **Shared manuscript claim summary** The authors evaluate eight machine-learning docking tools and AutoDock Vina on a curated set of 210 enzyme-substrate complexes, reporting low geometric accuracy and physical plausibility for ML tools, superior active-site localization by co-folding models, performance variation by metal-ion class, and a recommendation for data-centric strategies over parameter-heavy architectures.
+- **Visible evidence base** Abstract text only; no methods, tables, figures, or supplementary material provided
+- **Missing materials affecting confidence** Full methods, dataset curation details, tool versions and parameters, evaluation metrics definitions, statistical analyses, and all numerical results beyond the reported hit rates
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable benchmarking study addressing an important gap in enzyme-substrate complex prediction. The finding that co-folding models localize active sites well but fail on full complex geometry is interesting and actionable. However, the abstract alone provides insufficient detail to assess methodological rigor, statistical robustness, or the validity of the comparative claims. The recommendation favoring data-centric strategies over parameter-heavy architectures appears under-supported by the evidence summarized.
+- **Who would be interested in the results, and why** Computational biologists, structural bioinformaticians, and developers of ML-based docking and co-folding tools would find these results relevant for benchmarking and method development. Experimental enzymologists seeking practical guidance on choosing prediction tools for substrate complex modeling may also be interested, particularly given the metal-ion class-specific findings.
+- **Major strengths** The study addresses a timely and underexplored problem, namely enzyme-substrate complex prediction as distinct from general protein-ligand docking. The use of a curated, non-redundant dataset with three metal-ion classes provides a structured comparison framework. Including a physics-based reference method is a sensible baseline choice. The observation that a smaller model (DynamicBind) matches larger co-folding tools is a notable and potentially useful insight.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The claim that "all ML-based docking tools had low geometric accuracy and physical plausibility, with fewer than 10% hit rates at the stricter 2 A threshold"  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The abstract reports a single hit-rate statistic without specifying how it was computed, which substrate atoms were used for RMSD, whether the 2 A threshold was applied to the top-ranked pose or across multiple poses, or how physical plausibility was assessed. No confidence intervals, statistical comparisons between tools, or per-class breakdowns are provided.  
+  - **Why it matters** Without these details, the reader cannot determine whether the reported failure is an artifact of the evaluation protocol, a consequence of tool parameter settings, or a genuine limitation of the methods. The central negative result is therefore not verifiable from the supplied material.  
+  - **Resolution test** Provide a detailed methods section describing the RMSD calculation, pose selection protocol, physical plausibility criteria, and statistical tests comparing tools and classes. Report per-tool and per-class hit rates with confidence intervals.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The claim that "co-folding tools such as AlphaFold3 and Boltz-2 excelled at active-site localization"  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The abstract does not define "active-site localization" as a metric, nor does it state how it was measured or compared across tools. It is unclear whether this refers to the predicted ligand position relative to the catalytic residues, the confidence of the model in that region, or some other criterion.  
+  - **Why it matters** This is a key positive finding that distinguishes co-folding tools from docking tools. If the metric is not rigorously defined and validated, the claim is not interpretable or reproducible.  
+  - **Resolution test** Define the active-site localization metric explicitly, describe how it was computed for each tool, and provide quantitative results with statistical comparisons.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Scientific importance  
+  - **Claim pointer** The claim that "better performances for complex structure prediction may be achieved with data-centric strategies including molecular dynamics simulations rather than parameter-heavy ML architectures"  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** This recommendation appears to extend beyond the reported results. The abstract does not describe any molecular dynamics simulations or data-centric strategies that were tested. The claim is presented as a suggestion, but it is not clear what evidence in the study supports it.  
+  - **Why it matters** If the authors intend this as a conclusion, it requires direct comparative evidence. If it is speculation, it should be framed as such. As written, it risks overstating the implications of the study.  
+  - **Resolution test** Either remove or explicitly label this as a hypothesis, or provide comparative results from molecular dynamics or data-centric approaches tested on the same dataset.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Reproducibility  
+  - **Claim pointer** The claim that the dataset is "curated" and "non-redundant" with 210 complexes "equally divided" into three classes  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** No details are given on the curation criteria, redundancy threshold, source databases, or how metal-ion class assignment was determined. The equal division into three classes of 70 complexes each is stated but not verifiable.  
+  - **Why it matters** Dataset composition is foundational to the validity of all comparative claims. Without curation details, the generalizability of the findings cannot be assessed.  
+  - **Resolution test** Provide a full description of the dataset construction, including source, filtering criteria, redundancy removal method, and class assignment rules, ideally in a supplementary table.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Abstract wording  
+  - **Evidence pointer** Abstract, sentence on "fewer than 10% hit rates"  
+  - **Issue** The phrase "at the stricter 2 A threshold" implies a less strict threshold was also used, but no other threshold is mentioned.  
+  - **Required correction** Specify the full range of thresholds tested or remove the comparative wording.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Tool list  
+  - **Evidence pointer** Abstract, "eight machine-learning docking tools"  
+  - **Issue** The names of the eight tools are not listed, which limits the reader's ability to contextualize the results.  
+  - **Required correction** List all tool names in the abstract or indicate that they are provided in the main text.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Statistical reporting  
+  - **Affected element** Performance variation by class  
+  - **Evidence pointer** Abstract, "many algorithms performed better for class C enzymes, and worse for class B enzymes"  
+  - **Issue** No effect sizes or significance values are reported for the class-dependent performance differences.  
+  - **Required correction** Report statistical measures supporting the class-based comparisons.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The core comparative claims and the forward-looking recommendation cannot be evaluated without the missing methodological and statistical details.
+- **Assessment against Nature-style criteria**  
+  - Originality: The focus on enzyme-substrate complexes and the systematic comparison across metal-ion classes is a relatively fresh angle, though the general problem of ML docking accuracy is well studied.  
+  - Scientific importance: The findings could inform tool selection and future method development, but the importance is contingent on the robustness of the evaluation, which is not yet established.  
+  - Interdisciplinary readership: The topic bridges machine learning, structural biology, and enzymology, which could attract a broad audience if the results are presented accessibly.  
+  - Technical soundness: Not assessable from the abstract alone; the missing methodological details are substantial.  
+  - Readability for nonspecialists: The abstract is concise and largely accessible, but terms like "co-folding" and "RMSD" are used without definition, which may hinder nonspecialist comprehension.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting premise, but the absence of methodological detail and statistical support prevents verification of the central claims. A revised submission with full methods, quantitative results, and clearly defined metrics would be needed to assess whether the case is made.
+
+## Risk / unsupported claims
+- The claim that ML docking tools fail at physical plausibility is unsupported without a defined plausibility metric.
+- The claim that co-folding tools excel at active-site localization is unsupported without a defined metric or quantitative results.
+- The recommendation favoring data-centric strategies over parameter-heavy architectures is unsupported by any comparative evidence in the abstract.
+- The dataset description as "curated" and "non-redundant" is unverifiable without curation details.
+- The class-dependent performance differences are reported without statistical support.

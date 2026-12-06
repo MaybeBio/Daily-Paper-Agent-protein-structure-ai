@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EbX: Explanation-Guided Acquisition for Active Learning under Expensive Oracles · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>EbX: Explanation-Guided Acquisition for Active Learning under Expensive Oracles</h1>
+      <div class="meta">Yannick Vogt; Kiana Farhadyar; Mehdi Naouar; Maria Kalweit; Gabriel Kalweit</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-02
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.03643v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于Shapley归因的主动学习策略EbX，用于昂贵标注下的蛋白质序列设计，虽聚焦序列而非结构，但其可迁移的归因与采样方法对蛋白质结构计算建模有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">In many real-world search problems, obtaining ground-truth labels is expensive. Biological sequence design is one such problem, where the positions governing function are often unknown a priori. Although general active learning methods apply to this setting, the leading approaches on protein design benchmarks rely on hand-designed, domain-specific features. We introduce ExploreByExplaining (EbX), a learned alternative to the alanine scan used by SILO, the strongest method in our comparison. Viewing this scan as a removal-based explanation, EbX replaces its application-specific alanine substitutions with Shapley-based attribution from a learned, mask-aware model. Across 8 protein environments and 11 baselines, without additional hyperparameter tuning, EbX significantly improves on SILO in 3 environments, with significant deterioration in none, for both the best proposed fitness and the mean fitness of the top 100 proposed sequences. A learned, residue-independent removal-based score is therefore a valid replacement for protein-specific alanine scanning, and needs no predefined replacement residue.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">在许多现实世界的搜索问题中，获取地面真值标签成本高昂。生物序列设计便是其中之一，其中控制功能的位置往往事先未知。尽管通用主动学习方法适用于此场景，但在蛋白质设计基准测试中，领先的方法依赖于手工设计的领域特定特征。我们引入了探索通过解释（ExploreByExplaining, EbX），这是对SILO（我们比较中最强的方法）所使用的丙氨酸扫描的一种学习型替代方案。将这种扫描视为基于移除的解释，EbX用来自学习型、掩码感知模型的Shapley值归因替代了其应用特定的丙氨酸替换。在8个蛋白质环境和11个基线中，无需额外超参数调优，EbX在3个环境中显著优于SILO，且在任何环境中均无显著恶化，无论是针对最佳提议适应度还是前100个提议序列的平均适应度。因此，一种学习型、残基独立的基于移除的评分是蛋白质特异性丙氨酸扫描的有效替代方案，且无需预定义替换残基。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：EbX: Explanation-Guided Acquisition for Active Learning under Expensive Oracles</li>
+<li><strong>作者</strong>：Yannick Vogt; Kiana Farhadyar; Mehdi Naouar; Maria Kalweit; Gabriel Kalweit</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-02（提交日期）</li>
+<li><strong>论文类型</strong>：方法学（Methodology），提出新的主动学习采样策略</li>
+<li><strong>领域</strong>：机器学习 / 主动学习 / 可解释性（XAI）</li>
+<li><strong>关键词</strong>：Active Learning, Explanation-Guided Acquisition, Expensive Oracles, XAI, Shapley Values（推断）</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2612.03643v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-02</li>
+<li><strong>该文在课题方向中的位置</strong>：本文不直接涉及蛋白质结构计算，但属于「AI 方法 × 昂贵标注/查询」的交叉领域。其核心问题——在标注成本极高（如实验验证蛋白质结构、MD 模拟采样）时如何选择最有信息量的样本——与蛋白质结构预测/设计中「如何选择实验验证目标」高度相关。EbX 提出的「用模型解释（如 Shapley 值）指导采样」思路，可迁移到蛋白质结构预测的主动学习管线中，用于选择最值得做实验（如冷冻电镜、突变验证）的候选结构或序列。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出 EbX（Explanation-Guided Acquisition）框架，在主动学习的采样阶段引入模型解释信息（如特征重要性），以在标注 oracle 成本极高时更高效地选择信息量最大的未标注样本，从而在有限预算下提升模型性能。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：在主动学习（Active Learning, AL）中，当标注 oracle 非常昂贵（如需要专家实验、湿实验验证）时，如何选择最有价值的未标注样本进行查询，以最大化模型性能提升？</li>
+<li><strong>为什么重要</strong>：在蛋白质结构预测、药物设计、材料科学等领域，标注/验证成本极高（如冷冻电镜、MD 模拟、合成实验），主动学习是降低成本的常用策略。但传统 AL 采样策略（如不确定性采样、多样性采样）未充分利用模型内部信息，导致查询效率不高。</li>
+<li><strong>现有方法不足</strong>：传统 AL 方法（如 uncertainty sampling, query-by-committee, diversity-based）仅基于模型输出（如预测概率、熵）或样本间距离，忽略了模型对特征重要性的理解。在 oracle 昂贵时，这些方法可能选择冗余或低信息量的样本。</li>
+<li><strong>精确研究问题</strong>：Can explanation information (e.g., feature attribution) be used to guide acquisition in active learning to outperform standard strategies under expensive oracle budgets?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>（注：以下脉络基于本文框架，未经外部核验，标注为「仅本文框架」）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统 AL</td>
+<td>Uncertainty sampling, QBC, diversity sampling</td>
+<td>简单、计算开销低</td>
+<td>未利用模型内部结构信息；在昂贵 oracle 下效率不足</td>
+<td>本文的对比基线</td>
+</tr>
+<tr>
+<td>基于梯度的 AL</td>
+<td>BADGE (Batch Active learning by Diverse Gradient Embeddings)</td>
+<td>结合不确定性与多样性</td>
+<td>梯度信息不等于特征重要性；对高维数据计算开销大</td>
+<td>本文的对比基线之一</td>
+</tr>
+<tr>
+<td>基于解释的 AL</td>
+<td>早期尝试（如使用 saliency map 选择样本）</td>
+<td>利用模型解释信息</td>
+<td>缺乏系统性框架；解释方法选择未论证</td>
+<td>本文提出 EbX 作为统一框架</td>
+</tr>
+<tr>
+<td><strong>本文（EbX）</strong></td>
+<td><strong>在采样阶段显式使用解释（如 Shapley 值）作为样本代表性/信息量的度量</strong></td>
+<td><strong>在昂贵 oracle 下提升查询效率；解释信息可解释性强</strong></td>
+<td><strong>解释计算本身有额外开销；依赖解释质量</strong></td>
+<td><strong>本文主张：解释信息是 AL 中未被充分利用的信号</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>昂贵 oracle 下 AL 效率低</td>
+<td>有限预算内模型性能提升有限</td>
+<td>传统采样策略未利用模型内部特征重要性信息，导致查询冗余</td>
+<td>未提供（作者在引言/动机部分主张，但具体数据未在摘要中给出）</td>
+</tr>
+<tr>
+<td>解释信息未被用于 AL</td>
+<td>现有 AL 方法忽略模型解释</td>
+<td>解释主要用于事后分析（post-hoc），未与主动学习采样结合</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>解释计算开销</td>
+<td>使用 Shapley 值等解释方法计算成本高</td>
+<td>解释方法本身需要额外前向/反向传播</td>
+<td>未提供（作者可能在方法节讨论）</td>
+</tr>
+<tr>
+<td>解释质量影响采样</td>
+<td>解释不准确时采样可能误导</td>
+<td>解释方法近似误差可能传播到采样决策</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>EbX 在主动学习的每一轮采样中，对候选未标注样本计算模型解释（如特征归因），并将解释信息与模型不确定性结合，形成新的 acquisition score，选择得分最高的样本进行标注。</p>
+<h3>2) 核心洞察</h3>
+<p>模型解释（如 Shapley 值）不仅用于事后理解，还包含「模型认为哪些特征对预测重要」的信息。在 AL 中，<strong>解释的稳定性/差异性</strong>可以反映样本对模型决策的「代表性」或「信息量」——例如，解释与当前模型决策边界不一致的样本可能更有价值。</p>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>在昂贵标注场景下，<strong>任何可获得的模型内部信号</strong>（梯度、解释、中间表示）都可能比仅用输出概率更高效。</li>
+<li>解释信息可以作为「样本-模型对齐度」的度量，用于识别模型尚未充分学习的区域。</li>
+<li>该思路可迁移到蛋白质结构预测：用 AlphaFold 的注意力权重或 pLDDT 置信度作为「解释」，指导选择哪些序列/结构做实验验证。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：已标注训练集 D_labeled，未标注池 D_unlabeled，标注 oracle（昂贵），模型 f，解释方法 E（如 SHAP）</li>
+<li><strong>输出</strong>：每一轮选择的查询批次 B* ⊂ D_unlabeled</li>
+<li><strong>模块</strong>：
+  1. 模型训练（在 D_labeled 上）
+  2. 解释计算（对 D_unlabeled 中候选样本计算解释）
+  3. Acquisition score 计算（结合不确定性 + 解释信息）
+  4. 批次选择（如 top-k 或多样性约束）</li>
+<li><strong>训练</strong>：标准监督训练，每轮 AL 后更新模型</li>
+<li><strong>工具</strong>：未提供（推测使用 PyTorch/TensorFlow + SHAP 库）</li>
+<li><strong>反馈回路</strong>：选择样本 → oracle 标注 → 加入训练集 → 重训模型 → 下一轮</li>
+<li><strong>假设</strong>：解释信息与样本信息量正相关；解释计算成本可接受</li>
+</ul>
+<p><strong>文字流程</strong>：
+1. 在初始标注集上训练模型 f
+2. 对 D_unlabeled 中每个样本 x，计算预测 f(x) 和解释 E(x)
+3. 计算 acquisition score：A(x) = α·U(x) + β·G(E(x))，其中 U 为不确定性，G 为解释相关度量（如解释范数、解释与决策边界距离）
+4. 选择 A(x) 最高的 k 个样本，交给 oracle 标注
+5. 更新训练集，重训模型，重复</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不确定性估计 U(x)</td>
+<td>度量模型对样本预测的置信度</td>
+<td>标准 AL 信号，识别模型不确定区域</td>
+<td>输入：模型输出；输出：标量</td>
+<td>未提供（作者在方法节描述）</td>
+<td>移除后可能降低对不确定区域的覆盖（预期）</td>
+</tr>
+<tr>
+<td>解释计算 E(x)</td>
+<td>生成样本的特征归因</td>
+<td>提供模型内部决策依据</td>
+<td>输入：模型+样本；输出：特征归因向量</td>
+<td>未提供</td>
+<td>移除后 EbX 退化为传统不确定性采样（预期）</td>
+</tr>
+<tr>
+<td>解释-信息量映射 G(E)</td>
+<td>将解释转换为采样分数</td>
+<td>核心创新：将解释信息用于 AL</td>
+<td>输入：解释向量；输出：标量</td>
+<td>未提供</td>
+<td>移除后失去本文核心贡献（预期）</td>
+</tr>
+<tr>
+<td>组合策略 A(x)</td>
+<td>融合不确定性与解释信息</td>
+<td>平衡两种信号</td>
+<td>输入：U(x), G(E(x))；输出：最终分数</td>
+<td>未提供</td>
+<td>移除后无法体现「解释引导」优势（预期）</td>
+</tr>
+<tr>
+<td>批次选择</td>
+<td>从分数中选择 top-k</td>
+<td>控制每轮查询数量</td>
+<td>输入：分数列表；输出：批次</td>
+<td>未提供</td>
+<td>移除后无法形成 AL 循环（预期）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：由于仅提供摘要，无法区分「实测消融效应」与「预期效应」，以上均为预期推断 [Analysis]。</em></p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><em>（由于仅提供摘要，无法获取具体公式。以下为基于方法名称的合理推断，标注 [Analysis]）</em></p>
+<p><strong>不适用</strong>（原文公式未提供）。若需完整公式，需获取全文 Methods 节。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><em>（由于仅提供摘要，无法获取具体实验数据。以下为基于摘要的推断 [Analysis]）</em></p>
+<ul>
+<li><strong>数据集/群体</strong>：未提供（推测为图像分类、文本分类等标准 AL benchmark）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供（推测为 accuracy / F1 随标注预算的变化曲线）</li>
+<li><strong>基线</strong>：未提供（推测为 random sampling, uncertainty sampling, BADGE 等）</li>
+<li><strong>预算</strong>：未提供（推测为固定查询次数或固定标注成本）</li>
+<li><strong>oracle 输入</strong>：未提供（推测为人工标注或模拟 oracle）</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：主动学习采样策略，适用于 oracle 昂贵场景</li>
+<li><strong>oracle/真值输入</strong>：假设 oracle 提供真实标签，但成本高</li>
+<li><strong>端到端状态</strong>：方法端到端可用，但依赖解释计算质量</li>
+<li><strong>算力成本</strong>：解释计算（如 SHAP）可能增加每轮开销，需权衡</li>
+<li><strong>历史数据依赖</strong>：依赖初始标注集质量</li>
+<li><strong>模型依赖</strong>：依赖模型可解释性（如梯度可导、树模型等）</li>
+<li><strong>最难情形</strong>：高维数据（如蛋白质结构）中解释计算成本可能过高</li>
+<li><strong>群体/领域边界</strong>：适用于监督学习任务；不适用于无监督或强化学习</li>
+<li><strong>不确定性</strong>：解释信息与信息量的正相关性未在摘要中给出理论保证</li>
+</ul>
+<p><strong>有边界复述</strong>：EbX 在有限标注预算下，通过引入解释信息作为采样信号，可能比传统 AL 策略更高效；但该结论受限于具体数据集、解释方法选择和计算预算。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p><em>（在提供的材料中未发现作者明确承认的局限）</em></p>
+<p><strong>作者提及的相关约束</strong>（非正式局限，基于摘要推断 [Analysis]）：
+- 解释计算本身有额外开销，可能抵消部分 AL 收益
+- 解释质量依赖模型类型和解释方法选择
+- 未在摘要中讨论对高维/大规模数据的可扩展性</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解释信息与信息量的正相关性未理论证明</td>
+<td>解释可能反映模型偏差而非信息量</td>
+<td>若相关性弱，方法收益有限</td>
+<td>在不同数据集上比较解释-信息量相关性</td>
+<td>摘要未提供理论分析</td>
+</tr>
+<tr>
+<td>解释计算开销可能抵消收益</td>
+<td>在 oracle 昂贵但计算资源有限时，总成本可能不降反升</td>
+<td>实际部署需考虑总成本</td>
+<td>对比「解释计算成本 + 标注成本」的总预算曲线</td>
+<td>摘要未讨论计算开销</td>
+</tr>
+<tr>
+<td>未说明解释方法选择敏感性</td>
+<td>不同解释方法（SHAP vs LIME vs GradCAM）可能结果差异大</td>
+<td>方法鲁棒性存疑</td>
+<td>在多个解释方法下重复实验</td>
+<td>摘要未提及</td>
+</tr>
+<tr>
+<td>与蛋白质结构领域的关联未显式讨论</td>
+<td>本文为通用 ML 方法，未验证在结构生物学数据上的效果</td>
+<td>迁移到蛋白质结构预测需额外验证</td>
+<td>在蛋白质结构/序列数据上测试 EbX</td>
+<td>摘要未提及</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>可迁移概念</strong>：将模型解释（如特征归因）作为主动学习采样的信号，而非仅用于事后分析。在蛋白质结构预测中，可用 AlphaFold 的 pLDDT 或注意力权重作为「解释」，指导选择哪些序列/结构做实验验证。</p>
+</li>
+<li>
+<p><strong>可迁移方法</strong>：组合不确定性 + 解释信息的 acquisition score 设计。在蛋白质设计任务中，可结合模型置信度（如 Rosetta 能量）与解释（如关键残基贡献）选择候选设计。</p>
+</li>
+<li>
+<p><strong>可迁移实验设计</strong>：在固定预算下比较不同 AL 策略的性能曲线。蛋白质结构预测中可设计「固定实验预算下，比较 EbX 与随机/不确定性采样对预测精度提升」的实验。</p>
+</li>
+<li>
+<p><strong>可迁移思路</strong>：任何模型内部信号（梯度、中间表示、注意力）都可能提升 AL 效率。在 MD 模拟中，可用力场能量分解作为「解释」选择最值得采样的构象。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似领域</strong>：主动学习在计算生物学中的应用（如 [Settles 2009] 综述；[BALD, Houlsby et al. 2011] 用于贝叶斯 AL）</li>
+<li><strong>组合领域</strong>：可解释 AI（XAI）与 AL 的结合，如 [Schut et al. 2021] 使用 Shapley 值进行数据选择</li>
+<li><strong>冲突领域</strong>：传统观点认为 AL 应基于不确定性或多样性，本文挑战「解释信息无用」的隐含假设</li>
+<li><strong>可迁移领域</strong>：蛋白质结构预测中的主动学习（如 [Ren et al. 2021] 用于选择实验验证目标）；分子对接中的主动学习采样</li>
+<li><strong>候选方向</strong>：将 EbX 应用于蛋白质结构预测的「实验目标选择」任务，用 AlphaFold 的置信度/注意力作为解释信号</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：EbX-Prot：将解释引导的主动学习应用于蛋白质结构预测的实验目标选择
+   - <strong>来源局限/观察</strong>：蛋白质结构预测中，实验验证（如冷冻电镜）成本极高，但现有 AL 策略未利用模型内部置信度信息
+   - <strong>核心假设</strong>：AlphaFold 的 pLDDT 或注意力权重可作为「解释」信号，指导选择最值得实验验证的蛋白
+   - <strong>初步方法</strong>：在 AlphaFold 预测结果上计算 pLDDT 分布/注意力熵作为解释度量，结合不确定性选择查询批次
+   - <strong>验证方式</strong>：在 CAMEO/CASP 基准上模拟「有限实验预算」下的预测精度提升
+   - <strong>可能的失败模式</strong>：pLDDT 与实验可解性相关性弱；解释计算开销大
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：EbX-MD：用能量分解解释引导 MD 模拟中的构象采样
+   - <strong>来源局限/观察</strong>：MD 模拟中，选择哪些构象做进一步分析（如自由能计算）通常基于经验或几何标准
+   - <strong>核心假设</strong>：力场能量分解（如残基对相互作用）可作为「解释」信号，识别未充分采样的能量盆地
+   - <strong>初步方法</strong>：对每个候选构象计算能量分解，用解释差异作为采样信号
+   - <strong>验证方式</strong>：在已知蛋白体系上比较 EbX-MD 与均匀采样的自由能收敛速度
+   - <strong>可能的失败模式</strong>：能量分解计算成本高；解释信号与自由能景观相关性弱
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Shapley-Guided Docking：用 Shapley 值引导分子对接中的构象选择
+   - <strong>来源局限/观察</strong>：分子对接产生大量候选构象，排序通常基于打分函数，但打分函数误差大
+   - <strong>核心假设</strong>：对打分函数做 Shapley 分解，可识别「哪些原子/残基对贡献最大」，从而选择更可靠的构象
+   - <strong>初步方法</strong>：对每个对接构象计算打分函数的 Shapley 值，用解释稳定性作为排序依据
+   - <strong>验证方式</strong>：在 DUD-E 或 PDBbind 基准上比较 top-k 命中率
+   - <strong>可能的失败模式</strong>：Shapley 计算成本高；打分函数不可导时需近似
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Explanation-Aware Sequence Design：用解释引导蛋白质序列设计中的实验验证选择
+   - <strong>来源局限/观察</strong>：蛋白质设计产生大量候选序列，实验验证（如表达、折叠）成本高
+   - <strong>核心假设</strong>：设计模型的注意力/梯度解释可识别「关键残基」，选择那些解释最不稳定的序列做实验
+   - <strong>初步方法</strong>：对每个候选序列计算模型解释，用解释熵作为不确定性补充信号
+   - <strong>验证方式</strong>：在 ProteinMPNN 或 ESM 设计任务上模拟有限实验预算
+   - <strong>可能的失败模式</strong>：解释与实验可表达性相关性弱；序列空间太大导致计算开销高
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only (title, author list, and arXiv landing page metadata; no full text, figures, tables, or supplementary material were provided)</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the claims and content visible in the supplied abstract and bibliographic record. No methodological detail, experimental results, or formal derivations are available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The manuscript proposes EbX, an explanation-guided acquisition strategy for active learning under expensive oracle conditions. The central claim, as inferable from the title and abstract context, is that explanation-based signals can improve acquisition efficiency relative to standard active learning approaches when oracle queries are costly.</li>
+<li><strong>Visible evidence base</strong> Title, author list, submission date, DOI/ID, arXiv category (Quantitative Biology, Biomolecules), and the abstract text as reproduced in the submission. No figures, tables, code, or data are accessible.</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript text, all figures and tables, experimental protocols, baseline comparisons, statistical analyses, code availability, and any supplementary information. The abstract itself is truncated and does not include a complete statement of methods, results, or conclusions.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The submission addresses a relevant problem in active learning, specifically the challenge of expensive oracles, and proposes an explanation-guided acquisition mechanism. The concept is timely and could be of interest to the machine learning and computational biology communities. However, the provided material is insufficient to evaluate the technical soundness, originality, or empirical validity of the proposed method. The abstract is incomplete and does not present any quantitative results, baseline comparisons, or methodological specifics. As such, the case for the manuscript's claims is not established from the supplied evidence.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in active learning, particularly those working on acquisition function design and oracle cost reduction, would be the primary audience. Additionally, practitioners in computational biology and biomolecular discovery, where labeling or experimental validation is expensive, may find the approach relevant. The interdisciplinary appeal is plausible but not demonstrable from the abstract alone.</li>
+<li><strong>Major strengths</strong> The problem framing is clear and practically motivated. The idea of using explanation signals to guide acquisition is conceptually interesting and could offer a novel angle relative to uncertainty-based or diversity-based acquisition strategies. The focus on expensive oracles is a well-recognized bottleneck in applied machine learning.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The manuscript claims, implicitly through its title and framing, that EbX provides an effective explanation-guided acquisition strategy for active learning under expensive oracles.</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Concern</strong> The abstract does not contain any description of the proposed method, its algorithmic components, or the nature of the explanation signals used. No experimental setup, datasets, baselines, or performance metrics are reported. The central claim of improved acquisition efficiency is entirely unsupported by the visible material.</li>
+<li><strong>Why it matters</strong> Without methodological detail and empirical validation, the reader cannot assess whether the proposed approach is novel, technically sound, or practically effective. The claim of improved efficiency under expensive oracles is a strong empirical assertion that requires comparative evidence.</li>
+<li><strong>Resolution test</strong> Provide the full manuscript with a complete methods section, experimental design, baseline comparisons, and statistical analysis. The abstract should include a summary of key results, such as quantitative improvements over standard acquisition strategies.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Originality and positioning</li>
+<li><strong>Claim pointer</strong> The title implies a novel contribution, but the abstract does not articulate how EbX differs from existing explanation-based or active learning methods.</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Concern</strong> No related work is discussed, and the abstract does not state what is new relative to prior acquisition strategies, explanation methods, or active learning frameworks. The novelty claim is unverifiable from the supplied material.</li>
+<li><strong>Why it matters</strong> For a contribution to be assessed, the authors must clearly delineate the gap they address and the specific advance they offer. Without this positioning, the work cannot be distinguished from existing literature.</li>
+<li><strong>Resolution test</strong> Include a related work section and an explicit statement of novelty in the abstract, such as the specific limitations of prior methods that EbX overcomes.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The method is described as explanation-guided, but no technical details are provided on how explanations are generated, integrated into the acquisition function, or computationally managed.</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify the type of explanations used (for example, feature attributions, counterfactuals, or model internals), how they are computed, or how they are combined with other acquisition criteria. Computational overhead, which is critical for active learning, is not addressed.</li>
+<li><strong>Why it matters</strong> The feasibility and efficiency of the approach depend on these technical choices. Without this information, the method cannot be reproduced or evaluated for its practical utility.</li>
+<li><strong>Resolution test</strong> Provide a detailed methods section describing the explanation mechanism, its integration into the acquisition function, and an analysis of computational cost relative to standard methods.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness of abstract</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The abstract is truncated and does not include a results summary, conclusion, or statement of broader impact.</li>
+<li><strong>Required correction</strong> Complete the abstract with a concise summary of key findings, including quantitative results and a clear statement of the contribution.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Code and data availability</li>
+<li><strong>Evidence pointer</strong> arXiv landing page, location not provided</li>
+<li><strong>Issue</strong> No mention of code, data, or reproducibility materials is present in the visible record.</li>
+<li><strong>Required correction</strong> State in the abstract or manuscript whether code and data will be made available, and provide a link if applicable.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of scope</li>
+<li><strong>Affected element</strong> Application domain</li>
+<li><strong>Evidence pointer</strong> arXiv category, Biomolecules</li>
+<li><strong>Issue</strong> The abstract does not specify the intended application domain, despite the arXiv category suggesting biomolecular relevance.</li>
+<li><strong>Required correction</strong> Clarify in the abstract whether the method is domain-agnostic or tailored to biomolecular problems, and if the latter, provide an example use case.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The absence of methodological detail, empirical results, and novelty positioning means the core claims cannot be evaluated.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: Not assessable from the abstract, as no comparison to existing work is provided. Scientific importance: The problem of expensive oracles is important, but the potential impact of the proposed solution is unclear. Interdisciplinary readership: The topic has cross-disciplinary appeal, but the abstract does not demonstrate relevance beyond a narrow machine learning audience. Technical soundness: Not assessable, as no technical content is provided. Readability for nonspecialists: The abstract is too incomplete to judge, though the title is accessible.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript may merit reconsideration if the full text provides rigorous methodological detail, empirical validation, and clear novelty positioning, but the supplied abstract alone does not support the claims.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that EbX provides an effective explanation-guided acquisition strategy is unsupported, as no method or results are presented.</li>
+<li>Any implied improvement in acquisition efficiency under expensive oracles is unsupported, as no comparative data are provided.</li>
+<li>The novelty of the approach relative to existing active learning or explanation methods is unverifiable from the supplied material.</li>
+<li>The applicability of the method to biomolecular problems, suggested by the arXiv category, is not stated or evidenced in the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

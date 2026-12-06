@@ -1,0 +1,104 @@
+## Review setup
+
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present CreatiPhage-Prot (CP-Prot), a 107.4-million-parameter protein language model designed for fill-in-the-middle generation of phage coding sequences within ordered genomic records. The abstract reports that supplying target family and category information improves functional annotation hits and structural prediction confidence across held-out loci, that the model can generate substantially diverged yet structurally faithful proteins at a chosen locus, that rewriting the tail nozzle locus of phage PS3-1 yields designs matching a cryo-EM reference at complex level, and that adaptation for a cyanophage bilin lyase produces designs matching a crystal structure with retained chromophore stability in molecular dynamics simulations.
+- **Visible evidence base** Abstract text only. No figures, tables, methods descriptions, statistical details, or supplementary information were provided.
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods section, model architecture details, training data description, benchmark definitions, sequence alignment procedures, structural prediction parameters, molecular dynamics simulation protocols, and any code or data availability statements.
+
+## Reviewer
+
+- **Overall assessment** The abstract describes an ambitious and potentially valuable approach to modular phage genome design, with results spanning sequence generation, structural prediction, and functional validation. The reported numbers are striking, particularly the improvements in family-specific hit rates and the structural fidelity of generated designs. However, the abstract alone provides insufficient methodological detail to assess the validity of the claims. Key questions about training data leakage, benchmark construction, statistical rigor, and the interpretation of structural metrics remain unanswered. The work is potentially significant for phage engineering and protein design communities, but the evidence base provided here is too thin to establish the case.
+- **Who would be interested in the results, and why** Phage biologists and synthetic biologists working on phage genome engineering would be interested in the ability to rewrite individual loci while preserving genomic context. Protein engineers and computational biologists working on generative models for protein design would be interested in the fill-in-the-middle architecture applied to ordered coding sequence records. Structural biologists studying phage tail complexes and bilin lyases might find the predicted structures and their agreement with experimental references of interest. The potential for modular phage design with functional preservation could attract researchers developing phage therapeutics and biocontrol agents.
+- **Major strengths** The abstract reports a clear and measurable improvement in requested-family top hits when family and category information is supplied, moving from 2 to 313 of 400 draws. The structural validation strategy is commendable, using multiple independent references including cryo-EM and X-ray crystal structures, and reporting both monomer-level and complex-level agreement. The inclusion of molecular dynamics simulations to assess chromophore stability adds a functional dimension beyond static structure prediction. The reported identity ranges for generated sequences suggest the model can produce substantially diverged proteins while maintaining structural fidelity, which is a nontrivial and potentially useful capability.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Data leakage and training set contamination
+  - **Claim pointer** The abstract states that generated sequences shared a median 40.7% global identity with their closest detected training hit, with one exact copy in 400 draws, and that family-adapted generation produced substantially diverged proteins.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The abstract reports identity to the closest detected training hit but does not describe how training set similarity was detected or filtered. The presence of one exact copy in 400 draws raises the possibility of memorization. More critically, the abstract does not state whether the 16 held-out loci, the PS3-1 tail nozzle locus, or the CpeT sequence were excluded from training. If any of these targets appeared in the training data, the reported structural matches could reflect retrieval rather than generation.
+  - **Why it matters** The central claim of the work is that CP-Prot generates novel, functional phage proteins. If the evaluation targets were present in training data, the reported success rates and structural agreements would be substantially inflated and the method would not demonstrate genuine generative capability.
+  - **Resolution test** The authors must provide a clear description of training and evaluation data separation, including sequence identity thresholds used for exclusion, and demonstrate that all evaluation loci and reference structures were not represented in training data beyond the stated thresholds.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical rigor and multiple testing
+  - **Claim pointer** The abstract reports that supplying target family and category increased requested-family top hits from 2 to 313 of 400 draws and confident ESMFold predictions from 40 to 320, and that adaptation lowered median identity from 88.1% to 53.0% across 72 draws.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The abstract reports counts and medians across draws but provides no measures of variance, confidence intervals, or statistical tests. The improvements from 2 to 313 and from 40 to 320 are presented as categorical gains, but without understanding the distribution across the 16 loci, it is impossible to assess whether these gains are consistent or driven by a few favorable cases. Similarly, the median identity reduction from 88.1% to 53.0% across 72 draws lacks dispersion information.
+  - **Why it matters** Without statistical characterization, the reported improvements cannot be distinguished from chance variation or outlier effects. The claim that the model is broadly effective across loci requires evidence that the improvement is consistent rather than concentrated in a subset.
+  - **Resolution test** The authors should provide per-locus results, confidence intervals or bootstrapped estimates for the reported metrics, and appropriate statistical tests comparing conditions. For the 72-draw comparisons, the full distribution of identities should be shown.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Structural validation methodology
+  - **Claim pointer** The abstract reports that representative monomers spanning 33.5-63.9% identity superimposed onto the 790-residue T7 cryo-EM subunit across 763-785 residues with min-TM 0.882-0.923, and that seven designs matched the 4,740-residue 7BOY C6 ring at TM-scores of 0.973-0.986 with 1.87-2.64 Å C-alpha RMSD.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The abstract does not describe how structural predictions were generated for the PS3-1 designs, what alignment method was used for superposition, or how TM-scores were computed. The use of AlphaFold 3 in template-free mode for six-chain complexes is mentioned, but the confidence of these predictions is not reported. The recovery of 56.3-73.0% of experimental inter-chain contacts is presented without describing how contacts were defined or what the expected recovery would be for random or trivial predictions.
+  - **Why it matters** Structural agreement metrics are only meaningful in the context of the prediction method's known biases and the alignment methodology. Without this context, the reported TM-scores and RMSD values cannot be interpreted as evidence of successful design.
+  - **Resolution test** The authors should provide full details of the structural prediction pipeline, including model confidence metrics such as pLDDT and PAE, the alignment algorithm used, and a comparison to appropriate baselines such as the agreement of the natural sequence with its own structure under the same pipeline.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Functional validation sufficiency
+  - **Claim pointer** The abstract reports that 11 of 37 confident designs for the CpeT bilin lyase remained within natural P-HM1 chromophore-stability bounds across 50 ns explicit-solvent trajectories from three starting poses.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The abstract reports that 11 of 37 designs remained within stability bounds, which means 26 of 37 did not. The criteria for "confident designs" and the definition of "natural P-HM1 chromophore-stability bounds" are not described. The abstract does not state how the three starting poses were chosen, whether the simulations were replicated, or what the stability of the natural protein would be under identical conditions.
+  - **Why it matters** A success rate of 11 of 37 is modest, and without understanding the selection criteria and the baseline behavior of the natural system, it is unclear whether this represents meaningful functional preservation or a weak threshold that many random sequences might also satisfy.
+  - **Resolution test** The authors should provide the full distribution of simulation outcomes, the criteria for defining stability bounds, the behavior of the natural protein and appropriate negative controls under identical simulation conditions, and a clear description of how the 37 confident designs were selected from the larger set.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Reporting clarity
+  - **Affected element** Model parameter count
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The model is described as 107.4-million-parameter, but no comparison to existing protein language models is provided, making it difficult to contextualize the model size.
+  - **Required correction** Provide a brief comparison to relevant existing models in terms of parameter count and architecture.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology precision
+  - **Affected element** "Fill-in-the-middle" description
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The abstract states the model "fills gaps in ordered records of phage coding sequences" but does not specify the gap length distribution, the context window used, or how the model handles variable gap sizes.
+  - **Required correction** Clarify the range of gap sizes the model can handle and the context window used for generation.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Metric interpretation
+  - **Affected element** "Requested-family top hits"
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The metric "requested-family top hits" is not defined. It is unclear whether this refers to a classification task, a retrieval task, or something else.
+  - **Required correction** Define the metric precisely and describe how it was computed.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Completeness of reporting
+  - **Affected element** ESMFold confidence threshold
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The abstract reports confident ESMFold predictions at pLDDT greater than or equal to 70, but does not state whether this threshold was pre-registered or chosen post hoc.
+  - **Required correction** State whether the threshold was chosen before or after seeing the results, and justify the choice.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Molecular dynamics details
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The abstract mentions 50 ns explicit-solvent trajectories from three starting poses but does not specify the force field, water model, temperature, or pressure coupling used.
+  - **Required correction** Provide full simulation parameters in the methods section.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (data leakage), R1-M2 (statistical rigor), R1-M3 (structural validation methodology), R1-M4 (functional validation sufficiency). These four concerns are blocking because the abstract as provided does not contain sufficient information to establish that the reported results are not attributable to training contamination, chance variation, or methodological artifacts.
+- **Assessment against Nature-style criteria** 
+  - **Originality** The fill-in-the-middle approach applied to ordered phage coding sequences appears novel, and the combination of sequence generation with structural and functional validation is commendable. However, the abstract does not clearly differentiate this work from existing protein language model approaches beyond the application domain.
+  - **Scientific importance** If the claims are substantiated, the work would be important for phage engineering and could enable modular genome design. The potential to generate diverged but structurally faithful proteins is broadly relevant to protein design.
+  - **Interdisciplinary readership** The work spans computational biology, structural biology, and phage biology, which could attract a broad readership. However, the abstract assumes familiarity with multiple specialized concepts and metrics.
+  - **Technical soundness** Cannot be assessed from the abstract alone. The reported metrics lack statistical context, and the structural and functional validation methods are not described in sufficient detail.
+  - **Readability for nonspecialists** The abstract is dense and uses specialized terminology without adequate explanation. Terms such as "PHROG families," "fill-in-the-middle," and "cluster-balanced adaptation" are not defined for a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract reports potentially significant results, but the absence of methodological detail, statistical context, and evidence of training data separation prevents assessment of the core claims. The authors should be encouraged to provide the full manuscript and supplementary materials for a complete review.
+
+## Risk / unsupported claims
+
+- The claim that CP-Prot "fills gaps" in phage genome sequences cannot be evaluated without details on the training objective, gap size distribution, and context handling.
+- The reported improvement from 2 to 313 of 400 requested-family top hits cannot be interpreted without knowing the baseline chance level and the distribution across loci.
+- The claim that generated sequences are "substantially diverged" is supported only by a median identity figure without dispersion or comparison to natural sequence diversity.
+- The structural agreement claims for PS3-1 designs rely on TM-scores and RMSD values that cannot be interpreted without alignment methodology and prediction confidence details.
+- The claim that 11 of 37 designs remained within chromophore-stability bounds is presented without the full distribution of outcomes or baseline comparisons, making the success rate difficult to interpret.
+- The statement that "one exact copy in 400 draws" was found is concerning for a generative model claim and requires explicit demonstration that this copy is not attributable to training set contamination.
+- All claims regarding the 16 held-out loci, the PS3-1 rewriting, and the CpeT adaptation are unverifiable without access to the underlying data, code, and full methods.

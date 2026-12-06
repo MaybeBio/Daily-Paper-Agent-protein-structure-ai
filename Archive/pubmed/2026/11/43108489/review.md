@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose a benchmark and evaluation metric for structure-guided protein design, review and classify existing methods, and compare representative methods on the benchmark to provide an unbiased reference.
+- **Visible evidence base** Abstract text only; no quantitative results, dataset details, or method descriptions are provided
+- **Missing materials affecting confidence** Full manuscript, dataset construction details, evaluation metric formulation, benchmark results, code repository contents, and any figures or tables
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful community resource for protein design benchmarking, but the current text provides insufficient technical detail to evaluate the novelty, rigor, or utility of the proposed benchmark and metric. The claims are broad and largely unsubstantiated from the abstract alone. The work may be of interest to the protein design community, but the case is not established from the provided material.
+- **Who would be interested in the results, and why** Researchers developing deep learning methods for protein design and sequence prediction, as well as computational biologists seeking standardized evaluation protocols. A unified benchmark and metric would facilitate fair method comparison and accelerate progress in the field.
+- **Major strengths** The motivation is clear and addresses a recognized need for standardized evaluation in protein design. The proposed deliverable, a public benchmark with code and data, is valuable for the community. The scope, covering review, classification, and benchmarking, is comprehensive.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim to propose a new benchmark and related evaluation metric to unify performance metrics.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract does not describe the evaluation metric, its formulation, or its properties. No justification is given for why the proposed metric is superior to existing ones or how it addresses limitations of current practices.
+  - **Why it matters** A benchmark's value depends critically on the validity and interpretability of its evaluation metric. Without any description or rationale, the core contribution cannot be assessed.
+  - **Resolution test** Provide a detailed description of the metric, including its mathematical definition, intended use cases, and comparison with existing metrics, ideally with validation on known cases.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** The authors claim the benchmark serves as an unbiased reference for the field.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** No information is given about dataset composition, size, diversity, or selection criteria. The claim of unbiasedness cannot be evaluated without knowing how the dataset was constructed and whether it covers the relevant design tasks and structural diversity.
+  - **Why it matters** A biased or narrow dataset would undermine the generalizability of benchmark results and the validity of the unbiased reference claim.
+  - **Resolution test** Describe dataset construction, including source proteins, filtering criteria, task types, and statistical summaries. Discuss potential biases and how they are mitigated.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim to compare representative protein design methods on the benchmark.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** No results are reported, not even summary statistics. The abstract does not state which methods were compared, under what protocols, or what the outcomes were.
+  - **Why it matters** Without any reported results, the utility of the benchmark and the validity of the comparison cannot be assessed. The claim of serving as a reference is unsupported.
+  - **Resolution test** Include a summary of benchmark results, such as performance tables or key findings, and describe the experimental setup, including method selection criteria and evaluation protocol.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract background
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The phrase "based on the known protein sequences and facilities" is vague and potentially confusing. The term "facilities" is unclear in this context.
+  - **Required correction** Clarify the intended meaning, likely "structures" or "functional annotations," and revise the sentence for precision.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Data availability statement
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract states code and data will be available at a GitHub URL, but it is unclear whether the repository is currently accessible or will be made available upon publication.
+  - **Required correction** Specify the availability timeline and whether the repository is currently public or under embargo.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Review scope
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract mentions a detailed review and classification of existing methods but does not indicate the scope, criteria, or number of methods covered.
+  - **Required correction** Provide a brief summary of the review scope, such as the number of methods, classification scheme, and key insights.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of metric details, dataset description, and benchmark results means the core claims are not verifiable from the abstract.
+- **Assessment against Nature-style criteria** Originality: The idea of a unified benchmark is not new, but the specific contribution cannot be assessed without details. Scientific importance: Potentially high for the protein design community, but the unbiased reference claim is unsubstantiated. Interdisciplinary readership: The abstract is accessible to computational biologists but lacks technical depth for method developers. Technical soundness: Not assessable due to missing metric and dataset details. Readability for nonspecialists: The abstract is generally clear but contains vague phrasing and lacks concrete examples.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract outlines a plausible and useful resource, but the absence of technical details on the metric, dataset, and results prevents a supportive recommendation. A revised abstract with concrete information, or access to the full manuscript, would be required to assess the work properly.
+
+## Risk / unsupported claims
+- The claim of proposing a new evaluation metric is unsupported, as no metric details are provided.
+- The claim of an unbiased reference for the field is unsupported, as dataset construction and selection criteria are not described.
+- The claim of comparing representative methods is unsupported, as no results or experimental protocols are reported.
+- The claim that the work will be helpful for future methodology development is plausible but not evidenced.

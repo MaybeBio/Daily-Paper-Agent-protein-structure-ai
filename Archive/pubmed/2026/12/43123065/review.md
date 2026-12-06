@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to full text, figures, tables, or supplementary material
+- **Shared manuscript claim summary** The authors report that yakuchinone A, a small-molecule activator, accelerates the catalytic cycle of SERCA by reshaping the conformational landscape during turnover, disproportionately enhancing late-cycle transitions, increasing Ca2+-bound E2P states, and reducing Ca2+-free E2*Pi transient states. Ensemble-based structural models are claimed to quantitatively reproduce experimental scattering profiles and support redistribution of conformational populations.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary material provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods section, supplementary material, experimental details for time-resolved X-ray solution scattering, simulation parameters, kinetic model details, and statistical analyses
+
+## Reviewer
+- **Overall assessment** The abstract presents a compelling and mechanistically ambitious study that integrates multiple biophysical approaches to address a fundamental question in enzyme catalysis. The central claim, that a small-molecule activator reshapes the conformational landscape during turnover rather than simply stabilizing a single state, is conceptually significant and would be of broad interest. However, the abstract alone provides insufficient evidence to evaluate the rigor of the experimental design, the quality of the scattering data, the validity of the ensemble modeling, or the statistical robustness of the kinetic conclusions. The case is plausible but not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in enzymology, membrane protein biophysics, and chemical biology would be interested because the study addresses a general mechanism of small-molecule activation through conformational population redistribution. The P-type ATPase community specifically would value the time-resolved view of SERCA turnover. Methodologists in time-resolved X-ray scattering and integrative structural biology would also find the combination of scattering, simulation, and kinetic modeling of interest.
+- **Major strengths** The study addresses a central and difficult question in chemical biology, namely how activators enhance turnover through transient population shifts. The integration of time-resolved X-ray solution scattering, molecular dynamics, and kinetic modeling is methodologically ambitious and appropriate for the question. The focus on a prototypical P-type ATPase gives the work broad relevance beyond SERCA itself. The claim that activation disproportionately enhances late-cycle transitions is mechanistically specific and testable.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that yakuchinone A accelerates the catalytic cycle by reshaping the conformational landscape during turnover, with a disproportionate enhancement of late-cycle transitions.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states this conclusion but provides no quantitative data, no kinetic parameters, no comparison of transition rates with and without activator, and no statistical measures. The claim of "disproportionate enhancement" requires a quantitative comparison across multiple transitions in the cycle, which cannot be assessed from the abstract.
+  - **Why it matters** This is the central mechanistic claim of the study. Without visible quantitative support, the reader cannot determine whether the effect is robust, whether the comparison is appropriately controlled, or whether the conclusion is statistically justified.
+  - **Resolution test** Provide rate constants for each catalytic transition in the presence and absence of yakuchinone A, with confidence intervals and appropriate statistical tests. Show that the enhancement of late-cycle transitions is significantly greater than that of early-cycle transitions.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that ensemble-based structural models quantitatively reproduce the experimental scattering profiles.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The term "quantitatively reproduce" implies a goodness-of-fit metric, yet no such metric, no comparison to alternative models, and no error analysis are presented. The abstract does not indicate how the ensembles were generated, how many conformations were included, or how the scattering profiles were computed and compared.
+  - **Why it matters** The ensemble modeling is the structural basis for the claim of population redistribution. Without visible validation metrics and model selection criteria, the reader cannot assess whether the models are overfit, underdetermined, or genuinely supported by the data.
+  - **Resolution test** Show the calculated versus experimental scattering profiles, report the goodness-of-fit statistic (for example chi-squared or R-factor), compare the selected ensemble against simpler or alternative models, and provide an uncertainty analysis of the population weights.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that the activator increases the population of Ca2+-bound E2P states while significantly reducing accumulation of Ca2+-free E2*Pi transient states.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract provides no time-resolved population data, no species fractions, and no indication of how these populations were extracted from the scattering data. The word "significantly" implies statistical testing, but no p-values, confidence intervals, or effect sizes are reported.
+  - **Why it matters** This population shift is the mechanistic link between the activator and the observed kinetic acceleration. Without visible population time courses and statistical support, the claim is not verifiable from the supplied material.
+  - **Resolution test** Provide time-resolved population fractions for the relevant states with and without activator, including error bars and statistical comparisons. Show that the observed population changes are consistent with the kinetic model and are not artifacts of the modeling procedure.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The phrase "redistribution of transient populations" is used without defining what constitutes a transient population in this context or how it differs from a stable conformational state.
+  - **Required correction** Define transient populations operationally, for example as states with lifetimes shorter than the catalytic cycle time, and state how this definition is applied in the analysis.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods description
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The abstract mentions "kinetic modeling" but gives no indication of the model architecture, the number of states, the fitting procedure, or the identifiability of the parameters.
+  - **Required correction** In the full manuscript, provide a complete description of the kinetic model, including state definitions, rate equations, parameter estimation, and model selection criteria.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** Scope of conclusion
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The final sentence generalizes to "how small molecules enhance enzymatic turnover" but the study examines a single activator and a single enzyme. The abstract does not discuss whether the mechanism is expected to be general or specific to this system.
+  - **Required correction** Add a sentence in the abstract or discussion that addresses the generality of the mechanism, or temper the generalization to avoid overreach.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The central kinetic and structural claims are not supported by visible quantitative evidence in the abstract. The full manuscript must provide the data and analyses described in the resolution tests above.
+- **Assessment against Nature-style criteria** Originality is high. The concept of reshaping a conformational landscape during turnover, rather than stabilizing a ground state, is a fresh perspective on small-molecule activation. Scientific importance is substantial for enzymology and membrane transport, with potential implications for drug design targeting P-type ATPases. Interdisciplinary readership is plausible given the combination of structural biology, biophysics, and chemical biology, though the abstract assumes familiarity with SERCA states and scattering methods. Technical soundness cannot be assessed from the abstract alone. Readability for nonspecialists is moderate. The abstract is clear in its narrative but uses field-specific terminology without sufficient context for a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framework is promising and the methodological approach is appropriate, but the abstract does not provide sufficient quantitative support for the central claims. A supportive recommendation would require the full manuscript to demonstrate the kinetic and structural evidence described above.
+
+## Risk / unsupported claims
+- The claim that yakuchinone A "disproportionately" enhances late-cycle transitions is unsupported without quantitative rate comparisons.
+- The claim that ensemble models "quantitatively reproduce" scattering profiles is unsupported without goodness-of-fit metrics.
+- The claim that E2P populations increase and E2*Pi populations decrease "significantly" is unsupported without statistical reporting.
+- The generalization to small-molecule activation of enzymatic turnover broadly is not supported by a single enzyme-activator pair.
+- The mechanistic distinction between "reshaping the conformational landscape" and alternative explanations, such as simple stabilization of a single state, is not established from the abstract alone.

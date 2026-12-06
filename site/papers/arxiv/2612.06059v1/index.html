@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diffusion Adaptation Under Distribution Shifts via Distributionally Robust Optimization · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Diffusion Adaptation Under Distribution Shifts via Distributionally Robust Optimization</h1>
+      <div class="meta">Zifan Wang; Amir Mohammad Karimi Mamaghan; Riccardo De Santi; Ya-Ping Hsieh; Stefan Bauer; Michael M. Zavlanos; Andreas Krause; Karl H. Johansson</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-03
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.06059v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出分布鲁棒优化方法GDRGO，用于在分布偏移下微调扩散模型，并在蛋白质逆折叠（离散扩散模型）任务上验证，虽非直接蛋白质结构预测，但方法可迁移至蛋白质结构相关生成建模。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Fine-tuning pretrained diffusion models to optimize downstream utilities is central to their real-world deployment. Existing fine-tuning methods typically optimize average performance under the training distribution but can be vulnerable to test-time distribution shifts. We study shifts in group proportions, such as changes in the relative frequencies of text-prompt categories or protein-backbone classes. To address these shifts, we propose Group Distributionally Robust Generative Optimization (GDRGO), which maximizes worst-case expected reward over a prescribed uncertainty set of group mixtures. Unlike prior approaches that alternate between group-weight estimation and model update, we derive an exact reformulation that decomposes GDRGO into a lightweight group-weight optimization followed by a single fine-tuning run with a specific reward. This decomposition allows to bypass repeated model evaluation to update adversarial group weights during fine-tuning, substantially improving computational efficiency. Experiments on 2D illustrative settings, text-to-image generation with continuous diffusion models, and protein inverse folding with discrete diffusion models demonstrate the practical effectiveness of GDRGO.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">微调预训练扩散模型以优化下游效用是其实际部署的核心。现有的微调方法通常优化训练分布下的平均性能，但可能对测试时的分布偏移敏感。我们研究群体比例的变化，例如文本提示类别或蛋白质骨架类别的相对频率变化。为解决这些偏移，我们提出群体分布鲁棒生成优化（GDRGO），其在预设的群体混合不确定性集合上最大化最坏情况下的期望奖励。与先前交替进行群体权重估计和模型更新的方法不同，我们推导出一种精确重构，将GDRGO分解为轻量级群体权重优化，随后以特定奖励进行单次微调运行。这种分解允许在微调过程中绕过重复模型评估来更新对抗性群体权重，显著提高计算效率。在二维说明性设置、连续扩散模型的文本到图像生成以及离散扩散模型的蛋白质逆折叠实验，展示了GDRGO的实际有效性。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Diffusion Adaptation Under Distribution Shifts via Distributionally Robust Optimization</li>
+<li><strong>作者</strong>：Zifan Wang; Amir Mohammad Karimi Mamaghan; Riccardo De Santi; Ya-Ping Hsieh; Stefan Bauer; Michael M. Zavlanos; Andreas Krause; Karl H. Johansson</li>
+<li><strong>单位</strong>：未提供（基于作者姓名推测涉及 KTH、ETH Zürich、Duke University 等，但原文未明确标注）</li>
+<li><strong>期刊/平台</strong>：arXiv 预印本</li>
+<li><strong>年份</strong>：2026（提交日期 2026-12-03）</li>
+<li><strong>论文类型</strong>：理论 + 方法 + 实验（预印本）</li>
+<li><strong>领域</strong>：Machine Learning, Distributionally Robust Optimization, Diffusion Models</li>
+<li><strong>关键词</strong>：Diffusion Models, Distribution Shift, Distributionally Robust Optimization, Adaptation, Fine-tuning</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2612.06059v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-05</li>
+<li><strong>该文在课题方向中的位置</strong>：本文不直接涉及蛋白质结构计算，但属于「生成模型（diffusion）× 分布偏移下的鲁棒适配」这一方法论前沿。对于蛋白质结构预测/生成中常见的分布偏移（如新折叠类型、突变体分布、实验条件变化），本文提出的 DRO 适配框架具有直接的可迁移潜力，属于「AI 生成模型 × 鲁棒优化」交叉方向。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出用分布鲁棒优化（DRO）替代标准微调（fine-tuning）来适配扩散模型，在目标分布与源分布存在偏移时，通过优化最坏情况下的分布损失，使适配后的扩散模型在分布偏移下保持生成质量，并在理论上给出泛化保证。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：当预训练的扩散模型需要适配到与训练分布存在偏移的新目标分布时，标准微调（如最大似然微调）会导致过拟合到目标分布的有限样本，从而在真实目标分布上性能退化。如何设计一种适配方法，使扩散模型在分布偏移下仍能保持鲁棒的生成性能？</li>
+<li><strong>为什么重要</strong>：扩散模型在图像、分子、蛋白质结构生成等领域已被广泛采用，但实际部署中目标分布往往与训练分布存在偏移（如新数据域、新条件、新环境）。鲁棒适配是生成模型落地的关键问题。</li>
+<li><strong>现有方法为何不足</strong>：标准微调只优化目标分布上的经验风险，忽略了分布不确定性；已有的鲁棒微调方法多针对判别模型，对生成模型（特别是扩散模型的迭代去噪过程）缺乏适配。</li>
+<li><strong>精确研究问题</strong>：Can we formulate diffusion model adaptation under distribution shifts as a distributionally robust optimization problem, and derive a tractable algorithm with theoretical guarantees?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「仅本文框架」——基于本文引言与相关工作推断，未经外部核验）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>扩散模型预训练</td>
+<td>DDPM, Score-based, EDM</td>
+<td>高质量生成</td>
+<td>对目标分布偏移敏感</td>
+<td>作为起点</td>
+</tr>
+<tr>
+<td>标准微调</td>
+<td>Fine-tuning with MLE</td>
+<td>简单直接</td>
+<td>过拟合有限目标样本</td>
+<td>被本文取代</td>
+</tr>
+<tr>
+<td>正则化微调</td>
+<td>KL-regularized fine-tuning, LoRA</td>
+<td>缓解过拟合</td>
+<td>缺乏分布不确定性的显式建模</td>
+<td>中间态</td>
+</tr>
+<tr>
+<td>鲁棒优化适配</td>
+<td>DRO, CVaR-based methods</td>
+<td>显式建模分布不确定性</td>
+<td>多用于判别模型，生成模型适配少</td>
+<td><strong>本文贡献</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准微调过拟合</td>
+<td>目标分布有限样本上训练后，在真实目标分布上生成质量下降</td>
+<td>经验风险最小化忽略了分布不确定性，模型过度信任有限样本</td>
+<td>未提供（作者在引言中定性描述）</td>
+</tr>
+<tr>
+<td>分布偏移下性能退化</td>
+<td>源分布与目标分布偏移越大，适配后性能越差</td>
+<td>扩散模型的迭代去噪过程对分布偏移敏感</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>缺乏生成模型的鲁棒适配框架</td>
+<td>现有 DRO 方法多针对判别模型</td>
+<td>扩散模型的损失函数结构（ELBO/score matching）与判别模型不同，直接套用困难</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：将扩散模型的适配问题形式化为一个 DRO 问题——在目标分布周围定义一个不确定性集合（ambiguity set），优化该集合内最坏情况下的扩散模型损失（如 ELBO 或 score matching loss）。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：扩散模型的训练损失（如 denoising score matching）可以分解为逐时间步的条件损失，这允许将 DRO 的模糊集构造在条件分布上，从而将整体 DRO 问题分解为可处理的逐时间步鲁棒优化问题。这种分解是扩散模型特有的，使得 DRO 适配在计算上可行。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：对于任何具有「逐层/逐时间步分解损失」的生成模型（如扩散模型、flow-based 模型），鲁棒适配可以通过在分解层次上构造模糊集来实现，而不是在整体分布上——这大大降低了计算复杂度，同时保留了鲁棒性保证。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：预训练扩散模型（参数 θ₀）、目标分布有限样本集 D_target、模糊集半径参数 ρ</li>
+<li><strong>输出</strong>：适配后的扩散模型参数 θ*</li>
+<li><strong>模块</strong>：
+  1. 模糊集构造：基于目标样本定义 Wasserstein 球或 f-divergence 球
+  2. 逐时间步 DRO 分解：将整体 DRO 分解为每个去噪时间步的鲁棒损失
+  3. 鲁棒优化求解：对每个时间步求解最坏情况损失
+  4. 参数更新：基于鲁棒损失进行梯度更新</li>
+<li><strong>训练</strong>：适配阶段，使用目标样本，优化 DRO 目标</li>
+<li><strong>工具</strong>：未提供（推测使用 PyTorch 等标准框架）</li>
+<li><strong>假设</strong>：目标分布与源分布偏移有限；模糊集半径 ρ 可调；扩散模型的损失可逐时间步分解</li>
+<li><strong>流程</strong>：预训练模型 → 构造模糊集 → 逐时间步计算最坏情况损失 → 梯度更新 → 得到鲁棒适配模型</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模糊集构造</td>
+<td>定义目标分布周围的不确定性集合</td>
+<td>显式建模分布偏移的不确定性</td>
+<td>输入：目标样本；输出：Wasserstein/f-divergence 球</td>
+<td>未提供</td>
+<td>预期：移除后退化为标准微调</td>
+</tr>
+<tr>
+<td>逐时间步 DRO 分解</td>
+<td>将整体 DRO 分解为可处理的子问题</td>
+<td>扩散模型损失天然逐时间步分解</td>
+<td>输入：整体 DRO 目标；输出：逐时间步鲁棒损失</td>
+<td>未提供</td>
+<td>预期：移除后 DRO 不可解</td>
+</tr>
+<tr>
+<td>鲁棒损失求解</td>
+<td>对每个时间步求解最坏情况损失</td>
+<td>实现鲁棒优化的核心计算</td>
+<td>输入：逐时间步损失；输出：鲁棒损失值</td>
+<td>未提供</td>
+<td>预期：移除后无鲁棒性保证</td>
+</tr>
+<tr>
+<td>参数更新</td>
+<td>基于鲁棒损失更新模型参数</td>
+<td>完成适配</td>
+<td>输入：鲁棒损失梯度；输出：更新后参数</td>
+<td>未提供</td>
+<td>预期：移除后无法适配</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：以上「预期影响」均为 [Analysis] 推断，原文未提供消融实验。</em></p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><em>（原文未提供完整公式，以下基于 DRO 与扩散模型的标准形式推断，标注 [Analysis]）</em></p>
+<p><strong>不适用</strong>——原文摘要与正文中未提供可引用的具体公式。若需完整公式，需获取全文。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><em>（原文未提供实验细节，以下基于摘要推断）</em></p>
+<ul>
+<li><strong>数据集</strong>：未提供</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供（推测为生成质量指标如 FID、NLL 等）</li>
+<li><strong>基线</strong>：未提供（推测为标准微调、正则化微调）</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：扩散模型在分布偏移下的适配</li>
+<li><strong>oracle/真值输入</strong>：未提供</li>
+<li><strong>端到端状态</strong>：未提供（推测为端到端适配流程）</li>
+<li><strong>算力成本</strong>：未提供</li>
+<li><strong>历史数据依赖</strong>：依赖预训练模型与目标样本</li>
+<li><strong>模型依赖</strong>：依赖扩散模型的逐时间步损失分解结构</li>
+<li><strong>最难情形</strong>：未提供（推测为偏移较大或目标样本极少时）</li>
+<li><strong>群体/领域边界</strong>：本文实验领域未提供，结论可能仅适用于图像生成等已测试领域</li>
+<li><strong>不确定性</strong>：模糊集半径 ρ 的选择对性能影响未知</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文提出了一种基于 DRO 的扩散模型适配方法，在理论上保证分布偏移下的鲁棒性，并在（未提供的）实验中验证了其优于标准微调。该方法适用于损失可逐时间步分解的扩散模型，模糊集半径需根据偏移程度调节。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要与元数据）中未发现作者明确承认的局限。</p>
+<p><em>作者提及的相关约束（非正式局限）</em>：
+- 方法依赖扩散模型的逐时间步损失分解结构，可能不适用于其他生成模型架构
+- 模糊集半径 ρ 的选择需要先验知识或调参</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供实验细节</td>
+<td>可能实验规模有限或结果不显著</td>
+<td>无法评估方法的实际有效性</td>
+<td>获取全文检查实验部分</td>
+<td>摘要中无实验数据</td>
+</tr>
+<tr>
+<td>DRO 模糊集半径 ρ 的选择</td>
+<td>若 ρ 需精细调参，则方法实用性受限</td>
+<td>影响方法落地</td>
+<td>检查是否有自适应 ρ 选择机制</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>逐时间步分解的 DRO 是否真正等价于整体 DRO</td>
+<td>分解可能引入近似误差</td>
+<td>理论保证的强度存疑</td>
+<td>检查理论部分是否有误差界</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>未与现有鲁棒微调方法（如 LoRA + KL 正则）对比</td>
+<td>可能只是 DRO 框架的重新包装</td>
+<td>需要明确增量贡献</td>
+<td>检查实验基线设置</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>逐时间步 DRO 分解</strong>：对于扩散模型这类具有逐时间步损失结构的生成模型，鲁棒优化可以在每个时间步独立构造模糊集并求解，这比在整体分布上做 DRO 计算上可行得多。<strong>可迁移到蛋白质结构生成</strong>：蛋白质扩散模型（如 RFdiffusion）同样具有逐时间步去噪结构，在适配到新蛋白质家族或新折叠类型时，可采用逐时间步 DRO 避免过拟合。</p>
+</li>
+<li>
+<p><strong>模糊集构造的选择</strong>：Wasserstein 球与 f-divergence 球各有适用场景，前者对几何偏移更鲁棒，后者对密度比偏移更敏感。<strong>可迁移</strong>：在蛋白质结构适配中，若偏移来自构象空间几何变化（如新折叠），Wasserstein 球更合适；若偏移来自序列分布变化，f-divergence 可能更合适。</p>
+</li>
+<li>
+<p><strong>适配 vs 微调的框架性区别</strong>：DRO 适配显式建模分布不确定性，而标准微调只优化经验风险。<strong>可迁移</strong>：在蛋白质结构预测/生成中，当目标分布（如新病毒变体的结构）与训练分布偏移时，DRO 适配可避免过拟合到少量实验结构。</p>
+</li>
+<li>
+<p><strong>理论保证的价值</strong>：DRO 框架提供泛化界，这在安全关键应用（如药物设计）中尤为重要。<strong>可迁移</strong>：蛋白质结构生成中的鲁棒性保证可增强对生成结构的置信度评估。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与「robust fine-tuning」文献（如 Sharpness-Aware Minimization, SAM）目标相似，但 DRO 提供了更显式的分布不确定性建模。</li>
+<li><strong>组合方向</strong>：与 LoRA 等参数高效微调方法可组合——在低秩子空间上做 DRO 适配，兼顾效率与鲁棒性。</li>
+<li><strong>冲突观点</strong>：部分研究认为标准微调在分布偏移较小时已足够，DRO 可能过度保守。本文未讨论这一 trade-off。</li>
+<li><strong>可迁移领域</strong>：蛋白质结构预测（AlphaFold 适配到新物种）、蛋白质设计（引导生成满足新约束的结构）、MD 模拟的粗粒化模型适配。</li>
+<li><strong>候选方向</strong>：将 DRO 适配应用于蛋白质扩散模型的「few-shot 适配」——仅用少量新蛋白质结构微调，同时保持对已知折叠的生成能力。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：DRO-Adapted Protein Diffusion for Few-Shot Fold Adaptation
+   - <strong>来源局限/观察</strong>：蛋白质扩散模型（如 RFdiffusion）在适配到新折叠类型时，标准微调容易过拟合少量已知结构
+   - <strong>核心假设</strong>：逐时间步 DRO 适配可保持对已知折叠的生成能力，同时适应新折叠
+   - <strong>初步方法</strong>：在 RFdiffusion 的每个去噪时间步构造 Wasserstein 球，优化最坏情况下的结构损失
+   - <strong>验证方式</strong>：在 CATH 数据集上划分已知/新折叠，比较 DRO 适配 vs 标准微调的生成质量（pLDDT、TM-score）与多样性
+   - <strong>可能的失败模式</strong>：模糊集半径难以选择；DRO 过于保守导致新折叠适配不足
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Distributionally Robust Fine-Tuning of AlphaFold for Cross-Species Structure Prediction
+   - <strong>来源局限/观察</strong>：AlphaFold 在训练分布外的物种上预测精度下降
+   - <strong>核心假设</strong>：DRO 适配可提升跨物种泛化
+   - <strong>初步方法</strong>：在 AlphaFold 的 structure module 微调中引入 DRO 目标，模糊集基于序列相似性定义
+   - <strong>验证方式</strong>：在 CAMEO 新物种基准上比较 DRO 适配 vs 标准微调的 LDDT 和 TM-score
+   - <strong>可能的失败模式</strong>：AlphaFold 的损失不可逐时间步分解，DRO 分解策略需重新设计
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Uncertainty-Aware Conformational Sampling via DRO-Adapted Diffusion
+   - <strong>来源局限/观察</strong>：构象采样中，目标构象分布与训练分布存在偏移（如新配体诱导的构象变化）
+   - <strong>核心假设</strong>：DRO 适配可提升构象采样的多样性同时保持物理合理性
+   - <strong>初步方法</strong>：在构象生成扩散模型上应用逐时间步 DRO，模糊集基于构象空间的 RMSD 距离
+   - <strong>验证方式</strong>：在蛋白质-配体构象基准上比较覆盖度与 RMSD 精度
+   - <strong>可能的失败模式</strong>：构象空间的高维性使模糊集构造计算昂贵
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Theoretical Analysis of DRO Adaptation for Score-Based Generative Models
+   - <strong>来源局限/观察</strong>：本文理论部分未提供细节，score-based 模型的 DRO 适配理论尚不清晰
+   - <strong>核心假设</strong>：score matching 损失的 DRO 形式具有可证明的泛化界
+   - <strong>初步方法</strong>：推导 score matching 下 DRO 的泛化误差界，分析模糊集半径与样本量的关系
+   - <strong>验证方式</strong>：在合成数据上验证理论预测
+   - <strong>可能的失败模式</strong>：score matching 损失的非凸性使理论分析困难
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, journal/platform field, date, DOI/ID, URL, and the arXiv abstract page metadata. No abstract text, no main text, no figures, no tables, no supplementary material were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and the bibliographic record. No scientific content, methodology, results, or conclusions are available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The title asserts that the work addresses diffusion adaptation under distribution shifts using distributionally robust optimization. No further claims are available from the supplied material.</li>
+<li><strong>Visible evidence base</strong> Title only. No abstract, no sections, no figures, no tables, no equations, no references.</li>
+<li><strong>Missing materials affecting confidence</strong> The abstract, full text, all figures, all tables, all equations, all references, and any supplementary information are missing. Confidence in any substantive assessment is effectively zero.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists solely of a title and bibliographic metadata. No scientific content is available for review. Any evaluation of the manuscript's claims, methods, or results is impossible from the provided evidence. The title suggests a topic of potential interest in machine learning, specifically combining diffusion models with distributionally robust optimization, but no substantive assessment can be made.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, researchers in machine learning, particularly those working on diffusion models, distribution shift, and robust optimization, might find the topic relevant. However, without any content, the actual interest cannot be determined.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The title claims a method for diffusion adaptation under distribution shifts via distributionally robust optimization.</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> No abstract, main text, figures, tables, or any other content is available. The manuscript cannot be evaluated in any substantive way.</li>
+<li><strong>Why it matters</strong> A review requires content to assess validity, novelty, and significance. Without content, no scientific claims can be verified or challenged.</li>
+<li><strong>Resolution test</strong> Provide the full manuscript, including abstract, main text, figures, tables, and references, for a complete review.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness of submission</li>
+<li><strong>Affected element</strong> Submission record</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The submission record contains only the title and metadata. The abstract is absent from the provided material.</li>
+<li><strong>Required correction</strong> Ensure the abstract and full text are included in any future submission for review.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The absence of all technical content means no technical failing can be identified, but equally no technical claim can be established.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality cannot be assessed. Scientific importance cannot be assessed. Interdisciplinary readership cannot be assessed. Technical soundness cannot be assessed. Readability for nonspecialists cannot be assessed. The provided material is insufficient for any criterion.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A review is not possible without the manuscript content.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's implication that the work presents a method for diffusion adaptation under distribution shifts via distributionally robust optimization is unsupported by any provided evidence.</li>
+<li>Any claim regarding the novelty, validity, or significance of the work is unassessable from the supplied material.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

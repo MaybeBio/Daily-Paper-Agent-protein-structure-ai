@@ -1,0 +1,88 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary material provided
+- **Shared manuscript claim summary** The authors propose a generative model of protein motion, trained on molecular dynamics of many proteins, that proposes backbone moves over a time lag without running molecular dynamics. They combine a flat-bottomed condition restraint on a collective variable with a history-dependent bias of the on-the-fly probability enhanced sampling (OPES) type to guide the generative model toward partially unfolded states and folding intermediates. They report that none of 803,971 kept structures in 280 runs contain inverted stereocentres, that unguided generation reaches force-field minima with the topology of published folding intermediates for several domains, that the model uniquely reaches the undocked helix-1 arrangement of the engrailed homeodomain, that the history-dependent bias increases class membership for the FF helix-4-loss class, that 9 of 12 pre-specified conditions return minima retaining the requested feature after unrestrained minimisation, and that the structures are strained local minima whose populations are not estimated.
+- **Visible evidence base** Abstract text only; no figures, tables, methods section, or supplementary information provided
+- **Missing materials affecting confidence** Full methods, all figures and tables, simulation details, training data description, definition of collective variables, OPES bias parameters, stereocentre inversion detection protocol, peptide unit planarity measurement, class definitions for folding intermediates, statistical tests, and code availability
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting idea, namely using enhanced-sampling concepts to steer a generative model of protein motion rather than to accelerate molecular dynamics. The reported stereochemical quality control and the ability to reach known folding intermediate topologies are potentially valuable. However, the abstract alone provides insufficient detail to assess the technical soundness of the method, the statistical robustness of the comparisons, or the significance of the results relative to existing approaches. Several claims are stated without supporting quantitative detail, and the lack of any methodological description prevents verification of the core mechanism. The work may be of interest to the protein modelling and enhanced-sampling communities, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational biophysicists and protein modellers interested in sampling rare conformational states, particularly partially unfolded states and folding intermediates, would be interested. Researchers developing generative models for biomolecular dynamics and those working on enhanced-sampling methods may also find the conceptual transfer of OPES ideas to generative models appealing. The stereochemical quality control results may interest practitioners concerned with the physical validity of generative model outputs.
+- **Major strengths** The idea of porting enhanced-sampling strategies to generative models is conceptually novel and potentially impactful. The reported stereochemical validation across a large number of structures (803,971) is a strong practical check. The comparison against elastic-network mode moves provides a relevant baseline. The authors are appropriately cautious in noting that the structures are strained local minima and that populations are not estimated.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The method combines a flat-bottomed condition restraint on a collective variable with a history-dependent OPES-type bias to guide a generative model of protein motion.
+  - **Evidence pointer** Abstract, methods not provided
+  - **Concern** The abstract provides no description of how the OPES-type bias is adapted from the simulation context to the generative model context. The mathematical form of the bias, how it is updated as structures are generated, and how it interacts with the generative model's internal dynamics are entirely unspecified. Similarly, the flat-bottomed condition restraint is mentioned but its functional form, the choice of collective variable, and how the restraint is applied to proposed backbone moves are not described.
+  - **Why it matters** The core methodological contribution is the transfer of enhanced-sampling ideas to generative models. Without a clear description of the bias and restraint implementation, the method cannot be reproduced, and the reader cannot judge whether the approach is sound or whether the reported results arise from the proposed mechanism or from unintended side effects.
+  - **Resolution test** Provide a detailed methods section describing the generative model architecture, the exact form of the OPES-type bias, the update schedule, the collective variable definition, the restraint functional form, and the integration of these components into the generation loop.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical robustness
+  - **Claim pointer** The history-dependent bias raises the number of FF helix-4-loss class members about 55-fold at 150 cycles and about 13-fold at 300 cycles, and by the pre-specified criterion no scheme reached a protein class sooner or in more runs than unguided generation.
+  - **Evidence pointer** Abstract, figures and tables not provided
+  - **Concern** The abstract reports fold changes in class member counts but does not provide the underlying counts, the number of runs averaged over, the variance across runs, or any statistical significance measure. The statement that no scheme reached a class sooner or in more runs than unguided generation is presented without the comparison data or the pre-specified criterion definition.
+  - **Why it matters** The claim that the bias increases class membership is central to the demonstration that enhanced-sampling ideas work in the generative context. Without measures of variability and significance, the fold changes could be driven by a single outlier run or by noise. The comparison against unguided generation is also unquantified.
+  - **Resolution test** Provide the number of runs, mean and standard deviation of class member counts at the stated cycles, statistical tests comparing guided versus unguided generation, and a clear statement of the pre-specified criterion with the full comparison table.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** When a feature is requested, 9 of 12 pre-specified conditions returned minima that still show it after unrestrained minimisation, at 3.6 to 9.8 times the rate at which unguided generation yields qualifying structures.
+  - **Evidence pointer** Abstract, figures and tables not provided
+  - **Concern** The abstract reports success in 9 of 12 conditions but does not specify which 3 conditions failed, what the requested features were, how "showing the feature" was defined and measured, or how the rate ratio was computed. The statement that the gain held against new unguided runs in 9 of the 11 successful conditions is confusing because 9 of 12 conditions succeeded, implying 11 successful conditions is inconsistent.
+  - **Why it matters** The inconsistency between 9 of 12 and 9 of 11 successful conditions undermines the clarity of the claim. The lack of detail on feature definition and measurement prevents assessment of whether the retained features are meaningful or trivial. The rate ratio computation is not described.
+  - **Resolution test** Clarify the number of successful conditions, define each requested feature and the criterion for retention after minimisation, describe the rate ratio computation, and provide the full results for all 12 conditions.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** Every proposed structure is rebuilt to all atoms and minimised in implicit solvent under a restraint against stereocentre inversion, and none of 803,971 kept structures contains an inverted stereocentre.
+  - **Evidence pointer** Abstract, methods not provided
+  - **Concern** The abstract states that a restraint against stereocentre inversion is applied during minimisation, but it is unclear whether the restraint is a hard constraint that would make inversion impossible or a soft restraint that permits inversion with an energy penalty. If the restraint is hard, the claim that no inverted stereocentres are found is tautological. The detection protocol for inversion is also not described.
+  - **Why it matters** The stereochemical quality claim is presented as a validation of the method, but if the restraint enforces the outcome, the claim carries no evidential weight. The reader needs to know whether the restraint allows inversion and whether the detection method is sensitive.
+  - **Resolution test** Describe the restraint functional form and strength, state whether inversion is energetically possible under the restraint, and provide the stereocentre detection algorithm and its sensitivity.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract statement on peptide planarity
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract states that rebuilt peptide units of the domains are planar to within 0.15 degrees, but it is unclear which domains are meant, how many peptide units were measured, and what the reference for planarity is.
+  - **Required correction** Specify the domains, the number of peptide units measured, and the definition of the planarity angle.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract statement on unguided generation reaching folding intermediate minima
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract lists FF domain, Fyn SH3, engrailed homeodomain, and GB1, but does not state how the "topology of published folding intermediates" was compared or what the criteria for a match were.
+  - **Required correction** Describe the comparison method and the matching criteria for folding intermediate topologies.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract statement on the engrailed homeodomain undocked helix-1 arrangement
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract reports that only the model reaches the undocked helix-1 arrangement in 4 of 5 runs, but does not state the total number of runs for the comparison methods or the definition of "reaching" the arrangement.
+  - **Required correction** Provide the number of runs for each method and the structural criterion for reaching the arrangement.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract statement on component-removal runs
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract states that component-removal runs place the gain on the condition restraint, but does not describe which components were removed or how the attribution was made.
+  - **Required correction** Describe the component-removal procedure and the attribution logic.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4
+- **Assessment against Nature-style criteria** Originality is high, as the transfer of enhanced-sampling concepts to generative models of protein motion appears novel. Scientific importance is potentially significant for the protein modelling community, but the abstract does not demonstrate a clear advance over existing methods for sampling rare states, and the authors themselves note the structures are strained local minima without estimated populations. Interdisciplinary readership is limited, as the work is primarily of interest to computational biophysicists and machine learning researchers working on proteins. Technical soundness cannot be assessed from the abstract alone, given the absence of methodological detail and statistical rigour. Readability for nonspecialists is moderate, but the abstract assumes familiarity with enhanced-sampling methods, generative models, and protein folding concepts.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual idea is promising, and the stereochemical quality control is a positive sign, but the abstract lacks the methodological and statistical detail needed to support the central claims. The manuscript would need to be reviewed in full, with particular attention to the method description and the statistical robustness of the comparisons, before a supportive recommendation could be considered.
+
+## Risk / unsupported claims
+- The claim that the OPES-type bias raises class membership by specific fold changes is unsupported without underlying counts, variance, and significance testing.
+- The claim that no scheme reached a protein class sooner or in more runs than unguided generation is unsupported without the comparison data and the pre-specified criterion.
+- The claim that 9 of 12 conditions returned minima retaining the requested feature is partially unsupported due to the inconsistency with the later statement of 11 successful conditions and the lack of feature definition.
+- The claim that no inverted stereocentres are found is unassessable without knowing whether the restraint makes inversion impossible.
+- The claim that unguided generation reaches force-field minima with the topology of published folding intermediates is unassessable without the comparison method and criteria.
+- The claim that only the model reaches the undocked helix-1 arrangement is unassessable without run counts for all methods and the structural criterion.

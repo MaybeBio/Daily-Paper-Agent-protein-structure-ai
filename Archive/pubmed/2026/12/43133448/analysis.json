@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43133448",
+  "title": "RATAN-PBind: Retrieval-Augmented, Target-Aware Nomination of de novo protein binders within a characterized applicability domain.",
+  "authors": "Kartic; Choi, Jiwon; Park, Tae-Sik",
+  "journal": "Journal of cheminformatics",
+  "published_date": "2026-12-04",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 7,
+  "one_liner_zh": "该文提出RATAN-PBind，用梯度提升模型结合ESM-2嵌入和结构特征对de novo蛋白结合物候选进行排序，并刻画适用域，属于蛋白质结构相关计算建模的工程化应用，方法创新有限但可借鉴。",
+  "abstract": "De novo binder design produces thousands of candidate sequences per campaign and experimental success stays low, so a campaign on a target that already has labelled candidates needs an inexpensive way to decide which to test. We present RATAN-PBind (Retrieval-Augmented, Target-Aware Nomination for Protein Binding), a gradient-boosted model that ranks candidate binders from composition and physicochemical descriptors, design-method priors, structure-derived scores and a target-conditioned prototype-similarity feature from ESM-2 embeddings, fitted on 1,846 of 2,630 labelled protein-target pairs across 24 targets. The central result is a measured applicability domain, with the regime reported for each candidate. In distribution the model reaches a held-out area under the receiver operating characteristic curve (AUROC) of 0.946 (95% confidence interval 0.920-0.969); a fresh campaign on a known target gives 0.70-0.76, and the leakage-free nested cross-validated estimate is 0.895. The top-ranked 10% is enriched 4.65-fold over the 17.1% test-set binding rate in distribution, and 1.7 to 3.6-fold when a design method or author is held out. Performance falls to near chance for a target held out of training and to chance for an independent external collection of binders. The new-target case is partly recoverable: over 100 support draws, adding two labelled binders and two non-binders to the prototype database raises mean AUROC from 0.574 to 0.685 without retraining, with draws from 0.302 to 0.994. The model classifies binding rather than ranking affinity, and its nominations have not been tested prospectively.Scientific contribution We give a quantitative applicability domain for de novo binder prioritization, mapping performance across four generalization axes with negative controls, leakage audits and grouped prospective splits, so a practitioner knows which predictions to act on. We introduce a target-conditioned prototype-similarity feature from protein language model embeddings, which contributes more to the discriminative signal than any other feature block on a random split and lets a new target be added without retraining. Scope: AUROC 0.946 in distribution, 0.70-0.76 for a fresh campaign on a known target, and near chance for an unseen target until a few labels are supplied.",
+  "abstract_zh": "从头设计结合物（de novo binder design）每轮活动会产生数千个候选序列，而实验成功率仍然较低，因此，对于已有标记候选物的靶点，开展一轮活动需要一种低成本的方法来决定测试哪些候选物。我们提出了RATAN-PBind（检索增强、靶点感知的蛋白质结合物提名），这是一种梯度提升模型，根据组成和物理化学描述符、设计方法先验、结构衍生分数以及来自ESM-2嵌入的靶点条件原型相似性特征，对候选结合物进行排序，并在24个靶点的2,630个标记蛋白-靶点对中的1,846个上进行了拟合。核心结果是一个实测的适用域，每个候选物都报告了其适用区间。在分布内，模型在留出集上的受试者工作特征曲线下面积（AUROC）达到0.946（95%置信区间0.920-0.969）；对已知靶点的新一轮活动为0.70-0.76，无泄漏嵌套交叉验证估计值为0.895。排名前10%的候选物在分布内富集了4.65倍，相对于测试集17.1%的结合率，而当设计方法或作者被留出时，富集倍数为1.7至3.6倍。对于训练中未见的靶点，性能降至接近随机水平，对于独立的外部结合物集合，性能降至随机水平。新靶点情况部分可恢复：在100次支持抽取中，向原型数据库添加两个标记结合物和两个非结合物，无需重新训练即可将平均AUROC从0.574提高到0.685，抽取范围从0.302到0.994。该模型分类结合性而非排序亲和力，其提名尚未经过前瞻性测试。科学贡献：我们为从头设计结合物的优先级排序提供了定量适用域，通过负对照、泄漏审计和分组前瞻性分割，在四个泛化轴上映射性能，使实践者知道哪些预测可以采取行动。我们引入了来自蛋白质语言模型嵌入的靶点条件原型相似性特征，该特征在随机分割中对判别信号的贡献超过任何其他特征块，并允许在不重新训练的情况下添加新靶点。范围：分布内AUROC为0.946，已知靶点的新活动为0.70-0.76，未见过靶点在提供少量标签前接近随机水平。",
+  "has_fulltext": true,
+  "fulltext_source": "pmc",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43133448/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43133448/",
+  "paper_page_path": "papers/pubmed/43133448/index.html"
+}

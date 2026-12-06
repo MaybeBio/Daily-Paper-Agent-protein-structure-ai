@@ -1,0 +1,79 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract only, no figures, tables, or supplementary materials provided)
+- **Assessment boundary** Claims and methods as described in the abstract; no experimental details, code, or data files were supplied
+- **Shared manuscript claim summary** The authors propose ZF-DRA, a zero-fitting composite of three interface descriptors, to rank de novo protein designs within a target-specific bound population. They report improved precision-recall and rank-one precision over an incumbent ipSAE quantile on 238 designs across nine targets, with ordering preserved under an independent vendor measurement.
+- **Visible evidence base** Abstract text only; no figures, tables, methods section, or supplementary data
+- **Missing materials affecting confidence** Full methods, descriptor definitions, target list, binding assay details, vendor information, statistical tests, code, and all numerical results beyond the abstract
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially useful ranking framework for a practical bottleneck in de novo protein design, with a clear conceptual distinction between ranking within a bound population and discriminating binders from non-binders. However, the evidence base is too thin to evaluate the technical soundness of the descriptors, the statistical robustness of the reported improvements, or the generalizability of the claims. The central assertion that fixed weights outperform fitted weights is stated without supporting analysis. The manuscript is not yet established from the provided material.
+- **Who would be interested in the results, and why** Computational protein designers and structural biologists working on binder selection pipelines would be interested, as the method addresses the practical problem of prioritizing candidates for experimental synthesis. Researchers developing scoring functions or ranking algorithms for protein-protein interfaces may also find the composite descriptor approach relevant.
+- **Major strengths** The problem is well-motivated and practically important. The distinction between ranking within a bound population and binder/non-binder discrimination is conceptually clear and addresses a real limitation of existing scores. The use of a fixed-weight composite that avoids overfitting is a sensible design choice, and the reported improvement in rank-one precision is substantial if reproducible.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "ZF-DRA raises the area under the precision-recall curve from 0.422 to 0.586 and precision at rank one from 0.222 to 0.778"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract reports aggregate performance metrics across nine targets but does not provide per-target results, confidence intervals, or statistical significance tests. With only two to five positives per target, the precision-recall values are highly sensitive to small changes in ranking, and the reported improvement could be driven by a single target.
+  - **Why it matters** Without per-target breakdowns and uncertainty quantification, the reader cannot assess whether the improvement is consistent or an artifact of small sample sizes. The claim of superiority over the incumbent quantile is not statistically supported.
+  - **Resolution test** Provide per-target precision-recall curves, rank-one precision values, and a paired statistical test (e.g., Wilcoxon signed-rank) across the nine targets, with confidence intervals or bootstrap estimates.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** "zero-fit directional rank aggregation (ZF-DRA), a fixed-weight composite of three interface descriptors, namely the target-to-binder ipSAE quantile, an interface-compactness term and the worst-run native contact fraction"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The three descriptors are named but not defined mathematically. The "interface-compactness term" and "worst-run native contact fraction" are not standard terms, and the method for computing the target-to-binder ipSAE quantile is not described. The weights are stated to be fixed but their values are not given.
+  - **Why it matters** Without precise definitions and weight values, the method cannot be reproduced or compared against alternatives. The core contribution of the paper is the composite, so its specification is essential.
+  - **Resolution test** Provide a full methods section with equations for each descriptor, the exact weight values, and a step-by-step algorithm for computing ZF-DRA scores.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** "weights fixed a priori outperform weights fitted on the same data"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** This is a strong methodological claim, but no comparison data, fitting procedure, or cross-validation scheme is described. The abstract does not state how fitted weights were obtained or on what metric the comparison was made.
+  - **Why it matters** The claim is central to the "zero-fitting" premise of the method. If unsupported, it undermines the rationale for the approach and invites skepticism about overfitting in the reported results.
+  - **Resolution test** Describe the fitting procedure, the data split, and the comparison metric. Provide results showing fixed weights outperform fitted weights across multiple random splits or bootstrap resamples.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability
+  - **Claim pointer** "the ordering is preserved under an independent measurement from a second vendor"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract mentions a second vendor measurement but does not specify the assay type, the number of designs re-measured, or the correlation metric used to assess ordering preservation.
+  - **Why it matters** Reproducibility across vendors is a valuable validation, but without details the reader cannot judge the strength of the evidence or whether the result is statistically meaningful.
+  - **Resolution test** Report the number of designs re-measured, the assay format, and a quantitative measure of rank correlation (e.g., Spearman's rho) with a confidence interval.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract, first sentence
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The phrase "the head of the ranking, which is the only part of it that is acted upon, is seldom judged against the largest value that the score can attain" is convoluted and could be simplified.
+  - **Required correction** Rewrite to state that top-ranked candidates are rarely evaluated relative to the theoretical maximum of the score.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract, dataset description
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract states "238 de novo designs across nine targets" but does not specify the target types, design method, or how binding constants were measured.
+  - **Required correction** Add one sentence describing the target classes and the experimental assay used to obtain binding constants.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Abstract, "ipSAE quantile"
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The term "ipSAE" is used without definition or citation, and the phrase "the ipSAE quantileused in our pipeline" contains a typographical error (missing space).
+  - **Required correction** Define ipSAE at first use and correct the typo to "ipSAE quantile used in our pipeline".
+- **Technical failings that need to be addressed before the case is established** R1-M1 (statistical support for performance claims), R1-M2 (incomplete method specification), R1-M3 (unsupported claim on fixed versus fitted weights)
+- **Assessment against Nature-style criteria** Originality is moderate; the composite descriptor approach is not conceptually novel but the zero-fitting principle and within-bound ranking focus are useful. Scientific importance is potentially high for the design community, but the evidence is insufficient to establish practical impact. Interdisciplinary readership is limited to computational biologists and protein engineers. Technical soundness cannot be assessed from the abstract alone, and the missing statistical details are a critical gap. Readability for nonspecialists is acceptable but would benefit from clearer definitions and a more direct writing style.
+- **Recommendation posture** Currently not established from the provided evidence. The concept is promising, and the authors should be encouraged to resubmit with full methods, per-target results, and statistical validation. Supportive if technical concerns are resolved.
+
+## Risk / unsupported claims
+- The claim that fixed weights outperform fitted weights is unsupported, as no fitting or comparison details are provided.
+- The reported precision-recall improvement (0.422 to 0.586) and rank-one precision improvement (0.222 to 0.778) are not statistically substantiated without per-target data and confidence intervals.
+- The generalizability of the method beyond the nine targets is not assessable from the abstract.
+- The claim that ordering is preserved under a second vendor measurement is unverifiable without details on the assay and correlation metric.

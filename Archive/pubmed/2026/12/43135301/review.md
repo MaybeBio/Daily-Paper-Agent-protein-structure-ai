@@ -1,0 +1,107 @@
+## Review setup
+- **Input scope** Full manuscript text
+- **Assessment boundary** Scientific content, methodology, experimental design, and claims as presented in the manuscript
+- **Shared manuscript claim summary** The authors propose StructGRPO, a reinforcement learning framework for fixed-backbone protein sequence design that integrates an attention-enhanced hypergraph neural network encoder, a ProteinMPNN-style policy network, ESMFold-based structural feedback, and a GRPO-inspired optimization objective. The central claim is that this closed-loop structure-feedback approach improves predicted structural self-consistency of generated sequences while maintaining high candidate diversity, particularly for medium-to-long chain proteins.
+- **Visible evidence base** Tables 1-3, Figures 1-3, Algorithm 1, and associated text describing experimental results on CATH 4.2
+- **Missing materials affecting confidence** Appendix A-I contents, GitHub repository contents, web demonstration system, full training details, hyperparameter settings, and raw data files
+
+## Reviewer
+- **Overall assessment** The manuscript presents a technically sound integration of existing components (hypergraph neural networks, ProteinMPNN-style policy, ESMFold feedback, GRPO-inspired optimization) into a unified framework for fixed-backbone protein sequence design. The core idea of using structure-prediction feedback within a reinforcement learning loop is not entirely novel, as similar approaches have been explored (e.g., ProteinZeroGRPO), but the specific combination with hypergraph encoding and the multi-objective reward design offers incremental contributions. The experimental evaluation is reasonably thorough, including comparisons with several baselines, ablations, and an independent AlphaFold2 validation. However, several concerns limit the strength of the claims, particularly regarding the statistical significance of reported improvements, the choice of evaluation metrics, and the generalizability of the approach beyond the tested conditions.
+- **Who would be interested in the results, and why** Computational protein designers and researchers working on inverse folding problems would find this work relevant. The framework's emphasis on structural self-consistency rather than sequence recovery alone addresses a practical need in protein engineering. The web-based demonstration system and public code repository also make the method accessible to practitioners. Researchers interested in reinforcement learning applications to structured biological problems may also find the GRPO-inspired optimization approach of interest.
+- **Major strengths** 
+  1. The closed-loop integration of structure prediction feedback with sequence generation is a meaningful step toward aligning computational objectives with practical protein design goals.
+  2. The hypergraph encoder with attention mechanisms provides a principled way to capture higher-order geometric relationships that pairwise graph models may miss.
+  3. The multi-objective reward design, combining structural, confidence, and sequence-level metrics, is thoughtful and addresses multiple aspects of design quality.
+  4. The inclusion of an independent AlphaFold2-based evaluation strengthens the credibility of the structural self-consistency claims.
+  5. The ablation study systematically isolates the contributions of key components, providing useful insights into the method's design.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical rigor
+  - **Claim pointer** The manuscript claims StructGRPO achieves superior or comparable performance to existing methods across multiple metrics, with specific numerical values reported in Table 1.
+  - **Evidence pointer** Table 1, Section "Overall performance analysis"
+  - **Concern** The reported differences between methods are often small relative to the reported SEMs. For example, for short-chain proteins, StructGRPO's scTM of 0.811 ± 0.010 is compared to values that appear to overlap within uncertainty. The manuscript does not report any statistical significance testing (e.g., paired tests across the same test targets) to support claims of superiority or equivalence. The statement that StructGRPO "obtains higher values than ProteinMPNN and ESM-IF" for AAR needs statistical backing.
+  - **Why it matters** Without proper statistical testing, the reader cannot determine whether the observed numerical differences reflect genuine performance improvements or random variation across runs. This is critical for establishing the method's practical value.
+  - **Resolution test** Provide statistical significance tests (e.g., paired Wilcoxon signed-rank tests or bootstrap confidence intervals for differences) comparing StructGRPO against each baseline on the same test targets. Report effect sizes and confidence intervals for key metrics.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evaluation methodology
+  - **Claim pointer** The manuscript states that "the scTM and scRMSD are computed using the same scoring implementation, residue correspondence rules, valid position definition, and distance scale" for training, benchmark evaluation, and AlphaFold2 validation.
+  - **Evidence pointer** Section "Evaluation metrics", Section "Independent refolding evaluation with AlphaFold2"
+  - **Concern** The evaluation relies on ESMFold for both training feedback and main evaluation, which creates a potential bias. While the AlphaFold2 validation partially addresses this, the manuscript does not report whether the AlphaFold2 results are consistent with ESMFold results at the individual target level. The correlation between ESMFold-based and AlphaFold2-based scores is not reported. Additionally, the manuscript does not clarify whether the same candidate sequences (generated at Teval=0.5) were used for both evaluations, or whether new sequences were sampled for AlphaFold2 evaluation.
+  - **Why it matters** If ESMFold and AlphaFold2 disagree substantially on certain targets, the reliability of the structural self-consistency metric as a proxy for design quality is questionable. The manuscript's claims about "transferability" of structural consistency across predictors require more direct evidence.
+  - **Resolution test** Report per-target ESMFold and AlphaFold2 scores for the same sequences, including correlation coefficients and a scatter plot. Clarify whether the same sampled sequences were used for both evaluations. Discuss any systematic differences between predictors.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Novelty and positioning
+  - **Claim pointer** The manuscript claims that "integrating higher-order backbone representations with structure-prediction feedback for full fixed-backbone sequence generation remains underexplored."
+  - **Evidence pointer** Section "Literature review", Section "Contributions"
+  - **Concern** The manuscript acknowledges ProteinZeroGRPO as a closely related method that also uses online RL with ESMFold-based structural feedback. However, the specific differences between StructGRPO and ProteinZeroGRPO are not clearly delineated beyond the hypergraph encoder. The contribution of the hypergraph representation relative to the overall performance gain is not isolated. The ablation study compares against a pairwise GNN variant, but not against a version of the framework without the hypergraph encoder entirely.
+  - **Why it matters** To establish the novelty and specific contribution of the hypergraph component, the manuscript needs to demonstrate that this architectural choice provides measurable benefits over simpler alternatives within the same RL framework.
+  - **Resolution test** Add an ablation variant that removes the hypergraph encoder entirely (e.g., using only the pairwise graph or a standard GNN encoder) while keeping all other components identical. Report the performance difference to quantify the hypergraph contribution.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Experimental validation
+  - **Claim pointer** The manuscript states that "the activity and stability of sequences generated by StructGRPO still require experimental validation" and presents the retrospective analysis of published experimental data as supporting evidence.
+  - **Evidence pointer** Section "Association with published experimental measurements"
+  - **Concern** The retrospective analysis uses published ProteinMPNN designs, not sequences generated by StructGRPO. The correlation between the composite reward and experimental measurements on ProteinMPNN designs does not directly validate StructGRPO's performance. The manuscript should clarify that this analysis evaluates the reward function's relevance, not the method's output quality. Additionally, the sample sizes are very small (3 hyperTEV designs), making the reported correlation of 1.000 statistically uninformative.
+  - **Why it matters** The manuscript's positioning of this analysis as supporting evidence for the framework's utility is overstated given that no StructGRPO-generated sequences were experimentally tested. Readers may misinterpret this as validation of the method itself.
+  - **Resolution test** Reframe the retrospective analysis as an exploratory evaluation of the reward function's alignment with experimental outcomes. Clearly state that experimental validation of StructGRPO-generated sequences is needed. Consider reporting the analysis with appropriate caveats about sample size and statistical power.
+  - **Concern ID** R1-M5
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Reproducibility
+  - **Claim pointer** The manuscript describes the method with algorithmic details and claims the implementation is available in a public GitHub repository.
+  - **Evidence pointer** Algorithm 1, Section "Data Availability"
+  - **Concern** The manuscript references multiple appendices (A-I) for implementation details, but these are not provided in the submitted manuscript. Key details such as the complete construction of directional features, temperature schedule specifics, hyperparameter values, and computational resource requirements are deferred to appendices. The GitHub repository is mentioned but not evaluated for completeness or usability.
+  - **Why it matters** Reproducibility is a core requirement for computational biology research. Without access to the appendices and verification of the repository contents, the method cannot be independently implemented or validated.
+  - **Resolution test** Ensure all appendices are included in the final submission. Verify that the GitHub repository contains complete code, configuration files, and instructions for reproducing the reported results. Consider adding a reproducibility checklist.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Section "Dataset and preprocessing"
+  - **Evidence pointer** Section "Dataset and preprocessing"
+  - **Issue** The manuscript states that the CATH 4.2 dataset was partitioned "using an 80:10:10 target ratio applied to topology groups" but does not specify the total number of domains in each split or the criteria for ensuring no homologous contamination between splits beyond topology-level separation.
+  - **Required correction** Report the number of domains in training, validation, and test splits. Clarify whether sequence identity-based filtering was applied to prevent leakage between splits.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Metric interpretation
+  - **Affected element** Section "Evaluation metrics"
+  - **Evidence pointer** Section "Evaluation metrics"
+  - **Issue** The manuscript uses perplexity as an evaluation metric but does not clarify whether this is computed on the training distribution or a held-out set, and how it relates to design quality beyond sequence likelihood.
+  - **Required correction** Clarify the perplexity computation procedure and discuss its interpretation in the context of protein design quality.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Presentation
+  - **Affected element** Section "Web-based interactive demonstration of StructGRPO"
+  - **Evidence pointer** Section "Web-based interactive demonstration of StructGRPO"
+  - **Issue** The web demonstration system is described but no screenshot or user evaluation is provided. The claim that it "facilitates accessible use" is not substantiated.
+  - **Required correction** Consider adding a figure showing the interface or a brief user study. At minimum, clarify the intended audience and usage scenarios.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Related work
+  - **Affected element** Section "Literature review"
+  - **Evidence pointer** Section "Literature review"
+  - **Issue** The literature review does not discuss recent advances in structure-conditioned language models or diffusion-based approaches for inverse folding beyond what is briefly mentioned.
+  - **Required correction** Expand the related work to include recent developments in the field, particularly those published in the last 2-3 years, to better position the contribution.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Figure quality
+  - **Affected element** Figure 2
+  - **Evidence pointer** Figure 2
+  - **Issue** The structural alignment visualizations are described in text but the figure itself is not provided in the manuscript. The reader cannot assess the qualitative claims.
+  - **Required correction** Ensure all figures are included in the final submission with appropriate resolution and annotations.
+
+## Risk / unsupported claims
+- The claim that StructGRPO "closes the loop between sequence design and structure feedback" is supported by the methodology, but the novelty of this closed-loop approach is not fully established given existing work like ProteinZeroGRPO.
+- The claim of "particularly favorable backbone agreement for medium-to-long chain proteins" is based on numerical comparisons without statistical testing and should be treated as preliminary.
+- The retrospective analysis of published experimental data is presented as supporting evidence but does not validate StructGRPO-generated sequences; this distinction should be made explicit.
+- The claim that the web demonstration system "facilitates accessible use" is not substantiated with user evaluation or usability data.
+- The generalizability claims to "more complex scenarios" (designed backbones, symmetric oligomers, membrane proteins, ligand-binding proteins) are speculative and not supported by experimental evidence.
+- The performance comparisons in Table 1 lack statistical significance testing, making the relative ranking of methods uncertain.
+- The relationship between ESMFold-based and AlphaFold2-based evaluations is not quantitatively characterized, limiting the strength of the "transferability" claim.

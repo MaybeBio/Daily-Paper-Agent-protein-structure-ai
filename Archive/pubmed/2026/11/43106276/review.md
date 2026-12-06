@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors identify an allosteric binding site for the inhibitor QDP-1 on NDM-1, show via docking, MD simulations, and binding free energy calculations that QDP-1 binds stably at this site, and propose that QDP-1 inhibits NDM-1 by suppressing loop dynamics required for substrate hydrolysis and product release.
+- **Visible evidence base** Abstract text only; no numerical data, simulation parameters, or structural details provided
+- **Missing materials affecting confidence** Full methods, simulation convergence criteria, force field parameters, docking scores, binding free energy values, structural figures, loop motion quantification, and any statistical analyses
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible computational study addressing an important problem, namely allosteric inhibition of NDM-1. The proposed mechanism, that QDP-1 restricts loop dynamics required for catalysis, is mechanistically reasonable and potentially of interest. However, the abstract lacks quantitative detail, and the evidence base is insufficient to evaluate the robustness of the simulations or the strength of the conclusions. The claim that QDP-1 binds preferentially at the allosteric site over the active site requires careful validation, and the functional significance of the observed loop suppression is not established from the provided material.
+- **Who would be interested in the results, and why** Researchers in antimicrobial resistance, metallo-beta-lactamase enzymology, and computational drug discovery would be interested. The identification of a potential allosteric site on NDM-1 could inform alternative inhibitor design strategies, which is relevant given the clinical importance of NDM-1 and the difficulty of active-site inhibition.
+- **Major strengths** The study addresses a clinically relevant and mechanistically challenging problem. The use of multiple independent MD simulations and binding free energy calculations is appropriate for assessing binding stability. The focus on collective motions and loop dynamics is a reasonable approach to probe allosteric mechanisms.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that QDP-1 binds thermodynamically stably at the allosteric site rather than the zinc active site.
+  - **Evidence pointer** Abstract, binding free energy calculations; location not provided
+  - **Concern** The abstract states that binding free energies show preferential allosteric binding, but no numerical values, error estimates, or comparison metrics are provided. It is unclear whether the difference between allosteric and active site binding is statistically significant or within the error of the method.
+  - **Why it matters** The central conclusion of the study depends on this comparative binding claim. Without quantitative evidence, the reader cannot assess whether the preference is robust or an artifact of the chosen simulation conditions.
+  - **Resolution test** Provide binding free energy values with standard deviations for both sites, and a statistical test or clear demonstration that the difference exceeds the method uncertainty.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Mechanistic support
+  - **Claim pointer** The authors claim that QDP-1 suppresses loop motions required for substrate hydrolysis and product release, thereby inhibiting NDM-1.
+  - **Evidence pointer** Abstract, collective motion analysis; location not provided
+  - **Concern** The abstract reports that QDP-1 suppresses the magnitude of dominant functional loop motions, but no specific loops, motion amplitudes, or functional relevance are described. The link between reduced loop dynamics and impaired catalysis is asserted, not demonstrated.
+  - **Why it matters** The proposed allosteric mechanism is the main scientific contribution. Without a clear connection between the observed dynamical changes and the catalytic cycle, the mechanism remains speculative.
+  - **Resolution test** Identify the specific loops involved, quantify their motion in apo and bound states, and relate these changes to known steps in substrate binding, hydrolysis, or product release, ideally with reference to experimental or structural data.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Reproducibility
+  - **Claim pointer** The study uses molecular docking and MD simulations to identify and characterize the allosteric site.
+  - **Evidence pointer** Abstract, methods description; location not provided
+  - **Concern** The abstract does not specify the docking protocol, force field, water model, simulation ensemble, or convergence criteria. These details are essential for reproducing the simulations and assessing their reliability.
+  - **Why it matters** Computational results are highly sensitive to methodological choices. Without these details, the technical soundness of the study cannot be evaluated.
+  - **Resolution test** Provide full simulation parameters in the methods section, including software versions, force field parameters, equilibration and production protocols, and convergence checks.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract, description of the allosteric site
+  - **Evidence pointer** Abstract, structural analysis; location not provided
+  - **Issue** The abstract states that the allosteric site is located near the zinc-binding active site, but does not describe the residue composition or structural features of this site.
+  - **Required correction** Provide a brief description of the allosteric site, including key residues and its spatial relationship to the active site.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract, substrate binding analysis
+  - **Evidence pointer** Abstract, imipenem binding; location not provided
+  - **Issue** The abstract states that QDP-1 slightly decreases imipenem binding free energy, but the magnitude of this effect is not quantified.
+  - **Required correction** Report the numerical change in binding free energy and its uncertainty.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Language
+  - **Affected element** Abstract, final sentence
+  - **Evidence pointer** Abstract, conclusion; location not provided
+  - **Issue** The statement that further experimental validation is needed is appropriate but could be more specific about what experiments would be most informative.
+  - **Required correction** Suggest specific experimental approaches, such as site-directed mutagenesis of the allosteric site or kinetic assays with QDP-1 variants.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The comparative binding claim and the mechanistic link between loop dynamics and inhibition are not supported by the evidence presented in the abstract. R1-M3, while not blocking, is necessary for reproducibility.
+- **Assessment against Nature-style criteria** Originality: the concept of allosteric inhibition of NDM-1 is not entirely new, but the specific inhibitor and proposed mechanism may offer a novel angle. Scientific importance: the problem is significant, but the abstract does not demonstrate that the findings advance the field beyond existing computational studies. Interdisciplinary readership: the work is primarily of interest to computational chemists and enzymologists, with limited immediate appeal to a broader audience. Technical soundness: cannot be assessed from the abstract alone; the lack of methodological detail is a concern. Readability for nonspecialists: the abstract is generally clear but uses technical terms without sufficient context for a general reader.
+- **Recommendation posture** Currently not established from the provided evidence. The study has potential, but the abstract does not provide sufficient quantitative or mechanistic detail to support the central claims. A revised version with full methods, numerical results, and a clearer link between dynamics and function would be needed to assess the case.
+
+## Risk / unsupported claims
+- The claim that QDP-1 binds preferentially at the allosteric site over the active site is unsupported without numerical binding free energy data.
+- The claim that QDP-1 inhibits NDM-1 by suppressing loop dynamics is unsupported without specific loop identification and functional correlation.
+- The statement that the allosteric site is located near the zinc-binding active site is unverifiable without structural details.
+- The claim that the findings pave the way for designing novel NDM-1 inhibitors is speculative and not supported by the evidence presented.

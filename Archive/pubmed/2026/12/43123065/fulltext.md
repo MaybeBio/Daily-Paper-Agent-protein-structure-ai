@@ -1,0 +1,13 @@
+# Small-Molecule Activation
+Reshapes the Catalytic Conformational
+Landscape during Ca2+ ATPase Turnover
+
+
+## Abstract
+  Understanding how small molecules enhance enzymatic turnover is a central challenge in chemical biology because activation arises from redistribution of transient populations that are difficult to resolve during catalysis. By integrating time-resolved X-ray solution scattering, molecular dynamics simulations, and kinetic modeling, we determine how the small-molecule activator yakuchinone A modulates the catalytic cycle of the sarco/endoplasmic reticulum Ca2+ ATPase (SERCA), a prototypical P-type ATPase. We show that the activator accelerates the catalytic cycle by reshaping the conformational landscape during turnover, with a disproportionate enhancement of late-cycle transitions. This kinetic modulation of the rate-limiting step increases the population of Ca2+-bound E2P states, while significantly reducing accumulation of Ca2+-free E2*Pi transient states associated with dephosphorylation. Ensemble-based structural models quantitatively reproduce the experimental scattering profiles and support redistribution of conformational populations during turnover. Together, these findings provide a time-resolved mechanistic picture of how small molecules enhance enzymatic turnover through redistribution of conformational populations and selective acceleration of rate-limiting transitions.
+
+
+## Supplementary Material
+
+## Acknowledgements
+  This work was supported by the Swedish Research Council (2024-04385 to M.A.), the Kempe foundation (JCSMK 24-543 to M.A.), and funding from the European Union’s Horizon 2020 Research and Innovation Programme under Marie Skłodowska-Curie grant agreement No. 101081419 (PRISMAS) (to M.A.), the Slovak Research and Development Agency APVV-24-0186 (to J.V.), the Open Mobility Program Open-Mob-2024-11 (to J.V.), the Slovak Grant Agency VEGA 2/0127/25 (to J.V.), the Michigan Drug Discovery grant MDD2019202 (to L.M.E.-F.), and the National Institutes of Health grants R01HL148068 and R01HL176212 (to L.M.E.-F.). We acknowledge the European Synchrotron Radiation Facility (ESRF) for the provision of synchrotron radiation facilities at the time-resolved beamline ID09 under proposal numbers LS-3576, DOI: 10.15151/ESRF-ES-2237124755. We acknowledge support from the Partnership for Soft Condensed Matter (PSCM) during experiments at ESRF. Computational resources were provided by the High-Performance Computing Center North (HPC2N) under project hpc2n2024-017 and the PDC Center for High Performance Computing under National Academic Infrastructure for Super­computing in Sweden (NAISS) project naiss2025/5-762.

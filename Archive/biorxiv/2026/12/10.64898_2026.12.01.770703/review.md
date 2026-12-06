@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose ProtScribe, a 9B-parameter protein sequence generation model trained on approximately 60B tokens of synthetic supervision derived from 92.71 million TrEMBL sequences. They describe a two-stage reinforcement learning pipeline in which a protein knowledge graph identifies functional requirements the model fails to satisfy, and these failures are converted into new prompts for subsequent training stages. The authors report a ProTrek validation score of 29.18 after two stages, exceeding both Claude Opus 5 (25.24) and a laboratory-data reference (28.44), and a 78.11% mean InterPro recovery on the ProteinArena design benchmark for the supervised checkpoint.
+- **Visible evidence base** Abstract text only; no figures, tables, methods sections, or supplementary information were provided
+- **Missing materials affecting confidence** Full methods, training details, hyperparameters, data processing pipeline specifics, knowledge graph construction and querying methodology, evaluation protocols for ProTrek and ProteinArena, statistical significance testing, baseline descriptions, and any ablation studies
+
+## Reviewer
+- **Overall assessment** The abstract presents an ambitious and potentially interesting training paradigm that uses model failures to generate subsequent training tasks. However, the evidence provided is insufficient to evaluate the validity of the central claims. Key methodological details are absent, including how the knowledge graph identifies failures, how failure-derived prompts differ from standard curriculum approaches, and whether the reported performance gains are statistically robust. The comparison against Claude Opus 5 and a laboratory-data reference lacks context regarding evaluation conditions, prompting strategies, and whether these baselines were assessed under identical protocols. The claim of "recursive self-improvement" is not established from the supplied material, as only two training stages are described and no evidence of iterative gains beyond the second stage is presented.
+- **Who would be interested in the results, and why** Computational biologists and machine learning researchers working on protein language models, self-improving AI systems, and automated scientific discovery would find this work relevant. The idea of using structured failure analysis to guide training data generation could interest researchers in active learning and curriculum design. However, the current abstract does not provide enough detail for these communities to assess the novelty or practical utility of the approach.
+- **Major strengths** The core idea of using a knowledge graph to systematically identify model weaknesses and convert them into training tasks is conceptually appealing and could represent a meaningful step toward more autonomous model improvement. The scale of training data (60B tokens from 92.71 million sequences) is substantial. The reported performance exceeding both a frontier commercial model and a laboratory-data reference on ProTrek is notable, assuming the comparisons are fair and properly controlled.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "After two stages, ProtScribe reaches a ProTrek validation score of 29.18, exceeding both Claude Opus 5 (25.24) and the laboratory-data reference (28.44) on the same metric."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not describe the evaluation protocol for ProTrek, including whether the same prompts, sampling strategies, and post-processing were applied to all models. It is unclear whether Claude Opus 5 was used as a zero-shot generator, fine-tuned, or prompted with the same natural-language descriptions. The "laboratory-data reference" is not defined, and its relationship to the evaluation metric is ambiguous.
+  - **Why it matters** Without a controlled comparison, the reported performance advantage cannot be attributed to the proposed training method rather than to differences in model scale, prompting, or evaluation conditions. This is the central quantitative claim of the abstract.
+  - **Resolution test** Provide a detailed evaluation protocol showing identical prompts, decoding parameters, and scoring procedures across all compared models. Report variance or confidence intervals for the ProTrek scores. Define the laboratory-data reference explicitly and justify its use as a baseline.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "We then use a protein knowledge graph to identify the functional requirements the model struggles to satisfy."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The mechanism by which the knowledge graph identifies failing functional requirements is not described. It is unclear whether this involves querying the graph for functions associated with sequences the model generates poorly, comparing predicted functions against known annotations, or some other procedure. The criteria for "struggles to satisfy" are not defined.
+  - **Why it matters** This step is the core novelty of the proposed pipeline. Without a clear description, the approach cannot be reproduced or distinguished from simpler alternatives such as using validation loss or error analysis on individual sequences.
+  - **Resolution test** Describe the knowledge graph construction, the querying procedure, the definition of failure, and provide examples of identified requirements and the prompts generated from them.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Originality and significance
+  - **Claim pointer** "This training loop provides a concrete step toward recursive self-improvement in protein design by turning the failures of one model checkpoint into training tasks for the next."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract describes only two training stages. Recursive self-improvement implies an iterative process that can continue across multiple cycles with measurable gains at each step. No evidence is presented that the second stage improves upon the first, that further stages would yield additional gains, or that the loop can be sustained without human intervention.
+  - **Why it matters** The claim of "recursive self-improvement" is substantially stronger than what the evidence supports. If the method only works for two stages or requires manual intervention to design the knowledge graph queries, the claim is misleading.
+  - **Resolution test** Show performance after each stage, demonstrate that the second stage improves over the first, and discuss whether additional stages were attempted and what results were obtained. Clarify the degree of automation in the loop.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** "On the ProteinArena design benchmark, the supervised ProtScribe checkpoint achieves 78.11% mean InterPro recovery among sequences that pass validity filtering."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The metric "mean InterPro recovery among sequences that pass validity filtering" is potentially misleading. If a large fraction of generated sequences fail validity filtering, the reported recovery rate may not reflect overall model quality. The abstract does not report the validity rate or the number of sequences evaluated.
+  - **Why it matters** Selective reporting on a filtered subset can inflate apparent performance. Without the validity rate, readers cannot assess the practical utility of the model for real design tasks.
+  - **Resolution test** Report the validity rate, the number of sequences evaluated, and the recovery metric computed on the full set of generated sequences. If filtering is necessary, justify it and discuss its implications.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** Terms such as "ProTrek validation score," "InterPro recovery," and "validity filtering" are used without definition or context. Nonspecialist readers in the broader AI community may not understand what these metrics measure or why they matter.
+  - **Required correction** Provide brief definitions or intuitive explanations of these metrics in the abstract or cite the relevant benchmark papers clearly.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Baseline comparison
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The dagger symbol (†) next to Claude Opus 5 is not explained. It is unclear whether this indicates a footnote, a caveat, or a specific evaluation condition.
+  - **Required correction** Explain the dagger in a footnote or remove it if it is not essential.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Data description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states "92.71 million TrEMBL sequences retained after near-duplicate removal" but does not specify the near-duplicate removal criteria or the fraction of sequences removed.
+  - **Required correction** Provide the removal criteria and the number of sequences before and after filtering in the methods section.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (evaluation protocol for ProTrek comparison), R1-M2 (knowledge graph failure identification mechanism), R1-M3 (evidence for recursive self-improvement beyond two stages)
+- **Assessment against Nature-style criteria** 
+  - Originality: The idea of using a knowledge graph to identify model failures and convert them into training tasks is moderately original, but the abstract does not provide enough detail to distinguish it from existing active learning or curriculum learning approaches. The claim of "recursive self-improvement" is not novel in concept but the specific application to protein design could be of interest.
+  - Scientific importance: If the method is validated, it could have implications for autonomous model improvement in scientific domains. However, the current evidence is insufficient to assess whether the approach generalizes beyond the specific protein design setting described.
+  - Interdisciplinary readership: The work sits at the intersection of machine learning, computational biology, and protein engineering. The abstract is accessible to these communities but may be opaque to broader audiences due to undefined domain-specific metrics.
+  - Technical soundness: The abstract does not provide sufficient methodological detail to assess technical soundness. Key mechanisms (knowledge graph querying, failure definition, evaluation protocols) are unspecified.
+  - Readability for nonspecialists: The abstract is reasonably clear in its high-level narrative but relies on domain-specific terms without explanation, limiting accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The central claims require substantial additional methodological detail and controlled evaluation before the case for recursive self-improvement in protein design can be assessed. The authors should provide full methods, evaluation protocols, and evidence of iterative gains across multiple stages.
+
+## Risk / unsupported claims
+- The claim that ProtScribe "exceeds" Claude Opus 5 and the laboratory-data reference on ProTrek is unsupported without a detailed description of the evaluation protocol and statistical significance testing.
+- The claim of "recursive self-improvement" is unsupported as only two training stages are described and no evidence of sustained iterative improvement is provided.
+- The claim that the knowledge graph identifies "functional requirements the model struggles to satisfy" is unsupported without a description of the graph construction and querying methodology.
+- The ProteinArena result of 78.11% mean InterPro recovery is uninterpretable without the validity rate and the number of sequences evaluated.
+- The abstract's statement that the pipeline "broaden[s] the range of functions represented in training" is not directly evidenced by any reported measurement of functional diversity before and after training.

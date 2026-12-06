@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.02073v1",
+  "title": "VesselGDA: Hierarchical Structural Adaptation with Graph-Based Topology Reasoning for Source-Free Cross-Domain Vessel Segmentation",
+  "authors": "Haokun Li; Kaihan Yang; Haozhong Sun; Xiaoqi Lin; Diantong Xie; Rui Li; Yan Li; Pengzhou Kang; Yongchang Yin; Ziqiao Lei; Xiaoming Liu; Huijun Chen",
+  "journal": "",
+  "published_date": "2026-12-01",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 2,
+  "one_liner_zh": "该文研究医学图像中血管分割的跨域适应方法，虽涉及图拓扑推理，但对象是血管图像而非蛋白质结构，问题与方法均不针对蛋白质结构计算建模，与本课题关系微弱。",
+  "abstract": "Accurate vessel segmentation is clinically important but particularly challenging because vascular structures are sparse, hierarchically organized, and topologically connected, requiring preservation of vessel continuity and branch connectivity. Meanwhile, densely annotated target-domain data are often unavailable in clinical applications, motivating source-free adaptation. However, existing approaches are largely designed for generic segmentation and mainly focus on appearance, feature, or pixel-wise adaptation, with limited ability to preserve vessel-specific hierarchical and topological structures under domain shift. We propose VesselGDA, a hierarchical structure-aware framework for source-free cross-domain vessel segmentation under both Source-Free Unsupervised Domain Adaptation (SFUDA) and strict single-case test-time adaptation (TTA), where uncertainty-aware dense adaptation stabilizes reliable major vessels, while the key Relational Topology Reasoning module constructs a target-specific vessel graph and employs a GNN teacher to reason over connectivity among uncertain vessel candidates, enabling recovery of thin and fragmented branches that are difficult to resolve through pixel-wise adaptation alone; the topology-aware predictions are then distilled into the dense segmentation network for efficient inference. We evaluate VesselGDA across challenging 2D and 3D adaptation scenarios, including Fundus-to-DSA and TOF-MRA-to-SNAP-MRA adaptation, with additional Fundus-to-Fundus experiments. Under both target-set SFUDA and strict single-case TTA, VesselGDA consistently outperforms representative adaptation methods, demonstrating the effectiveness of its hierarchical structural design across different source-free deployment settings. Ablation analyses further validate the complementary roles within this hierarchy.",
+  "abstract_zh": "准确的血管分割在临床上具有重要意义，但由于血管结构稀疏、层级组织化且拓扑连接，需要保持血管连续性和分支连通性，因此尤为具有挑战性。同时，在临床应用中，密集标注的目标域数据往往不可用，这促使了无源适应（source-free adaptation）的发展。然而，现有方法大多针对通用分割设计，主要关注外观、特征或像素级适应，在域偏移下保持血管特有的层级和拓扑结构的能力有限。我们提出了VesselGDA，一种层级结构感知框架，用于在无源无监督域适应（Source-Free Unsupervised Domain Adaptation, SFUDA）和严格的单例测试时适应（test-time adaptation, TTA）下进行无源跨域血管分割，其中不确定性感知的密集适应稳定了可靠的粗大血管，而关键的关联拓扑推理模块（Relational Topology Reasoning）构建了目标特异的血管图，并利用GNN教师模型对不确定血管候选之间的连通性进行推理，从而能够恢复通过像素级适应难以解决的细薄和碎片化分支；随后，拓扑感知的预测被蒸馏到密集分割网络中，以实现高效推理。我们在具有挑战性的2D和3D适应场景中评估了VesselGDA，包括眼底到DSA（Fundus-to-DSA）和TOF-MRA到SNAP-MRA（TOF-MRA-to-SNAP-MRA）适应，并额外进行了眼底到眼底（Fundus-to-Fundus）实验。在目标集SFUDA和严格的单例TTA下，VesselGDA均持续优于代表性适应方法，证明了其层级结构设计在不同无源部署设置中的有效性。消融分析进一步验证了该层级中各组成部分的互补作用。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "",
+  "review_path": "",
+  "url": "https://arxiv.org/abs/2612.02073v1",
+  "source_url": "https://arxiv.org/abs/2612.02073v1",
+  "paper_page_path": "papers/arxiv/2612.02073v1/index.html"
+}

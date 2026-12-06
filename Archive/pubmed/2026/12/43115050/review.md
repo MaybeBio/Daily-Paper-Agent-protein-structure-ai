@@ -1,0 +1,93 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, main sections, conclusions, abbreviations, author contributions, conflicts of interest, funding, data availability, AI disclosure, acknowledgements)
+- **Assessment boundary** Scientific content, technical accuracy, completeness, and clarity of the review article as presented. No assessment of editorial fit or journal-specific policy compliance beyond general Nature-style criteria.
+- **Shared manuscript claim summary** The manuscript argues that physics-based modeling and AI-based methods are complementary, not competing, in protein structure and interaction analysis. It advocates for expert-guided, integrated workflows combining comparative modeling, docking, interaction energy calculations, and AI prediction, supported by case studies and practical recommendations.
+- **Visible evidence base** Text descriptions of methods (AutoDock4, ClusPro, FoldX, Rosetta, AlphaFold, etc.), references to figures (Fig. 1–6), tables (Table 1–3), supplementary materials (Supp. Table S1, S2), and case study examples (KRAS G12C, AAC, SARS-CoV-2 spike). No actual figure images, table data, or supplementary files were provided.
+- **Missing materials affecting confidence** Figure images and captions, table contents, supplementary tables and scripts, full reference list, and any quantitative results or benchmarks. These are essential for verifying claims about performance, case study outcomes, and methodological comparisons.
+
+## Reviewer
+- **Overall assessment** This is a broad, well-structured review covering comparative modeling, docking, interaction energy estimation, and AI-based prediction. The central thesis, that expert-guided integration of physics-based and AI methods is essential, is timely and reasonable. However, the manuscript suffers from significant incompleteness in the provided text, with several sections appearing as bullet points or placeholders (e.g., "Advantages and current criticisms" lists no content, "Public chemical databases" and "Commercial compound libraries" lack specifics). The case studies are referenced but not described in sufficient detail to evaluate their validity. The review would benefit from more concrete examples, quantitative comparisons, and a clearer articulation of when specific methods should be preferred. The writing is generally clear but occasionally repetitive.
+- **Who would be interested in the results, and why** Computational biologists, structural biologists, and bioinformaticians seeking a practical overview of complementary modeling approaches. Drug discovery researchers interested in structure-based workflows and library design. Graduate students and early-career researchers entering the field who need a conceptual framework for choosing among methods. The practical, expert-opinion-driven perspective may appeal to practitioners, though specialists may find the depth insufficient.
+- **Major strengths** 1) Timely and relevant topic, addressing the integration of AI and physics-based methods in a balanced manner. 2) Clear conceptual framework distinguishing method classes and their appropriate uses. 3) Practical emphasis on expert judgment and validation, with real-world case study references. 4) Inclusion of chemical library design, often underrepresented in such reviews. 5) Honest acknowledgment of limitations in both AI and classical approaches.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Completeness
+  - **Claim pointer** The manuscript claims to provide a "critical overview" and "coherent modeling strategy," but several sections are incomplete, with bullet points lacking content (e.g., "Advantages and current criticisms" section, "Public chemical databases," "Commercial compound libraries").
+  - **Evidence pointer** Sections "Advantages and current criticisms," "Public chemical databases," "Commercial compound libraries"; location not provided
+  - **Concern** Multiple sections appear as unfinished outlines rather than fully developed content. The "Advantages and current criticisms" subsection under AI-based modeling lists no actual advantages or criticisms. The "Public chemical databases" and "Commercial compound libraries" subsections provide no specific database names, examples, or practical guidance, despite the section title promising such content. This significantly undermines the review's stated goal of providing a practical, critical overview.
+  - **Why it matters** A review article's value lies in its completeness and ability to guide readers. Incomplete sections prevent readers from gaining the promised insights and reduce the manuscript's credibility as a comprehensive resource. The claims of critical analysis and practical guidance are not fully supported by the provided text.
+  - **Resolution test** Provide full content for all bullet-point sections, including specific database names (e.g., ZINC, ChEMBL), vendor examples, and a substantive discussion of AI advantages and criticisms. The manuscript should be complete and self-contained without placeholder text.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality
+  - **Claim pointer** The manuscript references case studies (KRAS G12C, AAC, SARS-CoV-2 spike) and figures/tables as evidence for methodological claims, but the provided text lacks sufficient detail to evaluate these claims.
+  - **Evidence pointer** Figures 1–6, Tables 1–3, Supp. Tables S1–S2; location not provided
+  - **Concern** The case studies are mentioned but not described in adequate detail. For example, the KRAS G12C application of multimodal representation is stated to have been "validated" but no results, metrics, or comparison to alternative methods are provided. The ClusPro example (Fig. 4, Table 3) is described as "Acceptable" by CAPRI criteria, but the actual RMSD values and fraction of native contacts are not given in the text. Without access to figures and tables, the reader cannot verify these claims.
+  - **Why it matters** The review's credibility depends on the quality of evidence presented. Vague references to case studies without quantitative details prevent readers from assessing the validity of the authors' recommendations. This is particularly problematic for a review that emphasizes "expert-guided" and "validated" approaches.
+  - **Resolution test** Provide detailed descriptions of case study methods and results, including quantitative metrics (e.g., RMSD values, enrichment factors, binding energies) in the text or ensure figures/tables are fully accessible and referenced with specific data points. The text should be understandable even without the figures.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical depth
+  - **Claim pointer** The manuscript claims to distinguish "strictly physics-based" from "empirical/statistical" and "AI-based" methods, but the technical distinctions are not consistently maintained or explained in sufficient depth.
+  - **Evidence pointer** Sections "Evolution of computational structural biology," "Comparative protein structure modeling beyond automation," "Protein–ligand docking," "Protein–protein docking," "Estimation of protein–protein interaction energies"; location not provided
+  - **Concern** The manuscript introduces a three-way distinction (physics-based, empirical/statistical, AI-based) but does not consistently apply it. For example, AutoDock4's scoring function is described as "empirical" but also incorporates "AMBER-based force-field terms," which are physics-based. The discussion of AlphaFold mentions attention-based architectures and MSA information but does not explain how these relate to physical principles or why this matters for the review's thesis. The treatment of enhanced sampling methods (metadynamics, REMD, GaMD) is superficial, with no discussion of their theoretical foundations or practical challenges.
+  - **Why it matters** The review's stated purpose is to clarify the complementary roles of different method classes. Without clear technical explanations of how methods differ and why these differences matter, readers cannot make informed choices. The distinction between physics-based and empirical approaches is particularly important for understanding the limitations of AI methods.
+  - **Resolution test** Provide more detailed explanations of the theoretical foundations of each method class, with specific examples of how they differ in practice. Clarify the relationship between physics-based, empirical, and AI-based approaches, and explain the practical implications of these differences.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Novelty and scope
+  - **Claim pointer** The manuscript claims to present a "critical overview" and "coherent modeling strategy," but the content largely reiterates well-known points about AI and physics-based method complementarity without offering substantially new insights or a unique framework.
+  - **Evidence pointer** Entire manuscript; location not provided
+  - **Concern** The central thesis, that AI and physics-based methods are complementary and require expert integration, is not novel and has been discussed extensively in recent literature. The manuscript does not offer a new conceptual framework, a systematic comparison, or a practical decision tree that would distinguish it from existing reviews. The case studies are presented as illustrations rather than as sources of new insights. The section on chemical library design, while potentially valuable, is underdeveloped and does not provide a clear advance over existing guidance.
+  - **Why it matters** For a review to be impactful, it must offer either a novel synthesis, a critical evaluation that challenges existing assumptions, or a practical framework that readers can apply. The current manuscript does not clearly achieve any of these, limiting its potential contribution to the field.
+  - **Resolution test** Articulate what is new or distinctive about this review compared to existing literature. Consider adding a comparative analysis of method performance across case studies, a decision-making framework for method selection, or a critical discussion of unresolved challenges in the field.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract is dense and lists many topics without a clear logical flow. The sentence "A further section discusses the set-up of chemical libraries, examining descriptor-driven filtering approaches and structure-based screening workflows exploiting emerging multimodal molecular representation strategies" is particularly convoluted.
+  - **Required correction** Restructure the abstract to clearly state the review's purpose, the main method classes discussed, the key findings or recommendations, and the intended audience. Simplify complex sentences for readability.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Consistency
+  - **Affected element** Terminology
+  - **Evidence pointer** Throughout; location not provided
+  - **Issue** The manuscript uses "physics-based," "empirical/statistical," and "AI-based" inconsistently. For example, AutoDock4 is described as "empirical" in one place and "semi-empirical" in another. The term "structure-based" is used in multiple contexts (docking, screening, modeling) without clear definition.
+  - **Required correction** Define all key terms at first use and use them consistently throughout. Clarify the distinctions between physics-based, empirical, and AI-based methods, and ensure that all method descriptions align with these definitions.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** References
+  - **Evidence pointer** Reference list; location not provided
+  - **Issue** The reference list was not provided in the manuscript text. Several claims, such as the "2025 comparative assessment of kinase–ligand complexes" and the "recent large-scale analysis of structure prediction performance," require specific citations to be verifiable.
+  - **Required correction** Ensure all claims are supported by appropriate references and that the reference list is complete and formatted consistently.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Figures and tables
+  - **Evidence pointer** Figures 1–6, Tables 1–3; location not provided
+  - **Issue** The text references figures and tables but does not describe their content in sufficient detail. For example, Fig. 1 is described as illustrating "limitations" of AI methods, but the specific examples are not mentioned in the text. Table 1 is referenced in the context of evolutionary conservation but its contents are not summarized.
+  - **Required correction** Provide brief descriptions of each figure and table in the text, including the key findings or data presented. This will help readers understand the relevance of each visual element even if they cannot access the full figures.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Structure
+  - **Affected element** Section organization
+  - **Evidence pointer** Sections "Advantages and current criticisms," "Integration with classical modeling workflows"; location not provided
+  - **Issue** The "Advantages and current criticisms" subsection under AI-based modeling is empty, and the "Integration with classical modeling workflows" section contains bullet points without content. This creates an imbalanced structure where some sections are fully developed while others are placeholders.
+  - **Required correction** Either develop these sections fully or remove them and integrate their content into other sections. Ensure that all sections have substantive content that contributes to the overall narrative.
+
+## Risk / unsupported claims
+- The claim that multimodal representation strategies have been "applied and validated" on KRAS G12C is unsupported without specific results or metrics.
+- The claim that AlphaFold2-based models "may reflect conformational preferences encoded in the training data" is presented as a concern but lacks specific evidence or examples.
+- The statement that "no fully AI-designed drug has yet obtained regulatory approval as of early 2026" is a factual claim that requires a citation.
+- The claim that "rentosertib (formerly ISM001-055)" is an example of an AI-identified compound in clinical trials requires a citation.
+- The assertion that "expert-guided" workflows are superior to automated pipelines is an opinion that is not systematically supported by comparative evidence.
+- The claim that "FoldX and Rosetta frequently yield coherent trends" is based on selected case studies and may not generalize; this should be acknowledged more explicitly.
+- The statement that "enhanced-sampling simulations... are particularly valuable for flexible proteins, membrane transporters, enzymes displaying induced fit mechanisms, and transient protein-protein interactions" is a general claim that would benefit from specific examples or references.

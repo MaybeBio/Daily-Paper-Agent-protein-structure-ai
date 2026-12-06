@@ -1,0 +1,94 @@
+## Review setup
+- **Input scope** Full manuscript text
+- **Assessment boundary** Scientific content, structural claims, literature synthesis, and alignment with stated scope of a mini-review
+- **Shared manuscript claim summary** The authors argue that structural mapping of Mycobacterium leprae proteins, combining experimentally determined structures and computational predictions, can bridge knowledge gaps in pathogenesis understanding and support therapeutic and vaccine development, despite the limited experimental structural coverage of the M. leprae proteome.
+- **Visible evidence base** Abstract, Introduction, four thematic sections (structural characterisation, structure-based drug discovery, computational tools, future perspectives), Conclusion, author contributions, conflict of interest, generative AI statement, publisher's note. No figures or tables were provided in the supplied material.
+- **Missing materials affecting confidence** Table 1 referenced in the text but not provided; full reference list not provided; specific PDB accession numbers cited without verification; no supplementary data or figures.
+
+## Reviewer
+- **Overall assessment** This mini-review addresses a relevant and timely topic, namely the structural coverage gap in Mycobacterium leprae and the potential of structural and computational approaches to inform pathogenesis and therapeutic discovery. The manuscript is clearly written and logically organised, and the authors appropriately acknowledge the limitations of computational predictions. However, the review is largely descriptive and does not provide a critical synthesis of the field. Several claims are made without adequate supporting evidence, and the absence of Table 1 and the full reference list limits the ability to verify the accuracy of specific statements. The manuscript would benefit from a more rigorous treatment of the literature, clearer differentiation between experimentally validated findings and computational hypotheses, and a more focused discussion of how structural insights have actually advanced pathogenesis understanding or therapeutic development in practice.
+- **Who would be interested in the results, and why** Researchers working on mycobacterial biology, structural biology of neglected tropical disease pathogens, and computational drug discovery would find this review of interest. Those specifically focused on leprosy pathogenesis, drug resistance mechanisms, and vaccine development for M. leprae would also benefit from a consolidated summary of current structural knowledge. The review may also be useful for early-career scientists seeking an entry point into the structural and computational literature on M. leprae.
+- **Major strengths** The manuscript addresses a genuine and underappreciated gap in the literature, namely the limited structural coverage of M. leprae proteins relative to other mycobacteria. The authors correctly emphasise the need for experimental validation of computational predictions and avoid overstating the significance of in silico findings. The organisation is logical, moving from experimentally determined structures to computational approaches and future applications. The inclusion of specific PDB entries and docking scores provides concrete examples that illustrate the state of the field.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality and verification
+  - **Claim pointer** The manuscript states that approximately 17 experimentally determined protein structures are available for M. leprae, citing Vedithi et al. (2021), and also reports a more recent bioRxiv preprint with 10 PDB entries representing seven unique proteins.
+  - **Evidence pointer** Introduction, paragraph 4; location not provided
+  - **Concern** The manuscript presents conflicting numbers for the count of experimentally determined structures without reconciling them. The authors note that the estimates "potentially reflect differences in datasets and counting criteria" but do not provide a clear explanation or a definitive current count. This ambiguity undermines the central premise of the review, which is the existence and magnitude of a structural knowledge gap.
+  - **Why it matters** The quantitative claim about structural coverage is foundational to the entire review. If the number of available structures is uncertain or misreported, the reader cannot assess the severity of the gap or the urgency of the proposed structural mapping efforts. The discrepancy between 17 structures and 10 PDB entries (seven unique proteins) is substantial and requires clarification.
+  - **Resolution test** The authors should provide a definitive, verifiable count of experimentally determined M. leprae structures, with a clear explanation of the inclusion criteria (e.g., unique proteins vs. PDB entries, resolution cutoffs, date of search). The discrepancy between the two cited sources should be explicitly reconciled, or one source should be selected with justification.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scope and focus
+  - **Claim pointer** The title and abstract promise a review that "understand[s] pathogenesis and advance[s] therapeutic discovery" through structural mapping.
+  - **Evidence pointer** Title; Abstract; throughout
+  - **Concern** The review does not deliver on its stated aim of linking structural information to pathogenesis. The sections on structural characterisation describe protein folds and architectures but do not explain how these structural features illuminate mechanisms of pathogenesis, such as host-pathogen interactions, immune evasion, or tissue tropism. The connection between structure and disease is asserted rather than demonstrated.
+  - **Why it matters** A review that claims to address pathogenesis must provide a mechanistic narrative. Simply listing structures of metabolic enzymes and DNA-binding proteins does not constitute an understanding of pathogenesis. The reader is left without a clear sense of how structural knowledge has changed or refined our understanding of M. leprae as a pathogen.
+  - **Resolution test** The authors should either revise the scope to focus more narrowly on structural coverage and drug discovery, or add a substantive section that explicitly links specific structural features to pathogenic mechanisms, with concrete examples from the literature.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Critical synthesis
+  - **Claim pointer** The review states that "structural mapping can therefore help identify functional domains, catalytic sites, drug-binding pockets, and potential effects of resistance associated mutations" and that computational approaches "may support target prioritisation and structure-guided drug discovery."
+  - **Evidence pointer** Introduction, paragraph 4; Sections 2 and 3; location not provided
+  - **Concern** The review is largely descriptive and does not critically evaluate the quality or reliability of the studies it cites. For example, the docking scores and binding energies reported in several studies are presented without discussion of the limitations of these computational methods, such as force-field accuracy, solvation effects, or the risk of false positives in virtual screening. The authors do not compare or contrast the methodologies used across studies, nor do they assess whether any of the computational predictions have been experimentally validated.
+  - **Why it matters** A mini-review should provide more than a catalogue of studies. Without critical appraisal, the reader cannot judge the strength of the evidence base or the likelihood that any of the proposed drug candidates or targets will prove useful. The review risks giving undue weight to purely computational findings.
+  - **Resolution test** The authors should add a critical discussion of the limitations of the computational methods used in the cited studies, including the need for experimental validation. They should also indicate which, if any, of the computational predictions have been tested experimentally and with what outcome.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Completeness and currency
+  - **Claim pointer** The review claims to highlight "recent advances" and "emerging opportunities" in structural biology and computational approaches for M. leprae.
+  - **Evidence pointer** Abstract; Introduction; throughout
+  - **Concern** The manuscript cites a bioRxiv preprint (Vedithi et al., 2026) and a paper from 2026 (Shukla et al., 2026), but the majority of the cited work appears to be from 2010 to 2021. The review does not systematically cover the most recent developments in the field, such as advances in cryo-electron microscopy applied to mycobacterial proteins, or the impact of AlphaFold2 and related methods beyond the specific examples cited. The field of structural biology has moved rapidly, and the review may not fully capture the current state of the art.
+  - **Why it matters** A review that aims to be current must reflect the latest literature. If significant recent work is omitted, the review may mislead readers about the pace of progress and the current opportunities for structural mapping in M. leprae.
+  - **Resolution test** The authors should conduct a systematic literature search covering the last three to five years and include the most relevant recent studies. They should also clarify the search strategy and inclusion criteria for the 52 studies they state were included.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity and precision
+  - **Affected element** Introduction, paragraph 4
+  - **Evidence pointer** Location not provided
+  - **Issue** The sentence "In this study by (Vedithi et al., 2021) 1,614 protein-coding genes and approximately 17 experimentally determined protein structures were reported" is grammatically awkward and unclear. It is not clear whether the authors are referring to a specific study or to the general literature.
+  - **Required correction** Rewrite the sentence for clarity, for example: "Vedithi et al. (2021) reported 1,614 protein-coding genes and approximately 17 experimentally determined protein structures for M. leprae."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Internal consistency
+  - **Affected element** Section 2, structural characterisation
+  - **Evidence pointer** Table 1 referenced but not provided
+  - **Issue** The text refers to Table 1, which is not included in the supplied material. It is therefore impossible to verify the accuracy or completeness of the structural information summarised in the table.
+  - **Required correction** Ensure that Table 1 is included in the final submission and that all entries are correctly referenced in the text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness of citations
+  - **Affected element** Section 3, structure-based drug discovery
+  - **Evidence pointer** Location not provided
+  - **Issue** The review mentions "a study by (Zhan et al., 2014)" and "a study by (Bhardwaj and Thounaojam, 2025)" but does not provide full citations in the supplied text. The reference list is not included, making it impossible to verify the sources.
+  - **Required correction** Provide a complete reference list with full bibliographic details for all cited works.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Language and style
+  - **Affected element** Section 4, computational tools
+  - **Evidence pointer** Location not provided
+  - **Issue** The phrase "is now been applied" is grammatically incorrect.
+  - **Required correction** Change to "is now being applied" or "has now been applied."
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Clarity and precision
+  - **Affected element** Section 5, future perspectives
+  - **Evidence pointer** Location not provided
+  - **Issue** The sentence "Thalidomide and its derivatives remain the most established HDTs, particularly for erythema nodosum leprosum (ENL), a severe inflammatory complication of multibacillary disease. Through modulation of tumour necrosis factor-α (TNF-α) and other inflammatory mediators" is a sentence fragment. The second sentence lacks a main verb.
+  - **Required correction** Combine the sentences or add a main verb, for example: "Thalidomide and its derivatives remain the most established HDTs, particularly for erythema nodosum leprosum (ENL), a severe inflammatory complication of multibacillary disease, acting through modulation of tumour necrosis factor-α (TNF-α) and other inflammatory mediators."
+  - **Concern ID** R1-m6
+  - **Severity** Minor
+  - **Axis** Internal consistency
+  - **Affected element** Section 3, structure-based drug discovery
+  - **Evidence pointer** Location not provided
+  - **Issue** The text states "The existing structures of proteins such as ML2640c, together." This sentence is incomplete and appears to be cut off.
+  - **Required correction** Complete the sentence or revise the paragraph to ensure grammatical completeness.
+- **Technical failings that need to be addressed before the case is established** The conflicting counts of experimentally determined structures (R1-M1) must be resolved. The absence of Table 1 and the full reference list prevents verification of the claims made. The incomplete sentence in Section 3 (R1-m6) indicates a lack of careful proofreading.
+- **Assessment against Nature-style criteria** Originality: The topic is not novel, as structural biology of mycobacteria is an active field, but the specific focus on M. leprae is relatively underexplored. Scientific importance: The review addresses a real gap but does not provide new insights or a critical framework that would elevate its importance. Interdisciplinary readership: The content is accessible to structural biologists, computational biologists, and mycobacterial researchers, but may be too specialised for a broader audience. Technical soundness: The review is technically sound in its descriptions of individual studies, but the lack of critical appraisal and the unresolved discrepancies undermine its reliability. Readability for nonspecialists: The manuscript is generally readable, but some sections assume familiarity with structural biology terminology and methods.
+- **Recommendation posture** Supportive if technical concerns are resolved. The manuscript has the potential to be a useful resource for the leprosy research community, but the unresolved discrepancies in structural counts, the lack of critical synthesis, and the incomplete presentation of supporting materials must be addressed before the case is established.

@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to full manuscript, figures, tables, or supplementary data
+- **Shared manuscript claim summary** The authors report a prospective case study of a generative peptide design workflow at the Keap1-Nrf2 interface, built from publicly available components (ProteinMPNN, Chai-1, PLIP, HADDOCK3), fixed before experimental data, with complete prioritized output carried to synthesis and measurement. From 530,299 unique sequences derived from seven Nrf2 backbones, filtering reduced the set to 5,118 by sequence and 28 by structure; all 28 were synthesized and assayed with 16 analogues and the native Nrf2 12-mer, totaling 45 measured peptides. One 12-mer design with an ENGE variant of the ETGE motif showed an apparent IC50 of 120 nM, while 14 resampled analogues meeting the same structural criteria showed low inhibition, suggesting structure-based steps acted as filters for structural plausibility rather than activity predictors. The authors also report population composition changes across the cascade and release the workflow data.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or data files provided
+- **Missing materials affecting confidence** Full methods for sequence filtering, structure-based filtering criteria, assay protocol and replicates, IC50 determination details, sequence set composition data, and the released workflow data
+
+## Reviewer
+- **Overall assessment** The abstract describes a well-structured prospective study with a clear design principle, namely fixing the workflow before experimental data and measuring the complete prioritized output. The reported outcome, one potent hit among 28 designs with weak activity among resampled analogues, is informative for the community. However, the abstract alone provides insufficient detail to verify the technical soundness of the filtering steps, the assay methodology, or the statistical robustness of the IC50 claim. The central interpretation, that structure-based steps act as filters rather than predictors, is plausible but requires supporting data on the relationship between structural scores and activity across the full measured set.
+- **Who would be interested in the results, and why** Computational biologists and medicinal chemists working on peptide design, protein-protein interaction inhibitors, and the application of deep-learning tools in drug discovery. The study offers a rare prospective evaluation of a generative design pipeline, which is valuable for practitioners assessing the practical utility of such tools. The negative result for resampled analogues also informs expectations about the predictive power of structure-based filters.
+- **Major strengths** The prospective design, with the workflow fixed before experimental data, avoids common biases in retrospective benchmarking. The complete measurement of the prioritized output, including all 28 designs and 16 analogues, provides a comprehensive dataset. The release of workflow data supports reproducibility and community use. The clear distinction between filtering for structural plausibility and predicting activity is a useful conceptual contribution.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness of the IC50 claim
+  - **Claim pointer** The design with an ENGE variant inhibited the interaction with an apparent IC50 of 120 nM under the assay conditions used.
+  - **Evidence pointer** Abstract text; assay details not provided
+  - **Concern** The abstract reports a single IC50 value without specifying the assay format, number of replicates, error estimates, or the concentration range tested. The term "apparent IC50" suggests potential assay limitations, but no details are given to assess reliability.
+  - **Why it matters** The IC50 is the primary quantitative outcome supporting the study's main positive finding. Without error bars, replicate counts, or a description of the assay's dynamic range, the robustness of this value cannot be evaluated, and the comparison with low-inhibition analogues is weakened.
+  - **Resolution test** Provide the full assay protocol, including replicates, standard deviation or confidence interval for the IC50, and a dose-response curve. State whether the IC50 was calculated from a fitted model and confirm the assay's positive and negative controls.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness of filtering criteria
+  - **Claim pointer** The workflow reduced 530,299 sequences to 5,118 by sequence filtering and to 28 by structure-based filtering, and all 28 were synthesized.
+  - **Evidence pointer** Abstract text; filtering methods not provided
+  - **Concern** The abstract does not describe the specific sequence filtering thresholds or the structure-based criteria used in Chai-1, PLIP, and HADDOCK3. Without this information, the reproducibility of the workflow and the interpretation of the 28 selected designs cannot be assessed.
+  - **Why it matters** The study's value depends on the transparency of the filtering cascade. If the criteria are arbitrary or poorly defined, the generalizability of the workflow and the claim that structure-based steps act as filters are undermined.
+  - **Resolution test** Detail the exact thresholds for sequence identity, diversity, or other filters, and specify the scoring functions and cutoffs used in each structure-based tool. Provide the code or configuration files for the workflow.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Interpretation of structure-based steps as filters
+  - **Claim pointer** The 14 resampled analogues satisfying the same structural criteria showed low inhibition, indicating that structure-based steps acted as filters for structural plausibility rather than as predictors of activity.
+  - **Evidence pointer** Abstract text; activity data for analogues not provided
+  - **Concern** The conclusion that structure-based steps are not activity predictors is based on a comparison between one potent design and 14 analogues. The abstract does not report the range of structural scores for these analogues or the correlation, if any, between scores and activity.
+  - **Why it matters** The interpretation is central to the study's message. Without quantitative data on the relationship between structural scores and measured activity across the full set of 45 peptides, the conclusion may be overgeneralized.
+  - **Resolution test** Present a scatter plot or table showing structural scores versus activity for all measured peptides, and perform a statistical test for correlation. Discuss whether any analogue showed intermediate activity that might suggest a trend.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of reporting
+  - **Affected element** Number of analogues
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract states "16 analogues" and later "14 resampled analogues," but the relationship between these two groups is unclear.
+  - **Required correction** Clarify whether the 16 analogues include the 14 resampled ones or are a separate set, and specify the origin of each analogue.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Data release
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract states "the original workflow data are released" but does not specify where or in what format.
+  - **Required correction** Provide a data availability statement with a repository link and file descriptions.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "Apparent IC50"
+  - **Evidence pointer** Abstract text
+  - **Issue** The term "apparent" is used without explanation, which may confuse readers about the assay's limitations.
+  - **Required correction** Define "apparent IC50" in the methods, noting any deviations from standard IC50 determination, such as non-equilibrium conditions or substrate competition.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the primary quantitative claim and the workflow's reproducibility cannot be verified from the abstract. R1-M3 is important but not blocking, as the interpretation may be supported by additional data in the full manuscript.
+- **Assessment against Nature-style criteria** Originality is moderate, as the study applies existing tools in a prospective manner, which is not entirely novel but is a valuable contribution. Scientific importance is moderate, given the focus on a specific protein-protein interface and the limited generalizability of a single case study. Interdisciplinary readership is limited, as the work primarily targets computational and medicinal chemists. Technical soundness cannot be fully assessed from the abstract, with key details missing on filtering and assay methods. Readability for nonspecialists is adequate, with clear language and a logical structure, though the abstract assumes familiarity with the tools and the Keap1-Nrf2 system.
+- **Recommendation posture** Supportive if technical concerns are resolved, specifically the provision of full methods for filtering and assay, and the statistical robustness of the IC50 claim. The study's prospective design and complete data release are commendable, but the current abstract does not provide sufficient evidence to fully establish the case.
+
+## Risk / unsupported claims
+- The claim that structure-based steps act as filters rather than predictors is unsupported without quantitative score-activity correlation data.
+- The IC50 value of 120 nM is unverifiable without assay details and error estimates.
+- The generalizability of the workflow beyond this single case is not established and should not be inferred.
+- The statement that the workflow was "fixed before any experimental data were obtained" is plausible but cannot be independently verified from the abstract alone.

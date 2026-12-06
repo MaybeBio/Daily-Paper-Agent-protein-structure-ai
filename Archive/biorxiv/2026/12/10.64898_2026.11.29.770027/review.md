@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report computational redesign of the VEGF-A-binding miniprotein Z-1-2 using ProteinMPNN and AlphaFold3, followed by two rounds of experimental characterization. They claim improved thermal stability and inhibitory potency, with the best variants showing 5.1–8.9-fold improvements in IC₅₀ and 10.2–17.1 °C increases in melting temperature, preservation of the parental binding mode by crystal structures, favorable entropic binding contributions from temperature-dependent SPR, and reduced conformational flexibility from molecular dynamics simulations.
+- **Visible evidence base** Abstract text only; no numerical data, statistical details, structural coordinates, or methodological parameters are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, experimental protocols, statistical analyses, sequence information, structural validation metrics, and simulation details
+
+## Reviewer
+- **Overall assessment** The abstract presents a coherent and potentially valuable workflow combining computational design with experimental validation for improving a VEGF-A-binding miniprotein. The reported improvements in potency and stability are substantial and the multi-method validation approach is commendable. However, the abstract alone provides insufficient detail to assess the robustness of the claims, particularly regarding statistical significance, structural validation quality, and the relationship between computational predictions and experimental outcomes. The work is of interest to the protein engineering and therapeutic development communities, but the evidence base available for this review is too limited to establish the case definitively.
+- **Who would be interested in the results, and why** Researchers in protein design and engineering, particularly those using deep learning-based methods such as ProteinMPNN and AlphaFold3, would find the iterative design workflow relevant. Investigators developing anti-angiogenic biologics for ocular diseases would be interested in the improved potency and stability of compact VEGF inhibitors. Computational biologists studying structure-prediction-guided design would also find the integration of prediction, filtering, and experimental validation instructive.
+- **Major strengths** The combination of interface-focused and whole-scaffold design is a thoughtful strategy. The identification of specific residues (Ile14, Asn28, Trp32) as determinants of VEGF recognition provides mechanistic insight. The multi-method experimental validation, including SPR, cell-based assays, CD spectroscopy, crystallography, and MD simulations, is comprehensive. The reported improvements are clinically meaningful in magnitude.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical rigor and reproducibility
+  - **Claim pointer** The abstract claims IC₅₀ values of 0.15–0.26 µM for the three most potent variants compared with 1.33 µM for Z-1-2, representing 5.1–8.9-fold improvements.
+  - **Evidence pointer** Abstract, results section not provided
+  - **Concern** The abstract reports IC₅₀ values and fold improvements without any indication of replicates, error bars, statistical tests, or variability across experiments. It is unclear whether these values represent means, medians, or single measurements, and whether the differences between variants and the parental protein are statistically significant.
+  - **Why it matters** Inhibitory potency is a central claim of the manuscript. Without statistical context, the reader cannot assess whether the reported improvements are robust or within experimental noise. This is particularly important for cell-based assays, which typically show higher variability than biophysical measurements.
+  - **Resolution test** Provide the number of independent replicates, measures of dispersion (e.g., SD or SEM), and appropriate statistical comparisons (e.g., t-tests or ANOVA) for all reported IC₅₀ values and melting temperatures.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Structural validation quality
+  - **Claim pointer** The abstract states that crystal structures of two redesigned miniproteins confirmed preservation of the parental VEGF-binding mode.
+  - **Evidence pointer** Abstract, structural results not provided
+  - **Concern** The abstract does not provide any metrics for the quality of the crystal structures, such as resolution, R-factors, or refinement statistics. The claim of preserved binding mode is qualitative and cannot be evaluated without structural comparisons, such as root-mean-square deviations of binding interface residues or superposition figures.
+  - **Why it matters** Structural confirmation is a key piece of evidence supporting the claim that the redesigned variants retain the parental binding mechanism. Poor resolution or ambiguous electron density could undermine this conclusion. The absence of quality metrics prevents assessment of whether the structures are reliable enough to support the claim.
+  - **Resolution test** Provide crystallographic statistics (resolution, R-work/R-free, Ramachandran statistics) and quantitative comparisons of the binding interface between the redesigned variants and Z-1-2.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Mechanistic interpretation of binding thermodynamics
+  - **Claim pointer** The abstract states that temperature-dependent SPR measurements revealed more favorable entropic contributions to binding, and MD simulations showed reduced conformational flexibility of the unbound variants, consistent with increased conformational preorganization.
+  - **Evidence pointer** Abstract, biophysical and simulation results not provided
+  - **Concern** The link between entropic contributions and conformational preorganization is plausible but not directly demonstrated. The abstract does not report the magnitude of entropic changes, whether they are statistically distinguishable from the parental protein, or how the MD simulations were analyzed to support the preorganization interpretation. Correlation between reduced flexibility and favorable binding entropy is inferred rather than shown.
+  - **Why it matters** The mechanistic claim about preorganization is an important conceptual contribution, but it requires direct evidence linking conformational dynamics to thermodynamic parameters. Without quantitative details, the interpretation remains speculative.
+  - **Resolution test** Report the thermodynamic parameters (ΔH, ΔS, ΔG) with uncertainties, and provide a quantitative comparison of conformational flexibility metrics (e.g., RMSF) between variants and Z-1-2, with a clear statistical or qualitative link to the observed entropy changes.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Methodological transparency
+  - **Affected element** Computational design workflow
+  - **Evidence pointer** Abstract, methods not provided
+  - **Issue** The abstract mentions "interface-focused and whole-scaffold sequence design using ProteinMPNN, followed by AlphaFold3-based structure prediction and filtering" but does not describe the filtering criteria or the number of designs generated and selected at each stage.
+  - **Required correction** Provide a brief description of the design and filtering pipeline, including the number of candidates at each step and the criteria used for selection.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity of variant nomenclature
+  - **Affected element** Variant descriptions
+  - **Evidence pointer** Abstract, results not provided
+  - **Issue** The abstract refers to "first-generation variants" and "second-generation binders" without specifying how many variants were tested in each round or how the second generation was derived from the first.
+  - **Required correction** Clarify the number of variants in each generation and the rational optimization strategy used to design the second generation.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness of stability data
+  - **Affected element** Thermal stability claims
+  - **Evidence pointer** Abstract, results not provided
+  - **Issue** The abstract reports melting temperature increases of 10.2–17.1 °C for the three most potent variants but does not state the absolute melting temperatures or the melting temperature of Z-1-2.
+  - **Required correction** Report the absolute melting temperatures for all tested variants and the parental protein to provide context for the magnitude of improvement.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Therapeutic relevance framing
+  - **Affected element** Discussion of clinical implications
+  - **Evidence pointer** Abstract, discussion not provided
+  - **Issue** The abstract states the findings "support their further development as anti-angiogenic therapeutics" but does not address potential limitations, such as the relatively high IC₅₀ values compared to antibodies or the need for in vivo validation.
+  - **Required correction** Add a brief statement acknowledging the gap between in vitro potency and therapeutic efficacy, and mention any planned or needed in vivo studies.
+
+## Risk / unsupported claims
+- The claim of "5.1–8.9-fold improvements in inhibitory potency" is unsupported without statistical context and replicate information.
+- The claim of "preservation of the parental VEGF-binding mode" is unsupported without crystallographic quality metrics and quantitative structural comparisons.
+- The mechanistic interpretation linking entropic contributions to conformational preorganization is unsupported without quantitative thermodynamic and simulation data.
+- The general claim that the findings "demonstrate that iterative computational design and experimental optimization can enhance the potency and stability" is only partially supported by the abstract, as the success rate of the design process and the generality of the approach cannot be assessed.
+- The therapeutic development claim is speculative without in vivo data or comparison to existing clinical candidates.

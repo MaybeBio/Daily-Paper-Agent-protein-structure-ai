@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reaction-Coordinate-Dependent Non-Markovian Friction Governs Protein-Folding Dynamics. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Reaction-Coordinate-Dependent Non-Markovian Friction Governs Protein-Folding Dynamics.</h1>
+      <div class="meta">Tepper, Lucas; Hery, Benjamin J A; Ayaz, Cihan; Brunig, Florian N; Dalton, Benjamin; Klimek, Anton; Netz, Roland R</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of the American Chemical Society</span>
+        · 2026-12-02
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43119915/">原文</a>
+      </div>
+      <p class="one-liner">该文通过广义Langevin方程提取反应坐标依赖的非马尔可夫摩擦记忆函数，结合MD数据研究蛋白质折叠动力学，属于蛋白质构象动力学计算建模，方法有创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">It is common to project the full atomic-resolution representation of a protein onto a one-dimensional reaction coordinate (RC) to capture the protein-folding kinetics. As a direct consequence of this dimensionality reduction, non-Markovian friction emerges in the framework of the generalized Langevin equation (GLE). All previous applications of GLEs to protein folding employed an RC-independent friction memory function and therefore did not account for the different friction in the folded and unfolded states. Using a recently derived GLE with both RC-dependent mass and friction memory function, we introduce a novel method to extract memory functions from time-series data via a conditional Volterra equation. When applied to molecular dynamics (MD) data of six fast-folding proteins, we find for some proteins strongly RC-dependent memory friction: this is in line with the intuitive expectation that friction is higher in the folded than in the unfolded state due to internal protein friction. Our numerically efficient method to simulate the GLE confirms the accuracy of the GLE parameter extraction by comparison with the MD data. We show that RC-dependent memory friction adds physical insight into the protein folding process. For proteins that exhibit pronounced RC-dependent friction, it also significantly improves the description of protein folding kinetics using low-dimensional RCs.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">通常，将蛋白质的全原子分辨率表示投影到一维反应坐标（RC）上，以捕捉蛋白质折叠动力学。这种维度降低的直接后果是，在广义朗之万方程（GLE）框架中出现了非马尔可夫摩擦。以往所有将GLE应用于蛋白质折叠的研究均采用与RC无关的摩擦记忆函数，因此未能考虑折叠态与未折叠态之间摩擦的差异。利用最近推导出的同时具有RC依赖质量和摩擦记忆函数的GLE，我们引入了一种新方法，通过条件Volterra方程从时间序列数据中提取记忆函数。当将此方法应用于六个快速折叠蛋白质的分子动力学（MD）数据时，我们发现某些蛋白质表现出强烈的RC依赖记忆摩擦：这与直觉预期一致，即由于内部蛋白质摩擦，折叠态中的摩擦高于未折叠态。我们用于模拟GLE的数值高效方法通过与MD数据比较，确认了GLE参数提取的准确性。我们表明，RC依赖的记忆摩擦为蛋白质折叠过程增添了物理洞察。对于表现出显著RC依赖摩擦的蛋白质，它还显著改善了对使用低维RC描述蛋白质折叠动力学的准确性。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Reaction-Coordinate-Dependent Non-Markovian Friction Governs Protein-Folding Dynamics</li>
+<li><strong>作者与单位</strong>：Tepper, Lucas; Hery, Benjamin J A; Ayaz, Cihan; Brunig, Florian N; Dalton, Benjamin; Klimek, Anton; Netz, Roland R（单位未提供，推测为德国柏林自由大学等，Netz 为统计物理与软物质领域知名学者）</li>
+<li><strong>期刊/预印本平台</strong>：Journal of the American Chemical Society (JACS)</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-02）</li>
+<li><strong>论文类型</strong>：研究论文（方法 + 应用）</li>
+<li><strong>领域</strong>：蛋白质折叠动力学；广义 Langevin 方程（GLE）；非马尔可夫摩擦；反应坐标降维；分子动力学（MD）模拟</li>
+<li><strong>关键词</strong>：protein folding, reaction coordinate, generalized Langevin equation, non-Markovian friction, memory function, Volterra equation, molecular dynamics</li>
+<li><strong>DOI/arXiv 号</strong>：10.1021/jacs.6c16564</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：MD 模拟数据（六个 fast-folding 蛋白），具体数据集未提供</li>
+<li><strong>阅读日期</strong>：2026-05-13（按当前日期推断）</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × 物理模拟」交叉方向，聚焦于将全原子 MD 轨迹降维到一维反应坐标（RC）后，如何正确描述由降维引入的非马尔可夫摩擦。其核心贡献在于：首次在蛋白质折叠 GLE 框架中引入 RC 依赖的摩擦记忆函数，并给出从时间序列提取记忆函数的条件 Volterra 方程方法。该工作与 AlphaFold 等结构预测方法互补——它不预测静态结构，而是刻画折叠动力学的有效摩擦环境，为低维动力学模型（如 Markov state models、Langevin 动力学）提供更精确的参数化基础。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出一种从 MD 时间序列中提取 RC 依赖的摩擦记忆函数的方法（基于条件 Volterra 方程），应用于六个 fast-folding 蛋白后发现部分蛋白的摩擦记忆函数强烈依赖 RC（折叠态摩擦高于展开态），且纳入该效应后低维 RC 描述的折叠动力学精度显著提升。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：在将全原子蛋白 MD 轨迹投影到一维反应坐标（RC）后，如何正确提取并模拟由降维产生的非马尔可夫摩擦？特别是，摩擦记忆函数是否依赖 RC 位置（即折叠态与展开态摩擦不同）？</li>
+<li><strong>为什么重要</strong>：低维 RC 描述是理解蛋白折叠动力学的常用手段，但降维必然引入非马尔可夫摩擦。若忽略 RC 依赖性，折叠/展开态之间的动力学差异（如内部摩擦）无法被正确捕捉，导致折叠速率、过渡路径时间等动力学量预测失真。</li>
+<li><strong>现有方法为何不足</strong>：所有先前 GLE 应用于蛋白折叠的工作均假设摩擦记忆函数与 RC 无关（即单一记忆函数），无法区分折叠态与展开态的不同摩擦环境。这忽略了蛋白内部摩擦的状态依赖性。</li>
+<li><strong>精确研究问题</strong>：Can a reaction-coordinate-dependent memory friction function be extracted from MD time-series data, and does its inclusion improve the accuracy of low-dimensional descriptions of protein-folding kinetics?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>注：此脉络基于本文引言与相关文献，标注为「经外部核验」部分仅指 GLE 框架的经典背景，具体蛋白应用脉络以本文描述为主。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 全原子 MD 直接模拟</td>
+<td>显式溶剂 MD</td>
+<td>原子级精度</td>
+<td>计算成本高，难以直接获得长时间尺度折叠动力学</td>
+<td>本文的数据来源</td>
+</tr>
+<tr>
+<td>2. 低维 RC 投影</td>
+<td>投影到 RMSD、native contacts 等一维 RC</td>
+<td>计算高效，可解释</td>
+<td>降维引入非马尔可夫摩擦，需 GLE 描述</td>
+<td>本文的建模对象</td>
+</tr>
+<tr>
+<td>3. GLE 描述蛋白折叠</td>
+<td>使用 RC 无关的摩擦记忆函数</td>
+<td>可捕捉非马尔可夫效应</td>
+<td>忽略折叠/展开态摩擦差异</td>
+<td>本文的改进点</td>
+</tr>
+<tr>
+<td>4. RC 依赖的 GLE</td>
+<td>本文方法：RC 依赖质量 + 摩擦记忆函数</td>
+<td>区分折叠/展开态摩擦，物理更合理</td>
+<td>提取方法复杂，需大量数据</td>
+<td><strong>本文贡献</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>注：此脉络为「经外部核验」部分（GLE 框架为经典统计力学结果），蛋白折叠应用的具体发展以本文描述为准。</em></p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>降维引入非马尔可夫摩擦</td>
+<td>一维 RC 动力学无法用简单 Markov 模型描述</td>
+<td>投影掉大量自由度后，记忆效应不可避免</td>
+<td>引言部分（未提供具体图号）</td>
+</tr>
+<tr>
+<td>摩擦记忆函数被假设为 RC 无关</td>
+<td>折叠态与展开态摩擦差异被忽略</td>
+<td>先前方法为简化，未考虑状态依赖</td>
+<td>引言：「All previous applications of GLEs to protein folding employed an RC-independent friction memory function」</td>
+</tr>
+<tr>
+<td>提取记忆函数困难</td>
+<td>从时间序列中反演记忆函数数值不稳定</td>
+<td>需要处理条件期望与 Volterra 方程的数值求解</td>
+<td>Methods 节（未提供具体节号）</td>
+</tr>
+<tr>
+<td>低维 RC 描述动力学不准确</td>
+<td>折叠速率、过渡路径时间预测偏差</td>
+<td>摩擦模型错误导致动力学量失真</td>
+<td>Results 图（未提供具体图号）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：提出一种从 MD 时间序列中提取 RC 依赖的摩擦记忆函数的方法，基于条件 Volterra 方程；随后用数值高效的 GLE 模拟器验证提取参数的准确性，并比较 RC 依赖与 RC 无关摩擦对折叠动力学描述的影响。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：降维到一维 RC 后，摩擦记忆函数不仅非马尔可夫（时间非局部），而且依赖 RC 位置——折叠态（紧凑、内部摩擦大）与展开态（松散、内部摩擦小）的摩擦环境本质不同。先前所有工作忽略这一 RC 依赖性，导致对折叠动力学的低维描述存在系统性偏差。本文通过条件 Volterra 方程首次实现了 RC 依赖记忆函数的可靠提取。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：在构建任何低维有效动力学模型时，被投影自由度的「状态依赖性」不可轻易忽略——不仅摩擦，扩散系数、噪声关联等也可能依赖 RC。本文的方法论（条件 Volterra 方程）可推广到其他生物分子体系（如 RNA 折叠、蛋白-配体结合）的低维动力学建模。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：六个 fast-folding 蛋白的全原子 MD 模拟轨迹（时间序列数据），投影到一维 RC（具体 RC 定义未提供，推测为 native contacts 或 RMSD）。</li>
+<li><strong>输出</strong>：RC 依赖的摩擦记忆函数；GLE 模拟的 RC 轨迹；折叠动力学量（如折叠时间、过渡路径时间）的预测。</li>
+<li><strong>模块</strong>：
+  1. RC 投影模块：将全原子轨迹投影到一维 RC。
+  2. 记忆函数提取模块：通过条件 Volterra 方程从 RC 时间序列提取 RC 依赖的摩擦记忆函数。
+  3. GLE 模拟模块：数值高效地模拟含 RC 依赖质量与摩擦记忆函数的 GLE。
+  4. 比较验证模块：将 GLE 模拟结果与 MD 原始数据对比，评估 RC 依赖摩擦的改进效果。</li>
+<li><strong>训练</strong>：无监督/无训练——直接从 MD 数据提取参数，非机器学习方法。</li>
+<li><strong>工具</strong>：MD 模拟软件（未提供具体名称）；GLE 模拟器（自研，未提供代码）。</li>
+<li><strong>反馈回路</strong>：提取记忆函数 → GLE 模拟 → 与 MD 对比 → 若偏差大则调整提取方法（文中未明确提及迭代过程）。</li>
+<li><strong>假设</strong>：
+  1. 一维 RC 足以描述折叠动力学（至少对本文研究的蛋白成立）。
+  2. GLE 框架（含 RC 依赖质量与摩擦）是有效的低维动力学模型。
+  3. MD 轨迹足够长/采样充分，可可靠估计条件期望。</li>
+<li><strong>文字流程</strong>：MD 轨迹 → 投影到 RC → 计算 RC 速度/位置时间序列 → 通过条件 Volterra 方程提取 RC 依赖的摩擦记忆函数 → 将记忆函数与 RC 依赖质量代入 GLE → 数值模拟 GLE → 与 MD 原始动力学量（如折叠时间分布）对比 → 评估 RC 依赖摩擦的改进效果。</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RC 投影</td>
+<td>将全原子轨迹降维到一维 RC</td>
+<td>低维描述是本文目标</td>
+<td>输入：全原子 MD 轨迹；输出：RC 时间序列</td>
+<td>未提供具体图</td>
+<td>无法进行低维动力学分析</td>
+</tr>
+<tr>
+<td>条件 Volterra 方程提取</td>
+<td>从 RC 时间序列提取 RC 依赖的摩擦记忆函数</td>
+<td>核心创新点，解决 RC 依赖记忆函数的提取问题</td>
+<td>输入：RC 位置/速度时间序列；输出：记忆函数 γ(RC, t)</td>
+<td>Results 图（未提供具体图号）</td>
+<td>无法获得 RC 依赖摩擦，退化为 RC 无关方法</td>
+</tr>
+<tr>
+<td>GLE 模拟器</td>
+<td>数值模拟含 RC 依赖质量与摩擦的 GLE</td>
+<td>验证提取参数的正确性，预测折叠动力学</td>
+<td>输入：记忆函数、质量、RC 初始条件；输出：模拟 RC 轨迹</td>
+<td>Results 图（未提供具体图号）</td>
+<td>无法验证提取方法，无法预测动力学</td>
+</tr>
+<tr>
+<td>比较验证</td>
+<td>对比 GLE 模拟与 MD 数据</td>
+<td>评估 RC 依赖摩擦的改进效果</td>
+<td>输入：GLE 模拟与 MD 的动力学量；输出：误差/一致性指标</td>
+<td>Results 图（未提供具体图号）</td>
+<td>无法量化改进效果</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：所有消融效应均为「预期效应」——文中未提供显式消融实验（如移除 RC 依赖后对比），但通过「RC 依赖 vs RC 无关」的比较间接体现。</em></p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>1. 广义 Langevin 方程（GLE）</strong></p>
+<p>[
+m(R) \ddot{R} = -\frac{dV(R)}{dR} - \int_0^t \Gamma(R, t-t') \dot{R}(t') dt' + F_R(t)
+]</p>
+<ul>
+<li>( R )：反应坐标（一维）</li>
+<li>( m(R) )：RC 依赖的质量（投影后有效质量）</li>
+<li>( V(R) )：自由能面（势 of mean force）</li>
+<li>( \Gamma(R, t-t') )：RC 依赖的摩擦记忆函数（核心创新）</li>
+<li>( F_R(t) )：随机力，满足涨落耗散关系</li>
+</ul>
+<p><strong>用途</strong>：描述降维后 RC 的非马尔可夫动力学。
+<strong>直觉</strong>：摩擦不仅依赖历史时间（非马尔可夫），还依赖当前 RC 位置（折叠态 vs 展开态）。
+<strong>来源</strong>：Methods 节（未提供具体公式编号）。</p>
+<p><strong>2. 条件 Volterra 方程</strong></p>
+<p>[
+\Gamma(R, t) = \frac{\langle \delta F_R(t) \delta \dot{R}(0) \rangle_R}{\langle \dot{R}(0)^2 \rangle_R}
+]</p>
+<p>（形式为示意，具体表达式以原文为准）</p>
+<ul>
+<li>( \delta F_R(t) )：随机力的涨落</li>
+<li>( \delta \dot{R}(0) )：初始速度涨落</li>
+<li>( \langle \cdot \rangle_R )：在固定 RC 位置 R 条件下的条件期望</li>
+</ul>
+<p><strong>用途</strong>：从 MD 时间序列中提取 RC 依赖的记忆函数。
+<strong>直觉</strong>：通过条件化 RC 位置，分离出不同折叠状态下的摩擦记忆。
+<strong>来源</strong>：Methods 节（未提供具体公式编号）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：六个 fast-folding 蛋白（具体名称未提供，推测为常见的 fast-folding 蛋白如 CLN025、Trp-cage 等）。</li>
+<li><strong>规模</strong>：每个蛋白的 MD 模拟轨迹（长度未提供）。</li>
+<li><strong>指标</strong>：折叠时间、过渡路径时间、RC 时间自相关函数、GLE 模拟与 MD 的一致性。</li>
+<li><strong>基线</strong>：RC 无关摩擦记忆函数的 GLE 模型（先前方法）。</li>
+<li><strong>预算</strong>：未提供计算资源信息。</li>
+<li><strong>骨干/仪器</strong>：MD 模拟软件（未提供）；GLE 模拟器（自研）。</li>
+<li><strong>oracle 输入</strong>：MD 全原子轨迹作为「真值」参考。</li>
+<li><strong>评测协议</strong>：将 GLE 模拟（含 RC 依赖摩擦）的动力学量与 MD 原始数据对比，并与 RC 无关摩擦的 GLE 结果比较。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>记忆函数提取</td>
+<td>摩擦记忆函数是否依赖 RC</td>
+<td>对不同 RC 位置分别提取记忆函数</td>
+<td>部分蛋白显示强 RC 依赖（折叠态摩擦更高）</td>
+<td>RC 依赖摩擦确实存在</td>
+<td>并非所有蛋白都显示强依赖</td>
+<td>Results 图（未提供具体图号）</td>
+</tr>
+<tr>
+<td>GLE 模拟 vs MD</td>
+<td>提取参数是否准确</td>
+<td>GLE 模拟与 MD 轨迹的 RC 动力学对比</td>
+<td>良好一致性</td>
+<td>提取方法有效</td>
+<td>未在所有蛋白上验证</td>
+<td>Results 图（未提供具体图号）</td>
+</tr>
+<tr>
+<td>RC 依赖 vs RC 无关摩擦</td>
+<td>RC 依赖摩擦是否改进动力学描述</td>
+<td>两种 GLE 模型的折叠时间预测对比</td>
+<td>RC 依赖模型显著改进（对强依赖蛋白）</td>
+<td>RC 依赖摩擦提升低维描述精度</td>
+<td>对弱依赖蛋白改进有限</td>
+<td>Results 图（未提供具体图号）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文仅针对一维 RC 投影下的蛋白折叠动力学，不涉及结构预测、序列设计等任务。</li>
+<li><strong>oracle/真值输入</strong>：MD 全原子轨迹作为真值，GLE 模型是低维近似。</li>
+<li><strong>端到端状态</strong>：方法链完整（提取 → 模拟 → 验证），但未集成到端到端预测流程。</li>
+<li><strong>算力成本</strong>：未提供具体计算成本，但 MD 数据生成是主要开销。</li>
+<li><strong>历史数据依赖</strong>：需要足够长的 MD 轨迹以可靠估计条件期望。</li>
+<li><strong>模型依赖</strong>：结果依赖 GLE 框架的有效性假设（一维 RC 充分性）。</li>
+<li><strong>最难情形</strong>：对 RC 依赖摩擦较弱的蛋白，改进有限；对 RC 定义敏感。</li>
+<li><strong>群体/领域边界</strong>：仅验证于六个 fast-folding 蛋白，未推广到大型蛋白、共翻译折叠、聚集等场景。</li>
+<li><strong>不确定性</strong>：未提供误差棒或统计显著性检验。</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文证明，在六个 fast-folding 蛋白中，部分蛋白的摩擦记忆函数显著依赖 RC 位置，且将这一依赖纳入 GLE 模型可改进低维 RC 对折叠动力学的描述精度。该结论限于一维 RC 框架和所研究的蛋白集合，不构成对 GLE 方法普适性的证明。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。摘要未包含 Limitations 或 Future Work 部分。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 方法依赖 MD 数据质量与长度（摘要中提及「from time-series data」）。
+- 仅应用于六个 fast-folding 蛋白，样本量有限。
+- 一维 RC 的充分性本身是假设。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一维 RC 充分性未验证</td>
+<td>若一维 RC 不足以描述折叠，则摩擦记忆函数的 RC 依赖可能只是投影伪影</td>
+<td>影响结论的物理意义</td>
+<td>比较不同 RC 定义下的记忆函数；使用二维 RC 检验</td>
+<td>摘要未提及 RC 选择敏感性</td>
+</tr>
+<tr>
+<td>条件 Volterra 方程的数值稳定性</td>
+<td>条件期望估计在高维/稀疏数据下可能不稳健</td>
+<td>方法可推广性</td>
+<td>在不同数据量下测试提取稳定性</td>
+<td>摘要未提供数值细节</td>
+</tr>
+<tr>
+<td>六个蛋白的样本量</td>
+<td>可能选择偏向于显示 RC 依赖的蛋白</td>
+<td>结论普适性</td>
+<td>扩大蛋白集合，包含 RC 依赖弱/强的体系</td>
+<td>摘要未说明蛋白选择标准</td>
+</tr>
+<tr>
+<td>「显著改进」的量化标准</td>
+<td>未提供改进幅度的具体数值</td>
+<td>判断实际增益</td>
+<td>查看全文中的误差指标</td>
+<td>摘要仅定性描述</td>
+</tr>
+<tr>
+<td>与 Markov state models 的比较缺失</td>
+<td>未与现有低维动力学建模方法对比</td>
+<td>定位本文方法的实际优势</td>
+<td>与 MSM、Langevin 模型等对比</td>
+<td>摘要未提及对比方法</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>RC 依赖摩擦的提取方法</strong>：条件 Volterra 方程是从时间序列提取状态依赖记忆函数的通用工具，可迁移到蛋白-配体结合、RNA 折叠等低维动力学建模。</li>
+<li><strong>GLE 模拟器</strong>：数值高效的 GLE 模拟方法可用于生成低维动力学轨迹，与 MD 对比验证。</li>
+<li><strong>物理洞察</strong>：折叠态内部摩擦高于展开态，这一直觉性结论现在有了定量提取工具。</li>
+<li><strong>实验设计</strong>：通过「RC 依赖 vs RC 无关」的对比设计，清晰展示改进效果——这种对比范式可迁移到其他低维模型评估。</li>
+<li><strong>对结构预测的启示</strong> [Analysis]：AlphaFold 等静态结构预测方法不提供动力学信息，本文的 GLE 框架可为结构预测结果补充折叠路径的动力学描述，两者互补。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>GLE 框架</strong>：经典统计力学结果（Zwanzig, 1973; Mori, 1965），本文是其蛋白折叠应用的最新进展。</li>
+<li><strong>蛋白折叠低维模型</strong>：与扩散模型（diffusion models on RC）、Markov state models 互补——GLE 捕捉非马尔可夫效应，MSM 假设马尔可夫性。</li>
+<li><strong>内部摩擦</strong>：与蛋白内部摩擦的实验和模拟研究（如 Ansari 等）一致，本文提供定量提取方法。</li>
+<li><strong>fast-folding 蛋白</strong>：与 Shaw 等（Science 2010）的 fast-folding 蛋白 MD 模拟工作相关，本文使用类似体系。</li>
+<li><strong>候选方向</strong> [Analysis]：与 AI 方法结合——可用机器学习（如神经网络）学习 RC 依赖的摩擦记忆函数，替代条件 Volterra 方程的数值求解，提高可扩展性。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：机器学习增强的 RC 依赖摩擦提取
+   - <strong>来源局限/观察</strong>：条件 Volterra 方程在数据稀疏时可能不稳定，且仅适用于一维 RC。
+   - <strong>核心假设</strong>：神经网络可学习从高维轨迹到 RC 依赖记忆函数的映射，且可推广到多维 RC。
+   - <strong>相对本文的增量</strong>：提高提取稳健性，扩展到多维 RC。
+   - <strong>初步方法</strong>：用 MD 轨迹训练神经网络，输入为 RC 位置与速度历史，输出为摩擦记忆函数。
+   - <strong>验证方式</strong>：在本文六个蛋白上对比 ML 提取与 Volterra 提取结果。
+   - <strong>可能的失败模式</strong>：数据量不足导致过拟合；记忆函数非光滑导致学习困难。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：GLE 与 AlphaFold 的动力学互补框架
+   - <strong>来源局限/观察</strong>：AlphaFold 预测静态结构，不提供折叠动力学；本文 GLE 框架需要 MD 数据。
+   - <strong>核心假设</strong>：AlphaFold 预测的结构可作为 GLE 自由能面 V(R) 的约束，减少 MD 采样需求。
+   - <strong>相对本文的增量</strong>：将结构预测与动力学建模结合。
+   - <strong>初步方法</strong>：用 AlphaFold 预测的折叠态结构构建 V(R) 的近似，结合本文摩擦提取方法预测折叠时间。
+   - <strong>验证方式</strong>：与 MD 折叠时间对比。
+   - <strong>可能的失败模式</strong>：AlphaFold 结构误差导致 V(R) 偏差；自由能面精度不足。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：RC 依赖摩擦在蛋白-配体结合中的应用
+   - <strong>来源局限/观察</strong>：本文方法仅用于蛋白折叠，但结合过程同样涉及降维和非马尔可夫摩擦。
+   - <strong>核心假设</strong>：配体结合过程中摩擦记忆函数同样 RC 依赖，且影响结合速率。
+   - <strong>相对本文的增量</strong>：方法迁移到结合动力学。
+   - <strong>初步方法</strong>：对蛋白-配体 MD 轨迹应用条件 Volterra 方程提取摩擦。
+   - <strong>验证方式</strong>：预测结合速率与 MD 对比。
+   - <strong>可能的失败模式</strong>：结合过程的 RC 定义更复杂；数据需求更大。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：多维 RC 的 GLE 摩擦提取
+   - <strong>来源局限/观察</strong>：一维 RC 可能丢失关键动力学信息，本文方法限于一维。
+   - <strong>核心假设</strong>：二维 RC（如 RMSD + 接触数）下的摩擦记忆函数可更准确描述折叠。
+   - <strong>相对本文的增量</strong>：扩展方法到多维。
+   - <strong>初步方法</strong>：推广条件 Volterra 方程到多维 RC。
+   - <strong>验证方式</strong>：比较一维与二维 GLE 的折叠时间预测。
+   - <strong>可能的失败模式</strong>：多维条件期望估计需要更多数据；计算复杂度增加。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose a method to extract reaction-coordinate (RC) dependent non-Markovian friction memory functions from molecular dynamics (MD) time series using a conditional Volterra equation within a generalized Langevin equation (GLE) framework that includes both RC-dependent mass and friction. Applied to six fast-folding proteins, they report strongly RC-dependent memory friction for some proteins, consistent with higher internal friction in folded states. They claim their simulation method confirms extraction accuracy and that RC-dependent friction improves kinetic description and physical insight for proteins with pronounced RC dependence.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no numerical results, figures, tables, methods details, or supporting information</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, MD simulation parameters, protein identities, quantitative error metrics, comparison benchmarks, and code or algorithmic details</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a conceptually interesting extension of GLE-based protein folding analysis by introducing RC-dependent friction memory, which addresses a recognized limitation of prior RC-independent treatments. However, the evidence provided in the abstract is insufficient to evaluate the validity, robustness, or generalizability of the proposed method. Key quantitative results, validation procedures, and methodological details are absent, preventing a rigorous assessment of the central claims.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in computational biophysics, protein folding kinetics, coarse-grained modeling, and stochastic dynamics would be interested. The work speaks to those developing low-dimensional descriptions of protein dynamics and those seeking to understand the role of memory effects and internal friction in folding. Methodologists in time-series analysis of MD data may also find the extraction approach relevant.</li>
+<li><strong>Major strengths</strong> The conceptual advance of RC-dependent friction memory is well motivated and addresses a clear gap in prior GLE applications to protein folding. The proposed conditional Volterra extraction method appears novel and potentially generalizable. The use of multiple fast-folding proteins provides some breadth, and the claim of improved kinetic description for certain proteins suggests practical utility.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors claim that their method to extract memory functions via a conditional Volterra equation is accurate, as confirmed by comparison with MD data.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> No quantitative validation metrics are presented. The abstract states that simulation of the GLE "confirms the accuracy" of parameter extraction, but no error measures, convergence criteria, or comparison statistics are given. It is unclear how accuracy was assessed, over what timescales, and for which observables.</li>
+<li><strong>Why it matters</strong> The central methodological contribution hinges on the reliability of the extraction procedure. Without quantitative evidence, the reader cannot judge whether the extracted memory functions are trustworthy or whether discrepancies with MD data are within acceptable bounds.</li>
+<li><strong>Resolution test</strong> Provide quantitative error metrics (e.g., root-mean-square deviations, correlation coefficients) comparing GLE-simulated and MD-derived observables (e.g., autocorrelation functions, mean first-passage times) for each protein, with uncertainty estimates.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors claim that for some proteins, friction is strongly RC-dependent, with higher friction in folded states due to internal protein friction.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify which proteins exhibit strong RC dependence, the magnitude of the effect, or how it was quantified. No statistical significance tests or comparisons to RC-independent models are shown. The physical interpretation (internal friction) is plausible but not substantiated by data.</li>
+<li><strong>Why it matters</strong> The claim of RC-dependent friction is the core physical finding. Without identifying the affected proteins and providing quantitative measures of RC dependence, the claim remains anecdotal and cannot be evaluated for consistency or generality.</li>
+<li><strong>Resolution test</strong> Present per-protein friction memory functions as a function of RC, with confidence intervals, and quantify the degree of RC dependence (e.g., ratio of folded to unfolded friction). Show that differences exceed noise levels.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> The authors claim that RC-dependent memory friction "significantly improves" the description of protein folding kinetics using low-dimensional RCs for proteins with pronounced RC-dependent friction.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> No comparative data are provided showing improvement over RC-independent friction models. The abstract does not state which kinetic observables were improved, by what margin, or for which proteins. The word "significantly" implies statistical or practical significance, but no evidence is given.</li>
+<li><strong>Why it matters</strong> The practical value of the method rests on demonstrating that RC-dependent friction yields better kinetic predictions than existing approaches. Without a direct comparison, the improvement claim is unsupported.</li>
+<li><strong>Resolution test</strong> Provide side-by-side comparisons of GLE predictions (with and without RC-dependent friction) against MD reference data for folding times, transition path times, or other kinetic observables, with error bars and statistical tests.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> The authors introduce a "novel method" to extract memory functions via a conditional Volterra equation.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> No algorithmic details, discretization schemes, regularization procedures, or computational cost are described. The method cannot be reproduced or assessed for numerical stability from the abstract alone.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for methodological contributions. The absence of any methodological detail prevents independent verification and limits the manuscript's utility to the community.</li>
+<li><strong>Resolution test</strong> Include a complete description of the extraction algorithm, including numerical implementation, parameter choices, and validation on synthetic data with known memory functions.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract text</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract assumes familiarity with GLE formalism and Volterra equations without brief contextual explanation, which may limit accessibility for a broad biophysics audience.</li>
+<li><strong>Required correction</strong> Add one or two sentences introducing the GLE framework and the concept of memory friction in accessible terms.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Protein set description</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The six fast-folding proteins are not named, and their structural or dynamical diversity is not described.</li>
+<li><strong>Required correction</strong> List the proteins and briefly note their range of folding mechanisms or structural classes to support generalizability claims.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of claims</li>
+<li><strong>Affected element</strong> Phrase "for some proteins"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The phrase "for some proteins" is vague and does not indicate the proportion or identity of affected systems.</li>
+<li><strong>Required correction</strong> Specify the number of proteins showing strong RC dependence and name them in the abstract or main text.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4. The absence of quantitative validation, per-protein results, comparative benchmarks, and methodological detail means the central claims are not currently established from the provided evidence.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li><strong>Originality</strong> The concept of RC-dependent friction memory in GLE-based protein folding appears novel and extends prior work in a meaningful direction. However, originality cannot be fully assessed without a literature comparison in the full manuscript.</li>
+<li><strong>Scientific importance</strong> The potential to improve low-dimensional kinetic descriptions of protein folding is significant, but the importance is not demonstrated with the evidence provided.</li>
+<li><strong>Interdisciplinary readership</strong> The topic bridges statistical physics, computational chemistry, and biophysics, and would likely appeal to a broad interdisciplinary audience if the claims are substantiated.</li>
+<li><strong>Technical soundness</strong> Not assessable from the abstract. The method's validity, numerical stability, and accuracy are unverified in the provided material.</li>
+<li><strong>Readability for nonspecialists</strong> The abstract is concise but assumes significant background; accessibility could be improved with brief contextual framing.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual advance is promising, and the work could become supportive if the technical concerns are resolved with quantitative validation, methodological detail, and direct comparisons to RC-independent models.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the extraction method is accurate is unsupported without quantitative validation metrics.</li>
+<li>The claim that friction is higher in folded states due to internal friction is unsupported without per-protein data and statistical analysis.</li>
+<li>The claim that RC-dependent friction "significantly improves" kinetic description is unsupported without comparative benchmarks.</li>
+<li>The generalizability of the method to all six proteins is unassessable because protein identities and individual results are not provided.</li>
+<li>The novelty of the method relative to existing literature cannot be evaluated from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

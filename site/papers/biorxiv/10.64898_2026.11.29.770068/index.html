@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guiding a generative model of protein motion with enhanced-sampling methods · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Guiding a generative model of protein motion with enhanced-sampling methods</h1>
+      <div class="meta">Qing Shao</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-01
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.29.770068">原文</a>
+      </div>
+      <p class="one-liner">该文将增强采样思想引入蛋白质运动生成模型，无需MD即可引导构象采样并探索部分折叠态，属于蛋白质构象生成与采样方法创新，与课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Partially unfolded states and folding intermediates are rarely reached by molecular dynamics started from the native state, and the enhanced-sampling methods that push simulations over such barriers still need the simulation. Here the same ideas steer a generative model of protein motion, trained on molecular dynamics of many proteins, that proposes how a backbone moves over a time lag; no molecular dynamics is run. A flat-bottomed condition restraint on a collective variable requests a structural feature, and a history-dependent bias of the exploratory on-the-fly probability enhanced sampling (OPES) type pushes the search away from the structures already found. Every proposed structure is rebuilt to all atoms and minimised in implicit solvent under a restraint against stereocentre inversion: none of 803,971 kept structures in the 280 runs of the guidance-scheme and mode comparisons contains an inverted stereocentre, nor do the runs that request a feature, and the rebuilt peptide units of the domains are planar to within 0.15°. From the native state of the FF domain, Fyn SH3 and the engrailed homeodomain, unguided generation reaches force-field minima with the topology of published folding intermediates, and in GB3 minima with a displaced helix or a cracked hairpin. Only the model reaches the undocked helix-1 arrangement of the engrailed homeodomain (4 of 5 runs); moves along soft vibrational or elastic-network modes of the same size, or two and three times larger, reach it in none. Once a run has reached the FF helix-4-loss class, the history-dependent bias raises the number of class members about 55-fold at 150 cycles and about 13-fold at 300; by the pre-specified criterion no scheme reached a protein class sooner or in more runs than unguided generation. When a feature is requested, 9 of 12 pre-specified conditions returned minima that still show it after unrestrained minimisation, at 3.6–9.8 times the rate at which unguided generation yields qualifying structures; the gain held against new unguided runs in 9 of the 11 successful conditions, and component-removal runs place it on the condition restraint. The structures are strained local minima, and we do not estimate their populations.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">部分去折叠状态和折叠中间体很少能通过从天然态出发的分子动力学（molecular dynamics）模拟达到，而推动模拟跨越这些能垒的增强采样方法仍需运行模拟。在此，同样的理念引导了一个蛋白质运动生成模型，该模型基于多种蛋白质的分子动力学训练，提出主链在时间滞后内如何移动；无需运行分子动力学。对集体变量的平底条件约束要求某种结构特征，而基于探索性即时概率增强采样（on-the-fly probability enhanced sampling, OPES）类型的历史依赖偏置则将搜索推离已发现的结构。每个提出的结构都被重建为全原子模型，并在隐式溶剂中于立体中心反转约束下进行最小化：在引导方案和模式比较的280次运行中，保留的803,971个结构中无一含有反转的立体中心，要求特征运行的也是如此，且结构域重建的肽单元平面性偏差在0.15°以内。从FF结构域、Fyn SH3和engrailed同源结构域的天然态出发，无引导生成达到具有已发表折叠中间体拓扑的力场最小值，在GB3中则达到具有位移螺旋或开裂发夹的最小值。仅该模型达到engrailed同源结构域的未对接螺旋-1排列（5次运行中的4次）；沿相同大小或两倍、三倍大小的软振动或弹性网络模式移动则均未达到。一旦运行达到FF螺旋-4丢失类别，历史依赖偏置在150个循环时将类别成员数提高约55倍，在300个循环时提高约13倍；根据预设标准，没有任何方案比无引导生成更早或在更多运行中达到蛋白质类别。当要求特征时，12个预设条件中有9个返回的最小值在无约束最小化后仍显示该特征，其速率是无引导生成产生合格结构的3.6–9.8倍；在11个成功条件中，有9个的增益在与新无引导运行的对比中保持，而组件移除运行将其归因于条件约束。这些结构是应变局部最小值，我们未估计其群体数量。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Guiding a generative model of protein motion with enhanced-sampling methods</li>
+<li><strong>作者</strong>：Qing Shao</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学研究）</li>
+<li><strong>领域</strong>：蛋白质构象采样 × 生成模型 × 增强采样</li>
+<li><strong>关键词</strong>：generative model, protein motion, enhanced sampling, OPES, collective variable, folding intermediate</li>
+<li><strong>DOI/ID</strong>：10.64898/2026.11.29.770068</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-01</li>
+<li><strong>方向定位</strong>：本文处于「蛋白质结构相关计算研究 × AI/深度学习」交叉点，具体为用生成模型替代 MD 模拟进行构象采样，并将增强采样思想（flat-bottomed restraint + OPES 型 history-dependent bias）嵌入生成过程，属于「构象生成/采样」子方向，与 AlphaFold 类结构预测互补。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文用训练于多蛋白 MD 轨迹的 backbone 运动生成模型替代 MD 模拟，通过 flat-bottomed restraint 请求结构特征、OPES 型 history-dependent bias 避免重复采样，从而在无 MD 运行下生成部分去折叠态和折叠中间体，且所有保留结构无立体中心反转。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：从天然态出发的 MD 难以到达部分去折叠态和折叠中间体，而增强采样方法仍需运行 MD；能否将增强采样思想直接嵌入生成模型，使其在不运行 MD 的情况下提出跨越构象能垒的 backbone 运动？</li>
+<li><strong>重要性</strong>：折叠中间体和部分去折叠态是理解蛋白质折叠机制和错误折叠疾病的关键，但现有方法（MD + 增强采样）计算成本高。</li>
+<li><strong>现有方法不足</strong>：增强采样（如 metadynamics、OPES）仍需 MD 作为底层引擎；纯生成模型缺乏物理导向，难以系统探索稀有构象。</li>
+<li><strong>精确研究问题</strong>：Can a generative model of protein motion, steered by enhanced-sampling-style biases, reach partially unfolded states and folding intermediates without running molecular dynamics?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「仅本文框架」，基于本文引言和方法的推断，未经外部核验）</em>
+1. <strong>阶段一：经典 MD 采样</strong>——从天然态出发的常规 MD 模拟，优点为物理精确，缺点为难以跨越稀有构象能垒。
+2. <strong>阶段二：增强采样 MD</strong>——如 metadynamics、OPES，通过 bias 加速能垒跨越，优点为效率提升，缺点为仍需运行 MD，计算成本仍高。
+3. <strong>阶段三：生成模型预测构象</strong>——如基于扩散模型或自回归模型的 backbone 运动生成，优点为无需 MD、速度快，缺点为缺乏物理导向，难以系统探索特定构象。
+4. <strong>本文位置</strong>：将阶段二的增强采样思想（restraint + history-dependent bias）移植到阶段三的生成模型中，实现「无 MD 的导向性构象生成」。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MD 难以到达稀有构象</td>
+<td>部分去折叠态和折叠中间体极少被常规 MD 访问</td>
+<td>能垒高、时间尺度长</td>
+<td>摘要第 1 句</td>
+</tr>
+<tr>
+<td>增强采样仍需 MD</td>
+<td>即使有 bias，仍需运行 MD 作为引擎</td>
+<td>增强采样方法本质是加速 MD 而非替代 MD</td>
+<td>摘要第 1-2 句</td>
+</tr>
+<tr>
+<td>生成模型缺乏导向</td>
+<td>无 bias 的生成模型随机探索，难以系统请求特定结构特征</td>
+<td>生成模型训练目标是拟合 MD 分布，而非定向搜索</td>
+<td>摘要第 3-4 句（隐含）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：在生成模型的采样过程中，施加两类 bias——(a) flat-bottomed condition restraint 于某个 collective variable (CV) 上，请求特定结构特征；(b) OPES 型 history-dependent bias，推动搜索远离已访问过的构象。</li>
+<li><strong>核心洞察</strong>：增强采样的核心思想（restraint 导向 + history-dependent 去重）不依赖于 MD 引擎，可直接嵌入生成模型的解码/采样过程，实现「无 MD 的定向构象搜索」。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：物理增强采样方法（如 OPES、metadynamics）的数学框架可抽象为「目标导向 + 历史惩罚」，这一框架可迁移到任何生成式采样器（包括 AI 生成模型），从而将物理先验嵌入生成过程。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质天然态 backbone 结构（如 FF domain、Fyn SH3、engrailed homeodomain、GB3 的 native state）。</li>
+<li><strong>输出</strong>：一系列 backbone 运动提议（proposed moves），每个提议被重建为全原子结构并在隐式溶剂中最小化。</li>
+<li><strong>模块</strong>：
+  1. 生成模型（训练于多蛋白 MD 轨迹，预测 backbone 在时间延迟内的运动）；
+  2. flat-bottomed condition restraint（作用于 CV，请求结构特征）；
+  3. OPES 型 history-dependent bias（记录已访问构象，推动探索新区域）；
+  4. 全原子重建 + 隐式溶剂最小化（含立体中心反转 restraint）。</li>
+<li><strong>训练</strong>：生成模型预训练于多蛋白 MD 轨迹（具体架构未提供）。</li>
+<li><strong>工具</strong>：未提供具体软件/框架。</li>
+<li><strong>反馈回路</strong>：生成提议 → 重建/最小化 → 检查是否满足 restraint → 更新 history-dependent bias → 继续生成。</li>
+<li><strong>假设</strong>：生成模型能捕捉 backbone 运动的物理分布；CV 可有效描述目标结构特征；history-dependent bias 不破坏生成模型的分布。</li>
+<li><strong>流程</strong>：从 native state 出发 → 生成模型提出 backbone move → 施加 restraint 和 bias → 重建全原子 → 最小化 → 检查立体化学和 restraint 满足度 → 重复直至达到预设循环数（如 150/300 cycles）。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生成模型</td>
+<td>提出 backbone 运动提议</td>
+<td>替代 MD 作为构象搜索引擎</td>
+<td>输入：当前 backbone；输出：提议的 backbone move</td>
+<td>摘要第 2 句</td>
+<td>无生成模型则无法产生提议（预期）</td>
+</tr>
+<tr>
+<td>flat-bottomed condition restraint</td>
+<td>请求特定结构特征</td>
+<td>导向生成过程朝向目标构象</td>
+<td>输入：CV 值；输出：偏置力/惩罚</td>
+<td>摘要第 3 句；component-removal 实验</td>
+<td>移除后目标特征出现率下降（实测，见 Results）</td>
+</tr>
+<tr>
+<td>OPES 型 history-dependent bias</td>
+<td>推动搜索远离已访问构象</td>
+<td>避免重复采样，增强探索</td>
+<td>输入：已访问构象集合；输出：偏置势</td>
+<td>摘要第 3 句</td>
+<td>移除后可能降低构象多样性（预期）</td>
+</tr>
+<tr>
+<td>全原子重建 + 最小化</td>
+<td>将 backbone 提议转为有效全原子结构</td>
+<td>验证提议的物理可行性</td>
+<td>输入：backbone；输出：最小化全原子结构</td>
+<td>摘要第 4 句</td>
+<td>移除后无法检查立体化学有效性（预期）</td>
+</tr>
+<tr>
+<td>立体中心反转 restraint</td>
+<td>防止最小化过程中产生非天然立体化学</td>
+<td>保证结构化学有效性</td>
+<td>输入：最小化结构；输出：无反转结构</td>
+<td>摘要第 4 句（803,971 结构无反转）</td>
+<td>移除后可能出现立体化学错误（预期）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><em>（本文为方法学预印本，摘要中未提供具体公式。以下为基于方法描述的推断，标注 [Analysis]）</em>
+- <strong>不适用</strong>：摘要中未给出任何数学公式。方法部分可能包含 CV 定义、restraint 势函数和 OPES bias 更新规则，但未在提供材料中呈现。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：多蛋白 MD 轨迹（用于训练生成模型，具体规模未提供）；测试蛋白为 FF domain、Fyn SH3、engrailed homeodomain、GB3。</li>
+<li><strong>规模</strong>：280 次 guidance-scheme 和 mode 比较运行；803,971 个保留结构。</li>
+<li><strong>指标</strong>：立体中心反转率（0/803,971）；折叠中间体拓扑匹配（定性）；目标特征保持率（定量，3.6–9.8 倍）；到达特定构象类的运行次数。</li>
+<li><strong>基线</strong>：未提供明确基线（隐含基线为无 bias 的生成模型）。</li>
+<li><strong>评测协议</strong>：从 native state 出发，运行生成 + bias 过程，检查最终最小化结构是否满足目标特征或到达目标构象类。</li>
+<li><strong>oracle 输入</strong>：未提供（可能使用已知中间体结构作为参考）。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>立体化学检查</td>
+<td>生成+重建流程不产生立体中心反转</td>
+<td>所有 280 次运行、803,971 个结构</td>
+<td>0 个反转；肽键平面度 ≤0.15°</td>
+<td>流程化学有效性</td>
+<td>不能推广到其他立体化学错误</td>
+<td>摘要第 4 句</td>
+</tr>
+<tr>
+<td>无 bias 生成</td>
+<td>生成模型能到达折叠中间体拓扑</td>
+<td>FF domain、Fyn SH3、engrailed homeodomain</td>
+<td>到达力场最小化中间体拓扑</td>
+<td>生成模型本身能采样中间体</td>
+<td>不能说明 bias 的增益</td>
+<td>摘要第 5 句</td>
+</tr>
+<tr>
+<td>GB3 生成</td>
+<td>生成模型能到达非天然构象</td>
+<td>GB3</td>
+<td>到达 displaced helix 或 cracked hairpin 最小态</td>
+<td>生成模型能探索非天然态</td>
+<td>不能说明这些态的生物相关性</td>
+<td>摘要第 5 句</td>
+</tr>
+<tr>
+<td>导向生成 vs 模式比较</td>
+<td>导向生成能到达 undocked helix-1</td>
+<td>engrailed homeodomain，4/5 次运行</td>
+<td>仅导向生成到达；vibrational/elastic-network 模式（1x、2x、3x 大小）均未到达</td>
+<td>bias 导向有效</td>
+<td>不能说明 bias 优于所有其他方法</td>
+<td>摘要第 6 句</td>
+</tr>
+<tr>
+<td>history-dependent bias 效果</td>
+<td>bias 增加构象类成员数</td>
+<td>FF helix-4-loss 类，150/300 cycles</td>
+<td>150 cycles 约 55 倍，300 cycles 约 13 倍</td>
+<td>bias 增强探索</td>
+<td>不能说明 bias 加速到达</td>
+<td>摘要第 7 句</td>
+</tr>
+<tr>
+<td>到达速度比较</td>
+<td>无方案更快到达目标类</td>
+<td>按预设标准比较所有方案</td>
+<td>无方案比无 bias 生成更快或更多运行到达</td>
+<td>bias 不加速首次到达</td>
+<td>不能说明 bias 无价值（增加多样性）</td>
+<td>摘要第 7 句</td>
+</tr>
+<tr>
+<td>特征请求实验</td>
+<td>restraint 能保持目标特征</td>
+<td>12 个预设条件</td>
+<td>9/12 条件在最小化后仍保持特征，3.6–9.8 倍于无 bias</td>
+<td>restraint 有效</td>
+<td>不能说明所有特征都可被请求</td>
+<td>摘要第 8 句</td>
+</tr>
+<tr>
+<td>对照新无 bias 运行</td>
+<td>特征保持增益非偶然</td>
+<td>11 个成功条件 vs 新无 bias 运行</td>
+<td>9/11 条件增益保持</td>
+<td>增益稳健</td>
+<td>不能说明增益普遍</td>
+<td>摘要第 8 句</td>
+</tr>
+<tr>
+<td>component-removal</td>
+<td>增益源于 restraint 而非其他组件</td>
+<td>移除 restraint 组件</td>
+<td>增益消失</td>
+<td>restraint 是增益来源</td>
+<td>不能说明其他组件无贡献</td>
+<td>摘要第 8 句</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对 backbone 运动生成，不涉及侧链构象或溶剂显式效应。</li>
+<li><strong>oracle/真值输入</strong>：未提供；中间体拓扑匹配可能依赖已知结构或力场最小化标准。</li>
+<li><strong>端到端状态</strong>：生成 + 重建 + 最小化全流程验证，但未估计构象群体（population），即不能给出热力学权重。</li>
+<li><strong>算力成本</strong>：未提供具体计算成本数据。</li>
+<li><strong>历史数据依赖</strong>：生成模型训练于 MD 轨迹，其覆盖范围决定生成模型的先验分布。</li>
+<li><strong>模型依赖</strong>：结果依赖生成模型架构和训练数据，未提供泛化性分析。</li>
+<li><strong>最难情形</strong>：未提供失败案例分析。</li>
+<li><strong>群体/领域边界</strong>：测试蛋白为小结构域（FF、SH3、homeodomain、GB3），未测试大蛋白或多结构域蛋白。</li>
+<li><strong>不确定性</strong>：未提供误差条或重复性分析。</li>
+<li><strong>有边界复述</strong>：在测试的 4 个小结构域上，该导向生成方案能在无 MD 运行下到达部分去折叠态和折叠中间体，且化学有效性高；但 bias 不加速首次到达，且不提供群体信息。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构是 strained local minima</td>
+<td>生成结构为应变局部最小态</td>
+<td>未提供</td>
+<td>摘要最后一句</td>
+</tr>
+<tr>
+<td>未估计群体</td>
+<td>不提供构象 population 估计</td>
+<td>未提供</td>
+<td>摘要最后一句</td>
+</tr>
+</tbody>
+</table>
+<p><em>（作者提及的相关约束，非正式局限）</em>：bias 不加速首次到达目标构象类（摘要第 7 句），可视为对方法效率边界的说明。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无 bias 生成也能到达中间体</td>
+<td>bias 的增益可能仅在于增加多样性而非导向性</td>
+<td>若 bias 不导向，则「guiding」名不副实</td>
+<td>比较无 bias 与有 bias 到达同一中间体的结构多样性</td>
+<td>摘要第 5、7 句</td>
+</tr>
+<tr>
+<td>立体化学检查仅覆盖反转和肽键平面度</td>
+<td>其他立体化学错误（如环翻转、侧链碰撞）未检查</td>
+<td>化学有效性 claim 可能过强</td>
+<td>扩展检查至 Ramachandran 异常、clash 等</td>
+<td>摘要第 4 句</td>
+</tr>
+<tr>
+<td>4 个测试蛋白均为小结构域</td>
+<td>方法可能不适用于大蛋白或多结构域蛋白</td>
+<td>泛化性未知</td>
+<td>测试更大或更复杂蛋白</td>
+<td>摘要第 5-6 句</td>
+</tr>
+<tr>
+<td>未提供生成模型架构和训练数据细节</td>
+<td>无法评估模型先验对结果的影响</td>
+<td>可复现性和可迁移性受限</td>
+<td>要求作者提供模型细节</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>9/12 条件成功，3 个失败</td>
+<td>失败条件可能揭示 restraint 的适用边界</td>
+<td>理解方法局限的关键</td>
+<td>分析失败条件的 CV 特征</td>
+<td>摘要第 8 句</td>
+</tr>
+<tr>
+<td>未提供计算成本对比</td>
+<td>无法判断相对 MD 的效率增益</td>
+<td>实际应用价值评估</td>
+<td>对比 MD 和生成方法的 wall-clock 时间</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>增强采样思想可嵌入生成模型</strong>：flat-bottomed restraint + history-dependent bias 不依赖 MD 引擎，可直接用于生成模型的采样过程。可迁移到本课题的构象生成任务，如用扩散模型生成构象时施加 CV 导向。
+2. <strong>CV 导向生成的有效性</strong>：通过 CV 请求特定结构特征（如 helix 丢失、domain undocking）能显著提高目标构象出现率（3.6–9.8 倍）。可迁移到结构设计任务，如定向生成具有特定功能构象的序列。
+3. <strong>立体化学 restraint 的必要性</strong>：全原子重建 + 最小化时施加立体中心反转 restraint 可保证 100% 立体化学有效性。可迁移到任何基于 backbone 生成的结构预测/设计流程。
+4. <strong>bias 增加多样性而非加速到达</strong>：history-dependent bias 提高构象类成员数（55 倍/150 cycles）但不加速首次到达。提示在构象采样中，bias 的价值在于覆盖度而非速度。
+5. <strong>生成模型可探索非天然态</strong>：GB3 中生成模型到达 displaced helix 和 cracked hairpin，说明生成模型能采样力场中的非天然局部最小态。可迁移到蛋白质设计中的「非天然构象探索」。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与 metadynamics 和 OPES（增强采样 MD）共享「CV 导向 + history-dependent bias」框架，但本文将其移植到生成模型。可连接至 Valsson et al. (2015) 的 OPES 原始文献。</li>
+<li><strong>组合方向</strong>：与 AlphaFold 类结构预测结合——AlphaFold 预测静态结构，本文方法可生成动态构象集合，两者互补。</li>
+<li><strong>冲突点</strong>：本文声称「无 MD 运行」，但生成模型本身训练于 MD 轨迹，因此间接依赖 MD 数据。这与「无 MD」的表述存在张力。</li>
+<li><strong>可迁移领域</strong>：分子对接——可用 CV 导向生成受体构象集合，提高诱导契合对接的采样效率；MD 模拟——可用生成模型提议稀有构象作为 MD 的起始点。</li>
+<li><strong>候选连接</strong>：与扩散模型（如 AlphaFold3、RFdiffusion）的构象生成模块可结合，将本文的 bias 机制嵌入扩散采样过程。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：
+1. <strong>名称</strong>：CV-guided diffusion for conformational ensemble generation
+   - <strong>来源局限/观察</strong>：本文用生成模型 + bias 到达稀有构象，但未估计群体；扩散模型可提供更平滑的采样路径。
+   - <strong>核心假设</strong>：将 flat-bottomed restraint 和 OPES bias 嵌入扩散模型的逆采样过程，可生成多样且物理有效的构象集合。
+   - <strong>初步方法</strong>：在预训练的 backbone 扩散模型（如 AlphaFold3 的构象模块）中，于采样步骤施加 CV 导向 bias。
+   - <strong>验证方式</strong>：在 FF domain 和 SH3 上比较生成集合与 MD 参考集合的 RMSD 覆盖度和群体相关性。
+   - <strong>可能的失败模式</strong>：扩散模型的采样路径与 MD 动力学不兼容，bias 可能导致非物理构象。
+   - <strong>创新状态</strong>：unverified。</p>
+<ol start="2">
+<li>
+<p><strong>名称</strong>：Stereochemistry-constrained backbone generation for design
+   - <strong>来源局限/观察</strong>：本文的立体中心反转 restraint 保证 100% 立体化学有效性，但仅用于最小化步骤。
+   - <strong>核心假设</strong>：将立体化学约束直接嵌入生成模型的解码过程，可避免后处理步骤，提高设计效率。
+   - <strong>初步方法</strong>：在自回归 backbone 生成器中，将立体化学有效性作为硬约束加入每一步的 token 选择。
+   - <strong>验证方式</strong>：在蛋白质设计任务中比较有/无约束生成序列的可表达性和结构有效性。
+   - <strong>可能的失败模式</strong>：硬约束可能过度限制生成多样性，导致序列空间探索不足。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：History-dependent bias for docking pose exploration
+   - <strong>来源局限/观察</strong>：本文的 OPES 型 bias 增加构象类成员数，可迁移到分子对接的构象搜索。
+   - <strong>核心假设</strong>：在对接采样中施加 history-dependent bias，可提高结合口袋构象的覆盖度。
+   - <strong>初步方法</strong>：将 OPES bias 嵌入对接软件的采样循环，以配体 RMSD 为 CV。
+   - <strong>验证方式</strong>：在标准对接基准集上比较有/无 bias 的 pose 多样性。
+   - <strong>可能的失败模式</strong>：bias 可能将采样推向非结合构象，降低对接成功率。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：Generative-model-initiated MD for rare event sampling
+   - <strong>来源局限/观察</strong>：本文生成模型到达 strained local minima，但未估计群体；MD 可提供群体信息。
+   - <strong>核心假设</strong>：用生成模型提议稀有构象作为 MD 的起始点，可加速 MD 到达稀有态并估计其群体。
+   - <strong>初步方法</strong>：生成模型生成候选构象 → 作为 MD 模拟的多个起始点 → 合并轨迹估计群体。
+   - <strong>验证方式</strong>：在 engriled homeodomain 上比较生成起始 MD 与常规 MD 到达 undocked helix-1 的时间。
+   - <strong>可能的失败模式</strong>：生成构象可能远离 MD 的稳定 basin，导致 MD 快速弛豫回 native 态。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary material provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose a generative model of protein motion, trained on molecular dynamics of many proteins, that proposes backbone moves over a time lag without running molecular dynamics. They combine a flat-bottomed condition restraint on a collective variable with a history-dependent bias of the on-the-fly probability enhanced sampling (OPES) type to guide the generative model toward partially unfolded states and folding intermediates. They report that none of 803,971 kept structures in 280 runs contain inverted stereocentres, that unguided generation reaches force-field minima with the topology of published folding intermediates for several domains, that the model uniquely reaches the undocked helix-1 arrangement of the engrailed homeodomain, that the history-dependent bias increases class membership for the FF helix-4-loss class, that 9 of 12 pre-specified conditions return minima retaining the requested feature after unrestrained minimisation, and that the structures are strained local minima whose populations are not estimated.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods section, or supplementary information provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, all figures and tables, simulation details, training data description, definition of collective variables, OPES bias parameters, stereocentre inversion detection protocol, peptide unit planarity measurement, class definitions for folding intermediates, statistical tests, and code availability</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a conceptually interesting idea, namely using enhanced-sampling concepts to steer a generative model of protein motion rather than to accelerate molecular dynamics. The reported stereochemical quality control and the ability to reach known folding intermediate topologies are potentially valuable. However, the abstract alone provides insufficient detail to assess the technical soundness of the method, the statistical robustness of the comparisons, or the significance of the results relative to existing approaches. Several claims are stated without supporting quantitative detail, and the lack of any methodological description prevents verification of the core mechanism. The work may be of interest to the protein modelling and enhanced-sampling communities, but the case is not established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biophysicists and protein modellers interested in sampling rare conformational states, particularly partially unfolded states and folding intermediates, would be interested. Researchers developing generative models for biomolecular dynamics and those working on enhanced-sampling methods may also find the conceptual transfer of OPES ideas to generative models appealing. The stereochemical quality control results may interest practitioners concerned with the physical validity of generative model outputs.</li>
+<li><strong>Major strengths</strong> The idea of porting enhanced-sampling strategies to generative models is conceptually novel and potentially impactful. The reported stereochemical validation across a large number of structures (803,971) is a strong practical check. The comparison against elastic-network mode moves provides a relevant baseline. The authors are appropriately cautious in noting that the structures are strained local minima and that populations are not estimated.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The method combines a flat-bottomed condition restraint on a collective variable with a history-dependent OPES-type bias to guide a generative model of protein motion.</li>
+<li><strong>Evidence pointer</strong> Abstract, methods not provided</li>
+<li><strong>Concern</strong> The abstract provides no description of how the OPES-type bias is adapted from the simulation context to the generative model context. The mathematical form of the bias, how it is updated as structures are generated, and how it interacts with the generative model's internal dynamics are entirely unspecified. Similarly, the flat-bottomed condition restraint is mentioned but its functional form, the choice of collective variable, and how the restraint is applied to proposed backbone moves are not described.</li>
+<li><strong>Why it matters</strong> The core methodological contribution is the transfer of enhanced-sampling ideas to generative models. Without a clear description of the bias and restraint implementation, the method cannot be reproduced, and the reader cannot judge whether the approach is sound or whether the reported results arise from the proposed mechanism or from unintended side effects.</li>
+<li><strong>Resolution test</strong> Provide a detailed methods section describing the generative model architecture, the exact form of the OPES-type bias, the update schedule, the collective variable definition, the restraint functional form, and the integration of these components into the generation loop.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical robustness</li>
+<li><strong>Claim pointer</strong> The history-dependent bias raises the number of FF helix-4-loss class members about 55-fold at 150 cycles and about 13-fold at 300 cycles, and by the pre-specified criterion no scheme reached a protein class sooner or in more runs than unguided generation.</li>
+<li><strong>Evidence pointer</strong> Abstract, figures and tables not provided</li>
+<li><strong>Concern</strong> The abstract reports fold changes in class member counts but does not provide the underlying counts, the number of runs averaged over, the variance across runs, or any statistical significance measure. The statement that no scheme reached a class sooner or in more runs than unguided generation is presented without the comparison data or the pre-specified criterion definition.</li>
+<li><strong>Why it matters</strong> The claim that the bias increases class membership is central to the demonstration that enhanced-sampling ideas work in the generative context. Without measures of variability and significance, the fold changes could be driven by a single outlier run or by noise. The comparison against unguided generation is also unquantified.</li>
+<li><strong>Resolution test</strong> Provide the number of runs, mean and standard deviation of class member counts at the stated cycles, statistical tests comparing guided versus unguided generation, and a clear statement of the pre-specified criterion with the full comparison table.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Claim support</li>
+<li><strong>Claim pointer</strong> When a feature is requested, 9 of 12 pre-specified conditions returned minima that still show it after unrestrained minimisation, at 3.6 to 9.8 times the rate at which unguided generation yields qualifying structures.</li>
+<li><strong>Evidence pointer</strong> Abstract, figures and tables not provided</li>
+<li><strong>Concern</strong> The abstract reports success in 9 of 12 conditions but does not specify which 3 conditions failed, what the requested features were, how "showing the feature" was defined and measured, or how the rate ratio was computed. The statement that the gain held against new unguided runs in 9 of the 11 successful conditions is confusing because 9 of 12 conditions succeeded, implying 11 successful conditions is inconsistent.</li>
+<li><strong>Why it matters</strong> The inconsistency between 9 of 12 and 9 of 11 successful conditions undermines the clarity of the claim. The lack of detail on feature definition and measurement prevents assessment of whether the retained features are meaningful or trivial. The rate ratio computation is not described.</li>
+<li><strong>Resolution test</strong> Clarify the number of successful conditions, define each requested feature and the criterion for retention after minimisation, describe the rate ratio computation, and provide the full results for all 12 conditions.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> Every proposed structure is rebuilt to all atoms and minimised in implicit solvent under a restraint against stereocentre inversion, and none of 803,971 kept structures contains an inverted stereocentre.</li>
+<li><strong>Evidence pointer</strong> Abstract, methods not provided</li>
+<li><strong>Concern</strong> The abstract states that a restraint against stereocentre inversion is applied during minimisation, but it is unclear whether the restraint is a hard constraint that would make inversion impossible or a soft restraint that permits inversion with an energy penalty. If the restraint is hard, the claim that no inverted stereocentres are found is tautological. The detection protocol for inversion is also not described.</li>
+<li><strong>Why it matters</strong> The stereochemical quality claim is presented as a validation of the method, but if the restraint enforces the outcome, the claim carries no evidential weight. The reader needs to know whether the restraint allows inversion and whether the detection method is sensitive.</li>
+<li><strong>Resolution test</strong> Describe the restraint functional form and strength, state whether inversion is energetically possible under the restraint, and provide the stereocentre detection algorithm and its sensitivity.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract statement on peptide planarity</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The abstract states that rebuilt peptide units of the domains are planar to within 0.15 degrees, but it is unclear which domains are meant, how many peptide units were measured, and what the reference for planarity is.</li>
+<li><strong>Required correction</strong> Specify the domains, the number of peptide units measured, and the definition of the planarity angle.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract statement on unguided generation reaching folding intermediate minima</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The abstract lists FF domain, Fyn SH3, engrailed homeodomain, and GB1, but does not state how the "topology of published folding intermediates" was compared or what the criteria for a match were.</li>
+<li><strong>Required correction</strong> Describe the comparison method and the matching criteria for folding intermediate topologies.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Abstract statement on the engrailed homeodomain undocked helix-1 arrangement</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The abstract reports that only the model reaches the undocked helix-1 arrangement in 4 of 5 runs, but does not state the total number of runs for the comparison methods or the definition of "reaching" the arrangement.</li>
+<li><strong>Required correction</strong> Provide the number of runs for each method and the structural criterion for reaching the arrangement.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract statement on component-removal runs</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The abstract states that component-removal runs place the gain on the condition restraint, but does not describe which components were removed or how the attribution was made.</li>
+<li><strong>Required correction</strong> Describe the component-removal procedure and the attribution logic.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is high, as the transfer of enhanced-sampling concepts to generative models of protein motion appears novel. Scientific importance is potentially significant for the protein modelling community, but the abstract does not demonstrate a clear advance over existing methods for sampling rare states, and the authors themselves note the structures are strained local minima without estimated populations. Interdisciplinary readership is limited, as the work is primarily of interest to computational biophysicists and machine learning researchers working on proteins. Technical soundness cannot be assessed from the abstract alone, given the absence of methodological detail and statistical rigour. Readability for nonspecialists is moderate, but the abstract assumes familiarity with enhanced-sampling methods, generative models, and protein folding concepts.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual idea is promising, and the stereochemical quality control is a positive sign, but the abstract lacks the methodological and statistical detail needed to support the central claims. The manuscript would need to be reviewed in full, with particular attention to the method description and the statistical robustness of the comparisons, before a supportive recommendation could be considered.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the OPES-type bias raises class membership by specific fold changes is unsupported without underlying counts, variance, and significance testing.</li>
+<li>The claim that no scheme reached a protein class sooner or in more runs than unguided generation is unsupported without the comparison data and the pre-specified criterion.</li>
+<li>The claim that 9 of 12 conditions returned minima retaining the requested feature is partially unsupported due to the inconsistency with the later statement of 11 successful conditions and the lack of feature definition.</li>
+<li>The claim that no inverted stereocentres are found is unassessable without knowing whether the restraint makes inversion impossible.</li>
+<li>The claim that unguided generation reaches force-field minima with the topology of published folding intermediates is unassessable without the comparison method and criteria.</li>
+<li>The claim that only the model reaches the undocked helix-1 arrangement is unassessable without run counts for all methods and the structural criterion.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

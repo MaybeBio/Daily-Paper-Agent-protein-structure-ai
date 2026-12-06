@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CreatiPhage-Prot: Towards modular phage genome design with a fill-in-the-middle protein language model · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>CreatiPhage-Prot: Towards modular phage genome design with a fill-in-the-middle protein language model</h1>
+      <div class="meta">Hao Ding; Nannan Wu; Tianyi Qiu</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-01
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.29.769981">原文</a>
+      </div>
+      <p class="one-liner">该文开发了基于fill-in-the-middle蛋白语言模型的噬菌体基因组模块化设计工具CP-Prot，通过条件生成和结构验证实现蛋白质序列设计，属于蛋白质结构相关计算建模的核心工作。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Many phage design questions start with a genome of interest and a single protein to change. We developed CreatiPhage-Prot (CP-Prot), a 107.4-million-parameter protein language model that fills gaps in ordered records of phage coding sequences, so that one locus can be rewritten while its neighbors stay fixed. Across 16 held-out loci from eight PHROG families, supplying the target family and category increased requested-family top hits from 2 to 313 of 400 draws and the number of confident ESMFold predictions (≤1,000 residues, pLDDT≥70) from 40 to 320. Generated sequences shared a median 40.7% global identity with their closest detected training hit, with one exact copy in 400 draws. At a chosen locus, family-adapted CP-Prot generated substantially diverged proteins up to∼800 residues long whose predicted structures aligned nearly end-to-end with natural references. Rewriting the tail nozzle locus of phage PS3-1 (PHROG 457) with cluster-balanced adaptation lowered median identity to the closest adaptation-set homolog from 88.1% to 53.0% across 72 draws, and representative monomers spanning 33.5–63.9% identity superimposed onto the 790-residue T7 cryo-EM subunit (7BOY) across 763–785 residues (min-TM 0.882–0.923). Folded as six-chain complexes with template-free AlphaFold 3, seven designs at 51.1–63.9% identity matched the 4,740-residue 7BOY C 6 ring at TM-scores of 0.973–0.986 (1.87–2.64 Å C α RMSD) and recovered 56.3–73.0% of experimental inter-chain contacts. For the cyanophage bilin lyase CpeT, adaptation raised matches to the 1.8-Å crystal structure 5HI8 from 0 to 71 of 72 draws (median identity 49.7%). Rebuilt (3 Z )-phycoerythrobilin holoproteins aligned with 5HI8 across 130–133 of its 134 residues (1.16–1.86 Å C α RMSD), and 11 of 37 confident designs, down to 44.1% identity, remained within natural P-HM1 chromophore-stability bounds across 50 ns explicit-solvent trajectories from three starting poses.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">许多噬菌体设计问题始于一个感兴趣的基因组和单个待改变的蛋白质。我们开发了CreatiPhage-Prot (CP-Prot)，一个拥有1.074亿参数的语言模型，用于填补噬菌体编码序列有序记录中的空缺，从而使得一个基因座可以被重写，而其邻近序列保持不变。在来自八个PHROG家族的16个保留基因座上，提供目标家族和类别将请求家族的前位命中数从400次抽取中的2次提升至313次，并将可信的ESMFold预测（≤1,000个残基，pLDDT≥70）数量从40提升至320。生成的序列与其最接近的检测训练命中共享中位40.7%的全局同一性，在400次抽取中有一次完全复制。在选定的基因座上，家族适配的CP-Prot生成了长度达约800个残基的显著分化蛋白质，其预测结构与天然参考几乎端到端对齐。使用簇平衡适配重写噬菌体PS3-1（PHROG 457）的尾部喷嘴基因座，在72次抽取中，与最接近适配集同源物的中位同一性从88.1%降至53.0%，代表性单体跨越33.5–63.9%的同一性，与790个残基的T7冷冻电镜亚基（7BOY）在763–785个残基上叠加（最小TM 0.882–0.923）。作为六链复合物折叠，使用无模板AlphaFold 3，七个设计在51.1–63.9%同一性下，与4,740个残基的7BOY C6环匹配，TM分数为0.973–0.986（Cα RMSD 1.87–2.64 Å），并恢复了56.3–73.0%的实验性链间接触。对于蓝藻噬菌体胆绿素裂解酶CpeT，适配将匹配1.8-Å晶体结构5HI8的命中数从72次抽取中的0提升至71次（中位同一性49.7%）。重建的（3Z）-藻红胆素全蛋白与5HI8在其134个残基中的130–133个上对齐（Cα RMSD 1.16–1.86 Å），在37个可信设计中，有11个（低至44.1%同一性）在三个起始构象的50 ns显式溶剂轨迹中保持在天然P-HM1发色团稳定性范围内。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：CreatiPhage-Prot: Towards modular phage genome design with a fill-in-the-middle protein language model</li>
+<li><strong>作者与单位</strong>：Hao Ding; Nannan Wu; Tianyi Qiu（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：bioRxiv</li>
+<li><strong>年份</strong>：2026-12-01</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 实验验证）</li>
+<li><strong>领域</strong>：蛋白质语言模型 × 噬菌体基因组模块化设计 × 结构预测验证</li>
+<li><strong>关键词</strong>：fill-in-the-middle、protein language model、phage genome design、modular design、structure prediction、AlphaFold 3、ESMFold</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.29.769981</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（PHROG 数据库、PDB 结构 7BOY、5HI8 为外部数据源）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质语言模型 × 序列设计」交叉方向，核心创新在于将 fill-in-the-middle（FIM）训练范式应用于噬菌体基因组编码序列的有序记录，实现「单基因座重写、邻座固定」的模块化设计。与 AlphaFold 类结构预测方法形成互补：本文用 ESMFold 和 AlphaFold 3 作为验证工具而非生成工具，其可迁移思路在于「上下文条件化生成」与「结构感知的序列设计验证闭环」。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出一个 1.074 亿参数的 FIM 蛋白质语言模型 CP-Prot，在噬菌体编码序列的有序记录中填充指定基因座空缺，通过家族/类别条件化将目标家族 top hits 从 2/400 提升至 313/400，并生成经 ESMFold 与 AlphaFold 3 验证的结构匹配设计（如 PS3-1 尾喷嘴蛋白六链复合物 TM-score 0.973–0.986）。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在不改变相邻基因座的前提下，对噬菌体基因组中单个蛋白质编码基因座进行重写/替换，实现模块化的噬菌体基因组设计？</li>
+<li><strong>为什么重要</strong>：许多噬菌体设计任务始于一个感兴趣的基因组和单个待修改的蛋白质；模块化重写能力是合成噬菌体生物学的基础工具需求。</li>
+<li><strong>现有方法为何不足</strong>：传统噬菌体设计缺乏「上下文感知」的序列生成工具；通用蛋白质语言模型未针对基因组有序记录建模，无法保证邻座固定；随机突变或同源重组方法难以控制序列发散度与结构保守性。</li>
+<li><strong>精确研究问题</strong>：Can a fill-in-the-middle protein language model, conditioned on phage gene family and category, generate structurally faithful, substantially diverged protein sequences for a specified locus within an ordered phage genome record?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「仅本文框架」——基于本文引言与方法的推断，未经外部核验）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统噬菌体工程</td>
+<td>同源重组、随机突变</td>
+<td>直接、可操作</td>
+<td>发散度低、难以模块化</td>
+<td>本文试图超越</td>
+</tr>
+<tr>
+<td>通用蛋白质语言模型</td>
+<td>ESM-2、ProtTrans</td>
+<td>序列表示能力强</td>
+<td>未建模基因组上下文、无 FIM 能力</td>
+<td>本文的基座</td>
+</tr>
+<tr>
+<td>结构预测验证</td>
+<td>AlphaFold 2/3、ESMFold</td>
+<td>高精度结构预测</td>
+<td>非生成工具、计算成本高</td>
+<td>本文的验证环节</td>
+</tr>
+<tr>
+<td>FIM 语言模型</td>
+<td>CodeLlama 等（代码领域）</td>
+<td>上下文填充能力强</td>
+<td>未应用于蛋白质/基因组</td>
+<td>本文的核心创新</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标家族命中率低</td>
+<td>无条件化时 400 次采样中仅 2 次命中目标家族</td>
+<td>模型缺乏家族/类别条件信号</td>
+<td>Results（家族条件化后提升至 313/400）</td>
+</tr>
+<tr>
+<td>结构可信度不足</td>
+<td>无条件化时仅 40/400 个 ESMFold 高置信预测</td>
+<td>序列发散度过高导致结构不可信</td>
+<td>Results（条件化后提升至 320/400）</td>
+</tr>
+<tr>
+<td>训练集记忆风险</td>
+<td>生成序列与最近训练命中中位 40.7% 全局同一性，400 次采样中有 1 个精确拷贝</td>
+<td>语言模型固有的记忆倾向</td>
+<td>Results（同一性统计）</td>
+</tr>
+<tr>
+<td>同源物发散度不足</td>
+<td>直接适应后中位同一性 88.1%</td>
+<td>模型倾向于生成接近训练集的序列</td>
+<td>Results（cluster-balanced 适应后降至 53.0%）</td>
+</tr>
+<tr>
+<td>多聚体结构验证缺失</td>
+<td>单体结构比对不足以证明功能组装</td>
+<td>噬菌体蛋白常以多聚体形式发挥功能</td>
+<td>Results（AlphaFold 3 六链复合物验证）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：训练一个 1.074 亿参数的 FIM 蛋白质语言模型，输入为噬菌体编码序列的有序记录（含基因座上下文），输出为指定空缺位置的蛋白质序列；通过家族/类别条件化与 cluster-balanced 适应策略控制生成序列的发散度。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：噬菌体基因组是「有序记录」——相邻基因座的序列上下文携带功能约束信息。将 FIM 范式从代码生成迁移到蛋白质序列生成，使模型在填充空缺时天然保持邻座不变，实现真正的模块化重写。条件化信号（家族、类别）不是辅助标签，而是控制生成序列「功能语义」的关键旋钮。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：蛋白质语言模型的价值不仅在于「从噪声生成序列」，更在于「在约束条件下重写序列」。FIM 范式为蛋白质设计提供了一种「局部修改、全局保持」的操作原语，这对任何需要模块化编辑的生物序列设计任务（如多结构域蛋白、多亚基复合物）都有迁移潜力。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：噬菌体编码序列的有序记录（含目标基因座两侧的上下文序列）+ 目标基因座的家族/类别条件标签</li>
+<li><strong>输出</strong>：目标基因座的蛋白质序列（可多次采样）</li>
+<li><strong>模块</strong>：
+  1. FIM 蛋白质语言模型（107.4M 参数）
+  2. 家族/类别条件化模块
+  3. Cluster-balanced 适应策略（用于控制发散度）
+  4. 验证管线：ESMFold（单体结构）→ AlphaFold 3（多聚体结构）→ MD 模拟（50 ns 显式溶剂）</li>
+<li><strong>训练</strong>：未提供具体训练数据规模与流程细节</li>
+<li><strong>工具</strong>：ESMFold、AlphaFold 3（template-free）、MD 模拟（显式溶剂，50 ns）</li>
+<li><strong>假设</strong>：相邻基因座序列上下文携带足够的功能约束信息，使 FIM 模型能在保持邻座不变的前提下生成功能可行的目标序列</li>
+<li><strong>文字流程</strong>：输入有序记录 + 条件标签 → FIM 模型填充空缺 → 采样多条候选序列 → ESMFold 过滤（≤1,000 残基，pLDDT≥70）→ 对选定序列用 AlphaFold 3 预测多聚体结构 → 与实验结构比对（TM-score、RMSD、接触恢复）→ 对高置信设计进行 MD 模拟验证</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIM 蛋白质语言模型</td>
+<td>在有序记录中填充空缺基因座</td>
+<td>实现模块化重写、保持邻座不变</td>
+<td>输入：上下文序列 + 空缺标记；输出：目标序列</td>
+<td>16 个 held-out 基因座验证</td>
+<td>[预期] 失去上下文感知，退化为无条件生成</td>
+</tr>
+<tr>
+<td>家族/类别条件化</td>
+<td>控制生成序列的功能语义</td>
+<td>无条件生成时目标家族命中率仅 2/400</td>
+<td>输入：家族/类别标签；输出：条件化序列分布</td>
+<td>命中率 2→313/400</td>
+<td>[实测] 无条件化时目标家族命中率极低</td>
+</tr>
+<tr>
+<td>Cluster-balanced 适应</td>
+<td>降低生成序列与训练集的同一性</td>
+<td>直接适应后中位同一性 88.1%，发散度不足</td>
+<td>输入：预训练模型 + 目标基因座；输出：适应后模型</td>
+<td>同一性 88.1%→53.0%</td>
+<td>[预期] 失去发散度控制，生成序列接近训练集</td>
+</tr>
+<tr>
+<td>ESMFold 验证管线</td>
+<td>过滤结构可信的候选序列</td>
+<td>序列发散度高时需结构验证</td>
+<td>输入：候选序列；输出：pLDDT≥70 的序列</td>
+<td>高置信预测 40→320/400</td>
+<td>[预期] 无法区分结构可行与不可行序列</td>
+</tr>
+<tr>
+<td>AlphaFold 3 多聚体验证</td>
+<td>验证多聚体组装结构</td>
+<td>单体结构不足以证明功能组装</td>
+<td>输入：选定序列；输出：六链复合物结构</td>
+<td>7BOY C6 环 TM-score 0.973–0.986</td>
+<td>[预期] 无法验证多聚体层面的功能可行性</td>
+</tr>
+<tr>
+<td>MD 模拟</td>
+<td>验证辅因子稳定性</td>
+<td>结构预测不足以证明动态稳定性</td>
+<td>输入：全息蛋白结构；输出：50 ns 轨迹</td>
+<td>11/37 设计在天然 P-HM1 稳定性范围内</td>
+<td>[预期] 无法评估辅因子结合稳定性</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用。本文为方法学论文，未提供形式化数学公式；核心方法为 FIM 语言模型的条件生成，其数学框架为标准的序列语言模型概率分解（未在文中显式给出）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：16 个 held-out 基因座，来自 8 个 PHROG 家族；PS3-1 尾喷嘴基因座（PHROG 457）；cyanophage 胆裂解酶 CpeT</li>
+<li><strong>规模</strong>：400 次采样（家族条件化实验）；72 次采样（PS3-1 与 CpeT 适应实验）；37 个高置信设计（CpeT MD 验证）</li>
+<li><strong>指标</strong>：目标家族 top hits 数、ESMFold 高置信预测数（pLDDT≥70，≤1,000 残基）、全局同一性、TM-score、Cα RMSD、接触恢复率、MD 稳定性（P-HM1 发色团稳定性边界）</li>
+<li><strong>基线</strong>：无条件化生成（家族条件化实验的对照）</li>
+<li><strong>oracle 输入</strong>：实验结构 7BOY（T7 尾喷嘴，790 残基）、5HI8（CpeT，1.8 Å 晶体结构）</li>
+<li><strong>评测协议</strong>：序列层面（同一性、家族命中）→ 结构层面（ESMFold 单体、AlphaFold 3 六链复合物）→ 动态层面（50 ns MD，3 个起始构象）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>家族条件化</td>
+<td>条件信号提升目标家族命中率</td>
+<td>有/无条件化，400 次采样</td>
+<td>top hits 2→313/400；高置信预测 40→320/400</td>
+<td>条件化有效控制功能语义</td>
+<td>未证明条件化是最优策略</td>
+<td>Results</td>
+</tr>
+<tr>
+<td>序列发散度</td>
+<td>Cluster-balanced 适应降低训练集记忆</td>
+<td>适应前后，72 次采样</td>
+<td>中位同一性 88.1%→53.0%</td>
+<td>适应策略有效提升发散度</td>
+<td>未证明发散度与功能呈单调关系</td>
+<td>Results</td>
+</tr>
+<tr>
+<td>PS3-1 尾喷嘴单体结构</td>
+<td>生成序列折叠为天然样结构</td>
+<td>与 7BOY 比对</td>
+<td>33.5–63.9% 同一性，763–785 残基比对，min-TM 0.882–0.923</td>
+<td>发散序列可保持结构</td>
+<td>未测试功能活性</td>
+<td>Results</td>
+</tr>
+<tr>
+<td>PS3-1 六链复合物</td>
+<td>多聚体组装正确</td>
+<td>AlphaFold 3 与 7BOY C6 环比对</td>
+<td>TM-score 0.973–0.986，1.87–2.64 Å RMSD，接触恢复 56.3–73.0%</td>
+<td>多聚体组装结构保真</td>
+<td>未做实验表达验证</td>
+<td>Results</td>
+</tr>
+<tr>
+<td>CpeT 胆裂解酶</td>
+<td>适应后序列匹配晶体结构</td>
+<td>与 5HI8 比对，72 次采样</td>
+<td>71/72 匹配，中位同一性 49.7%</td>
+<td>适应策略可迁移至酶</td>
+<td>未测试酶活性</td>
+<td>Results</td>
+</tr>
+<tr>
+<td>CpeT 全息蛋白 MD</td>
+<td>发色团稳定性</td>
+<td>50 ns 显式溶剂，3 起始构象，37 个设计</td>
+<td>11/37 在天然 P-HM1 稳定性边界内</td>
+<td>部分设计动态稳定</td>
+<td>未测试光谱性质</td>
+<td>Results</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文解决的是「单基因座重写」问题，而非全基因组从头设计；结论仅适用于噬菌体编码序列的有序记录场景。</li>
+<li><strong>oracle/真值输入</strong>：结构验证依赖实验结构（7BOY、5HI8）作为比对基准；AlphaFold 3 为 template-free 预测，其准确性本身有不确定性。</li>
+<li><strong>端到端状态</strong>：验证管线止步于计算层面（结构预测 + MD），未进行湿实验表达、组装或功能验证。</li>
+<li><strong>算力成本</strong>：未提供训练与推理的算力细节；AlphaFold 3 与 MD 模拟的计算成本未量化。</li>
+<li><strong>历史数据依赖</strong>：模型依赖 PHROG 数据库的训练分布；对未见于训练集的噬菌体家族泛化能力未知。</li>
+<li><strong>模型依赖</strong>：结论依赖 ESMFold 与 AlphaFold 3 的预测准确性；MD 模拟仅覆盖 50 ns 时间尺度。</li>
+<li><strong>最难情形</strong>：CpeT 实验中仅 11/37 设计通过 MD 稳定性筛选，表明动态稳定性是瓶颈环节。</li>
+<li><strong>群体/领域边界</strong>：结论限于噬菌体蛋白；对细菌、真核蛋白的迁移性未验证。</li>
+<li><strong>不确定性</strong>：未提供置信区间或统计检验；「40.7% 中位同一性」等数值为点估计。</li>
+</ul>
+<p><strong>有边界的复述</strong>：CP-Prot 在噬菌体基因组的单基因座重写任务中，通过家族/类别条件化与 cluster-balanced 适应，能够生成序列发散但结构保守的候选蛋白，其多聚体组装与辅因子稳定性在计算验证层面达到与天然蛋白可比的水平；但该结论未经湿实验验证，且泛化边界限于训练分布内的噬菌体家族。</p>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<p><em>（作者提及的相关约束——非正式局限）</em>
+- 生成序列存在训练集记忆风险（400 次采样中 1 个精确拷贝）
+- MD 验证仅 11/37 设计通过稳定性筛选，表明生成质量分布不均
+- 验证止步于计算层面，未进行实验表达与功能测试</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构验证依赖 AlphaFold 3 自洽性</td>
+<td>AlphaFold 3 对天然序列有训练偏好，可能高估生成序列的结构合理性</td>
+<td>结构保真结论可能部分来自验证工具的偏差</td>
+<td>用实验结构解析（如冷冻电镜）或正交预测工具交叉验证</td>
+<td>Results（AlphaFold 3 六链复合物）</td>
+</tr>
+<tr>
+<td>同一性降低与功能保留的关系未建立</td>
+<td>53.0% 中位同一性可能已越过功能阈值，但文中未测试</td>
+<td>发散度是手段而非目的，功能才是终点</td>
+<td>对生成序列做功能实验（如噬菌体感染效率）</td>
+<td>Results（PS3-1 与 CpeT 实验）</td>
+</tr>
+<tr>
+<td>16 个 held-out 基因座的代表性有限</td>
+<td>8 个 PHROG 家族可能偏向模型训练充分的家系</td>
+<td>泛化结论可能过度外推</td>
+<td>在低资源噬菌体家族上测试</td>
+<td>Results（16 个 held-out 基因座）</td>
+</tr>
+<tr>
+<td>MD 验证仅覆盖 50 ns</td>
+<td>辅因子释放可能发生在更长时间尺度</td>
+<td>稳定性结论可能过于乐观</td>
+<td>延长模拟时间或使用增强采样</td>
+<td>Results（50 ns 轨迹）</td>
+</tr>
+<tr>
+<td>未报告训练数据与模型架构细节</td>
+<td>可复现性受限</td>
+<td>方法学贡献需要完整技术细节支撑</td>
+<td>补充训练数据来源、超参数、消融实验</td>
+<td>Methods（未提供）</td>
+</tr>
+<tr>
+<td>「模块化」主张未与全序列重设计对比</td>
+<td>可能全序列重设计同样能保持结构</td>
+<td>模块化的独特价值未被量化</td>
+<td>设置全序列重设计对照组</td>
+<td>Results（未提供对照）</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>FIM 范式迁移</strong>：将代码领域的 fill-in-the-middle 训练范式迁移到蛋白质序列生成，为「局部修改、全局保持」的模块化设计提供了新原语。可迁移到多结构域蛋白设计、蛋白-蛋白界面局部改造等任务。</p>
+</li>
+<li>
+<p><strong>条件化控制功能语义</strong>：家族/类别标签作为条件信号，能显著提升目标功能类别的命中率（2→313/400）。这提示在蛋白质设计模型中，分类学/功能注释标签是低成本高收益的条件化信号。</p>
+</li>
+<li>
+<p><strong>Cluster-balanced 适应策略</strong>：通过聚类平衡的适应策略控制生成序列与训练集的发散度（88.1%→53.0%），解决了语言模型「记忆偏好」问题。可迁移到任何需要「去记忆化」的蛋白质生成任务。</p>
+</li>
+<li>
+<p><strong>计算验证闭环设计</strong>：ESMFold（单体过滤）→ AlphaFold 3（多聚体验证）→ MD（动态稳定性）的三级验证管线，为无湿实验条件下的蛋白质设计提供了可操作的质量控制框架。</p>
+</li>
+<li>
+<p><strong>多聚体层面的验证必要性</strong>：单体结构比对（TM-score 0.882–0.923）与六链复合物验证（TM-score 0.973–0.986）结果差异显著，提示多聚体组装是独立于单体折叠的验证维度。</p>
+</li>
+<li>
+<p><strong>辅因子稳定性作为设计约束</strong>：CpeT 实验中 MD 稳定性筛选（11/37 通过）表明，辅因子结合位点的动态稳定性是比静态结构更严格的设计约束，可纳入蛋白质设计的目标函数。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>FIM 训练范式</strong>：与代码生成领域的 FIM 模型（如 CodeLlama、InCoder）直接相关，本文将其首次应用于蛋白质序列。</li>
+<li><strong>蛋白质语言模型</strong>：与 ESM-2、ProtTrans 等通用 PLM 形成对比，本文强调「有序记录」上下文而非单序列表示。</li>
+<li><strong>结构验证工具</strong>：ESMFold 与 AlphaFold 3 为已知工具，本文将其整合为验证管线而非生成工具。</li>
+<li><strong>噬菌体基因组数据库</strong>：PHROG 数据库为训练数据来源，其功能分类体系（family/category）被用作条件化信号。</li>
+<li><strong>候选方向（未验证）</strong>：与扩散模型（如 Chroma、RFdiffusion）的序列设计能力对比；与 MSA 感知模型（如 MSA Transformer）在约束生成上的差异。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：FIM-Prot 泛化性测试——跨物种模块化蛋白设计
+   - <strong>来源局限/观察</strong>：本文仅验证噬菌体场景，FIM 范式的泛化边界未知
+   - <strong>核心假设</strong>：FIM 训练范式可迁移至细菌/真核基因组的有序编码序列
+   - <strong>初步方法</strong>：在细菌操纵子、真核多基因簇上训练 FIM 模型，测试单基因座重写能力
+   - <strong>验证方式</strong>：与本文相同的结构验证管线 + 湿实验表达
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：结构感知的 FIM 条件化——将 AlphaFold 3 预测误差作为训练信号
+   - <strong>来源局限/观察</strong>：本文的验证管线是「事后过滤」，未参与训练
+   - <strong>核心假设</strong>：将结构预测误差作为强化学习奖励，可提升生成序列的结构保真度
+   - <strong>初步方法</strong>：在 FIM 训练后加入 RLHF 风格的结构奖励微调
+   - <strong>验证方式</strong>：对比微调前后 ESMFold/AlphaFold 3 通过率
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：辅因子感知的蛋白质设计目标函数
+   - <strong>来源局限/观察</strong>：CpeT 实验中仅 11/37 通过 MD 稳定性筛选，静态结构不足以预测动态稳定性
+   - <strong>核心假设</strong>：将 MD 模拟的辅因子结合自由能作为可微目标，可提升设计成功率
+   - <strong>初步方法</strong>：训练一个代理模型预测辅因子稳定性，替代 MD 模拟作为筛选器
+   - <strong>验证方式</strong>：在 CpeT 及其他辅因子结合蛋白上测试
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：多聚体组装感知的序列生成
+   - <strong>来源局限/观察</strong>：单体结构保真与六链复合物保真存在差异，多聚体组装是独立约束
+   - <strong>核心假设</strong>：在生成过程中显式建模亚基间接触模式，可提升多聚体组装成功率
+   - <strong>初步方法</strong>：将 AlphaFold 3 的 PAE 或接触图作为条件信号输入 FIM 模型
+   - <strong>验证方式</strong>：在 PS3-1 及其他多聚体噬菌体蛋白上测试
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：去记忆化的通用策略——cluster-balanced 适应的理论分析
+   - <strong>来源局限/观察</strong>：本文的 cluster-balanced 适应是启发式方法，缺乏理论保证
+   - <strong>核心假设</strong>：聚类平衡适应等价于某种正则化，可形式化描述其去记忆化效果
+   - <strong>初步方法</strong>：在合成数据上分析聚类粒度与发散度的关系，建立理论框架
+   - <strong>验证方式</strong>：在多个 PLM 上验证理论预测
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present CreatiPhage-Prot (CP-Prot), a 107.4-million-parameter protein language model designed for fill-in-the-middle generation of phage coding sequences within ordered genomic records. The abstract reports that supplying target family and category information improves functional annotation hits and structural prediction confidence across held-out loci, that the model can generate substantially diverged yet structurally faithful proteins at a chosen locus, that rewriting the tail nozzle locus of phage PS3-1 yields designs matching a cryo-EM reference at complex level, and that adaptation for a cyanophage bilin lyase produces designs matching a crystal structure with retained chromophore stability in molecular dynamics simulations.</li>
+<li><strong>Visible evidence base</strong> Abstract text only. No figures, tables, methods descriptions, statistical details, or supplementary information were provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, methods section, model architecture details, training data description, benchmark definitions, sequence alignment procedures, structural prediction parameters, molecular dynamics simulation protocols, and any code or data availability statements.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes an ambitious and potentially valuable approach to modular phage genome design, with results spanning sequence generation, structural prediction, and functional validation. The reported numbers are striking, particularly the improvements in family-specific hit rates and the structural fidelity of generated designs. However, the abstract alone provides insufficient methodological detail to assess the validity of the claims. Key questions about training data leakage, benchmark construction, statistical rigor, and the interpretation of structural metrics remain unanswered. The work is potentially significant for phage engineering and protein design communities, but the evidence base provided here is too thin to establish the case.</li>
+<li><strong>Who would be interested in the results, and why</strong> Phage biologists and synthetic biologists working on phage genome engineering would be interested in the ability to rewrite individual loci while preserving genomic context. Protein engineers and computational biologists working on generative models for protein design would be interested in the fill-in-the-middle architecture applied to ordered coding sequence records. Structural biologists studying phage tail complexes and bilin lyases might find the predicted structures and their agreement with experimental references of interest. The potential for modular phage design with functional preservation could attract researchers developing phage therapeutics and biocontrol agents.</li>
+<li><strong>Major strengths</strong> The abstract reports a clear and measurable improvement in requested-family top hits when family and category information is supplied, moving from 2 to 313 of 400 draws. The structural validation strategy is commendable, using multiple independent references including cryo-EM and X-ray crystal structures, and reporting both monomer-level and complex-level agreement. The inclusion of molecular dynamics simulations to assess chromophore stability adds a functional dimension beyond static structure prediction. The reported identity ranges for generated sequences suggest the model can produce substantially diverged proteins while maintaining structural fidelity, which is a nontrivial and potentially useful capability.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Data leakage and training set contamination</li>
+<li><strong>Claim pointer</strong> The abstract states that generated sequences shared a median 40.7% global identity with their closest detected training hit, with one exact copy in 400 draws, and that family-adapted generation produced substantially diverged proteins.</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Concern</strong> The abstract reports identity to the closest detected training hit but does not describe how training set similarity was detected or filtered. The presence of one exact copy in 400 draws raises the possibility of memorization. More critically, the abstract does not state whether the 16 held-out loci, the PS3-1 tail nozzle locus, or the CpeT sequence were excluded from training. If any of these targets appeared in the training data, the reported structural matches could reflect retrieval rather than generation.</li>
+<li><strong>Why it matters</strong> The central claim of the work is that CP-Prot generates novel, functional phage proteins. If the evaluation targets were present in training data, the reported success rates and structural agreements would be substantially inflated and the method would not demonstrate genuine generative capability.</li>
+<li><strong>Resolution test</strong> The authors must provide a clear description of training and evaluation data separation, including sequence identity thresholds used for exclusion, and demonstrate that all evaluation loci and reference structures were not represented in training data beyond the stated thresholds.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical rigor and multiple testing</li>
+<li><strong>Claim pointer</strong> The abstract reports that supplying target family and category increased requested-family top hits from 2 to 313 of 400 draws and confident ESMFold predictions from 40 to 320, and that adaptation lowered median identity from 88.1% to 53.0% across 72 draws.</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Concern</strong> The abstract reports counts and medians across draws but provides no measures of variance, confidence intervals, or statistical tests. The improvements from 2 to 313 and from 40 to 320 are presented as categorical gains, but without understanding the distribution across the 16 loci, it is impossible to assess whether these gains are consistent or driven by a few favorable cases. Similarly, the median identity reduction from 88.1% to 53.0% across 72 draws lacks dispersion information.</li>
+<li><strong>Why it matters</strong> Without statistical characterization, the reported improvements cannot be distinguished from chance variation or outlier effects. The claim that the model is broadly effective across loci requires evidence that the improvement is consistent rather than concentrated in a subset.</li>
+<li><strong>Resolution test</strong> The authors should provide per-locus results, confidence intervals or bootstrapped estimates for the reported metrics, and appropriate statistical tests comparing conditions. For the 72-draw comparisons, the full distribution of identities should be shown.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Structural validation methodology</li>
+<li><strong>Claim pointer</strong> The abstract reports that representative monomers spanning 33.5-63.9% identity superimposed onto the 790-residue T7 cryo-EM subunit across 763-785 residues with min-TM 0.882-0.923, and that seven designs matched the 4,740-residue 7BOY C6 ring at TM-scores of 0.973-0.986 with 1.87-2.64 Å C-alpha RMSD.</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Concern</strong> The abstract does not describe how structural predictions were generated for the PS3-1 designs, what alignment method was used for superposition, or how TM-scores were computed. The use of AlphaFold 3 in template-free mode for six-chain complexes is mentioned, but the confidence of these predictions is not reported. The recovery of 56.3-73.0% of experimental inter-chain contacts is presented without describing how contacts were defined or what the expected recovery would be for random or trivial predictions.</li>
+<li><strong>Why it matters</strong> Structural agreement metrics are only meaningful in the context of the prediction method's known biases and the alignment methodology. Without this context, the reported TM-scores and RMSD values cannot be interpreted as evidence of successful design.</li>
+<li><strong>Resolution test</strong> The authors should provide full details of the structural prediction pipeline, including model confidence metrics such as pLDDT and PAE, the alignment algorithm used, and a comparison to appropriate baselines such as the agreement of the natural sequence with its own structure under the same pipeline.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Functional validation sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract reports that 11 of 37 confident designs for the CpeT bilin lyase remained within natural P-HM1 chromophore-stability bounds across 50 ns explicit-solvent trajectories from three starting poses.</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Concern</strong> The abstract reports that 11 of 37 designs remained within stability bounds, which means 26 of 37 did not. The criteria for "confident designs" and the definition of "natural P-HM1 chromophore-stability bounds" are not described. The abstract does not state how the three starting poses were chosen, whether the simulations were replicated, or what the stability of the natural protein would be under identical conditions.</li>
+<li><strong>Why it matters</strong> A success rate of 11 of 37 is modest, and without understanding the selection criteria and the baseline behavior of the natural system, it is unclear whether this represents meaningful functional preservation or a weak threshold that many random sequences might also satisfy.</li>
+<li><strong>Resolution test</strong> The authors should provide the full distribution of simulation outcomes, the criteria for defining stability bounds, the behavior of the natural protein and appropriate negative controls under identical simulation conditions, and a clear description of how the 37 confident designs were selected from the larger set.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reporting clarity</li>
+<li><strong>Affected element</strong> Model parameter count</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The model is described as 107.4-million-parameter, but no comparison to existing protein language models is provided, making it difficult to contextualize the model size.</li>
+<li><strong>Required correction</strong> Provide a brief comparison to relevant existing models in terms of parameter count and architecture.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology precision</li>
+<li><strong>Affected element</strong> "Fill-in-the-middle" description</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The abstract states the model "fills gaps in ordered records of phage coding sequences" but does not specify the gap length distribution, the context window used, or how the model handles variable gap sizes.</li>
+<li><strong>Required correction</strong> Clarify the range of gap sizes the model can handle and the context window used for generation.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Metric interpretation</li>
+<li><strong>Affected element</strong> "Requested-family top hits"</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The metric "requested-family top hits" is not defined. It is unclear whether this refers to a classification task, a retrieval task, or something else.</li>
+<li><strong>Required correction</strong> Define the metric precisely and describe how it was computed.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness of reporting</li>
+<li><strong>Affected element</strong> ESMFold confidence threshold</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The abstract reports confident ESMFold predictions at pLDDT greater than or equal to 70, but does not state whether this threshold was pre-registered or chosen post hoc.</li>
+<li><strong>Required correction</strong> State whether the threshold was chosen before or after seeing the results, and justify the choice.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Molecular dynamics details</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The abstract mentions 50 ns explicit-solvent trajectories from three starting poses but does not specify the force field, water model, temperature, or pressure coupling used.</li>
+<li><strong>Required correction</strong> Provide full simulation parameters in the methods section.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (data leakage), R1-M2 (statistical rigor), R1-M3 (structural validation methodology), R1-M4 (functional validation sufficiency). These four concerns are blocking because the abstract as provided does not contain sufficient information to establish that the reported results are not attributable to training contamination, chance variation, or methodological artifacts.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li><strong>Originality</strong> The fill-in-the-middle approach applied to ordered phage coding sequences appears novel, and the combination of sequence generation with structural and functional validation is commendable. However, the abstract does not clearly differentiate this work from existing protein language model approaches beyond the application domain.</li>
+<li><strong>Scientific importance</strong> If the claims are substantiated, the work would be important for phage engineering and could enable modular genome design. The potential to generate diverged but structurally faithful proteins is broadly relevant to protein design.</li>
+<li><strong>Interdisciplinary readership</strong> The work spans computational biology, structural biology, and phage biology, which could attract a broad readership. However, the abstract assumes familiarity with multiple specialized concepts and metrics.</li>
+<li><strong>Technical soundness</strong> Cannot be assessed from the abstract alone. The reported metrics lack statistical context, and the structural and functional validation methods are not described in sufficient detail.</li>
+<li><strong>Readability for nonspecialists</strong> The abstract is dense and uses specialized terminology without adequate explanation. Terms such as "PHROG families," "fill-in-the-middle," and "cluster-balanced adaptation" are not defined for a general scientific audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract reports potentially significant results, but the absence of methodological detail, statistical context, and evidence of training data separation prevents assessment of the core claims. The authors should be encouraged to provide the full manuscript and supplementary materials for a complete review.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that CP-Prot "fills gaps" in phage genome sequences cannot be evaluated without details on the training objective, gap size distribution, and context handling.</li>
+<li>The reported improvement from 2 to 313 of 400 requested-family top hits cannot be interpreted without knowing the baseline chance level and the distribution across loci.</li>
+<li>The claim that generated sequences are "substantially diverged" is supported only by a median identity figure without dispersion or comparison to natural sequence diversity.</li>
+<li>The structural agreement claims for PS3-1 designs rely on TM-scores and RMSD values that cannot be interpreted without alignment methodology and prediction confidence details.</li>
+<li>The claim that 11 of 37 designs remained within chromophore-stability bounds is presented without the full distribution of outcomes or baseline comparisons, making the success rate difficult to interpret.</li>
+<li>The statement that "one exact copy in 400 draws" was found is concerning for a generative model claim and requires explicit demonstration that this copy is not attributable to training set contamination.</li>
+<li>All claims regarding the 16 held-out loci, the PS3-1 rewriting, and the CpeT adaptation are unverifiable without access to the underlying data, code, and full methods.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modeling Antibody Interactions with Hemagglutinin and Neuraminidase Proteins of Influenza A Virus: Insights into Applicability of Docking and AlphaFold3. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Modeling Antibody Interactions with Hemagglutinin and Neuraminidase Proteins of Influenza A Virus: Insights into Applicability of Docking and AlphaFold3.</h1>
+      <div class="meta">Wu, Jinxia; Zhao, Wenbin; Chen, Zhengshan; Zhu, Zheng; Li, Linkuo; Lv, Peng; Dong, Yunzhu; Zhang, Guanying; Li, Jianmin; Chi, Xiangyang</div>
+      <div class="meta muted">
+        
+        <span class="journal">Computational and structural biotechnology journal</span>
+        · 2026-12-04
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43134691/">原文</a>
+      </div>
+      <p class="one-liner">该文系统评估了分子对接与AlphaFold3在流感病毒血凝素/神经氨酸酶抗体复合物结构预测中的性能，属于蛋白质结构计算建模的基准研究，对蛋白-蛋白对接与结构预测方法应用有直接参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The high-resolution structure of antigen-antibody complexes is critical for the development of therapeutic antibodies. Experimental methods for determining complex structures are resource- and labor-intensive, making computational structure prediction important complementary techniques. However, the performance of molecular docking and protein structure prediction methods in therapeutic anti-influenza A virus (anti-IAV) antibody structure prediction still lacks systematic evaluation. In this study, we conducted a benchmark assessment of the antigen-antibody interaction reconstruction capability of existing molecular docking and protein structure prediction methods (AlphaFold3) using a nonredundant dataset of IAV hemagglutinin-antibody and neuraminidase-antibody complex structures. We evaluated the optimal performance of docking methods in reconstructing complex structures through a global redocking task involving 156 antibody cases with antibody-antigen bound structures. In another more challenging task involving 53 antibody cases, we compared model-bound docking using predicted antibody models and sequence-based complex prediction by AlphaFold3 for reconstructing antigen-antibody interactions. The results indicated that AlphaFold3 achieved a success rate substantially higher than that of model-bound docking yet lower than that of bound-bound redocking. Furthermore, through binding activity experimental data from 8 anti-IAV antibodies against different hemagglutinin subtypes, we found that the interface predicted template modeling score of the AlphaFold3-predicted structures was associated with, and could help discriminate, binding versus nonbinding pairs in this dataset. This study delineates the performance boundaries and applicable scenarios of existing molecular docking and AlphaFold3, providing a reference for the structural predictions involved in the development and rational design of therapeutic antibodies against IAV.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">抗原-抗体复合物的高分辨率结构对于治疗性抗体的开发至关重要。确定复合物结构的实验方法资源密集且劳动密集，使得计算结构预测成为重要的补充技术。然而，分子对接和蛋白质结构预测方法在治疗性抗甲型流感病毒（anti-IAV）抗体结构预测中的性能仍缺乏系统性评估。在本研究中，我们使用一个非冗余的IAV血凝素-抗体和神经氨酸酶-抗体复合物结构数据集，对现有分子对接和蛋白质结构预测方法（AlphaFold3）的抗原-抗体相互作用重建能力进行了基准评估。我们通过一个涉及156个具有抗体-抗原结合结构的抗体案例的全局再对接任务，评估了对接方法在重建复合物结构中的最优性能。在另一个涉及53个抗体案例的更具挑战性的任务中，我们比较了使用预测抗体模型的模型结合对接和AlphaFold3基于序列的复合物预测在重建抗原-抗体相互作用中的表现。结果表明，AlphaFold3的成功率显著高于模型结合对接，但低于结合-结合再对接。此外，通过8种抗IAV抗体针对不同血凝素亚型的结合活性实验数据，我们发现AlphaFold3预测结构的界面预测模板建模得分与该数据集中结合对与非结合对的区分相关，并能帮助区分它们。本研究描绘了现有分子对接和AlphaFold3的性能边界及适用场景，为抗IAV治疗性抗体开发和合理设计中涉及的结构预测提供了参考。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Modeling Antibody Interactions with Hemagglutinin and Neuraminidase Proteins of Influenza A Virus: Insights into Applicability of Docking and AlphaFold3</li>
+<li><strong>作者与单位</strong>: Wu, Jinxia; Zhao, Wenbin; Chen, Zhengshan; Zhu, Zheng; Li, Linkuo; Lv, Peng; Dong, Yunzhi; Zhang, Guanying; Li, Jianmin; Chi, Xiangyang（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: Computational and Structural Biotechnology Journal</li>
+<li><strong>年份</strong>: 2026-12-04（在线发表日期）</li>
+<li><strong>论文类型</strong>: 基准评估（Benchmark assessment）研究</li>
+<li><strong>领域</strong>: 蛋白质结构预测 × 分子对接 × 抗体-抗原相互作用</li>
+<li><strong>关键词</strong>: 未提供</li>
+<li><strong>DOI/arXiv 号</strong>: 10.34133/csbj.0269</li>
+<li><strong>代码</strong>: https://github.com/wujxlab/IAV_AbAg_docking</li>
+<li><strong>数据</strong>: 未提供（数据集描述见 Data Availability）</li>
+<li><strong>阅读日期</strong>: 未提供</li>
+<li><strong>在课题方向中的位置</strong>: 本文系统评估了传统分子对接（HDOCK、ClusPro、HADDOCK、ZDOCK/ZRANK）与深度学习方法（AlphaFold3、DLAB、GeoFold）在流感病毒 HA/NA 抗体复合物结构预测中的表现，属于「结构预测 × 抗体设计」交叉方向，为抗体-抗原复合物建模方法选择提供了基准参考。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过 156 个流感病毒 HA/NA-抗体复合物的全局重对接基准和 53 个时间隔离（temporal holdout）复合物的序列-结构预测任务，系统比较了传统对接方法与 AlphaFold3 的性能，发现 AlphaFold3 在序列-结构预测任务中成功率显著高于基于预测抗体模型的对接，且其 ipTM 等置信度指标在 8 个抗体的 ELISA 结合数据中具有区分结合/非结合对的判别能力（AUROC 0.711–0.777）。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 现有分子对接和蛋白质结构预测方法在流感病毒 HA/NA 抗体复合物结构重建中的性能边界和适用场景是什么？</li>
+<li><strong>为什么重要</strong>: 高分辨率抗原-抗体复合物结构对抗体药物开发至关重要，但实验方法昂贵耗时，计算预测是重要补充。流感病毒 HA/NA 是抗体药物开发的关键靶点，但缺乏针对该系统的系统评估。</li>
+<li><strong>现有方法不足</strong>: 已有评估多基于通用蛋白-蛋白复合物基准（如 DockBench、CAPRI），缺乏针对流感病毒抗体复合物的专项评估；且多数评估未考虑时间隔离（避免训练数据泄漏）和实际应用场景（如抗体序列已知但结构未知）。</li>
+<li><strong>精确研究问题</strong>: 在流感病毒 HA/NA 抗体复合物结构预测中，AlphaFold3 是否比传统对接方法（结合预测抗体模型）具有更高的成功率？AlphaFold3 的置信度指标能否区分抗体-抗原结合与非结合对？</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」——基于文中引用及领域公认发展历程）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统分子对接（1990s-）</td>
+<td>ZDOCK、ClusPro、HDOCK、HADDOCK</td>
+<td>计算快、无需大量训练数据、可处理构象搜索</td>
+<td>依赖输入结构准确性、对构象变化敏感、打分函数精度有限</td>
+<td>作为基准方法被系统评估</td>
+</tr>
+<tr>
+<td>信息驱动对接（2000s-）</td>
+<td>HADDOCK</td>
+<td>可整合实验/预测约束</td>
+<td>需要额外约束信息</td>
+<td>作为基准方法被评估</td>
+</tr>
+<tr>
+<td>深度学习对接/重排序（2018-）</td>
+<td>DLAB、GeoFold</td>
+<td>利用结构/序列特征改进打分</td>
+<td>训练数据偏差、泛化性有限</td>
+<td>作为 AI 方法被评估，表现不佳</td>
+</tr>
+<tr>
+<td>端到端结构预测（2021-）</td>
+<td>AlphaFold2/AlphaFold3</td>
+<td>直接预测复合物结构、无需对接搜索</td>
+<td>计算成本高、对构象变化和罕见表位泛化有限</td>
+<td>作为核心评估对象，表现最佳</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统对接方法在抗体-抗原复合物上成功率有限</td>
+<td>HDOCK 在 156 复合物上 top-1 成功率约 52%（文中 51.92%）</td>
+<td>抗体 CDR 环柔性大，刚性对接难以捕捉构象变化</td>
+<td>Results 节，图 2A-B</td>
+</tr>
+<tr>
+<td>基于预测抗体模型的对接性能崩溃</td>
+<td>使用 IgFold/ABB2 预测抗体结构后，HDOCK 成功率大幅下降</td>
+<td>抗体模型在 CDR 区域（尤其 CDR-H3）存在显著构象偏差</td>
+<td>Results 节，图 3A-B，图 3F-G</td>
+</tr>
+<tr>
+<td>AI 重排序方法（DLAB）未显示优势</td>
+<td>DLAB 成功率低于传统对接</td>
+<td>训练数据可能缺乏流感抗体复合物覆盖，泛化不足</td>
+<td>Results 节，图 2A</td>
+</tr>
+<tr>
+<td>AlphaFold3 仍有约 50% 失败率</td>
+<td>53 复合物中 26 个失败（49.06% 成功率）</td>
+<td>高度可变的 CDR-H3 环、抗原构象变化、训练数据覆盖不足</td>
+<td>Results 节，图 3A-B</td>
+</tr>
+<tr>
+<td>置信度指标判别能力有限</td>
+<td>整体 AUROC 0.711–0.777，但部分抗体完全无法区分</td>
+<td>置信度指标反映结构预测质量，但结合是热力学性质，受多种因素影响</td>
+<td>Results 节，图 6E-H</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+- 构建 156 个流感 HA/NA-抗体复合物的非冗余基准集，进行全局重对接（bound-bound redocking）评估 5 种对接方法（HDOCK、ClusPro、HADDOCK、ZDOCK/ZRANK、DLAB）
+- 构建 53 个时间隔离复合物集（2024.06–2025.09 发布），比较「预测抗体模型 + 对接」vs「AlphaFold3 端到端预测」
+- 用 8 个抗体的 ELISA 结合数据评估 AlphaFold3 置信度指标（ipTM、pTM、rPAE）的判别能力</p>
+<p><strong>2) 核心洞察</strong>：
+- 传统对接方法在 bound-bound 条件下表现尚可，但一旦使用预测抗体模型（实际应用场景），性能急剧下降——瓶颈在于抗体模型（尤其 CDR-H3）的局部构象精度，而非对接搜索本身
+- AlphaFold3 作为端到端方法，直接学习 bound-state 构象，绕过了「先建模后对接」的误差累积问题
+- AlphaFold3 的置信度指标（特别是 ipTM）与实验结合数据存在相关性，但判别能力高度依赖具体抗体</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 对于抗体-抗原复合物预测，端到端方法（如 AF3）优于「分步流水线」（建模+对接），因为误差在流水线中累积
+- 结构预测置信度指标（ipTM）可能作为抗体筛选的辅助信号，但不能替代实验验证
+- 基准评估必须考虑时间隔离（temporal holdout），否则会高估模型在真实应用中的表现</p>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：
+- 156 复合物集：实验解析的 HA/NA-抗体复合物结构（PDB）
+- 53 复合物集：抗体 VH/VL 序列 + 抗原序列（HA 或 NA）
+- 8 抗体 ELISA 数据：结合/非结合标注</p>
+<p><strong>输出</strong>：
+- 预测的抗体-抗原复合物结构（PDB 格式）
+- 对接打分/置信度指标（DockQ、ipTM、pTM、rPAE）
+- 结合/非结合判别结果</p>
+<p><strong>模块</strong>：
+1. <strong>数据集构建</strong>：从 SAbDAB 获取流感 HA/NA-抗体复合物，去冗余（95% 序列相似性），分类表位（HA-head、HA-stem、NA）
+2. <strong>对接方法</strong>：HDOCK（FFT 全局搜索）、ClusPro（FFT + 聚类）、HADDOCK（信息驱动）、ZDOCK/ZRANK（FFT + 重打分）、DLAB（深度学习重排序）
+3. <strong>抗体建模</strong>：IgFold、ABodyBuilder2（ABB2）预测抗体结构
+4. <strong>AlphaFold3</strong>：端到端复合物结构预测，使用官方权重和数据库
+5. <strong>评估</strong>：DockQ、Fnat、iRMSD、lRMSD；ROC/AUROC 分析</p>
+<p><strong>流程</strong>：
+- 156 复合物：实验结构 → 分离抗体/抗原 → 对接 → 与实验结构比较
+- 53 复合物：序列 → AF3 预测 / 抗体建模+对接 → 与实验结构比较
+- 8 抗体：序列 → AF3 预测 → 提取 ipTM/pTM/rPAE → 与 ELISA 结果比较</p>
+<p><strong>关键假设</strong>：
+- 实验解析的复合物结构代表真实结合构象
+- DockQ ≥ 0.23 为可接受预测（CAPRI 标准）
+- ELISA OD &gt; 0.5 为结合阳性</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>156 复合物基准集</td>
+<td>评估对接方法在理想条件下的性能上限</td>
+<td>提供 bound-state 结构，隔离「对接」vs「建模」误差</td>
+<td>输入：实验复合物结构；输出：对接性能指标</td>
+<td>Results 图 2</td>
+<td>无法评估对接方法在真实场景的表现</td>
+</tr>
+<tr>
+<td>53 复合物时间隔离集</td>
+<td>评估实际应用场景（序列→结构）</td>
+<td>避免训练数据泄漏，模拟真实抗体开发流程</td>
+<td>输入：序列；输出：预测复合物结构</td>
+<td>Results 图 3</td>
+<td>高估模型在真实应用中的表现</td>
+</tr>
+<tr>
+<td>抗体建模（IgFold/ABB2）</td>
+<td>生成抗体结构用于对接</td>
+<td>实际场景中抗体结构未知</td>
+<td>输入：VH/VL 序列；输出：抗体结构模型</td>
+<td>Results 图 3D-G</td>
+<td>无法评估「建模+对接」流水线</td>
+</tr>
+<tr>
+<td>AlphaFold3 预测</td>
+<td>端到端复合物结构预测</td>
+<td>直接学习 bound-state 构象</td>
+<td>输入：序列；输出：复合物结构+置信度</td>
+<td>Results 图 3-5</td>
+<td>无法评估 AF3 在抗体复合物上的表现</td>
+</tr>
+<tr>
+<td>置信度指标评估</td>
+<td>检验 AF3 指标能否判别结合/非结合</td>
+<td>为抗体筛选提供计算辅助</td>
+<td>输入：AF3 输出指标；输出：AUROC</td>
+<td>Results 图 6</td>
+<td>无法评估 AF3 指标在筛选中的应用价值</td>
+</tr>
+<tr>
+<td>ELISA 实验</td>
+<td>提供结合/非结合金标准</td>
+<td>验证计算预测的生物学相关性</td>
+<td>输入：8 抗体 × 8 HA 亚型；输出：OD 值</td>
+<td>Results 图 6A</td>
+<td>无法验证计算指标的判别能力</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1) DockQ 公式</strong>（式 3）：</p>
+<pre><code>DockQ = (1/3) × [Fnat + 1/(1 + (iRMSD/1.5)²) + 1/(1 + (lRMSD/8.5)²)]
+</code></pre>
+<ul>
+<li>Fnat：预测复合物中正确接触（native contacts）的比例</li>
+<li>iRMSD：界面残基的均方根偏差（Å）</li>
+<li>lRMSD：配体（抗体）整体均方根偏差（Å）</li>
+<li>DockQ ≥ 0.23：可接受质量；≥ 0.49：中等质量；≥ 0.80：高质量</li>
+</ul>
+<p><strong>2) 界面 PAE（式 1）</strong>：</p>
+<pre><code>PAE_interchain = (1/4) × (PAE_AH + PAE_HA + PAE_AL + PAE_LA)
+</code></pre>
+<ul>
+<li>PAE_AH：抗原 A 与抗体重链 H 之间的预测对齐误差</li>
+<li>取四个方向（A-H, H-A, A-L, L-A）的平均值</li>
+</ul>
+<p><strong>3) 倒数 PAE（式 2）</strong>：</p>
+<pre><code>rPAE = 1 / PAE_interchain
+</code></pre>
+<ul>
+<li>将 PAE 转换为「越高越好」的置信度指标</li>
+</ul>
+<p><strong>4) TM-score</strong>（式 4）：</p>
+<pre><code>TM-score = Max[(1/N) × Σ(1/(1 + (d_i/d_0)²))]
+</code></pre>
+<ul>
+<li>N：参考结构长度</li>
+<li>d_i：第 i 对对齐残基的距离</li>
+<li>d_0：长度依赖的归一化因子</li>
+<li>用于评估抗体单体预测的全局结构相似性</li>
+</ul>
+<p><strong>5) ROC 指标</strong>（式 11-12）：</p>
+<pre><code>TPR = TP / (TP + FN)
+FPR = FP / (FP + TN)
+</code></pre>
+<ul>
+<li>用于评估 AF3 置信度指标判别结合/非结合对的能力</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：
+- 156 复合物：流感 HA/NA-抗体复合物，SAbDAB 2024.07 版本，去冗余后 88 个 HA-head、45 个 HA-stem、23 个 NA
+- 53 复合物：2024.06–2025.09 发布的流感 HA/NA-抗体复合物（AF3 训练截止后）
+- 8 抗体：MEDI8852、FluA-20、FI6V3、C05、1E11、4-1-1E02、K03.12、lineage_K03.12_UCA</p>
+<p><strong>评估协议</strong>：
+- 对接方法：top-1、top-5 成功率（DockQ ≥ 0.23）
+- AF3：每个目标 5 个随机种子 × 5 个样本 = 25 个预测，取 top-1
+- 表位分类：HA-head（HA1 残基 56-260）、HA-stem（HA1 残基 1-55 或 261-328，或 HA2 任意残基）</p>
+<p><strong>实验列表</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>156 复合物重对接</td>
+<td>传统对接方法在 bound-state 下的性能</td>
+<td>5 种方法（HDOCK、ClusPro、HADDOCK、ZDOCK/ZRANK、DLAB）</td>
+<td>HDOCK top-1 成功率最高（51.92%），DLAB 表现最差</td>
+<td>传统对接在理想条件下可达到中等成功率</td>
+<td>不能推广到 unbound 场景</td>
+<td>Results 图 2</td>
+</tr>
+<tr>
+<td>53 复合物序列预测</td>
+<td>AF3 vs 预测抗体模型+对接</td>
+<td>AF3 vs IgFold/ABB2+HDOCK</td>
+<td>AF3 成功率 49.06%，显著高于建模+对接</td>
+<td>AF3 在序列→结构任务中优于分步流水线</td>
+<td>不能说明 AF3 在所有抗原上优于对接</td>
+<td>Results 图 3A-B</td>
+</tr>
+<tr>
+<td>抗体模型质量分析</td>
+<td>抗体建模误差是否导致对接失败</td>
+<td>IgFold/ABB2 vs 实验结构</td>
+<td>CDR-H3 中位 RMSD 3.65–4.06 Å，VH-VL 旋转偏差 3.26–4.19°</td>
+<td>抗体模型局部构象误差是流水线瓶颈</td>
+<td>不能排除其他因素（如打分函数）</td>
+<td>Results 图 3D-G</td>
+</tr>
+<tr>
+<td>AF3 置信度 vs 实验结合</td>
+<td>ipTM/pTM/rPAE 能否判别结合/非结合</td>
+<td>8 抗体 × 8 HA 亚型，ELISA 金标准</td>
+<td>整体 AUROC 0.711–0.777；部分抗体完全无法区分</td>
+<td>置信度指标有判别价值但高度依赖抗体</td>
+<td>不能作为独立筛选标准</td>
+<td>Results 图 6</td>
+</tr>
+<tr>
+<td>CHIKV 案例</td>
+<td>AF3 置信度能否预测中和活性</td>
+<td>5 个 CHIKV 抗体</td>
+<td>中和抗体与非中和抗体无显著区分</td>
+<td>AF3 置信度不能预测功能活性</td>
+<td>不能推广到其他病毒</td>
+<td>Results 图 7</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文仅评估流感病毒 HA/NA 抗体复合物，不涵盖其他抗原或病毒。结果不能直接推广到所有抗体-抗原系统。</li>
+<li><strong>输入条件</strong>: 156 复合物集使用 bound-state 实验结构（理想条件）；53 复合物集使用序列（实际条件）。两者性能差异反映了「建模误差」的影响。</li>
+<li><strong>端到端状态</strong>: AF3 预测为「序列→结构」端到端，但依赖 MSA 和模板搜索，且使用官方权重（非微调）。</li>
+<li><strong>算力成本</strong>: 未提供具体算力消耗数据。AF3 每个目标 25 个样本（5 种子 × 5 样本），计算成本显著高于对接方法。</li>
+<li><strong>历史数据依赖</strong>: 53 复合物集为时间隔离（AF3 训练截止后发布），但 AF3 训练数据可能包含同源流感抗体复合物。</li>
+<li><strong>最难情形</strong>: CDR-H3 高度可变的抗体、HA-stem 表位（构象变化大）、非结合对的判别。</li>
+<li><strong>群体/领域边界</strong>: 仅限流感 HA/NA，不涵盖其他流感蛋白（如 M2、NP）或其他病毒。</li>
+<li><strong>不确定性</strong>: 置信度指标与实验结合的关联仅基于 8 个抗体，样本量小，且 ELISA 为固定浓度测定，不代表亲和力。</li>
+<li><strong>有边界的复述</strong>: 在流感 HA/NA 抗体复合物上，AF3 的序列→结构预测成功率（约 49%）显著高于「预测抗体模型+对接」流水线，但低于 bound-bound 重对接的理想上限（约 52–68%）；AF3 的 ipTM 指标在部分抗体中可辅助判别结合/非结合，但整体判别能力有限（AUROC 0.71–0.78），不能替代实验验证。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抗原单体化处理</td>
+<td>HA/NA 在计算中作为单体处理，而天然状态下 HA 为三聚体、NA 为四聚体</td>
+<td>未来应考虑寡聚状态下的预测</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>计算资源限制</td>
+<td>未测试 AF3 的多种采样策略（如不同种子数、不同 MSA 深度）</td>
+<td>未来可探索更广泛的采样参数</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>未纳入新兴模型</td>
+<td>未测试 IsoDDE、Protenix-v1 等更新模型</td>
+<td>未来应纳入这些模型进行对比</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>结合判别样本量小</td>
+<td>仅 8 个抗体用于结合/非结合判别分析</td>
+<td>需在更大独立数据集上验证</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>CHIKV 案例样本有限</td>
+<td>仅 5 个 CHIKV 抗体，且缺乏实验结构验证</td>
+<td>需更多实验数据支持</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>未评估亲和力预测</td>
+<td>仅评估结合/非结合判别，未评估预测结构与亲和力的定量关系</td>
+<td>未来可结合突变实验和亲和力数据</td>
+<td>Discussion 节</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>156 复合物集包含大量同一抗体的不同表位突变体</td>
+<td>去冗余仅基于序列相似性（95%），可能未考虑同一抗体的多个 PDB 条目，导致评估偏差</td>
+<td>若同一抗体出现多次，会高估方法在该抗体上的表现</td>
+<td>按抗体聚类后重新计算成功率</td>
+<td>Methods 节描述的去冗余标准</td>
+</tr>
+<tr>
+<td>AF3 使用 5 个种子 × 5 个样本，但未报告选择 top-1 的策略</td>
+<td>不同选择策略（如按 ipTM、按 pTM）可能影响成功率</td>
+<td>影响 AF3 性能的可复现性</td>
+<td>报告不同选择策略下的成功率</td>
+<td>Results 图 3 描述不完整</td>
+</tr>
+<tr>
+<td>结合/非结合判别分析中，非结合对的定义不明确</td>
+<td>非结合对可能包含弱结合或条件结合的情况</td>
+<td>影响 AUROC 的可靠性</td>
+<td>明确非结合对的定义和来源</td>
+<td>Results 图 6 描述不完整</td>
+</tr>
+<tr>
+<td>8 个抗体中部分为广谱中和抗体（如 MEDI8852、FI6V3）</td>
+<td>广谱抗体可能具有特殊的结合模式，不代表一般抗体</td>
+<td>影响结论的普适性</td>
+<td>增加非广谱抗体样本</td>
+<td>Results 表 S9</td>
+</tr>
+<tr>
+<td>CHIKV 案例中，中和活性与结合预测的关联未考虑抗体效应功能</td>
+<td>中和可能依赖 ADCC/ADCP 等机制，不单纯是结合</td>
+<td>影响对 AF3 预测价值的解读</td>
+<td>结合 Fc 功能实验数据</td>
+<td>Results 图 7</td>
+</tr>
+<tr>
+<td>未报告 AF3 预测的计算时间</td>
+<td>实际应用中计算成本是重要考量</td>
+<td>影响方法选择的实用性</td>
+<td>报告每个目标的平均计算时间</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>时间隔离基准设计</strong>：构建 temporal holdout（AF3 训练截止后发布的复合物）是评估模型泛化能力的关键策略，可迁移到其他结构预测模型的评估中。</p>
+</li>
+<li>
+<p><strong>误差分解分析框架</strong>：通过「bound-bound 重对接」vs「预测模型+对接」vs「端到端预测」的三层对比，可系统定位流水线中的误差来源。本课题中可迁移到「序列设计→结构预测→功能验证」流水线的误差分析。</p>
+</li>
+<li>
+<p><strong>置信度指标的双重用途</strong>：AF3 的 ipTM 不仅用于评估预测质量，还可作为结合/非结合判别的辅助信号。这提示在抗体筛选流程中，可将结构预测置信度作为初筛指标，但需注意其抗体特异性。</p>
+</li>
+<li>
+<p><strong>CDR-H3 是瓶颈</strong>：抗体模型预测的 CDR-H3 构象误差是「建模+对接」流水线失败的主因。这提示在抗体结构预测中，应优先改进 CDR-H3 的建模精度，而非整体骨架。</p>
+</li>
+<li>
+<p><strong>寡聚状态的重要性</strong>：HA 三聚体、NA 四聚体的天然状态可能影响表位可及性和结合预测。在结构预测中考虑寡聚状态可能提升预测准确性。</p>
+</li>
+<li>
+<p><strong>基准评估的领域特异性</strong>：通用基准（如 DockBench）的表现不能直接推广到特定抗原系统（如流感 HA/NA），需要建立领域专属基准。</p>
+</li>
+<li>
+<p><strong>多指标联合使用</strong>：DockQ、Fnat、iRMSD、lRMSD 各有侧重，联合使用可更全面评估预测质量。在结构预测评估中，建议同时报告多个指标。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2/AlphaFold3 系列</strong>：本文与 Jumper et al. (2021) 的 AF2 和 Abramson et al. (2024) 的 AF3 直接相关，验证了 AF3 在抗体复合物预测上的表现，与 AF2-Multimer 在抗体-抗原预测上的已知局限一致（Yin et al., 2022）。</li>
+<li><strong>DockQ 指标</strong>：本文使用 DockQ 作为主要评估指标，与 Basu &amp; Wallner (2016) 的 DockQ 定义一致，并与 CAPRI 评估标准对接。</li>
+<li><strong>抗体结构预测</strong>：IgFold（Ruffolo et al., 2023）和 ABodyBuilder2（Abanades et al., 2023）是当前主流抗体结构预测工具，本文系统评估了它们在对接流水线中的适用性。</li>
+<li><strong>对接方法</strong>：HDOCK（Yan et al., 2020）、ClusPro（Kozakov et al., 2017）、HADDOCK（van Zundert et al., 2016）是经典对接工具，本文提供了它们在流感抗体复合物上的基准数据。</li>
+<li><strong>ipTM 作为结合判别指标</strong>：本文与 Bennett et al. (2024) 关于 AF3 ipTM 预测抗体设计成功率的发现一致，但本文指出其判别能力具有抗体特异性。</li>
+<li><strong>流感抗体广谱性</strong>：MEDI8852（Kallewaard et al., 2016）、FI6V3（Corti et al., 2011）等广谱抗体的结合模式与本文的预测结果相关。</li>
+<li><strong>CHIKV 抗体</strong>：本文的 CHIKV 案例与 Pal et al. (2017) 和 Smith et al. (2015) 的抗体数据集相关，但样本量有限。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 寡聚状态感知的抗体-抗原复合物预测
+   - <strong>来源局限/观察</strong>: 本文仅使用单体抗原进行预测，而 HA 三聚体、NA 四聚体的天然状态可能影响表位可及性
+   - <strong>核心假设</strong>: 在 AF3 输入中引入寡聚状态约束（如对称性、亚基间接触）可提升抗体-抗原复合物预测准确性
+   - <strong>初步方法</strong>: 使用 AF3 的对称性建模功能或自定义 MSA 策略，比较单体 vs 三聚体/四聚体输入下的预测性能
+   - <strong>验证方式</strong>: 在本文 53 复合物集上对比单体/寡聚输入的 DockQ 和 ipTM
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: CDR-H3 构象采样增强的抗体-抗原对接流水线
+   - <strong>来源局限/观察</strong>: 本文发现 CDR-H3 构象误差是「建模+对接」流水线的主要瓶颈
+   - <strong>核心假设</strong>: 对 CDR-H3 进行系统构象采样（如使用扩散模型或 MD 模拟）可改善对接成功率
+   - <strong>初步方法</strong>: 使用 AF3 或 IgFold 生成多个 CDR-H3 构象，分别进行 HDOCK 对接，取最优结果
+   - <strong>验证方式</strong>: 在 53 复合物集上比较单构象 vs 多构象对接的成功率
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 基于 AF3 置信度指标的抗体结合特异性预测
+   - <strong>来源局限/观察</strong>: 本文发现 ipTM 对部分抗体具有结合判别能力，但整体 AUROC 有限
+   - <strong>核心假设</strong>: 结合多个 AF3 指标（ipTM、pAE、pLDDT）和序列特征可提升结合判别准确性
+   - <strong>初步方法</strong>: 训练一个轻量级分类器，输入为 AF3 输出指标和抗体序列特征，输出为结合概率
+   - <strong>验证方式</strong>: 在本文 8 抗体数据上交叉验证，并在独立数据集上测试
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 流感抗体-抗原复合物的构象系综预测
+   - <strong>来源局限/观察</strong>: 本文仅评估静态结构预测，未考虑抗体-抗原结合的构象动态
+   - <strong>核心假设</strong>: 结合 AF3 预测和 MD 模拟可捕获抗体-抗原结合的构象系综，提供更全面的相互作用信息
+   - <strong>初步方法</strong>: 对 AF3 预测的复合物进行短时 MD 模拟，分析结合界面的构象稳定性
+   - <strong>验证方式</strong>: 比较 MD 模拟前后的界面残基接触和氢键网络
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 跨病毒抗体-抗原预测的迁移学习基准
+   - <strong>来源局限/观察</strong>: 本文的 CHIKV 案例显示 AF3 置信度不能预测中和活性，但样本量有限
+   - <strong>核心假设</strong>: 建立跨病毒（流感、CHIKV、SARS-CoV-2）的抗体-抗原预测基准，可更全面评估方法的泛化性
+   - <strong>初步方法</strong>: 收集多个病毒的抗体-抗原复合物数据，统一评估 AF3 和对接方法的性能
+   - <strong>验证方式</strong>: 比较不同病毒系统上的成功率差异，识别方法失效的模式
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods, results, discussion, conclusion) as provided</li>
+<li><strong>Assessment boundary</strong> Scientific content, methodological rigor, validity of claims relative to presented evidence, and suitability for a broad interdisciplinary audience</li>
+<li><strong>Shared manuscript claim summary</strong> The authors benchmark molecular docking methods and AlphaFold3 for predicting influenza A virus hemagglutinin- and neuraminidase-antibody complex structures, and evaluate whether AF3 confidence metrics can discriminate binding versus nonbinding antibody-antigen pairs</li>
+<li><strong>Visible evidence base</strong> Text descriptions of results, figures referenced (Fig 2-7, S1-S8), tables referenced (S1-S9), equations (1)-(7), methodological descriptions</li>
+<li><strong>Missing materials affecting confidence</strong> Actual figures and supplementary tables not provided; numerical data underlying reported statistics not available; docking pose coordinates not inspectable; AF3 input/output JSON files not available; ELISA raw data not available</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> This manuscript addresses a timely and practically important question: how well do current computational methods perform for antibody-antigen complex prediction specifically for influenza A virus targets, and can AF3 confidence metrics serve as proxies for binding. The study design is reasonable, with a clear distinction between bound-bound redocking, model-bound docking, and sequence-based end-to-end prediction. The inclusion of experimental ELISA data for 8 antibodies across HA subtypes adds practical relevance. However, several concerns limit the strength of the conclusions as currently presented. The reported AF3 success rate of 49.06% on the 53-complex dataset is presented without sufficient context regarding how this compares to expectations for this system, and the claim that AF3 confidence metrics "could help discriminate" binding versus nonbinding pairs is based on a very small dataset (8 antibodies) with wide confidence intervals. The CHIKV case study is explicitly acknowledged as illustrative but its inclusion in the abstract-adjacent framing may overstate generalizability. The analysis of why model-bound docking fails, attributed to CDR conformational deviations, is plausible but the quantitative link between specific structural deviations and docking failure is not rigorously established. The manuscript would benefit from clearer reporting of the distribution of outcomes, not just aggregate statistics, and from a more careful discussion of what "success" means in practical antibody discovery contexts.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Computational structural biologists developing and benchmarking protein-protein interaction prediction methods; antibody engineers and therapeutic antibody developers targeting influenza A virus; researchers using AlphaFold3 for complex prediction who need guidance on expected performance and limitations; bioinformaticians working on virtual screening of antibodies. The practical benchmarking against a disease-relevant antigen system with experimental validation makes the results directly actionable for these groups.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong> 
+  1. The study addresses a specific, practically important gap: systematic evaluation of docking and AF3 for IAV antibody-antigen complexes, rather than generic benchmarks
+  2. The three-tiered evaluation design (bound-bound, model-bound, sequence-based) cleanly isolates sources of error
+  3. Inclusion of experimental ELISA binding data provides a real-world validation dimension beyond structural metrics
+  4. The analysis of AF3 confidence metrics (ipTM, pTM, PAE) as potential binding discriminators is novel and practically relevant
+  5. The temporal holdout design for the 53-complex dataset (structures released after AF3 launch) addresses concerns about training data leakage</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical rigor and uncertainty quantification</li>
+<li><strong>Claim pointer</strong> "AF3 achieved a prediction success rate of 49.06%, with a 95% Wilson CI of [36.12%–62.12%]" and "ipTM, pTM, and rPAE were unable to accurately predict the experimental binding activity" for several antibodies</li>
+<li><strong>Evidence pointer</strong> Results section "AF3 yields higher-quality poses compared to model docking"; Figure 3A and B; Figure 6B to D</li>
+<li><strong>Concern</strong> The reported success rates and AUROC values are presented as point estimates with confidence intervals, but the manuscript does not report the full distribution of outcomes across the 53 targets. For the binding discrimination analysis, only 8 antibodies are used, and the AUROC confidence intervals are extremely wide (e.g., 0.476 to 0.893 for ipTM at 1.0 μg/ml). The claim that confidence metrics "could help discriminate" binding versus nonbinding pairs is based on a very small sample with substantial uncertainty. The manuscript does not report whether the observed AUROC values are statistically significantly different from 0.5.</li>
+<li><strong>Why it matters</strong> The practical utility of AF3 confidence metrics for antibody screening depends on whether the discrimination is robust, not just present in a small sample. Wide confidence intervals and small sample sizes mean the effect size is poorly constrained, and the manuscript's framing overstates the reliability of this finding.</li>
+<li>
+<p><strong>Resolution test</strong> Report per-antibody and per-antigen results in full, including the number of binding and nonbinding pairs. Provide statistical tests comparing AUROC to 0.5, and report the sensitivity and specificity at clinically relevant thresholds. If possible, expand the experimental dataset or clearly state the limitations of drawing conclusions from 8 antibodies.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Methodological completeness and reproducibility</li>
+<li><strong>Claim pointer</strong> "We evaluated the optimal performance of docking methods in reconstructing complex structures through a global redocking task involving 156 antibody cases" and "model-bound docking using predicted antibody models and sequence-based complex prediction by AlphaFold3"</li>
+<li><strong>Evidence pointer</strong> Methods section "Docking methods", "Antibody structure prediction", "Antigen-antibody complex prediction with AF3"</li>
+<li><strong>Concern</strong> The manuscript does not report several critical methodological details needed for reproducibility: (1) the specific version and parameters of AlphaFold3 used beyond "v3.0.0" is mentioned but the full model configuration is not described; (2) for HDOCK, the specific scoring function version and whether any post-processing was applied is unclear; (3) the criteria for defining "success" beyond DockQ &gt; 0.23 are not fully specified for the model-bound docking scenario; (4) the manuscript states that "no binding-site residues were specified" for HDOCK, but it is unclear whether this was also true for the AF3 runs, where the input JSON structure could influence results; (5) the computational resources and runtime for AF3 predictions are not reported, which is relevant for practical applicability.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for benchmarking studies. Without complete methodological detail, other researchers cannot replicate the results or apply the same protocol to their own targets. The practical guidance the authors aim to provide depends on the specific configurations tested.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a complete description of all software versions, parameters, and computational resources in the supplementary materials. Include the exact AF3 input JSON format used. Report runtimes and resource requirements. Specify all post-processing steps applied to raw predictions.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Interpretation and generalizability of findings</li>
+<li><strong>Claim pointer</strong> "This study delineates the performance boundaries and applicable scenarios of existing molecular docking and AlphaFold3, providing a reference for the structural predictions involved in the development and rational design of therapeutic antibodies against IAV"</li>
+<li><strong>Evidence pointer</strong> Discussion section; Conclusion section</li>
+<li><strong>Concern</strong> The manuscript's central conclusion about "performance boundaries" is drawn from a dataset that is heavily skewed toward certain influenza subtypes and antibody types. The 156-complex dataset composition is not fully characterized (e.g., how many unique antibodies, how many unique HA/NA subtypes, how many clades). The 53-complex temporal holdout is small, and the manuscript does not report how representative it is of the broader IAV antibody space. The claim that findings provide a "reference" for therapeutic antibody development implies broader applicability than the data can support, particularly given the acknowledged limitations with model-bound docking.</li>
+<li><strong>Why it matters</strong> Overgeneralization from a limited benchmark could mislead researchers working on subtypes or antibody formats not well represented in the dataset. The practical value of the study depends on understanding its coverage and limitations.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed breakdown of the dataset composition (subtypes, antibody germlines, epitope classes, year of structure determination). Discuss how the results might generalize to underrepresented categories. If the dataset is not comprehensive, state this limitation explicitly and temper the conclusions accordingly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Experimental validation scope</li>
+<li><strong>Claim pointer</strong> "through binding activity experimental data from 8 anti-IAV antibodies against different hemagglutinin subtypes, we found that the interface predicted template modeling score of the AlphaFold3-predicted structures was associated with, and could help discriminate, binding versus nonbinding pairs in this dataset"</li>
+<li><strong>Evidence pointer</strong> Results section "Using antigen-antibody models to discriminate binding versus nonbinding pairs in this dataset"; Figure 6; Table S9</li>
+<li><strong>Concern</strong> The experimental validation is limited to 8 antibodies tested against 8 HA subtypes at 2 concentrations. The manuscript does not report the dynamic range of the ELISA signal, the reproducibility of the measurements, or whether the antibodies were tested in a blinded manner relative to the computational predictions. The correlation analysis between OD values and confidence metrics is presented as descriptive, but the manuscript does not report whether these correlations are statistically significant after accounting for multiple comparisons.</li>
+<li><strong>Why it matters</strong> The claim that AF3 confidence metrics can discriminate binding from nonbinding pairs is the most practically actionable finding, but it rests on a small experimental dataset. Without information on measurement reliability and statistical significance, the robustness of this finding is unclear.</li>
+<li>
+<p><strong>Resolution test</strong> Report ELISA raw data, including replicate measurements and variability. Provide statistical significance tests for the correlations and AUROC values. If the sample size is too small for robust inference, state this explicitly and frame the finding as preliminary.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of presentation</li>
+<li><strong>Affected element</strong> Figure 2C description</li>
+<li><strong>Evidence pointer</strong> Results section "Experimentally determined structure docking yields high-quality poses"</li>
+<li><strong>Issue</strong> The text states "We redocked the complexes in 156 complexes experimentally determined structures" which is grammatically awkward and unclear. The sentence structure obscures whether the redocking was performed on all 156 complexes or a subset.</li>
+<li>
+<p><strong>Required correction</strong> Revise to "We redocked all 156 experimentally determined antibody-antigen complexes" or similar clear phrasing.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Confidence intervals for success rates</li>
+<li><strong>Evidence pointer</strong> Results section "AF3 yields higher-quality poses compared to model docking"</li>
+<li><strong>Issue</strong> The manuscript reports Wilson confidence intervals for the AF3 success rate but does not report confidence intervals for the HDOCK success rates or for the differences between methods. This makes it difficult to assess whether the observed differences are statistically meaningful.</li>
+<li>
+<p><strong>Required correction</strong> Report confidence intervals for all key success rates and for the differences between methods, or state why such intervals are not applicable.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology consistency</li>
+<li><strong>Affected element</strong> "model-bound docking" vs "bound-bound redocking"</li>
+<li><strong>Evidence pointer</strong> Throughout Results and Discussion</li>
+<li><strong>Issue</strong> The distinction between "model-bound docking" (using predicted antibody models) and "bound-bound redocking" (using experimental structures) is clear conceptually, but the terminology is used inconsistently in places, with "model docking" appearing without the "bound" qualifier.</li>
+<li>
+<p><strong>Required correction</strong> Standardize terminology throughout, defining each term at first use and using consistently thereafter.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Literature context</li>
+<li><strong>Affected element</strong> Discussion of AF3 performance relative to prior benchmarks</li>
+<li><strong>Evidence pointer</strong> Discussion section</li>
+<li><strong>Issue</strong> The manuscript compares AF3 performance on the IAV dataset to the general AACBench dataset and nanobody datasets, but does not discuss how the AF3 version used here (v3.0.0) compares to other versions or to the AlphaFold3 server version, which may have different performance characteristics.</li>
+<li>
+<p><strong>Required correction</strong> Add a brief discussion of version differences and their potential impact on the reported results.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Figure accessibility</li>
+<li><strong>Affected element</strong> Figures 2-7</li>
+<li><strong>Evidence pointer</strong> All Results sections</li>
+<li><strong>Issue</strong> The manuscript references many figures but the text does not always clearly explain what the reader should take away from each panel. For example, Figure 3D-F are described in terms of statistical differences but the specific visual patterns are not described.</li>
+<li>
+<p><strong>Required correction</strong> Add brief descriptions of the key visual patterns in each figure panel to guide reader interpretation.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m6</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Data availability completeness</li>
+<li><strong>Affected element</strong> Data Availability statement</li>
+<li><strong>Evidence pointer</strong> Data Availability section</li>
+<li><strong>Issue</strong> The statement says data are available in a GitHub repository, but the specific contents of the repository are not described. It is unclear whether the repository contains only code, or also the input files, output files, and analysis scripts needed to reproduce all results.</li>
+<li><strong>Required correction</strong> Describe the repository contents in detail, including directory structure and file formats.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that AF3 confidence metrics "could help discriminate" binding versus nonbinding pairs is based on only 8 antibodies with wide confidence intervals; this should be framed as preliminary</li>
+<li>The CHIKV case study is acknowledged as illustrative, but its presence in the manuscript may lead readers to overgeneralize the applicability of AF3 confidence metrics beyond influenza</li>
+<li>The statement that "AF3 better captures the global antibody conformation in the antigen-bound state" is based on TM-score comparisons, but the manuscript does not report whether the differences are statistically significant across the full dataset</li>
+<li>The claim that "HDOCK's limited capacity to accommodate subtle conformational differences" explains the performance collapse with modeled antibodies is plausible but not directly tested; alternative explanations (e.g., scoring function limitations, sampling inadequacy) are not excluded</li>
+<li>The manuscript states that the 53-complex dataset was released "after the launch of AF3" but does not rigorously demonstrate that these structures were not used in AF3 training, which is a known limitation of such temporal holdout designs</li>
+<li>The reported AUROC values for individual HA subtypes (e.g., H10 with 1.000) are based on very small numbers of observations and should not be interpreted as reliable estimates of discrimination performance</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

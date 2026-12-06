@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the supplied abstract text
+- **Shared manuscript claim summary** The abstract presents a review of computational drug discovery methods applied to purinergic signaling in acute kidney injury (AKI), proposing an integrated omics-to-therapeutics pipeline that combines transcriptomics, multi-omics integration, network-based target prioritization, pathway reconstruction, protein structure prediction, molecular docking, and molecular dynamics. It further highlights emerging opportunities from foundation models, spatial omics, digital twins, and AI-assisted drug repurposing, and proposes a computational roadmap for next-generation drug discovery.
+- **Visible evidence base** Abstract text only; no figures, tables, methods sections, or reference list provided
+- **Missing materials affecting confidence** Full manuscript text, figures, tables, methods details, case study results, validation data, and reference list are not available. The abstract does not include specific findings, quantitative outcomes, or comparative benchmarks.
+
+## Reviewer
+- **Overall assessment** The abstract describes a timely and potentially valuable review of computational approaches in drug discovery, using purinergic signaling in AKI as a case study. However, as an abstract, it provides only a high-level overview without specific evidence, results, or critical evaluation. The scientific contribution cannot be fully assessed from the supplied material. The framing is broad and somewhat generic, and the abstract does not convey what is novel or distinctive about this review relative to existing literature on computational drug discovery or AKI.
+- **Who would be interested in the results, and why** Computational biologists, bioinformaticians, and drug discovery researchers interested in integrated multi-omics pipelines and network medicine would find this review relevant. Researchers working on AKI pathophysiology, particularly purinergic signaling, may also benefit from the proposed framework. The discussion of emerging technologies such as foundation models and digital twins could attract a broader audience interested in AI-driven drug discovery.
+- **Major strengths** The abstract addresses a relevant and growing challenge in drug discovery, namely the integration of heterogeneous data types. The choice of purinergic signaling in AKI as a case study is specific and potentially useful for grounding the discussion. The inclusion of emerging technologies such as foundation models, spatial omics, and digital twins suggests a forward-looking perspective.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that the review "examines how transcriptomics, multi-omics integration, network-based target prioritization, pathway reconstruction, protein structure prediction, molecular docking and molecular dynamics can connect context-dependent AKI biology to therapeutic prioritization."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract does not provide any specific examples, case study results, or critical assessment of these methods. It is unclear whether the review presents original analyses, comparative evaluations, or merely a descriptive summary of existing approaches. Without evidence of the depth and rigor of the examination, the claimed contribution cannot be evaluated.
+  - **Why it matters** A review's value depends on its ability to synthesize, critique, and provide actionable guidance. The abstract does not demonstrate that the review goes beyond a generic enumeration of computational methods.
+  - **Resolution test** The full manuscript should include specific case study applications, quantitative or qualitative comparisons of methods, and a critical discussion of limitations and best practices. The abstract should be revised to highlight at least one concrete finding or recommendation.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Novelty and distinctiveness
+  - **Claim pointer** The abstract proposes "an integrated computational roadmap for next-generation drug discovery" and highlights "emerging opportunities provided by foundation models, spatial omics, digital twins and AI-assisted drug repurposing."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract does not articulate what is new about this roadmap relative to existing frameworks in computational drug discovery. The listed technologies are already widely discussed in the literature. Without a clear statement of the novel integration or unique perspective, the contribution appears incremental.
+  - **Why it matters** For a review to be publishable in a high-impact venue, it must offer a distinctive synthesis or framework that advances the field. The current abstract does not establish such distinctiveness.
+  - **Resolution test** The full manuscript should clearly state how the proposed roadmap differs from prior frameworks, possibly by presenting a novel workflow diagram, a comparative table of existing approaches, or a specific case study that demonstrates the added value of the integrated pipeline.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Readability and specificity for nonspecialists
+  - **Claim pointer** The abstract states that "the challenge in drug discovery is no longer generating biological data but integrating heterogeneous datasets into actionable therapeutic hypotheses."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract is written at a high level of abstraction and does not provide concrete context for readers unfamiliar with purinergic signaling or AKI. Terms such as "digital twins" and "foundation models" are mentioned without explanation. The abstract does not convey the clinical relevance of AKI or why purinergic signaling is a particularly instructive case.
+  - **Why it matters** Nature-style reviews aim to reach a broad interdisciplinary audience. The abstract should make the significance of the topic and the proposed approach accessible to nonspecialists.
+  - **Resolution test** The abstract should include a brief statement of why AKI is an important clinical problem, what purinergic signaling contributes to its pathophysiology, and a plain-language explanation of at least one emerging technology mentioned.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of scope
+  - **Affected element** Abstract framing
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract does not clearly distinguish between a review of existing methods and a proposal of a new pipeline. The phrase "propose an integrated computational roadmap" suggests a prescriptive contribution, but the preceding text reads as a descriptive review.
+  - **Required correction** Clarify whether the manuscript is primarily a review, a perspective, or a methods proposal, and align the abstract language accordingly.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness of abstract
+  - **Affected element** Abstract content
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract does not mention any limitations of the reviewed approaches or the proposed roadmap. A balanced review should acknowledge challenges such as data heterogeneity, model interpretability, or validation gaps.
+  - **Required correction** Add a sentence noting key limitations or open challenges in the field.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology accessibility
+  - **Affected element** Abstract language
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** Terms such as "foundation models," "digital twins," and "spatial omics" are used without definition or context, which may alienate readers outside computational biology.
+  - **Required correction** Provide brief parenthetical explanations or rephrase to make the terms accessible to a broader audience.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract does not provide sufficient evidence of the review's depth, novelty, or accessibility. The full manuscript must demonstrate specific analytical content, a clear novel contribution, and improved readability for nonspecialists.
+- **Assessment against Nature-style criteria** 
+  - Originality: Not established from the abstract. The listed methods and technologies are well known; the abstract does not articulate a unique angle or synthesis.
+  - Scientific importance: Potentially high, given the relevance of AKI and the growing interest in integrated computational pipelines, but the abstract does not provide evidence of impact or specific insights.
+  - Interdisciplinary readership: The topic bridges computational biology, pharmacology, and nephrology, which is promising. However, the abstract's abstract language may limit accessibility.
+  - Technical soundness: Cannot be assessed from the abstract. No methods, data, or validation are described.
+  - Readability for nonspecialists: Currently insufficient. The abstract assumes familiarity with multiple specialized terms and does not motivate the clinical problem clearly.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a plausible and relevant review topic, but the supplied material does not demonstrate the depth, novelty, or clarity required for a Nature-style publication. A revised abstract and full manuscript would be needed to reassess.
+
+## Risk / unsupported claims
+- The claim that the review "examines" the listed computational methods is unsupported, as no specific content or findings are provided.
+- The proposal of "an integrated computational roadmap" is unsupported, as the abstract does not describe the roadmap's components or how they differ from existing frameworks.
+- The statement that "the challenge in drug discovery is no longer generating biological data but integrating heterogeneous datasets" is presented as a general assertion without supporting evidence or citation.
+- All claims regarding emerging opportunities (foundation models, spatial omics, digital twins, AI-assisted drug repurposing) are unverifiable from the abstract alone.

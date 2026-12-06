@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2611.40761v1",
+  "title": "MGPO: Mutant Group Policy Optimization for Structure-Diverse Protein Reinforcement Learning",
+  "authors": "Han Zhang; Aoran Wang; Yulin Li; Zhenyu Yang; Mingxiao Li; Jinouwen Zhang; Chen Tang; Yizhou Wang; Shixiang Tang",
+  "journal": "",
+  "published_date": "2026-11-30",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 9,
+  "one_liner_zh": "该文提出MGPO框架，将突变增强的强化学习与邻域感知的信用分配结合，用于蛋白质结构生成中的多样化探索和质量提升，核心贡献在蛋白质结构生成与策略优化，方法创新性强。",
+  "abstract": "Proteins can admit multiple structurally distinct solutions for the same amino-acid sequence, making broad structural exploration important for protein generative models. Mutation offers a natural way to expand policy exploration beyond ordinary autoregressive sampling, but we identify a previously under-characterized failure mode of mutation-augmented reinforcement learning: evolutionary exploration produces heterogeneous structural neighborhoods with different reward offsets, so a single global baseline can assign negative advantages to mutants that are improving within their own neighborhood. We introduce Mutant Group Policy Optimization (MGPO), which couples structured evolutionary exploration with neighborhood-aware credit assignment in the protein-structure-token space. MGPO generates structurally diverse mutant populations through reward-blind mutation and quality-diversity search, organizes them using reward-independent structural geometry, and computes each mutant's advantage relative to its full structural neighborhood before representative compression. This preserves learning signals for promising mutant families that would otherwise be suppressed by global population statistics. On the CAMEO22 benchmark, MGPO substantially improves mean lDDT-CA and TM-score. Diversity is evaluated in both structure token space and decoded 3D space; the measurements show that MGPO can improve the diversity of generated protein structures. A matched same-layout comparison, together with local-only ablations, shows that neighborhood-local credit assignment accounts for most of the improvement, while the evolutionary search provides the diverse structural neighborhoods on which this mechanism operates. These results establish MGPO as a mutation-aware policy-optimization framework for jointly improving structural quality and maintaining population-level exploration.",
+  "abstract_zh": "蛋白质对于同一氨基酸序列可以接受多种结构上不同的解决方案，这使得广泛的结构探索对蛋白质生成模型至关重要。突变提供了一种自然的方式，将策略探索扩展到普通自回归采样之外，但我们识别出突变增强强化学习的一个先前未被充分表征的失败模式：进化探索产生具有不同奖励偏移的异质结构邻域，因此单一全局基线可能将负优势分配给在其自身邻域内正在改进的突变体。我们引入了突变体组策略优化（Mutant Group Policy Optimization, MGPO），该方法在蛋白质结构-标记空间中结合了结构化进化探索与邻域感知的信用分配。MGPO通过奖励盲突变和质量-多样性搜索生成结构多样的突变体群体，使用奖励无关的结构几何对其进行组织，并在代表性压缩之前计算每个突变体相对于其完整结构邻域的优势。这保留了那些否则会被全局群体统计抑制的有前景突变家族的学习信号。在CAMEO22基准上，MGPO显著提高了平均lDDT-CA和TM-score。多样性在结构标记空间和解码后的3D空间中进行评估；测量结果表明MGPO可以提高生成蛋白质结构的多样性。一项匹配的相同布局比较，连同仅局部消融，表明邻域局部信用分配贡献了大部分改进，而进化搜索提供了该机制运作所依赖的多样结构邻域。这些结果确立了MGPO作为一种突变感知的策略优化框架，用于联合改善结构质量并维持群体级探索。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2611.40761v1",
+  "source_url": "https://arxiv.org/abs/2611.40761v1",
+  "paper_page_path": "papers/arxiv/2611.40761v1/index.html"
+}

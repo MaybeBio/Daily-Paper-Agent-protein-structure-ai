@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors report the de novo computational design of three-helix miniproteins that bind human serum albumin domain II with moderate affinity and reversibility. One candidate, ABD257, was characterized by biolayer interferometry, showing apparent Kd values of 160 nM for human serum albumin and 1.56 µM for mouse serum albumin. Fusion of ABD257 to a protease-resistant GLP-1 analog retained receptor activation in cells and preserved acute glucose-lowering activity in mice, with reduced glucose AUC from 2 to 5 hours compared with the unfused peptide. The authors conclude that reversible albumin binding by ABD257 and sustained glucose lowering support further pharmacokinetic evaluation.
+- **Visible evidence base** Abstract text only; no experimental details, statistical methods, structural data, or raw kinetic traces are available
+- **Missing materials affecting confidence** Full methods, structural models, MD simulation parameters and trajectories, BLI sensorgrams and fitting details, cell-based assay protocols, in vivo study design (dose, route, animal numbers, statistical analysis), and any supplementary figures or tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and potentially useful approach to moderate-affinity reversible albumin binding for peptide delivery, with a clear design rationale and a logical progression from computational design to in vitro and in vivo characterization. However, the evidence base provided is insufficient to evaluate the technical soundness of the design workflow, the robustness of the binding measurements, or the statistical validity of the in vivo claims. The central conclusion that reversible albumin binding supports further pharmacokinetic evaluation is reasonable but not fully established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in protein engineering, de novo binder design, and peptide therapeutics would be interested. The work addresses a practical limitation of peptide drugs, namely short half-life, through a designed albumin-binding module with tunable affinity. The approach may appeal to groups working on half-life extension strategies and computational protein design.
+- **Major strengths** The design goal is clearly defined and clinically relevant. The use of a structure-guided computational workflow with MD simulation is appropriate for the problem. The selection of a moderate-affinity binder with reversible binding is a thoughtful departure from the more common high-affinity, long-residence albumin binders. The functional validation in cells and in mice provides a meaningful proof-of-concept for the fusion strategy.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness of binding characterization
+  - **Claim pointer** The abstract claims apparent kinetic dissociation constants of 160 nM for human serum albumin and 1.56 µM for mouse serum albumin, with 95% confidence intervals.
+  - **Evidence pointer** Location not provided; no sensorgrams, fitting model, or replicate details are given
+  - **Concern** The kinetic dissociation constants are described as "apparent" but no details are provided on the BLI assay design, including ligand immobilization strategy, analyte concentration range, fitting model, or number of independent experiments. The confidence intervals are reported but the underlying replicate structure is unclear.
+  - **Why it matters** Without knowing whether the reported Kd values are derived from a robust fitting procedure and adequate replicates, the central claim of moderate-affinity reversible binding cannot be assessed. The difference between human and mouse albumin affinity is also a key element of the translational argument, and this difference must be supported by a valid comparison.
+  - **Resolution test** Provide full BLI methods, representative sensorgrams, fitting residuals, and replicate-level data for both human and mouse albumin. State the model used to derive kinetic constants and justify the use of "apparent" values.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical validity of in vivo claims
+  - **Claim pointer** The abstract claims that the fusion "preserved acute glucose-lowering activity and lowered glucose area under the curve from two to five hours compared with the unfused peptide."
+  - **Evidence pointer** Location not provided; no animal numbers, dose, route, or statistical methods are given
+  - **Concern** The in vivo result is reported without any indication of sample size, experimental design, or statistical analysis. The claim of reduced glucose AUC from 2 to 5 hours is a specific quantitative outcome, but no effect size, variance, or p-value is provided.
+  - **Why it matters** The in vivo data are the primary functional evidence supporting the translational potential of the fusion. Without statistical rigor, the claim of sustained glucose lowering cannot be distinguished from chance variation, and the comparison to the unfused peptide is not interpretable.
+  - **Resolution test** Provide the full in vivo study design, including animal numbers per group, dose and route of administration, time points, and the statistical test used. Report effect sizes and confidence intervals for the AUC comparison.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Reproducibility of computational design
+  - **Claim pointer** The abstract states that "two designs co-eluted with human serum albumin" following a structure-guided computational workflow with MD simulations.
+  - **Evidence pointer** Location not provided; no details on the design pipeline, scoring functions, or MD simulation conditions are given
+  - **Concern** The computational workflow is described only at a high level. No information is provided on the number of designs generated, the selection criteria, the simulation length, or the force field used. The co-elution result is mentioned for two designs but the experimental conditions for the co-elution assay are not described.
+  - **Why it matters** The de novo design claim is central to the novelty of the work. Without details on the design and selection process, the reader cannot assess the success rate of the workflow or the structural basis of the binding. This limits the reproducibility and generalizability of the approach.
+  - **Resolution test** Provide a description of the computational design pipeline, including the number of candidates, scoring functions, and MD simulation parameters. Describe the co-elution assay conditions and show the relevant chromatograms.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of terminology
+  - **Affected element** Use of "apparent" for kinetic dissociation constants
+  - **Evidence pointer** Abstract text
+  - **Issue** The term "apparent" is used without explanation. It is unclear whether this refers to a steady-state approximation, a mixed binding model, or a limitation of the assay.
+  - **Required correction** Define what "apparent" means in this context and justify its use in the methods or a footnote.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness of functional data
+  - **Affected element** Cell-based receptor activation assay
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract states that the fusion "retained receptor activation in cells" but provides no quantitative information, such as EC50 values or comparison to the unfused peptide.
+  - **Required correction** Report the potency of the fusion relative to the unfused GLP-1 analog, including EC50 values and assay conditions.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation of in vivo AUC window
+  - **Affected element** Glucose AUC from 2 to 5 hours
+  - **Evidence pointer** Abstract text
+  - **Issue** The choice of the 2 to 5 hour window is not justified. It is unclear whether this window was pre-specified or selected post hoc.
+  - **Required correction** State whether the AUC window was pre-specified and provide the full time-course data or a rationale for the chosen window.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the central claims of reversible binding and in vivo efficacy cannot be evaluated without the underlying experimental and statistical details. R1-M3 is important for reproducibility but does not alone block the main conclusion.
+- **Assessment against Nature-style criteria** Originality: the concept of moderate-affinity reversible albumin binding is a useful variation on existing half-life extension strategies, though the general idea of albumin binding for peptide delivery is not new. Scientific importance: the work addresses a practical problem in peptide therapeutics, but the significance of the specific affinity range and the design approach is not yet demonstrated beyond a single candidate. Interdisciplinary readership: the work may appeal to protein engineers and peptide drug developers, but the abstract does not provide enough context for a broader biomedical audience. Technical soundness: not assessable from the abstract alone; the blocking concerns above must be resolved. Readability for nonspecialists: the abstract is concise and generally clear, but terms such as "apparent kinetic dissociation constants" and "co-eluted" may require more explanation for a general reader.
+- **Recommendation posture** Supportive if technical concerns are resolved. The design rationale and preliminary functional data are promising, but the current evidence base is insufficient to establish the claims of reversible binding and sustained glucose lowering with confidence.
+
+## Risk / unsupported claims
+- The claim of reversible albumin binding is unsupported because no kinetic or equilibrium data beyond the apparent Kd values are provided, and the reversibility is asserted without direct evidence.
+- The claim of sustained glucose lowering from 2 to 5 hours is unsupported because no statistical analysis or effect size is reported.
+- The claim that the computational workflow produced two co-eluting designs is not assessable without details on the design pipeline and co-elution assay.
+- The translational implication that the fusion is suitable for further pharmacokinetic evaluation is a reasonable inference but is not directly supported by the data presented.

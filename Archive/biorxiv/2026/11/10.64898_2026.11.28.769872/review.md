@@ -1,0 +1,93 @@
+## Review setup
+- **Input scope** Abstract and highlights
+- **Assessment boundary** Claims and results as presented in the abstract and highlights; no full manuscript, methods, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present Alpha-Mod, a hybrid framework combining AlphaFold2 or ESMFold for backbone generation, ET-Flow for integrating chemical modifications, and MACE-OFF23 for structure relaxation. They claim accurate tertiary structure prediction for chemically modified peptides containing non-canonical amino acids, with benchmark results on three datasets showing competitive or superior performance against AlphaFold3 and PEPstrMOD2.
+- **Visible evidence base** Abstract text, highlights section, author biography, repository URL
+- **Missing materials affecting confidence** Full methods description, benchmark dataset details, statistical significance testing, comparison methodology, validation metrics beyond RMSD, code availability verification, figure and table contents
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially useful computational framework for an important problem in peptide drug design. The hybrid approach of combining deep-learning backbone prediction with a machine-learned interatomic potential is conceptually sound and addresses a genuine gap in current methodology. However, the evidence provided in the abstract is insufficient to fully evaluate the claims. Key details on benchmark construction, statistical significance, and methodological rigor are absent. The reported performance improvements are modest and may not be robust given the small dataset sizes implied by the names ModPep_16 and PEPSOLO_23.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on peptide structure prediction, medicinal chemists involved in peptide drug design, and developers of structure-prediction tools. The framework addresses a practical bottleneck in modeling chemically modified peptides, which are increasingly important in therapeutic development.
+- **Major strengths** The problem addressed is timely and relevant. The hybrid architecture is innovative in combining existing backbone predictors with a universal MLIP, avoiding the parameterization bottleneck of classical force fields. The framework is presented as open-source with a Colab notebook, supporting reproducibility and accessibility. The benchmark includes comparison against state-of-the-art methods including AlphaFold3.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical validity
+  - **Claim pointer** The claim that Alpha-Mod outperforms AF3 and PEPstrMOD on ModPep_257 and PEPSOLO_23, and remains competitive with PEPstrMOD2
+  - **Evidence pointer** Abstract benchmark results, location not provided
+  - **Concern** The abstract reports RMSD values without any measure of variance, statistical significance, or number of test cases per dataset. The dataset names suggest small sizes, particularly ModPep_16 and PEPSOLO_23. Without confidence intervals or significance testing, the reported differences, such as 4.30 Å versus 4.89 Å on ModPep_257, cannot be distinguished from noise.
+  - **Why it matters** The core claim of improved or competitive performance rests entirely on these RMSD comparisons. If the differences are not statistically significant, the central contribution of the work is not established.
+  - **Resolution test** Provide per-dataset sample sizes, standard deviations or confidence intervals for RMSD values, and appropriate statistical tests comparing methods. Report whether the observed differences reach significance.
+- **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Benchmark validity
+  - **Claim pointer** The claim that Alpha-Mod was benchmarked against state-of-the-art methods across three benchmark datasets
+  - **Evidence pointer** Abstract benchmark section, location not provided
+  - **Concern** No details are provided on how the benchmark datasets were constructed, whether they are independent of the training data of the component models, how modifications were defined, or how the comparison methods were configured. The PEPSOLO_23 dataset is not described at all. Without this information, the fairness and validity of the comparisons cannot be assessed.
+  - **Why it matters** Benchmark results are only meaningful if the evaluation protocol is transparent and unbiased. Potential issues include data leakage from AF2 or ESMFold training sets, unfair parameter settings for comparison methods, or selection of easy cases.
+  - **Resolution test** Describe dataset construction, including source, selection criteria, and independence from training data. Specify the exact configuration and version of each comparison method. Provide the full benchmark protocol.
+- **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Metric completeness
+  - **Claim pointer** The claim that Alpha-Mod enables accurate tertiary structure prediction and that MACE-OFF23 refinement improves stereochemical quality
+  - **Evidence pointer** Abstract results and highlights, location not provided
+  - **Concern** Only all-atom RMSD is reported. No other structure quality metrics are provided, such as TM-score, GDT-TS, clash scores, Ramachandran outliers, or side-chain accuracy. The highlight claim about reduced steric clashes and improved stereochemical quality is not supported by any quantitative evidence in the abstract.
+  - **Why it matters** RMSD alone is insufficient to establish structural accuracy, particularly for peptides where local geometry and stereochemistry are critical. The specific claim about stereochemical improvement requires direct evidence.
+  - **Resolution test** Report additional quality metrics, including clash scores, Ramachandran statistics, and side-chain accuracy. Provide quantitative evidence for the stereochemical improvement claim.
+- **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scope of applicability
+  - **Claim pointer** The claim that Alpha-Mod enables physically rigorous 3D modeling across a broad range of chemically modified linear peptides, including novel alpha-amino-acid-like residues specified by SMILES
+  - **Evidence pointer** Abstract final paragraph, location not provided
+  - **Concern** The abstract does not specify the range of modifications tested, the diversity of NCAA types covered, or any limitations of the approach. The claim of broad applicability is not supported by the evidence presented.
+  - **Why it matters** The practical utility of the method depends on its coverage of chemical modification space. Without knowing what was tested and what failed, the scope claim is unverifiable.
+  - **Resolution test** Provide a detailed description of the chemical space covered in benchmarks, including the types and numbers of modifications tested, and any known limitations.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract first sentence
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The sentence "Accurate prediction of the tertiary structures of these modified peptides are therefore essential" contains a subject-verb agreement error.
+  - **Required correction** Change "are" to "is".
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Code availability statement
+  - **Evidence pointer** Abstract final paragraph
+  - **Issue** The repository URL is provided but there is no version number, license information, or statement of code review status. The Colab notebook is mentioned but not linked directly.
+  - **Required correction** Provide a direct link to the Colab notebook, specify the software license, and include a version or commit identifier for the repository.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Method description
+  - **Evidence pointer** Abstract methods description
+  - **Issue** The term "quantum-accurate" for MACE-OFF23 is used without qualification. The accuracy of MLIPs is system-dependent and this claim requires context.
+  - **Required correction** Qualify the accuracy claim with reference to the relevant benchmark or specify the accuracy metric used.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Benchmark description
+  - **Evidence pointer** Abstract benchmark section
+  - **Issue** The dataset names ModPep_257, ModPep_16, and PEPSOLO_23 are introduced without any description of their origin or content.
+  - **Required correction** Provide brief descriptions of each dataset, including source, peptide types, and modification types.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of statistical validation, benchmark protocol details, and additional quality metrics means the central performance claims are not currently established.
+- **Assessment against Nature-style criteria** 
+  - Originality: The hybrid approach combining deep-learning backbone prediction with a universal MLIP is a novel contribution. The specific combination of AF2 or ESMFold with ET-Flow and MACE-OFF23 has not been previously reported to my knowledge.
+  - Scientific importance: The problem of structure prediction for chemically modified peptides is significant for drug design. If the method performs as claimed, it would be a useful tool. However, the incremental improvement over PEPstrMOD2 is modest based on the reported numbers.
+  - Interdisciplinary readership: The work bridges computational biology, machine learning, and medicinal chemistry. The abstract is written accessibly for a broad audience, though some domain expertise is assumed.
+  - Technical soundness: Cannot be fully assessed from the abstract. The approach is plausible, but the lack of methodological detail and statistical rigor prevents evaluation of technical soundness.
+  - Readability for nonspecialists: The abstract is generally clear and well-structured. Technical terms are used appropriately, though some acronyms are introduced without expansion.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual approach is promising and the problem is important, but the abstract-level evidence is insufficient to support the performance claims. The authors should provide full methodological details, statistical validation, and additional quality metrics before the case for the method's utility can be assessed.
+
+## Risk / unsupported claims
+- The claim of outperforming AF3 and PEPmod on ModPep_257 is unsupported without statistical significance testing.
+- The claim of "quantum-accurate" MLIP is unqualified and not verifiable from the abstract.
+- The claim of broad applicability across chemically modified peptides is unsupported by the evidence presented.
+- The claim of improved stereochemical quality from MACE-OFF23 refinement is not supported by any quantitative data.
+- The competitive performance with PEPstrMOD2 on ModPep_16 cannot be evaluated without variance information.
+- The performance on PEPSOLO_23, described only as "challenging," cannot be contextualized without dataset description.

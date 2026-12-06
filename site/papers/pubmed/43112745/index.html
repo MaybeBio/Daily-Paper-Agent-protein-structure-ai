@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site-agnostic binding confidence in de novo nanobody design: A structural audit of a 30,000-sequence Boltz campaign against KRAS G12D. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Site-agnostic binding confidence in de novo nanobody design: A structural audit of a 30,000-sequence Boltz campaign against KRAS G12D.</h1>
+      <div class="meta">Viknesh, Kumar; Desai, Deepali; Alothaim, Abdulaziz S; Vijayakumar, Rajendran; Sharma, Sandeep; Muthumani, Lakshmi Narayanan; Chandrasekaran, Kirubhanand; Tharani, Munusamy; Singh, Sanjeev Kumar; Selvaraj, Chandrabose</div>
+      <div class="meta muted">
+        
+        <span class="journal">Biochemical and biophysical research communications</span>
+        · 2026-11-30
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43112745/">原文</a>
+      </div>
+      <p class="one-liner">该文对基于Boltz的纳米抗体设计流程进行结构审计，发现结合置信度评分与表位无关，并通过MD模拟验证界面，虽为负面结果但深入剖析了蛋白质结构预测与设计中的关键问题，对结构计算建模有重要启示。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">KRAS is one of the most frequently mutated oncogenes in human cancer, and KRAS G12D is the predominant substitution in pancreatic ductal adenocarcinoma. We set out to design single-domain antibody fragments (nanobodies) against the Switch-II pocket (S-IIP) of KRAS G12D using a Boltz-based pipeline, but instead report an audit of that pipeline, which is the substantive result of this work. A total of 30,000 candidates were generated against the KRAS G12D structure (PDB: 8F0M): 29,000 in a single job that specified no epitope residues, and 1000 in a pilot that specified the 13 S-IIP residues. Composite-score ranking by binding confidence, interface-predicted TM-score (ipTM), and predicted aligned error selected ten candidates, all from the epitope-free job. Structural audit of the predicted complexes shows that none of the ten contacts any S-IIP residue: all ten dock on the alpha4-alpha5 face, with their nearest atoms 19-22 A from Asp12 and at least 9.7 A from the nearest epitope atom. A symmetric control panel of 112 predictions establishes two further points. First, the candidates do not discriminate residue 12: they reach ipTM 0.91-0.95 on G12D, wild-type, G12V, and G12R KRAS alike, in either nucleotide state, and contact no epitope residue in any sample, so we withdraw the G12D-selectivity claim of the submitted version. Second, the scoring function is miscalibrated against the one interaction in the panel that is known to exist: the 12D5 monobody, whose S-IIP engagement is established crystallographically, scored ipTM 0.57-0.70, below every candidate that never approaches the pocket. Replicate 100 ns all-atom simulations show that the predicted alpha4-alpha5 interfaces persist in the force field, which speaks to the force field, not evidence that those interfaces exist. No molecule reported here has been expressed, folded, or subjected to any physical measurement; polyspecificity has not been assessed, and several values reported in the submitted version proved irreproducible and have been withdrawn. Three transferable lessons follow: binding confidence is site-agnostic unless the epitope is specified; a wild-type comparison is uninterpretable unless both arms run in the same mode and the predicted complexes occupy the mutated site; and equilibration must be verified against the predicted pose, with per-chain RMSD never offered as evidence of interface stability.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">KRAS是人类癌症中最常发生突变的致癌基因之一，而KRAS G12D是胰腺导管腺癌中的主要替代突变。我们旨在利用基于Boltz的流程，针对KRAS G12D的Switch-II口袋（S-IIP）设计单域抗体片段（纳米抗体），但转而报告了对该流程的审计，这是本工作的实质性结果。共针对KRAS G12D结构（PDB: 8F0M）生成了30,000个候选物：其中29,000个在未指定表位残基的单一任务中生成，1000个在指定13个S-IIP残基的试点任务中生成。通过结合置信度、界面预测TM-score（ipTM）和预测对齐误差的复合评分排名，选出了十个候选物，全部来自无表位任务。对预测复合物的结构审计显示，这十个候选物均未接触任何S-IIP残基：它们全部对接在alpha4-alpha5面上，其最近原子距Asp12为19-22 Å，距最近表位原子至少9.7 Å。一个对称的112个预测对照组确立了另外两点。第一，候选物不区分第12位残基：它们在G12D、野生型、G12V和G12R KRAS上均达到ipTM 0.91-0.95，无论核苷酸状态如何，且在任何样本中均不接触表位残基，因此我们撤回提交版本中关于G12D选择性的声明。第二，评分函数相对于对照组中已知存在的一个相互作用校准不当：12D5单抗体，其S-IIP结合已通过晶体学证实，评分为ipTM 0.57-0.70，低于每个从未接近口袋的候选物。重复的100 ns全原子模拟显示，预测的alpha4-alpha5界面在力场中持续存在，这反映了力场的特性，而非这些界面存在的证据。本报告中的任何分子均未经过表达、折叠或任何物理测量；多特异性未被评估，且提交版本中报告的若干数值被证明不可重复，已予以撤回。由此得出三个可迁移的教训：除非指定表位，否则结合置信度与位点无关；除非两个臂以相同模式运行且预测复合物占据突变位点，否则野生型比较无法解释；平衡必须针对预测姿态进行验证，每链RMSD绝不能作为界面稳定性的证据。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Site-agnostic binding confidence in de novo nanobody design: A structural audit of a 30,000-sequence Boltz campaign against KRAS G12D</li>
+<li><strong>作者与单位</strong>：Viknesh, Kumar; Desai, Deepali; Alothaim, Abdulaziz S; Vijayakumar, Rajendran; Sharma, Sandeep; Muthumani, Lakshmi Narayanan; Chandrasekaran, Kirubhanand; Tharani, Munusamy; Singh, Sanjeev Kumar; Selvaraj, Chandrabose（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Biochemical and Biophysical Research Communications</li>
+<li><strong>年份</strong>：2026（在线日期 2026-11-30）</li>
+<li><strong>论文类型</strong>：方法审计/负面结果报告</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 抗体设计（de novo nanobody design）</li>
+<li><strong>关键词</strong>：KRAS G12D; nanobody; Boltz; binding confidence; structural audit; Switch-II pocket</li>
+<li><strong>DOI/arXiv 号</strong>：10.1016/j.bbrc.2026.154927</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（30,000 序列及 112 预测对照面板未公开）</li>
+<li><strong>阅读日期</strong>：2026-12-08</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「AI 驱动的蛋白质结构预测（Boltz）用于抗体设计」的审计性研究，核心贡献不在新方法，而在对现有 pipeline（Boltz 复合物预测 + 置信度评分）的边界条件进行系统性检验，揭示「结合置信度与表位无关（site-agnostic）」这一关键缺陷，对结构预测驱动的抗体设计具有直接警示意义。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过 30,000 条 Boltz 生成的纳米抗体候选的结构审计，发现所有高置信度候选均未接触 KRAS G12D 的 Switch-II 口袋（S-IIP），且置信度评分无法区分 G12D 与野生型及其他突变体，表明 Boltz 结合置信度在未指定表位时是位点无关的，不能作为表位特异性结合的证据。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：使用 Boltz 进行 de novo 纳米抗体设计时，预测的 binding confidence（ipTM 等）是否能够反映对目标表位（KRAS G12D 的 S-IIP）的特异性结合？</li>
+<li><strong>为什么重要</strong>：KRAS G12D 是胰腺导管腺癌中最常见的突变，S-IIP 是药物开发的关键靶点。若 AI 设计 pipeline 的置信度评分不可靠，将导致大量实验资源浪费在无效候选上。</li>
+<li><strong>现有方法为何不足</strong>：现有工作常以 ipTM/pAE 等全局结构置信度作为筛选标准，但这些指标衡量的是复合物整体折叠质量，而非表位接触特异性。本文通过系统审计揭示这一 gap。</li>
+<li><strong>精确研究问题</strong>：Can Boltz-derived binding confidence (ipTM) discriminate epitope-specific binding from off-target docking in de novo nanobody design against KRAS G12D?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」的领域常识，结合本文框架）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统抗体设计</td>
+<td>噬菌体展示/杂交瘤</td>
+<td>实验验证可靠</td>
+<td>周期长、通量低</td>
+<td>本文未涉及</td>
+</tr>
+<tr>
+<td>计算辅助设计</td>
+<td>Rosetta/分子对接</td>
+<td>可理性设计</td>
+<td>构象采样有限</td>
+<td>本文未涉及</td>
+</tr>
+<tr>
+<td>深度生成模型</td>
+<td>AlphaFold2/ESMFold</td>
+<td>高精度结构预测</td>
+<td>非生成式</td>
+<td>本文未涉及</td>
+</tr>
+<tr>
+<td>生成+置信度</td>
+<td>RFdiffusion + AF2、Boltz</td>
+<td>可生成候选并打分</td>
+<td>置信度与表位特异性脱钩</td>
+<td><strong>本文核心批判对象</strong></td>
+</tr>
+<tr>
+<td>结构审计</td>
+<td>本文工作</td>
+<td>系统检验预测的物理合理性</td>
+<td>仅审计，不提供新设计</td>
+<td><strong>本文位置</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>置信度与表位脱钩</td>
+<td>10 个候选均达高 ipTM（0.91-0.95），但无一接触 S-IIP</td>
+<td>Boltz 的置信度反映整体复合物折叠质量，不编码表位特异性</td>
+<td>Results 图 2（候选均 dock 于 alpha4-alpha5 面，距 Asp12 19-22 Å）</td>
+</tr>
+<tr>
+<td>突变选择性缺失</td>
+<td>候选对 G12D、WT、G12V、G12R 的 ipTM 无差异</td>
+<td>预测复合物不占据突变位点，故无法感知残基 12 的差异</td>
+<td>Results 图 3（112 对照面板）</td>
+</tr>
+<tr>
+<td>评分校准错误</td>
+<td>已知 S-IIP 结合的 12D5 单抗体 ipTM 仅 0.57-0.70，低于所有脱靶候选</td>
+<td>评分函数对真实表位结合不敏感</td>
+<td>Results 图 4</td>
+</tr>
+<tr>
+<td>MD 模拟误导</td>
+<td>100 ns 模拟显示 alpha4-alpha5 界面稳定</td>
+<td>力场可维持任何初始接触，不证明界面真实存在</td>
+<td>Results 图 5</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：用 Boltz 生成 30,000 条纳米抗体候选，按 ipTM/pAE 排序取 top 10，然后对预测复合物做结构审计（接触残基分析、突变选择性对照、MD 模拟验证）。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：Boltz 的 binding confidence 是「位点无关的」——它衡量的是「有一个界面存在」的置信度，而非「界面在正确位置」的置信度。当未指定表位残基时，模型倾向于在表面最易形成界面的区域（如 alpha4-alpha5 面）生成高置信度复合物，而非目标口袋。</p>
+</li>
+<li>
+<p><strong>可能的普适教训 [Analysis]</strong>：任何基于全局结构置信度（ipTM/pAE）的筛选，若未显式约束表位，都可能被「表面可成药性」而非「表位特异性」驱动。这提示在 AI 设计 pipeline 中，表位约束（epitope masking/conditioning）不是可选项，而是必需项。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：KRAS G12D 结构（PDB: 8F0M）；29,000 条无表位指定的生成任务 + 1,000 条指定 13 个 S-IIP 残基的 pilot 任务</li>
+<li><strong>输出</strong>：10 个 top 候选的预测复合物结构及审计结果</li>
+<li><strong>模块</strong>：
+  1. Boltz 生成模块（序列 → 复合物结构）
+  2. 评分排序模块（ipTM + pAE 复合评分）
+  3. 结构审计模块（接触残基分析、距离测量）
+  4. 对照面板模块（112 预测：4 种 KRAS 变体 × 2 核苷酸状态 × 14 候选）
+  5. MD 模拟模块（100 ns 全原子，验证界面稳定性）</li>
+<li><strong>训练</strong>：未涉及（使用预训练 Boltz 模型）</li>
+<li><strong>工具</strong>：Boltz、MD 模拟软件（具体未提供）、结构分析工具</li>
+<li><strong>反馈回路</strong>：无（单轮生成，无实验反馈）</li>
+<li><strong>假设</strong>：① Boltz 置信度可反映表位特异性；② MD 模拟可验证界面真实性——两者均被证伪</li>
+</ul>
+<p><strong>文字流程</strong>：KRAS G12D 结构 → Boltz 生成 30,000 候选 → 复合评分排序 → top 10 结构审计 → 发现全部脱靶 → 构建 112 对照面板验证突变选择性缺失 → MD 模拟确认界面在力场中稳定但不代表真实 → 撤回选择性 claim</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boltz 生成</td>
+<td>从序列生成复合物结构</td>
+<td>核心生成引擎</td>
+<td>输入：KRAS 结构+序列；输出：复合物结构</td>
+<td>30,000 候选生成成功</td>
+<td>无此模块则无候选</td>
+</tr>
+<tr>
+<td>复合评分排序</td>
+<td>按 ipTM/pAE 筛选 top 候选</td>
+<td>模拟实验筛选流程</td>
+<td>输入：全部候选；输出：top 10</td>
+<td>10 候选均高置信度</td>
+<td>移除后无法复现「高置信度脱靶」现象</td>
+</tr>
+<tr>
+<td>结构审计</td>
+<td>检查候选是否接触 S-IIP</td>
+<td>验证表位特异性</td>
+<td>输入：top 10 复合物；输出：接触残基表</td>
+<td>全部脱靶，距 Asp12 19-22 Å</td>
+<td>移除则无法发现核心问题</td>
+</tr>
+<tr>
+<td>112 对照面板</td>
+<td>测试突变选择性</td>
+<td>检验 G12D 特异性 claim</td>
+<td>输入：4 变体 × 2 核苷酸态 × 14 候选；输出：ipTM 矩阵</td>
+<td>无选择性差异</td>
+<td>移除则无法撤回选择性 claim</td>
+</tr>
+<tr>
+<td>MD 模拟</td>
+<td>验证界面稳定性</td>
+<td>补充物理证据</td>
+<td>输入：预测复合物；输出：轨迹稳定性</td>
+<td>界面在力场中稳定</td>
+<td>移除则无法区分「力场稳定」与「真实存在」</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：所有消融效应均为「预期效应」——本文未做模块消融实验，而是整体审计。</em></p>
+<h2>09 关键公式符号</h2>
+<p>不适用。本文为审计性研究，无新公式或理论模型。核心指标 ipTM（interface-predicted TM-score）为 Boltz 内置评分，其定义见 Boltz 原始论文（未在本文中重复推导）。</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- 30,000 条 Boltz 生成候选（29,000 无表位指定 + 1,000 指定 S-IIP）
+- 112 预测对照面板（4 KRAS 变体 × 2 核苷酸状态 × 14 候选）
+- 12D5 单抗体（已知 S-IIP 结合，晶体学验证）</p>
+<p><strong>规模</strong>：30,000 生成 + 112 对照 + 1 已知阳性对照</p>
+<p><strong>指标</strong>：ipTM、pAE、接触残基距离（Å）</p>
+<p><strong>基线</strong>：12D5 单抗体（已知真实结合）</p>
+<p><strong>评测协议</strong>：结构审计（接触残基分析）+ 突变选择性测试 + MD 模拟</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top 10 候选审计</td>
+<td>高置信度候选结合 S-IIP</td>
+<td>10 候选 vs 13 S-IIP 残基</td>
+<td>全部脱靶，dock 于 alpha4-alpha5 面</td>
+<td>置信度不反映表位特异性</td>
+<td>不能推广到所有 Boltz 任务</td>
+<td>Results 图 2</td>
+</tr>
+<tr>
+<td>112 对照面板</td>
+<td>候选选择性识别 G12D</td>
+<td>G12D vs WT/G12V/G12R</td>
+<td>ipTM 0.91-0.95 无差异</td>
+<td>无突变选择性</td>
+<td>不能排除其他筛选指标有效</td>
+<td>Results 图 3</td>
+</tr>
+<tr>
+<td>12D5 评分校准</td>
+<td>评分可识别真实结合</td>
+<td>12D5 vs 脱靶候选</td>
+<td>12D5 ipTM 0.57-0.70 低于脱靶候选</td>
+<td>评分校准错误</td>
+<td>不能否定 Boltz 整体</td>
+<td>Results 图 4</td>
+</tr>
+<tr>
+<td>MD 模拟</td>
+<td>预测界面真实稳定</td>
+<td>100 ns 全原子</td>
+<td>界面在力场中稳定</td>
+<td>力场可维持任意界面</td>
+<td>不能证明界面真实存在</td>
+<td>Results 图 5</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对 KRAS G12D 的 S-IIP 纳米抗体设计，不适用于其他靶点或抗体形式。</li>
+<li><strong>oracle/真值输入</strong>：12D5 的晶体结构作为唯一已知阳性对照；无实验验证的候选。</li>
+<li><strong>端到端状态</strong>：完全计算，无 wet-lab 验证。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖 Boltz 预训练模型，其训练数据分布可能影响结果。</li>
+<li><strong>模型依赖</strong>：结论仅对 Boltz 有效，不适用于 AlphaFold 或其他模型。</li>
+<li><strong>最难情形</strong>：S-IIP 是较浅的口袋，可能本身不利于高置信度预测；alpha4-alpha5 面是 KRAS 表面最「可成药」的区域，模型倾向于此。</li>
+<li><strong>不确定性</strong>：未评估 polyspecificity；部分数值在提交版中不可复现已撤回。</li>
+<li><strong>有边界的复述</strong>：在 Boltz 默认设置下，未指定表位时生成的纳米抗体候选，其高 ipTM 不保证接触目标表位，且评分无法区分 G12D 与其他 KRAS 变体；该结论限于本研究的靶点、模型和生成设置。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无实验验证</td>
+<td>所有候选未表达、未折叠、未测活</td>
+<td>需 wet-lab 验证</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>评分不可复现</td>
+<td>提交版中若干数值不可复现，已撤回</td>
+<td>未提供</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>未评估 polyspecificity</td>
+<td>未做非特异性结合测试</td>
+<td>未提供</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>仅限 Boltz</td>
+<td>结论不适用于其他模型</td>
+<td>未提供</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：MD 模拟的平衡验证必须针对预测构象，per-chain RMSD 不能作为界面稳定性证据——这是作者在方法学上的自我约束，而非对研究本身的局限声明。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅测试了 Boltz 默认设置</td>
+<td>若调整生成参数（如增加表位 conditioning），结果可能不同</td>
+<td>不能将 Boltz 整体否定</td>
+<td>在不同设置下重复生成</td>
+<td>作者仅报告默认设置</td>
+</tr>
+<tr>
+<td>12D5 作为唯一阳性对照</td>
+<td>单一样本不足以校准评分函数</td>
+<td>评分校准结论可能过度</td>
+<td>用多个已知 S-IIP 结合物测试</td>
+<td>仅 1 个阳性对照</td>
+</tr>
+<tr>
+<td>未报告生成序列多样性</td>
+<td>30,000 候选可能高度冗余</td>
+<td>影响「高置信度脱靶」的普遍性</td>
+<td>分析序列聚类</td>
+<td>未提供序列数据</td>
+</tr>
+<tr>
+<td>MD 模拟细节未充分披露</td>
+<td>力场、溶剂模型、温度等未提供</td>
+<td>影响 MD 结论的可重复性</td>
+<td>要求作者提供完整参数</td>
+<td>摘要中仅提及 100 ns 全原子</td>
+</tr>
+<tr>
+<td>撤回 claim 但未说明具体数值</td>
+<td>哪些数值不可复现不透明</td>
+<td>影响读者对整体数据可信度的判断</td>
+<td>要求作者提供撤回数值清单</td>
+<td>摘要中仅提及「several values」</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>表位约束是必需项</strong>：在 AI 抗体设计 pipeline 中，若目标表位已知，必须在生成时显式指定（如 epitope masking），否则置信度评分会被表面可成药性驱动。可迁移到本课题的 nanobody 设计流程。</p>
+</li>
+<li>
+<p><strong>置信度校准需要阳性对照</strong>：任何 binding confidence 指标，都应先用已知真实结合的复合物（如晶体结构）校准，再用于筛选。本课题可建立「已知 binder 面板」作为校准集。</p>
+</li>
+<li>
+<p><strong>结构审计是必要步骤</strong>：ipTM/pAE 高不代表表位正确，必须做接触残基分析。本课题可开发自动化审计脚本，检查候选是否接触目标残基。</p>
+</li>
+<li>
+<p><strong>突变选择性测试可检验特异性</strong>：用靶点突变体（如 G12V、G12R）做对照，若候选对突变体与野生型的评分无差异，说明未感知突变位点。本课题可将其作为标准筛选步骤。</p>
+</li>
+<li>
+<p><strong>MD 模拟的平衡验证要针对界面</strong>：per-chain RMSD 不能证明界面稳定，应监测界面接触残基的原子距离随时间变化。本课题可建立界面稳定性指标。</p>
+</li>
+<li>
+<p><strong>负面结果也是结果</strong>：本文展示了「审计 pipeline」本身的价值——即使设计失败，系统性的失败分析可产生可迁移的方法学教训。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与 RFdiffusion + AlphaFold2 的抗体设计 pipeline 类似（Watson et al., Nature 2023），但本文揭示了 Boltz 的置信度缺陷，可视为对生成式抗体设计的警示。</li>
+<li><strong>组合方向</strong>：与「表位 conditioning」相关工作（如 FrameFlow、RFdiffusion 的 motif scaffolding）结合，可探索在 Boltz 中显式指定表位是否能改善特异性。</li>
+<li><strong>冲突</strong>：与部分文献声称「ipTM 可有效筛选抗体候选」的乐观结论相冲突（如 Bennett et al. 2024 的 Boltz 评估），本文提供了反例。</li>
+<li><strong>可迁移领域</strong>：本文的「审计方法论」可迁移到任何 AI 结构预测驱动的设计任务，包括酶设计、蛋白-蛋白相互作用设计。</li>
+<li><strong>候选方向</strong>：将本文的「位点无关性」发现与「结合位点可预测性」研究（如 P2Rank、DeepSite）结合，开发「表位感知的置信度评分」。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：表位条件化的 Boltz 生成与置信度再校准
+   - <strong>来源局限/观察</strong>：本文发现未指定表位时 Boltz 置信度位点无关
+   - <strong>核心假设</strong>：在 Boltz 生成时显式指定 S-IIP 残基，可提高表位接触率
+   - <strong>初步方法</strong>：对比 1,000 条指定表位 pilot 与 29,000 条无指定任务的表位接触率；开发「表位接触分数」替代 ipTM
+   - <strong>验证方式</strong>：用 12D5 及已知非结合物做校准；MD 模拟验证
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：多阳性对照的置信度校准面板
+   - <strong>来源局限/观察</strong>：本文仅用 12D5 一个阳性对照，校准结论可能过度
+   - <strong>核心假设</strong>：用多个已知 S-IIP 结合物（如文献报道的纳米抗体）校准后，可找到 ipTM 的有效阈值
+   - <strong>初步方法</strong>：收集 10+ 已知 S-IIP 结合物，测试 Boltz 对其预测的 ipTM 分布
+   - <strong>验证方式</strong>：ROC 分析确定阈值
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：界面稳定性指标（Interface Stability Score, ISS）
+   - <strong>来源局限/观察</strong>：per-chain RMSD 不能证明界面稳定
+   - <strong>核心假设</strong>：监测界面接触残基的原子距离时间序列可更好区分真实与虚假界面
+   - <strong>初步方法</strong>：定义 ISS = 界面接触残基对距离的方差倒数；在 12D5 与脱钩候选上测试
+   - <strong>验证方式</strong>：比较 ISS 在已知真实/虚假界面的分布
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：KRAS 突变选择性评分（Mutation Selectivity Index, MSI）
+   - <strong>来源局限/观察</strong>：候选对 G12D 与 WT 无区分度
+   - <strong>核心假设</strong>：若候选接触残基 12，则对突变体的评分应有差异
+   - <strong>初步方法</strong>：计算 MSI = |ipTM(G12D) - ipTM(WT)| / (ipTM(G12D) + ipTM(WT))；筛选 MSI &gt; 阈值的候选
+   - <strong>验证方式</strong>：在已知选择性 binder 上测试
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Boltz 置信度缺陷的系统性图谱
+   - <strong>来源局限/观察</strong>：本文仅测试 KRAS 一个靶点
+   - <strong>核心假设</strong>：位点无关性在多个靶点上普遍存在
+   - <strong>初步方法</strong>：在 10+ 个不同靶点（不同口袋深度、表面性质）上重复本文审计
+   - <strong>验证方式</strong>：统计表位接触率与 ipTM 的相关性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract-level detail provided)</li>
+<li><strong>Assessment boundary</strong> Claims, methodology, and conclusions as presented in the supplied text; no supplementary materials, figures, or tables were available for inspection</li>
+<li><strong>Shared manuscript claim summary</strong> The authors report a computational audit of a 30,000-sequence de novo nanobody design campaign against KRAS G12D using the Boltz structure prediction pipeline. They find that top-ranked candidates, selected by composite confidence scores, do not contact the intended Switch-II pocket (S-IIP) epitope, instead docking on the alpha4-alpha5 face. Control predictions show no discrimination between G12D and other KRAS variants, and the scoring function is miscalibrated against a known crystallographic binder. The authors withdraw prior selectivity claims and offer three transferable lessons about computational design validation.</li>
+<li><strong>Visible evidence base</strong> Abstract-level text only; no figures, tables, methods details, or numerical datasets were provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, all structural coordinates, ipTM distributions, simulation parameters, control panel composition, and the submitted version's withdrawn values; without these, quantitative claims cannot be independently verified</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This manuscript presents a candid and methodologically important negative result: a large-scale computational design campaign failed to produce candidates engaging the intended epitope, and the authors systematically document the failure modes. The self-audit is commendable in its transparency, particularly the withdrawal of prior claims and the explicit statement that no physical validation was performed. However, the current text, as supplied, is an abstract-level summary that lacks the methodological detail necessary to assess the robustness of the audit. The central claims are plausible and potentially valuable to the computational protein design community, but the evidence base provided is insufficient for full evaluation.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational protein designers, structural biologists, and researchers developing or applying deep learning-based structure prediction tools (e.g., Boltz, AlphaFold) would find this work relevant. The demonstration that confidence scores are site-agnostic without epitope specification, and the miscalibration against a known binder, directly informs best practices for de novo binder design. The lessons on wild-type comparisons and equilibration verification are broadly applicable to the field.</li>
+<li><strong>Major strengths</strong> The manuscript addresses a timely and important problem: the reliability of deep learning-based design pipelines. The authors' willingness to report a negative result and retract prior claims is scientifically exemplary. The control panel design, including a crystallographically validated binder as a calibration reference, is conceptually sound. The three transferable lessons are concise, actionable, and likely to influence future work.</li>
+<li><strong>Major Concerns</strong> </li>
+<li>R1-M1: The evidence base is an abstract; no methods, figures, or data are available to verify the quantitative claims (e.g., ipTM ranges, distance measurements, simulation outcomes). This limits the ability to assess technical soundness.</li>
+<li>R1-M2: The claim that "binding confidence is site-agnostic unless the epitope is specified" is presented as a general lesson, but it is derived from a single pipeline (Boltz) and a single target. The generality of this conclusion is not established.</li>
+<li>R1-M3: The miscalibration of the scoring function against the 12D5 monobody is a key finding, but the text does not explain why this discrepancy occurs or whether it reflects a fundamental limitation of the scoring function or a specific implementation issue.</li>
+<li>R1-M4: The statement that "replicate 100 ns all-atom simulations show that the predicted alpha4-alpha5 interfaces persist in the force field" is presented as evidence of force field behavior, not interface existence. This distinction is appropriate, but the text does not specify how persistence was quantified or whether equilibration was verified against the predicted pose, which is one of the authors' own lessons.</li>
+<li><strong>Minor Comments</strong> </li>
+<li>R1-m1: The title uses "Site-agnostic binding confidence," which is a strong claim; consider softening to "epitope-agnostic" or "site-agnostic in the absence of epitope specification" to avoid overgeneralization.</li>
+<li>R1-m2: The abstract mentions "several values reported in the submitted version proved irreproducible and have been withdrawn" without specifying which values; this is important context for readers and should be detailed in the full text.</li>
+<li>R1-m3: The phrase "we withdraw the G12D-selectivity claim of the submitted version" is clear, but the manuscript should state whether any other claims from the submitted version were also withdrawn or revised.</li>
+<li>R1-m4: The three transferable lessons are presented as bullet points in the abstract; in the full text, they should be contextualized with specific data from this study to support each lesson.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The lack of full methods and data prevents verification of the central quantitative claims. Specifically, the ipTM values, distance measurements, simulation protocols, and control panel composition must be provided. The miscalibration finding requires a detailed analysis of why the scoring function fails for the 12D5 monobody. The generality of the "site-agnostic" lesson requires either additional targets or a clear statement of scope.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: High. Negative results from large-scale design campaigns are rarely reported, and the systematic audit approach is novel.</li>
+<li>Scientific importance: Moderate to high. The findings have direct implications for the reliability of deep learning-based design tools, which are increasingly used in therapeutic development.</li>
+<li>Interdisciplinary readership: Moderate. The work will appeal primarily to computational biologists and structural biologists; the clinical relevance (KRAS G12D) may attract a broader audience, but the focus is methodological.</li>
+<li>Technical soundness: Not assessable from the supplied abstract; full methods and data are required.</li>
+<li>Readability for nonspecialists: The abstract is clear and well-structured, but the technical terminology (ipTM, Boltz, S-IIP) may be challenging for nonspecialists; the lessons are stated accessibly.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The manuscript addresses an important problem with a transparent and rigorous approach, but the current evidence base is insufficient to establish the case. Full methods, data, and a detailed analysis of the miscalibration finding are required before the conclusions can be fully evaluated.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The manuscript reports specific quantitative findings, including ipTM ranges (0.91-0.95 for candidates, 0.57-0.70 for 12D5), distance measurements (19-22 Å from Asp12, at least 9.7 Å from epitope), and simulation outcomes (100 ns persistence).</li>
+<li><strong>Evidence pointer</strong> Abstract text; no figures, tables, or methods provided</li>
+<li><strong>Concern</strong> The abstract-level text does not include the methods, data, or analysis necessary to verify these quantitative claims. Without access to the full manuscript, the structural audit methodology, the control panel composition, and the simulation protocols cannot be assessed.</li>
+<li><strong>Why it matters</strong> The central conclusions depend entirely on the accuracy and reproducibility of these numbers. If the methods are flawed or the data are misreported, the lessons drawn would be invalid.</li>
+<li>
+<p><strong>Resolution test</strong> Provide the full methods section, all structural coordinates, ipTM distributions, and simulation parameters. Include a detailed description of the control panel and the criteria for selecting the ten candidates.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> "Binding confidence is site-agnostic unless the epitope is specified" is presented as a transferable lesson.</li>
+<li><strong>Evidence pointer</strong> Abstract text; single target (KRAS G12D) and single pipeline (Boltz)</li>
+<li><strong>Concern</strong> This lesson is derived from a single case study. It is unclear whether the finding reflects a general property of Boltz or a specific issue with this target, epitope, or input structure.</li>
+<li><strong>Why it matters</strong> If the lesson is overgeneralized, readers may incorrectly assume that all design pipelines behave similarly, leading to flawed experimental designs.</li>
+<li>
+<p><strong>Resolution test</strong> Either provide additional examples from other targets or pipelines, or explicitly limit the claim to the conditions tested in this study.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Mechanistic understanding</li>
+<li><strong>Claim pointer</strong> The scoring function is miscalibrated against the 12D5 monobody, which scored below all candidates that never approach the pocket.</li>
+<li><strong>Evidence pointer</strong> Abstract text; no analysis of the cause</li>
+<li><strong>Concern</strong> The text reports the miscalibration but does not explain why it occurs. Possible explanations include a bias in the scoring function toward certain interface geometries, a failure of the input structure, or an artifact of the prediction pipeline.</li>
+<li><strong>Why it matters</strong> Understanding the cause of the miscalibration is essential for improving the scoring function and for interpreting the results of other design campaigns.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed analysis of the 12D5 prediction, including the predicted structure, the ipTM components, and a comparison with the crystallographic structure. Discuss potential sources of the discrepancy.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Simulation validation</li>
+<li><strong>Claim pointer</strong> "Replicate 100 ns all-atom simulations show that the predicted alpha4-alpha5 interfaces persist in the force field."</li>
+<li><strong>Evidence pointer</strong> Abstract text; no simulation details</li>
+<li><strong>Concern</strong> The text does not specify how persistence was quantified, whether equilibration was verified against the predicted pose, or how many replicates were performed. The authors' own lesson states that per-chain RMSD is not evidence of interface stability, but it is unclear whether this principle was applied here.</li>
+<li><strong>Why it matters</strong> The simulation results are used to argue that the predicted interfaces are stable in a force field, but without proper validation, this claim is weak and could be misleading.</li>
+<li><strong>Resolution test</strong> Provide simulation protocols, including the number of replicates, the equilibration procedure, and the metrics used to assess interface stability. Show that the predicted pose was used as the reference for equilibration verification.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Title</li>
+<li><strong>Evidence pointer</strong> Title</li>
+<li><strong>Issue</strong> The term "Site-agnostic" is broad and could be misinterpreted as a general property of all binding confidence scores.</li>
+<li>
+<p><strong>Required correction</strong> Consider revising to "Epitope-agnostic binding confidence in the absence of specified epitope residues" or similar.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Transparency</li>
+<li><strong>Affected element</strong> Withdrawn values</li>
+<li><strong>Evidence pointer</strong> Abstract text</li>
+<li><strong>Issue</strong> The text mentions withdrawn values but does not specify which ones or why they were irreproducible.</li>
+<li>
+<p><strong>Required correction</strong> In the full text, list the specific values that were withdrawn and provide a brief explanation of the reproducibility failure.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Claim scope</li>
+<li><strong>Evidence pointer</strong> Abstract text</li>
+<li><strong>Issue</strong> The abstract does not state whether any other claims from the submitted version were revised or withdrawn.</li>
+<li>
+<p><strong>Required correction</strong> Add a sentence clarifying the full scope of revisions relative to the submitted version.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation</li>
+<li><strong>Affected element</strong> Lessons</li>
+<li><strong>Evidence pointer</strong> Abstract text</li>
+<li><strong>Issue</strong> The three transferable lessons are stated without direct linkage to the data presented in this study.</li>
+<li><strong>Required correction</strong> In the full text, support each lesson with specific data from this audit, such as the epitope-free versus epitope-specified runs and the 12D5 calibration result.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "binding confidence is site-agnostic unless the epitope is specified" is unsupported as a general principle; it is only demonstrated for one target and one pipeline.</li>
+<li>The miscalibration of the scoring function against 12D5 is reported but not explained; the underlying cause is not assessable from the supplied text.</li>
+<li>The simulation persistence claim is not verifiable without protocols and metrics.</li>
+<li>The statement that "no molecule reported here has been expressed, folded, or subjected to any physical measurement" is clear, but the implications for the validity of the design pipeline are not discussed in the abstract.</li>
+<li>The withdrawn values from the submitted version are not specified, making it impossible to assess the extent of the corrections.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

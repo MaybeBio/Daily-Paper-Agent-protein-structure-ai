@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrating physics-based modeling and artificial intelligence in protein structure and interaction analysis. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Integrating physics-based modeling and artificial intelligence in protein structure and interaction analysis.</h1>
+      <div class="meta">Bove, Samantha; Cimichella, Davide; Loizzo, Stefano; Scaglione, Valeria; Sgobba, Maria Noemi; Guerra, Lorenzo; Volpicella, Mariateresa; Schiavoni, Giovanna; Massafra, Raffaella; Mazzia, Francesca; De Grassi, Anna; Mattei, Fabrizio; Pierri, Ciro Leonardo</div>
+      <div class="meta muted">
+        
+        <span class="journal">Briefings in bioinformatics</span>
+        · 2026-12-01
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43115050/">原文</a>
+      </div>
+      <p class="one-liner">该综述系统比较了经典物理建模（同源建模、对接、MD、能量计算）与AI方法（AlphaFold等）在蛋白质结构和相互作用分析中的应用，强调二者互补，虽为综述但紧扣蛋白质结构计算主题，方法覆盖全面。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Computational three-dimensional molecular modeling has long played a central role in structural biology, enabling the exploration of protein structure and molecular interactions in the absence of complete experimental data. Classical approaches such as comparative modeling, protein-ligand docking, protein-protein docking, molecular dynamics, and interaction energy calculations span structure-based, empirical/statistical, and physics-based frameworks and have traditionally been implemented through expert-driven workflows. In recent years, artificial intelligence (AI)-based methods have profoundly altered this landscape, achieving highly accurate predictions of protein structures and, increasingly, molecular complexes. In this review, we present a critical overview of established computational strategies for 3D molecular modeling, focusing on fold recognition-based comparative modeling, protein-ligand docking using AutoDock4, protein-protein docking with ClusPro, and interaction energy evaluation with FoldX and Rosetta. These approaches are discussed in comparison with automated servers and AI-based tools, including AlphaFold and related methods. A further section discusses the set-up of chemical libraries, examining descriptor-driven filtering approaches and structure-based screening workflows exploiting emerging multimodal molecular representation strategies. Rather than positioning AI as a replacement for classical methodologies, we highlight the continued relevance of expert-guided modeling, particularly for hypothesis-driven research, mechanistic interpretation, and integration with experimental data. The complementary use of physics-based and AI-assisted approaches is discussed as a promising direction for future developments in computational structural biology.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">计算三维分子建模长期以来在结构生物学中扮演核心角色，使得在缺乏完整实验数据的情况下探索蛋白质结构和分子相互作用成为可能。经典方法如同源建模 (comparative modeling)、蛋白质-配体对接 (protein-ligand docking)、蛋白质-蛋白质对接 (protein-protein docking)、分子动力学 (molecular dynamics) 和相互作用能计算，涵盖基于结构、经验/统计和基于物理的框架，并传统上通过专家驱动的工作流程实施。近年来，基于人工智能 (AI) 的方法深刻改变了这一格局，实现了蛋白质结构且日益增多的分子复合物的高精度预测。在本综述中，我们对已建立的3D分子建模计算策略进行了批判性概述，重点关注基于折叠识别的同源建模、使用AutoDock4的蛋白质-配体对接、使用ClusPro的蛋白质-蛋白质对接，以及使用FoldX和Rosetta的相互作用能评估。这些方法与自动化服务器和基于AI的工具（包括AlphaFold及相关方法）进行了比较讨论。另一部分讨论了化学库的设置，考察了描述符驱动的过滤方法和利用新兴多模态分子表示策略的基于结构的筛选流程。我们并未将AI定位为经典方法的替代品，而是强调专家引导建模的持续相关性，特别是在假设驱动研究、机制解释和与实验数据整合方面。基于物理和AI辅助方法的互补使用被讨论为计算结构生物学未来发展的有前景方向。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Integrating physics-based modeling and artificial intelligence in protein structure and interaction analysis</li>
+<li><strong>作者与单位</strong>: Bove, Samantha; Cimichella, Davide; Loizzo, Stefano; Scaglione, Valeria; Sgobba, Maria Noemi; Guerra, Lorenzo; Volpicella, Mariateresa; Schiavoni, Giovanna; Massafra, Raffaella; Mazzia, Francesca; De Grassi, Anna; Mattei, Fabrizio; Pierri, Ciro Leonardo（单位未在摘要中提供）</li>
+<li><strong>期刊/预印本平台</strong>: Briefings in Bioinformatics</li>
+<li><strong>年份</strong>: 2026-12-01（在线发表日期）</li>
+<li><strong>论文类型</strong>: 综述（Review）</li>
+<li><strong>领域</strong>: 计算结构生物学；蛋白质结构预测与相互作用分析；AI × 物理建模融合</li>
+<li><strong>关键词</strong>: 未提供（摘要中未列出）</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1093/bib/bbag662</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 未提供（文中提及补充材料，但未公开数据链接）</li>
+<li><strong>阅读日期</strong>: 2026-05-14（按当前日期）</li>
+<li><strong>在课题方向中的位置</strong>: 本文是一篇方法学综述，系统梳理了从经典物理建模（同源建模、分子对接、分子动力学、相互作用能计算）到 AI 预测（AlphaFold、RoseTTAFold）的谱系，并明确提出二者互补而非替代的立场。对本课题（蛋白质结构相关计算研究 × AI/物理模拟）而言，本文提供了整合框架、工具选择指南和专家判断在流程中的定位，属于「方法论整合与批判性审视」类文献。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过综述比较建模、对接（蛋白-配体/蛋白-蛋白）、相互作用能计算（FoldX/Rosetta）与 AI 结构预测（AlphaFold/RoseTTAFold）的方法论基础与适用边界，主张以专家引导的整合流程（AI 生成结构假设 + 物理建模验证与精修 + 实验数据校准）替代单一工具依赖，并以 KRAS G12C 配体优先化和 ST2/IL-33 复合物评估等案例说明该整合策略的可行性。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 在 AI 结构预测方法（如 AlphaFold）取得突破性进展的背景下，经典物理建模方法（同源建模、对接、MD、能量计算）是否仍具有不可替代的价值？二者应如何整合以形成可靠的计算结构生物学工作流？</li>
+<li><strong>为什么重要</strong>: 结构生物学研究日益依赖计算预测，但 AI 方法在构象多样性、配体诱导拟合、膜蛋白状态选择性、突变效应定量评估等方面存在系统性局限；盲目依赖单一工具会导致错误的结构假设和生物学结论。</li>
+<li><strong>现有方法为何不足</strong>: </li>
+<li>纯 AI 方法：训练数据偏差（PDB 构象覆盖不均）、缺乏能量解释、对柔性区域和非常规构象（如转运蛋白的多种状态）预测不可靠、不提供热力学参数。</li>
+<li>纯物理方法：计算成本高、对模板依赖强（序列一致性 &lt;20-25% 时精度急剧下降）、需要专家干预且难以自动化。</li>
+<li><strong>精确的「Can ... ?」研究问题</strong>: Can physics-based modeling and AI-based prediction be integrated into a coherent, expert-guided workflow that outperforms either paradigm alone for protein structure and interaction analysis?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络主要基于本文框架，标注为「仅本文框架」；部分节点经外部知识核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期物理/比较建模</td>
+<td>同源建模（SWISS-MODEL, MODELLER）、折叠识别（pGenThreader, I-TASSER, foldseek）</td>
+<td>可解释、可控制、整合生化知识</td>
+<td>依赖模板质量、低序列一致性时精度差、需专家干预</td>
+<td>保留为专家引导流程的基础层</td>
+</tr>
+<tr>
+<td>经典对接与能量计算</td>
+<td>AutoDock4/Vina（蛋白-配体）、ClusPro/GRAMM-X/PatchDock（蛋白-蛋白）、FoldX/Rosetta（能量评估）</td>
+<td>提供构象采样与热力学估计、可解释性强</td>
+<td>打分函数近似、计算成本高、对输入结构敏感</td>
+<td>作为 AI 结构假设的验证与精修层</td>
+</tr>
+<tr>
+<td>AI 结构预测</td>
+<td>AlphaFold2、RoseTTAFold、AF-Multimer</td>
+<td>单链预测精度接近实验、速度快、自动化</td>
+<td>训练数据偏差、单构象输出、缺乏能量信息、对柔性/非常规状态不可靠</td>
+<td>作为高质量结构假设的生成层</td>
+</tr>
+<tr>
+<td>AI 增强的整合方法</td>
+<td>AlphaFill（配体转移）、DiffDock/Uni-Mol Dock（AI 对接）、Boltz-2（AI 亲和力预测）、多模态分子表示（指纹+图像+GNN）</td>
+<td>结合 AI 速度与物理/化学约束</td>
+<td>新兴方法验证不充分、仍需独立基准测试</td>
+<td>代表未来方向，但需与经典方法互补使用</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>: AI 不是物理建模的替代品，而是重新定义了结构生物学研究的起点——AI 提供高质量结构假设，物理方法提供能量解释、构象多样性和机制验证，专家判断负责整合与决策。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 预测的构象偏差</td>
+<td>AlphaFold 对构象切换蛋白、膜转运蛋白的多种功能状态预测不可靠，即使 pLDDT 分数高</td>
+<td>训练数据（PDB）中某些家族特定构象过度代表，模型隐式「平均」多种构象</td>
+<td>Introduction 节；Fig. 1 中 SLC25A 家族示例</td>
+</tr>
+<tr>
+<td>AI 缺乏能量信息</td>
+<td>预测结构不提供结合亲和力、突变效应等热力学参数</td>
+<td>AI 是模式识别系统，不执行自由能最小化</td>
+<td>"AI-based modeling of molecular complexes" 节</td>
+</tr>
+<tr>
+<td>对接打分函数的近似性</td>
+<td>AD4 结合能预测标准误差 ~2.5 kcal/mol；打分分数不能直接解释为实验亲和力</td>
+<td>经验参数化、隐式溶剂模型、熵处理简化</td>
+<td>"Docking with AutoDock4" 节</td>
+</tr>
+<tr>
+<td>低序列一致性时比较建模失效</td>
+<td>序列一致性 &lt;20-25% 时建模精度急剧下降</td>
+<td>模板检测和比对质量不足</td>
+<td>"Strengths, limitations, and use cases" 节</td>
+</tr>
+<tr>
+<td>化学库质量影响虚拟筛选可靠性</td>
+<td>库的多样性、化学相关性不足导致筛选结果偏差</td>
+<td>库设计常被忽视，缺乏系统化构建流程</td>
+<td>"Chemical library design" 节</td>
+</tr>
+<tr>
+<td>蛋白-蛋白 docking 的构象柔性处理不足</td>
+<td>刚性对接无法捕捉诱导拟合和构象重排</td>
+<td>计算成本限制、打分函数对柔性惩罚不足</td>
+<td>"Challenges in modeling protein-protein interactions" 节</td>
+</tr>
+<tr>
+<td>新兴 AI 工具验证不充分</td>
+<td>DiffDock、Boltz-2 等性能评估局限于有限基准集</td>
+<td>缺乏独立、大规模、跨化学空间的验证</td>
+<td>"Protein-ligand complex prediction" 节</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>: 本文是一篇综述，系统比较了经典物理建模工具（SWISS-MODEL、MODELLER、AutoDock4、ClusPro、FoldX、Rosetta）与 AI 工具（AlphaFold、RoseTTAFold、DiffDock、Boltz-2）的原理、适用场景和局限，并提出一个整合框架（Fig. 6）：AI 生成结构假设 → 物理方法验证/精修/能量评估 → 专家整合实验数据与多源证据 → 迭代优化。</p>
+<p><strong>2) 核心洞察</strong>: 
+- AI 和物理建模不是竞争关系，而是解决不同层次的问题：AI 擅长从序列到静态结构的映射（利用进化信息），物理方法擅长从结构到动态/能量/机制的推理。
+- 专家判断是整合的关键环节——不是简单的「AI 优先，物理验证」，而是根据具体生物学问题（如构象状态、突变效应、配体选择性）动态选择工具组合。
+- 化学库设计和输入结构质量是虚拟筛选中最被低估的变量，其影响往往超过算法选择本身。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>: 
+- 对结构预测/设计课题的启示：单一指标（如 pLDDT）不能作为结构可靠性的充分证据，需要结合物理能量评估和实验约束进行交叉验证。
+- 对构象采样/生成的启示：AI 生成的单一结构应作为构象采样的起点而非终点，MD/增强采样（metadynamics、REMD、GaMD）可以探索 AI 无法覆盖的替代状态。
+- 对分子对接的启示：AI 对接工具（DiffDock）的快速构象生成能力与经典打分函数的能量评估能力可以互补，形成「AI 采样 + 物理打分」的混合流程。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: 蛋白质序列（用于 AI 预测）、实验结构或同源模型（用于对接和能量计算）、化学库（用于虚拟筛选）、突变/功能数据（用于验证）</li>
+<li><strong>输出</strong>: 结构模型、对接构象、结合亲和力估计、突变效应预测、机制假设</li>
+<li><strong>模块</strong>:
+  1. 结构预测模块：AI（AlphaFold/RoseTTAFold）与比较建模（SWISS-MODEL/MODELLER）并行或互补
+  2. 结合位点识别模块：几何方法（CASTp、Fpocket、DoGSiteScorer、P2Rank）
+  3. 对接模块：蛋白-配体（AutoDock4/Vina）、蛋白-蛋白（ClusPro/GRAMM-X/PatchDock）、AI 对接（DiffDock/Uni-Mol Dock）
+  4. 能量评估模块：FoldX（快速突变扫描）、Rosetta（精修与设计）、MD/增强采样（构象探索）
+  5. 化学库设计模块：描述符过滤、多模态表示（指纹+图像+GNN）
+  6. 专家整合层：多源证据交叉验证、实验数据校准、迭代优化</li>
+<li><strong>训练</strong>: 不适用（综述，不涉及新模型训练）</li>
+<li><strong>工具</strong>: AutoDock4、AutoDock Vina、ClusPro、GRAMM-X、PatchDock、FoldX、Rosetta、AlphaFold、RoseTTAFold、DiffDock、Uni-Mol Dock、AlphaFill、Boltz-2、SWISS-MODEL、MODELLER、Swiss-PDBViewer、pGenThreader、I-TASSER、foldseek、CASTp、Fpocket、DoGSiteScorer、P2Rank、RDKit</li>
+<li><strong>假设</strong>: </li>
+<li>结构比序列更保守，同源模板可用于建模</li>
+<li>能量函数可以近似真实物理相互作用</li>
+<li>AI 模型从训练数据中学习的模式可泛化到新序列</li>
+<li>多工具交叉验证可降低单一方法的系统偏差</li>
+<li><strong>流程</strong>: 序列 → AI/比较建模生成结构假设 → 结合位点预测 → 对接采样 → 能量评估/精修 → 专家整合实验数据 → 最终模型/假设</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比较建模（SWISS-MODEL/MODELLER）</td>
+<td>基于同源模板构建结构模型</td>
+<td>提供可解释、可控制的结构假设，整合生化知识</td>
+<td>输入：序列+模板；输出：结构模型</td>
+<td>"Comparative protein structure modeling" 节</td>
+<td>预期影响：失去对模板选择和比对质量的精细控制，低一致性场景无替代方案</td>
+</tr>
+<tr>
+<td>AI 结构预测（AlphaFold/RoseTTAFold）</td>
+<td>从序列直接预测结构</td>
+<td>高精度、速度快、无需模板</td>
+<td>输入：序列+MSA；输出：结构+pLDDT</td>
+<td>"AI-based modeling" 节</td>
+<td>预期影响：失去高质量结构假设来源，尤其对无同源模板蛋白</td>
+</tr>
+<tr>
+<td>结合位点预测（CASTp/Fpocket/DoGSiteScorer/P2Rank）</td>
+<td>识别潜在配体结合口袋</td>
+<td>缩小对接搜索空间，提高效率</td>
+<td>输入：结构；输出：候选口袋</td>
+<td>"Protein-ligand docking" 节</td>
+<td>预期影响：对接搜索空间增大，效率降低，可能遗漏低排名但真实的位点</td>
+</tr>
+<tr>
+<td>蛋白-配体对接（AutoDock4/Vina）</td>
+<td>预测配体结合构象</td>
+<td>提供构象采样和相对排序</td>
+<td>输入：受体+配体；输出：构象+打分</td>
+<td>"Docking with AutoDock4" 节</td>
+<td>实测：AD4 在 2025 年激酶基准中 &lt;50% 成功率（2Å RMSD 阈值）；预期影响：失去透明可解释的构象采样</td>
+</tr>
+<tr>
+<td>蛋白-蛋白对接（ClusPro）</td>
+<td>预测蛋白复合物结构</td>
+<td>处理大分子界面和多种能量权重</td>
+<td>输入：两个蛋白结构；输出：复合物模型</td>
+<td>"Protein-protein docking" 节</td>
+<td>预期影响：失去对蛋白复合物的系统采样能力</td>
+</tr>
+<tr>
+<td>能量评估（FoldX/Rosetta）</td>
+<td>计算突变效应和相互作用能</td>
+<td>提供热力学解释和突变筛选</td>
+<td>输入：结构+突变；输出：ΔΔG</td>
+<td>"Estimation of protein-protein interaction energies" 节；Fig. 5 SARS-CoV-2 案例</td>
+<td>预期影响：失去突变效应的定量评估能力，无法区分中性突变与功能突变</td>
+</tr>
+<tr>
+<td>MD/增强采样（metadynamics/REMD/GaMD）</td>
+<td>探索构象空间</td>
+<td>捕捉 AI 单结构预测无法覆盖的替代状态</td>
+<td>输入：结构；输出：构象系综</td>
+<td>"Integration with classical modeling workflows" 节</td>
+<td>预期影响：失去对柔性蛋白、诱导拟合、构象转换的探索能力</td>
+</tr>
+<tr>
+<td>化学库设计（多模态表示）</td>
+<td>系统化构建筛选库</td>
+<td>库质量决定虚拟筛选上限</td>
+<td>输入：化合物集合；输出：优先化子集</td>
+<td>"Chemical library design" 节；KRAS G12C 案例</td>
+<td>预期影响：筛选结果偏差，错过非常规但有效的化学型</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用。本文为综述，未提出新的数学模型或公式。涉及的定量概念（如 ΔΔG、RMSD、pLDDT）均为已有定义，文中未给出具体公式。</p>
+<h2>10 实验设计与证据链</h2>
+<blockquote>
+<p>注：本文为综述，无原始实验。以下为文中引用的案例与评估。</p>
+</blockquote>
+<ul>
+<li><strong>数据集/群体</strong>: </li>
+<li>PDB（蛋白质结构数据库）——作为 AI 训练数据和结构评估参考</li>
+<li>2025 年激酶-配体复合物基准（用于 AD4 评估）</li>
+<li>CAPRI 基准（用于蛋白-蛋白对接评估）</li>
+<li>SARS-CoV-2 刺突蛋白-ACE2/抗体相互作用案例</li>
+<li>SLC25A 线粒体载体家族（构象偏差案例）</li>
+<li>KRAS G12C 突变体（化学库筛选案例）</li>
+<li><strong>指标</strong>: RMSD（均方根偏差）、CAPRI 指标（Fnat、I-RMSD、L-RMSD）、pLDDT、ΔΔG、AUC、富集因子（EF）</li>
+<li><strong>基线</strong>: 各工具的标准默认参数（未提供具体数值）</li>
+<li><strong>评测协议</strong>: 文献综述中引用的已发表基准测试和案例研究</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验/案例</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SLC25A 家族构象分析</td>
+<td>AI 预测对多构象蛋白存在偏差</td>
+<td>AlphaFold 预测 vs 已知晶体结构</td>
+<td>仅一种构象被代表，其他功能状态缺失</td>
+<td>AI 预测可能「平均」训练数据中的构象</td>
+<td>不能推广到所有多构象蛋白</td>
+<td>Fig. 1；"AI-based modeling" 节</td>
+</tr>
+<tr>
+<td>AD4 激酶基准（2025）</td>
+<td>AD4 在挑战性体系中的 pose 预测能力</td>
+<td>AD4 vs 现代工具</td>
+<td>&lt;50% 成功率（2Å RMSD 阈值）</td>
+<td>AD4 在柔性位点存在局限</td>
+<td>不能否定 AD4 在简单体系中的有效性</td>
+<td>"Docking with AutoDock4" 节</td>
+</tr>
+<tr>
+<td>ST2/IL-33 复合物（PDB: 4KC3）</td>
+<td>ClusPro 预测质量</td>
+<td>ClusPro 模型 vs 实验结构</td>
+<td>CAPRI "Acceptable" 级别</td>
+<td>ClusPro 可生成合理复合物模型</td>
+<td>单个案例不能证明普适精度</td>
+<td>Fig. 4；Table 3</td>
+</tr>
+<tr>
+<td>SARS-CoV-2 刺突-ACE2/抗体界面</td>
+<td>FoldX/Rosetta 能量评估与实验一致</td>
+<td>计算 ΔΔG vs 实验结合数据</td>
+<td>一致的趋势（具体数值未提供）</td>
+<td>能量计算可辅助机制解释</td>
+<td>不能替代实验亲和力测定</td>
+<td>Fig. 5；"FoldX-based interaction energy calculations" 节</td>
+</tr>
+<tr>
+<td>KRAS G12C 配体优先化</td>
+<td>多模态表示+共识筛选的有效性</td>
+<td>多模态 vs 单模态筛选</td>
+<td>成功识别候选化合物（具体指标未提供）</td>
+<td>多模态策略可提高筛选鲁棒性</td>
+<td>案例规模有限，需更大验证</td>
+<td>"Multimodal molecular representation strategies" 节；Fig. 2</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文结论仅适用于计算结构生物学中结构预测、对接和相互作用能评估的方法论选择，不涉及实验结构测定技术的比较。</li>
+<li><strong>oracle/真值输入</strong>: 文中引用的实验结构（如 PDB 条目）和实验结合数据作为验证基准；AI 工具使用 MSA 和序列作为输入。</li>
+<li><strong>端到端状态</strong>: 本文提出的整合框架（Fig. 6）是概念性流程，未实现为可运行的端到端工具；各模块仍需独立运行和专家协调。</li>
+<li><strong>算力成本</strong>: 文中定性指出 MD/增强采样计算成本高，但未提供具体数值。</li>
+<li><strong>历史数据依赖</strong>: AI 方法依赖 PDB 训练数据，其覆盖偏差（如特定构象过度代表）是系统性局限。</li>
+<li><strong>模型依赖</strong>: 结论基于对现有工具（AlphaFold、AutoDock4、ClusPro、FoldX、Rosetta 等）的文献评估，不涉及新模型。</li>
+<li><strong>最难情形</strong>: 构象切换蛋白、膜蛋白多状态、瞬时蛋白-蛋白相互作用、诱导拟合主导的配体结合。</li>
+<li><strong>群体/领域边界</strong>: 结论主要适用于可溶性蛋白和已知折叠类型的体系；对全新折叠、无序蛋白、RNA-蛋白相互作用等场景的适用性未充分讨论。</li>
+<li><strong>不确定性</strong>: 文中多处强调「需要独立验证」「案例规模有限」，如 Boltz-2 的亲和力预测、DiffDock 的泛化能力。</li>
+<li><strong>有边界的复述</strong>: 在现有工具条件下，AI 结构预测可作为高质量起点，但必须结合物理建模（对接、能量计算、MD）进行验证和精修，且整个过程需要专家判断来整合多源证据；这一结论适用于有足够同源信息和训练数据覆盖的蛋白质体系，对数据稀缺或构象高度动态的体系，物理建模和实验约束的重要性进一步增加。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 预测的构象偏差</td>
+<td>AlphaFold 对构象切换蛋白、膜转运蛋白多状态预测不可靠</td>
+<td>结合 MD/增强采样探索替代构象</td>
+<td>"AI-based modeling" 节；Fig. 1</td>
+</tr>
+<tr>
+<td>AI 缺乏能量信息</td>
+<td>预测结构不提供热力学参数</td>
+<td>与 FoldX/Rosetta 等能量评估工具整合</td>
+<td>"AI-based modeling" 节</td>
+</tr>
+<tr>
+<td>新兴 AI 工具验证不足</td>
+<td>DiffDock、Boltz-2 等评估局限于有限基准</td>
+<td>需在 CASF-2016、PoseBusters、DUD-E、LIT-PCBA 等标准数据集上独立验证</td>
+<td>"Protein-ligand complex prediction" 节</td>
+</tr>
+<tr>
+<td>增强采样方法计算成本高</td>
+<td>metadynamics、REMD、GaMD 等计算开销大</td>
+<td>发展更高效的采样策略</td>
+<td>"Integration with classical modeling workflows" 节</td>
+</tr>
+<tr>
+<td>化学库设计的主观性</td>
+<td>描述符阈值和筛选标准缺乏统一标准</td>
+<td>发展更系统化的多模态表示和共识策略</td>
+<td>"Chemical library design" 节</td>
+</tr>
+<tr>
+<td>专家判断的不可替代性</td>
+<td>整合流程依赖专家经验，难以完全自动化</td>
+<td>开发可量化的决策辅助工具</td>
+<td>"Conclusions" 节</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>综述对 AI 方法的批评主要基于「缺乏能量信息」和「构象偏差」，但未系统量化这些局限在不同蛋白家族中的分布</td>
+<td>AI 的局限可能高度依赖蛋白类型，某些家族（如球状单域蛋白）AI 已接近实验精度</td>
+<td>影响整合策略的优先级——对 AI 高精度区域，物理建模的增量价值有限</td>
+<td>按蛋白家族分层统计 AI 预测精度 vs 实验结构偏差</td>
+<td>"AI-based modeling" 节；Fig. 1</td>
+</tr>
+<tr>
+<td>文中推荐的整合流程（AI→物理验证→专家判断）缺乏明确的决策标准</td>
+<td>何时应信任 AI 结构？何时必须进行 MD 或对接？没有量化阈值</td>
+<td>不同研究者可能对同一结构做出不同判断，影响可重复性</td>
+<td>设计多研究者独立应用该流程的重复性实验</td>
+<td>"Conclusions" 节；Fig. 6</td>
+</tr>
+<tr>
+<td>对经典方法（AD4、ClusPro）的辩护部分基于「透明性」和「可解释性」论证</td>
+<td>可解释性不等于准确性；用户可能更关心预测精度而非机制理解</td>
+<td>若 AI 工具在精度上显著超越经典方法，可解释性优势可能不足以维持经典方法的地位</td>
+<td>在统一基准上比较经典 vs AI 工具的精度与可解释性</td>
+<td>"Docking with AutoDock4" 节</td>
+</tr>
+<tr>
+<td>化学库设计部分强调多模态表示，但未讨论不同表示之间的信息冗余和冲突</td>
+<td>指纹、图像、GNN 可能编码重叠信息，共识策略可能放大共享偏差</td>
+<td>多模态并非天然优于单模态，需验证增量价值</td>
+<td>对比单模态 vs 多模态在相同筛选任务上的性能</td>
+<td>"Multimodal molecular representation strategies" 节</td>
+</tr>
+<tr>
+<td>文中案例（SARS-CoV-2、KRAS G12C）均为高关注度体系，可能不代表一般性</td>
+<td>高关注度体系通常有丰富的实验数据，可能高估计算方法的实用性</td>
+<td>对数据稀缺的新靶点，整合策略的适用性存疑</td>
+<td>在低数据体系中测试整合流程的鲁棒性</td>
+<td>Fig. 2；Fig. 5</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>AI 结构预测的「构象平均」问题</strong>：当训练数据中同一蛋白家族存在多种构象时，AI 模型可能输出一种「平均」构象而非选择特定功能状态。对本课题（构象采样/生成）的启示：AI 预测结构应作为构象空间的锚点而非终点，需结合 MD/增强采样探索替代状态。</p>
+</li>
+<li>
+<p><strong>物理能量评估作为 AI 结构的验证层</strong>：pLDDT 等置信度分数反映的是训练数据中的模式匹配度，而非物理可行性。将 FoldX/Rosetta 的 ΔΔG 计算应用于 AI 预测结构，可以识别出「结构上合理但能量上不可能」的假阳性预测。</p>
+</li>
+<li>
+<p><strong>化学库质量 &gt; 算法选择</strong>：虚拟筛选的成功率更多取决于输入库的化学多样性和药物相似性，而非对接算法本身。对本课题（分子对接）的启示：在优化对接流程前，先系统化构建和过滤化学库。</p>
+</li>
+<li>
+<p><strong>蛋白-蛋白 docking 的「漏斗原则」</strong>：ClusPro 等工具依赖聚类而非单一打分，因为能量景观中近天然构象形成密集簇。这一原则可迁移到 AI 构象生成：对生成的多构象进行聚类，簇中心比单点预测更可靠。</p>
+</li>
+<li>
+<p><strong>专家判断的「整合层」价值</strong>：计算流程中最重要的环节不是工具选择，而是如何将多源证据（AI 预测、对接打分、能量计算、实验突变数据、系统发育信息）整合为一致的生物学结论。对本课题的启示：开发可量化的证据整合框架比追求单一工具的精度更有价值。</p>
+</li>
+<li>
+<p><strong>多模态分子表示的共识策略</strong>：指纹（1D）、图像（2D）、图（GNN）三种表示捕获不同的化学信息，通过共识筛选可减少单一表示的偏差。可迁移到蛋白质-配体相互作用预测：结合序列、结构、物理化学特征的多模态模型可能优于单一架构。</p>
+</li>
+<li>
+<p><strong>膜蛋白和构象动态体系的特殊挑战</strong>：AI 预测对膜蛋白多状态、柔性区域、配体诱导拟合的覆盖不足，这些场景下物理建模（特别是 MD 和增强采样）的增量价值最大。对本课题的启示：根据目标体系的性质动态调整 AI/物理方法的权重。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2 (Jumper et al., 2021, Nature)</strong>: 本文讨论的 AI 结构预测核心工具，其注意力机制和 MSA 特征提取是后续变体（AlphaFold-Multimer、AlphaFold3）的基础。本文指出其单构象输出和训练数据偏差的局限。</li>
+<li><strong>RoseTTAFold (Baek et al., 2021, Science)</strong>: 与 AlphaFold 并列的 AI 预测工具，本文提及作为 AI 方法代表。</li>
+<li><strong>AutoDock4 (Morris et al., 2009, J. Comput. Chem.)</strong>: 经典蛋白-配体对接工具，本文详细讨论其原理、局限和与 AI 工具的互补性。</li>
+<li><strong>ClusPro (Kozakov et al., 2017, Nat. Protoc.)</strong>: 蛋白-蛋白对接平台，本文以其为例说明聚类策略在 docking 中的价值。</li>
+<li><strong>FoldX (Schymkowitz et al., 2005, Nucleic Acids Res.)</strong>: 经验力场，本文强调其在突变效应预测中的效率和验证价值。</li>
+<li><strong>Rosetta (Leman et al., 2020, Nat. Methods)</strong>: 多功能蛋白质建模框架，本文讨论其在界面精修和设计中的灵活性。</li>
+<li><strong>DiffDock (Corso et al., 2023, ICLR)</strong>: AI 对接工具，本文将其归为「AI 采样 + 物理打分」混合策略的代表。</li>
+<li><strong>KRAS G12C 抑制剂研究</strong>: 本文引用的应用案例，连接计算筛选与肿瘤药物发现。</li>
+<li><strong>SARS-CoV-2 刺突-ACE2 相互作用</strong>: 本文引用的验证案例，展示计算结构生物学在传染病研究中的应用。</li>
+<li><strong>CAPRI 评估体系 (Lensink et al., 2021, Proteins)</strong>: 蛋白-蛋白 docking 的标准化评估框架，本文用于讨论 docking 质量评估。</li>
+<li><strong>候选方向（未验证）</strong>: 本文提出的「AI 生成 + 物理验证 + 专家整合」框架与近期「foundation model + 物理约束」趋势（如 AlphaFold3 引入扩散模型、Boltz-2 的端到端亲和力预测）存在潜在冲突，需进一步实证比较。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 构象多样性感知的 AI 结构预测评估框架
+   - <strong>来源局限/观察</strong>: 本文指出 AI 对多构象蛋白预测存在「平均化」问题，但未提供量化评估方法。
+   - <strong>核心假设</strong>: 通过比较 AI 预测结构与同一蛋白家族已知多种构象的 RMSD 分布，可以量化 AI 的构象覆盖度，并预测哪些体系需要 MD 补充采样。
+   - <strong>初步方法</strong>: 选取 SLC25A 家族等已知多构象体系，计算 AlphaFold 预测结构与各实验构象的 RMSD 矩阵，建立「构象覆盖度指数」；将该指数与 MD 模拟的构象采样效率关联。
+   - <strong>验证方式</strong>: 在 3-5 个已知多构象蛋白家族上测试，比较覆盖度指数与实验验证的构象可及性。
+   - <strong>失败模式</strong>: 构象差异可能主要由晶体堆积或突变引起而非溶液态真实差异，导致覆盖度指数失真。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 物理能量过滤的 AI 对接结果重排序策略
+   - <strong>来源局限/观察</strong>: 本文强调 AI 对接工具（DiffDock）速度快但缺乏能量验证，经典打分函数（AD4）精度有限但可解释。
+   - <strong>核心假设</strong>: 将 AI 生成的对接构象作为候选池，用 FoldX/Rosetta 能量函数进行重排序，可同时获得 AI 的采样效率和物理的能量区分度。
+   - <strong>初步方法</strong>: 在激酶-配体基准上，比较 DiffDock 原始排序 vs DiffDock+Rosetta 能量重排序 vs AD4 单独排序的 top-1 成功率。
+   - <strong>验证方式</strong>: 使用 2025 年激酶基准和 CASF-2016 数据集，以实验共晶结构为金标准。
+   - <strong>失败模式</strong>: 能量函数对 AI 生成的非天然构象可能产生误导性低能量，需要先进行结构弛豫。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 多模态共识的化学库优先化工作流
+   - <strong>来源局限/观察</strong>: 本文强调化学库质量对虚拟筛选的决定性作用，但现有库设计多依赖单一表示。
+   - <strong>核心假设</strong>: 结合 1D 描述符、2D 图像、3D 图三种表示的共识筛选，可减少单一表示的偏差，提高命中率。
+   - <strong>初步方法</strong>: 在 DUD-E 和 LIT-PCBA 基准上，比较单模态 vs 多模态共识筛选的富集因子。
+   - <strong>验证方式</strong>: 使用标准基准数据集，以 AUC 和 EF 为指标。
+   - <strong>失败模式</strong>: 多模态共识可能过度过滤，排除非常规但有效的化学型。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 膜蛋白构象状态的 AI-物理混合采样协议
+   - <strong>来源局限/观察</strong>: 本文指出膜蛋白多状态和配体诱导拟合是 AI 预测的薄弱环节，MD 计算成本高。
+   - <strong>核心假设</strong>: 以 AlphaFold 预测结构为起点，用增强采样（metadynamics/REMD）定向探索功能相关构象，可显著降低采样成本。
+   - <strong>初步方法</strong>: 选取 2-3 个已知多构象膜转运蛋白，比较 AlphaFold 单结构 + 短 MD vs AlphaFold + 增强采样的构象覆盖度。
+   - <strong>验证方式</strong>: 与实验捕获的构象状态比较，评估采样效率和准确性。
+   - <strong>失败模式</strong>: 增强采样的集体变量选择不当可能导致采样偏向非功能构象。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 专家判断的量化辅助工具——结构证据整合评分系统
+   - <strong>来源局限/观察</strong>: 本文强调专家判断在整合多源证据中的核心作用，但该过程高度依赖个人经验，难以标准化。
+   - <strong>核心假设</strong>: 将 AI 置信度、能量评估、实验突变数据、系统发育保守性等特征编码为可量化的评分，可部分自动化专家决策过程。
+   - <strong>初步方法</strong>: 收集已发表的结构预测-实验验证案例，训练一个轻量级分类器，预测「结构假设是否可信」。
+   - <strong>验证方式</strong>: 在留出集上比较评分系统 vs 专家判断的一致性。
+   - <strong>失败模式</strong>: 训练数据中的发表偏倚（仅成功案例被发表）可能导致评分系统过于乐观。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, main sections, conclusions, abbreviations, author contributions, conflicts of interest, funding, data availability, AI disclosure, acknowledgements)</li>
+<li><strong>Assessment boundary</strong> Scientific content, technical accuracy, completeness, and clarity of the review article as presented. No assessment of editorial fit or journal-specific policy compliance beyond general Nature-style criteria.</li>
+<li><strong>Shared manuscript claim summary</strong> The manuscript argues that physics-based modeling and AI-based methods are complementary, not competing, in protein structure and interaction analysis. It advocates for expert-guided, integrated workflows combining comparative modeling, docking, interaction energy calculations, and AI prediction, supported by case studies and practical recommendations.</li>
+<li><strong>Visible evidence base</strong> Text descriptions of methods (AutoDock4, ClusPro, FoldX, Rosetta, AlphaFold, etc.), references to figures (Fig. 1–6), tables (Table 1–3), supplementary materials (Supp. Table S1, S2), and case study examples (KRAS G12C, AAC, SARS-CoV-2 spike). No actual figure images, table data, or supplementary files were provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Figure images and captions, table contents, supplementary tables and scripts, full reference list, and any quantitative results or benchmarks. These are essential for verifying claims about performance, case study outcomes, and methodological comparisons.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This is a broad, well-structured review covering comparative modeling, docking, interaction energy estimation, and AI-based prediction. The central thesis, that expert-guided integration of physics-based and AI methods is essential, is timely and reasonable. However, the manuscript suffers from significant incompleteness in the provided text, with several sections appearing as bullet points or placeholders (e.g., "Advantages and current criticisms" lists no content, "Public chemical databases" and "Commercial compound libraries" lack specifics). The case studies are referenced but not described in sufficient detail to evaluate their validity. The review would benefit from more concrete examples, quantitative comparisons, and a clearer articulation of when specific methods should be preferred. The writing is generally clear but occasionally repetitive.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists, structural biologists, and bioinformaticians seeking a practical overview of complementary modeling approaches. Drug discovery researchers interested in structure-based workflows and library design. Graduate students and early-career researchers entering the field who need a conceptual framework for choosing among methods. The practical, expert-opinion-driven perspective may appeal to practitioners, though specialists may find the depth insufficient.</li>
+<li><strong>Major strengths</strong> 1) Timely and relevant topic, addressing the integration of AI and physics-based methods in a balanced manner. 2) Clear conceptual framework distinguishing method classes and their appropriate uses. 3) Practical emphasis on expert judgment and validation, with real-world case study references. 4) Inclusion of chemical library design, often underrepresented in such reviews. 5) Honest acknowledgment of limitations in both AI and classical approaches.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Claim pointer</strong> The manuscript claims to provide a "critical overview" and "coherent modeling strategy," but several sections are incomplete, with bullet points lacking content (e.g., "Advantages and current criticisms" section, "Public chemical databases," "Commercial compound libraries").</li>
+<li><strong>Evidence pointer</strong> Sections "Advantages and current criticisms," "Public chemical databases," "Commercial compound libraries"; location not provided</li>
+<li><strong>Concern</strong> Multiple sections appear as unfinished outlines rather than fully developed content. The "Advantages and current criticisms" subsection under AI-based modeling lists no actual advantages or criticisms. The "Public chemical databases" and "Commercial compound libraries" subsections provide no specific database names, examples, or practical guidance, despite the section title promising such content. This significantly undermines the review's stated goal of providing a practical, critical overview.</li>
+<li><strong>Why it matters</strong> A review article's value lies in its completeness and ability to guide readers. Incomplete sections prevent readers from gaining the promised insights and reduce the manuscript's credibility as a comprehensive resource. The claims of critical analysis and practical guidance are not fully supported by the provided text.</li>
+<li><strong>Resolution test</strong> Provide full content for all bullet-point sections, including specific database names (e.g., ZINC, ChEMBL), vendor examples, and a substantive discussion of AI advantages and criticisms. The manuscript should be complete and self-contained without placeholder text.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence quality</li>
+<li><strong>Claim pointer</strong> The manuscript references case studies (KRAS G12C, AAC, SARS-CoV-2 spike) and figures/tables as evidence for methodological claims, but the provided text lacks sufficient detail to evaluate these claims.</li>
+<li><strong>Evidence pointer</strong> Figures 1–6, Tables 1–3, Supp. Tables S1–S2; location not provided</li>
+<li><strong>Concern</strong> The case studies are mentioned but not described in adequate detail. For example, the KRAS G12C application of multimodal representation is stated to have been "validated" but no results, metrics, or comparison to alternative methods are provided. The ClusPro example (Fig. 4, Table 3) is described as "Acceptable" by CAPRI criteria, but the actual RMSD values and fraction of native contacts are not given in the text. Without access to figures and tables, the reader cannot verify these claims.</li>
+<li><strong>Why it matters</strong> The review's credibility depends on the quality of evidence presented. Vague references to case studies without quantitative details prevent readers from assessing the validity of the authors' recommendations. This is particularly problematic for a review that emphasizes "expert-guided" and "validated" approaches.</li>
+<li><strong>Resolution test</strong> Provide detailed descriptions of case study methods and results, including quantitative metrics (e.g., RMSD values, enrichment factors, binding energies) in the text or ensure figures/tables are fully accessible and referenced with specific data points. The text should be understandable even without the figures.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical depth</li>
+<li><strong>Claim pointer</strong> The manuscript claims to distinguish "strictly physics-based" from "empirical/statistical" and "AI-based" methods, but the technical distinctions are not consistently maintained or explained in sufficient depth.</li>
+<li><strong>Evidence pointer</strong> Sections "Evolution of computational structural biology," "Comparative protein structure modeling beyond automation," "Protein–ligand docking," "Protein–protein docking," "Estimation of protein–protein interaction energies"; location not provided</li>
+<li><strong>Concern</strong> The manuscript introduces a three-way distinction (physics-based, empirical/statistical, AI-based) but does not consistently apply it. For example, AutoDock4's scoring function is described as "empirical" but also incorporates "AMBER-based force-field terms," which are physics-based. The discussion of AlphaFold mentions attention-based architectures and MSA information but does not explain how these relate to physical principles or why this matters for the review's thesis. The treatment of enhanced sampling methods (metadynamics, REMD, GaMD) is superficial, with no discussion of their theoretical foundations or practical challenges.</li>
+<li><strong>Why it matters</strong> The review's stated purpose is to clarify the complementary roles of different method classes. Without clear technical explanations of how methods differ and why these differences matter, readers cannot make informed choices. The distinction between physics-based and empirical approaches is particularly important for understanding the limitations of AI methods.</li>
+<li><strong>Resolution test</strong> Provide more detailed explanations of the theoretical foundations of each method class, with specific examples of how they differ in practice. Clarify the relationship between physics-based, empirical, and AI-based approaches, and explain the practical implications of these differences.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Novelty and scope</li>
+<li><strong>Claim pointer</strong> The manuscript claims to present a "critical overview" and "coherent modeling strategy," but the content largely reiterates well-known points about AI and physics-based method complementarity without offering substantially new insights or a unique framework.</li>
+<li><strong>Evidence pointer</strong> Entire manuscript; location not provided</li>
+<li><strong>Concern</strong> The central thesis, that AI and physics-based methods are complementary and require expert integration, is not novel and has been discussed extensively in recent literature. The manuscript does not offer a new conceptual framework, a systematic comparison, or a practical decision tree that would distinguish it from existing reviews. The case studies are presented as illustrations rather than as sources of new insights. The section on chemical library design, while potentially valuable, is underdeveloped and does not provide a clear advance over existing guidance.</li>
+<li><strong>Why it matters</strong> For a review to be impactful, it must offer either a novel synthesis, a critical evaluation that challenges existing assumptions, or a practical framework that readers can apply. The current manuscript does not clearly achieve any of these, limiting its potential contribution to the field.</li>
+<li><strong>Resolution test</strong> Articulate what is new or distinctive about this review compared to existing literature. Consider adding a comparative analysis of method performance across case studies, a decision-making framework for method selection, or a critical discussion of unresolved challenges in the field.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract is dense and lists many topics without a clear logical flow. The sentence "A further section discusses the set-up of chemical libraries, examining descriptor-driven filtering approaches and structure-based screening workflows exploiting emerging multimodal molecular representation strategies" is particularly convoluted.</li>
+<li><strong>Required correction</strong> Restructure the abstract to clearly state the review's purpose, the main method classes discussed, the key findings or recommendations, and the intended audience. Simplify complex sentences for readability.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Consistency</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Throughout; location not provided</li>
+<li><strong>Issue</strong> The manuscript uses "physics-based," "empirical/statistical," and "AI-based" inconsistently. For example, AutoDock4 is described as "empirical" in one place and "semi-empirical" in another. The term "structure-based" is used in multiple contexts (docking, screening, modeling) without clear definition.</li>
+<li><strong>Required correction</strong> Define all key terms at first use and use them consistently throughout. Clarify the distinctions between physics-based, empirical, and AI-based methods, and ensure that all method descriptions align with these definitions.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> References</li>
+<li><strong>Evidence pointer</strong> Reference list; location not provided</li>
+<li><strong>Issue</strong> The reference list was not provided in the manuscript text. Several claims, such as the "2025 comparative assessment of kinase–ligand complexes" and the "recent large-scale analysis of structure prediction performance," require specific citations to be verifiable.</li>
+<li><strong>Required correction</strong> Ensure all claims are supported by appropriate references and that the reference list is complete and formatted consistently.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability</li>
+<li><strong>Affected element</strong> Figures and tables</li>
+<li><strong>Evidence pointer</strong> Figures 1–6, Tables 1–3; location not provided</li>
+<li><strong>Issue</strong> The text references figures and tables but does not describe their content in sufficient detail. For example, Fig. 1 is described as illustrating "limitations" of AI methods, but the specific examples are not mentioned in the text. Table 1 is referenced in the context of evolutionary conservation but its contents are not summarized.</li>
+<li><strong>Required correction</strong> Provide brief descriptions of each figure and table in the text, including the key findings or data presented. This will help readers understand the relevance of each visual element even if they cannot access the full figures.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Structure</li>
+<li><strong>Affected element</strong> Section organization</li>
+<li><strong>Evidence pointer</strong> Sections "Advantages and current criticisms," "Integration with classical modeling workflows"; location not provided</li>
+<li><strong>Issue</strong> The "Advantages and current criticisms" subsection under AI-based modeling is empty, and the "Integration with classical modeling workflows" section contains bullet points without content. This creates an imbalanced structure where some sections are fully developed while others are placeholders.</li>
+<li><strong>Required correction</strong> Either develop these sections fully or remove them and integrate their content into other sections. Ensure that all sections have substantive content that contributes to the overall narrative.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that multimodal representation strategies have been "applied and validated" on KRAS G12C is unsupported without specific results or metrics.</li>
+<li>The claim that AlphaFold2-based models "may reflect conformational preferences encoded in the training data" is presented as a concern but lacks specific evidence or examples.</li>
+<li>The statement that "no fully AI-designed drug has yet obtained regulatory approval as of early 2026" is a factual claim that requires a citation.</li>
+<li>The claim that "rentosertib (formerly ISM001-055)" is an example of an AI-identified compound in clinical trials requires a citation.</li>
+<li>The assertion that "expert-guided" workflows are superior to automated pipelines is an opinion that is not systematically supported by comparative evidence.</li>
+<li>The claim that "FoldX and Rosetta frequently yield coherent trends" is based on selected case studies and may not generalize; this should be acknowledged more explicitly.</li>
+<li>The statement that "enhanced-sampling simulations... are particularly valuable for flexible proteins, membrane transporters, enzymes displaying induced fit mechanisms, and transient protein-protein interactions" is a general claim that would benefit from specific examples or references.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose a physics-informed graph neural network for residue-level hydrogen exchange protection prediction, integrating weak supervision from 3,590 intact-protein mHDX-MS datasets and strong supervision from 16 residue-resolved HDX-NMR anchor proteins. They report that the joint model outperforms classical structure-based baselines, that strong-only training performs nearly as well, and that weak-only training is uninformative for residue-level prediction. They conclude that intact-protein mHDX-MS provides distribution-level constraints but is inherently limited for residue-level supervision, and identify label resolvability as a key determinant of learnability.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary information
+- **Missing materials affecting confidence** Full methods, model architecture details, training and evaluation protocols, dataset curation procedures, baseline implementations, statistical test specifications, and all numerical results beyond those stated in the abstract
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and potentially valuable contribution to computational protein biophysics, with a clear conceptual message about the information limits of intact-protein HDX measurements for residue-level supervision. The reported performance gains over classical baselines are modest but appear internally consistent. However, the abstract alone does not provide sufficient detail to assess the technical soundness of the model, the validity of the weak supervision strategy, or the robustness of the statistical claims. The central conclusion about label resolvability is interesting but requires stronger evidence than the reported aggregate correlations.
+- **Who would be interested in the results, and why** Researchers in computational structural biology, protein dynamics, and machine learning applied to biophysical data would be interested. The work addresses a practical question about how different HDX measurement modalities can supervise predictive models, which is relevant to those developing or using HDX-based tools for protein stability and conformational analysis. The negative result for weak-only training and the emphasis on label resolvability may also inform experimental design for future HDX datasets.
+- **Major strengths** The conceptual framing is clear and addresses a timely question about the utility of high-throughput HDX data for machine learning. The use of a physics-informed graph neural network with explicit Best-Vendruscolo terms is a reasonable design choice. The comparison of joint, strong-only, and weak-only training regimes provides a useful ablation that directly supports the main claim about label resolvability. The reported bootstrap confidence intervals and favorable probability for the key comparison suggest some attention to statistical rigor.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The joint model achieved mean Pearson and Spearman correlations of 0.437 and 0.407, respectively, with a mean absolute error of 0.821, and significantly outperformed classical structure-based baselines including BV.
+  - **Evidence pointer** Abstract, results section; location not provided
+  - **Concern** The abstract reports aggregate correlation and error metrics but does not specify the evaluation protocol in sufficient detail. Leave-one-protein-out evaluation is mentioned, but the number of test proteins, the variance across folds, and the criteria for selecting the 16 anchor proteins are not described. The mean absolute error of 0.821 is reported without context regarding the scale of the target variable, making it impossible to judge whether this is a meaningful level of accuracy.
+  - **Why it matters** Without understanding the evaluation setup and the distribution of the target variable, the reported performance metrics cannot be interpreted. The claim of significant improvement over BV depends on the comparability of the baselines and the statistical test, neither of which is fully specified.
+  - **Resolution test** Provide full details of the leave-one-protein-out protocol, including the number of test proteins, per-fold performance distributions, the definition and scale of the target variable, and a complete description of the baseline implementations and the bootstrap procedure.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence quality
+  - **Claim pointer** Weak supervision was derived from 3,590 proteins in the mHDX-MS dataset using sorted opening-energy profiles matched through a permutation-invariant distributional loss.
+  - **Evidence pointer** Abstract, methods description; location not provided
+  - **Concern** The abstract states that weak supervision was derived from sorted opening-energy profiles, but the mechanism by which these profiles are converted into training signals for residue-level predictions is not explained. The permutation-invariant distributional loss is mentioned but its formulation, the nature of the opening-energy profiles, and how they relate to residue-level protection factors are unclear. The claim that weak-only training was uninformative (Pearson 0.049) is presented as a key result, but without understanding the weak supervision design, it is difficult to determine whether this negative result reflects a fundamental information limit or a limitation of the specific implementation.
+  - **Why it matters** The central conclusion about the information limits of mHDX-MS depends on the validity of the weak supervision approach. If the weak supervision is poorly designed, the negative result may be an artifact rather than a fundamental finding.
+  - **Resolution test** Provide a detailed description of the weak supervision loss, the construction of opening-energy profiles, the mapping from intact-protein profiles to residue-level predictions, and a validation that the weak supervision signal is correctly propagated through the model.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** Together with prior work, these results indicate that intact-protein mHDX-MS provides faithful distribution-level energetic constraints but is inherently limited for residue-level supervision on its own because it does not resolve residue identity.
+  - **Evidence pointer** Abstract, discussion; location not provided
+  - **Concern** The claim that mHDX-MS provides faithful distribution-level energetic constraints is supported only by the weak-only training result, which shows near-zero correlation. The authors argue that this indicates distribution-level information is present but not residue-resolved, yet the abstract does not provide direct evidence that the distribution-level information is faithfully captured. The phrase "together with prior work" suggests reliance on external evidence, but no specific prior work is cited in the abstract.
+  - **Why it matters** The broader conclusion about label resolvability as a key determinant of learnability is the main conceptual contribution. If the distribution-level fidelity claim is not directly supported, the conclusion is weakened.
+  - **Resolution test** Provide direct evidence that the weak supervision captures distribution-level information, such as a comparison of predicted and experimental opening-energy distributions, or a demonstration that the weak-only model captures some global properties even if residue-level accuracy is low.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract, results
+  - **Evidence pointer** Abstract, results section; location not provided
+  - **Issue** The abstract uses the term "mHDX-MS" without defining it in the abstract text, although it is likely defined in the full manuscript. For a general readership, the abbreviation should be expanded at first use.
+  - **Required correction** Define "mHDX-MS" as "intact-protein multiplexed hydrogen-deuterium exchange mass spectrometry" at first mention in the abstract.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Statistical reporting
+  - **Evidence pointer** Abstract, results; location not provided
+  - **Issue** The bootstrap confidence interval is reported as Δr = +0.117, 95% CI [+0.037, +0.197], but the number of bootstrap resamples and the exact resampling unit are not specified. The P(favorable) value is reported but its definition is not given.
+  - **Required correction** Specify the number of bootstrap resamples, the resampling unit (e.g., proteins or residues), and define P(favorable) in the methods or a footnote.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract, conclusion
+  - **Evidence pointer** Abstract, final sentence; location not provided
+  - **Issue** The phrase "higher-throughput HDX modalities that retain at least partial residue disambiguation" is vague. It is unclear what specific modalities the authors have in mind.
+  - **Required correction** Provide one or two concrete examples of such modalities in the abstract or clarify the statement.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the evaluation protocol and weak supervision design are not sufficiently described to assess the validity of the core claims. R1-M3 is non-blocking but should be addressed to strengthen the conceptual conclusion.
+- **Assessment against Nature-style criteria** Originality: The idea of using intact-protein HDX data as weak supervision and systematically comparing weak, strong, and joint training regimes is a useful contribution, though the underlying concept of label resolvability is not entirely novel. Scientific importance: The question of what HDX modalities can supervise residue-level models is relevant to a broad community, but the reported performance gains are modest and the practical impact is not yet clear. Interdisciplinary readership: The work bridges machine learning and biophysics, which could attract interest from both communities, but the abstract assumes familiarity with HDX terminology. Technical soundness: Cannot be fully assessed from the abstract; the blocking concerns above must be resolved. Readability for nonspecialists: The abstract is generally clear but uses field-specific jargon without sufficient context.
+- **Recommendation posture** Supportive if technical concerns are resolved. The conceptual message is interesting and the ablation design is appropriate, but the abstract does not provide enough detail to establish the technical validity of the model or the robustness of the statistical claims. A revised version with full methodological transparency and additional validation of the weak supervision approach would be needed to support the main conclusions.
+
+## Risk / unsupported claims
+- The claim that mHDX-MS provides "faithful distribution-level energetic constraints" is not directly supported by the abstract evidence; the weak-only training result shows near-zero correlation, and the distribution-level fidelity is inferred rather than demonstrated.
+- The claim that "label resolvability is a key determinant of what HDX measurements make learnable" is a broad generalization that is not fully supported by the single dataset and model presented.
+- The reported performance metrics (Pearson 0.437, Spearman 0.407, MAE 0.821) cannot be interpreted without knowledge of the target variable scale and the evaluation protocol details.
+- The statistical significance claim (P(favorable) = 0.998) is reported without a clear definition of the test or the resampling procedure.

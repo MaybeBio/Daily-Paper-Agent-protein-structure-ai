@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interpretable modeling of channelrhodopsin variant properties using AlphaFold-derived molecular fields. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Interpretable modeling of channelrhodopsin variant properties using AlphaFold-derived molecular fields.</h1>
+      <div class="meta">Ota, Ryosaku; Sakamoto, Masayuki; Aoki, Wataru; Naoki, Honda</div>
+      <div class="meta muted">
+        
+        <span class="journal">BMC bioinformatics</span>
+        · 2026-12-01
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43114094/">原文</a>
+      </div>
+      <p class="one-liner">该文利用AlphaFold预测结构计算分子场，对光遗传蛋白Channelrhodopsin变体的光电流性质进行回归建模与空间解释，属于蛋白质结构驱动的性质预测，但对象非典型蛋白且方法创新性一般。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">BACKGROUND: Channelrhodopsin variants with desired photocurrent properties are commonly developed through iterative experimental screening. Computational models are increasingly being used to prioritize candidate variants, but many existing approaches rely primarily on sequence-derived features. Because protein properties arise from physicochemical interactions in three-dimensional space, structure-derived representations may offer a useful perspective for modeling and interpreting variant-property relationships. We therefore developed Foldinsight, a structure-derived framework for modeling quantitative properties of channelrhodopsin variants and visualizing property-associated spatial regions. RESULTS: Foldinsight converts amino acid sequences into AlphaFold2-predicted structures, aligns the structures in a common coordinate system, and calculates van der Waals and electrostatic molecular fields on a shared three-dimensional grid. These fields provide fixed-length descriptors suitable for regression modeling. When applied to a published channelrhodopsin variant dataset, the molecular-field descriptors captured predictive signals across the measured photocurrent properties. Mapping the fitted regression coefficients back onto the molecular-field grid highlighted candidate spatial regions associated with the modeled properties and enabled their relationship to established functional and structural features to be examined. CONCLUSIONS: Foldinsight provides a workflow for connecting predicted protein structures with quantitative property modeling and spatial interpretation. AlphaFold-derived molecular fields offer an alternative spatial representation for channelrhodopsin variant analysis and may help generate hypotheses for future mutational experiments.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">背景：具有理想光电流特性的光敏通道蛋白变体通常通过迭代实验筛选来开发。计算模型越来越多地被用于优先选择候选变体，但许多现有方法主要依赖序列衍生特征。由于蛋白质特性源于三维空间中的物理化学相互作用，结构衍生的表示可能为建模和解释变体-特性关系提供有用的视角。因此，我们开发了Foldinsight，一个基于结构的框架，用于建模光敏通道蛋白变体的定量特性并可视化与特性相关的空间区域。结果：Foldinsight将氨基酸序列转换为AlphaFold2预测的结构，在共同坐标系中对齐这些结构，并在共享的三维网格上计算范德华力和静电分子场。这些场提供适合回归建模的固定长度描述符。当应用于已发表的光敏通道蛋白变体数据集时，分子场描述符捕获了跨测量光电流特性的预测信号。将拟合的回归系数映射回分子场网格，突出了与建模特性相关的候选空间区域，并使其与已建立的功能和结构特征的关系得以检查。结论：Foldinsight提供了一种将预测蛋白质结构与定量特性建模和空间解释连接起来的工作流程。AlphaFold衍生的分子场为光敏通道蛋白变体分析提供了一种替代空间表示，并可能有助于为未来的突变实验生成假设。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Interpretable modeling of channelrhodopsin variant properties using AlphaFold-derived molecular fields</li>
+<li><strong>作者与单位</strong>：Ota, Ryosaku; Sakamoto, Masayuki; Aoki, Wataru; Naoki, Honda（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：BMC bioinformatics</li>
+<li><strong>年份</strong>：2026-12-01</li>
+<li><strong>论文类型</strong>：方法学（Methodology）+ 应用研究</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 定量性质建模 × 可解释机器学习</li>
+<li><strong>关键词</strong>：Channelrhodopsin, AlphaFold2, Molecular fields, Interpretable modeling, PLS regression, Structure-based variant analysis</li>
+<li><strong>DOI/arXiv 号</strong>：10.1186/s12859-026-06625-7</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：使用 Bedbrook et al. [5] 公开的 ChR 变体数据集（154 个变体）</li>
+<li><strong>阅读日期</strong>：Not assessable</li>
+<li><strong>在课题方向中的位置</strong>：本文处于「蛋白质结构相关计算研究 × AI 方法」交叉点，具体为：利用 AlphaFold2 预测结构生成分子场描述符，结合 PLS 回归建模 ChR 变体的光电流性质，并实现空间可解释性。与纯序列方法（如 Bedbrook 的 GP 模型）形成对照，属于结构衍生特征用于性质预测与可解释分析的代表性工作。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 Foldinsight 流程，将 ChR 变体序列经 AlphaFold2 预测结构后转换为三维网格上的 van der Waals 与静电分子场描述符，用 PLS 回归建模 max peak、green norm、off-kinetics 三种光电流性质，并将回归系数映射回三维空间以定位候选功能区域；在该数据集上结构衍生描述符捕获了预测信号，但预测精度未超过序列基线模型。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：能否从 AlphaFold2 预测的 ChR 变体结构中提取分子场描述符，用于定量建模光电流性质，并提供空间可解释的候选功能区域？</li>
+<li><strong>为什么重要</strong>：ChR 是光遗传学核心工具，工程化改造依赖迭代实验筛选，成本高。计算模型可优先排序候选变体，减少实验负担。现有序列模型（如 GP）预测能力强但缺乏三维空间解释，难以直接指导突变设计。</li>
+<li><strong>现有方法不足</strong>：序列特征（氨基酸身份、接触图）无法直接映射到三维空间中的物理化学环境；结构预测虽已成熟，但如何将结构转化为适合回归的定长描述符并保持可解释性仍是开放问题。</li>
+<li><strong>精确研究问题</strong>：Can AlphaFold2-derived molecular fields serve as predictive and spatially interpretable descriptors for quantitative modeling of ChR variant photocurrent properties?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文引用与论述框架，未经外部系统核验，标记为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列建模</td>
+<td>Bedbrook et al. GP 回归 [5]</td>
+<td>预测精度高，实用性强</td>
+<td>特征在序列/接触空间，缺乏三维可解释性</td>
+<td>作为基线对照</td>
+</tr>
+<tr>
+<td>结构预测</td>
+<td>AlphaFold2 [14-17]</td>
+<td>高精度结构预测</td>
+<td>单结构无法完全代表构象系综；突变体结构可靠性存疑</td>
+<td>作为结构来源</td>
+</tr>
+<tr>
+<td>结构→描述符</td>
+<td>分子场映射 [20,21]</td>
+<td>定长描述符，保留空间信息，可映射回三维</td>
+<td>计算量大；网格分辨率与对齐敏感</td>
+<td>本文核心方法</td>
+</tr>
+<tr>
+<td>可解释建模</td>
+<td>系数映射回结构</td>
+<td>直接可视化候选区域</td>
+<td>系数≠因果；多重共线性</td>
+<td>本文核心贡献</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列模型缺乏空间解释</td>
+<td>GP 模型预测强但无法指出"哪里重要"</td>
+<td>特征定义在序列/接触空间，不携带三维坐标信息</td>
+<td>Results 节：对比 GP 与分子场模型；Discussion 节：序列模型特征效应"naturally expressed in sequence or contact space"</td>
+</tr>
+<tr>
+<td>结构→定长描述符转换困难</td>
+<td>变体长度、原子数、残基对应不同，难以直接比较</td>
+<td>需要公共坐标系与固定网格</td>
+<td>Results 节 Fig. 1d；Methods 节 Molecular-field calculation</td>
+</tr>
+<tr>
+<td>AlphaFold2 突变体结构可靠性</td>
+<td>突变可能改变局部构象或稳定性，单结构预测可能不准确</td>
+<td>AlphaFold2 主要针对野生型训练，突变效应捕获有限</td>
+<td>Discussion 节：作者承认"AlphaFold2 对突变体结构的预测能力仍在讨论中"</td>
+</tr>
+<tr>
+<td>分子场特征维度高、共线性强</td>
+<td>直接回归易过拟合</td>
+<td>网格点数量远大于样本数</td>
+<td>Methods 节：使用 PLS 降维；特征筛选（SD、偏度过滤）</td>
+</tr>
+<tr>
+<td>能量最小化的必要性不明确</td>
+<td>最小化前后预测性能差异小</td>
+<td>简化真空最小化可能不足以修正局部张力</td>
+<td>Results 节 Fig. 3d；Tables 1-2：最小化前后性能接近</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：将 ChR 变体序列输入 AlphaFold2 得到预测结构，经能量最小化后，在公共三维网格上计算 van der Waals 与静电分子场，形成定长描述符，用 PLS 回归建模三种光电流性质，并将系数映射回三维空间可视化。</p>
+<p><strong>2) 核心洞察</strong>：分子场描述符将"序列差异"转化为"三维空间中物理化学环境的差异"，使得回归系数天然具有空间位置属性——这为从"预测什么"走向"哪里重要"提供了桥梁。即使预测精度未超过序列基线，空间可解释性本身是增量价值。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：在蛋白质性质建模中，当预测精度已由序列模型达到较高水平时，结构衍生特征的价值不在于"更准"，而在于"可定位"——将统计关联锚定到三维空间中的具体区域，从而生成可检验的突变假设。这一思路可迁移到其他蛋白家族的性质预测与功能位点发现。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：ChR 变体氨基酸序列 + 对应实验测量值（max peak, green norm, off-kinetics）</li>
+<li><strong>输出</strong>：(1) 三种性质的预测模型；(2) 三维空间中候选功能区域的可视化</li>
+<li><strong>流程</strong>：
+  1. 序列 → AlphaFold2 结构预测（每个变体选 pLDDT 最高的模型）
+  2. 结构 → UCSF Chimera 真空能量最小化（AMBER ff14SB）
+  3. 结构 → MODELLER SALIGN 公共坐标系对齐（以 C1C2 为参考）
+  4. 结构 → PDB2PQR 分配电荷与半径（PEOEPB, pH 7.0）
+  5. 结构 → 公共三维网格（1.0 Å 间距）计算 vdW 与静电势
+  6. 描述符 → 特征筛选（SD &lt; 2 kcal/mol 或 |偏度| &gt; 2.5 剔除；vdW 裁剪至 ±100 kcal/mol）
+  7. 描述符 → PLS 回归（内部 20 折交叉验证选最优成分数）
+  8. 系数 → 映射回三维网格 → 可视化候选区域</li>
+<li><strong>基线</strong>：序列 GP 模型（按 Bedbrook et al. 方法实现），使用相同交叉验证折</li>
+<li><strong>评估</strong>：随机 20 折交叉验证，Pearson r、Spearman ρ、R²、MAE、RMSE，10,000 次 bootstrap 置信区间；另做序列分组验证作为压力测试</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AlphaFold2 结构预测</td>
+<td>从序列生成三维结构</td>
+<td>提供结构信息基础</td>
+<td>输入：序列；输出：PDB 结构 + pLDDT</td>
+<td>Results 节 Fig. 3a-c：平均 pLDDT &gt; 70</td>
+<td>无法进行任何结构衍生建模</td>
+</tr>
+<tr>
+<td>能量最小化</td>
+<td>减少局部结构张力</td>
+<td>预测结构可能有局部 strain</td>
+<td>输入：AF2 结构；输出：最小化结构</td>
+<td>Results 节 Fig. 3d：Cα RMSD 0.488±0.027 Å</td>
+<td>性能略有下降（Table 1 vs 2），但差异未达显著 [Analysis]</td>
+</tr>
+<tr>
+<td>SALIGN 结构对齐</td>
+<td>统一坐标系</td>
+<td>变体长度/残基对应不同，需公共网格</td>
+<td>输入：多结构；输出：对齐后结构</td>
+<td>Methods 节 Structural alignment</td>
+<td>无法定义公共网格，描述符不可比</td>
+</tr>
+<tr>
+<td>分子场计算</td>
+<td>生成定长描述符</td>
+<td>将结构转化为数值特征</td>
+<td>输入：对齐结构；输出：vdW/静电势向量</td>
+<td>Results 节 Fig. 1d；Methods 节 Molecular-field calculation</td>
+<td>核心特征来源，移除后无结构信息</td>
+</tr>
+<tr>
+<td>特征筛选与裁剪</td>
+<td>降噪、控制动态范围</td>
+<td>vdW 极端值、低方差特征影响模型</td>
+<td>输入：原始场值；输出：过滤后特征</td>
+<td>Methods 节 Feature selection</td>
+<td>可能降低信噪比，模型性能下降 [预期]</td>
+</tr>
+<tr>
+<td>PLS 回归</td>
+<td>建模性质-描述符关系</td>
+<td>高维共线特征下的稳健回归</td>
+<td>输入：特征矩阵 + 标签；输出：预测模型</td>
+<td>Results 节 Fig. 5a-b；Tables 1-2</td>
+<td>核心预测模块</td>
+</tr>
+<tr>
+<td>系数映射与可视化</td>
+<td>空间定位重要区域</td>
+<td>提供可解释性</td>
+<td>输入：PLS 系数；输出：三维等高线图</td>
+<td>Results 节 Fig. 5e；Methods 节 Molecular-field importance maps</td>
+<td>失去空间解释能力，退化为黑箱</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1) 静电相互作用能</strong>（Methods 节 Molecular-field calculation）：
+$$E_{\mathrm{elec}}(g) = 332.02 \sum_{i} \frac{q_i}{r_i(g)}$$
+- $g$：网格点位置
+- $q_i$：原子 $i$ 的 PDB2PQR 部分电荷（单位：元电荷）
+- $r_i(g)$：原子 $i$ 到网格点 $g$ 的距离（Å）
+- 332.02：单位转换因子（kcal·Å/(mol·e²)）
+- 直觉：点电荷库仑相互作用，无屏蔽项</p>
+<p><strong>2) van der Waals 相互作用能</strong>（Methods 节 Molecular-field calculation）：
+$$E_{\mathrm{vdW}}(g) = \sum_{i} \epsilon_i \left[-2.25\, t_i(g)^6 + 8.28 \times 10^5 \exp\left(-\frac{1}{0.0736\, t_i(g)}\right)\right]$$
+$$t_i(g) = \frac{R_{\mathrm{probe}} + R_i}{r_i(g)}, \quad R_{\mathrm{probe}} = 1.70 \, \text{Å}$$
+- $\epsilon_i$：原子 $i$ 的势阱深度（kcal/mol）
+- $R_i$：原子 $i$ 的 van der Waals 半径（Å）
+- $R_{\mathrm{probe}}$：探针半径（sp³ 碳，1.70 Å）
+- 直觉：Lennard-Jones 型排斥-吸引势，但排斥项用指数形式而非 $r^{-12}$</p>
+<p><strong>3) 原子参数</strong>（Methods 节，基于 Vinter et al. [38]）：
+| 原子 | $R_i$ (Å) | $\epsilon_i$ (kcal/mol) |
+|------|----------|----------------------|
+| H | 1.20 | 0.067 |
+| C | 1.70 | 0.107 |
+| N | 1.55 | 0.100 |
+| O | 1.52 | 0.111 |
+| S | 1.80 | 0.183 |</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：Bedbrook et al. [5] 公开的 ChR 变体数据集，154 个变体。各 endpoint 因缺失值排除后样本量不同：max peak n=124，green norm n=100，off-kinetics n=100。</p>
+<p><strong>评测协议</strong>：随机 20 折交叉验证，预测值按折池化后计算指标。10,000 次 bootstrap 重采样（按变体级别）得 95% 置信区间。配对 bootstrap 比较最小化前后模型。另做序列分组验证（Supplementary Fig. S1, Table S2）。</p>
+<p><strong>基线</strong>：序列 GP 模型，按 Bedbrook et al. [5] 方法实现，使用相同交叉验证折。</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分子场 PLS 预测（最小化后）</td>
+<td>结构衍生描述符能预测 ChR 性质</td>
+<td>随机 20 折 CV</td>
+<td>Pearson r：max peak 0.638，green norm 0.848，off-kinetics 0.699</td>
+<td>分子场包含性质相关预测信号</td>
+<td>不能说明结构信息优于序列信息</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>最小化前后对比</td>
+<td>能量最小化改善预测</td>
+<td>配对 bootstrap</td>
+<td>最小化后数值略高，但未达显著</td>
+<td>最小化对性能影响有限</td>
+<td>不能说明最小化必要或有害</td>
+<td>Tables 1-2, Fig. 5a-b</td>
+</tr>
+<tr>
+<td>分子场 vs 序列 GP</td>
+<td>结构模型是否优于序列模型</td>
+<td>相同 CV 折</td>
+<td>GP：max peak 0.765，green norm 0.903，off-kinetics 0.780，均高于分子场 PLS</td>
+<td>序列模型在该数据集上预测更强</td>
+<td>不能说明结构信息无价值（可解释性不同）</td>
+<td>Table 3, Fig. 5a-b</td>
+</tr>
+<tr>
+<td>vdW vs 静电 vs 组合</td>
+<td>场类型贡献</td>
+<td>相同 CV 折</td>
+<td>vdW-only 保留大部分性能；静电-only 较低</td>
+<td>vdW 场（局部几何/堆积）贡献为主</td>
+<td>不能排除静电在其它性质/蛋白中的重要性</td>
+<td>Fig. 5c-d</td>
+</tr>
+<tr>
+<td>系数映射可视化</td>
+<td>候选区域与已知功能位点相关</td>
+<td>与 13 个已知功能/结构残基比对</td>
+<td>多数 landmark 位于高系数区域 5 Å 内</td>
+<td>空间映射具有生物学合理性</td>
+<td>相关性≠因果；未做突变验证</td>
+<td>Fig. 5e, Supplementary Table S8</td>
+</tr>
+<tr>
+<td>序列分组验证</td>
+<td>模型泛化性</td>
+<td>按序列相似性分组</td>
+<td>性能下降（Supplementary）</td>
+<td>模型对相似序列外推有限</td>
+<td>不能说明模型完全失效</td>
+<td>Supplementary Fig. S1, Table S2</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对 ChR 变体数据集（154 个变体，3 种光电流性质），不涉及其他蛋白家族或其他性质类型。</li>
+<li><strong>oracle/真值输入</strong>：实验测量值来自 Bedbrook et al. [5] 的公开数据，非本文独立测量。</li>
+<li><strong>端到端状态</strong>：非端到端。流程为序列→结构→描述符→回归，各步骤独立，误差累积效应未系统评估。</li>
+<li><strong>算力成本</strong>：未报告具体计算资源与时间。AlphaFold2 全数据库搜索 + 每个变体独立预测，计算成本较高。</li>
+<li><strong>历史数据依赖</strong>：依赖 Bedbrook et al. 的变体库，该库的序列多样性、突变组合方式可能影响模型适用范围。</li>
+<li><strong>模型依赖</strong>：PLS 为线性模型，无法捕获非线性关系；描述符基于单一预测结构，未考虑构象系综。</li>
+<li><strong>最难情形</strong>：序列分组验证中性能下降，说明对低序列相似性变体的外推能力有限。</li>
+<li><strong>不确定性</strong>：bootstrap 置信区间较宽（如 max peak r 的 95% CI 0.526-0.731），点估计精度有限。</li>
+<li><strong>有边界的复述</strong>：在 ChR 变体数据集中，AlphaFold2 预测结构衍生的分子场描述符能够捕获与光电流性质相关的预测信号，并支持空间可视化；但预测精度低于匹配的序列 GP 基线，且能量最小化未显著改善性能。该方法应视为序列建模的补充视角（空间可解释性）而非替代方案。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AlphaFold2 突变体结构可靠性</td>
+<td>突变可能改变稳定性、局部构象或动态状态，单结构预测可能不准确</td>
+<td>未明确给出，但暗示需谨慎解释预测结构</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>分子场描述符未区分序列与结构贡献</td>
+<td>描述符同时反映残基身份与预测几何，二者贡献无法分离</td>
+<td>未明确给出</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>单一数据集</td>
+<td>仅分析 ChR 变体数据集，泛化性未知</td>
+<td>未来需在更多蛋白家族与更大数据集上验证</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>简化结构准备</td>
+<td>真空能量最小化，未包含膜环境、配体、离子等生理条件</td>
+<td>未明确给出</td>
+<td>Methods 节、Discussion 节</td>
+</tr>
+<tr>
+<td>预测精度未超序列基线</td>
+<td>结构模型在数值指标上低于 GP 基线</td>
+<td>未明确给出，但强调可解释性为增量价值</td>
+<td>Results 节、Discussion 节</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分子场描述符与序列 GP 的比较不公平</td>
+<td>分子场 PLS 是线性模型，GP 可捕获非线性；且分子场特征经严格筛选，信息量可能受损</td>
+<td>若比较不公平，"结构不如序列"的结论可能过度</td>
+<td>使用非线性结构模型（如 GNN、3D CNN）或更宽松的特征筛选重做比较</td>
+<td>Tables 1-3</td>
+</tr>
+<tr>
+<td>未报告特征筛选对性能的影响</td>
+<td>特征筛选（SD、偏度阈值）可能排除有信息量的区域</td>
+<td>若筛选不当，可能人为降低模型性能</td>
+<td>系统扫描筛选阈值，报告性能-筛选曲线</td>
+<td>Methods 节 Feature selection</td>
+</tr>
+<tr>
+<td>系数可视化缺乏统计显著性检验</td>
+<td>高系数区域与 landmark 的接近性未做置换检验</td>
+<td>可能只是随机重合</td>
+<td>对随机置换的系数图做同样距离分析，建立零分布</td>
+<td>Fig. 5e, Supplementary Table S8</td>
+</tr>
+<tr>
+<td>未评估预测结构误差对结果的影响</td>
+<td>AlphaFold2 对突变体的 pLDDT 可能高但结构仍不准</td>
+<td>若结构误差主导，分子场描述符的生物学解释可能失真</td>
+<td>用实验结构（如有）或 MD 模拟结构做敏感性分析</td>
+<td>Results 节 Fig. 3b-c</td>
+</tr>
+<tr>
+<td>样本量小且变体相关性高</td>
+<td>154 个变体可能共享祖先序列，交叉验证可能高估性能</td>
+<td>随机 20 折 CV 在相关样本上可能过于乐观</td>
+<td>序列分组 CV 已做（性能下降），但可进一步用系统发育感知的划分</td>
+<td>Results 节, Supplementary Fig. S1</td>
+</tr>
+<tr>
+<td>未与对接/构象采样方法比较</td>
+<td>分子场是静态单结构描述符，未与 ensemble-based 方法比较</td>
+<td>无法判断静态近似的损失有多大</td>
+<td>对同一数据集使用 MD 采样或 ensemble 描述符比较</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>分子场作为结构-性质桥梁</strong>：将 AlphaFold2 预测结构转换为三维网格上的物理化学势场（vdW + 静电），是连接"结构预测"与"性质回归"的通用策略。此思路可直接迁移到其他蛋白家族（酶活性、结合亲和力、稳定性等）的性质建模。</p>
+</li>
+<li>
+<p><strong>可解释性的实现路径</strong>：PLS 系数映射回三维网格并可视化，是一种低成本的可解释性方案——不需要注意力机制或梯度归因，线性模型的系数天然可定位。对于线性可近似的问题，这是比深度模型更透明的选择。</p>
+</li>
+<li>
+<p><strong>结构模型 vs 序列模型的定位</strong>：本文明确展示了结构衍生特征在预测精度上可能不如序列特征，但其增量价值在于空间解释。这提示：在蛋白质性质建模中，结构信息的价值不应仅以精度衡量，还应考虑假设生成能力。</p>
+</li>
+<li>
+<p><strong>能量最小化的边际效应</strong>：最小化前后性能差异小（Cα RMSD &lt; 0.5 Å），说明 AlphaFold2 输出结构已接近局部能量最低。这为后续工作提供了实用建议：大规模变体结构预测可跳过能量最小化步骤以节省计算。</p>
+</li>
+<li>
+<p><strong>特征筛选的保守策略</strong>：对 vdW 场裁剪极端值（±100 kcal/mol）、过滤低方差特征，是处理分子场描述符的必要预处理。此策略可复用于其他基于网格的结构描述符（如静电势、疏水势）。</p>
+</li>
+<li>
+<p><strong>实验设计的可迁移点</strong>：使用相同交叉验证折比较不同特征类型（结构 vs 序列），以及配对 bootstrap 检验预处理步骤的效应，是严谨的模型比较范式，值得在类似研究中采用。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2 用于突变体性质预测</strong>：本文与 AlphaFold2 在突变效应预测中的广泛应用一致（如蛋白质稳定性预测、功能位点识别）。可连接至 Jumper et al. (2021) 的 AlphaFold2 原始方法，以及后续关于 AlphaFold2 突变体预测可靠性的讨论（如 Pak et al., Buel &amp; Walters 等）。</li>
+<li><strong>分子场/分子相互作用势</strong>：本文的分子场方法继承自药物设计中的分子场分析（CoMFA/CoMSIA）传统，但将探针从配体环境扩展到蛋白表面。可连接至 Cramer et al. (1988) 的 CoMFA 方法。</li>
+<li><strong>可解释机器学习在蛋白质工程中的应用</strong>：与 Bedbrook et al. (2019) 的 GP 模型直接对比，后者是序列空间的可解释建模；本文补充了结构空间的解释维度。</li>
+<li><strong>结构描述符用于性质预测</strong>：可连接至基于结构的蛋白质性质预测工作，如使用静电势、疏水性的蛋白-配体结合预测，以及近期基于 3D CNN 或 GNN 的结构-性质模型。</li>
+<li><strong>ChR 工程化背景</strong>：ChR 的光电流性质（max peak、green norm、off-kinetics）是光遗传学工具优化的核心指标，可连接至 ChR 工程化综述（如 Deisseroth, 2015; Schneider et al., 2015）。</li>
+<li><strong>[Analysis] 候选连接</strong>：本文的"结构场→线性回归→空间可视化"范式，与冷冻电镜或 MD 模拟中"相互作用指纹"分析有相似逻辑，可探索跨方法融合。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：Ensemble-aware molecular fields for variant property prediction
+   - <strong>来源局限/观察</strong>：本文使用单一 AlphaFold2 预测结构，未考虑构象系综；突变可能改变构象分布而非单一结构
+   - <strong>核心假设</strong>：对每个变体生成多个预测结构（如不同 MSA 采样、不同随机种子），计算 ensemble 平均分子场，可提高预测精度和鲁棒性
+   - <strong>初步方法</strong>：对每个变体运行 AlphaFold2 多次（不同随机种子），取 top-K 结构计算分子场并取均值/方差作为特征；与单结构模型比较
+   - <strong>验证方式</strong>：在 ChR 数据集及一个额外蛋白家族数据集上比较单结构 vs ensemble 分子场的 CV 性能
+   - <strong>可能的失败模式</strong>：ensemble 结构差异小，特征变化有限；计算成本线性增加</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Spatial coefficient-guided mutagenesis prioritization
+   - <strong>来源局限/观察</strong>：本文识别了高系数区域，但未将其转化为具体的突变建议
+   - <strong>核心假设</strong>：高系数区域附近的残基是突变热点，针对这些位置的饱和突变可更高效地优化目标性质
+   - <strong>初步方法</strong>：从 PLS 系数图提取 top 区域→映射到残基→与已知功能位点比对→设计聚焦突变库（如 NNK 扫描）
+   - <strong>验证方式</strong>：回顾性分析：高系数区域残基是否在已有变体库中富集了高/低性质变体；前瞻性：设计并实验验证聚焦突变库
+   - <strong>可能的失败模式</strong>：系数反映相关性而非因果；区域过大导致突变库仍过大</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Cross-family transfer of molecular field models
+   - <strong>来源局限/观察</strong>：本文仅分析 ChR 一个蛋白家族，泛化性未知
+   - <strong>核心假设</strong>：分子场描述符的物理化学性质（vdW/静电）具有跨家族可迁移性，预训练模型可迁移到新蛋白家族
+   - <strong>初步方法</strong>：在多个蛋白-性质数据集（酶活性、热稳定性、结合亲和力）上训练分子场 PLS 或浅层网络，测试零样本/少样本迁移
+   - <strong>验证方式</strong>：留一家族交叉验证；比较随机初始化 vs 预训练迁移的性能
+   - <strong>可能的失败模式</strong>：不同蛋白家族的性质决定因素差异大，迁移收益有限</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Nonlinear spatial descriptors via 3D CNN on molecular fields
+   - <strong>来源局限/观察</strong>：PLS 是线性模型，无法捕获分子场间的非线性相互作用
+   - <strong>核心假设</strong>：3D CNN 可直接以分子场网格为输入，学习非线性空间模式，提升预测精度同时保留可解释性（如 Grad-CAM）
+   - <strong>初步方法</strong>：将分子场网格作为 3D CNN 输入，与 PLS 比较；使用 Grad-CAM 或注意力图提取重要区域
+   - <strong>验证方式</strong>：ChR 数据集 + 一个公开的蛋白性质数据集；比较精度与可解释性质量
+   - <strong>可能的失败模式</strong>：样本量小（~100-150），深度模型易过拟合；可解释性不如线性系数直接</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Integrating molecular fields with MD-derived dynamics
+   - <strong>来源局限/观察</strong>：静态分子场未包含蛋白动力学信息；ChR 功能（通道开放/关闭）本质是动态过程
+   - <strong>核心假设</strong>：将分子场与 MD 模拟衍生的动力学特征（如残基波动、构象转变路径）结合，可更好预测与动态过程相关的性质（如 off-kinetics）
+   - <strong>初步方法</strong>：对代表性变体运行短 MD 模拟，提取 ensemble 平均分子场 + 动力学特征，与静态分子场模型比较
+   - <strong>验证方式</strong>：在 off-kinetics 预测上比较静态 vs 动态增强模型
+   - <strong>可能的失败模式</strong>：MD 计算成本高；短模拟可能不足以捕获相关构象变化</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text, including abstract, main text, figures (captions only), tables, and methods. Supplementary materials were referenced but not provided.</li>
+<li><strong>Assessment boundary</strong> Scientific validity, methodological soundness, interpretability of results, and alignment with the stated claims. Editorial and stylistic issues are noted only where they affect scientific clarity.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present Foldinsight, a structure-derived modeling workflow that converts AlphaFold2-predicted structures of channelrhodopsin (ChR) variants into fixed-length molecular-field descriptors (van der Waals and electrostatic potentials on a common 3D grid), uses these descriptors in partial least-squares (PLS) regression to predict three photocurrent properties (max peak, green norm, off-kinetics), and maps regression coefficients back onto the structure to identify candidate spatial regions associated with each property. The authors report that the structure-based models capture predictive signal but do not outperform a sequence-based Gaussian process (GP) baseline, and they position the approach as an interpretable spatial alternative rather than a replacement.</li>
+<li><strong>Visible evidence base</strong> Main text, Tables 1–3, Figures 1–5 (captions), Methods section. Supplementary Figures S1–S4 and Tables S1–S8 are referenced but not provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary materials (S1–S4, Tables S1–S8) are referenced for key validation results, including sequence-grouped cross-validation, stability analyses, and landmark proximity calculations. Without these, the robustness of the findings and the spatial interpretation claims cannot be fully assessed. Additionally, the original dataset from Bedbrook et al. was not independently accessible in this review.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript presents a conceptually reasonable and clearly described workflow that combines AlphaFold2 structure prediction with molecular-field descriptors for quantitative modeling of channelrhodopsin variant properties. The writing is clear, the methods are described in sufficient detail for reproduction, and the authors are appropriately cautious in their claims, explicitly acknowledging that the structure-based approach does not outperform a sequence-based baseline. However, the scientific contribution is incremental: the core finding is that a structure-derived representation captures predictive signal but is inferior to a simpler sequence-based model. The claimed advantage lies in spatial interpretability, but the evidence for this is limited and depends heavily on supplementary materials that were not provided. The comparison with the sequence-based baseline is not fully matched in terms of model class and hyperparameter optimization, which weakens the strength of the comparative conclusion. The spatial interpretation, while visually appealing, lacks quantitative validation that the highlighted regions are functionally meaningful beyond proximity to known landmarks. Overall, the work is technically sound but does not yet establish a compelling case for its central value proposition.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in optogenetics and channelrhodopsin engineering may find the spatial visualization aspect useful for generating hypotheses about mutation targets. Computational biologists working on structure-based protein property prediction may be interested in the methodological pipeline, particularly the use of AlphaFold2-derived structures for variant property modeling. The work may also be of interest to method developers exploring interpretable machine learning approaches for protein engineering, as the molecular-field coefficient mapping provides a template for spatial interpretation.</li>
+<li><strong>Major strengths</strong>
+  1. The manuscript is clearly written and the workflow is described in sufficient detail to be reproduced.
+  2. The authors are appropriately cautious in their claims, explicitly acknowledging that the structure-based model does not outperform the sequence-based baseline.
+  3. The use of identical cross-validation folds for all model comparisons is a methodological strength that reduces evaluation bias.
+  4. The spatial visualization of PLS coefficients is a useful and potentially generalizable interpretability tool.
+  5. The authors address a relevant question: whether structure-derived representations add value beyond sequence-based features for protein variant property modeling.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness of the comparative evaluation</li>
+<li><strong>Claim pointer</strong> The manuscript claims that the sequence-based GP baseline outperforms the structure-based PLS models, and this comparison is used to position Foldinsight as an interpretable alternative rather than a predictive improvement.</li>
+<li><strong>Evidence pointer</strong> Tables 1–3, Figure 5a, b; Methods section "Machine learning model" and "Sequence-based Gaussian-process baseline"</li>
+<li><strong>Concern</strong> The comparison between the structure-based PLS model and the sequence-based GP baseline is not matched in model class or complexity. PLS is a linear model, while the GP baseline is a nonlinear kernel method. The observed performance difference could be due to model class rather than the feature representation. A fairer comparison would include a nonlinear structure-based model (e.g., kernel-based method applied to molecular-field descriptors) or a linear sequence-based model. Without this, the conclusion that "sequence-based features are more predictive than structure-derived features" is not established.</li>
+<li><strong>Why it matters</strong> The central positioning of the paper depends on this comparison. If the performance gap is due to model class rather than feature representation, the conclusion that structure-derived features are less predictive would be misleading. This affects the interpretation of the entire study.</li>
+<li><strong>Resolution test</strong> The authors should either (a) implement a nonlinear model (e.g., GP or kernel ridge regression) on the molecular-field descriptors and compare it with the sequence-based GP, or (b) implement a linear sequence-based model (e.g., linear regression on one-hot encoded sequences) and compare it with the PLS model. If the performance gap persists across matched model classes, the conclusion would be strengthened. If not, the claims should be revised accordingly.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence for spatial interpretability claims</li>
+<li><strong>Claim pointer</strong> The manuscript claims that Foldinsight enables visualization of candidate spatial regions associated with each property and that these regions relate to established functional and structural features.</li>
+<li><strong>Evidence pointer</strong> Figure 5e, Supplementary Table S8, Methods section "Molecular-field importance maps"</li>
+<li><strong>Concern</strong> The spatial interpretation is presented as a key advantage of the method, but the evidence is limited. The proximity analysis to 13 known landmarks is only reported in supplementary materials (Table S8), which were not provided. The threshold of 5 Å for "proximity" is not justified, and no statistical test is presented to show that the highlighted regions are more enriched for known functional sites than would be expected by chance. The visual inspection of Figure 5e is suggestive but not quantitative.</li>
+<li><strong>Why it matters</strong> The claimed advantage of the structure-based approach over sequence-based methods is spatial interpretability. If this interpretability is not rigorously validated, the main value proposition of the method is weakened. Without a statistical framework for assessing enrichment of known functional sites, the spatial maps remain anecdotal.</li>
+<li><strong>Resolution test</strong> The authors should provide a statistical analysis showing that the highlighted regions are significantly enriched for known functional landmarks compared to random regions of the protein, or compared to regions highlighted by a null model. A permutation-based test would be appropriate. The 5 Å threshold should be justified, and sensitivity to this threshold should be reported.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability and external validity</li>
+<li><strong>Claim pointer</strong> The manuscript suggests that Foldinsight may help generate hypotheses for future mutational experiments and positions the approach as applicable to other protein families.</li>
+<li><strong>Evidence pointer</strong> Discussion section, Conclusions</li>
+<li><strong>Concern</strong> The study is limited to a single dataset of 154 ChR variants, and the analysis set is further reduced to 100–124 variants depending on the endpoint. No external validation on an independent dataset is provided. The claim that the approach may generalize to other protein families is speculative and not supported by evidence. Additionally, the dataset is relatively small for a machine learning study, and the risk of overfitting, despite cross-validation, is not fully addressed.</li>
+<li><strong>Why it matters</strong> The broader relevance of the method depends on its generalizability. Without external validation or at least a discussion of the limitations of the dataset size and diversity, the claims of broader applicability are not supported.</li>
+<li><strong>Resolution test</strong> The authors should either (a) validate the approach on an independent ChR dataset or a related protein family, or (b) temper the claims of generalizability and explicitly discuss the limitations of the single-dataset analysis. If external validation is not feasible, the authors should provide a power analysis or a discussion of the minimum dataset size needed to draw reliable conclusions.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of reporting</li>
+<li><strong>Affected element</strong> Table 1–3 sample sizes</li>
+<li><strong>Evidence pointer</strong> Tables 1–3</li>
+<li><strong>Issue</strong> The sample sizes differ across endpoints (124 for max peak, 100 for green norm and off-kinetics). The reasons for these differences are not explained in the main text. It is unclear whether this is due to missing data or other exclusion criteria.</li>
+<li><strong>Required correction</strong> Please clarify in the text why the sample sizes differ across endpoints and whether this affects the comparability of the models.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Methodological detail</li>
+<li><strong>Affected element</strong> Energy minimization protocol</li>
+<li><strong>Evidence pointer</strong> Methods section "PDB standardization and energy minimization"</li>
+<li><strong>Issue</strong> The energy minimization protocol is described briefly. The authors state that Chimera's default settings were retained, but the specific parameters (e.g., step size, convergence criteria, nonbonded cutoff) are not reported. This limits reproducibility.</li>
+<li><strong>Required correction</strong> Please provide the specific parameters used for energy minimization, or cite a protocol paper that describes the default settings in detail.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Bootstrap confidence intervals</li>
+<li><strong>Evidence pointer</strong> Tables 1–3</li>
+<li><strong>Issue</strong> The bootstrap confidence intervals are reported for Pearson and Spearman correlations, R², MAE, and RMSE, but the method for constructing these intervals (e.g., percentile, BCa) is only described as "percentile" in the table footnote. The number of resamples (10,000) is reported, but the resampling unit (variant-level pairs) is only described in the Methods.</li>
+<li><strong>Required correction</strong> Please ensure the Methods section clearly states the resampling unit and the type of bootstrap interval used, and that this is consistent with the table footnotes.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Figure quality</li>
+<li><strong>Affected element</strong> Figure 5e</li>
+<li><strong>Evidence pointer</strong> Figure 5e</li>
+<li><strong>Issue</strong> The contour maps in Figure 5e are described in the caption, but the figure itself was not available for review. The caption mentions orange and blue contours, colored markers for landmarks, and pale tan surfaces for membrane boundaries, but the visual clarity and interpretability cannot be assessed.</li>
+<li><strong>Required correction</strong> Please ensure the figure is legible in print and online, with clear labels for the highlighted regions and landmarks. Consider providing a zoomed-in view of key regions.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Literature context</li>
+<li><strong>Affected element</strong> Discussion section</li>
+<li><strong>Evidence pointer</strong> Discussion section</li>
+<li><strong>Issue</strong> The discussion of previous structure-based modeling approaches for protein properties is brief. A more thorough comparison with existing structure-based feature representations (e.g., 3D convolutional neural networks, graph neural networks, or other molecular-field methods) would help position the contribution.</li>
+<li><strong>Required correction</strong> Please expand the discussion to include a more detailed comparison with existing structure-based approaches, highlighting the specific advantages and disadvantages of the molecular-field representation.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong></li>
+<li>R1-M1: The model class mismatch between the structure-based PLS and sequence-based GP comparisons must be addressed. The central comparative claim is not established without a matched model-class comparison.</li>
+<li>R1-M2: The spatial interpretability claim requires quantitative validation. The proximity analysis to known landmarks needs a statistical framework to demonstrate significance beyond chance.</li>
+<li><strong>Assessment against Nature-style criteria</strong></li>
+<li><strong>Originality</strong> Moderate. The combination of AlphaFold2-derived structures with molecular-field descriptors for ChR variant modeling is somewhat novel, but the individual components (AlphaFold2, molecular fields, PLS regression) are well established. The application to ChR variants is new but does not represent a fundamental methodological advance.</li>
+<li><strong>Scientific importance</strong> Limited. The finding that structure-based models do not outperform sequence-based models is useful but not surprising, given the known challenges of using predicted structures for mutant property prediction. The spatial interpretability aspect has potential value for hypothesis generation, but this is not rigorously demonstrated.</li>
+<li><strong>Interdisciplinary readership</strong> Moderate. The work bridges structural biology, machine learning, and optogenetics, which may appeal to a cross-disciplinary audience. However, the incremental nature of the contribution and the lack of a clear practical advantage over existing methods may limit broad interest.</li>
+<li><strong>Technical soundness</strong> Generally sound, with the caveat of the model class mismatch in the comparative evaluation (R1-M1). The methods are described in sufficient detail for reproduction, and the use of identical cross-validation folds is a strength. The statistical validation of the spatial interpretation is insufficient (R1-M2).</li>
+<li><strong>Readability for nonspecialists</strong> Good. The manuscript is clearly written, with a logical structure and helpful figures. The methods are described at an appropriate level of detail. The use of domain-specific terms (e.g., pLDDT, PLS) is explained adequately for a general scientific audience.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The manuscript presents a clearly described and potentially useful workflow, but the central comparative claim and the spatial interpretability claim require additional analysis. The model class mismatch in the comparison with the sequence-based baseline must be addressed, and the spatial interpretation needs quantitative validation. If these concerns are resolved, the manuscript could make a modest but useful contribution to the field of structure-based protein property prediction.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the structure-based approach provides a useful spatial interpretation is not fully supported without the supplementary materials and a statistical framework for assessing enrichment of known functional sites.</li>
+<li>The claim that the approach may generalize to other protein families is speculative and not supported by evidence from this single-dataset study.</li>
+<li>The comparative conclusion that sequence-based models outperform structure-based models is not established due to the model class mismatch between PLS and GP.</li>
+<li>The statement that energy minimization "produced modest differences in predictive performance but was not demonstrated to improve the molecular-field representation" is supported by the reported results, but the paired bootstrap comparison is not described in sufficient detail to fully assess its validity.</li>
+<li>The claim that "important coefficient locations were spatially consistent across folds" (referenced in the Results section) is not verifiable without the supplementary materials.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

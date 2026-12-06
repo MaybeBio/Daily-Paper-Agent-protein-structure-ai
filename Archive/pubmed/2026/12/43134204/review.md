@@ -1,0 +1,54 @@
+## Review setup
+- **Input scope** Abstract and significance statement only
+- **Assessment boundary** Claims and evidence presented in the supplied abstract and significance statement
+- **Shared manuscript claim summary** The authors combine simulation and experiment to quantify how Mg²⁺ concentration and pH shift the conformational ensemble of 7SK SL-1 RNA, specifically affecting base triple formation involving protonated third bases, and propose an atomic-detailed framework for how environmental factors reshape biomolecular free energy surfaces.
+- **Visible evidence base** Abstract text and significance statement; no figures, tables, methods, or numerical results provided
+- **Missing materials affecting confidence** Full text, methods, simulation parameters, experimental protocols, quantitative results, and all figures or tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting biophysical question regarding the coupled effects of Mg²⁺ and pH on base triple stability in a functionally important RNA element. However, the supplied material is insufficient to evaluate the technical soundness of the work. No quantitative data, methodological details, or validation of the simulation-experiment marriage are visible. The claim of an "atomic-detailed framework" is not supported by the evidence provided in this scope.
+- **Who would be interested in the results, and why** Researchers in RNA structural biology, biophysics of nucleic acid folding, and transcriptional regulation would be interested. The system, 7SK SL-1, is functionally relevant to RNA polymerase II regulation, and the general question of how environmental factors modulate RNA conformational ensembles is of broad interest to the RNA community.
+- **Major strengths** The scientific question is well posed and biologically relevant. The combination of simulation and experiment is appropriate for addressing conformational ensemble shifts. The focus on protonated base triples is a specific and mechanistically meaningful angle.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim to "marry simulation and experiment to quantify the shift in the conformational ensemble" and present "an atomic-detailed framework" for environmental effects on free energy surfaces.
+  - **Evidence pointer** Abstract and significance statement; location not provided
+  - **Concern** No methodological details, quantitative results, or validation of the simulation-experiment agreement are presented in the supplied material. The claim of quantification and an atomic-detailed framework cannot be assessed without seeing the free energy surfaces, experimental measurements, and the comparison between them.
+  - **Why it matters** The core contribution of the work, as stated, is the quantitative marriage of simulation and experiment. Without visible evidence of this integration, the central claim is unverifiable.
+  - **Resolution test** Provide the full text with methods, figures showing free energy surfaces, experimental data points, and a statistical or visual comparison of simulation and experiment.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The abstract implies specific effects of Mg²⁺ and pH on base triple formation, but no specific conditions, concentrations, or pH values are stated.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The title and abstract emphasize deconvoluting the effects of Mg²⁺ and pH, yet no numerical ranges, experimental conditions, or simulation parameters are given. The reader cannot determine the scope of the parameter space explored or the magnitude of the reported effects.
+  - **Why it matters** Reproducibility and interpretability of the findings depend on knowing the exact conditions under which the effects were observed. Without this, the claims are not actionable.
+  - **Resolution test** Include in the full text a clear statement of Mg²⁺ concentrations, pH ranges, and simulation conditions, and ensure these are reflected in the abstract if space permits.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Significance statement
+  - **Evidence pointer** Significance statement; location not provided
+  - **Issue** The phrase "free of protein partners" is ambiguous. It could mean the RNA is studied in isolation, but it is unclear whether this is a deliberate simplification or a limitation.
+  - **Required correction** Clarify whether the study is performed on isolated RNA and state this explicitly as a scope condition.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "base triple" is used without definition. Nonspecialist readers may not know that this refers to a three-nucleotide interaction involving a protonated base.
+  - **Required correction** Add a brief definition or context for "base triple" in the abstract or significance statement.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The absence of any quantitative or methodological detail means the central claims cannot be evaluated.
+- **Assessment against Nature-style criteria** Originality is plausible given the specific focus on protonated base triples in 7SK SL-1, but cannot be fully assessed without seeing the broader literature context. Scientific importance is potentially high given the regulatory role of 7SK RNA, but the significance statement overreaches relative to the visible evidence. Interdisciplinary readership is likely, as the work bridges RNA biology and biophysical simulation. Technical soundness is not assessable from the supplied material. Readability for nonspecialists is moderate, but the abstract assumes familiarity with RNA structural motifs.
+- **Recommendation posture** Currently not established from the provided evidence. The scientific question is promising, and the approach is appropriate, but the supplied abstract and significance statement do not provide sufficient detail to support the claims. A full manuscript with methods and results would be required for a supportive assessment.
+
+## Risk / unsupported claims
+- The claim of an "atomic-detailed framework" is unsupported in the supplied material.
+- The claim of "quantify the shift in the conformational ensemble" is unsupported without numerical data.
+- The claim that environmental factors "dramatically reshape" free energy surfaces is not backed by any visible quantitative comparison.
+- The specific effects of Mg²⁺ and pH on base triple formation are stated but not evidenced in the abstract.

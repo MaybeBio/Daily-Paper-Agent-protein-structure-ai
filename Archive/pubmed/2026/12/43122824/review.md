@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The review argues that circadian rhythm dysfunction is intimately linked to Alzheimer's disease pathology, that this link offers novel therapeutic targets, and that computational methods including molecular simulations and AI-based structure prediction have advanced the discovery of modulators for clock components, kinases, and sleep-wake regulators, while emphasizing the need for validation standards and acknowledging a translational gap.
+- **Visible evidence base** Abstract text only; no primary data, case studies, or detailed methodological descriptions are available
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, reference list, detailed descriptions of computational workflows, validation criteria, and any comparative benchmarking data
+
+## Reviewer
+- **Overall assessment** The abstract presents a timely and potentially valuable thematic review connecting circadian biology with Alzheimer's disease drug discovery through computational approaches. The topic is of considerable interest given the growing recognition of sleep and circadian disturbances in AD. However, the abstract is largely descriptive and programmatic, and the evidence base for the claimed successes of computational methods is not visible. The scientific case for the central thesis, that circadian targets are promising and that in silico methods have materially advanced this area, cannot be fully assessed from the supplied material. The writing is clear but the abstract lacks specificity regarding which computational successes are established versus speculative.
+- **Who would be interested in the results, and why** Researchers in Alzheimer's disease biology, circadian rhythm neuroscience, and computational drug discovery would find this review relevant. Clinicians and translational scientists interested in chronotherapy and novel AD targets may also benefit. The interdisciplinary nature of the topic could attract readers from medicinal chemistry and AI-driven drug design communities seeking an overview of target opportunities at the circadian-AD interface.
+- **Major strengths** The abstract identifies a genuinely underexplored intersection between circadian dysfunction and AD pathology, which is a growing area of research. The scope is appropriately broad, covering molecular targets, computational methods, and AI advances. The explicit acknowledgment of validation challenges and the translational gap is a responsible and balanced perspective that enhances credibility.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that computational methods have been "successfully applied" to identify modulators for CLOCK/BMAL1, CRY1/2, GSK-3, CDK5, melatonin receptors, and orexin receptors.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The abstract asserts successful application of computational methods across multiple target classes without providing any specific examples, success metrics, or validation details. It is unclear whether these successes refer to published, experimentally validated hits or merely to computational predictions that have not been confirmed in biological systems.
+  - **Why it matters** The central value of this review depends on the strength of the evidence that computational approaches have genuinely advanced drug discovery at the circadian-AD interface. Without visible evidence of experimental validation or at least robust benchmarking, the claim risks overstating the maturity of the field and could mislead readers about the readiness of these targets for therapeutic development.
+  - **Resolution test** The full manuscript should provide specific case studies with citations, including details on whether identified modulators have been validated in vitro or in vivo, and what criteria were used to define "successful" application.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility and reporting standards
+  - **Claim pointer** The abstract emphasizes the need for "best practices in validation and transparent reporting" to ensure reproducibility and credibility.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** While the abstract calls for best practices, it does not specify what these best practices are, how they were applied in the reviewed studies, or what gaps were identified in the existing literature. The recommendation is generic and lacks actionable specificity.
+  - **Why it matters** A review that critiques reporting standards should itself model those standards by clearly articulating the criteria used to evaluate computational studies. Without this, the review's methodological guidance remains aspirational rather than instructive, reducing its utility for practitioners.
+  - **Resolution test** The full manuscript should include a defined framework for assessing computational studies, such as criteria for data availability, force field selection, simulation length, convergence checks, and experimental validation requirements, and should apply this framework consistently to the reviewed literature.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scope and depth of coverage
+  - **Claim pointer** The abstract states that the review "explores the intricate link" between circadian dysfunction and AD and covers multiple target classes and computational approaches.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The abstract lists many topics, including circadian biology, AD pathology, multiple computational methods, and AI frameworks, but does not indicate the depth of coverage for each. It is unclear whether the review provides critical analysis or merely a survey of recent work.
+  - **Why it matters** For a review to be valuable, it must go beyond enumeration and offer synthesis, comparison, and critical evaluation. The abstract does not demonstrate that the review achieves this, which is essential for establishing the manuscript's contribution to the field.
+  - **Resolution test** The full manuscript should demonstrate critical synthesis, such as comparing the strengths and limitations of different computational approaches for circadian targets, identifying gaps in current knowledge, and proposing specific future directions.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity and specificity
+  - **Affected element** Abstract statement on AI frameworks
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The mention of AlphaFold2/3 as "revolutionizing structure prediction" is broad and does not specify how these tools have been applied specifically to circadian-AD targets.
+  - **Required correction** Provide one or two concrete examples in the abstract or full text of how AlphaFold2/3 has been used for targets relevant to the circadian-AD axis, with any associated limitations.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology precision
+  - **Affected element** Use of "translational gap"
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The term "translational gap" is used without elaboration on what specific barriers exist, such as pharmacokinetic challenges, blood-brain barrier penetration, or lack of in vivo efficacy data.
+  - **Required correction** Briefly specify the nature of the translational gap in the abstract or ensure the full text addresses these barriers explicitly.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Temporal accuracy
+  - **Affected element** Publication date and content currency
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The publication date is listed as December 2026, which is in the future relative to typical review timelines. This raises questions about the currency of the cited literature and whether the review includes very recent advances.
+  - **Required correction** Confirm the accuracy of the publication date and ensure the reference list includes the most recent relevant studies available at the time of submission.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the abstract does not provide sufficient evidence to establish the central claims of successful computational application and does not demonstrate that the review itself adheres to the reporting standards it advocates. Without these, the review's contribution cannot be fully evaluated.
+- **Assessment against Nature-style criteria** Originality: The topic is timely and relatively underexplored, which supports originality. Scientific importance: The connection between circadian dysfunction and AD is of growing clinical relevance, and the review could be important if it provides critical synthesis. Interdisciplinary readership: The topic bridges neuroscience, chronobiology, and computational chemistry, which could attract a broad audience. Technical soundness: Cannot be fully assessed from the abstract; the lack of visible evidence for computational successes is a concern. Readability for nonspecialists: The abstract is clear and accessible, though it uses some specialized terminology without definition.
+- **Recommendation posture** Supportive if technical concerns are resolved. The topic is promising and the abstract is well written, but the full manuscript must provide concrete evidence of computational successes, a defined framework for evaluating reporting standards, and critical synthesis of the literature to establish the review's value.
+
+## Risk / unsupported claims
+- The claim that computational methods have been "successfully applied" to identify modulators for multiple target classes is unsupported in the abstract and cannot be evaluated without full text.
+- The assertion that AlphaFold2/3 is "revolutionizing" structure prediction in this context is overstated without specific examples.
+- The statement that circadian disruption "contributes to" key AD hallmarks is presented as established fact, but the causal direction and strength of evidence are not detailed in the abstract.
+- The claim that the review "emphasizes" best practices implies a critical framework, but no such framework is visible in the abstract.

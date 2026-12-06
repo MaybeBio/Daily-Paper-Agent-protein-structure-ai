@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43111710",
+  "title": "Representation Over Architecture: Frozen ESM-2 Embeddings Versus Encoder Design for Protein Secondary Structure Prediction on CB513.",
+  "authors": "Alam, Afaque; Kumar, Mukesh",
+  "journal": "The protein journal",
+  "published_date": "2026-11-30",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 7,
+  "one_liner_zh": "该文通过严格消融实验证明在蛋白质二级结构预测中，冻结ESM-2嵌入表示比编码器架构贡献更大，属于蛋白质结构预测的AI方法研究，但问题聚焦于二级结构而非三维结构，方法创新性有限。",
+  "abstract": "Many recent protein secondary structure predictors add protein language-model (pLM) embeddings and a more elaborate encoder at the same time, so the source of a reported gain is rarely known. We separate the two under the fixed Zhou-Troyanskaya protocol, training on the unfiltered CullPDB release (5926 chains) and testing on CB513 (514 chains) and TS115 (115 chains). A 2 x 4 x 5 factorial crosses two input representations (with and without frozen ESM-2 embeddings) with four variants of a TCN-BiLSTM-Transformer-CRF encoder over five matched seeds and is analysed by a seed-blocked two-way ANOVA; 20 ESM-2-only models complete the design. Frozen ESM-2 raises the full model from 84.35 to 87.35% Q3 (+​ 3.00, 95% CI [2.77, 3.24]) and from 72.71 to 77.07% Q8, and the representation accounts for 17-20 times more variance than the encoder, whose small effect comes mainly from the convolutional block. ESM-2 embeddings alone (85.66% Q3) outperform the full profile-based model. Because 393 CB513 chains have training homologues, we re-scored all models on the 121 chains without one and retrained the key models on our own CB513-filtered training set (5260 chains). Absolute accuracy falls (85.67% Q3 after filtering), but the ESM-2 gain persists (+​ 3.69 and +​ 3.97 Q3), whereas an apparent representation x encoder interaction disappears. The gain grows with similarity to the pLM's pretraining corpus, is not detectable on the 15 chains below 50% identity, and is concentrated in difficult chains and at helix-strand transitions. Under this protocol, the representation rather than the encoder accounts for most of the improvement.",
+  "abstract_zh": "许多近期的蛋白质二级结构预测器同时加入了蛋白质语言模型（pLM）嵌入和更精细的编码器，因此所报告的性能提升来源往往不明。我们在固定的Zhou-Troyanskaya协议下将两者分离，使用未过滤的CullPDB数据集（5926条链）进行训练，并在CB513（514条链）和TS115（115条链）上测试。一个2 x 4 x 5的因子设计交叉了两种输入表示（含或不含冻结的ESM-2嵌入）与四种TCN-BiLSTM-Transformer-CRF编码器变体，跨越五个匹配的随机种子，并通过种子分块的双向方差分析进行分析；另有20个仅使用ESM-2的模型完成该设计。冻结的ESM-2将完整模型的Q3从84.35%提升至87.35%（+3.00，95%置信区间[2.77, 3.24]），Q8从72.71%提升至77.07%，且该表示所解释的方差是编码器的17-20倍，而编码器的微小效应主要来自卷积块。仅使用ESM-2嵌入（85.66% Q3）即优于基于完整配置文件的模型。由于CB513中的393条链具有训练同源物，我们重新对所有模型在121条无同源物的链上评分，并在我们自己的CB513过滤训练集（5260条链）上重新训练关键模型。过滤后绝对准确率下降（Q3为85.67%），但ESM-2带来的提升仍然存在（Q3分别+3.69和+3.97），而明显的表示与编码器交互效应则消失。该提升随与pLM预训练语料库的相似性增加而增大，在低于50%一致性的15条链上不可检测，并集中在困难链及螺旋-链转变区域。在此协议下，表示而非编码器贡献了大部分改进。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43111710/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43111710/",
+  "paper_page_path": "papers/pubmed/43111710/index.html"
+}

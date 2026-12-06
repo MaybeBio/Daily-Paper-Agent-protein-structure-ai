@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exploring Protein Conformational Pathways through Intrinsic Dynamics: ANM-LD Path, an Anisotropic Network Model with Langevin Dynamics · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Exploring Protein Conformational Pathways through Intrinsic Dynamics: ANM-LD Path, an Anisotropic Network Model with Langevin Dynamics</h1>
+      <div class="meta">Burcu Aykac Fas; Ahmed Selim Uzum; Zeynep Erge Akbas Buz; Berat Kaskaloglu; Ozge Duman; Yigit Kutlu; Turkan Haliloglu</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-30
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.28.769842">原文</a>
+      </div>
+      <p class="one-liner">该文提出ANM-LD Path，结合各向异性网络模型与朗之万动力学生成蛋白质构象转变路径，并与深度学习预测对比，属于蛋白质构象采样的物理模拟方法，与课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Understanding protein conformational transitions is essential for elucidating molecular mechanisms and functional regulation. ANM-LD combines anisotropic network model (ANM)-guided deformations with all-atom Langevin dynamics (LD) to generate physically grounded transition pathways between functional states. Here, we present ANM-LD Path, an accessible implementation of this approach, available as a Google Colab notebook and Python package. The method iteratively deforms structures along ANM modes toward a target state, interleaving short LD relaxation cycles to refine conformations and evaluate molecular interactions. Expanding previous applications, we demonstrate the applicability of ANM-LD across seven proteins spanning diverse architectures, sizes, and types of conformational transitions. For three of these proteins, adenylate kinase, sarco/endoplasmic reticulum Ca(2+)-ATPase 1a, and the adenosine A1 receptor, representing hinge-bending closure, cytosolic domain reorganization, and transmembrane helical rearrangement, respectively, we further compare bidirectional pathways with conformational predictions from eight deep-learning (DL) approaches. While DL models have the potential to sample broad conformational diversity, their coverage of intermediate conformations along specific ANM-LD pathways varies considerably, and sampled structures generally lack temporal ordering. In contrast, ANM-LD Path generates continuous, directional, and mechanistically plausible pathways between specified functional states. This establishes ANM-LD Path as an accessible, interpretable, physics-based tool for investigating protein conformational transitions, complementary to DL-based sampling.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">理解蛋白质构象转变对于阐明分子机制和功能调控至关重要。ANM-LD结合了各向异性网络模型（ANM）引导的形变与全原子朗之万动力学（LD），以生成功能状态之间具有物理基础的转变路径。在此，我们介绍了ANM-LD Path，这是该方法的一种易用实现，以Google Colab笔记本和Python包的形式提供。该方法沿ANM模式迭代地将结构向目标状态形变，并穿插短时LD松弛循环以优化构象和评估分子相互作用。扩展先前的应用，我们展示了ANM-LD在七种蛋白质上的适用性，这些蛋白质涵盖多样的架构、大小和构象转变类型。对于其中三种蛋白质，即腺苷酸激酶、肌浆/内质网Ca(2+)-ATP酶1a和腺苷A1受体，分别代表铰链弯曲闭合、胞质域重组和跨膜螺旋重排，我们进一步将双向路径与八种深度学习（DL）方法的构象预测进行了比较。尽管DL模型有潜力采样广泛的构象多样性，但它们对特定ANM-LD路径上中间构象的覆盖差异显著，且采样的结构通常缺乏时间顺序。相比之下，ANM-LD Path在指定功能状态之间生成连续、定向且机制上合理的路径。这确立了ANM-LD Path作为一种易用、可解释、基于物理的工具，用于研究蛋白质构象转变，与基于DL的采样互补。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Exploring Protein Conformational Pathways through Intrinsic Dynamics: ANM-LD Path, an Anisotropic Network Model with Langevin Dynamics</li>
+<li><strong>作者</strong>：Burcu Aykac Fas; Ahmed Selim Uzum; Zeynep Erge Akbas Buz; Berat Kaskaloglu; Ozge Duman; Yigit Kutlu; Turkan Haliloglu</li>
+<li><strong>单位</strong>：未提供（根据作者姓名与通讯作者 Turkan Haliloglu 推测为土耳其 Bogazici University 相关团队，但原文未明确标注，故写「未提供」）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：方法学论文 + 应用验证（含与 DL 方法的比较）</li>
+<li><strong>领域</strong>：蛋白质构象转变路径生成；粗粒化/弹性网络模型；Langevin 动力学；深度学习构象采样比较</li>
+<li><strong>关键词</strong>：ANM-LD Path, anisotropic network model, Langevin dynamics, conformational transition pathways, deep learning, protein dynamics</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.11.28.769842</li>
+<li><strong>代码</strong>：Google Colab notebook + Python package（具体链接未在摘要中提供）</li>
+<li><strong>数据</strong>：7 个蛋白质体系（含腺苷酸激酶、SERCA1a、腺苷 A1 受体等）；3 个蛋白质与 8 种 DL 方法比较</li>
+<li><strong>阅读日期</strong>：2026-12-01</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「物理模拟（弹性网络模型 + Langevin 动力学）生成构象转变路径」这一路线，与「深度学习构象采样」形成互补对照。其核心价值在于：提供一种可解释、有方向性、时间有序的路径生成工具，并系统评估了 DL 方法在中间态覆盖与时间排序上的不足。对本课题（蛋白质结构相关计算研究 × AI/物理模拟）而言，本文是「物理先验 vs. 数据驱动」比较研究的一个具体实例，且其 ANM 引导 + LD 弛豫的迭代框架可迁移至其他构象采样/生成任务。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出并开源 ANM-LD Path——一种将各向异性网络模型（ANM）引导的形变与全原子 Langevin 动力学（LD）弛豫交替迭代的方法，用于在指定功能态之间生成连续、有方向、机制上合理的蛋白质构象转变路径，并在 7 个蛋白质上验证，且与 8 种深度学习构象采样方法比较，发现 DL 方法在中间态覆盖与时间排序上存在明显不足。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何生成两个已知功能态之间连续、有方向、物理上合理的构象转变路径？现有 DL 构象采样方法能否覆盖这类路径上的中间态并给出时间排序？</li>
+<li><strong>为什么重要</strong>：蛋白质构象转变是功能调控的核心（如酶催化中的开闭、跨膜信号传导中的螺旋重排）。理解转变路径有助于揭示分子机制、设计变构调控或工程化蛋白。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>传统 MD 模拟虽物理精确，但采样时间尺度不足以覆盖大尺度构象转变（毫秒级）。</li>
+<li>增强采样方法（如 metadynamics、REMD）计算成本高且需要反应坐标先验。</li>
+<li>DL 构象采样方法（如生成模型、扩散模型）能快速生成多样构象，但缺乏时间顺序，且对特定路径的中间态覆盖不稳定。</li>
+<li><strong>精确研究问题</strong>：Can a physics-based iterative ANM-guided deformation with LD relaxation generate continuous, directional, and mechanistically plausible transition pathways between functional states, and how does its intermediate-state coverage compare to that of eight deep-learning conformational sampling approaches?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络为「仅本文框架」——基于摘要中隐含的方法演进逻辑整理，未经外部文献核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 经典 MD 模拟</td>
+<td>全原子 MD</td>
+<td>物理精确、含时间信息</td>
+<td>采样时间尺度不足，难以跨越能量壁垒</td>
+<td>本文的 LD 弛豫步骤继承其物理精确性，但仅用于短时局部弛豫</td>
+</tr>
+<tr>
+<td>2. 增强采样</td>
+<td>Metadynamics, REMD, Umbrella Sampling</td>
+<td>加速稀有事件采样</td>
+<td>需反应坐标先验，计算成本高</td>
+<td>本文不依赖反应坐标，通过 ANM 模式引导方向</td>
+</tr>
+<tr>
+<td>3. 弹性网络模型（ENM）</td>
+<td>ANM, GNM</td>
+<td>计算极快，捕捉集体运动模式</td>
+<td>缺乏原子细节，无法评估相互作用</td>
+<td>本文用 ANM 提供形变方向，弥补其缺乏原子细节的不足</td>
+</tr>
+<tr>
+<td>4. 混合方法</td>
+<td>ANM-guided MD, targeted MD</td>
+<td>结合集体模式与原子细节</td>
+<td>路径可能不连续或缺乏弛豫</td>
+<td>本文的 ANM-LD 迭代框架将形变与弛豫交替，保证路径连续且物理合理</td>
+</tr>
+<tr>
+<td>5. DL 构象采样</td>
+<td>生成模型、扩散模型、自编码器</td>
+<td>快速生成多样构象，无需物理先验</td>
+<td>缺乏时间排序，中间态覆盖不稳定</td>
+<td>本文将其作为比较对象，指出其互补性</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：ANM-LD Path 位于「物理可解释、计算高效、路径连续且有方向」的中间地带，填补了纯物理模拟（慢但精确）与纯 DL 采样（快但无序）之间的空白。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DL 构象采样缺乏时间排序</td>
+<td>生成的构象集合无先后顺序，无法构成路径</td>
+<td>生成模型本质是学习分布而非动力学过程，不编码时间演化</td>
+<td>摘要：「sampled structures generally lack temporal ordering」</td>
+</tr>
+<tr>
+<td>DL 方法对特定路径中间态覆盖不稳定</td>
+<td>不同 DL 方法对同一转变的中间态覆盖差异大</td>
+<td>各方法训练数据、目标函数、生成策略不同，对特定蛋白的适用性不一</td>
+<td>摘要：「their coverage of intermediate conformations along specific ANM-LD pathways varies considerably」</td>
+</tr>
+<tr>
+<td>传统 MD 无法在可行时间内完成大尺度转变</td>
+<td>开闭、结构域重排等转变时间尺度远超 MD 可达范围</td>
+<td>能量壁垒高，过渡态概率极低</td>
+<td>摘要未直接陈述，但为 ANM-LD 迭代设计的隐含动机（[Analysis] 推断）</td>
+</tr>
+<tr>
+<td>纯 ANM 形变缺乏原子细节与相互作用评估</td>
+<td>形变路径可能穿过空间冲突区域或能量不合理构象</td>
+<td>ANM 是粗粒化模型，忽略侧链相互作用与溶剂效应</td>
+<td>摘要：「interleaving short LD relaxation cycles to refine conformations and evaluate molecular interactions」</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>ANM-LD Path 是一个迭代算法：每一步沿 ANM 最低频模式（集体运动方向）对当前结构施加小幅度形变，使其向目标态靠近；随后运行短时全原子 Langevin 动力学（LD）弛豫，消除形变引入的局部冲突并评估相互作用能量。重复此「形变-弛豫」循环直至到达目标态。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>ANM 提供方向，LD 提供物理校正</strong>：ANM 捕捉蛋白质的固有集体运动模式（低频模式对应功能相关的大尺度运动），为路径提供全局方向；LD 则负责局部优化，保证每一步构象在原子层面是物理合理的。</li>
+<li><strong>路径是「走」出来的，不是「算」出来的</strong>：通过小步迭代而非一次性插值，路径自然获得连续性与方向性，且每一步都有明确的物理意义。</li>
+<li><strong>DL 采样与物理路径是互补而非替代关系</strong>：DL 擅长快速生成多样构象，但缺乏时间信息；ANM-LD 提供有序路径，但依赖已知端点态。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>「方向 + 弛豫」的迭代框架可迁移</strong>：任何需要生成连续路径的任务（如配体结合路径、蛋白折叠中间态）都可以借鉴「先粗粒度引导方向，再全原子弛豫校正」的两级策略。</li>
+<li><strong>物理先验与数据驱动方法的比较应关注「时间信息」这一维度</strong>：DL 生成模型往往忽略时间演化，而许多下游任务（如机制研究、变构设计）恰恰需要时间有序的路径。</li>
+<li><strong>可解释性是物理方法的核心竞争力</strong>：在 DL 方法日益强大的背景下，物理方法的价值不在于精度，而在于可解释性与机制洞察。</li>
+</ul>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：两个已知功能态结构（起始态与目标态，PDB 格式）；ANM 模式数量；步长；LD 弛豫时长等超参数</li>
+<li><strong>输出</strong>：连续构象转变路径（一系列中间结构，按时间/迭代顺序排列）；路径上各构象的能量/相互作用评估</li>
+<li><strong>模块</strong>：
+  1. <strong>ANM 形变模块</strong>：计算起始态的 ANM 低频模式，沿模式方向施加小步形变，使结构向目标态靠近
+  2. <strong>LD 弛豫模块</strong>：对形变后的结构运行短时全原子 Langevin 动力学，消除局部冲突，优化相互作用
+  3. <strong>迭代控制模块</strong>：判断是否到达目标态（如 RMSD 阈值），决定是否继续迭代
+  4. <strong>路径输出模块</strong>：收集每一步的中间构象，形成有序路径</li>
+<li><strong>训练</strong>：无监督/无训练——ANM 基于弹性网络理论，LD 基于物理力场，均无需训练数据</li>
+<li><strong>工具</strong>：Google Colab notebook + Python package（具体依赖库未在摘要中提供）</li>
+<li><strong>反馈回路</strong>：LD 弛豫后的结构作为下一步 ANM 形变的起点，形成闭环迭代</li>
+<li><strong>假设</strong>：</li>
+<li>ANM 低频模式能有效描述功能相关的大尺度运动方向</li>
+<li>短时 LD 弛豫足以消除形变引入的局部不合理性</li>
+<li>迭代步长足够小，保证路径连续且不跳过能量壁垒</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANM 形变模块</td>
+<td>沿低频模式方向施加小步形变，使结构向目标态靠近</td>
+<td>提供全局方向，避免盲目采样；ANM 计算极快，适合迭代</td>
+<td>输入：当前结构 + 目标结构 + 模式数 + 步长；输出：形变后结构</td>
+<td>摘要：「ANM-guided deformations」；7 个蛋白成功生成路径</td>
+<td>预期影响：失去方向引导，路径将退化为随机扩散，效率大幅下降（[Analysis] 推断，未实测）</td>
+</tr>
+<tr>
+<td>LD 弛豫模块</td>
+<td>对形变后结构运行短时全原子 Langevin 动力学</td>
+<td>消除形变引入的局部冲突；评估相互作用能量；保证物理合理性</td>
+<td>输入：形变后结构；输出：弛豫后结构 + 能量信息</td>
+<td>摘要：「interleaving short LD relaxation cycles to refine conformations and evaluate molecular interactions」</td>
+<td>预期影响：路径上构象将出现空间冲突或能量不合理，路径物理可信度下降（[Analysis] 推断，未实测）</td>
+</tr>
+<tr>
+<td>迭代控制模块</td>
+<td>判断是否到达目标态，控制循环终止</td>
+<td>保证路径收敛到目标态，避免无限迭代</td>
+<td>输入：当前结构 + 目标结构 + RMSD 阈值；输出：继续/终止信号</td>
+<td>摘要：「iteratively deforms structures ... toward a target state」</td>
+<td>预期影响：无终止条件将导致路径发散或计算资源浪费（[Analysis] 推断，未实测）</td>
+</tr>
+<tr>
+<td>路径输出模块</td>
+<td>收集中间构象，形成有序路径</td>
+<td>提供可分析、可可视化的路径数据</td>
+<td>输入：各迭代步结构；输出：有序构象集合</td>
+<td>摘要：「generates continuous, directional ... transition pathways」</td>
+<td>预期影响：无法获得完整路径，只能得到端点态（[Analysis] 推断，未实测）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：摘要未提供消融实验数据，所有「移除后影响」均为 [Analysis] 推断，标注为「预期影响」。</p>
+</blockquote>
+<h2>09 关键公式符号</h2>
+<blockquote>
+<p>摘要中未提供具体公式。以下基于 ANM 与 Langevin 动力学的标准形式，标注为 [Analysis] 推断，非原文内容。</p>
+</blockquote>
+<p><strong>1. ANM 势能（弹性网络模型）</strong>
+[
+V_{ANM} = \frac{\gamma}{2} \sum_{i&lt;j} (R_{ij} - R_{ij}^0)^2 \cdot H(R_c - R_{ij}^0)
+]
+- ( \gamma )：弹性常数（统一值）
+- ( R_{ij} )：残基 i、j 间的瞬时距离
+- ( R_{ij}^0 )：天然态（起始结构）中残基 i、j 间的距离
+- ( R_c )：截断距离（通常 10-15 Å）
+- ( H )：Heaviside 阶跃函数，仅对截断距离内的残基对计算</p>
+<p><strong>2. Langevin 动力学运动方程</strong>
+[
+m_i \ddot{\mathbf{r}}_i = -\nabla_i V(\mathbf{r}) - \gamma_i \dot{\mathbf{r}}_i + \mathbf{R}_i(t)
+]
+- ( m_i )：原子 i 的质量
+- ( \mathbf{r}_i )：原子 i 的位置
+- ( V(\mathbf{r}) )：全原子势能函数（如 CHARMM/AMBER 力场）
+- ( \gamma_i )：摩擦系数（与溶剂黏度相关）
+- ( \mathbf{R}_i(t) )：随机力，满足涨落耗散定理</p>
+<p><strong>3. 迭代形变更新（[Analysis] 推断的算法形式）</strong>
+[
+\mathbf{r}^{(k+1)} = \mathcal{R}<em>{LD}\left( \mathbf{r}^{(k)} + \epsilon \cdot \sum</em>{m \in M} c_m \mathbf{u}_m \right)
+]
+- ( \mathbf{r}^{(k)} )：第 k 步迭代的结构
+- ( \epsilon )：步长（小量）
+- ( \mathbf{u}<em>m )：ANM 第 m 个低频模式向量
+- ( c_m )：模式系数，由当前结构与目标结构的差异决定
+- ( \mathcal{R}</em>{LD} )：短时 LD 弛豫算子</p>
+<blockquote>
+<p>以上公式为 ANM 与 LD 的标准形式，具体参数与实现细节需查阅原文 Methods 节（摘要未提供）。</p>
+</blockquote>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：7 个蛋白质，涵盖不同架构、大小与构象转变类型（具体名单未在摘要中提供）</li>
+<li><strong>规模</strong>：7 个蛋白质；其中 3 个（腺苷酸激酶、SERCA1a、腺苷 A1 受体）用于与 DL 方法比较</li>
+<li><strong>指标</strong>：路径连续性、方向性、机制合理性（定性）；与 DL 方法的中间态覆盖比较（定量/定性，具体指标未在摘要中提供）</li>
+<li><strong>基线</strong>：8 种深度学习构象采样方法（具体名单未在摘要中提供）</li>
+<li><strong>预算</strong>：未提供（计算资源、GPU 时长等未说明）</li>
+<li><strong>骨干/仪器</strong>：未提供（力场、软件包、硬件等未说明）</li>
+<li><strong>Oracle 输入</strong>：起始态与目标态结构（PDB）；ANM 模式参数；LD 弛豫时长</li>
+<li><strong>评测协议</strong>：对 3 个代表性蛋白，分别用 ANM-LD Path 生成双向路径（起始→目标 与 目标→起始），并与 8 种 DL 方法的采样结果比较中间态覆盖与时间排序</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 Claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 蛋白 ANM-LD Path 路径生成</td>
+<td>ANM-LD 适用于多种蛋白架构与转变类型</td>
+<td>7 个蛋白，涵盖铰链弯曲、结构域重排、跨膜螺旋重排等</td>
+<td>全部成功生成路径（摘要：「demonstrate the applicability ... across seven proteins」）</td>
+<td>ANM-LD 具有广泛适用性</td>
+<td>未提供定量成功率或路径质量指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>腺苷酸激酶（铰链弯曲闭合）与 DL 比较</td>
+<td>ANM-LD 路径与 DL 采样在中间态覆盖上的差异</td>
+<td>双向路径 vs 8 种 DL 方法</td>
+<td>DL 方法中间态覆盖差异大，且缺乏时间排序</td>
+<td>DL 方法在特定路径上覆盖不稳定</td>
+<td>未提供具体覆盖数值或排名</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>SERCA1a（胞质结构域重排）与 DL 比较</td>
+<td>同上</td>
+<td>同上</td>
+<td>同上</td>
+<td>同上</td>
+<td>同上</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>腺苷 A1 受体（跨膜螺旋重排）与 DL 比较</td>
+<td>同上</td>
+<td>同上</td>
+<td>同上</td>
+<td>同上</td>
+<td>同上</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：摘要未提供具体数值、图表或统计检验，所有结果描述均为定性。</p>
+</blockquote>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文解决的是「已知两个端点态，生成中间路径」的问题，而非「从序列预测结构」或「无端点约束的构象采样」。</li>
+<li><strong>Oracle/真值输入</strong>：需要两个已知功能态结构作为输入——这在实际应用中可能构成限制（如仅知一个态时无法使用）。</li>
+<li><strong>端到端状态</strong>：ANM-LD Path 是端到端的路径生成工具，但依赖外部力场（LD 部分）与 ANM 参数选择。</li>
+<li><strong>算力成本</strong>：摘要未提供具体计算成本；但 LD 弛豫为全原子模拟，7 个蛋白 × 双向路径的总体成本可能显著高于纯 ANM 或纯 DL 方法（[Analysis] 推断）。</li>
+<li><strong>历史数据依赖</strong>：无——ANM 与 LD 均不依赖训练数据，这是与 DL 方法的本质区别。</li>
+<li><strong>模型依赖</strong>：依赖 ANM 截断距离、模式数量、步长、LD 时长等超参数；摘要未提供敏感性分析。</li>
+<li><strong>最难情形</strong>：跨膜蛋白（腺苷 A1 受体）的膜环境未显式建模（LD 通常需膜模型），可能影响路径物理合理性（[Analysis] 推断，摘要未说明）。</li>
+<li><strong>不确定性</strong>：摘要未提供路径系综或不确定性量化；ANM-LD 生成的是单一确定性路径，而非路径系综。</li>
+<li><strong>群体/领域边界</strong>：验证限于 7 个蛋白，未覆盖所有折叠类型；与 DL 的比较限于 3 个蛋白 × 8 种方法，未涵盖所有主流 DL 采样工具。</li>
+</ul>
+<p><strong>有边界的复述</strong>：ANM-LD Path 在 7 个测试蛋白上能生成连续、有方向、机制合理的构象转变路径；在与 8 种 DL 方法的比较中（3 个蛋白），DL 方法对特定路径的中间态覆盖不稳定且缺乏时间排序。该结论仅适用于所测试的蛋白集合与 DL 方法，不构成对 DL 方法的普遍否定。</p>
+<h2>12 作者自认局限</h2>
+<blockquote>
+<p>摘要中未提供明确的「Limitations」部分。以下为作者在摘要中隐含提及的约束，非正式局限声明。</p>
+</blockquote>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- DL 方法「coverage of intermediate conformations ... varies considerably」——这暗示 DL 方法在特定路径上可能完全无法覆盖某些中间态，但作者未将此归因于 DL 方法的普遍缺陷。
+- 摘要强调 ANM-LD 与 DL 是「complementary」关系，暗示作者承认 DL 方法在「sampling broad conformational diversity」方面有优势，而 ANM-LD 的优势在于路径的方向性与时间排序。</p>
+<blockquote>
+<p>在提供的材料中未发现作者明确承认的局限（如超参数敏感性、计算成本、膜环境建模等均未讨论）。</p>
+</blockquote>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 个蛋白的验证规模有限</td>
+<td>7 个蛋白虽涵盖多种转变类型，但不足以证明方法的普适性；可能选择偏向于 ANM 模式能很好描述的系统</td>
+<td>若方法在更多样化的蛋白（如 intrinsically disordered proteins、多结构域蛋白）上失效，其应用范围将受限</td>
+<td>在更大规模、更多样化的蛋白集合上测试，包括阴性对照</td>
+<td>摘要：「seven proteins spanning diverse architectures」——「diverse」是作者主张，未提供选择标准</td>
+</tr>
+<tr>
+<td>与 DL 方法的比较缺乏定量指标</td>
+<td>摘要仅定性描述「coverage varies considerably」，未提供 RMSD 分布、覆盖率数值、时间排序度量等</td>
+<td>无法评估 ANM-LD 相对 DL 方法的实际优势大小</td>
+<td>提供中间态覆盖率（如与已知中间态结构的 RMSD &lt; 阈值比例）、路径平滑度、能量分布等定量比较</td>
+<td>摘要：「their coverage ... varies considerably」——无具体数值</td>
+</tr>
+<tr>
+<td>DL 方法的选择可能影响结论</td>
+<td>8 种 DL 方法的具体名单未提供，可能未包含最新最强的方法</td>
+<td>若选择的 DL 方法较弱，比较结论可能不公允</td>
+<td>提供 DL 方法名单、版本、训练数据，并考虑加入更多近期方法</td>
+<td>摘要：「eight deep-learning (DL) approaches」——名单未提供</td>
+</tr>
+<tr>
+<td>「时间排序」的评判标准不明确</td>
+<td>DL 生成模型本身不设计为产生时间序列，将其缺乏时间排序视为「不足」可能不公平</td>
+<td>若 DL 方法的目标是构象多样性而非路径，则比较框架需重新设计</td>
+<td>明确区分「构象采样」与「路径生成」两种任务，分别评估</td>
+<td>摘要：「sampled structures generally lack temporal ordering」——作者将时间排序视为 DL 的缺陷，但未讨论 DL 的设计目标</td>
+</tr>
+<tr>
+<td>路径的「物理合理性」缺乏验证</td>
+<td>摘要声称路径「mechanistically plausible」，但未提供能量剖面、过渡态验证或与实验数据的对比</td>
+<td>若路径仅几何连续但能量不合理，则其生物学意义有限</td>
+<td>计算路径上各构象的能量剖面，与已知过渡态/中间态结构对比，或与增强采样 MD 结果交叉验证</td>
+<td>摘要：「mechanistically plausible pathways」——无验证证据</td>
+</tr>
+<tr>
+<td>双向路径的一致性未讨论</td>
+<td>摘要提到「bidirectional pathways」，但未说明正向与反向路径是否一致（hysteresis 效应）</td>
+<td>若双向路径差异大，说明方法对起始态选择敏感，路径可能不唯一</td>
+<td>比较双向路径的 RMSD 差异、能量剖面差异</td>
+<td>摘要：「compare bidirectional pathways」——未报告一致性结果</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>「方向引导 + 局部弛豫」的迭代框架</strong>：ANM-LD 的核心可迁移思想是「先用粗粒度模型提供全局方向，再用全原子模拟做局部校正」。这一两级策略可迁移至：
+   - 配体结合/解离路径生成：用 ANM 或更粗粒度的模型引导配体运动方向，用 MD 或 MD 结合增强采样做局部弛豫
+   - 蛋白折叠中间态采样：用集体模式引导折叠方向，用全原子模拟细化
+   - 蛋白-蛋白对接后的构象重排：用 ANM 模式引导对接复合物的构象调整</p>
+</li>
+<li>
+<p><strong>DL 构象采样的「时间信息缺失」是可与物理方法互补的关键维度</strong>：本文明确指出 DL 方法缺乏时间排序。这提示本课题研究者：
+   - 若任务需要时间有序的路径（如机制研究、变构信号传导分析），纯 DL 方法可能不适用，需结合物理模拟或引入时间正则化
+   - 可探索「DL 生成构象 + 物理排序/筛选」的混合策略：用 DL 快速生成候选构象，用 ANM-LD 或 MD 对候选构象进行时间排序和路径连接</p>
+</li>
+<li>
+<p><strong>ANM 低频模式作为「反应坐标」的替代方案</strong>：本文展示了 ANM 模式可有效引导构象转变方向，无需预先定义反应坐标。这一思路可迁移至：
+   - 增强采样方法（如 metadynamics）中集体变量（CV）的选择：用 ANM 低频模式作为 CV 的替代或补充
+   - 自由能景观的降维表示：用 ANM 模式空间投影 MD 轨迹，识别关键转变通道</p>
+</li>
+<li>
+<p><strong>「双向路径」作为方法验证手段</strong>：本文比较了双向路径，这提供了一种验证路径生成方法稳健性的策略。可迁移至：
+   - 任何路径生成方法的验证：正向与反向路径的一致性可作为方法稳健性的指标
+   - 迟滞效应（hysteresis）分析：若双向路径差异大，可能提示方法对初始条件敏感</p>
+</li>
+<li>
+<p><strong>可解释性作为物理方法的定位</strong>：在 DL 方法日益强大的背景下，本文明确将 ANM-LD 定位为「可解释、可机制分析」的互补工具。这提示本课题研究者：
+   - 物理模拟方法的价值主张应聚焦于可解释性、机制洞察和时间信息，而非与 DL 比拼速度或多样性
+   - 可探索「物理方法生成路径 + DL 方法扩展多样性」的协同工作流</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>ANM/弹性网络模型</strong>：本文的 ANM 部分与 Bahar 等人提出的各向异性网络模型（ANM）一脉相承（Bahar et al., 1997, <em>Proteins</em>; Atilgan et al., 2001, <em>Biophys J</em>）。ANM 已被广泛用于识别蛋白质的集体运动模式，本文将其与 LD 结合，是 ENM 与全原子模拟结合的又一实例。</li>
+<li><strong>Langevin 动力学</strong>：LD 是 MD 模拟中考虑溶剂摩擦与随机涨落的标准方法（Langevin, 1908; 现代实现见 Allen &amp; Tildesley, <em>Computer Simulation of Liquids</em>）。本文用短时 LD 做局部弛豫，类似于「MD  quenching」或「energy minimization with thermal fluctuation」的策略。</li>
+<li><strong>构象转变路径方法</strong>：本文与 targeted MD（Schlitter et al., 1993）、steered MD（Isralewitz et al., 2001）、string method（E et al., 2002; Maragliano et al., 2006）等方法同属「已知端点态、生成路径」的问题范畴。ANM-LD 的独特之处在于用 ANM 模式而非原子坐标插值或偏置力来引导方向。</li>
+<li><strong>DL 构象采样</strong>：本文比较的 8 种 DL 方法（名单未提供）可能包括扩散模型（如 AlphaFold 3 的构象采样模块、Chroma、RFdiffusion 等）、生成对抗网络、自编码器等。本文的结论与近期文献中「DL 生成构象缺乏时间信息」的观察一致（如 Noé et al., 2019, <em>Science</em> 中关于 Boltzmann generators 的讨论）。</li>
+<li><strong>互补性工作流</strong>：本文主张 ANM-LD 与 DL 互补，这与近期「物理模拟 + 机器学习」混合方法趋势一致（如 ML 加速 MD、ML 力场、DL 增强采样等）。可参考相关工作：Wang et al., 2022, <em>Nat Comput Sci</em>（ML 增强采样综述）；Jumper et al., 2021, <em>Nature</em>（AlphaFold 2）。</li>
+<li><strong>候选方向（未验证）</strong>：本文的 ANM-LD 框架可能与「ANM-guided MD」或「elastic network-guided enhanced sampling」方法有重叠，但摘要未引用相关文献，需查阅原文 References 确认。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：ANM-LD 引导的 DL 构象排序与路径连接
+   - <strong>来源局限/观察</strong>：本文指出 DL 方法缺乏时间排序，且中间态覆盖不稳定
+   - <strong>核心假设</strong>：用 ANM-LD 生成的路径作为「时间锚点」，对 DL 生成的构象集合进行排序和筛选，可得到既有多样性又有时间顺序的构象系综
+   - <strong>初步方法</strong>：① 用 DL 方法（如扩散模型）生成大量候选构象；② 用 ANM-LD 生成参考路径；③ 将 DL 构象投影到 ANM-LD 路径上（如按 RMSD 或路径距离），分配时间顺序；④ 用能量或物理约束筛选
+   - <strong>验证方式</strong>：在腺苷酸激酶等已知构象转变的体系上，比较混合方法与纯 DL、纯 ANM-LD 的路径质量（中间态覆盖率、能量剖面、与实验结构一致性）
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：ANM 模式作为 metadynamics 集体变量的自动选择策略
+   - <strong>来源局限/观察</strong>：ANM-LD 用 ANM 模式引导方向，但未与增强采样结合；metadynamics 的 CV 选择通常依赖人工经验
+   - <strong>核心假设</strong>：ANM 低频模式可作为 metadynamics 的 CV，自动识别功能相关的大尺度运动方向，提高采样效率
+   - <strong>初步方法</strong>：① 对目标蛋白计算 ANM 低频模式；② 将前几个模式作为 metadynamics 的 CV；③ 比较与人工选择 CV 的采样效率（自由能收敛速度、过渡态识别）
+   - <strong>验证方式</strong>：在腺苷酸激酶（开闭转变）和 SERCA1a（结构域重排）上测试
+   - <strong>创新状态</strong>：partially checked（ANM 作为 CV 已有部分文献支持，但结合 metadynamics 的系统评估有限）</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：双向路径迟滞分析作为构象采样方法的通用评估指标
+   - <strong>来源局限/观察</strong>：本文比较了双向路径，但未报告一致性结果；迟滞效应是路径生成方法的潜在缺陷
+   - <strong>核心假设</strong>：双向路径的一致性（正向与反向路径的 RMSD 差异、能量剖面差异）可作为构象采样/路径生成方法的通用评估指标
+   - <strong>初步方法</strong>：① 对多种方法（ANM-LD、targeted MD、steered MD、DL 生成+排序）生成双向路径；② 计算双向路径的对称性指标（如路径间 RMSD、能量剖面差异）；③ 分析迟滞与方法参数（步长、弛豫时长）的关系
+   - <strong>验证方式</strong>：在多个蛋白体系上系统比较
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：ANM-LD 路径作为机器学习力场训练数据的生成器
+   - <strong>来源局限/观察</strong>：ANM-LD 生成路径速度快、有方向性，但全原子 LD 的精度受力场限制；ML 力场需要大量高质量构象数据
+   - <strong>核心假设</strong>：ANM-LD 生成的路径构象可作为 ML 力场训练的初始数据，再用高精度方法（如 DFTB 或 QM/MM）标注能量，提升 ML 力场对构象转变区域的描述能力
+   - <strong>初步方法</strong>：① 用 ANM-LD 生成多个蛋白的构象转变路径；② 对路径构象进行高精度能量计算；③ 训练 ML 力场；④ 比较与从头 MD 训练的 ML 力场在构象采样上的表现
+   - <strong>验证方式</strong>：在 2-3 个蛋白上测试，评估 ML 力场对中间态构象的预测精度
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：跨膜蛋白构象转变的 ANM-LD 膜环境扩展
+   - <strong>来源局限/观察</strong>：本文验证了 7 个蛋白，但未明确说明跨膜蛋白（腺苷 A1 受体）是否显式建模膜环境；跨膜蛋白的构象转变对膜环境敏感
+   - <strong>核心假设</strong>：将隐式膜模型或显式膜环境纳入 ANM-LD 框架，可提高跨膜蛋白构象转变路径的物理合理性
+   - <strong>初步方法</strong>：① 在 ANM-LD 的 LD 弛豫步骤中引入隐式膜模型（如 implicit membrane potential）；② 比较有/无膜模型的路径差异（RMSD、能量剖面、螺旋重排合理性）
+   - <strong>验证方式</strong>：在腺苷 A1 受体及其他 GPCR 上测试
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no figures, tables, methods, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present ANM-LD Path, an implementation of ANM-guided deformations combined with all-atom Langevin dynamics, as a Google Colab notebook and Python package. They claim applicability across seven proteins of diverse architectures and transition types, and for three proteins they compare bidirectional ANM-LD pathways with predictions from eight deep-learning approaches. They conclude that DL models sample broad conformational diversity but lack temporal ordering and intermediate coverage along specific pathways, whereas ANM-LD Path generates continuous, directional, and mechanistically plausible pathways.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, performance metrics, validation statistics, or methodological details are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, methods section, code repository details, benchmark definitions, DL model specifications, and any quantitative comparisons</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially useful computational tool for generating conformational transition pathways. The conceptual combination of ANM-guided deformation with Langevin dynamics relaxation is reasonable and builds on prior work by the same group. However, the abstract provides no quantitative evidence, no validation metrics, and no methodological detail sufficient to assess technical soundness. The comparative claims against eight DL approaches are stated without any supporting numbers or statistical analysis. As presented, the case for the tool's utility and superiority over alternatives is not established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biophysicists and structural biologists studying protein conformational transitions, allostery, and functional dynamics would be the primary audience. Researchers developing or applying pathway sampling methods, particularly those interested in physics-based alternatives or complements to deep-learning approaches, would find the tool relevant. The Google Colab and Python package distribution may also appeal to method developers seeking accessible implementations.</li>
+<li><strong>Major strengths</strong> The conceptual approach is clear and physically motivated. The tool is presented as accessible through multiple distribution channels, which addresses a practical barrier in the field. The inclusion of diverse protein systems and transition types suggests an effort toward generalizability. The explicit comparison with DL approaches addresses a timely and relevant question in the field.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract claims that ANM-LD Path "generates continuous, directional, and mechanistically plausible pathways between specified functional states" and that DL models "generally lack temporal ordering" and show "considerable" variation in intermediate coverage.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> No quantitative data are presented to support the comparative claims. There are no metrics for pathway quality, no measures of intermediate coverage, no temporal ordering analysis, and no statistical comparison between ANM-LD and the eight DL approaches. The terms "continuous," "directional," and "mechanistically plausible" are not operationally defined.</li>
+<li><strong>Why it matters</strong> The central contribution of the abstract is the comparative claim that ANM-LD outperforms DL approaches on specific criteria. Without quantitative evidence, these claims are assertions rather than demonstrated results. The reader cannot evaluate whether the differences are meaningful, consistent, or statistically significant.</li>
+<li><strong>Resolution test</strong> Provide quantitative metrics for pathway continuity, directionality, and mechanistic plausibility for all seven proteins, and for the three comparison proteins provide per-method coverage statistics, temporal ordering measures, and appropriate statistical tests comparing ANM-LD against each DL approach.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological transparency</li>
+<li><strong>Claim pointer</strong> The abstract states that the method "iteratively deforms structures along ANM modes toward a target state, interleaving short LD relaxation cycles."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> No details are provided on key methodological parameters: the number of ANM modes used, the deformation step size, the length and number of LD relaxation cycles, the force field and thermostat used, the criteria for convergence, or the computational cost. Without these details, the method cannot be reproduced or assessed for technical soundness.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for computational methods. The absence of parameter values and algorithmic details prevents independent implementation and makes it impossible to judge whether the approach is robust, efficient, or sensitive to user choices.</li>
+<li><strong>Resolution test</strong> Provide a complete methods section with all parameter values, algorithmic pseudocode or a clear step-by-step description, and a discussion of parameter sensitivity and computational cost.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Validation adequacy</li>
+<li><strong>Claim pointer</strong> The abstract claims applicability across seven proteins and demonstrates "bidirectional pathways" for three of them.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> No validation criteria are described. There is no indication of how pathway quality was assessed, whether generated pathways were compared with known experimental structures or transition states, or whether the pathways are physically realistic in terms of energy barriers, steric clashes, or hydrogen bonding. The choice of the three comparison proteins is stated but not justified.</li>
+<li><strong>Why it matters</strong> For a method that generates transition pathways, validation against known or experimentally supported conformational states is essential. Without defined validation criteria, the claim of "mechanistically plausible" pathways is unfalsifiable.</li>
+<li><strong>Resolution test</strong> Describe validation protocols, including comparison with experimental structures, energy profiles along pathways, and any metrics for structural plausibility. Justify the selection of the three comparison proteins and report validation results for all seven proteins.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The term "bidirectional pathways" is used without definition. It is unclear whether this refers to forward and reverse transitions between the same two states, or pathways computed in both directions along the same mode.</li>
+<li><strong>Required correction</strong> Define "bidirectional" explicitly in the abstract or methods.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> DL model specification</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The eight DL approaches are not named. Without identification, the reader cannot assess whether these are state-of-the-art methods, whether they are used with appropriate settings, or whether the comparison is fair.</li>
+<li><strong>Required correction</strong> List the eight DL approaches and describe their input requirements and output formats.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Accessibility</li>
+<li><strong>Affected element</strong> Software availability</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The abstract states the tool is available as a Google Colab notebook and Python package but provides no repository URL, version information, or dependency list.</li>
+<li><strong>Required correction</strong> Provide a persistent repository link, version number, and installation instructions.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The absence of quantitative comparative data, methodological parameters, and validation criteria means the central claims cannot be evaluated from the supplied material.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The combination of ANM-guided deformation with Langevin dynamics is not entirely novel, as the abstract itself notes prior applications by the same group. The contribution appears incremental rather than conceptually new. Scientific importance: The question of how to generate reliable conformational transition pathways is important, and a robust physics-based tool would be valuable. However, the importance of this specific contribution cannot be assessed without validation data. Interdisciplinary readership: The topic is relevant to structural biology, biophysics, and computational chemistry, but the abstract is written in a way that assumes familiarity with ANM and LD methods, which may limit accessibility to a broader readership. Technical soundness: Cannot be assessed from the abstract alone. The absence of methodological detail and quantitative results prevents evaluation of the algorithm's correctness, robustness, or efficiency. Readability for nonspecialists: The abstract is concise and generally clear, but terms such as "ANM-guided deformations," "Langevin dynamics," and "temporal ordering" are used without explanation, which may hinder nonspecialist comprehension.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a plausible approach and an interesting comparative question, but the absence of quantitative results, methodological detail, and validation criteria means the claims cannot be evaluated. The manuscript may become suitable for consideration if the full text provides the missing evidence and addresses the major concerns.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that ANM-LD Path "generates continuous, directional, and mechanistically plausible pathways" is unsupported without operational definitions and quantitative metrics.</li>
+<li>The claim that DL models "generally lack temporal ordering" is unsupported without a defined measure of temporal ordering and per-model results.</li>
+<li>The claim that DL models' "coverage of intermediate conformations along specific ANM-LD pathways varies considerably" is unsupported without quantitative coverage statistics.</li>
+<li>The claim of applicability across seven proteins is unverifiable without per-protein results or validation data.</li>
+<li>The comparative conclusion that ANM-LD Path is "complementary to DL-based sampling" is an interpretation that requires the missing comparative data to be meaningful.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

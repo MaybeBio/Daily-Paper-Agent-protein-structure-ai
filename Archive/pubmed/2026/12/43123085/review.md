@@ -1,0 +1,81 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no methods, figures, tables, or supplementary information were available for evaluation
+- **Shared manuscript claim summary** The authors report that integration of extensive molecular dynamics simulations and deep learning reveals de novo folding mechanisms for 20 lasso peptides lacking secondary post-translational modifications. They report a consistent uphill folding landscape with spontaneous folding probabilities below 0.8%, a correlation between loop stability and folding propensity, and evidence from simulations and experiments that enhancing loop beta-hairpin formation promotes folding of microcin J25. In silico loop-swap chimeras grafting the microcin J25 loop onto klebsidin conferred prefolded stability. Variational AutoEncoder-based pathway clustering resolved distinct pathway channels and representative folding pathways. A substantial entropy penalty opposes folding, and simulations mimicking enzymatic spatial confinement reduced this penalty and stabilized the prefolded state. The authors conclude that these findings establish representative folding models and fundamental thermodynamic and kinetic principles applicable to rational engineering of lasso peptides.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary materials provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, simulation protocols, experimental methods, statistical analyses, and any supplementary information
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially significant contribution to understanding the folding mechanisms of lasso peptides, a class of naturally occurring macrocyclic peptides with distinctive rotaxane topology. The integration of extensive molecular dynamics simulations with deep learning approaches is timely and could offer new insights into kinetically trapped folding landscapes. However, the abstract alone provides insufficient detail to evaluate the technical soundness of the methods, the robustness of the statistical analyses, or the strength of the experimental validation. Several claims, particularly those involving experimental confirmation and the generality of the proposed principles, cannot be assessed from the supplied material. The work is likely to interest researchers in peptide engineering, biophysics, and computational chemistry, but the case for the central conclusions is not established from the abstract alone.
+- **Who would be interested in the results, and why** Researchers in peptide chemistry and engineering, particularly those working on lasso peptides and other topologically constrained macrocycles, would be interested in the proposed folding mechanisms and the potential for rational design. Computational biophysicists and molecular simulation specialists would be interested in the Multi-Ensemble Markov Models and Variational AutoEncoder-based pathway clustering approaches. Structural biologists studying kinetically trapped protein and peptide folding landscapes may also find the thermodynamic and kinetic principles relevant. The potential application to rational engineering of lasso peptides could attract researchers in drug discovery and biotechnology.
+- **Major strengths** The abstract addresses a long-standing question regarding the folding principles of lasso peptides, which have remained elusive despite extensive characterization of their structures. The integration of multiple computational approaches, including extensive molecular dynamics, Multi-Ensemble Markov Models, and deep learning-based pathway clustering, represents a comprehensive methodological strategy. The combination of simulation with experimental validation for microcin J25 strengthens the credibility of the findings. The proposed correlation between loop stability and folding propensity offers a potentially actionable design principle. The identification of an entropy penalty opposing folding and the demonstration that spatial confinement can mitigate this penalty provides a mechanistically plausible explanation for the role of enzymatic machinery in lasso peptide biosynthesis.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that "both simulations and experiments suggested that enhancing loop beta-hairpin formation promotes folding of microcin J25."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract states that both simulations and experiments support the role of loop beta-hairpin formation in promoting folding, but no experimental details, data, or statistical measures are provided. The nature of the experiments, the constructs used, the conditions tested, and the quantitative outcomes are entirely unspecified.
+  - **Why it matters** Experimental validation is critical for establishing the biological relevance of computational predictions. Without details on the experimental design, controls, and effect sizes, the claim that experiments support the simulation findings cannot be evaluated. This is a central claim of the abstract and underpins the proposed design principles.
+  - **Resolution test** Provide experimental methods, including construct design, expression and purification details, folding assays, and quantitative results with appropriate statistical analyses. Show that the experimental outcomes are consistent with the simulation predictions in a statistically robust manner.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that "We constructed Multi-Ensemble Markov Models for each lasso peptide and uncovered a consistent uphill folding landscape with spontaneous folding probabilities below 0.8%."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract reports spontaneous folding probabilities below 0.8% for all 20 lasso peptides, but no information is provided on the simulation lengths, force fields, sampling methods, convergence criteria, or uncertainty estimates for these probabilities. The construction of Multi-Ensemble Markov Models requires careful validation of state decomposition, lag time selection, and model validation, none of which are described.
+  - **Why it matters** The quantitative claim of folding probabilities below 0.8% is a central result that supports the "uphill folding landscape" conclusion. If the Markov models are not properly validated or the sampling is insufficient, these probabilities could be unreliable, undermining the central thermodynamic conclusion.
+  - **Resolution test** Provide detailed methods for simulation setup, force field parameters, sampling strategy, and Markov model construction. Include convergence diagnostics, model validation metrics, and uncertainty estimates for the reported folding probabilities.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that "Leveraging Variational AutoEncoder-based pathway clustering, we resolved distinct pathway channels and representative folding pathways."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The use of Variational AutoEncoders for pathway clustering is a sophisticated approach, but the abstract provides no details on the architecture, training procedure, hyperparameters, or validation of the clustering results. The biological or mechanistic significance of the "distinct pathway channels" is not explained.
+  - **Why it matters** The pathway analysis is presented as a key contribution that supports the folding mechanism from a kinetic perspective. Without details on how the clustering was performed and validated, and how the resulting pathways were interpreted, this claim cannot be assessed.
+  - **Resolution test** Provide details on the Variational AutoEncoder architecture, training data, hyperparameters, and clustering validation. Show representative pathways with clear mechanistic interpretations and explain how they support the proposed folding mechanism.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** The authors claim that "these findings establish representative folding models and fundamental thermodynamic and kinetic principles which may be applied toward the rational engineering of lasso peptides."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract reports findings for 20 lasso peptides, but the generality of the proposed principles is unclear. The correlation between loop stability and folding propensity is reported, but the strength of this correlation, its statistical significance, and whether it holds across diverse lasso peptide sequences are not provided. The demonstration of the design principle is limited to one in silico loop-swap chimera.
+  - **Why it matters** The claim of establishing fundamental principles applicable to rational engineering requires evidence that the proposed principles are generalizable beyond the specific cases studied. Without statistical measures of the correlation and demonstration of predictive power on multiple diverse examples, the claim of general applicability is premature.
+  - **Resolution test** Provide statistical analysis of the loop stability-folding propensity correlation across all 20 peptides. Demonstrate the predictive power of the proposed design principles on multiple diverse lasso peptide sequences, ideally with experimental validation.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract uses specialized terminology such as "[1] rotaxane conformation," "Multi-Ensemble Markov Models," and "Variational AutoEncoder-based pathway clustering" without brief explanations. Nonspecialist readers may struggle to understand the significance of these concepts.
+  - **Required correction** Provide brief contextual explanations for these terms, either in the abstract or in the introduction of the full manuscript, to make the work accessible to a broader readership.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract states that "Simulations mimicking enzymatic spatial confinement reduced this penalty and stabilized the prefolded state," but the nature of the confinement model and how it relates to actual enzymatic machinery is not described.
+  - **Required correction** Provide details on the confinement model used in simulations and explain the biological relevance to the enzymatic machinery involved in lasso peptide biosynthesis.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract does not specify the relationship between the 20 lasso peptides studied and the broader lasso peptide family. It is unclear whether these 20 peptides are representative of the diversity of lasso peptide sequences and structures.
+  - **Required correction** Provide context on the sequence and structural diversity of the 20 lasso peptides studied and discuss how they represent the broader lasso peptide family.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4
+- **Assessment against Nature-style criteria** Originality: The work appears to offer a novel integration of extensive molecular dynamics simulations with deep learning approaches to address lasso peptide folding, which has not been systematically studied at this scale. The identification of an entropy penalty opposing folding and the role of spatial confinement are potentially original insights. Scientific importance: The folding mechanisms of lasso peptides have remained elusive, and establishing fundamental principles could have significant implications for peptide engineering and understanding kinetically trapped folding landscapes. However, the generality of the proposed principles is not established from the abstract. Interdisciplinary readership: The work bridges computational chemistry, biophysics, and peptide engineering, and could appeal to researchers across these fields. Technical soundness: The technical soundness cannot be evaluated from the abstract alone. The lack of methodological details for the simulations, Markov models, deep learning approaches, and experimental validation prevents assessment of the reliability of the results. Readability for nonspecialists: The abstract is concise but uses specialized terminology without sufficient context, which may limit accessibility for nonspecialist readers.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a potentially interesting and important study, but the lack of methodological details, statistical measures, and experimental validation details prevents assessment of the central claims. The authors should provide the full manuscript with detailed methods, validation, and quantitative results to support the conclusions.
+
+## Risk / unsupported claims
+- The claim that "both simulations and experiments suggested that enhancing loop beta-hairpin formation promotes folding of microcin J25" is unsupported because no experimental details are provided.
+- The claim of "spontaneous folding probabilities below 0.8%" for all 20 lasso peptides is unsupported without details on simulation protocols and uncertainty estimates.
+- The claim that "grafting the microcin J25 loop onto the structurally similar klebsidin conferred prefolded stability" is unsupported without structural and energetic data.
+- The claim that "a substantial entropy penalty was found to oppose lasso peptide folding" is unsupported without quantitative entropy calculations.
+- The claim that "simulations mimicking enzymatic spatial confinement reduced this penalty and stabilized the prefolded state" is unsupported without details on the confinement model.
+- The claim that the findings "establish representative folding models and fundamental thermodynamic and kinetic principles which may be applied toward the rational engineering of lasso peptides" is not established from the abstract alone.

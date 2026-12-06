@@ -1,0 +1,84 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose rpcFold, a residual parallel convolutional neural network for RNA secondary structure prediction. The method computes a base-pairing possibility score using a locally weighted Gaussian function, maps features into an image, and uses a sliding window mechanism to handle arbitrary sequence length and pseudoknots. The authors report improved performance over state-of-the-art methods on within-family and cross-family benchmark datasets, an F1-score of 82.13% for joint prediction of nested and pseudoknot pairs on long sequences, and robustness on unseen RNA families.
+- **Visible evidence base** Abstract text only; no quantitative comparisons, dataset descriptions, baseline specifications, or statistical analyses are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, dataset definitions, baseline method details, hyperparameter settings, ablation studies, code verification, and any statistical significance testing
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible deep learning approach to RNA secondary structure prediction with pseudoknot handling. However, the evidence provided is insufficient to evaluate the core claims. Key performance metrics are reported without context, baseline comparisons are not quantified, and the methodological novelty relative to existing convolutional and transformer-based RNA folding models is not established. The claim of improved performance over state-of-the-art methods cannot be assessed from the supplied material.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on RNA structure prediction, particularly those interested in pseudoknot modeling and deep learning approaches. Researchers developing sequence-to-structure prediction methods for long non-coding RNAs may find the sliding window mechanism and image-based feature representation relevant.
+- **Major strengths** The explicit focus on pseudoknot prediction addresses a recognized limitation in many RNA folding methods. The use of a locally weighted Gaussian function for base-pairing possibility scoring is an interesting feature engineering choice. The reported availability of source code supports reproducibility.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "rpcFold shows improved performance over existing state-of-the-art methods" on within-family and cross-family benchmark datasets
+  - **Evidence pointer** Abstract, performance claims section; location not provided
+  - **Concern** The abstract states improved performance but provides no numerical comparisons, no list of compared methods, no dataset names, and no evaluation metrics other than a single F1-score for one condition. Without baseline values and dataset specifications, this claim is unverifiable.
+  - **Why it matters** The central contribution of the work is claimed superiority over existing methods. If this comparison is not rigorously documented with appropriate benchmarks and statistical testing, the scientific case for the method is not established.
+  - **Resolution test** Provide a table comparing rpcFold against at least three established methods (e.g., RNAfold, IPknot, SPOT-RNA, UFold) on named benchmark datasets (e.g., RNAStralign, ArchiveII, PDB-derived test sets) with metrics such as F1-score, Matthews correlation coefficient, and precision/recall for both nested and pseudoknot pairs, including standard deviations or confidence intervals.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Our sliding window mechanism accommodates sequences of arbitrary length, thereby explicitly addressing the prediction of pseudoknots"
+  - **Evidence pointer** Abstract, method description; location not provided
+  - **Concern** The abstract does not explain how the sliding window mechanism handles long-range dependencies that are critical for pseudoknot formation. Pseudoknots often involve interactions between distant regions of the sequence. A sliding window that limits the receptive field may truncate these long-range interactions. The claim that this mechanism "explicitly addresses" pseudoknots requires a detailed explanation of how the window size is chosen, how overlapping windows are integrated, and how the model maintains global context.
+  - **Why it matters** If the sliding window truncates long-range interactions, the method may fail on precisely the complex pseudoknots it claims to handle. The technical mechanism must be shown to preserve the necessary sequence context.
+  - **Resolution test** Provide a detailed description of the sliding window implementation, including window size selection, stride, and how predictions from overlapping windows are merged. Include an ablation study showing performance with and without the sliding window, and demonstrate that the method captures pseudoknots with long-range interactions (e.g., >200 nucleotides apart).
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "for long nucleotide sequences with complex pseudoknots, rpcFold achieves 82.13% F1-score in jointly predicting nested and pseudoknot pairs"
+  - **Evidence pointer** Abstract, performance claim; location not provided
+  - **Concern** The F1-score is reported without specifying the dataset, the number of sequences, the sequence length range, the definition of "complex pseudoknots," or the comparison baseline. A single F1-score without context is not interpretable. It is unclear whether this score represents an average across sequences, a best-case result, or a single test instance.
+  - **Why it matters** Without context, the reported F1-score cannot be evaluated for significance or compared to other methods. The claim of strong performance on long sequences with complex pseudoknots is a key selling point and must be substantiated with detailed experimental setup.
+  - **Resolution test** Specify the dataset (e.g., a named benchmark for pseudoknots such as PDB-derived pseudoknot structures), the number and length distribution of test sequences, the definition of "complex," and provide per-sequence performance distributions. Compare against at least one dedicated pseudoknot prediction method (e.g., IPknot, KnotFold) on the same data.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Originality
+  - **Claim pointer** "We present rpcFold, a residual parallel convolutional neural network-based model for RNA secondary structure prediction"
+  - **Evidence pointer** Abstract, method introduction; location not provided
+  - **Concern** The abstract does not articulate how rpcFold differs from existing deep learning approaches for RNA secondary structure prediction, such as SPOT-RNA (which uses residual networks), UFold (which uses image-based representations), or E2Efold (which handles pseudoknots). The use of convolutional networks for RNA folding is well established. The novelty of the residual parallel architecture and the Gaussian-based scoring must be clearly distinguished from prior work.
+  - **Why it matters** For a methods paper, the contribution must be clearly novel relative to the state of the art. If the architecture is a minor variation of existing models, the scientific contribution is limited.
+  - **Resolution test** Provide a clear statement of novelty in the introduction, including a comparison table of architectural components against at least three recent deep learning RNA folding methods. Include an ablation study showing the contribution of each novel component (e.g., parallel convolutions, Gaussian scoring) to final performance.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Method description
+  - **Evidence pointer** Abstract, feature computation; location not provided
+  - **Issue** The phrase "locally weighted Gaussian function" is not defined. It is unclear what "locally weighted" means in this context and how the Gaussian function is parameterized.
+  - **Required correction** Provide a mathematical definition of the Gaussian function, including the parameters (e.g., bandwidth, window size) and how they are determined or learned.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Dataset description
+  - **Evidence pointer** Abstract, benchmark evaluation; location not provided
+  - **Issue** The terms "within-family" and "cross-family" benchmark datasets are not defined. It is unclear what constitutes a "family" and how the train/test split was constructed.
+  - **Required correction** Specify the dataset names, the number of RNA families, the train/validation/test split ratios, and the criteria for family assignment.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Performance reporting
+  - **Evidence pointer** Abstract, performance claims; location not provided
+  - **Issue** Only one F1-score is reported. No precision, recall, or Matthews correlation coefficient values are given, and no comparison to baseline methods is provided in the abstract.
+  - **Required correction** Include a summary table in the full manuscript with multiple metrics for rpcFold and all baseline methods on all benchmark datasets.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** Robustness claim
+  - **Evidence pointer** Abstract, "Performance on unseen RNA families"; location not provided
+  - **Issue** The claim of robustness on unseen RNA families is stated without specifying how "unseen" families were selected or how many families were held out.
+  - **Required correction** Describe the cross-family validation protocol, including the number of held-out families and the criteria for selecting them.
+
+## Risk / unsupported claims
+- The claim of "improved performance over existing state-of-the-art methods" is unsupported because no comparative data are provided in the abstract.
+- The reported F1-score of 82.13% is uninterpretable without dataset context, sequence length distribution, or comparison baselines.
+- The claim that the sliding window mechanism "explicitly addresses" pseudoknot prediction is not technically substantiated in the abstract.
+- The robustness claim on unseen RNA families is not supported by any quantitative evidence in the abstract.
+- The novelty of the residual parallel convolutional architecture relative to existing deep learning RNA folding methods is not established.

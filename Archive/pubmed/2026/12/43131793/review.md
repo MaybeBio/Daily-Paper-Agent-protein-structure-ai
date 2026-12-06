@@ -1,0 +1,21 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract
+- **Shared manuscript claim summary** The abstract argues that AI has transformed protein structure prediction by replacing conventional search and scoring with learned structural priors, that physical modeling remains important for molecular realism, conformational ensembles, and thermodynamic/functional connection, and that integrating AI with physics enables progress beyond static coordinates toward dynamics and testable mechanistic models.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or references provided
+- **Missing materials affecting confidence** Full manuscript text, figures, tables, methods, reference list, and any quantitative results; the review's scope and depth cannot be assessed
+
+## Reviewer
+- **Overall assessment** The abstract presents a balanced and timely perspective on the complementary roles of AI and physics in protein science. The central thesis is reasonable and aligns with current trends in the field. However, the abstract is largely programmatic and lacks specific examples, critical evaluation, or forward-looking challenges. The scientific case is plausible but not established from the supplied material alone.
+- **Who would be interested in the results, and why** Computational biologists, structural biologists, and method developers in AI-driven protein science would find this review relevant. It also holds interest for experimentalists seeking to understand how AI-predicted structures can be interpreted through physical modeling for mechanistic studies.
+- **Major strengths** The abstract clearly articulates a nuanced position that avoids overclaiming AI's dominance while acknowledging its transformative impact. The framing of integration as a path toward dynamics and function, rather than just static structure, is forward-looking and addresses a key gap in current literature.
+- **Major Concerns** None identified from the supplied material, as the abstract is a high-level summary without specific claims that can be challenged.
+- **Minor Comments** None identified from the supplied material, as the abstract is too brief to contain detailed elements requiring correction.
+- **Technical failings that need to be addressed before the case is established** None identifiable from the abstract alone; the full manuscript would need to demonstrate that the review provides substantive analysis rather than a generic overview.
+- **Assessment against Nature-style criteria** Originality: The perspective is not novel in concept, as similar integration arguments have appeared in recent literature, but the specific framing may offer value. Scientific importance: High, given the centrality of protein structure and dynamics to biology and medicine. Interdisciplinary readership: The abstract is accessible to both computational and experimental audiences, though it lacks concrete examples that would broaden appeal. Technical soundness: Cannot be assessed from the abstract; no methods or data are presented. Readability for nonspecialists: The abstract is clear and jargon-light, though terms like "learned structural priors" may require unpacking in the full text.
+- **Recommendation posture** Supportive if the full manuscript delivers substantive analysis with concrete examples and critical evaluation; currently not established from the provided evidence.
+
+## Risk / unsupported claims
+- The claim that AI enables "accurate prediction of native-like structures and biomolecular assemblies at unprecedented scale" is plausible but not supported by specific data or citations in the abstract.
+- The assertion that "physical and experimental constraints provide energetic interpretation and mechanistic validation" is presented as a general statement without examples or evidence.
+- The concluding claim that integration "offers a path beyond accurate structural coordinates toward understanding protein dynamics and developing experimentally testable models" is aspirational and not substantiated within the abstract.

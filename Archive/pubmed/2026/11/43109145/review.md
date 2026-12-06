@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to the underlying research article by Pubal et al.
+- **Shared manuscript claim summary** The abstract reports a computational study of over one thousand reduced alphabets composed of prebiotic amino acids, using 100-residue chains, finding that increasing alphabet size from 2 to 10 broadens the diversity of predicted protein folds from predominantly helical to more complex architectures. It also reports experimental characterization of a protein designed from an eight-letter alphabet, showing that thermal stability can be substantially enhanced through sequence optimization without adding amino acids. The abstract concludes by suggesting future work on longer sequences, including knotted proteins.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary materials provided.
+- **Missing materials affecting confidence** Full manuscript, computational methods, sequence design details, experimental protocols, structural predictions, stability measurements, statistical analyses, and all primary data.
+
+## Reviewer
+- **Overall assessment** The abstract presents an intriguing and potentially significant question about the structural diversity accessible to prebiotic amino acid alphabets. The scope of the computational exploration, over one thousand reduced alphabets, is commendable. However, the abstract provides insufficient detail to evaluate the robustness of the computational predictions, the validity of the experimental claims, or the strength of the connection between the two. The central claims are plausible but currently not verifiable from the supplied material.
+- **Who would be interested in the results, and why** Researchers in origins of life, prebiotic chemistry, protein folding and design, and evolutionary biochemistry would find these results relevant. The work addresses a fundamental question about the constraints on early protein evolution and could inform efforts in de novo protein design using non-canonical or reduced amino acid sets.
+- **Major strengths** The question is well-framed and of broad interdisciplinary interest. The systematic exploration of a large number of reduced alphabets is a rigorous approach. The combination of computational prediction with experimental validation of at least one designed protein adds practical relevance.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Their computational results for 100 residues long-chains suggest that increasing alphabet size in the range 2-10 broadens the diversity of predicted protein folds, extending beyond predominantly helical structures to more complex architectures."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not describe the computational method used to predict folds, the definition of "diversity" or "complexity" of folds, the criteria for classifying architectures, or the statistical significance of the observed trend. Without this information, it is impossible to assess whether the reported broadening is robust or an artifact of the prediction method.
+  - **Why it matters** The central claim of the paper rests on the reliability of the computational fold predictions. If the method is biased toward helical structures for small alphabets or if the diversity metric is not well-defined, the conclusion may not hold.
+  - **Resolution test** Provide details of the fold prediction algorithm, validation against known structures, the diversity metric used, and statistical analysis demonstrating that the trend is significant and not method-dependent.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "The experimental characterization of a protein designed from an eight-letter alphabet demonstrates that thermal stability can be substantially enhanced through sequence optimization without introducing additional amino acids."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract reports a single experimental example but provides no details on the design process, the starting sequence, the optimization strategy, the magnitude of the stability enhancement, or the experimental methods used to measure thermal stability. It is unclear whether the enhancement is generalizable or specific to this one case.
+  - **Why it matters** A single example, without context on its representativeness or the size of the effect, is insufficient to support a general claim about the potential for sequence optimization within reduced alphabets.
+  - **Resolution test** Provide the design and optimization protocol, the thermal stability data (e.g., melting temperatures) for the starting and optimized proteins, and ideally additional examples or a discussion of generalizability.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** "Together, these findings open new avenues for investigating the folding capabilities of proteins built exclusively from prebiotic amino acids."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not establish a clear link between the computational predictions and the experimental result. It is not stated whether the experimentally characterized protein was among the computationally predicted folds, whether the computational method predicted its stability, or how the two parts of the study inform each other.
+  - **Why it matters** Without an explicit connection, the two parts of the study appear as separate results rather than a cohesive demonstration. The broader significance of the work depends on this integration.
+  - **Resolution test** Clarify how the experimental protein was selected based on computational predictions and whether the experimental outcome validates the computational approach.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The phrase "more than a thousand reduced alphabets" is vague. It is unclear whether these are all possible combinations of a given size or a selected subset.
+  - **Required correction** Specify the total number of possible alphabets for the sizes considered and how the subset was chosen.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The abstract states "increasing alphabet size in the range 2-10" but does not indicate whether alphabets of size 1 were considered or why the range starts at 2.
+  - **Required correction** Clarify the rationale for the range of alphabet sizes studied.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The term "deeply knotted proteins" is used without explanation, which may be unfamiliar to readers outside the protein folding field.
+  - **Required correction** Provide a brief definition or context for knotted proteins.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The computational method and its validation, the experimental design and data, and the integration between the two parts are all insufficiently described in the abstract to establish the central claims.
+- **Assessment against Nature-style criteria** Originality: The question of structural diversity accessible to prebiotic amino acid alphabets is original and timely. Scientific importance: Potentially high for origins of life and protein design, but the current abstract does not provide enough evidence to assess the magnitude of the contribution. Interdisciplinary readership: The topic bridges chemistry, biology, and evolutionary science, and the abstract is written in a way that is broadly accessible. Technical soundness: Not assessable from the abstract alone; the computational and experimental methods are not described. Readability for nonspecialists: The abstract is generally clear, though some terms could be better defined.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting premise, but the lack of methodological detail and the absence of a clear link between the computational and experimental components prevent a supportive assessment. A full manuscript with detailed methods and results would be required to evaluate the claims properly.
+
+## Risk / unsupported claims
+- The claim that increasing alphabet size broadens fold diversity is unsupported without details on the prediction method and diversity metric.
+- The claim that thermal stability can be substantially enhanced through sequence optimization is unsupported without experimental data.
+- The claim that these findings "open new avenues" is speculative and not directly supported by the presented results.
+- The relevance of the work to "deeply knotted proteins" is mentioned as a future direction but is not supported by any data in the abstract.

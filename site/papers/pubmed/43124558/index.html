@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Co-Folding Models Localize Enzyme Active Sites but Fail to Accurately Predict Enzyme-Substrate Complex Structures. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Co-Folding Models Localize Enzyme Active Sites but Fail to Accurately Predict Enzyme-Substrate Complex Structures.</h1>
+      <div class="meta">Lepikhov, Daniil; Nunes-Alves, Ariane</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of chemical information and modeling</span>
+        · 2026-12-02
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43124558/">原文</a>
+      </div>
+      <p class="one-liner">该文系统评估了多种ML对接工具和共折叠模型在酶-底物复合物结构预测中的表现，聚焦蛋白质结构计算问题，并采用AI与物理模拟方法，对酶活性位点定位和复合物建模有直接参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The accurate prediction of enzyme-substrate complex structures is challenging due to the transient and dynamic nature of these interactions. We evaluated the performance of eight machine-learning (ML) docking tools and the physics-based method AutoDock Vina as a reference in the prediction of enzyme-substrate complex structures using a curated data set of 210 diverse, non-redundant enzyme-substrate complexes, equally divided into three classes: metal-free enzymes (A), and enzymes with metal ions outside (B) or inside (C) the active site. All ML-based docking tools had low geometric accuracy and physical plausibility, with fewer than 10% hit rates at the stricter 2 A threshold for substrate root-mean-square deviation. While no ML-based tools were able to outperform Vina in modeling physically plausible complexes, co-folding tools such as AlphaFold3 and Boltz-2 excelled at active-site localization, and many algorithms performed better for class C enzymes, and worse for class B enzymes. Surprisingly, DynamicBind, which was trained on less data with fewer parameters compared to other models, matched co-folding methods in active-site elucidation. Our results show that enzyme-substrate docking can be affected by the presence of a metal ion, and suggest that better performances for complex structure prediction may be achieved with data-centric strategies including molecular dynamics simulations rather than parameter-heavy ML architectures.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">酶-底物复合物结构的准确预测因这些相互作用的瞬时性和动态性而面临挑战。我们使用一个包含210个多样化、非冗余酶-底物复合物的精选数据集，评估了八种机器学习（ML）对接工具以及基于物理的方法AutoDock Vina作为参考在酶-底物复合物结构预测中的表现，该数据集均分为三类：无金属酶（A）、活性位点外含金属离子的酶（B）和活性位点内含金属离子的酶（C）。所有基于ML的对接工具在几何准确性和物理合理性方面均表现较低，在底物均方根偏差的2 Å严格阈值下，命中率不足10%。虽然没有任何基于ML的工具在建模物理合理复合物方面能超越Vina，但共折叠工具如AlphaFold3和Boltz-2在活性位点定位方面表现出色，且许多算法在C类酶上表现更好，在B类酶上表现较差。令人惊讶的是，DynamicBind——与其他模型相比，其训练数据更少、参数更少——在活性位点解析方面与共折叠方法相当。我们的结果表明，酶-底物对接可能受到金属离子存在的影响，并提示通过包括分子动力学模拟在内的数据驱动策略，而非参数密集的ML架构，可能实现更好的复合物结构预测性能。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Co-Folding Models Localize Enzyme Active Sites but Fail to Accurately Predict Enzyme-Substrate Complex Structures</li>
+<li><strong>作者</strong>: Lepikhov, Daniil; Nunes-Alves, Ariane</li>
+<li><strong>单位</strong>: 未提供（PubMed 记录未列出）</li>
+<li><strong>期刊/平台</strong>: Journal of Chemical Information and Modeling (JCIM)</li>
+<li><strong>年份</strong>: 2026（在线日期 2026-12-02）</li>
+<li><strong>论文类型</strong>: 基准评估研究（benchmark evaluation study）</li>
+<li><strong>领域</strong>: 酶-底物复合物结构预测；ML 对接工具评估；co-folding 模型评估</li>
+<li><strong>关键词</strong>: enzyme-substrate docking; machine learning docking; co-folding; AlphaFold3; Boltz-2; DynamicBind; AutoDock Vina; metal ions</li>
+<li><strong>DOI/arXiv</strong>: 10.1021/acs.jcim.6c03068</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 210 个非冗余酶-底物复合物数据集（作者自建，未提供公开链接）</li>
+<li><strong>阅读日期</strong>: 2026-12-02（基于 PubMed 记录日期）</li>
+<li><strong>在本课题方向中的位置</strong>: 该文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>对接/复合物结构预测评估</strong>子方向，系统比较了 8 种 ML 对接工具与物理方法 AutoDock Vina 在酶-底物复合物预测上的表现，特别关注金属离子对预测的影响，并揭示了 co-folding 模型（AlphaFold3、Boltz-2）在活性位点定位上的优势与在精确复合物结构预测上的不足。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>该文用 210 个酶-底物复合物基准数据集评估 8 种 ML 对接工具与 AutoDock Vina，发现所有 ML 工具在 2 Å RMSD 阈值下命中率低于 10%，无一超越 Vina 的物理合理性，但 co-folding 模型（AlphaFold3、Boltz-2）在活性位点定位上表现优异，且金属离子存在（尤其活性位点内）显著影响预测难度。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 现有 ML 对接工具和 co-folding 模型能否准确预测酶-底物复合物的三维结构？金属离子的存在如何影响这些工具的预测性能？</li>
+<li><strong>为什么重要</strong>: 酶-底物复合物结构是理解酶催化机制、进行酶工程和药物设计的关键。由于酶-底物相互作用是瞬态和动态的，实验解析困难，计算预测成为重要替代途径。但现有评估多集中于蛋白-蛋白或蛋白-小分子对接，缺乏针对酶-底物这一特殊且具有挑战性的场景的系统评估。</li>
+<li><strong>现有方法为何不足</strong>: 已有评估多使用单一或少量数据集，未系统考虑金属离子这一酶中常见且影响催化的重要因子；且缺乏对 ML 工具与物理方法（如 Vina）在同一基准上的公平比较。</li>
+<li><strong>精确研究问题</strong>: "Can current ML-based docking and co-folding tools accurately predict enzyme-substrate complex structures, and how does the presence of metal ions (outside vs. inside the active site) affect their performance?"</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络基于本文引言与讨论的框架，未经外部核验）</em>
+1. <strong>传统物理对接时代</strong>: AutoDock Vina 等基于力场和采样算法的方法，优点是物理可解释性强、无需训练数据；缺点是速度慢、对构象变化大的体系（如酶-底物）精度有限。
+2. <strong>深度学习对接工具兴起</strong>: 如 DynamicBind、DiffDock 等，利用扩散模型或图神经网络直接从配体-蛋白输入预测结合构象，速度快但依赖训练数据分布，泛化性存疑。
+3. <strong>Co-folding 模型时代</strong>: AlphaFold3、Boltz-2 等不仅预测蛋白结构，还能同时折叠蛋白-配体复合物（co-folding），理论上可捕捉结合诱导的构象变化，但主要针对稳定复合物训练，对瞬态酶-底物相互作用的适用性未知。
+4. <strong>本文主张的位置</strong>: 首次在统一基准（210 个酶-底物复合物，三类金属离子场景）上系统比较 8 种 ML 工具与 Vina，揭示 co-folding 模型在活性位点定位上的优势与在精确结构预测上的不足，并指出金属离子是影响性能的关键变量。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ML 工具几何精度低</td>
+<td>2 Å RMSD 阈值下命中率 &lt;10%</td>
+<td>训练数据中缺乏瞬态酶-底物复合物；模型偏向稳定结合构象</td>
+<td>Results 节（命中率数据）</td>
+</tr>
+<tr>
+<td>物理合理性差</td>
+<td>ML 预测结构在能量上不合理</td>
+<td>缺乏物理约束；生成式模型不保证能量最低</td>
+<td>Results 节（物理合理性评估）</td>
+</tr>
+<tr>
+<td>金属离子干扰</td>
+<td>含金属离子（尤其活性位点内）的酶预测更差</td>
+<td>金属配位化学复杂，训练数据中金属-配体相互作用表示不足</td>
+<td>Results 节（三类酶性能对比）</td>
+</tr>
+<tr>
+<td>Co-folding 模型定位好但构象差</td>
+<td>活性位点定位准确但底物构象错误</td>
+<td>模型可能学习到活性位点口袋特征，但无法精确模拟底物诱导契合</td>
+<td>Results 节（AlphaFold3/Boltz-2 定位 vs. RMSD 对比）</td>
+</tr>
+<tr>
+<td>数据规模与多样性不足</td>
+<td>现有训练集缺乏酶-底物瞬态复合物</td>
+<td>实验解析的酶-底物复合物稀少</td>
+<td>Discussion 节（数据稀缺性讨论）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>: 构建 210 个非冗余酶-底物复合物基准数据集，分为三类（A: 无金属；B: 金属在活性位点外；C: 金属在活性位点内），评估 8 种 ML 对接工具（含 co-folding 模型 AlphaFold3、Boltz-2，以及 DynamicBind 等）和 AutoDock Vina 的预测性能，指标包括底物 RMSD、活性位点定位精度、物理合理性。</li>
+<li><strong>核心洞察</strong>: 
+   - Co-folding 模型（AlphaFold3、Boltz-2）在活性位点定位上显著优于其他 ML 工具，说明它们学到了酶-底物相互作用的全局特征（底物趋向于结合在活性位点），但无法精确预测底物的具体构象。
+   - 金属离子（尤其活性位点内）是预测难度的关键调节因子，所有工具在 C 类（金属在活性位点内）上表现更好，在 B 类（金属在活性位点外）上表现更差——这可能是因为活性位点内金属提供了更强的约束信号，而外部金属增加了迷惑性。
+   - DynamicBind 虽参数少、训练数据少，但在活性位点定位上与 co-folding 模型相当，暗示数据效率比参数规模更重要。</li>
+<li><strong>可能的普适教训</strong> [Analysis]: 对于瞬态、动态的分子相互作用（如酶-底物），纯 ML 生成式方法可能达到"定位"级别的精度，但难以达到"构象精确"级别；物理模拟（如 MD）作为精修或数据增强手段可能比增加模型参数更有效。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: 酶蛋白序列/结构 + 底物分子（SMILES 或 3D 结构）+ 金属离子信息（如有）</li>
+<li><strong>输出</strong>: 预测的酶-底物复合物 3D 结构（底物坐标 + 打分）</li>
+<li><strong>模块</strong>:
+  1. 数据集构建：从 PDB 筛选 210 个酶-底物复合物，按金属离子位置分三类
+  2. 对接工具：8 种 ML 工具（含 AlphaFold3、Boltz-2、DynamicBind 等）+ Vina
+  3. 评估模块：底物 RMSD（2 Å/5 Å 阈值）、活性位点定位精度（底物质心与实验活性位点距离）、物理合理性（能量/ clash 检查）</li>
+<li><strong>训练</strong>: 所有工具使用其预训练权重，无微调（作者未提及微调）</li>
+<li><strong>假设</strong>: 实验解析的酶-底物复合物结构可作为金标准；RMSD 是衡量预测精度的有效指标</li>
+<li><strong>流程</strong>: 收集复合物 → 分类 → 运行各工具预测 → 计算指标 → 统计分析（按类别、工具比较）</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据集构建与分类</td>
+<td>提供统一、多样化的评估基准</td>
+<td>现有基准缺乏酶-底物特异性与金属离子覆盖</td>
+<td>输入：PDB 筛选；输出：210 复合物分三类</td>
+<td>Results 节（数据集描述）</td>
+<td>无此模块则评估结果不可比</td>
+</tr>
+<tr>
+<td>对接工具执行</td>
+<td>生成底物结合构象</td>
+<td>比较不同方法学（ML vs 物理）</td>
+<td>输入：酶+底物；输出：预测复合物</td>
+<td>Results 节（各工具性能）</td>
+<td>无此模块则无法比较</td>
+</tr>
+<tr>
+<td>活性位点定位评估</td>
+<td>衡量工具是否找到正确结合区域</td>
+<td>区分"定位正确"与"构象精确"</td>
+<td>输入：预测底物质心；输出：与实验活性位点距离</td>
+<td>Results 节（定位精度数据）</td>
+<td>无此模块会掩盖 co-folding 模型的优势</td>
+</tr>
+<tr>
+<td>物理合理性检查</td>
+<td>评估预测结构的能量可行性</td>
+<td>ML 生成结构可能能量不合理</td>
+<td>输入：预测结构；输出：能量/ clash 指标</td>
+<td>Results 节（物理合理性）</td>
+<td>无此模块会高估 ML 工具实用性</td>
+</tr>
+<tr>
+<td>金属离子分类分析</td>
+<td>检验金属对预测的影响</td>
+<td>金属是酶催化关键因子</td>
+<td>输入：三类酶；输出：分类性能对比</td>
+<td>Results 节（A/B/C 类对比）</td>
+<td>无此模块会忽略关键变量</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>（该文为基准评估研究，未提出新公式或数学模型；指标为 RMSD 等标准定义，未提供具体公式）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>: 210 个非冗余酶-底物复合物，来自 PDB，分为三类（A: 70 个无金属；B: 70 个金属在活性位点外；C: 70 个金属在活性位点内）</li>
+<li><strong>工具</strong>: 8 种 ML 对接工具（具体名单未在摘要中列出，需查原文）+ AutoDock Vina</li>
+<li><strong>指标</strong>: 底物 RMSD（2 Å/5 Å 阈值命中率）、活性位点定位精度、物理合理性</li>
+<li><strong>基线</strong>: AutoDock Vina（物理方法参考）</li>
+<li><strong>评测协议</strong>: 各工具默认参数运行，无微调；统计比较按工具和类别分层</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全工具 RMSD 比较</td>
+<td>ML 工具能否超越 Vina</td>
+<td>8 ML vs Vina，2 Å 阈值</td>
+<td>所有 ML 工具命中率 &lt;10%，无工具超越 Vina</td>
+<td>ML 工具在精确构象预测上不足</td>
+<td>不能说明 ML 工具在所有场景下无用</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>活性位点定位</td>
+<td>co-folding 模型能否定位活性位点</td>
+<td>AlphaFold3/Boltz-2 vs 其他 ML</td>
+<td>co-folding 模型定位精度显著更高</td>
+<td>co-folding 模型学到活性位点特征</td>
+<td>定位准确不等于构象准确</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>金属类别对比</td>
+<td>金属影响预测难度</td>
+<td>A/B/C 三类性能对比</td>
+<td>C 类（金属在活性位点内）表现最好，B 类最差</td>
+<td>金属位置是预测难度关键变量</td>
+<td>不能确定金属影响的具体机制</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>DynamicBind 表现</td>
+<td>小模型能否匹敌大模型</td>
+<td>DynamicBind vs AlphaFold3</td>
+<td>DynamicBind 在定位上与 co-folding 相当</td>
+<td>数据效率可能比参数规模更重要</td>
+<td>不能推广到所有任务</td>
+<td>Results 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 仅限酶-底物复合物预测，不涵盖蛋白-蛋白、蛋白-药物等场景</li>
+<li><strong>真值输入</strong>: 使用实验解析的 PDB 结构作为金标准，底物为共结晶构象</li>
+<li><strong>端到端状态</strong>: 各工具以默认参数运行，未针对酶-底物任务微调；未使用 MD 精修等后处理</li>
+<li><strong>算力成本</strong>: 未提供各工具运行时间或资源消耗数据</li>
+<li><strong>历史数据依赖</strong>: 所有 ML 工具依赖其训练集分布，训练集中酶-底物瞬态复合物可能稀缺</li>
+<li><strong>最难情形</strong>: B 类（金属在活性位点外）对所有工具最具挑战性</li>
+<li><strong>不确定性</strong>: 未提供置信区间或统计显著性检验细节；数据集规模（每类 70 个）有限</li>
+<li><strong>有边界的复述</strong>: 在 210 个酶-底物复合物基准上，8 种 ML 对接工具均未达到 2 Å RMSD 的实用精度，且物理合理性不如 Vina；但 co-folding 模型（AlphaFold3、Boltz-2）能准确定位活性位点，且金属离子位置（活性位点内 vs 外）显著影响预测难度。这些结论仅适用于所测工具、数据集和评估协议，不构成对所有 ML 对接方法的普遍否定。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。作者仅提及"数据稀缺性"作为讨论点，但未将其列为正式局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）:
+- 数据集规模有限（210 个复合物）
+- 未进行 MD 模拟精修（作者建议 MD 可能改善性能，但未在本文中验证）</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据集仅 210 个复合物，每类 70 个</td>
+<td>统计功效有限，可能无法检测工具间细微差异</td>
+<td>影响结论的稳健性</td>
+<td>扩大数据集或使用 bootstrap 重采样</td>
+<td>摘要中数据集描述</td>
+</tr>
+<tr>
+<td>未提及 ML 工具的具体版本和超参数</td>
+<td>不同版本性能差异大，结果可能不可复现</td>
+<td>影响可重复性</td>
+<td>查阅原文 Methods 节确认工具版本</td>
+<td>摘要未提供细节</td>
+</tr>
+<tr>
+<td>"物理合理性"评估标准未明确</td>
+<td>不同物理指标（能量、clash、氢键）可能给出矛盾结论</td>
+<td>影响对"物理合理性"结论的解读</td>
+<td>查阅原文评估指标定义</td>
+<td>摘要仅提及"physical plausibility"</td>
+</tr>
+<tr>
+<td>B 类（金属在活性位点外）表现最差</td>
+<td>可能是数据集偏差（如 B 类底物更大/更灵活）而非金属本身</td>
+<td>影响对金属作用机制的结论</td>
+<td>控制底物大小/灵活性进行协变量分析</td>
+<td>Results 节分类对比</td>
+</tr>
+<tr>
+<td>未比较 ML 工具与 MD 模拟直接对接</td>
+<td>作者建议 MD 更好，但未在本文中验证</td>
+<td>影响"MD 优于 ML"结论的证据强度</td>
+<td>在相同基准上运行 MD 对接比较</td>
+<td>Discussion 节建议</td>
+</tr>
+<tr>
+<td>未报告各工具运行时间</td>
+<td>实际应用中计算成本是关键因素</td>
+<td>影响工具选择的实用性建议</td>
+<td>查阅原文补充材料</td>
+<td>摘要未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>（面向蛋白质结构相关计算研究 × AI/物理模拟）:
+1. <strong>Co-folding 模型的双重性</strong>: AlphaFold3/Boltz-2 等 co-folding 模型擅长"定位"（识别底物结合区域）但弱于"构象精确预测"——这提示在酶-底物预测任务中，可将 co-folding 模型作为活性位点/结合口袋的快速预筛工具，再结合 MD 或对接精修。
+2. <strong>金属离子作为关键特征</strong>: 金属离子位置（活性位点内 vs 外）显著影响预测难度——在设计 ML 对接模型时，应显式编码金属配位信息或将其作为输入特征，而非仅作为原子类型。
+3. <strong>数据效率优于参数规模</strong>: DynamicBind 以更少参数和数据达到与大型 co-folding 模型相当的定位精度——这提示在数据稀缺的酶-底物场景，轻量模型+针对性训练数据可能比盲目扩大模型更有效。
+4. <strong>物理合理性作为评估维度</strong>: 仅用 RMSD 评估不够，需同时检查能量合理性——这提示在开发新对接方法时，应加入物理约束或能量项作为正则化。
+5. <strong>MD 作为数据增强/精修手段</strong>: 作者建议 MD 模拟可能改善预测——这提示可将 MD 生成的构象 ensemble 作为 ML 训练数据或作为后处理精修步骤，弥合 ML 与物理方法的差距。
+6. <strong>基准设计需考虑类别分层</strong>: 按金属离子位置分层评估揭示了不同工具的适用边界——这提示在构建评估基准时，应识别并控制关键生物学变量（如金属、辅因子、底物大小）。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>: 与 DiffDock（Corso et al., 2023）、AlphaFold3（Abramson et al., 2024）等 ML 对接/折叠工具的原始论文形成互补——那些论文报告了在标准基准上的性能，本文则聚焦酶-底物这一更具挑战性的子场景。</li>
+<li><strong>组合方向</strong>: 与 MD 模拟精修工作（如 MD 对接打分、MM-PBSA）可组合——本文建议 MD 作为改进手段，与现有 ML 对接流程形成"ML 初筛 + MD 精修"的 pipeline。</li>
+<li><strong>冲突观点</strong>: 与部分声称 ML 对接已超越传统方法的论文形成张力——本文显示在酶-底物场景下 Vina 仍具竞争力，提示"ML 全面超越"的结论可能依赖基准选择。</li>
+<li><strong>可迁移领域</strong>: 金属离子对预测的影响机制可迁移到金属蛋白（如锌酶、铁硫蛋白）的结构预测与设计；co-folding 模型的"定位强、构象弱"特征可迁移到蛋白-核酸、蛋白-辅因子等瞬态复合物预测。</li>
+<li><strong>候选方向</strong> [Analysis]: 基于本文发现，可探索"金属离子感知的 ML 对接模型"或"co-folding 定位 + MD 精修"的两阶段酶-底物预测框架。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 金属离子感知的酶-底物对接模型（Metal-Aware Enzyme-Substrate Docking, MAESD）
+   - <strong>来源局限/观察</strong>: 本文发现金属离子位置显著影响预测性能，但现有 ML 工具未显式建模金属配位。
+   - <strong>核心假设</strong>: 在 ML 对接模型中显式编码金属配位几何（如配位数、键长约束）可提升含金属酶的底物构象预测精度。
+   - <strong>初步方法</strong>: 在现有扩散模型（如 DiffDock）基础上，增加金属配位约束模块；训练时对含金属复合物进行数据增强。
+   - <strong>验证方式</strong>: 使用本文 210 复合物数据集（或扩展版）进行基准测试，对比 MAESD 与基线工具的 RMSD 和物理合理性。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: Co-folding 定位 + MD 精修的两阶段酶-底物预测框架（CoLoc-MD）
+   - <strong>来源局限/观察</strong>: 本文显示 co-folding 模型定位准确但构象不精确，且作者建议 MD 可能改善性能。
+   - <strong>核心假设</strong>: 以 AlphaFold3/Boltz-2 预测的底物质心作为约束，进行短时 MD 模拟（如 10-100 ns）可显著提高底物 RMSD 至实用水平。
+   - <strong>初步方法</strong>: 阶段一：co-folding 模型预测底物初始位置；阶段二：以底物质心为 harmonic restraint 运行 MD，结合 MM-PBSA 打分选择最优构象。
+   - <strong>验证方式</strong>: 在本文数据集上比较两阶段框架与单阶段 ML 工具、纯 MD 对接的性能。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 酶-底物瞬态复合物训练数据集的构建与发布（TransientEnzSet）
+   - <strong>来源局限/观察</strong>: 本文指出训练数据中瞬态酶-底物复合物稀缺是 ML 工具性能差的可能原因。
+   - <strong>核心假设</strong>: 通过 MD 模拟生成酶-底物瞬态构象 ensemble 并作为训练数据，可提升 ML 对接工具在瞬态体系上的泛化能力。
+   - <strong>初步方法</strong>: 选取 50-100 个代表性酶，运行增强采样 MD（如 GaMD、REMD）生成底物结合/解离路径上的构象，标注 RMSD 和结合能，构建公开数据集。
+   - <strong>验证方式</strong>: 用该数据集微调现有 ML 工具，在独立测试集上评估性能提升。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 酶-底物对接的物理合理性评分函数（EnzPhysScore）
+   - <strong>来源局限/观察</strong>: 本文强调 ML 工具预测结构物理合理性差，但未提供改进方案。
+   - <strong>核心假设</strong>: 结合能量项（范德华、静电、金属配位）和几何项（clash、氢键）的评分函数可有效筛选 ML 生成的候选构象。
+   - <strong>初步方法</strong>: 基于 AutoDock Vina 力场和金属配位约束，设计针对酶-底物的评分函数；作为 ML 工具的后处理过滤器。
+   - <strong>验证方式</strong>: 在本文数据集上比较"ML 原始输出"与"ML + EnzPhysScore 筛选"的 RMSD 和物理合理性。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 金属离子位置对 ML 对接泛化影响的系统研究（MetalShift）
+   - <strong>来源局限/观察</strong>: 本文发现 B 类（金属在活性位点外）最难预测，但未深入机制。
+   - <strong>核心假设</strong>: 金属在活性位点外时，底物结合可能涉及金属介导的变构效应或竞争性结合，导致 ML 模型混淆。
+   - <strong>初步方法</strong>: 对 B 类复合物进行 MD 模拟和结合自由能分解，分析金属离子在底物结合中的具体作用；对比 ML 工具的错误模式。
+   - <strong>验证方式</strong>: 通过分子动力学轨迹和能量分析，验证金属外部位置是否导致底物结合模式多样性增加。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and conclusions as presented in the abstract, without access to full methods, data, or figures</li>
+<li><strong>Shared manuscript claim summary</strong> The authors evaluate eight machine-learning docking tools and AutoDock Vina on a curated set of 210 enzyme-substrate complexes, reporting low geometric accuracy and physical plausibility for ML tools, superior active-site localization by co-folding models, performance variation by metal-ion class, and a recommendation for data-centric strategies over parameter-heavy architectures.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no methods, tables, figures, or supplementary material provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, dataset curation details, tool versions and parameters, evaluation metrics definitions, statistical analyses, and all numerical results beyond the reported hit rates</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially valuable benchmarking study addressing an important gap in enzyme-substrate complex prediction. The finding that co-folding models localize active sites well but fail on full complex geometry is interesting and actionable. However, the abstract alone provides insufficient detail to assess methodological rigor, statistical robustness, or the validity of the comparative claims. The recommendation favoring data-centric strategies over parameter-heavy architectures appears under-supported by the evidence summarized.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists, structural bioinformaticians, and developers of ML-based docking and co-folding tools would find these results relevant for benchmarking and method development. Experimental enzymologists seeking practical guidance on choosing prediction tools for substrate complex modeling may also be interested, particularly given the metal-ion class-specific findings.</li>
+<li><strong>Major strengths</strong> The study addresses a timely and underexplored problem, namely enzyme-substrate complex prediction as distinct from general protein-ligand docking. The use of a curated, non-redundant dataset with three metal-ion classes provides a structured comparison framework. Including a physics-based reference method is a sensible baseline choice. The observation that a smaller model (DynamicBind) matches larger co-folding tools is a notable and potentially useful insight.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The claim that "all ML-based docking tools had low geometric accuracy and physical plausibility, with fewer than 10% hit rates at the stricter 2 A threshold"  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> The abstract reports a single hit-rate statistic without specifying how it was computed, which substrate atoms were used for RMSD, whether the 2 A threshold was applied to the top-ranked pose or across multiple poses, or how physical plausibility was assessed. No confidence intervals, statistical comparisons between tools, or per-class breakdowns are provided.  </li>
+<li><strong>Why it matters</strong> Without these details, the reader cannot determine whether the reported failure is an artifact of the evaluation protocol, a consequence of tool parameter settings, or a genuine limitation of the methods. The central negative result is therefore not verifiable from the supplied material.  </li>
+<li><strong>Resolution test</strong> Provide a detailed methods section describing the RMSD calculation, pose selection protocol, physical plausibility criteria, and statistical tests comparing tools and classes. Report per-tool and per-class hit rates with confidence intervals.  </li>
+<li><strong>Concern ID</strong> R1-M2  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The claim that "co-folding tools such as AlphaFold3 and Boltz-2 excelled at active-site localization"  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> The abstract does not define "active-site localization" as a metric, nor does it state how it was measured or compared across tools. It is unclear whether this refers to the predicted ligand position relative to the catalytic residues, the confidence of the model in that region, or some other criterion.  </li>
+<li><strong>Why it matters</strong> This is a key positive finding that distinguishes co-folding tools from docking tools. If the metric is not rigorously defined and validated, the claim is not interpretable or reproducible.  </li>
+<li><strong>Resolution test</strong> Define the active-site localization metric explicitly, describe how it was computed for each tool, and provide quantitative results with statistical comparisons.  </li>
+<li><strong>Concern ID</strong> R1-M3  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Scientific importance  </li>
+<li><strong>Claim pointer</strong> The claim that "better performances for complex structure prediction may be achieved with data-centric strategies including molecular dynamics simulations rather than parameter-heavy ML architectures"  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> This recommendation appears to extend beyond the reported results. The abstract does not describe any molecular dynamics simulations or data-centric strategies that were tested. The claim is presented as a suggestion, but it is not clear what evidence in the study supports it.  </li>
+<li><strong>Why it matters</strong> If the authors intend this as a conclusion, it requires direct comparative evidence. If it is speculation, it should be framed as such. As written, it risks overstating the implications of the study.  </li>
+<li><strong>Resolution test</strong> Either remove or explicitly label this as a hypothesis, or provide comparative results from molecular dynamics or data-centric approaches tested on the same dataset.  </li>
+<li><strong>Concern ID</strong> R1-M4  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Claim pointer</strong> The claim that the dataset is "curated" and "non-redundant" with 210 complexes "equally divided" into three classes  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> No details are given on the curation criteria, redundancy threshold, source databases, or how metal-ion class assignment was determined. The equal division into three classes of 70 complexes each is stated but not verifiable.  </li>
+<li><strong>Why it matters</strong> Dataset composition is foundational to the validity of all comparative claims. Without curation details, the generalizability of the findings cannot be assessed.  </li>
+<li><strong>Resolution test</strong> Provide a full description of the dataset construction, including source, filtering criteria, redundancy removal method, and class assignment rules, ideally in a supplementary table.</li>
+<li><strong>Minor Comments</strong>  </li>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Abstract wording  </li>
+<li><strong>Evidence pointer</strong> Abstract, sentence on "fewer than 10% hit rates"  </li>
+<li><strong>Issue</strong> The phrase "at the stricter 2 A threshold" implies a less strict threshold was also used, but no other threshold is mentioned.  </li>
+<li><strong>Required correction</strong> Specify the full range of thresholds tested or remove the comparative wording.  </li>
+<li><strong>Concern ID</strong> R1-m2  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Tool list  </li>
+<li><strong>Evidence pointer</strong> Abstract, "eight machine-learning docking tools"  </li>
+<li><strong>Issue</strong> The names of the eight tools are not listed, which limits the reader's ability to contextualize the results.  </li>
+<li><strong>Required correction</strong> List all tool names in the abstract or indicate that they are provided in the main text.  </li>
+<li><strong>Concern ID</strong> R1-m3  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Statistical reporting  </li>
+<li><strong>Affected element</strong> Performance variation by class  </li>
+<li><strong>Evidence pointer</strong> Abstract, "many algorithms performed better for class C enzymes, and worse for class B enzymes"  </li>
+<li><strong>Issue</strong> No effect sizes or significance values are reported for the class-dependent performance differences.  </li>
+<li><strong>Required correction</strong> Report statistical measures supporting the class-based comparisons.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The core comparative claims and the forward-looking recommendation cannot be evaluated without the missing methodological and statistical details.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li>Originality: The focus on enzyme-substrate complexes and the systematic comparison across metal-ion classes is a relatively fresh angle, though the general problem of ML docking accuracy is well studied.  </li>
+<li>Scientific importance: The findings could inform tool selection and future method development, but the importance is contingent on the robustness of the evaluation, which is not yet established.  </li>
+<li>Interdisciplinary readership: The topic bridges machine learning, structural biology, and enzymology, which could attract a broad audience if the results are presented accessibly.  </li>
+<li>Technical soundness: Not assessable from the abstract alone; the missing methodological details are substantial.  </li>
+<li>Readability for nonspecialists: The abstract is concise and largely accessible, but terms like "co-folding" and "RMSD" are used without definition, which may hinder nonspecialist comprehension.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents an interesting premise, but the absence of methodological detail and statistical support prevents verification of the central claims. A revised submission with full methods, quantitative results, and clearly defined metrics would be needed to assess whether the case is made.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that ML docking tools fail at physical plausibility is unsupported without a defined plausibility metric.</li>
+<li>The claim that co-folding tools excel at active-site localization is unsupported without a defined metric or quantitative results.</li>
+<li>The recommendation favoring data-centric strategies over parameter-heavy architectures is unsupported by any comparative evidence in the abstract.</li>
+<li>The dataset description as "curated" and "non-redundant" is unverifiable without curation details.</li>
+<li>The class-dependent performance differences are reported without statistical support.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

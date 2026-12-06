@@ -1,0 +1,80 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors introduce PEINT, a deep learning framework for simulating protein sequence evolution that accounts for inter-site interactions and indel dynamics, and claim it reproduces natural evolutionary signatures and preserves protein function in simulated variants
+- **Visible evidence base** Abstract text only; no experimental data, model architecture details, or validation results are visible
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, supplementary information, and any code or data availability statements
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially significant advance in protein evolution modelling, addressing a well-recognized limitation of independent-sites models. The conceptual framing is strong and the potential applications are broad. However, the abstract alone provides insufficient evidence to evaluate the technical soundness of the framework, the validity of the claims, or the robustness of the experimental validation. The central claims regarding realistic evolution simulation and functional preservation rest on evidence that is not visible in the supplied material.
+- **Who would be interested in the results, and why** Evolutionary biologists studying phylogenetic inference and ancestral reconstruction would find this relevant. Computational biologists developing generative models for biological sequences would be interested in the methodological advance. Protein engineers and synthetic biologists could benefit from a tool that explores sequence space while maintaining function. The work also has potential appeal for researchers in machine learning applied to biological problems.
+- **Major strengths** The problem addressed is fundamental and widely recognized. The proposed framework directly tackles the independent-sites assumption, which is a clear conceptual advance. Learning indel dynamics from unaligned sequences addresses a practical limitation of alignment-dependent models. The inclusion of experimental validation of simulated protein function is a strong and commendable element, if the evidence supports it.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The framework "enables learning realistic patterns of constrained evolutionary transitions directly from millions of protein sequences spanning diverse fold families"
+  - **Evidence pointer** Abstract only; no methods or results provided
+  - **Concern** The abstract claims the framework learns from millions of sequences across diverse fold families, but no details are given on the training data composition, model architecture, or how "realistic patterns" are defined and measured. Without this information, the technical validity of the learning approach cannot be assessed.
+  - **Why it matters** The core novelty of the work rests on the ability of the deep learning framework to capture complex evolutionary dynamics. If the training data or architecture are inadequate, the learned patterns may not generalize or may reflect artifacts rather than true evolutionary constraints.
+  - **Resolution test** Provide details on the training dataset, model architecture, and quantitative benchmarks comparing PEINT outputs to known evolutionary properties on held-out families.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "PEINT accurately reproduces key signatures of natural evolution, including conservation patterns and family-specific dynamics"
+  - **Evidence pointer** Abstract only; no figures or tables provided
+  - **Concern** The claim of accurate reproduction of evolutionary signatures is presented without any quantitative comparison to natural data or to existing models. No metrics, baselines, or statistical tests are mentioned. The term "accurately" is unsupported in the absence of comparative analysis.
+  - **Why it matters** This is a central claim that distinguishes PEINT from prior models. Without quantitative evidence, the reader cannot determine whether the improvement over existing approaches is real or marginal.
+  - **Resolution test** Include figures showing conservation pattern comparisons, family-specific dynamics metrics, and statistical comparisons against independent-sites models and other baselines.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Experimental validation
+  - **Claim pointer** "PEINT generates sequences that preserve protein function, which we validate through experimental characterization of simulated carbonic anhydrase variants that retain enzymatic activity"
+  - **Evidence pointer** Abstract only; no experimental methods or results provided
+  - **Concern** The experimental validation is mentioned but no details are given on the number of variants tested, the assay used, the criteria for "retaining activity," or the comparison to controls. Without these details, the strength of the functional preservation claim cannot be evaluated.
+  - **Why it matters** Functional preservation is the most direct evidence that the model respects biological constraints. If the experimental design is weak or the success rate is low, the claim of realistic evolution is substantially weakened.
+  - **Resolution test** Provide the experimental protocol, number of variants, activity measurements, and appropriate controls, including sequences generated by baseline models for comparison.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The framework is described as "flexible and generalizable"
+  - **Evidence pointer** Abstract only; no code or data availability mentioned
+  - **Concern** No information is provided on code availability, model parameters, or data access. For a computational framework, reproducibility is essential. The claim of generalizability cannot be tested without access to the implementation.
+  - **Why it matters** A deep learning framework that cannot be reproduced or applied by others has limited scientific value, regardless of its reported performance.
+  - **Resolution test** State code and data availability, and provide sufficient implementation details in the methods for independent replication.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract
+  - **Issue** The term "realistic protein evolution" is used without a precise definition. It is unclear whether this refers to statistical similarity to natural sequences, functional preservation, or both.
+  - **Required correction** Define "realistic" explicitly in the context of the evaluation criteria used.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scope
+  - **Affected element** Claim of generalizability
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract claims the framework is "generalizable" but only mentions validation on carbonic anhydrase. It is unclear whether the framework has been tested on other protein families beyond the training set.
+  - **Required correction** Clarify the scope of validation and specify which families were used for testing versus training.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Comparison
+  - **Affected element** Baseline models
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract does not mention any comparison to existing evolutionary models, making it difficult to assess the incremental contribution.
+  - **Required correction** Include a brief statement of how PEINT compares to standard models in the abstract or indicate where such comparisons are presented.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The abstract does not provide sufficient technical detail or evidence to establish the central claims of the work.
+- **Assessment against Nature-style criteria** Originality is high, as the framework addresses a known limitation with a novel deep learning approach. Scientific importance is potentially high given the foundational role of protein evolution models across biology. Interdisciplinary readership is plausible, spanning evolutionary biology, computational biology, and protein engineering. Technical soundness cannot be assessed from the abstract alone, which is a critical gap. Readability for nonspecialists is adequate, though some terms such as "higher-order epistatic interactions" may require context for a general audience.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual advance is promising and the work could be suitable for a high-impact venue, but the abstract alone does not provide sufficient evidence to support the central claims. A full review of the complete manuscript would be required to determine whether the technical implementation and validation meet the standards implied by the claims.
+
+## Risk / unsupported claims
+- The claim that PEINT "accurately reproduces key signatures of natural evolution" is unsupported without quantitative comparisons.
+- The claim that simulated variants "retain enzymatic activity" is unsupported without experimental details.
+- The claim that the framework "eliminates potential biases from alignment errors" is presented as a definitive advantage without comparative evidence.
+- The claim of generalizability across "diverse fold families" is not verifiable from the abstract.
+- The overall framing that PEINT "enables realistic simulation of protein evolution" is not established without evidence of biological validity beyond the single example mentioned.

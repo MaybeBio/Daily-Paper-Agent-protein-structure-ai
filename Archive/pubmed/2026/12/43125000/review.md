@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present ProSpect-Stab, a sequence-based deep learning framework that uses transformer attention maps to model residue interactions for two tasks: OGT-associated thermal adaptation classification and mutation-level DeltaDeltaG prediction. The framework includes a dual-branch classifier and a Siamese regressor. Reported performance includes AP of 0.7909 for OGT classification, RMSE of 1.553 with Pearson r of 0.358 and Spearman rho of 0.380 for DeltaDeltaG on S669, and cross-property Pearson r of 0.217 with Spearman rho of 0.274 on FireProtDB DeltaTm data.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary information
+- **Missing materials affecting confidence** Full methods, model architecture details, training and evaluation protocols, baseline descriptions, dataset splits, statistical significance tests, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract describes a reasonable engineering effort combining attention-based feature extraction with dual-task modeling. However, the reported results do not establish a clear advantage over simpler baselines. The OGT classification performance is essentially identical to sequence-only controls, and the DeltaDeltaG prediction metrics are modest. The cross-property generalization to DeltaTm is weak. Without additional evidence, the case for ProSpect-Stab as a meaningful advance is not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in protein engineering and computational biology who work on thermostability prediction and mutation effect estimation may find the framework relevant. Those interested in applying attention maps from protein language models to downstream prediction tasks could also take note. However, the modest performance gains over baselines may limit broader interest.
+- **Major strengths** The framework avoids requiring experimental three-dimensional structures, which is practical for high-throughput screening. The dual-branch design explicitly separates OGT-associated classification from mutation-level regression, reflecting a biologically motivated task decomposition. The use of attention maps to capture residue interactions is a conceptually interesting approach.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that ProSpect-Stab provides an effective framework for OGT-associated classification and mutation-level DeltaDeltaG prediction
+  - **Evidence pointer** Abstract results section, location not provided
+  - **Concern** The OGT classification results show that the full dual-branch classifier achieves AP of 0.7909, while sequence-only and capacity-matched sequence-only controls achieve 0.7909 and 0.7924, respectively. The proposed method provides no improvement over the controls, and in one comparison it is slightly worse. This directly undermines the claim that the interaction-aware design adds value for this task.
+  - **Why it matters** If the central architectural innovation does not improve performance over simpler baselines, the scientific contribution of the framework is questionable. The abstract does not report any statistical significance testing, so it is unclear whether the small differences are meaningful.
+  - **Resolution test** Provide statistical significance tests comparing the full model to the controls, and report whether the interaction-aware components yield any measurable benefit. If no benefit exists, the claim should be revised to acknowledge that the model matches but does not exceed baseline performance.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that ProSpect-Stab achieves accurate mutation-level DeltaDeltaG prediction with RMSE of 1.553, Pearson r of 0.358, and Spearman rho of 0.380 on S669
+  - **Evidence pointer** Abstract results section, location not provided
+  - **Concern** The reported Pearson correlation of 0.358 and Spearman correlation of 0.380 are modest. The abstract does not provide comparisons to established DeltaDeltaG prediction methods or to simpler sequence-based baselines. Without such comparisons, it is impossible to assess whether these metrics represent a meaningful advance or are within the range of existing approaches.
+  - **Why it matters** The field of DeltaDeltaG prediction has established benchmarks and baselines. Reporting absolute metrics without context does not allow readers to judge the relative performance of the method. The modest correlations also raise questions about practical utility for mutation prioritization.
+  - **Resolution test** Provide a benchmark comparison against at least two established DeltaDeltaG prediction methods on the same S669 split, and report whether the differences are statistically significant. If the method does not outperform existing approaches, the claim of accurate prediction should be tempered.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that the model shows a modest cross-property association on FireProtDB DeltaTm data with Pearson r of 0.217 and Spearman rho of 0.274
+  - **Evidence pointer** Abstract results section, location not provided
+  - **Concern** The cross-property generalization from DeltaDeltaG to DeltaTm is weak, with correlations below 0.3. The abstract frames this as a positive result, but the practical value of such weak associations for guiding experimental design is limited. The abstract does not explain why this cross-property evaluation is meaningful or how it should be interpreted.
+  - **Why it matters** If the model is intended for real-world protein engineering, weak cross-property correlations suggest limited predictive utility for thermal stability changes. The abstract should either provide a stronger justification for why these correlations are useful or acknowledge the limitation more explicitly.
+  - **Resolution test** Clarify the intended use case for the cross-property prediction and provide a comparison to a simple baseline, such as using DeltaDeltaG predictions directly as a proxy for DeltaTm. If the model does not outperform such a baseline, the claim should be revised.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract introduction
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The abstract uses technical terms such as "globally pooled PLM embeddings" and "difference-aware Siamese regressor" without brief explanations. Nonspecialist readers may struggle to understand the core concepts.
+  - **Required correction** Add brief parenthetical explanations for these terms, or rephrase to make the concepts more accessible.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract results
+  - **Evidence pointer** Abstract results section, location not provided
+  - **Issue** The abstract does not state the size of the training dataset for the OGT classification task or the number of parameters in the model. This information is important for assessing the significance of the reported AP values.
+  - **Required correction** Include dataset size and model capacity information in the abstract or refer to a table in the main text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract methods
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The abstract mentions "controlled frozen-backbone evaluation" but does not explain what this means. It is unclear whether the backbone is frozen during training or evaluation, and how this affects the comparison to controls.
+  - **Required correction** Clarify the meaning of "frozen-backbone evaluation" in the abstract or refer to the methods section for details.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The lack of improvement over baselines in the OGT task, the absence of benchmark comparisons for DeltaDeltaG, and the weak cross-property correlations collectively prevent the case from being established.
+- **Assessment against Nature-style criteria** Originality: The use of attention maps for residue interaction modeling is somewhat novel, but the abstract does not demonstrate that this leads to improved performance. Scientific importance: The problem of thermostability prediction is important, but the reported results are modest and do not clearly advance the state of the art. Interdisciplinary readership: The abstract is likely to appeal mainly to computational biologists and protein engineers, with limited broader appeal given the modest results. Technical soundness: The evaluation appears methodologically reasonable, but the lack of baseline comparisons and statistical tests weakens the technical case. Readability for nonspecialists: The abstract is dense with jargon and would benefit from clearer explanations.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract reports results that do not demonstrate a clear advantage over simpler baselines, and the modest correlations raise questions about practical utility. The authors should provide benchmark comparisons, statistical significance tests, and a clearer justification for the cross-property evaluation before the case can be made.
+
+## Risk / unsupported claims
+- The claim that ProSpect-Stab provides an effective framework for OGT-associated classification is unsupported because the full model performs identically to sequence-only controls.
+- The claim of accurate DeltaDeltaG prediction is unsupported without benchmark comparisons to established methods.
+- The cross-property association on FireProtDB is reported as a positive result, but the weak correlations do not support a claim of practical utility.
+- The abstract implies that the interaction-aware design is beneficial, but no evidence is provided to support this implication.

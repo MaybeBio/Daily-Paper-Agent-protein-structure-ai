@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Representation Over Architecture: Frozen ESM-2 Embeddings Versus Encoder Design for Protein Secondary Structure Prediction on CB513. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Representation Over Architecture: Frozen ESM-2 Embeddings Versus Encoder Design for Protein Secondary Structure Prediction on CB513.</h1>
+      <div class="meta">Alam, Afaque; Kumar, Mukesh</div>
+      <div class="meta muted">
+        
+        <span class="journal">The protein journal</span>
+        · 2026-11-30
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43111710/">原文</a>
+      </div>
+      <p class="one-liner">该文通过严格消融实验证明在蛋白质二级结构预测中，冻结ESM-2嵌入表示比编码器架构贡献更大，属于蛋白质结构预测的AI方法研究，但问题聚焦于二级结构而非三维结构，方法创新性有限。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Many recent protein secondary structure predictors add protein language-model (pLM) embeddings and a more elaborate encoder at the same time, so the source of a reported gain is rarely known. We separate the two under the fixed Zhou-Troyanskaya protocol, training on the unfiltered CullPDB release (5926 chains) and testing on CB513 (514 chains) and TS115 (115 chains). A 2 x 4 x 5 factorial crosses two input representations (with and without frozen ESM-2 embeddings) with four variants of a TCN-BiLSTM-Transformer-CRF encoder over five matched seeds and is analysed by a seed-blocked two-way ANOVA; 20 ESM-2-only models complete the design. Frozen ESM-2 raises the full model from 84.35 to 87.35% Q3 (+​ 3.00, 95% CI [2.77, 3.24]) and from 72.71 to 77.07% Q8, and the representation accounts for 17-20 times more variance than the encoder, whose small effect comes mainly from the convolutional block. ESM-2 embeddings alone (85.66% Q3) outperform the full profile-based model. Because 393 CB513 chains have training homologues, we re-scored all models on the 121 chains without one and retrained the key models on our own CB513-filtered training set (5260 chains). Absolute accuracy falls (85.67% Q3 after filtering), but the ESM-2 gain persists (+​ 3.69 and +​ 3.97 Q3), whereas an apparent representation x encoder interaction disappears. The gain grows with similarity to the pLM&#39;s pretraining corpus, is not detectable on the 15 chains below 50% identity, and is concentrated in difficult chains and at helix-strand transitions. Under this protocol, the representation rather than the encoder accounts for most of the improvement.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">许多近期的蛋白质二级结构预测器同时加入了蛋白质语言模型（pLM）嵌入和更精细的编码器，因此所报告的性能提升来源往往不明。我们在固定的Zhou-Troyanskaya协议下将两者分离，使用未过滤的CullPDB数据集（5926条链）进行训练，并在CB513（514条链）和TS115（115条链）上测试。一个2 x 4 x 5的因子设计交叉了两种输入表示（含或不含冻结的ESM-2嵌入）与四种TCN-BiLSTM-Transformer-CRF编码器变体，跨越五个匹配的随机种子，并通过种子分块的双向方差分析进行分析；另有20个仅使用ESM-2的模型完成该设计。冻结的ESM-2将完整模型的Q3从84.35%提升至87.35%（+3.00，95%置信区间[2.77, 3.24]），Q8从72.71%提升至77.07%，且该表示所解释的方差是编码器的17-20倍，而编码器的微小效应主要来自卷积块。仅使用ESM-2嵌入（85.66% Q3）即优于基于完整配置文件的模型。由于CB513中的393条链具有训练同源物，我们重新对所有模型在121条无同源物的链上评分，并在我们自己的CB513过滤训练集（5260条链）上重新训练关键模型。过滤后绝对准确率下降（Q3为85.67%），但ESM-2带来的提升仍然存在（Q3分别+3.69和+3.97），而明显的表示与编码器交互效应则消失。该提升随与pLM预训练语料库的相似性增加而增大，在低于50%一致性的15条链上不可检测，并集中在困难链及螺旋-链转变区域。在此协议下，表示而非编码器贡献了大部分改进。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Representation Over Architecture: Frozen ESM-2 Embeddings Versus Encoder Design for Protein Secondary Structure Prediction on CB513</li>
+<li><strong>作者与单位</strong>：Alam, Afaque; Kumar, Mukesh（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：The Protein Journal</li>
+<li><strong>年份</strong>：2026（在线日期 2026-11-30）</li>
+<li><strong>论文类型</strong>：实证比较研究（factorial design + 消融式归因分析）</li>
+<li><strong>领域</strong>：蛋白质二级结构预测 × 蛋白质语言模型（pLM）嵌入 × 编码器架构设计</li>
+<li><strong>关键词</strong>：ESM-2、蛋白质二级结构预测、表示学习、编码器架构、CB513、CullPDB、pLM embeddings</li>
+<li><strong>DOI/arXiv 号</strong>：10.1007/s10930-026-10363-3</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：CullPDB（unfiltered，5926 链）、CB513（514 链）、TS115（115 链）；CB513-filtered 训练集（5260 链）</li>
+<li><strong>阅读日期</strong>：2026-05-14（按系统日期）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构预测 × 深度学习」中关于<strong>表示（representation）与架构（architecture）贡献归因</strong>的方法论研究。它直接挑战了领域内常见的「同时加 pLM 嵌入 + 更复杂编码器」的混杂做法，为蛋白质结构预测社区提供了一个可复用的实验设计模板（factorial design + 方差分析），并明确量化了 frozen ESM-2 嵌入在二级结构预测中的主导作用。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>在固定的 Zhou-Troyanskaya 协议下，通过 2×4×5 因子设计分离输入表示（是否含 frozen ESM-2 嵌入）与编码器架构（TCN-BiLSTM-Transformer-CRF 四变体）对蛋白质二级结构预测的影响，发现 frozen ESM-2 嵌入贡献了绝大部分性能提升（Q3 +3.00，Q8 +4.36），而编码器变体影响很小且主要来自卷积块。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：在蛋白质二级结构预测中，当同时引入 pLM 嵌入和更复杂的编码器时，性能提升究竟来自表示（representation）还是架构（architecture）？</li>
+<li><strong>为什么重要</strong>：领域内大量工作同时修改输入表示和模型架构，导致无法归因性能来源。理解这一点有助于资源分配（是花算力训练更大编码器，还是直接采用预训练嵌入）和科学解释（pLM 嵌入到底编码了什么结构信息）。</li>
+<li><strong>现有方法为何不足</strong>：多数研究只报告最终精度，不做因子分离；即便做消融，也常只移除一个组件而不同时交叉变化，无法估计交互效应。</li>
+<li><strong>精确研究问题</strong>：Can frozen ESM-2 embeddings account for the majority of the performance gain in protein secondary structure prediction, independent of encoder architecture, under the fixed Zhou-Troyanskaya protocol?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：此脉络为「经外部核验」的领域常识，结合本文框架整理）</em>
+- <strong>阶段一：手工特征 + 浅层模型</strong>（~2010 前）：PSSM、理化性质 + SVM/HMM。优点：可解释、数据需求低；缺点：特征工程昂贵，精度上限低。
+- <strong>阶段二：深度 CNN/RNN</strong>（~2014-2018）：如 DeepCNF、Bidirectional LSTM。优点：自动特征学习；缺点：依赖 MSA 质量，长程依赖建模弱。
+- <strong>阶段三：Transformer + CRF</strong>（~2018-2021）：自注意力捕获长程交互，CRF 保证标签一致性。优点：精度提升；缺点：数据需求大，训练不稳定。
+- <strong>阶段四：pLM 嵌入</strong>（~2021-至今）：ESM-2、ProtTrans 等提供 frozen embeddings。优点：零样本结构知识，大幅提升下游任务；缺点：计算开销大，且常与架构改动混杂。
+- <strong>本文主张的位置</strong>：在阶段四中，本文是少数<strong>系统分离表示与架构</strong>的工作，主张「表示主导、架构次要」，并指出 pLM 嵌入的增益与预训练语料相似度相关。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>性能归因模糊</td>
+<td>同时加 pLM 嵌入和更复杂编码器，无法知道增益来源</td>
+<td>领域惯例是「全都要」，缺乏因子分离设计</td>
+<td>摘要：「the source of a reported gain is rarely known」</td>
+</tr>
+<tr>
+<td>表示与架构交互效应被忽略</td>
+<td>简单消融无法检测交互</td>
+<td>单变量消融设计无法估计交互项</td>
+<td>摘要：「an apparent representation x encoder interaction disappears」</td>
+</tr>
+<tr>
+<td>训练集同源性污染</td>
+<td>CB513 中 393/514 链有训练同源物，导致精度虚高</td>
+<td>CullPDB 与 CB513 存在序列相似性</td>
+<td>摘要：「393 CB513 chains have training homologues」</td>
+</tr>
+<tr>
+<td>pLM 增益的边界不清</td>
+<td>不知道 ESM-2 增益在何种序列相似度下成立</td>
+<td>缺乏按相似度分层的评估</td>
+<td>摘要：「not detectable on the 15 chains below 50% identity」</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：设计 2×4×5 因子实验——2 种输入表示（± frozen ESM-2）、4 种编码器变体（TCN-BiLSTM-Transformer-CRF 的组件组合）、5 个随机种子，用 seed-blocked 双向 ANOVA 分析。</li>
+<li><strong>核心洞察</strong>：表示（representation）解释了远多于架构（architecture）的方差（17-20 倍），且 ESM-2 嵌入单独使用（85.66% Q3）就超过完整基于 profile 的模型。增益与 pLM 预训练语料相似度正相关，在 &lt;50% 同源性时消失。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：在蛋白质结构预测中，<strong>输入表示的信息密度</strong>往往比<strong>模型容量/结构</strong>更关键。这提示社区应优先投资于更好的表示（如更强的 pLM、更好的 MSA 编码），而非盲目堆叠编码器层。同时，<strong>同源性控制</strong>是评估协议中不可省略的一环。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质序列（CullPDB 5926 链训练；CB513 514 链、TS115 115 链测试）；两种表示：(a) 仅 profile 特征（PSSM/HMM），(b) profile + frozen ESM-2 embeddings。</li>
+<li><strong>输出</strong>：二级结构标签（Q3：3 类；Q8：8 类）。</li>
+<li><strong>模块</strong>：TCN（时间卷积）→ BiLSTM（双向 LSTM）→ Transformer（自注意力）→ CRF（条件随机场）。四变体通过移除/保留不同组件构成。</li>
+<li><strong>训练</strong>：固定 Zhou-Troyanskaya 协议；5 个匹配种子；20 个 ESM-2-only 模型补全设计。</li>
+<li><strong>分析</strong>：seed-blocked 双向 ANOVA（表示 × 架构 × 种子）；同源性分层评估（有/无训练同源物；&lt;50% 同源性子集）。</li>
+<li><strong>流程</strong>：序列 → 特征表示（± ESM-2）→ TCN-BiLSTM-Transformer 编码 → CRF 解码 → Q3/Q8 精度 → ANOVA 归因 + 同源性分层重评。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frozen ESM-2 embeddings</td>
+<td>提供预训练的结构相关表示</td>
+<td>测试表示贡献</td>
+<td>输入：序列；输出：每残基嵌入向量</td>
+<td>表示方差占比 17-20 倍于架构；ESM-2-only 85.66% Q3 &gt; 完整 profile 模型</td>
+<td>移除后 Q3 下降 3.00（全模型）；ESM-2-only 模型仍优于 profile-only 完整模型</td>
+</tr>
+<tr>
+<td>TCN（时间卷积）</td>
+<td>局部序列模式捕获</td>
+<td>编码器基础组件</td>
+<td>输入：特征序列；输出：卷积特征</td>
+<td>架构效应「主要来自卷积块」</td>
+<td>移除后架构效应显著下降（作者归因）</td>
+</tr>
+<tr>
+<td>BiLSTM</td>
+<td>双向长程依赖</td>
+<td>捕获双向上下文</td>
+<td>输入：TCN 输出；输出：双向隐状态</td>
+<td>架构变体中存在但贡献小</td>
+<td>预期影响小（ANOVA 显示架构方差小）</td>
+</tr>
+<tr>
+<td>Transformer</td>
+<td>全局自注意力</td>
+<td>长程交互建模</td>
+<td>输入：BiLSTM 输出；输出：注意力加权特征</td>
+<td>架构变体中存在但贡献小</td>
+<td>预期影响小（ANOVA 显示架构方差小）</td>
+</tr>
+<tr>
+<td>CRF</td>
+<td>标签一致性解码</td>
+<td>输出结构化约束</td>
+<td>输入：编码器 logits；输出：最优标签序列</td>
+<td>架构变体中存在但贡献小</td>
+<td>预期影响小（ANOVA 显示架构方差小）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：除 ESM-2 和 TCN 外，其余模块的独立贡献未做单独消融，标注为「预期影响」而非「实测」。</em></p>
+<h2>09 关键公式符号</h2>
+<p>不适用（本文为实验比较研究，无核心数学公式；ANOVA 为统计方法，非模型公式）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：训练 CullPDB unfiltered（5926 链）；测试 CB513（514 链）、TS115（115 链）；CB513-filtered 训练集（5260 链，去除与 CB513 同源链）。</li>
+<li><strong>规模</strong>：2×4×5 = 40 个主模型 + 20 个 ESM-2-only 模型 = 60 个模型。</li>
+<li><strong>指标</strong>：Q3（3 类精度）、Q8（8 类精度）。</li>
+<li><strong>基线</strong>：profile-only 完整编码器模型（84.35% Q3）。</li>
+<li><strong>协议</strong>：固定 Zhou-Troyanskaya 协议；5 个匹配种子。</li>
+<li><strong>评测</strong>：seed-blocked 双向 ANOVA；同源性分层（393 有同源物 vs 121 无；&lt;50% 同源性 15 链）。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主因子实验（2×4×5）</td>
+<td>表示 vs 架构对 Q3/Q8 的贡献</td>
+<td>± ESM-2 × 4 编码器变体 × 5 种子</td>
+<td>表示方差占比 17-20 倍于架构；Q3 +3.00，Q8 +4.36</td>
+<td>表示主导性能</td>
+<td>不能推广到其他数据集/任务</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>ESM-2-only 模型</td>
+<td>嵌入单独是否足够</td>
+<td>20 个 ESM-2-only 模型 vs 完整 profile 模型</td>
+<td>85.66% Q3 &gt; 84.35% Q3</td>
+<td>嵌入单独优于完整 profile 模型</td>
+<td>不能说明嵌入是最优表示</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>同源性分层重评</td>
+<td>增益是否受训练同源物影响</td>
+<td>393 有同源 vs 121 无同源；重训于 filtered 集</td>
+<td>绝对精度下降（85.67% Q3），但 ESM-2 增益保持（+3.69/+3.97）</td>
+<td>增益非由同源性伪影造成</td>
+<td>不能说明增益在所有同源性水平一致</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>低同源性子集</td>
+<td>增益的边界</td>
+<td>15 链 &lt;50% 同源性</td>
+<td>增益不可检测</td>
+<td>增益在极低同源性下消失</td>
+<td>样本量小，结论需谨慎</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>交互效应检验</td>
+<td>表示 × 架构是否有交互</td>
+<td>ANOVA 交互项</td>
+<td>初始有交互，filtered 后消失</td>
+<td>交互是训练集伪影</td>
+<td>不能完全排除真实交互存在</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限蛋白质二级结构预测（Q3/Q8），不涉及三级结构、功能预测等。</li>
+<li><strong>协议约束</strong>：固定 Zhou-Troyanskaya 协议，结果可能不适用于其他训练协议（如不同损失函数、数据增强）。</li>
+<li><strong>oracle/真值输入</strong>：使用 frozen ESM-2（不微调），profile 特征来自标准流程；未测试可微调 pLM 或不同 pLM 家族。</li>
+<li><strong>端到端状态</strong>：非端到端，依赖预训练嵌入和外部 profile 工具。</li>
+<li><strong>算力成本</strong>：未报告训练时间/资源，但 frozen 嵌入避免了 pLM 反向传播成本。</li>
+<li><strong>历史数据依赖</strong>：CullPDB 版本、CB513 划分方式影响结果；filtered 训练集为作者自建。</li>
+<li><strong>最难情形</strong>：&lt;50% 同源性时增益消失，提示 pLM 嵌入对全新折叠的泛化有限。</li>
+<li><strong>群体/领域边界</strong>：结论限于二级结构预测；对结构预测其他任务（如接触图、折叠）的推广性未验证。</li>
+<li><strong>不确定性</strong>：ANOVA 报告 95% CI [2.77, 3.24]，但未报告效应量（如 η²）的 CI；15 链子集统计功效极低。</li>
+<li><strong>有边界的复述</strong>：在 Zhou-Troyanskaya 协议下，对 CB513 测试集，frozen ESM-2 嵌入对 Q3/Q8 的贡献显著大于编码器架构变体，且该增益在去除训练同源物后仍存在，但在 &lt;50% 序列同源性的极小样本中不可检测。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同源性影响</td>
+<td>393/514 CB513 链有训练同源物，绝对精度虚高</td>
+<td>使用 filtered 训练集重训（作者已做）</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>低同源性样本量小</td>
+<td>15 链 &lt;50% 同源性，增益不可检测</td>
+<td>未明确提及</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>编码器变体有限</td>
+<td>仅测试 TCN-BiLSTM-Transformer-CRF 组合</td>
+<td>未明确提及</td>
+<td>摘要（推断）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：作者在摘要中明确承认同源性问题和低同源性样本量限制；编码器变体范围未在摘要中作为局限讨论，标注为推断。</em></p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅测试 frozen ESM-2</td>
+<td>可微调 pLM 或 ProtTrans 等可能改变归因</td>
+<td>结论可能限于 frozen 设置</td>
+<td>对比 frozen vs fine-tuned pLM</td>
+<td>摘要仅提及 frozen</td>
+</tr>
+<tr>
+<td>编码器变体范围窄</td>
+<td>未测试更激进的架构差异（如纯 Transformer 深度变化）</td>
+<td>可能低估架构贡献</td>
+<td>增加深度/宽度因子</td>
+<td>摘要仅提及四变体</td>
+</tr>
+<tr>
+<td>15 链子集统计功效极低</td>
+<td>「增益不可检测」≠「无增益」</td>
+<td>可能误判 pLM 对新颖折叠的价值</td>
+<td>收集更多 &lt;50% 同源性数据</td>
+<td>摘要明确样本量</td>
+</tr>
+<tr>
+<td>未报告计算成本</td>
+<td>表示主导可能因编码器训练不充分</td>
+<td>资源分配结论需成本数据</td>
+<td>报告 FLOPs/训练时间</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>仅 Q3/Q8 指标</td>
+<td>未报告 SOV、每类精度等</td>
+<td>可能掩盖特定错误模式</td>
+<td>补充多指标分析</td>
+<td>摘要仅 Q3/Q8</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>因子设计归因法</strong>：在蛋白质结构预测中，当引入新组件（如 pLM 嵌入）时，用 2×k×n 因子设计 + 方差分析分离表示与架构贡献，而非简单「加/不加」消融。可迁移到接触图预测、折叠预测等任务。
+2. <strong>同源性控制协议</strong>：评估 pLM 增益时，必须按训练同源性分层报告；filtered 训练集是必要的稳健性检验。可迁移到任何使用 CullPDB/PDB 的训练-测试划分。
+3. <strong>表示优先原则</strong>：frozen pLM 嵌入单独即可超越完整 profile 模型，提示在资源有限时优先采用强预训练表示，而非堆叠复杂编码器。可迁移到结构预测其他子任务。
+4. <strong>交互效应检验</strong>：初始交互效应在 filtered 后消失，说明数据伪影可伪造交互；任何交互结论需在干净数据上复验。
+5. <strong>pLM 增益的边界</strong>：&lt;50% 同源性时增益消失，提示 pLM 嵌入对 de novo 折叠的泛化有限，需结合物理模拟或结构先验。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似</strong>：与 Rao et al. (2019) 的「pLM 嵌入可迁移」结论一致；与 Bepler &amp; Berger (2021) 的表示学习比较方法互补。</li>
+<li><strong>组合</strong>：可与 AlphaFold 的 Evoformer 表示结合，测试「强表示 + 强架构」是否仍有表示主导。</li>
+<li><strong>冲突</strong>：与部分工作声称「架构创新带来大幅提升」的结论形成张力，提示那些工作可能未控制表示变量。</li>
+<li><strong>可迁移领域</strong>：分子对接（pLM 嵌入 vs 图神经网络架构）、MD 模拟（表示 vs 力场参数化）、抗体设计（表示 vs 生成架构）。</li>
+<li><strong>候选方向</strong>：将本文的因子设计应用于蛋白质-配体结合亲和力预测，分离「配体表示」与「模型架构」贡献。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：
+1. <strong>名称</strong>：pLM 嵌入在接触图预测中的表示-架构归因
+   - <strong>来源局限/观察</strong>：本文仅限二级结构；接触图是更复杂的结构任务。
+   - <strong>核心假设</strong>：pLM 嵌入在接触图预测中同样主导性能，但长程接触可能更依赖架构。
+   - <strong>初步方法</strong>：复制 2×4×5 设计，任务改为接触图预测（如 CASP 数据集）。
+   - <strong>验证方式</strong>：与本文 Q3/Q8 结果对比归因比例。
+   - <strong>失败模式</strong>：长程接触中架构贡献增大，表示主导不成立。
+   - <strong>创新状态</strong>：unverified</p>
+<ol start="2">
+<li>
+<p><strong>名称</strong>：同源性分层下的 pLM 增益衰减曲线
+   - <strong>来源局限/观察</strong>：本文 &lt;50% 同源性样本仅 15 链，统计功效不足。
+   - <strong>核心假设</strong>：pLM 增益随序列同源性下降呈非线性衰减，存在阈值。
+   - <strong>初步方法</strong>：构建连续同源性分箱（如 30-40%, 40-50%, ...），每箱 ≥50 链。
+   - <strong>验证方式</strong>：拟合增益-同源性曲线，检验阈值假设。
+   - <strong>失败模式</strong>：增益在低同源性下仍保持，推翻阈值假设。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：可微调 pLM 与 frozen 嵌入的归因对比
+   - <strong>来源局限/观察</strong>：本文仅用 frozen ESM-2；微调可能改变归因。
+   - <strong>核心假设</strong>：微调 pLM 会缩小表示-架构差距，因架构可适配嵌入。
+   - <strong>初步方法</strong>：对比 frozen vs LoRA 微调 ESM-2 在相同因子设计下的归因。
+   - <strong>验证方式</strong>：ANOVA 方差占比变化。
+   - <strong>失败模式</strong>：微调后表示仍主导，说明 pLM 信息密度是根本。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：pLM 嵌入与物理特征（PSSM）的互补性分析
+   - <strong>来源局限/观察</strong>：本文 profile + ESM-2 优于任一单独，但未分析互补机制。
+   - <strong>核心假设</strong>：pLM 嵌入捕获进化信息，PSSM 捕获保守性，二者在特定残基位置互补。
+   - <strong>初步方法</strong>：逐残基分析两种表示的预测置信度差异，聚类互补模式。
+   - <strong>验证方式</strong>：互补残基是否富集在 loop/活性位点。
+   - <strong>失败模式</strong>：互补性无结构位置特异性，纯线性叠加。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：跨任务迁移的表示-架构归因一致性
+   - <strong>来源局限/观察</strong>：本文仅二级结构；其他任务可能不同。
+   - <strong>核心假设</strong>：表示主导在结构预测任务族中普遍成立，但生成任务（如设计）可能架构主导。
+   - <strong>初步方法</strong>：在二级结构、接触图、折叠、设计四个任务上运行统一因子设计。
+   - <strong>验证方式</strong>：归因比例跨任务对比。
+   - <strong>失败模式</strong>：生成任务中架构主导，表明任务类型决定归因。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and statistical inferences as stated in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors isolate the contribution of frozen ESM-2 embeddings versus encoder architecture for protein secondary structure prediction, reporting that the representation dominates the encoder under a fixed training and evaluation protocol, with the effect persisting after homology filtering.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, code, or data files</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, model architecture details, hyperparameters, ANOVA tables, per-seed results, homology filtering procedure, and all figures/tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract addresses a timely and important question in protein structure prediction, namely the attribution of performance gains to input representations versus model architecture. The experimental design, a factorial crossing of representations and encoder variants with matched seeds and a seed-blocked ANOVA, is methodologically thoughtful. However, the abstract alone does not provide sufficient detail to verify the statistical claims, the homology filtering procedure, or the generalizability of the conclusions. The reported effect sizes are large and the variance decomposition is striking, but the lack of visible evidence prevents full confidence in the results.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in protein structure prediction, computational biology, and machine learning for bioinformatics would be interested. The work directly informs practical decisions about whether to invest in pLM embeddings or encoder complexity, and it contributes to the broader debate on the relative importance of data representation versus model architecture in deep learning.</li>
+<li><strong>Major strengths</strong> The study cleanly separates two confounded factors that are typically varied together in the literature. The use of a factorial design with multiple seeds and a seed-blocked ANOVA is a rigorous approach to variance attribution. The inclusion of a homology-filtered analysis is a critical robustness check that strengthens the claim that the representation effect is not merely a memorization artifact.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical validity</li>
+<li><strong>Claim pointer</strong> "Frozen ESM-2 raises the full model from 84.35 to 87.35% Q3 (+3.00, 95% CI [2.77, 3.24]) and from 72.71 to 77.07% Q8, and the representation accounts for 17-20 times more variance than the encoder"</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> The abstract reports precise confidence intervals and variance ratios, but no ANOVA table, effect size calculations, or per-seed data are visible. The claim that the representation accounts for 17-20 times more variance than the encoder is a strong quantitative statement that cannot be verified from the abstract alone.</li>
+<li><strong>Why it matters</strong> The central conclusion of the paper rests on this variance decomposition. Without visible statistical output, a reader cannot assess whether the ANOVA assumptions were met, whether the variance ratio is stable across seeds, or whether the confidence intervals were computed correctly.</li>
+<li><strong>Resolution test</strong> Provide the full ANOVA table, including sums of squares, degrees of freedom, F-statistics, and p-values for all factors and interactions, along with per-seed performance values for all 40 models.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Homology filtering validity</li>
+<li><strong>Claim pointer</strong> "Because 393 CB513 chains have training homologues, we re-scored all models on the 121 chains without one and retrained the key models on our own CB513-filtered training set (5260 chains). Absolute accuracy falls (85.67% Q3 after filtering), but the ESM-2 gain persists (+3.69 and +3.97 Q3)"</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> The abstract states that 393 CB513 chains have training homologues, but the criterion for defining a "homologue" is not specified. The threshold for sequence identity, the alignment method, and the coverage of the alignment are all unknown. Furthermore, the filtered training set is described as "CB513-filtered," but the exact procedure for removing homologous chains from CullPDB is not described.</li>
+<li><strong>Why it matters</strong> The homology filtering is a key robustness check. If the filtering criterion is too lenient, the filtered set may still contain near-duplicates, and if it is too strict, the training set may be unrepresentative. The persistence of the ESM-2 gain after filtering is a central claim, but its validity depends entirely on the filtering procedure.</li>
+<li><strong>Resolution test</strong> Specify the sequence identity threshold, alignment tool, and coverage criteria used to define homologues. Describe the exact procedure for constructing the filtered training set, including how many chains were removed and why.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability of the effect</li>
+<li><strong>Claim pointer</strong> "The gain grows with similarity to the pLM's pretraining corpus, is not detectable on the 15 chains below 50% identity, and is concentrated in difficult chains and at helix-strand transitions"</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> The abstract reports that the ESM-2 gain is not detectable on 15 chains below 50% identity. This is a very small subsample, and the lack of a detectable effect could be due to low statistical power rather than a true absence of effect. The claim that the gain is "concentrated in difficult chains and at helix-strand transitions" is qualitative and not supported by any visible quantitative analysis.</li>
+<li><strong>Why it matters</strong> These claims are used to argue that the representation effect is biologically meaningful and not an artifact. However, the small sample size for the low-identity subset and the lack of a defined metric for "difficulty" or "helix-strand transitions" make these claims difficult to evaluate.</li>
+<li><strong>Resolution test</strong> Provide a power analysis for the 15-chain subset, or report effect sizes with confidence intervals. Define "difficult chains" and "helix-strand transitions" operationally, and provide quantitative evidence for the concentration of the effect.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Experimental design description</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The abstract states "A 2 x 4 x 5 factorial crosses two input representations with four variants of a TCN-BiLSTM-Transformer-CRF encoder over five matched seeds," but it is unclear whether the "5" refers to seeds or to a third factor. The phrase "20 ESM-2-only models complete the design" suggests that the 5 is seeds, but this should be stated explicitly.</li>
+<li><strong>Required correction</strong> Clarify the factorial design by explicitly labeling each factor and its levels, e.g., "2 representations x 4 encoder variants x 5 seeds."</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reporting completeness</li>
+<li><strong>Affected element</strong> Dataset description</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The abstract mentions "the unfiltered CullPDB release (5926 chains)" and "TS115 (115 chains)," but does not specify the release date or version of CullPDB, nor the source of TS115.</li>
+<li><strong>Required correction</strong> Provide the specific CullPDB release identifier and the citation or source for TS115.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> "Matched seeds"</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The term "matched seeds" is used, but it is not clear whether the same random seed was used across all conditions or whether seeds were matched in some other way.</li>
+<li><strong>Required correction</strong> Define "matched seeds" explicitly, e.g., "the same five random seeds were used for all 40 model configurations."</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "the representation accounts for 17-20 times more variance than the encoder" is unsupported without the ANOVA table.</li>
+<li>The claim that "an apparent representation x encoder interaction disappears" after filtering is unsupported without visible interaction statistics.</li>
+<li>The claim that the gain "is not detectable on the 15 chains below 50% identity" is unsupported due to the small sample size and lack of a power analysis.</li>
+<li>The claim that the gain "is concentrated in difficult chains and at helix-strand transitions" is unsupported without operational definitions and quantitative evidence.</li>
+<li>The overall conclusion that "the representation rather than the encoder accounts for most of the improvement" is plausible but not fully verifiable from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

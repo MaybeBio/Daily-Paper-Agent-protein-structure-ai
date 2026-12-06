@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43108763",
+  "title": "AminSFlow: Composing Position-Aware Discrete Flow Matching for Smooth Inverse Folding.",
+  "authors": "Zhang, Rongchao; Lou, Yiwei; Chen, Hongguang; Wang, Hanpin; Huang, Yu",
+  "journal": "Bioinformatics (Oxford, England)",
+  "published_date": "2026-11-30",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 9,
+  "one_liner_zh": "该文提出位置感知离散流匹配框架AminSFlow用于蛋白质逆折叠，通过残基特异性随机更新逐步精炼结构衍生的序列先验，生成多样且结构兼容的氨基酸序列，属于蛋白质结构计算设计中的序列设计方法创新。",
+  "abstract": "MOTIVATION: Protein inverse folding is a fundamental task in computational protein design that aims to generate amino acid sequences compatible with a given protein backbone structure. However, the inherently one-to-many relationship between protein structures and sequences makes it challenging to generate diverse sequences while preserving structural compatibility. Although existing autoregressive and diffusion-based approaches have advanced inverse folding, sequential decoding limits the revision of previously generated residues, while uniform refinement schedules may insufficiently accommodate heterogeneous structural constraints across residue positions. These limitations motivate the development of a more flexible generative framework that enables position-aware sequence refinement while maintaining sequence diversity. RESULTS: To address these issues, we present AminSFlow, a position-aware discrete flow-matching framework for inverse folding of protein backbone structures, which progressively refines structure-derived sequence priors through residue-specific stochastic updates. During training, AminSFlow constructs discrete probability paths between structure-derived sequence priors and native residue sequences, with position-dependent interpolation schedules and compatibility-weighted training. During inference, residue-specific update probabilities modulate the refinement process, while Bernoulli sampling introduces stochasticity into token revisions. This approach is designed to accommodate heterogeneous residue constraints while retaining variability across generated sequences. Through extensive experiments, we demonstrate that AminSFlow excels at generating suitable residue sequences for desired protein scaffolds and exhibits excellent performance in a variety of application scenarios. AVAILABILITY AND IMPLEMENTATION: The source code of the proposed method are available at GitHub (https://github.com/alideroo/AminSFlow.).",
+  "abstract_zh": "动机：蛋白质逆折叠是计算蛋白质设计中的一项基本任务，旨在生成与给定蛋白质骨架结构兼容的氨基酸序列。然而，蛋白质结构与序列之间固有的多对一关系使得在保持结构兼容性的同时生成多样化序列变得具有挑战性。尽管现有的自回归和基于扩散的方法已推进了逆折叠，但顺序解码限制了对先前生成残基的修订，而均匀的细化调度可能不足以适应残基位置间的异质性结构约束。这些局限性促使开发一种更灵活的生成框架，该框架能够实现位置感知的序列细化，同时保持序列多样性。结果：为解决这些问题，我们提出了AminSFlow，一种用于蛋白质骨架结构逆折叠的位置感知离散流匹配框架，通过残基特异性随机更新逐步细化源自结构的序列先验。在训练期间，AminSFlow在源自结构的序列先验与天然残基序列之间构建离散概率路径，采用位置依赖的插值调度和兼容性加权训练。在推理期间，残基特异性更新概率调节细化过程，而伯努利采样为令牌修订引入随机性。该方法旨在适应异质性残基约束，同时保留生成序列的变异性。通过广泛实验，我们证明AminSFlow在为目标蛋白质支架生成合适残基序列方面表现出色，并在多种应用场景中展现出优异性能。可用性和实现：所提出方法的源代码可在GitHub (https://github.com/alideroo/AminSFlow.) 上获取。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43108763/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43108763/",
+  "paper_page_path": "papers/pubmed/43108763/index.html"
+}

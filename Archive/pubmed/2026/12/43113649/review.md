@@ -1,0 +1,83 @@
+## Review setup
+- **Input scope** Full manuscript text, including abstract, main text, figures (legends only), tables, and methods.
+- **Assessment boundary** Scientific soundness, technical rigor, and support of claims based solely on the provided manuscript content. No external literature or unpublished data were consulted.
+- **Shared manuscript claim summary** The authors propose that directed evolution of the β-lactamase OXA-48 toward ceftazidime resistance acts by remodeling the enzyme's conformational sub-state landscape. They argue that evolution progressively shifts the rate-limiting step from substrate binding to sub-state interconversion and finally to the chemical step, and that this remodeling introduces a trade-off with meropenem hydrolysis. The claim is supported by kinetic, structural, HDX-MS, and MD simulation data.
+- **Visible evidence base** Steady-state and pre-steady-state kinetics (Tables 1 and 2, Figs. 1–3), X-ray crystallography with ensemble refinement (Fig. 4a, Table S2), HDX-MS (Fig. 4b,c, Figs. S4–S13, Tables S4 and S5), MD simulations (Figs. S14–S17, Tables S6 and S7), and IC50 measurements (Table S1, Fig. 1a).
+- **Missing materials affecting confidence** Supplementary Information files (detailed HDX-MS methods, full sequence coverage data, additional figures S1–S17) are referenced but not provided. Raw kinetic traces, MD simulation parameters, and structural validation metrics (e.g., Ramachandran statistics, B-factor distributions) are not available for independent assessment.
+
+## Reviewer
+- **Overall assessment** This is a well-conceived and technically ambitious study that addresses a fundamental question in enzyme evolution: whether transitions between conformational sub-states can be direct targets of natural selection. The combination of pre-steady-state kinetics, HDX-MS, crystallography, and MD simulations is powerful and largely appropriate. The kinetic evidence for a shift in rate-limiting steps along the evolutionary trajectory is compelling, and the meropenem trade-off data provide a strong functional readout of sub-state remodeling. However, several concerns limit the strength of the conclusions as currently presented. The interpretation of the kinetic models (conformational selection vs. induced fit) is not fully justified, the structural basis of the sub-states remains speculative, and the HDX-MS evidence for two populations is indirect. The manuscript would be substantially strengthened by addressing these issues.
+- **Who would be interested in the results, and why** Enzymologists and protein biophysicists interested in conformational dynamics and enzyme catalysis; evolutionary biologists studying the molecular mechanisms of adaptation; and researchers in enzyme engineering and antimicrobial resistance, particularly those working on β-lactamases and carbapenem resistance. The conceptual framework of sub-state interconversion as an evolvable trait will be of broad interest.
+- **Major strengths** 1) The study addresses a timely and important question with a multi-technique approach. 2) The kinetic dissection of the evolutionary trajectory is thorough and reveals a clear progression in rate-limiting steps. 3) The use of meropenem as an orthogonal probe to reveal a trade-off is elegant and functionally relevant. 4) The integration of HDX-MS and MD simulations provides complementary views of conformational dynamics.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness of kinetic model interpretation
+  - **Claim pointer** The authors claim that the kinetic data distinguish between conformational selection and induced fit mechanisms for substrate binding to OXA-48 variants, and that the rate-limiting step shifts from binding to interconversion to chemistry along the evolutionary trajectory.
+  - **Evidence pointer** Fig. 2c, Fig. 3b, Tables 1 and 2, Eqs. 1–3
+  - **Concern** The assignment of kinetic mechanisms (conformational selection vs. induced fit) is based on the shape of the kobs vs. [S] plots. However, the distinction between these models can be ambiguous, especially when substrate binding is weak or when multiple conformational changes occur. The authors do not provide a rigorous statistical comparison of the fits of the different models (e.g., AIC or BIC values) to the raw stopped-flow traces. Furthermore, the interpretation of the "fast" and "slow" phases in F72L and higher-order mutants as representing distinct sub-state interconversions is not fully supported by the data. The assignment of the fast phase to Eanc ⇌ Eevo and the slow phase to EancS ⇌ EevoS is plausible but not uniquely determined by the data.
+  - **Why it matters** The central claim of the paper—that evolution tunes sub-state interconversion rates—rests on the correct interpretation of these kinetic models. If the models are misassigned, the conclusions about which step is rate-limiting and how it changes during evolution would be incorrect.
+  - **Resolution test** Provide a rigorous model discrimination analysis (e.g., global fitting with AIC/BIC comparison) for the stopped-flow data. Show that the proposed models (Eqs. 1–3) are statistically preferred over simpler alternatives. For the biphasic traces, demonstrate that the two phases are kinetically well-separated and that their assignment to specific steps is supported by independent experiments (e.g., substrate concentration dependence, mutant analysis).
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Support for structural interpretation of sub-states
+  - **Claim pointer** The authors claim that increased Ω-loop flexibility, observed by crystallography and MD simulations, provides a structural basis for the functional sub-states and the trade-off with meropenem.
+  - **Evidence pointer** Fig. 4a, Fig. 4c, Figs. S14–S17, Tables S6 and S7
+  - **Concern** The crystallographic data show increased disorder in the Ω-loop of evolved variants, but this is interpreted as evidence for "increased flexibility" without a quantitative analysis of B-factors or ensemble refinement output. The MD simulations show increased RMSF of K73 in Q4, but the simulations are based on homology models or modified crystal structures, and the force field parameters for the carbamylated lysine and the antibiotics may not be fully validated. The link between the observed flexibility changes and the specific functional sub-states (Eanc and Eevo) is not established. The authors do not show that the conformational states sampled in MD correspond to the kinetically identified sub-states.
+  - **Why it matters** The structural interpretation is a key part of the paper's narrative, connecting dynamics to function. Without a clear link between the observed flexibility and the kinetically defined sub-states, the structural data remain correlative rather than mechanistic.
+  - **Resolution test** Provide quantitative analysis of B-factors or ensemble refinement output to support the claim of increased flexibility. Validate the MD force field parameters for the ligands and modified residues. Use MD simulations to identify distinct conformational states and compare their populations with the kinetic predictions. Ideally, perform mutagenesis to test the predicted role of specific residues in stabilizing or destabilizing the sub-states.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Interpretation of HDX-MS data
+  - **Claim pointer** The authors claim that HDX-MS reveals two distinct conformational populations for S212A and F72L during substrate turnover, supporting the existence of sub-states.
+  - **Evidence pointer** Fig. 4b, Figs. S4–S11, Tables S4 and S5
+  - **Concern** The HDX-MS data are presented as bimodal isotope distributions for specific peptides, but the criteria for defining "bimodal" are not stated. The authors acknowledge that the absence of bimodality in wtOXA-48 and Q3 may be due to timescale effects, which weakens the interpretative power of this technique. The statistical analysis (ANOVA, t-tests) is mentioned but the specific comparisons and effect sizes are not shown in the main text.
+  - **Why it matters** HDX-MS is used as independent evidence for the existence of sub-states. If the bimodality is not robustly demonstrated, this line of evidence is weakened.
+  - **Resolution test** Provide a clear definition of bimodality and show representative raw mass spectra for the key peptides. Include a statistical comparison of the bimodal vs. unimodal fits. Discuss the timescale limitations more explicitly and, if possible, perform HDX-MS at multiple exchange times to better resolve the sub-states.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of presentation
+  - **Affected element** Fig. 1c and related text
+  - **Evidence pointer** Fig. 1c
+  - **Issue** The figure is adapted from reference 21, but the specific data and conditions are not described in the legend. It is unclear whether the burst kinetics shown are representative or averaged.
+  - **Required correction** Clarify the source and conditions of the data in Fig. 1c, and specify the number of replicates.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical detail
+  - **Affected element** Methods section on MD simulations
+  - **Evidence pointer** Methods, MD simulations
+  - **Issue** The methods state that 32 independent simulations of 40 ns were performed, with the first 10 ns discarded. This is a relatively short simulation time for assessing conformational dynamics, and the equilibration time may be insufficient.
+  - **Required correction** Justify the simulation length and equilibration time, or provide additional simulations with longer timescales to ensure convergence.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Data availability
+  - **Affected element** Supplementary Information
+  - **Evidence pointer** Supplementary Information
+  - **Issue** The manuscript references detailed methods and additional data in the Supplementary Information, but these are not provided for review.
+  - **Required correction** Ensure that all supplementary materials are made available for review and publication.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Tables 1 and 2
+  - **Evidence pointer** Tables 1 and 2
+  - **Issue** The errors are reported as standard error of the mean, but the number of replicates (n) is only stated as n=2 in the figure legends. This is a very small sample size for kinetic measurements.
+  - **Required correction** Report the number of replicates for each measurement and consider providing confidence intervals or a more robust statistical analysis.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (kinetic model discrimination) and R1-M2 (structural interpretation) are the primary technical issues that must be resolved. The HDX-MS concern (R1-M3) is also important but may be addressable with additional analysis.
+- **Assessment against Nature-style criteria** 
+  - **Originality** High. The concept of sub-state interconversion as a direct target of selection is not entirely new, but the experimental demonstration in a clinically relevant enzyme is a significant advance.
+  - **Scientific importance** High. The findings have implications for understanding enzyme evolution, antimicrobial resistance, and protein engineering.
+  - **Interdisciplinary readership** Moderate to high. The topic will appeal to biochemists, biophysicists, evolutionary biologists, and those in drug discovery.
+  - **Technical soundness** Moderate. The multi-technique approach is impressive, but the kinetic modeling and structural interpretation need to be more rigorous.
+  - **Readability for nonspecialists** Good. The manuscript is generally well-written and the concepts are explained clearly, although some sections (e.g., kinetic modeling) may be challenging for a general audience.
+- **Recommendation posture** Supportive if technical concerns are resolved. The core idea is interesting and the data are potentially strong, but the current analysis does not fully support the claims. The authors should be given the opportunity to address the concerns raised.
+
+## Risk / unsupported claims
+- The claim that the rate-limiting step shifts from substrate binding to sub-state interconversion to the chemical step is not fully supported without rigorous model discrimination (R1-M1).
+- The claim that the Ω-loop flexibility is the structural basis of the functional sub-states is correlative and not mechanistically established (R1-M2).
+- The claim that HDX-MS reveals two distinct conformational populations is not robustly demonstrated (R1-M3).
+- The interpretation of the "super-stoichiometric burst" as evidence for sub-state interconversion is plausible but not uniquely proven; alternative explanations (e.g., enzyme inactivation) are not fully excluded.
+- The statement that "evolution selected stepwise for functional sub-states" is an inference from the kinetic data and is not directly demonstrated.

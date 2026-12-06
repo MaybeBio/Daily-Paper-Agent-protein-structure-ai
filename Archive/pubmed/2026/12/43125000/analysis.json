@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43125000",
+  "title": "ProSpect-Stab: Task-Specific Modeling of OGT-Associated Thermal Adaptation and Mutation-Level DeltaDeltaG Effects.",
+  "authors": "Deng, Qingxu; Wang, Haoyu; Wu, Xinming; Lu, Fuping; Liu, Fufeng",
+  "journal": "ACS synthetic biology",
+  "published_date": "2026-12-02",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 7,
+  "one_liner_zh": "该文提出基于蛋白语言模型注意力图的深度学习框架ProSpect-Stab，用于预测蛋白质热稳定性（OGT相关分类）和突变ΔΔG效应，属于蛋白质结构相关计算建模，但方法创新有限且性能与基线相当。",
+  "abstract": "Accurately predicting protein thermostability and identifying mutations with favorable stability effects remain major challenges in protein engineering. Existing approaches often treat stability-related prediction as a single learning problem, despite the distinct biological scales underlying optimal growth temperature (OGT)-associated thermal adaptation and mutation-induced changes in unfolding free energy (DeltaDeltaG). Although protein language models (PLMs) have substantially improved sequence-based prediction, downstream representations derived from globally pooled PLM embeddings may obscure localized mutation-associated signals and dilute residue-interaction patterns. Here, we present ProSpect-Stab, an interaction-aware deep learning framework that extracts implicit residue dependency signals directly from transformer attention maps without requiring experimental three-dimensional structures. ProSpect-Stab integrates a dual-branch OGT-associated temperature-threshold classifier with a difference-aware Siamese regressor for mutation-level DeltaDeltaG prediction. On the >60  degrees C OGT-associated classification task, the full dual-branch classifier achieved an average precision (AP) of 0.7909 under the controlled frozen-backbone evaluation; however, sequence-only and capacity-matched sequence-only controls achieved comparable AP values of 0.7909 and 0.7924, respectively. For the primary mutation-level DeltaDeltaG evaluation, the microscopic rational design module achieved a root mean squared error (RMSE) of 1.553, a Pearson correlation of 0.358, and a Spearman correlation of 0.380 under protein-grouped five-fold cross-validation on S669. When applied without retraining or calibration to 4778 curated single-mutant records from FireProtDB with experimentally measured mutation-induced changes in melting temperature (DeltaTm), the model showed a modest cross-property association (Pearson r = 0.217; Spearman rho = 0.274). Overall, ProSpect-Stab provides a sequence-based framework for OGT-associated protein screening and mutation-level DeltaDeltaG prediction without requiring experimental three-dimensional structures as model inputs.",
+  "abstract_zh": "准确预测蛋白质热稳定性并识别具有有利稳定性效应的突变，仍是蛋白质工程中的重大挑战。现有方法通常将稳定性相关预测视为单一学习问题，尽管最佳生长温度（OGT）相关的热适应与突变引起的解折叠自由能变化（DeltaDeltaG）背后存在不同的生物学尺度。尽管蛋白质语言模型（PLMs）已显著改善了基于序列的预测，但从全局池化的PLM嵌入中衍生的下游表示可能掩盖局部突变相关信号，并稀释残基相互作用模式。在此，我们提出ProSpect-Stab，一种交互感知的深度学习框架，直接从Transformer注意力图中提取隐式残基依赖信号，无需实验性三维结构。ProSpect-Stab集成了一个双分支OGT相关温度阈值分类器和一个差异感知的Siamese回归器，用于突变水平的DeltaDeltaG预测。在>60摄氏度OGT相关分类任务中，完整的双分支分类器在受控冻结骨干评估下实现了平均精度（AP）为0.7909；然而，仅序列和容量匹配的仅序列对照分别实现了可比的AP值0.7909和0.7924。对于主要的突变水平DeltaDeltaG评估，微观理性设计模块在S669上的蛋白质分组五折交叉验证中实现了均方根误差（RMSE）为1.553，Pearson相关系数为0.358，Spearman相关系数为0.380。当未经重新训练或校准应用于FireProtDB中4778条经实验测量的突变诱导熔解温度变化（DeltaTm）的精选单突变记录时，模型显示出适度的跨属性关联（Pearson r = 0.217；Spearman rho = 0.274）。总体而言，ProSpect-Stab提供了一种基于序列的框架，用于OGT相关蛋白质筛选和突变水平DeltaDeltaG预测，无需实验性三维结构作为模型输入。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43125000/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43125000/",
+  "paper_page_path": "papers/pubmed/43125000/index.html"
+}

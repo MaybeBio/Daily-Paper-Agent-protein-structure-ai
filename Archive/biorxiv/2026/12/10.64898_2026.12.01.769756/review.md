@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract and main text as provided)
+- **Assessment boundary** Scientific claims, methodological soundness, and evidence quality based solely on the supplied material
+- **Shared manuscript claim summary** The authors present a family-specific protein language model (PLM) framework, fine-tuned on 47,387 putative PETase-family sequences, to generate novel PET hydrolase sequences. A multi-stage computational filtering strategy prioritizes candidates, and experimental characterization identifies one sequence-distinct enzyme (PETase B8) capable of hydrolyzing polymeric PET with activity comparable to wild-type IsPETase under tested conditions, though lower than established engineered PET hydrolases.
+- **Visible evidence base** Abstract and main text narrative; no figures, tables, methods details, or supplementary materials were provided
+- **Missing materials affecting confidence** Experimental methods, sequence filtering details, activity assay protocols, statistical analyses, sequence alignments, structural data, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a timely and relevant problem in enzyme engineering, namely the limited diversity of characterized PET hydrolases. The concept of fine-tuning a family-specific PLM to generate functional PET-degrading enzymes is conceptually appealing and aligns with current trends in generative protein design. However, the provided material is insufficient to evaluate the technical soundness of the approach or the robustness of the experimental claims. The central claim of generating a functional enzyme is supported only by a single experimental result with no quantitative data, no replicates described, and no comparative statistical analysis. The manuscript has potential but is currently not established from the provided evidence.
+- **Who would be interested in the results, and why** Researchers in enzyme engineering, protein design, and computational biology would be interested. The work speaks to the growing application of language models in protein engineering and specifically to the challenge of expanding the sequence space of plastic-degrading enzymes. The potential for generating novel PET hydrolases has clear relevance to biotechnology and sustainability efforts.
+- **Major strengths** The problem is well motivated and important. The use of a family-specific PLM fine-tuning approach is a reasonable and current strategy. The computational filtering pipeline is described as multi-stage, which suggests a thoughtful prioritization process. The authors are appropriately cautious in their claims, noting that the generated enzyme has activity comparable to wild-type IsPETase but lower than engineered variants.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Experimental evidence
+  - **Claim pointer** The claim that a computationally generated enzyme is capable of hydrolyzing polymeric PET with activity comparable to wild-type IsPETase
+  - **Evidence pointer** Main text, experimental characterization section; location not provided
+  - **Concern** The experimental evidence for the central functional claim is described only in qualitative terms. No quantitative activity values, assay conditions, replicates, or statistical comparisons are provided. The statement that activity is comparable to wild-type IsPETase is not supported by any visible data.
+  - **Why it matters** The entire premise of the manuscript rests on demonstrating that a generated sequence is functional. Without quantitative experimental data, the claim cannot be assessed or reproduced.
+  - **Resolution test** Provide full experimental details including assay protocols, substrate preparation, reaction conditions, time courses, specific activity values, and statistical comparisons with appropriate controls.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Computational methodology
+  - **Claim pointer** The claim that fine-tuning ProGen2-small on 47,387 putative PETase-family sequences enables generation of functional PET hydrolases
+  - **Evidence pointer** Main text, dataset curation and model fine-tuning sections; location not provided
+  - **Concern** The dataset curation process is described only briefly. The use of profile hidden Markov model searches against CureCraft Atlas v1 is mentioned, but no details are given on search thresholds, sequence identity filtering, or dataset quality control. The fine-tuning procedure is also not described in sufficient detail to assess its validity.
+  - **Why it matters** The quality and composition of the training dataset and the fine-tuning protocol directly affect the validity of the generative model and the interpretation of generated sequences.
+  - **Resolution test** Provide detailed methods for dataset curation, including search parameters, filtering criteria, and final dataset composition. Describe the fine-tuning procedure, including hyperparameters, training duration, and validation metrics.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Filtering and selection strategy
+  - **Claim pointer** The claim that a multi-stage computational filtering strategy prioritizes generated candidates for experimental characterization
+  - **Evidence pointer** Main text, filtering strategy section; location not provided
+  - **Concern** The multi-stage filtering strategy is mentioned but not described. No criteria for each stage, no number of candidates at each stage, and no rationale for the final selection are provided. The relationship between computational scores and experimental success is not established.
+  - **Why it matters** The filtering strategy is a key component of the framework and determines which candidates are experimentally tested. Without transparency, the approach cannot be evaluated or compared with other methods.
+  - **Resolution test** Describe each filtering stage in detail, including the specific criteria, the number of candidates passing each stage, and the final selection rationale. Provide evidence that the filtering strategy enriches for functional sequences.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Sequence novelty and diversity
+  - **Claim pointer** The claim that PETase B8 is sequence-distinct and beyond naturally occurring sequences
+  - **Evidence pointer** Main text, results section; location not provided
+  - **Concern** The claim of sequence novelty is not supported by any sequence comparison data. No sequence identity values to known PET hydrolases, no phylogenetic placement, and no structural analysis are provided.
+  - **Why it matters** The novelty of the generated sequence is central to the claim that the framework explores beyond natural sequence space. Without evidence, this claim is unsubstantiated.
+  - **Resolution test** Provide sequence alignments, pairwise identity calculations, and phylogenetic analysis comparing PETase B8 with known PET hydrolases and the training dataset.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states activity is comparable to wild-type IsPETase but lower than engineered variants, yet no quantitative context is given for either comparison.
+  - **Required correction** Include specific activity values or fold-differences in the abstract to provide quantitative context.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Model availability
+  - **Evidence pointer** Main text; location not provided
+  - **Issue** No mention is made of code or model availability, which limits reproducibility.
+  - **Required correction** State whether the fine-tuned model, training scripts, and filtering code will be made publicly available.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Experimental validation
+  - **Evidence pointer** Main text, experimental characterization section; location not provided
+  - **Issue** Only one generated enzyme is reported as experimentally validated. It is unclear how many candidates were tested and what the success rate was.
+  - **Required correction** Report the total number of tested candidates and the number that showed detectable activity.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Context
+  - **Affected element** Discussion
+  - **Evidence pointer** Main text, discussion section; location not provided
+  - **Issue** The discussion does not address potential limitations of the approach, such as the narrowness of the training dataset or the generalizability to other enzyme families.
+  - **Required correction** Add a limitations paragraph discussing the scope and potential biases of the approach.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The central functional claim is not supported by quantitative data, the computational methodology is not described in sufficient detail, the filtering strategy is opaque, and the sequence novelty claim lacks evidence.
+- **Assessment against Nature-style criteria** 
+  - Originality: The concept of family-specific PLM fine-tuning for PET hydrolase generation is a reasonable extension of existing generative protein design work. It is not fundamentally novel but applies an established approach to a relevant problem.
+  - Scientific importance: The problem of expanding PET hydrolase diversity is important for sustainability and enzyme engineering. However, the demonstrated advance is modest, with activity only comparable to wild-type and lower than engineered variants.
+  - Interdisciplinary readership: The work bridges computational biology and enzyme engineering, which could attract a broad readership. However, the current presentation is too thin to engage specialists in either field.
+  - Technical soundness: Cannot be assessed from the provided material. The lack of methodological detail and quantitative data prevents evaluation.
+  - Readability for nonspecialists: The abstract is clear and accessible, but the main text lacks sufficient detail for any reader to understand the methods or evaluate the results.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript addresses a relevant problem and the conceptual approach is sound, but the absence of quantitative experimental data, detailed methods, and sequence analysis prevents assessment of the central claims. The authors should provide a complete manuscript with full methods, results, and figures before the case can be evaluated.
+
+## Risk / unsupported claims
+- The claim that PETase B8 is capable of hydrolyzing polymeric PET is unsupported due to lack of quantitative data.
+- The claim that activity is comparable to wild-type IsPETase is unsupported without statistical comparison.
+- The claim that the generated enzyme is sequence-distinct and beyond naturally occurring sequences is unsupported without sequence analysis.
+- The claim that the multi-stage filtering strategy prioritizes candidates effectively is unsupported without details on each stage and outcomes.
+- The claim that the framework offers a complementary strategy for exploring PET hydrolase sequence diversity is not yet established from the provided evidence.

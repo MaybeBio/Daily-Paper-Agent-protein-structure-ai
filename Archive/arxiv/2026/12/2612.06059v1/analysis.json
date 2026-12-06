@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.06059v1",
+  "title": "Diffusion Adaptation Under Distribution Shifts via Distributionally Robust Optimization",
+  "authors": "Zifan Wang; Amir Mohammad Karimi Mamaghan; Riccardo De Santi; Ya-Ping Hsieh; Stefan Bauer; Michael M. Zavlanos; Andreas Krause; Karl H. Johansson",
+  "journal": "",
+  "published_date": "2026-12-03",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 7,
+  "one_liner_zh": "该文提出分布鲁棒优化方法GDRGO，用于在分布偏移下微调扩散模型，并在蛋白质逆折叠（离散扩散模型）任务上验证，虽非直接蛋白质结构预测，但方法可迁移至蛋白质结构相关生成建模。",
+  "abstract": "Fine-tuning pretrained diffusion models to optimize downstream utilities is central to their real-world deployment. Existing fine-tuning methods typically optimize average performance under the training distribution but can be vulnerable to test-time distribution shifts. We study shifts in group proportions, such as changes in the relative frequencies of text-prompt categories or protein-backbone classes. To address these shifts, we propose Group Distributionally Robust Generative Optimization (GDRGO), which maximizes worst-case expected reward over a prescribed uncertainty set of group mixtures. Unlike prior approaches that alternate between group-weight estimation and model update, we derive an exact reformulation that decomposes GDRGO into a lightweight group-weight optimization followed by a single fine-tuning run with a specific reward. This decomposition allows to bypass repeated model evaluation to update adversarial group weights during fine-tuning, substantially improving computational efficiency. Experiments on 2D illustrative settings, text-to-image generation with continuous diffusion models, and protein inverse folding with discrete diffusion models demonstrate the practical effectiveness of GDRGO.",
+  "abstract_zh": "微调预训练扩散模型以优化下游效用是其实际部署的核心。现有的微调方法通常优化训练分布下的平均性能，但可能对测试时的分布偏移敏感。我们研究群体比例的变化，例如文本提示类别或蛋白质骨架类别的相对频率变化。为解决这些偏移，我们提出群体分布鲁棒生成优化（GDRGO），其在预设的群体混合不确定性集合上最大化最坏情况下的期望奖励。与先前交替进行群体权重估计和模型更新的方法不同，我们推导出一种精确重构，将GDRGO分解为轻量级群体权重优化，随后以特定奖励进行单次微调运行。这种分解允许在微调过程中绕过重复模型评估来更新对抗性群体权重，显著提高计算效率。在二维说明性设置、连续扩散模型的文本到图像生成以及离散扩散模型的蛋白质逆折叠实验，展示了GDRGO的实际有效性。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2612.06059v1",
+  "source_url": "https://arxiv.org/abs/2612.06059v1",
+  "paper_page_path": "papers/arxiv/2612.06059v1/index.html"
+}

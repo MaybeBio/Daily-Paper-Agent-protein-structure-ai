@@ -1,0 +1,24 @@
+{
+  "source": "medrxiv",
+  "id": "10.64898/2026.11.29.26369245",
+  "title": "Foundation-model cell features with multiple instance learning versus a whole-field neural network for leukemia subtyping from microscope-captured blood smear images: internal and external validation",
+  "authors": "Naveed Syed; Stephen Grobmyer; Ahmad Raza; Imran Mirza; Imrana Afrooz; Yaser Alkhatib; Mohamed O. Ali; Eiman Ahmed Al Zaabi; Shailendra Rathod; Shahrukh Hashmi; Shakir Hussain",
+  "journal": "medRxiv",
+  "published_date": "2026-12-01",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 0,
+  "one_liner_zh": "该文利用基础模型特征和MIL对血涂片图像进行白血病亚型分类，属于医学图像分类，不涉及蛋白质结构计算或AI/物理模拟方法，与本课题无关。",
+  "abstract": "Background About a quarter of blood samples need manual smear review, and leukemia is a key finding. Our LeukoAI model classifies each microscope field and combines field results, whereas a DinoBloom-based model describes each white cell, allowing patient-level classification without cell labels. Few studies have compared the two approaches on the same patients or at another site. Methods We analyzed 15,164 fields at 1,000× from 184 patients (48,035 white-cell images). Our center provided 137 (ALL 11, AML 41, CLL 14, CML 10, no leukemia 61; 17,285 white cells). Model A, a whole-field DenseNet-121, used the published LeukoAI counting rule. Model B described each white cell with frozen DinoBloom and combined a patient’s cells with attention-based multiple-instance learning (MIL). Both were compared on identical 5-fold cross-validation, then tested unchanged on public LeukemiaAttri (47 leukemia patients, four microscope–camera settings). Results Model B outperformed Model A in 5-class macro-F1 (0.821 vs 0.636; difference 0.185, 95% CI 0.074–0.301) and 3-class (acute, chronic or no leukemia) accuracy (0.95 vs 0.81; p = 0.001). Model B called all 52 acute leukemias acute; Model A called 14 chronic. Specificity was 0.95 vs 0.85; sensitivity 0.95 vs 0.99 (not significant). On LeukemiaAttri, the unchanged models were correct for 19–49% of patients; running Model A then Model B gave 36–60%, and retraining only Model B’s MIL step gave 81–87%. Conclusions Cell-level foundation-model features classified leukemia more accurately than whole fields, without labeling cells. Retraining only the MIL step on local cases adapted the model to a new site.",
+  "abstract_zh": "背景 约四分之一的血液样本需要人工涂片复查，而白血病是关键发现。我们的LeukoAI模型对每个显微镜视野进行分类并整合视野结果，而基于DinoBloom的模型则描述每个白细胞，从而无需细胞标签即可进行患者级别分类。很少有研究在同一批患者或另一中心对这两种方法进行比较。方法 我们分析了来自184例患者的15,164个视野（1,000×）（48,035张白细胞图像）。本中心提供137例（ALL 11例，AML 41例，CLL 14例，CML 10例，无白血病61例；17,285个白细胞）。模型A为全视野DenseNet-121，采用已发表的LeukoAI计数规则。模型B使用冻结的DinoBloom描述每个白细胞，并通过基于注意力的多实例学习（MIL）整合患者的细胞。两者在相同的5折交叉验证下进行比较，然后原样在公开的LeukemiaAttri数据集（47例白血病患者，四种显微镜-相机设置）上进行测试。结果 模型B在5类宏F1分数上优于模型A（0.821对0.636；差异0.185，95% CI 0.074–0.301），在3类（急性、慢性或无白血病）准确率上也更优（0.95对0.81；p = 0.001）。模型B将所有52例急性白血病判为急性；模型A将14例判为慢性。特异性为0.95对0.85；敏感性为0.95对0.99（不显著）。在LeukemiaAttri上，未修改的模型对19–49%的患者判断正确；先运行模型A再运行模型B得到36–60%，而仅重新训练模型B的MIL步骤则得到81–87%。结论 细胞级别的基座模型特征比全视野更准确地分类白血病，且无需标记细胞。仅对本地病例重新训练MIL步骤即可将模型适应到新中心。",
+  "has_fulltext": true,
+  "fulltext_source": "europepmc",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "",
+  "review_path": "",
+  "url": "https://www.medrxiv.org/content/10.64898/2026.11.29.26369245",
+  "source_url": "https://www.medrxiv.org/content/10.64898/2026.11.29.26369245",
+  "paper_page_path": "papers/medrxiv/10.64898_2026.11.29.26369245/index.html"
+}

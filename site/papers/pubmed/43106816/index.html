@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generating proteins with computationally predicted functions and multiple states via multimodal diffusion. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Generating proteins with computationally predicted functions and multiple states via multimodal diffusion.</h1>
+      <div class="meta">Jing, Bowen; Sappington, Anna; Bafna, Mihir; Shah, Ravi; Tang, Adrina; Krishna, Rohith; Klivans, Adam; Diaz, Daniel J; Berger, Bonnie</div>
+      <div class="meta muted">
+        
+        <span class="journal">Nature machine intelligence</span>
+        · 2026-11-29
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43106816/">原文</a>
+      </div>
+      <p class="one-liner">该文提出多模态扩散模型ProDiT，统一序列与结构建模，生成具有预测功能和多构象状态的蛋白质，直接命中蛋白质结构生成与设计核心问题，方法创新性强。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Generating proteins with the full diversity and complexity of functions found in nature is a grand challenge in protein design. Here we present protein diffusion transformer (ProDiT), a multimodal diffusion model that unifies sequence and structure modelling paradigms to enable the generation of proteins with computationally predicted functions at scale. Trained on sequences, three-dimensional structures and annotations for 128 million proteins across the evolutionary landscape, ProDiT generates diverse, novel proteins that are computationally predicted to preserve known active- and binding-site motifs and can be conditioned on a wide range of molecular functions, spanning 463 Gene Ontology terms. We introduce a diffusion sampling protocol to design proteins with multiple functional states, and illustrate this protocol by computationally scaffolding enzymatic active sites from carbonic anhydrase and lysozyme such that they are predicted to be deactivated by a calcium effector. Our results showcase the capacity of ProDiT to satisfy design specifications inaccessible to existing generative models, thereby expanding the protein design toolkit.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">生成具有自然界中全部功能多样性和复杂性的蛋白质是蛋白质设计中的一项重大挑战。在此，我们提出了蛋白质扩散变换器（ProDiT），这是一种多模态扩散模型，统一了序列和结构建模范式，能够按规模生成具有计算预测功能的蛋白质。ProDiT在进化景观中128百万蛋白质的序列、三维结构和注释上训练，生成多样且新颖的蛋白质，这些蛋白质经计算预测能保留已知的活性位点和结合位点基序，并可针对广泛分子功能进行条件化，涵盖463个基因本体论术语。我们引入了一种扩散采样协议，用于设计具有多种功能状态的蛋白质，并通过计算支架化来自碳酸酐酶和溶菌酶的酶活性位点来展示该协议，使其被预测为受钙效应物失活。我们的结果展示了ProDiT满足现有生成模型无法触及的设计规格的能力，从而扩展了蛋白质设计工具箱。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Generating proteins with computationally predicted functions and multiple states via multimodal diffusion</li>
+<li><strong>作者</strong>: Jing, Bowen; Sappington, Anna; Bafna, Mihir; Shah, Ravi; Tang, Adrina; Krishna, Rohith; Klivans, Adam; Diaz, Daniel J; Berger, Bonnie</li>
+<li><strong>单位</strong>: 未提供（根据作者信息推测为 MIT 与 Harvard 相关机构，但原文未明确）</li>
+<li><strong>期刊/平台</strong>: Nature Machine Intelligence</li>
+<li><strong>年份</strong>: 2026</li>
+<li><strong>论文类型</strong>: 方法学（Method）</li>
+<li><strong>领域</strong>: 蛋白质设计 × 多模态扩散模型</li>
+<li><strong>关键词</strong>: 蛋白质设计、多模态扩散、功能预测、多状态、变构调控</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1038/s42256-026-01329-2</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 训练数据来自 UniProtKB 与 AlphaFoldDB（128M 蛋白质）</li>
+<li><strong>阅读日期</strong>: 2026-12-01</li>
+<li><strong>在课题方向中的位置</strong>: 该文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>蛋白质从头设计</strong>分支，核心创新在于：(1) 将序列与结构模态统一到单一扩散框架中；(2) 以 GO 功能注释为条件实现功能导向生成；(3) 提出耦合扩散协议实现多状态（变构）蛋白质设计。与 AlphaFold 等结构预测方法互补，属于生成模型方向的前沿工作。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>提出 ProDiT——一个基于 Transformer 的多模态扩散模型，在 1.28 亿蛋白质的序列-结构-功能注释数据上联合训练，可生成保留活性位点几何结构、满足指定 GO 功能注释的蛋白质，并通过耦合扩散协议生成具有两个功能状态（活性/非活性）的变构酶设计。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 如何让生成模型同时理解蛋白质的序列、结构和功能，从而生成具有指定功能（而非仅结构合理）的全新蛋白质，并进一步设计具有多个功能状态（如变构调控）的蛋白质？</li>
+<li><strong>为什么重要</strong>: 现有蛋白质设计方法要么只生成结构（如 RFdiffusion），要么只生成序列（如 ESM3），无法同时优化序列-结构-功能三者的关系。而自然界中蛋白质功能的多样性恰恰来源于这三者的协同。多状态设计（如变构酶）更是现有方法完全无法处理的难题。</li>
+<li><strong>现有方法不足</strong>:</li>
+<li>结构扩散模型（RFdiffusion 等）需要人工指定功能基序，无法自主理解功能</li>
+<li>序列语言模型（ESM3 等）缺乏结构推理能力，生成质量在长序列上下降</li>
+<li>多状态设计此前需要暴力采样构象（物理方法）或域融合策略，效率低且泛化差</li>
+<li><strong>精确研究问题</strong>: Can a single multimodal diffusion model, trained jointly on sequence and structure with functional annotations, generate diverse proteins that preserve functional motifs and can be extended to design multistate (allosteric) proteins without additional training on conformational ensembles?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：此脉络基于本文 Introduction 与 Discussion 的框架，未经外部系统核验）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列生成</td>
+<td>蛋白质语言模型（ESM、ProGen 等）</td>
+<td>可扩展、能捕捉序列模式</td>
+<td>缺乏结构推理，生成质量有限</td>
+</tr>
+<tr>
+<td>结构生成</td>
+<td>RFdiffusion、FrameDiff 等结构扩散模型</td>
+<td>生成结构质量高</td>
+<td>需要人工指定功能基序，无法理解功能</td>
+</tr>
+<tr>
+<td>功能序列生成</td>
+<td>微调语言模型（如 ESM3 的监督微调）</td>
+<td>可生成功能相关序列</td>
+<td>依赖提示工程和过滤，无法同时优化结构</td>
+</tr>
+<tr>
+<td>多模态生成</td>
+<td><strong>ProDiT（本文）</strong></td>
+<td>统一序列-结构-功能，支持多状态设计</td>
+<td>功能验证依赖计算预测，缺乏湿实验验证</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>: ProDiT 填补了「功能感知的多模态蛋白质生成」这一空白，并首次将多状态设计纳入扩散生成框架。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构生成模型无法理解功能</td>
+<td>RFdiffusion 需要人工提供功能基序，无法自主生成功能位点</td>
+<td>结构模型仅以几何为目标训练，缺乏功能注释信号</td>
+<td>Introduction 第 2 段</td>
+</tr>
+<tr>
+<td>序列生成模型缺乏结构推理</td>
+<td>ESM3 等生成的长序列蛋白质结构质量差</td>
+<td>序列模型无法显式建模 3D 结构约束</td>
+<td>Results 图 1c-d</td>
+</tr>
+<tr>
+<td>功能注释未被充分利用</td>
+<td>现有模型忽略 UniProtKB 中丰富的功能注释</td>
+<td>训练目标仅覆盖序列或结构，未纳入功能标签</td>
+<td>Introduction 第 3 段</td>
+</tr>
+<tr>
+<td>多状态设计缺乏通用方法</td>
+<td>变构蛋白设计需暴力采样构象或域融合</td>
+<td>现有生成模型无法同时约束多个构象状态</td>
+<td>Introduction 第 4 段</td>
+</tr>
+<tr>
+<td>结构数据稀缺</td>
+<td>PDB 仅含 ~20 万结构，限制结构模型训练</td>
+<td>结构模型局限于 PDB 数据</td>
+<td>Introduction 第 2 段（作者用 AlphaFoldDB 解决）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>ProDiT 是一个多模态扩散 Transformer，在序列（离散掩码扩散）和结构（Cα 坐标连续扩散）上联合训练，以 GO 功能注释为条件输入。推理时支持三种模式：序列生成、结构生成、序列-结构协同生成。多状态设计通过「耦合扩散」实现——两条结构扩散轨迹共享一条序列轨迹。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>洞察一</strong>: 序列和结构可以在一个统一的扩散框架中异步去噪，而非必须同步。通过独立采样噪声水平，模型学会了在任意序列-结构噪声组合下进行去噪，从而隐式学习了序列-结构映射关系。</li>
+<li><strong>洞察二</strong>: 功能（GO 注释）可以作为条件信号直接注入扩散过程，使模型学习「功能→序列→结构」的生成路径，而非仅学习「序列→结构」的映射。</li>
+<li><strong>洞察三</strong>: 多状态设计可被形式化为概率图模型中的条件采样问题——给定同一序列，采样两个不同结构状态。通过耦合两条结构扩散轨迹（共享序列），可以在单次生成中实现多状态设计，无需训练数据包含构象系综。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>多模态生成不一定需要复杂的模态对齐机制，简单的「独立噪声水平 + 共享条件」即可实现有效的跨模态推理</li>
+<li>功能注释是蛋白质生成的「免费午餐」——UniProtKB 中大量未充分利用的注释数据可以显著增强生成模型的功能理解</li>
+<li>概率图模型视角为生成任务提供了新的设计空间：将复杂设计目标分解为条件独立项的乘积，再用扩散模型的线性组合近似采样</li>
+</ul>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>:
+- 可选：GO 功能注释（条件）
+- 可选：结构基序（motif，如活性位点残基）
+- 可选：序列（用于结构生成或修复）
+- 目标长度 L</p>
+<p><strong>输出</strong>:
+- 蛋白质序列（氨基酸序列）
+- 蛋白质结构（Cα 坐标）
+- 序列-结构对（协同生成）</p>
+<p><strong>模块</strong>:
+1. <strong>多模态扩散框架</strong>: 序列使用离散掩码扩散（21 类：20 氨基酸 + 掩码），结构使用连续高斯扩散（Cα 坐标，零均值化）
+2. <strong>Transformer 骨干</strong>: 30 层 Transformer，adaLN-Zero 条件注入，无 equivariant 模块或 2D 轨迹
+3. <strong>条件编码</strong>: GO 注释通过 learned embedding 注入；结构基序通过位置标记和坐标嵌入注入
+4. <strong>耦合扩散协议</strong>: 两条结构扩散轨迹（对应两个功能状态）共享一条序列扩散轨迹，通过概率图模型推导的 logit/score 组合实现</p>
+<p><strong>训练</strong>:
+- 数据：UniProtKB 中 1.28 亿蛋白质（有 AlphaFoldDB 结构且 pLD DT &gt; 80）
+- 损失：L = L_struct + 3 × L_seq
+- 结构噪声范围：σ ∈ [0.05 Å, 160 Å]
+- 批量大小：250,000–500,000 tokens，16–32 块 NVIDIA H200 GPU，约 500,000 步</p>
+<p><strong>推理流程</strong>（以功能条件生成为例）:
+1. 输入 GO 注释 → 编码为条件向量
+2. 初始化：结构为纯噪声，序列为全掩码
+3. 迭代去噪：每一步同时更新结构坐标和序列 token
+4. 输出：去噪后的结构坐标 + 序列 token</p>
+<p><strong>多状态设计流程</strong>:
+1. 输入两个功能基序（如活性位点 + EF-hand 钙结合基序）
+2. 初始化两条结构扩散轨迹（独立噪声）+ 一条共享序列轨迹
+3. 每一步：两条结构轨迹分别以各自基序为条件去噪，序列轨迹以两条结构轨迹的预测为条件去噪
+4. 输出：一个序列 + 两个结构状态</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续结构扩散</td>
+<td>生成 Cα 坐标</td>
+<td>结构生成的核心</td>
+<td>输入：噪声坐标+条件；输出：去噪坐标</td>
+<td>Results 图 1b-c</td>
+<td>无法生成结构（预期）</td>
+</tr>
+<tr>
+<td>离散序列扩散</td>
+<td>生成氨基酸序列</td>
+<td>序列生成的核心</td>
+<td>输入：掩码序列+条件；输出：氨基酸概率</td>
+<td>Results 图 1b-d</td>
+<td>无法生成序列（预期）</td>
+</tr>
+<tr>
+<td>异步噪声调度</td>
+<td>允许序列和结构处于不同噪声水平</td>
+<td>实现灵活的多模态生成</td>
+<td>输入：两个独立噪声水平；输出：联合去噪</td>
+<td>Methods 多模态扩散节</td>
+<td>退化为同步去噪，灵活性降低（预期）</td>
+</tr>
+<tr>
+<td>GO 条件编码</td>
+<td>将功能注释注入生成过程</td>
+<td>功能导向生成的关键</td>
+<td>输入：GO 词项；输出：嵌入向量</td>
+<td>Results 图 2a-b</td>
+<td>无法进行功能条件生成（预期）</td>
+</tr>
+<tr>
+<td>耦合扩散协议</td>
+<td>多状态设计</td>
+<td>实现变构蛋白设计</td>
+<td>输入：两个基序；输出：一个序列+两个结构</td>
+<td>Results 图 5</td>
+<td>多状态设计不可行（预期）</td>
+</tr>
+<tr>
+<td>结构基序条件</td>
+<td>指定活性位点/结合位点</td>
+<td>保留功能关键残基</td>
+<td>输入：基序残基+坐标；输出：条件化生成</td>
+<td>Results 图 3</td>
+<td>无法保留活性位点几何（预期）</td>
+</tr>
+<tr>
+<td>20% Dropout</td>
+<td>正则化</td>
+<td>提升序列生成泛化</td>
+<td>训练时随机丢弃</td>
+<td>Methods 架构节</td>
+<td>序列生成质量下降（作者称 dropout 对序列性能关键）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1. 总损失</strong>:
+L = L_struct + 3 × L_seq</p>
+<p><strong>2. 连续扩散（结构）</strong>:
+- 前向过程: dx = f(x, t)dt + g(t)dw，其中 f 为漂移系数，g 为扩散系数，w 为布朗运动
+- 条件转移: p_{t|0}(x_t | x_0) = N(x_t; μ = x_0, Σ = t²I)，即噪声尺度 σ = t
+- 时间重标: t' = (t^{1/p} - t_min^{1/p}) / (t_max^{1/p} - t_min^{1/p})，其中 t_min = 0.05 Å, t_max = 160 Å, p = 7
+- 得分网络参数化（后验条件）:
+  s_θ(x, t) = (1/t²) × [ (t × t_data) / √(t_data² + t²) × f_θ(x, t) − (t² / (t_data² + t²)) × x ]
+  其中 t_data = 15 Å</p>
+<p><strong>3. 离散扩散（序列）</strong>:
+- 状态空间: K = 21（20 氨基酸 + 掩码）
+- 噪声过程: p_{t|s}(x_t | x_s) = Cat(x_t; (α_t/α_s)x_s + (1 − α_t/α_s)π)，π = 掩码状态
+- 损失: 交叉熵，仅对掩码位置监督</p>
+<p><strong>4. 耦合扩散（多状态）</strong>:
+目标分布: p(s, x₁, x₂ | m₁, m₂) ∝ p(s, x₁ | m₁) · p(s, x₂ | m₂) / p(s)</p>
+<p>序列 logits: φ(s, x₁, t_seq, t_struct | m₁) + φ(s, x₂, t_seq, t_struct | m₂) − φ(s, t_seq)</p>
+<p>结构得分: 分别用 ψ(s, xᵢ, t_seq, t_struct | mᵢ) 更新 x₁ 和 x₂</p>
+<p><strong>5. 分类器自由引导（CFG）</strong>:
+(1−λ)·φ(·|∅) + λ·φ(·|c)，λ 为引导强度</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>:
+- 训练：UniProtKB 中 1.28 亿蛋白质（有 AlphaFoldDB 结构，pLDDT &gt; 80）
+- 评估：未提供独立测试集规模（未提供）</p>
+<p><strong>指标</strong>:
+- 序列生成：ESMFold pLDDT（&gt;70 为成功）
+- 结构生成：scRMSD（&lt;2 Å 为成功）、scTM（&gt;0.9 为成功）
+- 功能条件生成：DeepFRI 预测概率（&gt;50% 为成功）
+- 多样性：FoldSeek 聚类数
+- 新颖性：与 AlphaFoldDB 的 TM-score</p>
+<p><strong>基线</strong>:
+- 序列生成：ESM3 1.4B、EvoDiff 640M
+- 结构生成：RFdiffusion、ProteinGenerator
+- 协同生成：ProteinGenerator</p>
+<p><strong>评测协议</strong>:
+- 每种方法/模态各采样 500 个（100 个 × 5 种长度：100, 200, 300, 400, 500）
+- 功能条件生成：915 个 GO 术语 × 100 个样本，长度 300
+- 多状态设计：320 个设计 × 2 个基序</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无条件序列生成</td>
+<td>ProDiT 序列质量 ≥ 专用序列模型</td>
+<td>与 ESM3、EvoDiff 对比，各长度 100 样本</td>
+<td>ProDiT 在各长度均显著更高 pLDDT</td>
+<td>ProDiT 序列生成质量优于专用语言模型</td>
+<td>未提供湿实验验证</td>
+<td>Results 图 1b-d</td>
+</tr>
+<tr>
+<td>无条件结构生成</td>
+<td>ProDiT 结构质量 ≥ 专用结构模型</td>
+<td>与 RFdiffusion 对比，各长度 100 样本</td>
+<td>ProDiT 在 &gt;300 aa 时 scTM 更高</td>
+<td>ProDiT 长序列结构生成优于 RFdiffusion</td>
+<td>未提供实验验证</td>
+<td>Results 图 1c</td>
+</tr>
+<tr>
+<td>协同生成</td>
+<td>ProDiT 能同时生成序列+结构</td>
+<td>与 ProteinGenerator 对比</td>
+<td>ProDiT 成功率显著更高</td>
+<td>多模态联合生成优于序列嵌入方法</td>
+<td>未提供实验验证</td>
+<td>Results 图 1b</td>
+</tr>
+<tr>
+<td>功能条件生成（915 GO 术语）</td>
+<td>ProDiT 能按功能注释生成</td>
+<td>DeepFRI 预测 &gt;50% 为成功</td>
+<td>463/915 术语至少 1 个成功</td>
+<td>ProDiT 具备功能导向生成能力</td>
+<td>DeepFRI 为计算预测，非实验验证</td>
+<td>Results 图 2a-b</td>
+</tr>
+<tr>
+<td>活性位点恢复</td>
+<td>生成结构保留催化残基</td>
+<td>结构比对 + 残基匹配</td>
+<td>45 个 GO 术语有高质量活性位点恢复（&lt;1 Å RMSD）</td>
+<td>ProDiT 能恢复关键催化几何</td>
+<td>仅限计算验证</td>
+<td>Results 图 3</td>
+</tr>
+<tr>
+<td>多状态设计（变构）</td>
+<td>耦合扩散能生成双状态蛋白</td>
+<td>320 个设计，Chai-1 预测</td>
+<td>筛选出钙响应变构设计，活性位点在无钙时保持、有钙时破坏</td>
+<td>多状态设计可行</td>
+<td>无湿实验验证</td>
+<td>Results 图 5</td>
+</tr>
+<tr>
+<td>元动力学模拟</td>
+<td>钙结合破坏活性构象</td>
+<td>100 ns/条件，4 walkers</td>
+<td>钙结合态活性位点 RMSD 增大 ~10 Å（Trp108）</td>
+<td>变构机制在物理模拟中成立</td>
+<td>模拟非实验</td>
+<td>Results 图 5, 方法</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>: 本文的「功能」指 GO 分子功能注释，通过 DeepFRI 计算预测验证，<strong>不包含</strong>湿实验酶活测定。多状态设计的「变构调控」通过 Chai-1 结构预测 + 元动力学模拟验证，<strong>未经过</strong>实验验证。</p>
+<p><strong>oracle/真值输入</strong>: 
+- 功能验证依赖 DeepFRI（计算预测器），其本身有误差
+- 结构验证依赖 ESMFold/Chai-1（计算预测器），非实验结构
+- 活性位点恢复依赖 UniProtKB 注释（可能不完整）</p>
+<p><strong>端到端状态</strong>: 全流程为计算模拟，无 wet-lab 验证。作者明确说明「computational proof of concept」。</p>
+<p><strong>算力成本</strong>: 训练 1.28 亿蛋白质的多模态模型，使用 16–32 块 NVIDIA H200 GPU，约 50 万步。推理成本未提供。</p>
+<p><strong>历史数据依赖</strong>: 训练数据来自 AlphaFoldDB（预测结构），因此模型学到的结构知识受限于 AlphaFold2 的预测质量。</p>
+<p><strong>模型依赖</strong>: 功能验证完全依赖 DeepFRI，若 DeepFRI 对新型蛋白质的预测不可靠，则「功能成功」的结论可能被高估。</p>
+<p><strong>最难情形</strong>: 低频 GO 术语（&lt;0.01% 训练频率）的成功率显著更低，说明模型对稀有功能的生成能力有限。</p>
+<p><strong>群体/领域边界</strong>: 模型仅覆盖 UniProtKB 中已有注释的功能空间，无法生成全新功能类别。多状态设计仅验证了两个状态（活性/非活性），未扩展到更复杂的构象系综。</p>
+<p><strong>有边界的复述</strong>: ProDiT 在计算层面证明了多模态扩散可生成保留功能基序、满足 GO 注释的蛋白质，并通过耦合扩散实现双状态变构设计；但所有结论均基于计算预测，未经实验验证，且功能覆盖受限于训练数据中的注释分布。</p>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>功能验证依赖计算预测</td>
+<td>DeepFRI 预测可能对新型蛋白质不可靠</td>
+<td>未来需实验验证</td>
+<td>Discussion 第 2 段</td>
+</tr>
+<tr>
+<td>活性位点恢复受注释限制</td>
+<td>UniProtKB 中活性位点注释覆盖率低（中位 0.23%）</td>
+<td>改进注释或使用实验数据</td>
+<td>Results 图 3 相关段落</td>
+</tr>
+<tr>
+<td>多状态设计为计算概念验证</td>
+<td>无湿实验验证变构调控</td>
+<td>实验验证设计的变构酶</td>
+<td>Discussion 第 3 段</td>
+</tr>
+<tr>
+<td>低频 GO 术语生成困难</td>
+<td>稀有功能成功率显著降低</td>
+<td>数据增强或采样策略改进</td>
+<td>Results 图 2b</td>
+</tr>
+<tr>
+<td>模型规模与训练成本</td>
+<td>需要大量 GPU 资源</td>
+<td>未提供</td>
+<td>Methods 训练节</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>功能成功标准依赖 DeepFRI 单一预测器</td>
+<td>DeepFRI 可能对生成蛋白质有系统性偏好（如倾向于预测已知折叠）</td>
+<td>若 DeepFRI 有偏，「463 个 GO 术语成功」可能高估</td>
+<td>使用多个独立功能预测器交叉验证，或实验验证</td>
+<td>Results 图 2</td>
+</tr>
+<tr>
+<td>活性位点恢复的比对方法可能过于宽松</td>
+<td>100% 残基匹配 + &lt;1 Å RMSD 标准可能遗漏关键催化微环境</td>
+<td>催化活性依赖的不只是残基位置，还包括氢键网络、溶剂化等</td>
+<td>使用更严格的催化几何评估（如酶催化位点模板）</td>
+<td>Results 图 3</td>
+</tr>
+<tr>
+<td>多状态设计的「成功」标准模糊</td>
+<td>仅要求活性位点在无钙时保持、有钙时破坏，未验证中间状态或可逆性</td>
+<td>真正的变构调控需要可逆、协同的构象变化</td>
+<td>实验测定钙滴定曲线和酶活</td>
+<td>Results 图 5</td>
+</tr>
+<tr>
+<td>与 RFdiffusion 的比较可能不公平</td>
+<td>RFdiffusion 是纯结构模型，ProDiT 是多模态模型，比较维度不同</td>
+<td>需要明确比较的公平性</td>
+<td>在相同任务（如 motif scaffolding）下对比</td>
+<td>Results 图 1</td>
+</tr>
+<tr>
+<td>训练数据中 AlphaFoldDB 预测结构的误差被忽略</td>
+<td>模型学到的「结构」是 AlphaFold2 的预测，可能包含系统性偏差</td>
+<td>生成的结构可能继承 AlphaFold2 的误差模式</td>
+<td>与实验结构训练的模型对比</td>
+<td>Methods 数据节</td>
+</tr>
+<tr>
+<td>未报告生成蛋白质的可表达性/可溶性</td>
+<td>计算生成的蛋白质可能无法在实验中表达</td>
+<td>实际应用的关键瓶颈</td>
+<td>湿实验表达测试</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:</p>
+<ol>
+<li>
+<p><strong>多模态扩散的异步噪声调度</strong>: 序列和结构可以在不同噪声水平下独立去噪，模型通过「任意噪声组合」训练隐式学习模态间映射。可迁移到蛋白质-配体共生成、序列-功能联合设计等任务。</p>
+</li>
+<li>
+<p><strong>功能注释作为条件信号</strong>: GO 注释通过简单 embedding 注入即可显著增强生成模型的功能理解，无需复杂架构。可迁移到任何有标签数据的生成任务（如酶分类号 EC、亚细胞定位等）。</p>
+</li>
+<li>
+<p><strong>概率图模型视角的多状态设计</strong>: 将多状态设计分解为条件独立项的乘积，用扩散模型的 logit/score 线性组合近似采样。这一框架可推广到多构象采样、构象系综生成、诱导契合对接等任务。</p>
+</li>
+<li>
+<p><strong>结构基序条件化的实现细节</strong>: 基序残基通过位置标记 + 坐标嵌入注入，模型在去噪过程中自动保持基序几何。可迁移到功能位点 scaffolding、表位设计等。</p>
+</li>
+<li>
+<p><strong>CFG 在蛋白质生成中的调参</strong>: 引导强度 λ 对功能成功率和多样性有权衡，需要针对不同 GO 术语调节。可迁移到任何条件生成任务。</p>
+</li>
+<li>
+<p><strong>大规模数据 + 简单架构的威力</strong>: 1.28 亿蛋白质 + 标准 Transformer + 20% dropout，无需 equivariant 模块即可达到或超过专用模型性能。提示数据规模可能比架构创新更重要。</p>
+</li>
+<li>
+<p><strong>元动力学验证变构设计的流程</strong>: 用 Chai-1 预测 + 元动力学模拟验证构象变化，可作为计算验证变构设计的标准流程。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>RFdiffusion (Watson et al., 2023)</strong>: ProDiT 在无条件结构生成上匹配 RFdiffusion 性能，但架构更简单（无 equivariant 模块）。两者可互补：RFdiffusion 适合 motif scaffolding，ProDiT 适合功能条件生成。</li>
+<li><strong>ESM3 (Hayes et al., 2024)</strong>: ProDiT 在序列生成上显著优于 ESM3 1.4B，且模型小 5 倍。但 ESM3 支持更灵活的条件（如结构、功能、关键词），ProDiT 目前仅支持 GO 和 motif。</li>
+<li><strong>ProteinGenerator (Lisanza et al., 2023)</strong>: ProDiT 在协同生成上优于 ProteinGenerator，尤其在长序列上。两者都尝试统一序列-结构生成，但 ProDiT 的扩散框架更灵活。</li>
+<li><strong>Multiflow (Campbell et al., 2024)</strong>: 同期工作，ProDiT 在架构上更简单，但 Multiflow 可能在某些指标上更优（未直接对比）。</li>
+<li><strong>Genie 2 (Lin et al., 2024)</strong>: ProDiT 使用 Genie 2 的 motif 采样算法和评估流程，属于方法继承。</li>
+<li><strong>DPLM (Wang et al., 2024)</strong>: ProDiT 的离散扩散采用 DPLM 的掩码扩散参数化，属于方法继承。</li>
+<li><strong>DeepFRI (Gligorijević et al., 2021)</strong>: 作为功能预测器用于评估，其局限性（对新型蛋白质可能不可靠）需注意。</li>
+<li><strong>AlphaFoldDB (Varadi et al., 2024)</strong>: 训练数据来源，模型学到的结构知识受限于 AlphaFold2 预测质量。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 多状态变构设计的实验验证
+   - <strong>来源局限/观察</strong>: 作者明确说明所有变构设计仅为计算验证，无湿实验
+   - <strong>核心假设</strong>: ProDiT 生成的变构酶在实验中确实表现出钙响应活性调控
+   - <strong>增量</strong>: 将计算设计推进到实验验证，检验方法的实际可行性
+   - <strong>初步方法</strong>: 选择 5-10 个高置信度设计，基因合成、表达、纯化，测定有无钙条件下的酶活
+   - <strong>验证方式</strong>: 酶活测定 + 圆二色谱/SAXS 验证构象变化
+   - <strong>失败模式</strong>: 蛋白质不可表达/不可溶，或钙结合不引起功能变化
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 多状态扩散扩展到构象系综生成
+   - <strong>来源局限/观察</strong>: 当前方法仅支持两个离散状态，自然界蛋白质常有多构象连续谱
+   - <strong>核心假设</strong>: 将耦合扩散扩展到 k&gt;2 个结构轨迹，可生成连续构象变化的蛋白质
+   - <strong>增量</strong>: 从双稳态扩展到多稳态/连续构象设计
+   - <strong>初步方法</strong>: 修改耦合扩散协议支持 k 条结构轨迹，用插值或聚类定义中间状态
+   - <strong>验证方式</strong>: 分子动力学模拟验证生成的构象系综是否可采样
+   - <strong>失败模式</strong>: 多轨迹耦合导致序列冲突，无法找到共同序列
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 配体感知的多模态生成
+   - <strong>来源局限/观察</strong>: 当前模型仅以 GO 注释和结构基序为条件，无法直接设计配体结合口袋
+   - <strong>核心假设</strong>: 将配体分子作为额外模态加入扩散框架，可实现「配体→口袋」的共生成
+   - <strong>增量</strong>: 从功能注释条件升级到具体配体分子条件
+   - <strong>初步方法</strong>: 在 ProDiT 框架中加入配体图/3D 表示的编码器，训练时配体-蛋白质对
+   - <strong>验证方式</strong>: 分子对接 + MD 模拟验证配体结合
+   - <strong>失败模式</strong>: 配体表示与蛋白质模态对齐困难
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 低频 GO 术语的少样本生成
+   - <strong>来源局限/观察</strong>: 低频 GO 术语成功率显著低，数据限制明显
+   - <strong>核心假设</strong>: 通过元学习或检索增强，可提升稀有功能类别的生成能力
+   - <strong>增量</strong>: 解决长尾分布下的功能生成问题
+   - <strong>初步方法</strong>: 在 ProDiT 中加入检索模块，从训练集中检索相似功能蛋白质作为参考
+   - <strong>验证方式</strong>: 低频 GO 术语的成功率提升
+   - <strong>失败模式</strong>: 检索引入偏差，生成多样性下降
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 实验验证的活性位点恢复率系统评估
+   - <strong>来源局限/观察</strong>: 活性位点恢复依赖 UniProtKB 注释，覆盖率低（中位 0.23%）
+   - <strong>核心假设</strong>: 使用更全面的酶功能数据库（如 M-CSA、CSA）可提高评估可靠性
+   - <strong>增量</strong>: 建立更严格的活性位点恢复评估标准
+   - <strong>初步方法</strong>: 用 M-CSA 催化残基注释替代 UniProtKB，重新评估 ProDiT 的活性位点恢复率
+   - <strong>验证方式</strong>: 与 UniProtKB 评估结果对比
+   - <strong>失败模式</strong>: 注释标准不一致导致评估偏差
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text including abstract, main text, methods, and figure legends</li>
+<li><strong>Assessment boundary</strong> Scientific claims, methodological soundness, and evidence quality as presented in the provided manuscript text</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present ProDiT, a multimodal diffusion model that jointly generates protein sequences and three-dimensional structures, conditioned on functional annotations (Gene Ontology terms) and structural motifs. They claim state-of-the-art unconditional generation quality, broad functional conditioning capability across 463 GO terms, and a novel coupled diffusion protocol for designing multistate proteins with predicted allosteric regulation.</li>
+<li><strong>Visible evidence base</strong> Main text figures 1–5 (legends only), methods section, supplementary figure/table references</li>
+<li><strong>Missing materials affecting confidence</strong> Actual figure images, supplementary figures and tables, training details (hyperparameters, optimizer, learning rate schedule), model architecture diagrams, benchmark implementation details, and any experimental validation data</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> This manuscript presents an ambitious and potentially significant contribution to protein design, unifying sequence and structure generation in a single multimodal diffusion framework. The scale of training data (128 million proteins) and the breadth of functional conditioning (463 GO terms with predicted success) are impressive. The coupled diffusion protocol for multistate design is conceptually novel and well-motivated by a probabilistic graphical model interpretation. However, the evidence as presented is entirely computational and in silico, with no experimental validation of any designed protein. The functional conditioning results rely on a single predictor (DeepFRI) whose reliability on synthetic proteins is acknowledged as uncertain. The multistate design results are based on computational predictions (Chai-1) and metadynamics simulations, with no biophysical or biochemical confirmation. While the methodological contributions are potentially valuable, the core claims of "generating proteins with computationally predicted functions" and "design of computationally predicted multistate allostery" rest on a chain of computational predictions that has not been experimentally closed. The manuscript would be substantially strengthened by at least one experimental validation, even of a single designed protein.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Computational protein designers and machine learning researchers developing generative models for biomolecules would be the primary audience. The architectural choices (simple transformer without equivariant modules), the scaling strategy, and the coupled diffusion formalism are directly relevant to these communities. Structural biologists interested in allosteric regulation and enzyme design may also find the multistate protocol conceptually interesting, though they would likely demand experimental validation before adopting the approach.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong>
+  1. The unification of sequence and structure generation in a single framework with asynchronous denoising is a genuine methodological advance over prior work that treats these modalities separately.
+  2. The scale of training data and the use of AlphaFoldDB structures (rather than PDB alone) is a significant practical contribution.
+  3. The coupled diffusion protocol for multistate design is theoretically well-motivated and represents a creative solution to the data scarcity problem for conformational ensembles.
+  4. The structural alignment pipeline for assessing active-site recovery is a thoughtful evaluation approach.
+  5. The model is relatively compact (321M–576M parameters) and fast, which is practically valuable.</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency for functional claims</li>
+<li><strong>Claim pointer</strong> "ProDiT generates diverse, novel proteins that are computationally predicted to preserve known active- and binding-site motifs and can be conditioned on a wide range of molecular functions, spanning 463 Gene Ontology terms."</li>
+<li><strong>Evidence pointer</strong> Figure 2, Supplementary Figures 12–13, Supplementary Table 1</li>
+<li><strong>Concern</strong> The entire functional conditioning evaluation relies on DeepFRI, a single computational predictor, to assess whether generated proteins possess the target function. The authors acknowledge DeepFRI "may have variable performance on natural versus synthetic proteins," yet this is the sole metric for the central claim of function-conditioned generation. No orthogonal computational validation (e.g., other function predictors, sequence motif analysis, or docking) is presented. More critically, no experimental validation of any designed protein is reported. For a claim of this magnitude, computational prediction alone is insufficient to establish that the model has learned to generate functional proteins.</li>
+<li><strong>Why it matters</strong> The field of protein design has been repeatedly challenged by the gap between computational predictions and experimental reality. Without experimental validation, it is impossible to distinguish genuine functional design from predictor overfitting or exploitation of DeepFRI's blind spots. The claim of "generating proteins with computationally predicted functions" is technically accurate but scientifically incomplete.</li>
+<li>
+<p><strong>Resolution test</strong> Provide experimental validation of at least one designed protein per major functional class (e.g., one enzyme, one binding protein), demonstrating the predicted activity in vitro or in vivo. Alternatively, provide multiple orthogonal computational validations that collectively establish functional fidelity.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency for multistate design claims</li>
+<li><strong>Claim pointer</strong> "We apply this capability to computationally scaffold active sites from carbonic anhydrase and lysozyme such that they are predicted to be modulated by calcium binding"</li>
+<li><strong>Evidence pointer</strong> Figure 5, Supplementary Figures 16–20</li>
+<li><strong>Concern</strong> The multistate design results are entirely based on computational predictions: Chai-1 structure prediction and metadynamics simulations. The metadynamics simulations are performed on the Chai-1 predicted structures, not on experimentally determined structures. This creates a circular validation problem: the simulation validates the predicted structure, not the actual designed protein. The claim of "allosteric regulation" is inferred from predicted conformational changes, not demonstrated experimentally. No binding assays, activity measurements, or biophysical characterization are presented.</li>
+<li><strong>Why it matters</strong> Allosteric regulation is a complex, dynamic phenomenon that computational methods have historically struggled to predict reliably. The gap between predicted conformational changes and actual allosteric behavior is substantial. Without experimental evidence of calcium-dependent activity modulation, the claim of designing "multistate allostery" is not established.</li>
+<li>
+<p><strong>Resolution test</strong> Provide experimental demonstration that at least one designed protein exhibits calcium-dependent enzymatic activity, including measurements of activity in the presence and absence of calcium, and ideally structural characterization of both states.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Benchmark rigor and comparability</li>
+<li><strong>Claim pointer</strong> "ProDiT performs diffusion directly in the native state spaces of both sequence and structure with a simple transformer architecture, enabling fast, scalable multimodal training on 128 million proteins with functional annotations" and "matches or exceeds that of specialized structure generative models, such as RFdiffusion, across all sequence lengths"</li>
+<li><strong>Evidence pointer</strong> Figure 1, Supplementary Figures 1–11</li>
+<li><strong>Concern</strong> The benchmark comparisons are described at a high level, but critical details are missing. For RFdiffusion, the comparison uses "default sampling scripts" but it is unclear whether the same evaluation pipeline is applied consistently. For ESM3, the authors state they "experimented with sampling hyperparameters" and selected the best, which raises concerns about fair comparison. The success criteria for structure generation (scRMSD &lt; 2Å) and sequence generation (pLDDT &gt; 70) are reasonable but may favor certain methods. The claim of "matching or exceeding" RFdiffusion is strong and requires careful, apples-to-apples benchmarking.</li>
+<li><strong>Why it matters</strong> Benchmark claims in generative modeling are highly sensitive to evaluation protocols. Inconsistent or favorable-to-self evaluation can lead to misleading conclusions about relative performance. The community needs reliable comparisons to assess whether ProDiT genuinely advances the state of the art.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed benchmark protocol with all hyperparameters for all methods, use identical evaluation pipelines, and ideally include third-party or community-standard benchmarks. Report statistical significance across multiple random seeds.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Novelty of multistate design protocol</li>
+<li><strong>Claim pointer</strong> "we also develop a principled protocol for the design of dynamic, multistate proteins, derived from a novel interpretation of the sequence–structure–function paradigm based on probabilistic graphical models"</li>
+<li><strong>Evidence pointer</strong> Methods section "Multistate design"</li>
+<li><strong>Concern</strong> The coupled diffusion protocol is presented as novel, but the manuscript does not clearly articulate how it differs from existing approaches to multistate design, such as multi-state design in Rosetta, or from concurrent work on multistate diffusion models. The probabilistic graphical model interpretation is elegant, but the practical implementation appears to be a heuristic combination of existing diffusion sampling techniques. The claim of novelty needs to be positioned more carefully against prior art.</li>
+<li><strong>Why it matters</strong> The field values genuine methodological novelty. If the coupled diffusion approach is essentially a heuristic extension of existing techniques, the contribution is incremental rather than transformative. Clear differentiation from prior work is needed.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a more thorough comparison with existing multistate design methods, both conceptually and empirically. Clearly state what is new and what is borrowed from existing techniques.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M5</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Evaluation of functional conditioning breadth</li>
+<li><strong>Claim pointer</strong> "can be conditioned on a wide range of molecular functions, spanning 463 Gene Ontology terms"</li>
+<li><strong>Evidence pointer</strong> Figure 2, Supplementary Table 1</li>
+<li><strong>Concern</strong> The claim of 463 successful GO terms is presented as a headline result, but the distribution of success rates across terms is not analyzed in depth. Are there systematic patterns in which terms succeed or fail? How does success correlate with term specificity, training data frequency, or functional class? The authors note that success rates are higher for more prevalent terms, but this observation is not developed into a deeper analysis. The practical utility of the model for designing proteins with rare or novel functions is unclear.</li>
+<li><strong>Why it matters</strong> Understanding the limitations of functional conditioning is essential for practical application. If the model only works well for common functions, its utility for designing novel or rare functions is limited. A deeper analysis would help users understand when to trust the model.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed analysis of success rates as a function of GO term properties (frequency, specificity, functional class). Discuss implications for designing proteins with rare or novel functions.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of methods</li>
+<li><strong>Affected element</strong> Model architecture description</li>
+<li><strong>Evidence pointer</strong> Methods section "Model architecture and training"</li>
+<li><strong>Issue</strong> The description of the model architecture is brief. Key details such as the number of attention heads, feed-forward dimensions, activation functions, and positional encoding scheme are not specified. The relationship between the two model sizes (768 and 1024 dimensions) and their respective training setups is unclear.</li>
+<li>
+<p><strong>Required correction</strong> Provide a complete architecture specification, including all hyperparameters, in the methods or supplementary materials.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Training details</li>
+<li><strong>Evidence pointer</strong> Methods section "Model architecture and training"</li>
+<li><strong>Issue</strong> Training details such as optimizer, learning rate, warmup schedule, batch size dynamics, and total training time are only partially specified. The statement "approximately 500,000 steps" is vague. The hardware configuration (16–32 H200 GPUs) is mentioned but the effective batch size in tokens is not clearly stated.</li>
+<li>
+<p><strong>Required correction</strong> Provide complete training configuration details to enable reproduction.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Affected element</strong> Benchmark comparisons</li>
+<li><strong>Evidence pointer</strong> Figure 1</li>
+<li><strong>Issue</strong> The benchmark results in Figure 1 do not appear to include error bars or statistical significance testing. It is unclear how many independent runs were performed for each method and whether the observed differences are statistically meaningful.</li>
+<li>
+<p><strong>Required correction</strong> Report results from multiple independent runs with appropriate statistical measures.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology precision</li>
+<li><strong>Affected element</strong> "Multistate" terminology</li>
+<li><strong>Evidence pointer</strong> Throughout</li>
+<li><strong>Issue</strong> The term "multistate" is used to describe proteins that adopt multiple conformations. This is potentially confusing with the established use of "multistate" in the protein design literature, which often refers to designing proteins that adopt multiple states with different functions. The authors should clarify their terminology.</li>
+<li>
+<p><strong>Required correction</strong> Define "multistate" clearly in the introduction and distinguish from prior uses of the term.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Data availability</li>
+<li><strong>Affected element</strong> Training data description</li>
+<li><strong>Evidence pointer</strong> Methods section "Data"</li>
+<li><strong>Issue</strong> The description of the training data is brief. The exact version of AlphaFoldDB, the date of the UniProtKB snapshot, and the specific filtering criteria (beyond pLDDT &gt; 80) are not specified. The handling of redundancy (e.g., clustering thresholds) is mentioned but not detailed.</li>
+<li>
+<p><strong>Required correction</strong> Provide a complete description of the training data, including version numbers, filtering criteria, and redundancy removal procedures.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m6</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Computational cost transparency</li>
+<li><strong>Affected element</strong> Inference efficiency</li>
+<li><strong>Evidence pointer</strong> Methods section</li>
+<li><strong>Issue</strong> The computational cost of inference is not discussed. For practical use, it would be helpful to know the time and memory requirements for generating proteins of various lengths.</li>
+<li>
+<p><strong>Required correction</strong> Report inference time and memory usage for representative generation tasks.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m7</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Comparison with inverse folding</li>
+<li><strong>Affected element</strong> Functional conditioning evaluation</li>
+<li><strong>Evidence pointer</strong> Supplementary Figure 13</li>
+<li><strong>Issue</strong> The comparison with ProteinMPNN inverse folding is mentioned, but the details are sparse. It is unclear whether the comparison is fair in terms of computational budget and whether the inverse folding baseline is given the same functional conditioning information.</li>
+<li><strong>Required correction</strong> Provide a detailed description of the comparison protocol and ensure fair treatment of baselines.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ol>
+<li>The claim that ProDiT "generates diverse, novel proteins that are computationally predicted to preserve known active- and binding-site motifs" is supported only by in silico predictions from DeepFRI, with no experimental validation. The claim is technically accurate but scientifically incomplete.</li>
+<li>The claim of "design of computationally predicted multistate allostery" is based entirely on computational predictions (Chai-1) and simulations (metadynamics). No experimental evidence of allosteric regulation is provided.</li>
+<li>The claim that ProDiT "matches or exceeds" RFdiffusion across all sequence lengths is not fully supported by the evidence presented, as benchmark details are incomplete and statistical significance is not reported.</li>
+<li>The claim of "novel interpretation of the sequence–structure–function paradigm based on probabilistic graphical models" is not clearly differentiated from existing theoretical frameworks in the manuscript.</li>
+<li>The practical utility of the model for designing proteins with rare or novel functions is not established, as the analysis of functional conditioning success is not sufficiently detailed.</li>
+</ol></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

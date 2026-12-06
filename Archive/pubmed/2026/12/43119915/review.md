@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary material were provided
+- **Shared manuscript claim summary** The authors propose a method to extract reaction-coordinate (RC) dependent non-Markovian friction memory functions from molecular dynamics (MD) time series using a conditional Volterra equation within a generalized Langevin equation (GLE) framework that includes both RC-dependent mass and friction. Applied to six fast-folding proteins, they report strongly RC-dependent memory friction for some proteins, consistent with higher internal friction in folded states. They claim their simulation method confirms extraction accuracy and that RC-dependent friction improves kinetic description and physical insight for proteins with pronounced RC dependence.
+- **Visible evidence base** Abstract text only; no numerical results, figures, tables, methods details, or supporting information
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, MD simulation parameters, protein identities, quantitative error metrics, comparison benchmarks, and code or algorithmic details
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting extension of GLE-based protein folding analysis by introducing RC-dependent friction memory, which addresses a recognized limitation of prior RC-independent treatments. However, the evidence provided in the abstract is insufficient to evaluate the validity, robustness, or generalizability of the proposed method. Key quantitative results, validation procedures, and methodological details are absent, preventing a rigorous assessment of the central claims.
+- **Who would be interested in the results, and why** Researchers in computational biophysics, protein folding kinetics, coarse-grained modeling, and stochastic dynamics would be interested. The work speaks to those developing low-dimensional descriptions of protein dynamics and those seeking to understand the role of memory effects and internal friction in folding. Methodologists in time-series analysis of MD data may also find the extraction approach relevant.
+- **Major strengths** The conceptual advance of RC-dependent friction memory is well motivated and addresses a clear gap in prior GLE applications to protein folding. The proposed conditional Volterra extraction method appears novel and potentially generalizable. The use of multiple fast-folding proteins provides some breadth, and the claim of improved kinetic description for certain proteins suggests practical utility.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that their method to extract memory functions via a conditional Volterra equation is accurate, as confirmed by comparison with MD data.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No quantitative validation metrics are presented. The abstract states that simulation of the GLE "confirms the accuracy" of parameter extraction, but no error measures, convergence criteria, or comparison statistics are given. It is unclear how accuracy was assessed, over what timescales, and for which observables.
+  - **Why it matters** The central methodological contribution hinges on the reliability of the extraction procedure. Without quantitative evidence, the reader cannot judge whether the extracted memory functions are trustworthy or whether discrepancies with MD data are within acceptable bounds.
+  - **Resolution test** Provide quantitative error metrics (e.g., root-mean-square deviations, correlation coefficients) comparing GLE-simulated and MD-derived observables (e.g., autocorrelation functions, mean first-passage times) for each protein, with uncertainty estimates.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that for some proteins, friction is strongly RC-dependent, with higher friction in folded states due to internal protein friction.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not specify which proteins exhibit strong RC dependence, the magnitude of the effect, or how it was quantified. No statistical significance tests or comparisons to RC-independent models are shown. The physical interpretation (internal friction) is plausible but not substantiated by data.
+  - **Why it matters** The claim of RC-dependent friction is the core physical finding. Without identifying the affected proteins and providing quantitative measures of RC dependence, the claim remains anecdotal and cannot be evaluated for consistency or generality.
+  - **Resolution test** Present per-protein friction memory functions as a function of RC, with confidence intervals, and quantify the degree of RC dependence (e.g., ratio of folded to unfolded friction). Show that differences exceed noise levels.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** The authors claim that RC-dependent memory friction "significantly improves" the description of protein folding kinetics using low-dimensional RCs for proteins with pronounced RC-dependent friction.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No comparative data are provided showing improvement over RC-independent friction models. The abstract does not state which kinetic observables were improved, by what margin, or for which proteins. The word "significantly" implies statistical or practical significance, but no evidence is given.
+  - **Why it matters** The practical value of the method rests on demonstrating that RC-dependent friction yields better kinetic predictions than existing approaches. Without a direct comparison, the improvement claim is unsupported.
+  - **Resolution test** Provide side-by-side comparisons of GLE predictions (with and without RC-dependent friction) against MD reference data for folding times, transition path times, or other kinetic observables, with error bars and statistical tests.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The authors introduce a "novel method" to extract memory functions via a conditional Volterra equation.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No algorithmic details, discretization schemes, regularization procedures, or computational cost are described. The method cannot be reproduced or assessed for numerical stability from the abstract alone.
+  - **Why it matters** Reproducibility is a core requirement for methodological contributions. The absence of any methodological detail prevents independent verification and limits the manuscript's utility to the community.
+  - **Resolution test** Include a complete description of the extraction algorithm, including numerical implementation, parameter choices, and validation on synthetic data with known memory functions.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract assumes familiarity with GLE formalism and Volterra equations without brief contextual explanation, which may limit accessibility for a broad biophysics audience.
+  - **Required correction** Add one or two sentences introducing the GLE framework and the concept of memory friction in accessible terms.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Protein set description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The six fast-folding proteins are not named, and their structural or dynamical diversity is not described.
+  - **Required correction** List the proteins and briefly note their range of folding mechanisms or structural classes to support generalizability claims.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Clarity of claims
+  - **Affected element** Phrase "for some proteins"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "for some proteins" is vague and does not indicate the proportion or identity of affected systems.
+  - **Required correction** Specify the number of proteins showing strong RC dependence and name them in the abstract or main text.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The absence of quantitative validation, per-protein results, comparative benchmarks, and methodological detail means the central claims are not currently established from the provided evidence.
+- **Assessment against Nature-style criteria** 
+  - **Originality** The concept of RC-dependent friction memory in GLE-based protein folding appears novel and extends prior work in a meaningful direction. However, originality cannot be fully assessed without a literature comparison in the full manuscript.
+  - **Scientific importance** The potential to improve low-dimensional kinetic descriptions of protein folding is significant, but the importance is not demonstrated with the evidence provided.
+  - **Interdisciplinary readership** The topic bridges statistical physics, computational chemistry, and biophysics, and would likely appeal to a broad interdisciplinary audience if the claims are substantiated.
+  - **Technical soundness** Not assessable from the abstract. The method's validity, numerical stability, and accuracy are unverified in the provided material.
+  - **Readability for nonspecialists** The abstract is concise but assumes significant background; accessibility could be improved with brief contextual framing.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual advance is promising, and the work could become supportive if the technical concerns are resolved with quantitative validation, methodological detail, and direct comparisons to RC-independent models.
+
+## Risk / unsupported claims
+- The claim that the extraction method is accurate is unsupported without quantitative validation metrics.
+- The claim that friction is higher in folded states due to internal friction is unsupported without per-protein data and statistical analysis.
+- The claim that RC-dependent friction "significantly improves" kinetic description is unsupported without comparative benchmarks.
+- The generalizability of the method to all six proteins is unassessable because protein identities and individual results are not provided.
+- The novelty of the method relative to existing literature cannot be evaluated from the abstract alone.

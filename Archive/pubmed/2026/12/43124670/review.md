@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as stated in the abstract; no methods, figures, tables, or supplementary material were provided for verification
+- **Shared manuscript claim summary** The authors report all-atom molecular dynamics simulations of the dimeric channel of transthyretin, showing that water occupancy decreases with channel depth, that populations become progressively more prominent with depth, and that heavy water reduces local hydration and protein-solvent hydrogen bonding while favoring internal hydrogen bonding, lower solvent exposure, and a more compact conformational ensemble relative to light water. They conclude that the cavity is not uniformly hydrated but is a kinetically structured solvent environment with a depth-dependent hydration gradient and greater water reorganization cost in deeper regions.
+- **Visible evidence base** Abstract text only; no methods, figures, tables, or supporting information were supplied
+- **Missing materials affecting confidence** Full manuscript, methods description, simulation parameters, force field details, trajectory analysis protocols, residence probability model formulation, statistical analyses, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract presents an interesting and potentially valuable hypothesis regarding depth-dependent hydration kinetics in a protein channel, with implications for understanding solvent-dependent protein dynamics. However, the evidence base available for review is limited to the abstract, which precludes verification of the methodological rigor, the validity of the residence probability model, the statistical significance of the reported differences, and the robustness of the conclusions. The claims are plausible but currently not established from the provided material.
+- **Who would be interested in the results, and why** Researchers in biophysical chemistry, protein dynamics, and computational biochemistry would be interested in the depth-resolved hydration framework, particularly those studying confined water behavior in protein cavities and its role in molecular recognition and conformational kinetics. The comparison between heavy and light water effects may also interest those working on solvent isotope effects in biological systems.
+- **Major strengths** The abstract addresses a challenging and under-characterized problem, namely spatially resolved water kinetics within protein channels. The proposed depth-resolved framework is conceptually appealing and could provide a mechanistic basis for interpreting solvent-dependent protein behavior. The use of a residence probability model is a reasonable approach for characterizing water occupancy dynamics.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that water occupancy decreased with channel depth and that populations became progressively more prominent, revealing a pronounced depth-dependent hydration gradient
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states that a residence probability model was employed to show that water occupancy decreased with channel depth and that populations became progressively more prominent. However, no details are provided regarding how the residence probability model was formulated, how channel depth was defined and discretized, how water molecules were assigned to specific depths, or how statistical significance was assessed. The phrase "populations became progressively more prominent" is ambiguous and could refer to multiple interpretations, such as increased residence times, increased occupancy probabilities, or increased clustering.
+  - **Why it matters** The central conclusion of a depth-dependent hydration gradient rests entirely on this analysis. Without a clear description of the model, the depth binning scheme, and the statistical treatment, the reader cannot evaluate whether the reported gradient is robust or an artifact of the chosen analysis parameters.
+  - **Resolution test** Provide a detailed description of the residence probability model, including equations, depth discretization criteria, water assignment rules, and convergence criteria. Include statistical tests comparing occupancy across depth bins and demonstrate that the gradient is robust to reasonable variations in bin size and model parameters.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that heavy water reduced local hydration and protein-solvent hydrogen bonding while favoring internal hydrogen bonding, lower solvent exposure, and a more compact conformational ensemble relative to light water
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract reports multiple comparative effects of heavy versus light water on hydration, hydrogen bonding, solvent exposure, and conformational compactness. However, no information is provided on the simulation length, number of replicates, equilibration protocols, force field parameters for heavy water, or the statistical methods used to compare the two conditions. The magnitude of the reported differences and their significance cannot be assessed.
+  - **Why it matters** Solvent isotope effects can be subtle, and distinguishing genuine physical differences from simulation noise requires adequate sampling and statistical power. Without this information, the reported differences between heavy and light water conditions cannot be considered established.
+  - **Resolution test** Provide simulation details including system size, simulation time, number of independent replicates, force field parameters for both water isotopes, and statistical analyses with effect sizes and confidence intervals for each reported comparison.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Support for conclusions
+  - **Claim pointer** The claim that deeper regions impose a greater water reorganization cost and that the cavity is a kinetically structured solvent environment
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract concludes that deeper regions impose a greater water reorganization cost, but no direct measurement of reorganization cost is described. The connection between reduced occupancy, increased prominence of populations, and thermodynamic or kinetic cost is not explicitly established. The term "reorganization cost" implies a free energy or kinetic barrier that should be quantified or at least operationally defined.
+  - **Why it matters** This conclusion extends beyond the reported observations and introduces a mechanistic interpretation that is not directly supported by the described data. Without a defined metric for reorganization cost, the claim is speculative.
+  - **Resolution test** Define and quantify water reorganization cost using an appropriate metric, such as residence time distributions, water exchange rates, or free energy calculations, and demonstrate that this metric increases with channel depth.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "populations became progressively more prominent" is vague and could be misinterpreted.
+  - **Required correction** Specify what is meant by "populations," such as water residence time populations or occupancy states, and clarify what "more prominent" means quantitatively.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Simulation details
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not state the simulation time scale, which is critical for interpreting residence times and kinetic behavior.
+  - **Required correction** Include the total simulation time and the range of residence times observed in the abstract or main text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** Scope of conclusions
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract implies general relevance to protein cavities but only examines one protein channel.
+  - **Required correction** Clarify whether the depth-dependent hydration gradient is expected to be general or specific to transthyretin, and discuss limitations of generalizing from a single system.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract alone does not provide sufficient methodological detail to verify the residence probability model, the statistical significance of the heavy versus light water comparisons, or the basis for the reorganization cost conclusion.
+- **Assessment against Nature-style criteria** 
+  - Originality: The depth-resolved hydration framework is a potentially original contribution, but the abstract does not clearly situate it against prior work on confined water in protein cavities, so the novelty cannot be fully assessed.
+  - Scientific importance: The topic is of interest to the biophysical chemistry community, and the proposed framework could have implications for understanding solvent-dependent protein dynamics. However, the importance relative to existing literature is not established from the abstract alone.
+  - Interdisciplinary readership: The work may appeal to computational chemists, biophysicists, and structural biologists, but the abstract does not articulate broader implications that would draw readers from outside these fields.
+  - Technical soundness: Cannot be assessed from the abstract. The absence of methodological details and statistical analyses prevents evaluation of the technical rigor.
+  - Readability for nonspecialists: The abstract is reasonably clear but uses specialized terminology without sufficient context, which may limit accessibility to nonspecialists.
+- **Recommendation posture** Currently not established from the provided evidence. The hypothesis is interesting and the framework is potentially valuable, but the abstract alone does not provide sufficient methodological detail or statistical support to verify the central claims. A full manuscript with detailed methods, results, and analyses would be required to assess whether the case is established.
+
+## Risk / unsupported claims
+- The claim that deeper regions impose a greater water reorganization cost is unsupported, as no metric for reorganization cost is described.
+- The claim that the cavity is a kinetically structured solvent environment is a broad interpretation that extends beyond the reported occupancy and hydrogen bonding observations.
+- The reported differences between heavy and light water conditions are not assessable without statistical details and effect sizes.
+- The depth-dependent hydration gradient cannot be verified without details of the residence probability model and depth binning scheme.
+- The generalizability of the findings to other protein cavities is not supported by the abstract.

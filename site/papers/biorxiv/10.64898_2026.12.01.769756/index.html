@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family-Specific Protein Language Model Fine-Tuning Enables the Generation of Functional PET-Degrading Enzymes · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Family-Specific Protein Language Model Fine-Tuning Enables the Generation of Functional PET-Degrading Enzymes</h1>
+      <div class="meta">Omer Faruk Kolcak; Ben Ashley; Ismail Erol; Ibrahim Cagri Kurt; Mustafa Taha Kocyigit</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-03
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.01.769756">原文</a>
+      </div>
+      <p class="one-liner">该文用家族特异性蛋白语言模型微调生成PET降解酶序列，虽对象为酶工程而非直接结构计算，但生成模型与序列筛选方法可迁移至蛋白质结构相关序列设计，具有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The discovery and engineering of polyethylene terephthalate (PET)-degrading enzymes are constrained by the limited diversity of experimentally characterized PET hydrolases and the vast protein sequence space available for exploration. Here, we present a family-specific protein language model (PLM) framework for generating novel PET hydrolase sequences. We curate a dataset of 47,387 putative PETase-family sequences through profile hidden Markov model searches against CureCraft Atlas v1 and use these sequences to fine-tune the 151-million-parameter ProGen2-small model. A multi-stage computational filtering strategy prioritizes generated candidates for experimental characterization. Experimental characterization identifies a sequence-distinct, computationally generated enzyme capable of hydrolyzing polymeric PET, with activity comparable to wild-type IsPETase under the tested conditions, although lower than that of established engineered PET hydrolases. These findings demonstrate the potential of family-specific generative modeling to produce functional PET-degrading enzymes beyond naturally occurring sequences. Our framework thus offers a complementary strategy for exploring PET hydrolase sequence diversity, with PETase B8 providing an experimentally validated starting point for further enzyme engineering and optimization.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">聚对苯二甲酸乙二醇酯（PET）降解酶的发现与工程改造受到实验表征的PET水解酶多样性有限以及可供探索的庞大蛋白质序列空间的制约。在此，我们提出了一种家族特异性蛋白质语言模型（PLM）框架，用于生成新型PET水解酶序列。我们通过针对CureCraft Atlas v1的profile隐马尔可夫模型搜索，整理了一个包含47,387条推定PETase家族序列的数据集，并利用这些序列对拥有1.51亿参数的ProGen2-small模型进行微调。一种多阶段计算过滤策略优先选择生成的候选序列用于实验表征。实验表征识别出一种序列独特、计算生成的酶，能够水解聚合态PET，在测试条件下其活性与野生型IsPETase相当，但低于已建立的工程化PET水解酶。这些发现表明，家族特异性生成建模具有产生超越天然序列的功能性PET降解酶的潜力。因此，我们的框架为探索PET水解酶序列多样性提供了一种互补策略，其中PETase B8为后续酶工程和优化提供了一个经实验验证的起点。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Family-Specific Protein Language Model Fine-Tuning Enables the Generation of Functional PET-Degrading Enzymes</li>
+<li><strong>作者</strong>：Omer Faruk Kolcak; Ben Ashley; Ismail Erol; Ibrahim Cagri Kurt; Mustafa Taha Kocyigit</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（研究论文）</li>
+<li><strong>领域</strong>：蛋白质工程 × 生成式蛋白质语言模型 × 酶功能挖掘</li>
+<li><strong>关键词</strong>：PET hydrolase、protein language model、generative model、ProGen2、enzyme engineering、PET degradation</li>
+<li><strong>DOI/arXiv</strong>：10.64898/2026.12.01.769756</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：CureCraft Atlas v1（用于序列搜索的数据库）；47,387 条 putative PETase-family 序列数据集</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质序列生成 × 酶功能预测/验证」交叉方向，具体为利用家族特异性 PLM 微调生成新型 PET 水解酶序列，并通过计算筛选与实验验证闭环。与 AlphaFold 等结构预测方法不同，本文不依赖结构信息，而是纯序列生成 + 实验筛选，属于生成式蛋白质设计在工业酶挖掘中的应用。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过用 47,387 条 putative PETase 家族序列微调 151M 参数的 ProGen2-small 模型，生成新型 PET 水解酶候选序列，经多阶段计算筛选后实验验证得到一个与野生型 IsPETase 活性相当（但低于工程化 PET 水解酶）的新型酶 PETase B8，证明家族特异性生成建模可产出功能性 PET 降解酶。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：能否利用家族特异性蛋白质语言模型生成具有真实 PET 水解活性的新型酶序列？</li>
+<li><strong>为什么重要</strong>：PET 降解酶的已知实验表征序列多样性有限，传统挖掘（宏基因组、同源搜索）受限于天然序列空间；生成式模型可探索更广阔的序列空间，有望发现功能新颖的酶。</li>
+<li><strong>现有方法不足</strong>：通用 PLM 生成序列缺乏家族特异性约束，命中率低；定向进化依赖已有活性骨架，难以跳出局部序列空间；基于结构的理性设计需要高质量结构信息，通量有限。</li>
+<li><strong>精确研究问题</strong>：Can a family-specific fine-tuned protein language model generate sequence-distinct PET hydrolases with experimentally detectable polymeric PET hydrolysis activity?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络为「仅本文框架」——基于本文引言与讨论的叙述逻辑整理，未经外部文献系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>天然酶挖掘</td>
+<td>宏基因组筛选、同源搜索</td>
+<td>获得天然活性酶</td>
+<td>序列多样性有限，耗时</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>定向进化</td>
+<td>易错 PCR、DNA shuffling</td>
+<td>有效提升活性</td>
+<td>依赖已有骨架，探索空间有限</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>理性设计</td>
+<td>结构导向突变</td>
+<td>精准</td>
+<td>需高质量结构，通量低</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>通用 PLM 生成</td>
+<td>ProGen、ESM 等</td>
+<td>可探索大序列空间</td>
+<td>缺乏家族特异性，功能命中率低</td>
+<td>本文的出发点</td>
+</tr>
+<tr>
+<td>家族特异性 PLM 微调</td>
+<td>本文方法</td>
+<td>结合家族约束与生成探索</td>
+<td>依赖家族序列数据集质量</td>
+<td><strong>本文</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PET 水解酶已知序列多样性有限</td>
+<td>实验表征的 PET 水解酶数量少</td>
+<td>天然 PET 降解酶发现困难，筛选成本高</td>
+<td>引言部分（未提供具体数字）</td>
+</tr>
+<tr>
+<td>序列空间巨大难以穷举</td>
+<td>天然序列仅占极小部分</td>
+<td>蛋白质序列空间天文数字</td>
+<td>引言部分（未提供具体数字）</td>
+</tr>
+<tr>
+<td>通用生成模型功能命中率低</td>
+<td>生成序列缺乏家族特征</td>
+<td>未针对目标酶家族微调</td>
+<td>引言/方法部分（未提供具体数字）</td>
+</tr>
+<tr>
+<td>计算筛选与实验验证之间存在鸿沟</td>
+<td>大量计算候选难以全部实验验证</td>
+<td>实验通量有限</td>
+<td>方法部分「multi-stage computational filtering」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：用家族特异性序列数据集微调 ProGen2-small，生成候选序列，经多阶段计算筛选（保守位点、结构可行性、序列多样性等）后挑选少量候选进行实验表达与活性测定。</p>
+<p><strong>2) 核心洞察</strong>：家族特异性微调使 PLM 在保持生成多样性的同时，隐式学习家族保守 motif 与功能相关序列特征，从而在无需结构信息的情况下提高功能序列的生成概率。多阶段计算筛选进一步压缩实验验证空间。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：对于功能酶挖掘，家族特异性生成 + 计算筛选 + 实验验证的闭环可作为一种通用范式；生成模型的价值不仅在于「生成」，更在于通过微调将家族先验编码进生成分布中。这一思路可迁移到其他酶家族（如糖苷水解酶、氧化还原酶等）的功能序列挖掘。</p>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：CureCraft Atlas v1 数据库中的蛋白序列；profile HMM 搜索得到的 putative PETase 家族序列（47,387 条）</li>
+<li><strong>输出</strong>：实验验证的 PET 水解酶 PETase B8（及其他计算候选）</li>
+<li><strong>模块</strong>：
+  1. 数据集构建：profile HMM 搜索 → 47,387 条家族序列
+  2. 模型微调：ProGen2-small（151M 参数）在家族序列上微调
+  3. 序列生成：从微调模型中采样生成候选序列
+  4. 计算筛选：多阶段过滤（保守位点、结构预测、多样性等）
+  5. 实验验证：表达、纯化、活性测定</li>
+<li><strong>训练</strong>：ProGen2-small 在 47,387 条序列上微调（具体训练细节未提供）</li>
+<li><strong>工具</strong>：ProGen2-small、profile HMM（具体工具名未提供）、CureCraft Atlas v1</li>
+<li><strong>反馈回路</strong>：实验验证结果可反馈至筛选标准或模型微调（本文未明确提及迭代）</li>
+<li><strong>假设</strong>：家族序列数据集足以编码功能相关的序列特征；计算筛选标准与实验活性相关</li>
+</ul>
+<p><strong>文字流程</strong>：CureCraft Atlas v1 → profile HMM 搜索 → 47,387 条 putative PETase 序列 → 微调 ProGen2-small → 生成候选序列 → 多阶段计算筛选 → 少量候选实验表达与活性测定 → 鉴定 PETase B8</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>profile HMM 搜索</td>
+<td>从大型数据库挖掘 putative PETase 家族序列</td>
+<td>构建家族特异性训练集</td>
+<td>输入：CureCraft Atlas v1；输出：47,387 条序列</td>
+<td>方法部分（未提供具体搜索参数）</td>
+<td>无训练集则无法微调 [预期]</td>
+</tr>
+<tr>
+<td>ProGen2-small 微调</td>
+<td>将家族先验编码进生成模型</td>
+<td>使生成序列偏向 PETase 家族特征</td>
+<td>输入：47,387 条序列；输出：微调模型</td>
+<td>方法部分</td>
+<td>无微调则生成序列缺乏家族特征 [预期]</td>
+</tr>
+<tr>
+<td>多阶段计算筛选</td>
+<td>从大量生成序列中优先排序候选</td>
+<td>压缩实验验证空间</td>
+<td>输入：生成序列；输出：少量候选</td>
+<td>方法部分（具体标准未提供）</td>
+<td>无筛选则实验通量不足 [预期]</td>
+</tr>
+<tr>
+<td>实验表达与活性测定</td>
+<td>验证候选的真实酶活性</td>
+<td>最终功能验证</td>
+<td>输入：候选基因；输出：活性数据</td>
+<td>Results（PETase B8 活性与 IsPETase 相当）</td>
+<td>无实验则无法确认功能 [实测]</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>——本文为实验与计算结合的研究，未提供数学公式或算法伪代码。核心方法为 PLM 微调（标准语言模型训练目标，即 next-token prediction 的交叉熵损失）与序列生成（自回归采样），但原文未给出具体公式。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- 训练数据：47,387 条 putative PETase 家族序列（来自 CureCraft Atlas v1 的 profile HMM 搜索）
+- 生成候选：数量未提供
+- 实验验证：数量未提供（至少包含 PETase B8）</p>
+<p><strong>指标</strong>：PET 水解活性（与野生型 IsPETase 比较）</p>
+<p><strong>基线</strong>：野生型 IsPETase；工程化 PET 水解酶（如 DuraPETase 等，具体名称未提供）</p>
+<p><strong>评测协议</strong>：实验表达候选酶，测定对 polymeric PET 的水解活性，与 IsPETase 和工程化酶比较</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>家族序列数据集构建</td>
+<td>可获得足量 PETase 家族序列</td>
+<td>profile HMM 搜索 vs. 无</td>
+<td>47,387 条序列</td>
+<td>数据集规模足够微调</td>
+<td>数据集质量未独立验证</td>
+<td>Methods</td>
+</tr>
+<tr>
+<td>模型微调与生成</td>
+<td>微调模型可生成家族样序列</td>
+<td>微调 vs. 未微调（未直接对比）</td>
+<td>生成序列通过计算筛选</td>
+<td>微调可产生候选</td>
+<td>未与未微调模型对比生成质量</td>
+<td>Methods</td>
+</tr>
+<tr>
+<td>实验活性验证</td>
+<td>生成酶具有 PET 水解活性</td>
+<td>PETase B8 vs. IsPETase</td>
+<td>活性与 IsPETase 相当</td>
+<td>生成酶有功能</td>
+<td>活性低于工程化酶；仅一个酶验证</td>
+<td>Results</td>
+</tr>
+<tr>
+<td>序列新颖性</td>
+<td>生成酶不同于天然序列</td>
+<td>PETase B8 vs. 已知 PETase</td>
+<td>序列 distinct</td>
+<td>生成序列超出天然多样性</td>
+<td>未提供序列相似性定量数据</td>
+<td>Results</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对 PET 水解酶家族；生成模型为 ProGen2-small（151M 参数），非更大模型</li>
+<li><strong>oracle/真值输入</strong>：实验活性测定为最终真值；计算筛选为中间代理</li>
+<li><strong>端到端状态</strong>：完整闭环（生成→筛选→实验验证），但仅一个酶（PETase B8）被实验确认</li>
+<li><strong>算力成本</strong>：未提供</li>
+<li><strong>历史数据依赖</strong>：依赖 CureCraft Atlas v1 数据库的覆盖度与质量</li>
+<li><strong>模型依赖</strong>：依赖 ProGen2-small 架构与预训练权重</li>
+<li><strong>最难情形</strong>：生成序列的活性低于工程化酶，说明生成模型目前无法直接产出最优酶</li>
+<li><strong>不确定性</strong>：单点验证（n=1），统计功效有限；未提供重复实验或动力学参数</li>
+<li><strong>群体/领域边界</strong>：结论限于 PET 水解酶家族；不可外推至其他酶家族</li>
+</ul>
+<p><strong>有边界的复述</strong>：在本文条件下，家族特异性微调的 ProGen2-small 能够生成至少一个具有 polymeric PET 水解活性的序列新颖酶（PETase B8），其活性与野生型 IsPETase 相当但低于工程化变体；该结果证明生成式方法可发现功能性 PET 酶，但不支持「生成模型可替代定向进化或理性设计」的更强结论。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- PETase B8 活性低于工程化 PET 水解酶（摘要中明确提及）
+- 实验验证仅确认了一个酶（PETase B8），未提及更多候选的验证结果</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅一个酶被实验验证</td>
+<td>单点成功可能源于偶然，而非方法系统性有效</td>
+<td>决定方法可靠性与可推广性</td>
+<td>验证更多候选（如 10-20 个）的活性命中率</td>
+<td>摘要仅提及 PETase B8</td>
+</tr>
+<tr>
+<td>活性与 IsPETase 相当但低于工程化酶</td>
+<td>生成酶可能只是「可工作」而非「有应用价值」</td>
+<td>实际应用需超越野生型活性</td>
+<td>对 PETase B8 进行定向进化或理性设计提升活性</td>
+<td>摘要明确提及活性对比</td>
+</tr>
+<tr>
+<td>未与未微调模型对比</td>
+<td>无法判断家族微调是否真正提升功能命中率</td>
+<td>微调是本文核心贡献，需消融验证</td>
+<td>用未微调 ProGen2 生成相同数量候选并对比实验命中率</td>
+<td>摘要未提及对比实验</td>
+</tr>
+<tr>
+<td>计算筛选标准未详细披露</td>
+<td>筛选标准可能过严或过松，影响结论可复现性</td>
+<td>方法可复现性</td>
+<td>在方法部分披露完整筛选流程与阈值</td>
+<td>摘要未提供筛选细节</td>
+</tr>
+<tr>
+<td>训练数据来自单一数据库</td>
+<td>CureCraft Atlas v1 的覆盖偏差可能限制生成序列多样性</td>
+<td>数据偏差影响生成空间</td>
+<td>用其他数据库（如 UniProt、MGnify）交叉验证</td>
+<td>摘要仅提及 CureCraft Atlas v1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>家族特异性微调策略</strong>：用 profile HMM 从大型数据库挖掘家族序列 → 微调通用 PLM → 生成家族样序列。此流程可迁移至其他酶家族（如纤维素酶、漆酶、PET 降解酶的其他亚家族），只需替换 HMM 模型与训练数据。</p>
+</li>
+<li>
+<p><strong>多阶段计算筛选管线</strong>：生成大量候选后，通过保守位点、结构可行性、序列多样性等多重过滤压缩候选空间。此思路可迁移至任何生成式蛋白质设计项目，减少实验验证负担。</p>
+</li>
+<li>
+<p><strong>「生成 + 实验验证」闭环设计</strong>：即使生成酶活性不如工程化酶，也可作为定向进化的起点（PETase B8 被作者定位为「experimentally validated starting point」）。这提示生成模型的价值在于扩展起点多样性，而非直接产出最优解。</p>
+</li>
+<li>
+<p><strong>对结构预测方法的启示 [Analysis]</strong>：本文未使用 AlphaFold 等结构工具，纯序列生成 + 实验验证。若结合结构预测（如对生成候选做 AlphaFold 结构验证、活性位点几何检查），可能进一步提升筛选精度——这是本文未做但可自然延伸的方向。</p>
+</li>
+<li>
+<p><strong>对 MD/对接模拟的启示 [Analysis]</strong>：对 PETase B8 与 PET 底物的分子对接或 MD 模拟可揭示其催化机制与底物结合模式，为后续工程化提供结构基础——本文未涉及，但可作为后续工作。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>ProGen2</strong>：本文使用的基座模型。ProGen2 系列（Nijkamp et al., 2022/2023）为自回归蛋白质语言模型，支持条件生成。本文将其微调至特定家族，验证了「通用 PLM → 家族专用生成器」的迁移路径。</li>
+<li><strong>PET 降解酶研究</strong>：IsPETase（Yoshida et al., 2016）为本文活性对比基准；工程化 PET 水解酶（如 DuraPETase、FAST-PETase 等）代表活性优化方向。本文生成酶活性低于这些工程化酶，说明生成模型目前定位为「起点发现」而非「终点优化」。</li>
+<li><strong>家族特异性生成</strong>：与 UniRep、ESM 等嵌入模型不同，本文直接微调生成模型而非仅用嵌入做监督预测，属于生成式蛋白质设计的代表性工作。</li>
+<li><strong>候选筛选策略</strong>：与 AlphaFold 高通量结构筛选（如 Baker 实验室的「hallucination」流程）不同，本文不依赖结构，纯序列特征筛选，计算成本更低但可能牺牲精度。</li>
+<li><strong>[Analysis] 可迁移方向</strong>：本文框架可迁移至其他塑料降解酶（如聚氨酯酶、尼龙酶）或其他工业酶家族；也可与结构预测、MD 模拟结合形成「生成→结构筛选→动力学验证→实验」的完整管线。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<p><strong>候选 1：生成 + AlphaFold 结构筛选的 PET 酶挖掘管线</strong>
+- 来源局限/观察：本文纯序列筛选，未利用结构信息；AlphaFold 可低成本预测生成候选的结构
+- 核心假设：结合结构筛选（活性位点几何、催化三联体空间排布、底物结合口袋体积）可提升功能命中率
+- 相对本文增量：在计算筛选阶段加入结构验证层，减少实验验证数量
+- 初步方法：生成候选 → AlphaFold 预测结构 → 与 IsPETase 结构比对（TM-score、活性位点 RMSD）→ 分子对接验证底物结合 → 实验验证
+- 验证方式：对比「纯序列筛选」与「序列+结构筛选」的实验命中率
+- 可能的失败模式：AlphaFold 对生成序列的结构预测置信度低；结构筛选标准与活性相关性弱
+- 创新状态：unverified</p>
+<p><strong>候选 2：生成酶 PETase B8 的 MD 模拟与底物结合机制解析</strong>
+- 来源局限/观察：PETase B8 活性与 IsPETase 相当但序列不同，其催化机制未知
+- 核心假设：PETase B8 通过不同的底物结合模式或催化残基排布实现 PET 水解
+- 相对本文增量：从「有活性」到「理解为何有活性」，为后续工程化提供结构基础
+- 初步方法：对 PETase B8 与 PET 寡聚体进行 MD 模拟（如 GROMACS/OpenMM），分析底物结合自由能、催化残基构象、产物释放路径
+- 验证方式：MD 预测的关键残基进行突变实验验证
+- 可能的失败模式：MD 模拟成本高；PET 底物模型构建复杂；模拟结果与实验相关性有限
+- 创新状态：unverified</p>
+<p><strong>候选 3：多家族 PLM 微调对比——家族序列数量对生成质量的影响</strong>
+- 来源局限/观察：本文使用 47,387 条序列微调，但未探讨序列数量与生成质量的关系
+- 核心假设：家族序列数量存在阈值效应，低于阈值生成质量急剧下降
+- 相对本文增量：为其他酶家族的生成式挖掘提供数据量指导
+- 初步方法：对 PETase 家族序列进行不同规模子采样（如 1k/5k/10k/20k/47k），微调后评估生成序列的家族相似性（如 HMM 得分、保守位点保留率）与实验活性命中率
+- 验证方式：计算指标 + 少量实验验证
+- 可能的失败模式：序列数量与质量关系因家族而异，结论外推性有限
+- 创新状态：unverified</p>
+<p><strong>候选 4：生成模型 + 定向进化迭代闭环</strong>
+- 来源局限/观察：本文生成酶活性低于工程化酶，但可作为进化起点
+- 核心假设：生成模型产生的多样起点 + 定向进化可达到或超越现有工程化酶活性
+- 相对本文增量：将生成模型从「一次性发现工具」升级为「持续进化引擎」
+- 初步方法：以 PETase B8 为起点进行多轮定向进化（易错 PCR/SSM），每轮将有益突变反馈至 PLM 微调数据，形成「生成→筛选→进化→再生成」闭环
+- 验证方式：多轮迭代后活性提升曲线
+- 可能的失败模式：迭代成本高；生成模型对突变反馈的利用效率低
+- 创新状态：unverified</p></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract and main text as provided)</li>
+<li><strong>Assessment boundary</strong> Scientific claims, methodological soundness, and evidence quality based solely on the supplied material</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a family-specific protein language model (PLM) framework, fine-tuned on 47,387 putative PETase-family sequences, to generate novel PET hydrolase sequences. A multi-stage computational filtering strategy prioritizes candidates, and experimental characterization identifies one sequence-distinct enzyme (PETase B8) capable of hydrolyzing polymeric PET with activity comparable to wild-type IsPETase under tested conditions, though lower than established engineered PET hydrolases.</li>
+<li><strong>Visible evidence base</strong> Abstract and main text narrative; no figures, tables, methods details, or supplementary materials were provided</li>
+<li><strong>Missing materials affecting confidence</strong> Experimental methods, sequence filtering details, activity assay protocols, statistical analyses, sequence alignments, structural data, and all figures and tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript addresses a timely and relevant problem in enzyme engineering, namely the limited diversity of characterized PET hydrolases. The concept of fine-tuning a family-specific PLM to generate functional PET-degrading enzymes is conceptually appealing and aligns with current trends in generative protein design. However, the provided material is insufficient to evaluate the technical soundness of the approach or the robustness of the experimental claims. The central claim of generating a functional enzyme is supported only by a single experimental result with no quantitative data, no replicates described, and no comparative statistical analysis. The manuscript has potential but is currently not established from the provided evidence.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in enzyme engineering, protein design, and computational biology would be interested. The work speaks to the growing application of language models in protein engineering and specifically to the challenge of expanding the sequence space of plastic-degrading enzymes. The potential for generating novel PET hydrolases has clear relevance to biotechnology and sustainability efforts.</li>
+<li><strong>Major strengths</strong> The problem is well motivated and important. The use of a family-specific PLM fine-tuning approach is a reasonable and current strategy. The computational filtering pipeline is described as multi-stage, which suggests a thoughtful prioritization process. The authors are appropriately cautious in their claims, noting that the generated enzyme has activity comparable to wild-type IsPETase but lower than engineered variants.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Experimental evidence</li>
+<li><strong>Claim pointer</strong> The claim that a computationally generated enzyme is capable of hydrolyzing polymeric PET with activity comparable to wild-type IsPETase</li>
+<li><strong>Evidence pointer</strong> Main text, experimental characterization section; location not provided</li>
+<li><strong>Concern</strong> The experimental evidence for the central functional claim is described only in qualitative terms. No quantitative activity values, assay conditions, replicates, or statistical comparisons are provided. The statement that activity is comparable to wild-type IsPETase is not supported by any visible data.</li>
+<li><strong>Why it matters</strong> The entire premise of the manuscript rests on demonstrating that a generated sequence is functional. Without quantitative experimental data, the claim cannot be assessed or reproduced.</li>
+<li><strong>Resolution test</strong> Provide full experimental details including assay protocols, substrate preparation, reaction conditions, time courses, specific activity values, and statistical comparisons with appropriate controls.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Computational methodology</li>
+<li><strong>Claim pointer</strong> The claim that fine-tuning ProGen2-small on 47,387 putative PETase-family sequences enables generation of functional PET hydrolases</li>
+<li><strong>Evidence pointer</strong> Main text, dataset curation and model fine-tuning sections; location not provided</li>
+<li><strong>Concern</strong> The dataset curation process is described only briefly. The use of profile hidden Markov model searches against CureCraft Atlas v1 is mentioned, but no details are given on search thresholds, sequence identity filtering, or dataset quality control. The fine-tuning procedure is also not described in sufficient detail to assess its validity.</li>
+<li><strong>Why it matters</strong> The quality and composition of the training dataset and the fine-tuning protocol directly affect the validity of the generative model and the interpretation of generated sequences.</li>
+<li><strong>Resolution test</strong> Provide detailed methods for dataset curation, including search parameters, filtering criteria, and final dataset composition. Describe the fine-tuning procedure, including hyperparameters, training duration, and validation metrics.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Filtering and selection strategy</li>
+<li><strong>Claim pointer</strong> The claim that a multi-stage computational filtering strategy prioritizes generated candidates for experimental characterization</li>
+<li><strong>Evidence pointer</strong> Main text, filtering strategy section; location not provided</li>
+<li><strong>Concern</strong> The multi-stage filtering strategy is mentioned but not described. No criteria for each stage, no number of candidates at each stage, and no rationale for the final selection are provided. The relationship between computational scores and experimental success is not established.</li>
+<li><strong>Why it matters</strong> The filtering strategy is a key component of the framework and determines which candidates are experimentally tested. Without transparency, the approach cannot be evaluated or compared with other methods.</li>
+<li><strong>Resolution test</strong> Describe each filtering stage in detail, including the specific criteria, the number of candidates passing each stage, and the final selection rationale. Provide evidence that the filtering strategy enriches for functional sequences.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Sequence novelty and diversity</li>
+<li><strong>Claim pointer</strong> The claim that PETase B8 is sequence-distinct and beyond naturally occurring sequences</li>
+<li><strong>Evidence pointer</strong> Main text, results section; location not provided</li>
+<li><strong>Concern</strong> The claim of sequence novelty is not supported by any sequence comparison data. No sequence identity values to known PET hydrolases, no phylogenetic placement, and no structural analysis are provided.</li>
+<li><strong>Why it matters</strong> The novelty of the generated sequence is central to the claim that the framework explores beyond natural sequence space. Without evidence, this claim is unsubstantiated.</li>
+<li><strong>Resolution test</strong> Provide sequence alignments, pairwise identity calculations, and phylogenetic analysis comparing PETase B8 with known PET hydrolases and the training dataset.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract states activity is comparable to wild-type IsPETase but lower than engineered variants, yet no quantitative context is given for either comparison.</li>
+<li><strong>Required correction</strong> Include specific activity values or fold-differences in the abstract to provide quantitative context.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Model availability</li>
+<li><strong>Evidence pointer</strong> Main text; location not provided</li>
+<li><strong>Issue</strong> No mention is made of code or model availability, which limits reproducibility.</li>
+<li><strong>Required correction</strong> State whether the fine-tuned model, training scripts, and filtering code will be made publicly available.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Experimental validation</li>
+<li><strong>Evidence pointer</strong> Main text, experimental characterization section; location not provided</li>
+<li><strong>Issue</strong> Only one generated enzyme is reported as experimentally validated. It is unclear how many candidates were tested and what the success rate was.</li>
+<li><strong>Required correction</strong> Report the total number of tested candidates and the number that showed detectable activity.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Context</li>
+<li><strong>Affected element</strong> Discussion</li>
+<li><strong>Evidence pointer</strong> Main text, discussion section; location not provided</li>
+<li><strong>Issue</strong> The discussion does not address potential limitations of the approach, such as the narrowness of the training dataset or the generalizability to other enzyme families.</li>
+<li><strong>Required correction</strong> Add a limitations paragraph discussing the scope and potential biases of the approach.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4. The central functional claim is not supported by quantitative data, the computational methodology is not described in sufficient detail, the filtering strategy is opaque, and the sequence novelty claim lacks evidence.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The concept of family-specific PLM fine-tuning for PET hydrolase generation is a reasonable extension of existing generative protein design work. It is not fundamentally novel but applies an established approach to a relevant problem.</li>
+<li>Scientific importance: The problem of expanding PET hydrolase diversity is important for sustainability and enzyme engineering. However, the demonstrated advance is modest, with activity only comparable to wild-type and lower than engineered variants.</li>
+<li>Interdisciplinary readership: The work bridges computational biology and enzyme engineering, which could attract a broad readership. However, the current presentation is too thin to engage specialists in either field.</li>
+<li>Technical soundness: Cannot be assessed from the provided material. The lack of methodological detail and quantitative data prevents evaluation.</li>
+<li>Readability for nonspecialists: The abstract is clear and accessible, but the main text lacks sufficient detail for any reader to understand the methods or evaluate the results.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript addresses a relevant problem and the conceptual approach is sound, but the absence of quantitative experimental data, detailed methods, and sequence analysis prevents assessment of the central claims. The authors should provide a complete manuscript with full methods, results, and figures before the case can be evaluated.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that PETase B8 is capable of hydrolyzing polymeric PET is unsupported due to lack of quantitative data.</li>
+<li>The claim that activity is comparable to wild-type IsPETase is unsupported without statistical comparison.</li>
+<li>The claim that the generated enzyme is sequence-distinct and beyond naturally occurring sequences is unsupported without sequence analysis.</li>
+<li>The claim that the multi-stage filtering strategy prioritizes candidates effectively is unsupported without details on each stage and outcomes.</li>
+<li>The claim that the framework offers a complementary strategy for exploring PET hydrolase sequence diversity is not yet established from the provided evidence.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

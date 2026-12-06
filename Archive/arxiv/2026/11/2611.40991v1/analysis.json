@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2611.40991v1",
+  "title": "GlycoGen: Glycan Structure Prediction with Crystallizing Flows",
+  "authors": "Romain Lacombe",
+  "journal": "",
+  "published_date": "2026-11-30",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 6,
+  "one_liner_zh": "该文用离散流匹配模型预测聚糖结构，虽对象非蛋白质，但其并行生成和确定性采样算法可迁移至蛋白质构象/结构生成，对课题有借鉴价值。",
+  "abstract": "Glycosylation is among the most abundant post-translational modifications in biology, governing cellular signaling and the foundational mechanisms of immunity. Because glycans cannot be sequenced from a genetic template, their structure must be inferred directly from tandem mass spectrometry (MS/MS). Modern instruments acquire 100 to 200 spectra per second, yet the prior open-vocabulary state of the art, GlycoBART, is a 207M autoregressive transformer whose sequential decoding precludes live acquisition and large-scale glycomics. Discrete Flow Matching and masked diffusion remove this sequential bottleneck by generating all token positions in parallel, provided a low-step sampler preserves structural accuracy. We introduce GlycoGen, a 50M-parameter Discrete Flow Matching model over fragment spectra, paired with Crystallizing Flows, a deterministic sampler that runs out-of-the-box via mixture embeddings with no retraining. Crystallizing Flows integrate per-token distributions on the simplex, snap each position to a one-hot vector once its argmax leaves the mask, and exit early once all positions crystallize. On the 76,774-spectrum CandyCrunch v2 benchmark, GlycoGen reaches 92.67% top-1 accuracy in 17 passes and 90.19% in a single pass, surpassing GlycoBART by 11.7 percentage points with a 14x to 61x speedup. Setting a new state of the art in open-vocabulary glycan structure prediction, GlycoGen makes the glycome readable in real time and at scale.",
+  "abstract_zh": "糖基化是生物学中最丰富的翻译后修饰之一，调控细胞信号传导和免疫的基础机制。由于聚糖无法从遗传模板中测序，其结构必须直接从串联质谱（MS/MS）中推断。现代仪器每秒采集100至200个谱图，然而先前的开放词汇表最先进方法GlycoBART是一个207M自回归变换器，其顺序解码阻碍了实时采集和大规模糖组学。离散流匹配和掩蔽扩散通过并行生成所有标记位置来消除这一顺序瓶颈，前提是低步数采样器能保持结构准确性。我们引入了GlycoGen，一个50M参数的离散流匹配模型，用于碎片谱图，并配以Crystallizing Flows，一种确定性采样器，通过混合嵌入无需重新训练即可直接运行。Crystallizing Flows在单纯形上整合每个标记的分布，一旦其argmax离开掩码，便将每个位置快照为独热向量，并在所有位置结晶后提前退出。在76,774谱图的CandyCrunch v2基准上，GlycoGen在17次通过中达到92.67%的top-1准确率，在单次通过中达到90.19%，以14倍至61倍的加速超越GlycoBART 11.7个百分点。在开放词汇表聚糖结构预测中树立了新的最先进水平，GlycoGen使糖组能够实时且大规模地读取。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2611.40991v1",
+  "source_url": "https://arxiv.org/abs/2611.40991v1",
+  "paper_page_path": "papers/arxiv/2611.40991v1/index.html"
+}

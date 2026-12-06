@@ -1,0 +1,84 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors introduce CAST, a training-free method that steers diffusion-based antibody-antigen co-folding trajectories toward a specified binding site using a reward built from a candidate epitope map. They claim provable properties of the steering target, computational savings via amortisation, and substantial improvements in docking accuracy over Best-of-N sampling on the CFA50 benchmark.
+- **Visible evidence base** Abstract text only; quantitative results reported for CFA50 targets, including acceptable pose counts, mean max DockQ values, and compute comparisons
+- **Missing materials affecting confidence** Full methods, mathematical derivations, benchmark details, baseline configurations, code, and all figures or tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting approach to a well-recognised problem in antibody-antigen co-folding, namely the failure to sample the correct epitope. The proposed method, CAST, addresses site coverage via a steering mechanism and claims both theoretical guarantees and empirical gains. However, the evidence provided in the abstract is insufficient to assess the validity of the theoretical claims, the robustness of the empirical results, or the generalisability of the method. Several key details are missing, including the nature of the candidate epitope map, the definition of the reward, the precise meaning of "alignment-subsample latents," and the statistical significance of the reported improvements. The abstract is promising but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational structural biologists, machine learning researchers working on protein structure prediction, and developers of antibody design tools would be interested. The problem of epitope selection is central to therapeutic antibody development, and a method that improves site coverage without additional training could have practical utility in virtual screening and design pipelines.
+- **Major strengths** The problem addressed is clearly defined and practically important. The proposed method is training-free, which is a practical advantage. The theoretical claim that steering changes the site marginal but not the pose at a site is interesting and, if proven, would be a valuable contribution. The amortisation argument for computational savings is also appealing.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "The sampler approximates an ideal target whose tilt provably changes the site marginal but not the pose at a site."
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract states a provable property of the ideal target but provides no statement of the theorem, its assumptions, or a proof sketch. The relationship between the ideal target and the practical approximation is also unspecified.
+  - **Why it matters** This is a central theoretical claim that distinguishes the method from heuristic steering. Without the theorem and its conditions, the reader cannot judge whether the property holds in realistic settings or whether the approximation preserves it.
+  - **Resolution test** Provide the formal statement of the theorem, its assumptions, and a proof or a clear reference. Demonstrate, either analytically or empirically, that the approximation preserves the stated property on relevant test cases.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility and evidence quality
+  - **Claim pointer** "At a matched 720 structures and 4 conditionings, CAST holds an acceptable pose on 36 of the 50 difficulty-balanced CFA50 targets against 26 for Best-of-N, and raises mean max DockQ from 0.322 to 0.373, a gain of 15.8%."
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract reports a single comparison point with no error bars, no statistical tests, and no description of how the 50 targets were selected or balanced. The baseline "Best-of-N" is not fully specified in terms of sampling strategy, number of seeds, or compute allocation.
+  - **Why it matters** Without measures of variance or significance, the reported gains could be within noise. The benchmark selection and baseline configuration materially affect the comparison, and the reader cannot assess whether the improvement is robust.
+  - **Resolution test** Provide per-target results, confidence intervals or significance tests, a full description of the benchmark construction, and a precise specification of the baseline compute and sampling protocol.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Clarity and completeness of method
+  - **Claim pointer** "Amortising K alignment-subsample latents into one steered pool cuts the cost of exploring them from O(KN) to O(N+K) for a pool of N particles."
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The terms "alignment-subsample latents" and "steered pool" are not defined. The complexity claim is stated without derivation or algorithmic detail. It is unclear what operation is being amortised and under what conditions the complexity bound holds.
+  - **Why it matters** The computational advantage is a key selling point. Without a clear algorithmic description, the complexity claim cannot be verified, and the practical implementation remains opaque.
+  - **Resolution test** Provide a precise algorithmic description, define all terms, and give a step-by-step derivation of the complexity bound. Clarify the conditions under which the bound is valid.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generality and external validity
+  - **Claim pointer** "On CFA50 CAST also matches the best Best-of-N allocation of 720 structures, at 1.5x less compute."
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** All reported results are on a single benchmark, CFA50. The abstract does not discuss whether the method requires a known or predicted epitope map, how sensitive it is to the quality of that map, or how it would perform on other benchmarks or on targets with multiple plausible epitopes.
+  - **Why it matters** The utility of the method depends on its robustness to the input epitope map and its performance beyond one benchmark. The abstract does not address these factors.
+  - **Resolution test** Report results on additional benchmarks, analyse sensitivity to the quality of the candidate epitope map, and discuss scenarios where the method might fail or underperform.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The term "site coverage" is used but not formally defined. The distinction between "site coverage" and "pose accuracy" is central to the paper, and a precise definition would help.
+  - **Required correction** Define "site coverage" explicitly, for example in terms of the fraction of targets where the correct epitope is sampled above a DockQ threshold.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Baseline specification
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The baseline "Best-of-N" is mentioned but the number of seeds, the sampling protocol, and the compute accounting are not specified.
+  - **Required correction** Specify the exact protocol for Best-of-N, including how compute is measured and how the comparison is matched.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Presentation
+  - **Affected element** Quantitative claims
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The phrase "5.3x the compute and trailing by 20.1%" is ambiguous. It is unclear whether the 20.1% refers to a relative or absolute difference in DockQ.
+  - **Required correction** Clarify the basis of the percentage and report the underlying values.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Related work
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract does not situate the method relative to existing epitope-conditioned or guided sampling approaches.
+  - **Required correction** Add a brief statement in the abstract or introduction that distinguishes CAST from prior guided sampling methods.
+
+## Risk / unsupported claims
+- The theoretical claim that steering changes the site marginal but not the pose at a site is unsupported in the abstract, as no theorem statement or proof is provided.
+- The computational complexity claim of O(N+K) is unsupported without an algorithmic description.
+- The reported empirical improvements are unsupported by statistical measures or per-target data.
+- The claim that "Best-of-N flattens" is a qualitative statement without supporting data.
+- The generalisability of the method beyond CFA50 is not assessable from the abstract.

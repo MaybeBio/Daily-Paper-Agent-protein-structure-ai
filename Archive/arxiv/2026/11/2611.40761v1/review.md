@@ -1,0 +1,82 @@
+## Review setup
+- **Input scope** Full manuscript text including main text, appendices, and references
+- **Assessment boundary** Scientific claims, methodology, experimental design, and reported results as presented in the provided manuscript
+- **Shared manuscript claim summary** The authors propose Mutant Group Policy Optimization (MGPO), a reinforcement learning framework for protein structure generation that uses evolutionary mutation and structure-local credit assignment to improve both structural quality and population diversity. The central claim is that global baselines suppress learning signals from mutants improving within their own structural neighborhoods, and that computing advantages relative to structure-based groups preserves these signals.
+- **Visible evidence base** Main text tables (Tables 2-4), figures (Figures 1-3), appendix tables (Tables 6-10), and descriptive statistics reported in Sections 5.2-5.4 and Appendices D, F
+- **Missing materials affecting confidence** Training curves, per-target performance distributions, statistical significance tests, hyperparameter sensitivity analyses beyond the reported sweeps, and full experimental logs
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a relevant and timely problem in protein structure generation, and the proposed method is well-motivated. The identification of the global-baseline failure mode in mutation-augmented RL is a useful conceptual contribution. However, the evidence presented does not fully establish the claimed advantages. The primary concerns are the lack of statistical rigor in comparing methods, the absence of key baseline comparisons (e.g., against state-of-the-art structure generation methods), and the limited scope of evaluation (single benchmark, single model initialization). The mechanism audit is a strength, but its interpretation requires more careful consideration of alternative explanations.
+- **Who would be interested in the results, and why** Researchers working on protein structure prediction and generation, particularly those interested in reinforcement learning approaches for biological sequence design. The work may also appeal to the broader RL community studying credit assignment in structured output spaces, and to computational biologists interested in diversity-preserving optimization methods.
+- **Major strengths** The problem is well-motivated and the proposed failure mode is clearly articulated. The experimental design includes appropriate controls (Same-layout global, Mutant-AWR, diversity-aware baselines) that help isolate the contribution of the local baseline. The mechanism audit in Section 5.3 is a thoughtful addition that directly tests the proposed mechanism. The authors are transparent about limitations, particularly in Appendix H.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical rigor
+  - **Claim pointer** "MGPO substantially improves mean lDDT-CA and TM-score" (abstract and Section 5.2)
+  - **Evidence pointer** Table 2, Section 5.2
+  - **Concern** The reported improvements are presented as aggregate means over the CAMEO22 benchmark, but no measures of variance, confidence intervals, or statistical significance tests are provided. Without this information, it is impossible to assess whether the observed differences are meaningful or within noise. The authors state in Section 5.6 that "smaller component-level differences are reported descriptively and are not assigned statistical-significance claims," but this caveat is not applied to the main results in Table 2.
+  - **Why it matters** The central claim of the paper is that MGPO improves quality and diversity over baselines. If these improvements are not statistically robust, the main contribution is weakened. The lack of variance reporting is particularly concerning given the small number of targets (183) and the potential for high variance across protein targets.
+  - **Resolution test** Provide confidence intervals or standard errors for all metrics in Tables 2 and 4, and perform appropriate statistical tests (e.g., paired tests across targets) comparing MGPO to each baseline. Report per-target distributions or at least quartiles to show the consistency of improvements.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Baseline completeness
+  - **Claim pointer** "MGPO substantially improves mean lDDT-CA and TM-score" and "MGPO as a mutation-aware policy-optimization framework for jointly improving structural quality and maintaining population-level exploration" (abstract)
+  - **Evidence pointer** Table 2, Section 5.2
+  - **Concern** The baseline set is limited to variants of the proposed method and standard RL methods (GRPO). No comparison is made to state-of-the-art protein structure generation methods, such as fine-tuned language models or diffusion-based approaches, which are the current standard for this task. The claim of "substantial improvement" is therefore only established relative to a narrow set of baselines that all share the same underlying architecture and initialization.
+  - **Why it matters** For the results to be of broad interest, the method must be competitive with or superior to existing approaches. Without such comparisons, the practical significance of MGPO is unclear, and the claim of "jointly improving structural quality" is not contextualized within the field.
+  - **Resolution test** Add comparisons to at least one or two established protein structure generation methods (e.g., fine-tuned ESMFold or diffusion-based models) under matched evaluation conditions. If such comparisons are not feasible, clearly state this limitation and temper the claims accordingly.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability
+  - **Claim pointer** "MGPO improves the exploration effectiveness, structural diversity, and prediction quality of protein structure models" (conclusion)
+  - **Evidence pointer** Section 5, Tables 2-4
+  - **Concern** All experiments use a single model initialization (Qwen3.5-4B fine-tuned on AlphaFold DB v3) and a single benchmark (CAMEO22). The sensitivity of the results to the choice of base model, training data, and benchmark is not explored. The authors do not report results on other benchmarks or with different model sizes, which limits the generalizability of the findings.
+  - **Why it matters** The proposed method may be sensitive to the specific characteristics of the base model or benchmark. Without evidence of robustness across settings, it is unclear whether the benefits of MGPO are specific to this configuration or represent a general principle.
+  - **Resolution test** Report results with at least one additional base model (e.g., a smaller or larger variant) or on an additional benchmark. If this is not feasible, explicitly discuss the potential limitations of the current evaluation scope.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Section 3.1, Equation 1
+  - **Evidence pointer** Section 3.1
+  - **Issue** The definition of normalized bit-Hamming distance is incomplete. The equation is referenced but not fully displayed, and the normalization factor is not specified.
+  - **Required correction** Provide the full equation and explicitly state the normalization factor (e.g., division by sequence length L).
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Section 5.1, hyperparameters
+  - **Evidence pointer** Section 5.1, Appendix G
+  - **Issue** While the reproducibility statement claims that key hyperparameters are specified, the main text does not list the learning rate, batch size, number of training steps, or reward weights. These are only partially available in the appendices.
+  - **Required correction** Add a table in the main text or a prominent location in the appendix listing all key hyperparameters, including learning rate, batch size, training steps, and reward component weights.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Section 5.4, Table 4
+  - **Evidence pointer** Section 5.4
+  - **Issue** The grouping granularity sweep varies n_G while holding the number of training sequences fixed, but the interpretation of the results is somewhat circular: the optimal n_G is the default value, which was presumably chosen based on these results. The authors should clarify whether n_G=3 was selected a priori or post hoc.
+  - **Required correction** Clarify the selection procedure for n_G and discuss the risk of overfitting to the benchmark if the value was chosen post hoc.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Presentation
+  - **Affected element** Figure 2
+  - **Evidence pointer** Section 5.6
+  - **Issue** The PCA visualization is described as illustrative, but the choice of target 13 and the interpretation of the clusters are not discussed. The figure would benefit from a clearer caption explaining what the reader should observe.
+  - **Required correction** Expand the figure caption to explain the key visual features and how they support the claim of diversity preservation.
+- **Technical failings that need to be addressed before the case is established** The lack of statistical significance testing (R1-M1) and the absence of comparisons to state-of-the-art methods (R1-M2) are the most critical technical issues. Without addressing these, the core claims of the paper are not fully supported.
+- **Assessment against Nature-style criteria** 
+  - Originality: The identification of the global-baseline failure mode in mutation-augmented RL is a novel conceptual contribution, and the proposed remedy (structure-local credit assignment) is a reasonable and well-motivated solution. However, the individual components (evolutionary search, quality-diversity, grouping) are not new, and the novelty lies primarily in their combination.
+  - Scientific importance: The problem of diversity-preserving optimization in protein structure generation is important, and the proposed method could have practical implications. However, the importance is not fully established given the limited evaluation and lack of comparison to state-of-the-art methods.
+  - Interdisciplinary readership: The work bridges RL, evolutionary computation, and protein biology, which could appeal to a broad audience. However, the presentation is heavily focused on the RL methodology, and the biological significance of the results is not deeply discussed.
+  - Technical soundness: The method is technically sound in its design, and the mechanism audit is a strength. However, the lack of statistical rigor and the limited baseline set undermine the technical claims.
+  - Readability for nonspecialists: The manuscript is generally well-written, but the heavy use of equations and RL terminology may be challenging for readers outside the RL community. The authors do provide intuitive explanations of the key concepts, which helps.
+- **Recommendation posture** Supportive if technical concerns are resolved. The core idea is promising and the mechanism audit is a strength, but the evidence presented is insufficient to fully establish the claimed advantages. The authors should address the statistical rigor and baseline completeness concerns before the case is fully made.
+
+## Risk / unsupported claims
+- The claim of "substantial improvement" in quality and diversity is not supported by statistical evidence (no confidence intervals or significance tests).
+- The claim that MGPO "jointly improves structural quality and maintaining population-level exploration" is not contextualized against state-of-the-art methods.
+- The claim that the method is "to our knowledge the first systematic application of evolutionary mutation to the RL fine-tuning of protein structure generation" is difficult to verify and should be softened or supported with a more thorough literature review.
+- The generalizability of the findings to other base models, benchmarks, or protein types is not established and should not be implied.

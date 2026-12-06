@@ -1,0 +1,24 @@
+{
+  "source": "biorxiv",
+  "id": "10.64898/2026.11.29.770035",
+  "title": "Accelerating open-source biomolecular models with Claude",
+  "authors": "Shuai R; Badkundri R; Fan V; Fatras K; Jarosch L; Shanehsazzadeh A",
+  "journal": "bioRxiv",
+  "published_date": "2026-12-01",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 8,
+  "one_liner_zh": "该文利用Claude优化开源生物分子结构预测与蛋白设计模型的推理性能，显著加速结构预测与设计流程，虽非新算法但为蛋白质结构计算提供高效工程工具，与课题高度相关。",
+  "abstract": "Open-source deep-learning models for biomolecular structure prediction, protein design, genomics, and protein language modeling are widely used. Running them at scale is expensive, and modeling the largest molecular machines requires more GPU memory than a single node provides. We asked Claude to optimize inference for these models. Supervised by two scientists experienced in biomolecular modeling but not in inference optimization or kernel engineering, Claude produced optimized packages for 36 model implementations, covering more than 30 open-source models, in just under four weeks. Each package offers up to three modes: Exact, which is designed to reproduce the unmodified model’s outputs bit for bit; Fast, which trades a small amount of numerical precision for speed; and Big, which reduces memory use so that larger inputs fit in GPU memory. Exact mode ran the forward pass of 14 structure prediction models on average 1.6× faster than the unmodified models on NVIDIA H100 GPUs, and Fast mode ran the forward pass of the 13 models that have one on average 4.1× faster. The share of acceptably predicted interfaces, pooled over 13 model configurations (1,925 model–target pairs), changed by less than one percentage point in every mode, and no pooled change was distinguishable from zero. Claude also developed FlashPairformer v1, a set of GPU kernels whose triangle attention is on average 2.7× faster than the field-standard kernels at the pair width used by most of these models. Big mode enabled accurate predictions of complexes larger than 10,000 tokens (amino acids, nucleotides, and atoms from small molecules and ions) on a single 8-GPU node, and it ran inference on protein assemblies of up to 70,320 residues on a node of eight B300 GPUs, although these predictions were not accurate. Finally, Claude designed protein binders with in silico scores comparable to those of earlier campaigns that could use about 100 times as many GPU hours. It worked from a simplified prompt, with the optimized models on a single H200 GPU for 24 hours. We release the optimized code for all models.",
+  "abstract_zh": "用于生物分子结构预测、蛋白质设计、基因组学和蛋白质语言建模的开源深度学习模型被广泛使用。大规模运行这些模型成本高昂，而建模最大的分子机器所需的GPU内存超出了单个节点的容量。我们请Claude优化这些模型的推理过程。在两位精通生物分子建模但不擅长推理优化或内核工程的科学家的监督下，Claude在不到四周的时间内为36个模型实现生成了优化包，覆盖了30多个开源模型。每个包提供最多三种模式：精确模式（Exact），旨在逐位复现未修改模型的输出；快速模式（Fast），以少量数值精度换取速度；以及大模式（Big），减少内存使用，使更大的输入能适配GPU内存。在NVIDIA H100 GPU上，精确模式运行14个结构预测模型的前向传播平均比未修改模型快1.6倍，而快速模式运行13个具有该模式的模型前向传播平均快4.1倍。在13个模型配置（1,925个模型-目标对）中汇总的可接受预测界面比例，在每种模式下变化均小于一个百分点，且所有汇总变化与零无显著差异。Claude还开发了FlashPairformer v1，这是一组GPU内核，其三角注意力在大多数这些模型使用的配对宽度下，平均比领域标准内核快2.7倍。大模式使得在单个8-GPU节点上能够准确预测超过10,000个令牌（氨基酸、核苷酸以及来自小分子和离子的原子）的复合物，并在一个包含八个B300 GPU的节点上对多达70,320个残基的蛋白质组装体进行推理，尽管这些预测并不准确。最后，Claude设计了蛋白质结合剂，其计算机模拟得分与早期活动相当，而早期活动可能使用了约100倍的GPU小时。它基于简化提示，在单个H200 GPU上运行24小时。我们发布所有模型的优化代码。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770035",
+  "source_url": "https://www.biorxiv.org/content/10.64898/2026.11.29.770035",
+  "paper_page_path": "papers/biorxiv/10.64898_2026.11.29.770035/index.html"
+}

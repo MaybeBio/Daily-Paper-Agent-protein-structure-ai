@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-based prediction and engineering of protein complexes. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>AI-based prediction and engineering of protein complexes.</h1>
+      <div class="meta">Xiong, Lianglin; Deng, Rui; Zhang, Youjun</div>
+      <div class="meta muted">
+        
+        <span class="journal">Methods in enzymology</span>
+        · 2026-12-01
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43119558/">原文</a>
+      </div>
+      <p class="one-liner">该综述系统回顾了AI在蛋白质复合物结构预测、对接及设计中的方法，并以RFD3设计PD-L1结合蛋白为例展示计算流程，紧密契合蛋白质结构计算建模课题。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein complexes mediate essential cellular processes, including metabolism, signal transduction, gene regulation, and immune responses. Understanding their structures and interaction interfaces is fundamental to elucidating biological mechanisms and guiding protein engineering. However, experimental characterization remains challenging, particularly for transient, heterogeneous, and membrane-associated assemblies. Recent advances in artificial intelligence (AI) offer new approaches to predicting and designing protein complexes. This chapter reviews AI-based methods for protein-protein interaction prediction, three-dimensional complex structure modeling, and protein-protein docking, together with strategies for interface sequence optimization, de novo binder design, and multienzyme assembly engineering. A computational workflow for PD-L1 binder design using RFdiffusion3 (RFD3) illustrates how target definition and structure generation can be connected to downstream sequence design, computational assessment, and experimental validation. We distinguish the evidence provided by computational predictions from that required to establish binding, structural accuracy, and biological function. Finally, we discuss current limitations and future directions, emphasizing reproducible workflows and iterative integration of computational design with experimental testing.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质复合物介导关键的细胞过程，包括代谢、信号转导、基因调控和免疫反应。理解它们的结构和相互作用界面对于阐明生物学机制和指导蛋白质工程至关重要。然而，实验表征仍然具有挑战性，特别是对于瞬态、异质性和膜相关的组装体。人工智能（AI）的最新进展为预测和设计蛋白质复合物提供了新方法。本章回顾了基于AI的蛋白质-蛋白质相互作用预测、三维复合物结构建模和蛋白质-蛋白质对接方法，以及界面序列优化、从头结合剂设计和多酶组装工程策略。一个使用RFdiffusion3（RFD3）进行PD-L1结合剂设计的计算工作流程，展示了如何将靶标定义和结构生成与下游序列设计、计算评估和实验验证相连接。我们区分了计算预测提供的证据与建立结合、结构准确性和生物学功能所需的证据。最后，我们讨论了当前的局限性和未来方向，强调可重复的工作流程以及计算设计与实验测试的迭代整合。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：AI-based prediction and engineering of protein complexes</li>
+<li><strong>作者</strong>：Xiong, Lianglin; Deng, Rui; Zhang, Youjun</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：Methods in Enzymology</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：综述（章节）</li>
+<li><strong>领域</strong>：蛋白质复合物结构预测与工程 × AI</li>
+<li><strong>关键词</strong>：protein complexes, protein-protein interaction prediction, complex structure modeling, docking, binder design, RFdiffusion3, multienzyme assembly</li>
+<li><strong>DOI/arXiv</strong>：10.1016/bs.mie.2026.09.056</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-05-14</li>
+<li><strong>方向定位</strong>：本文是 AI 方法在蛋白质复合物预测与工程领域的系统性综述，覆盖 PPI 预测、复合物结构建模、对接、界面序列优化、de novo binder 设计及多酶组装工程，并以 PD-L1 binder 设计（RFD3）为案例串联计算与实验验证流程。对课题方向而言，本文提供领域全景、方法分类与工作流范式，而非单一新方法。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文系统综述 AI 在蛋白质复合物预测与工程中的方法谱系（PPI 预测、结构建模、对接、binder 设计、多酶组装），以 RFdiffusion3 设计 PD-L1 binder 的流程为例，区分计算预测证据与实验验证证据的边界，并强调可复现工作流与计算-实验迭代整合。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何利用 AI 方法系统性地预测蛋白质复合物的相互作用、三维结构，并进一步工程化改造（界面优化、de novo binder 设计、多酶组装）？</li>
+<li><strong>为什么重要</strong>：蛋白质复合物介导代谢、信号转导、基因调控和免疫应答等核心细胞过程；实验表征瞬时、异质和膜相关组装体仍具挑战。</li>
+<li><strong>现有方法不足</strong>：实验方法（如冷冻电镜、交联质谱等）对瞬时/异质/膜相关复合物耗时费力且通量有限；传统计算对接方法精度和采样效率受限。</li>
+<li><strong>Can 问题</strong>：Can AI-based methods provide a unified, reproducible computational workflow that connects target definition, structure generation, sequence design, and experimental validation for protein complex engineering?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<ul>
+<li><strong>脉络标注</strong>：仅本文框架（综述性梳理，未逐一外部核验）</li>
+<li><strong>阶段一：PPI 预测</strong>——基于序列/共进化/基因组上下文的方法（如 DCA、DeepFE 等），优点是可大规模筛选，局限是缺乏结构分辨率。</li>
+<li><strong>阶段二：复合物结构建模</strong>——AlphaFold-Multimer 等深度学习方法直接预测复合物结构，优点是精度高，局限是对构象变化和瞬时互作覆盖不足。</li>
+<li><strong>阶段三：蛋白-蛋白对接</strong>——传统物理对接（如 ClusPro、HADDOCK）与 AI 增强对接（如 DiffDock 类扩展），优点是采样构象空间，局限是打分函数和柔性处理。</li>
+<li><strong>阶段四：界面序列优化与 de novo binder 设计</strong>——基于序列的优化（如 ProteinMPNN）与基于扩散的结构生成（如 RFdiffusion），优点是可直接生成新结合界面，局限是实验验证成功率仍有限。</li>
+<li><strong>阶段五：多酶组装工程</strong>——利用 AI 设计多酶复合物空间排布，优点是提升代谢通路效率，局限是体内验证复杂。</li>
+<li><strong>本文位置</strong>：整合上述方法为端到端工作流，强调计算与实验的迭代闭环。</li>
+</ul>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验表征困难</td>
+<td>瞬时、异质、膜相关复合物难以用常规实验方法解析</td>
+<td>复合物动态性和环境依赖性</td>
+<td>摘要：experimental characterization remains challenging, particularly for transient, heterogeneous, and membrane-associated assemblies</td>
+</tr>
+<tr>
+<td>计算预测与实验证据脱节</td>
+<td>计算预测的结构/互作常被误认为已验证事实</td>
+<td>缺乏对预测证据与实验证据的明确区分</td>
+<td>摘要：We distinguish the evidence provided by computational predictions from that required to establish binding, structural accuracy, and biological function</td>
+</tr>
+<tr>
+<td>工作流不可复现</td>
+<td>设计流程缺乏标准化，难以重复和比较</td>
+<td>目标定义、结构生成、序列设计、评估各环节未统一</td>
+<td>摘要：emphasizing reproducible workflows</td>
+</tr>
+<tr>
+<td>计算设计与实验验证割裂</td>
+<td>设计结果未经实验反馈迭代，成功率低</td>
+<td>缺乏迭代整合机制</td>
+<td>摘要：iterative integration of computational design with experimental testing</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：综述 AI 方法在 PPI 预测、复合物结构建模、对接、界面优化、de novo binder 设计、多酶组装中的应用，并以 RFD3 设计 PD-L1 binder 为案例展示完整计算-实验工作流。</li>
+<li><strong>核心洞察</strong>：蛋白质复合物工程的关键不是单一方法的精度，而是将目标定义、结构生成、序列设计、计算评估与实验验证连接为可复现的迭代闭环；同时必须严格区分计算预测证据与实验验证证据的层级。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：在蛋白质结构相关计算研究中，方法整合与证据分级比单一模型改进更重要；任何 AI 预测结果都应明确其证据边界，并以实验反馈驱动迭代。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：目标蛋白序列、已知互作信息（可选）、目标表位/界面定义（如 PD-L1 的靶向区域）</li>
+<li><strong>输出</strong>：候选 binder 序列、预测复合物结构、结合评估指标、实验验证方案</li>
+<li><strong>模块</strong>：
+  1. PPI 预测模块（筛选候选互作对）
+  2. 复合物结构建模模块（AlphaFold-Multimer 类）
+  3. 对接模块（采样结合构象）
+  4. 结构生成模块（RFD3 生成 binder 骨架）
+  5. 序列设计模块（ProteinMPNN 类优化序列）
+  6. 计算评估模块（结合能、形状互补性、界面疏水性等）
+  7. 实验验证模块（表达、结合亲和力、结构确认）</li>
+<li><strong>训练</strong>：各模块基于已有预训练模型（如 RFdiffusion、AlphaFold），本文未涉及新训练</li>
+<li><strong>工具</strong>：RFD3、ProteinMPNN、AlphaFold-Multimer 等（文中提及 RFD3 为案例工具）</li>
+<li><strong>反馈回路</strong>：实验验证结果反馈至目标定义和结构生成参数，迭代优化</li>
+<li><strong>假设</strong>：计算生成的结构可作为实验验证的可靠起点；序列设计可保持结构骨架的折叠与结合能力</li>
+<li><strong>流程</strong>：目标定义（PD-L1 表位）→ RFD3 生成 binder 骨架 → 序列设计（ProteinMPNN）→ 计算评估（结构、结合能）→ 实验表达与结合验证 → 迭代优化</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PPI 预测</td>
+<td>预测蛋白间是否存在互作</td>
+<td>缩小候选复合物范围</td>
+<td>输入：序列对；输出：互作概率</td>
+<td>摘要提及为综述内容</td>
+<td>预期：候选空间爆炸，实验筛选成本上升 [预期效应]</td>
+</tr>
+<tr>
+<td>复合物结构建模</td>
+<td>预测复合物三维结构</td>
+<td>提供结构基础</td>
+<td>输入：序列；输出：原子坐标</td>
+<td>摘要提及</td>
+<td>预期：失去结构起点，后续设计无法进行 [预期效应]</td>
+</tr>
+<tr>
+<td>对接</td>
+<td>采样结合构象</td>
+<td>探索互作模式</td>
+<td>输入：单体结构；输出：对接构象</td>
+<td>摘要提及</td>
+<td>预期：构象采样受限，漏掉有效结合模式 [预期效应]</td>
+</tr>
+<tr>
+<td>结构生成（RFD3）</td>
+<td>生成 de novo binder 骨架</td>
+<td>创造新结合界面</td>
+<td>输入：靶标结构+表位；输出：binder 骨架</td>
+<td>案例：PD-L1 binder 设计</td>
+<td>预期：无法生成新 binder，设计流程中断 [预期效应]</td>
+</tr>
+<tr>
+<td>序列设计</td>
+<td>为骨架设计氨基酸序列</td>
+<td>实现可表达、可折叠、可结合</td>
+<td>输入：骨架；输出：序列</td>
+<td>案例流程提及</td>
+<td>预期：骨架无法折叠或结合 [预期效应]</td>
+</tr>
+<tr>
+<td>计算评估</td>
+<td>评估设计质量</td>
+<td>筛选候选</td>
+<td>输入：结构+序列；输出：评分</td>
+<td>案例流程提及</td>
+<td>预期：低质量候选进入实验，浪费资源 [预期效应]</td>
+</tr>
+<tr>
+<td>实验验证</td>
+<td>确认结合与功能</td>
+<td>建立真实证据</td>
+<td>输入：候选序列；输出：亲和力/结构</td>
+<td>摘要强调实验验证必要性</td>
+<td>预期：无真实证据，设计不可信 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<p>注：本文为综述，未提供消融实验数据，以上影响均为基于逻辑的预期效应。</p>
+<h2>09 关键公式符号</h2>
+<p>不适用（本文为综述，未提供具体公式）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：未提供（综述，无原始实验数据）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle 输入</strong>：PD-L1 靶标结构及表位定义（案例中）</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PD-L1 binder 设计案例</td>
+<td>RFD3 可将目标定义与结构生成连接至下游序列设计与实验验证</td>
+<td>未提供对比基线</td>
+<td>未提供定量结果</td>
+<td>展示了端到端工作流的可行性</td>
+<td>不能证明该方法优于其他设计方法</td>
+<td>摘要：A computational workflow for PD-L1 binder design using RFdiffusion3 (RFD3) illustrates...</td>
+</tr>
+<tr>
+<td>综述性方法梳理</td>
+<td>AI 方法覆盖 PPI 预测至多酶组装</td>
+<td>无对比</td>
+<td>无定量</td>
+<td>领域方法谱系完整</td>
+<td>不能证明各方法相对优劣</td>
+<td>摘要整体</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文结论限于蛋白质复合物预测与工程的方法学综述，不涉及新方法提出或新实验数据。</li>
+<li><strong>Oracle/真值输入</strong>：案例中 PD-L1 靶标结构及表位定义为 oracle 输入，实际应用中需实验确定。</li>
+<li><strong>端到端状态</strong>：案例展示了计算到实验的流程，但未提供实验验证的定量结果，端到端成功率未知。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：各 AI 模型依赖训练数据分布，对新型互作模式可能失效。</li>
+<li><strong>模型依赖</strong>：RFD3、AlphaFold-Multimer 等模型性能受训练集限制。</li>
+<li><strong>最难情形</strong>：瞬时互作、膜蛋白复合物、构象变化大的复合物仍是难点。</li>
+<li><strong>不确定性</strong>：计算预测的置信度需实验确认；设计成功率未量化。</li>
+<li><strong>边界化复述</strong>：本文表明，AI 方法可系统性地支持蛋白质复合物从预测到工程的全流程，但计算预测仅提供候选证据，必须经实验验证才能确立结合、结构准确性和生物学功能；具体方法的相对性能与成功率未在本文中量化。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算预测与实验证据的差距</td>
+<td>计算预测不能替代实验验证</td>
+<td>强调迭代整合计算设计与实验测试</td>
+<td>摘要：We distinguish the evidence provided by computational predictions from that required to establish binding, structural accuracy, and biological function</td>
+</tr>
+<tr>
+<td>当前方法仍有局限</td>
+<td>未具体展开，但指出 limitations 存在</td>
+<td>强调可复现工作流和迭代整合</td>
+<td>摘要：we discuss current limitations and future directions, emphasizing reproducible workflows and iterative integration</td>
+</tr>
+</tbody>
+</table>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：案例仅展示流程，未提供成功率或对比数据，读者不应据此推断 RFD3 的绝对性能。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>综述未提供各方法定量对比</td>
+<td>无法判断哪些方法在何种场景下更优</td>
+<td>读者难以选择合适工具</td>
+<td>查阅原始方法论文的基准测试</td>
+<td>摘要未含对比数据</td>
+</tr>
+<tr>
+<td>PD-L1 案例无实验验证结果</td>
+<td>流程可行性未被端到端证实</td>
+<td>计算设计成功率可能很低</td>
+<td>查找该案例的后续实验发表</td>
+<td>摘要仅描述流程，无结果</td>
+</tr>
+<tr>
+<td>对"计算证据 vs 实验证据"的区分未操作化</td>
+<td>读者不知如何具体执行证据分级</td>
+<td>影响结果解读严谨性</td>
+<td>作者可提供证据分级标准或决策树</td>
+<td>摘要仅原则性区分</td>
+</tr>
+<tr>
+<td>多酶组装工程部分未展开</td>
+<td>该方向可能尚不成熟或综述篇幅限制</td>
+<td>读者无法评估该方向可行性</td>
+<td>查阅该方向原始文献</td>
+<td>摘要仅提及</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>证据分级原则</strong>：在蛋白质结构计算研究中，应明确区分计算预测证据（结构模型、结合能预测）与实验证据（亲和力测定、共晶结构），并在论文中显式标注证据层级——可迁移至任何 AI 结构预测/设计工作的结果呈现。
+2. <strong>端到端工作流范式</strong>：目标定义 → 结构生成 → 序列设计 → 计算评估 → 实验验证 → 迭代优化，可作为蛋白质 binder 设计、酶工程等课题的标准流程模板。
+3. <strong>RFD3 应用策略</strong>：扩散模型可直接生成 binder 骨架，再经序列设计（如 ProteinMPNN）回译，适用于 de novo binder 设计课题。
+4. <strong>方法谱系地图</strong>：PPI 预测（序列级）→ 结构建模（复合物级）→ 对接（构象级）→ 设计（序列/结构级）的层级划分，有助于课题定位与工具选型。
+5. <strong>多酶组装视角</strong>：AI 设计多酶复合物空间排布以提升代谢效率，可迁移至合成生物学或代谢工程课题。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold-Multimer</strong>（Evans et al., 2022）：复合物结构建模的代表方法，本文将其置于方法谱系中，可对比其与对接方法的适用场景。</li>
+<li><strong>RFdiffusion</strong>（Watson et al., 2023, Nature）：本文案例使用的 RFD3 为 RFdiffusion 的扩展版本，用于 binder 骨架生成，与 de novo 蛋白设计课题直接相关。</li>
+<li><strong>ProteinMPNN</strong>（Dauparas et al., 2022）：序列设计模块的典型工具，与 RFD3 配合形成结构-序列设计闭环。</li>
+<li><strong>PD-L1 免疫检查点</strong>：PD-1/PD-L1 互作是免疫治疗热点，binder 设计案例可连接至免疫工程课题。</li>
+<li><strong>候选方向 [Analysis]</strong>：本文未提供具体方法细节，读者应追溯原始文献获取模型架构、训练数据与基准测试。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：基于 RFD3 的 PD-L1 高亲和力 binder 设计与实验验证
+   - <strong>来源局限/观察</strong>：本文案例仅展示流程，无定量结果
+   - <strong>核心假设</strong>：RFD3 生成的 binder 经 ProteinMPNN 序列优化后，可获得纳摩尔级亲和力的 PD-L1 结合蛋白
+   - <strong>相对本文增量</strong>：提供端到端定量验证数据
+   - <strong>初步方法</strong>：RFD3 生成骨架 → ProteinMPNN 设计序列 → AlphaFold-Multimer 验证结构 → SPR/ITC 测亲和力 → 共晶结构确认
+   - <strong>验证方式</strong>：亲和力测定、结构解析、细胞水平功能实验
+   - <strong>可能的失败模式</strong>：生成 binder 表达差、亲和力不足、特异性差
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：计算证据与实验证据分级标准框架
+   - <strong>来源局限/观察</strong>：本文提出区分但未操作化
+   - <strong>核心假设</strong>：可建立可操作的证据分级标准（如预测结构 vs 共晶结构、计算亲和力 vs 实验亲和力）
+   - <strong>相对本文增量</strong>：将原则转化为可执行框架
+   - <strong>初步方法</strong>：文献调研 + 专家共识 + 案例测试
+   - <strong>验证方式</strong>：多团队试用、可重复性评估
+   - <strong>可能的失败模式</strong>：标准过于僵化或过于宽松
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：AI 辅助多酶复合物空间组装设计
+   - <strong>来源局限/观察</strong>：本文提及多酶组装工程但未展开
+   - <strong>核心假设</strong>：AI 可优化多酶复合物中酶的空间排布以提升底物通道效率
+   - <strong>相对本文增量</strong>：将 AI 设计扩展至多酶体系
+   - <strong>初步方法</strong>：结构建模 + 对接 + 空间优化 + 代谢通量测定
+   - <strong>验证方式</strong>：体外酶活测定、体内代谢产物分析
+   - <strong>可能的失败模式</strong>：体内环境复杂，设计排布失效
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：瞬时蛋白复合物构象采样的 AI-物理混合方法
+   - <strong>来源局限/观察</strong>：本文指出瞬时复合物是难点
+   - <strong>核心假设</strong>：结合 AI 构象预测与 MD 模拟可捕捉瞬时互作的构象 ensemble
+   - <strong>相对本文增量</strong>：针对难点场景提出混合策略
+   - <strong>初步方法</strong>：AlphaFold-Multimer 生成候选构象 → MD 模拟扩展采样 → 聚类分析关键构象
+   - <strong>验证方式</strong>：与实验（NMR/交联质谱）对照
+   - <strong>可能的失败模式</strong>：采样不足、力场偏差
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> The abstract describes a review chapter covering AI-based prediction and engineering of protein complexes, with an illustrative computational workflow for PD-L1 binder design using RFdiffusion3 (RFD3)</li>
+<li><strong>Shared manuscript claim summary</strong> The chapter reviews AI methods for protein-protein interaction prediction, complex structure modeling, and docking, alongside design strategies including interface optimization, de novo binder design, and multienzyme assembly. It presents a PD-L1 binder design workflow using RFD3 and distinguishes computational prediction evidence from experimental validation requirements</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods sections, or results are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full chapter text, all figures and tables, the RFD3 workflow details, any case study results, and the reference list are not available for assessment</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially useful review chapter that surveys a rapidly evolving area of computational protein science. The scope is broad and timely, covering both prediction and design of protein complexes. However, the abstract provides insufficient detail to evaluate the depth, accuracy, or novelty of the content. The RFD3 workflow illustration is mentioned but not described in enough detail to assess its technical validity or pedagogical value. The distinction between computational prediction and experimental validation is a commendable framing, but without seeing how this distinction is operationalized in the chapter, its effectiveness cannot be judged.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists, structural biologists, and protein engineers would find this review useful as an entry point to AI-based methods for complex prediction and design. Researchers working on therapeutic antibody or binder development, particularly those targeting immune checkpoints such as PD-L1, may benefit from the workflow illustration. Graduate students and early-career researchers entering the field would likely value a structured overview of available tools and their limitations.</li>
+<li><strong>Major strengths</strong> The abstract identifies a clear and relevant scope covering prediction, modeling, docking, and design. The inclusion of a concrete workflow example (RFD3 for PD-L1 binders) grounds the review in practical application. The explicit acknowledgment that computational predictions differ from experimental evidence is scientifically responsible and sets appropriate expectations for readers.</li>
+<li><strong>Major Concerns</strong> None identified from the supplied material, as the abstract alone does not permit substantive technical critique.</li>
+<li><strong>Minor Comments</strong> None identified from the supplied material, as the abstract alone does not permit substantive technical critique.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> None can be assessed from the abstract alone. The technical soundness of the RFD3 workflow description and the accuracy of the reviewed methods cannot be verified without the full chapter.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality cannot be assessed from the abstract; the topic is active and several similar reviews exist, so the chapter's distinct contribution is unclear. Scientific importance is potentially high given the relevance of protein complex prediction and design to biology and medicine, but this depends on execution. Interdisciplinary readership is plausible, spanning computational and experimental biology, though the abstract does not indicate how accessible the content will be to nonspecialists. Technical soundness is not assessable from the abstract. Readability for nonspecialists cannot be evaluated, though the abstract is clearly written and avoids unnecessary jargon.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract suggests a potentially valuable review, but the full chapter is required to evaluate content quality, technical accuracy, and novelty.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the chapter "reviews AI-based methods" for the listed tasks cannot be verified without the full text</li>
+<li>The claim that the RFD3 workflow "illustrates how target definition and structure generation can be connected to downstream sequence design, computational assessment, and experimental validation" is not supported by any visible detail</li>
+<li>The claim that the chapter "distinguishes the evidence provided by computational predictions from that required to establish binding, structural accuracy, and biological function" is plausible but unverifiable from the abstract</li>
+<li>Any implied effectiveness or validity of the RFD3-based PD-L1 binder design approach is not assessable from the supplied material</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

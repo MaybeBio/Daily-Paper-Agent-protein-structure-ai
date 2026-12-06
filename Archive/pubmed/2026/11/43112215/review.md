@@ -1,0 +1,94 @@
+## Review setup
+- **Input scope** Full manuscript text (Abstract, Introduction, Methods, Results, Discussion, Supporting Information file list)
+- **Assessment boundary** Scientific content, methodological soundness, internal consistency, and support of claims by presented evidence. No line numbers were provided; references to sections and figures are based on the manuscript structure.
+- **Shared manuscript claim summary** The authors use all-atom molecular dynamics simulations of fourteen peptide systems to show that amino acid composition, chain length, and sticker patterning control condensate hydration structure and dynamics. They report that more dynamic condensates retain more water, that inner-core water is more structured and slower than outer-layer water, and that sticker patterning decouples global condensate dynamics from core-specific water retention.
+- **Visible evidence base** Main text figures (Fig 1 through Fig 7), supplementary figures referenced as Figs A–P in S1 Text, Methods section describing simulation and analysis protocols.
+- **Missing materials affecting confidence** Supplementary figures and tables (S1 Text) were not provided. Force field parameter files, simulation input files, and analysis scripts were not provided. Convergence data shown only in supplementary figures. Raw trajectory data not available.
+
+## Reviewer
+- **Overall assessment** This manuscript addresses a timely and important question in the biomolecular condensate field, namely how sequence features control water structure and dynamics within peptide-based condensates. The systematic design of fourteen peptide systems is a strength, and the use of all-atom MD simulations is appropriate. The central claims, that hydration correlates with condensate dynamics and that sticker patterning can decouple global dynamics from core hydration, are interesting and potentially impactful. However, the manuscript has several technical issues that need to be addressed before the case is fully established. The covariation of chain length with terminal charge density is acknowledged but not fully disentangled. The water assignment scheme for inner versus outer regions relies on a cutoff that may bias results. The comparison to experimental FUS LC hydration is cursory. The force field limitations are discussed but the potential impact on the specific claims is not quantitatively assessed. The statistical treatment of the reported correlations is not described. Overall, the work is promising but requires revision to fully support its conclusions.
+- **Who would be interested in the results, and why** Researchers studying biomolecular condensates, particularly those interested in the molecular determinants of material properties such as viscosity, fluidity, and molecular transport. The work is also relevant to the broader community studying protein hydration, intrinsically disordered proteins, and the role of water in soft matter. The findings on sticker patterning as a design variable for tuning hydration could inform efforts in synthetic biology and biomaterials engineering.
+- **Major strengths** The systematic design of fourteen peptide systems is a clear strength, allowing the authors to disentangle composition, chain length, and patterning effects. The use of multiple complementary metrics (water content, water-bridged contacts, residence times, contact lifetimes, tetrahedral order) provides a rich picture of hydration. The inner-core/outer-layer decomposition is a useful conceptual framework. The finding that sticker patterning decouples global dynamics from core hydration is novel and potentially significant. The authors are appropriately cautious about force field limitations and the covariation of chain length with terminal charge density.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The manuscript claims that chain length is the dominant control on water residence time, with nine-residue systems exhibiting higher residence times than tripeptides.
+  - **Evidence pointer** Fig 6A, Fig G in S1 Text, Methods section
+  - **Concern** The authors acknowledge that chain length and terminal charge density covary by construction, since GXG chains carry one NH3+/COO- pair per three residues while G4XG4 chains carry the same pair per nine residues. This means the observed chain-length effect on water residence time could be due to either chain length or charge density, or both. The authors flag this but do not attempt to disentangle these factors. This is a significant confound for a central claim of the paper.
+  - **Why it matters** The claim that chain length is the dominant control on water dynamics is a key finding. If the effect is actually driven by charge density, the interpretation changes substantially. The design of the peptide systems makes this confound unavoidable, but the authors should either acknowledge this limitation more prominently in the abstract and conclusions, or perform additional simulations to separate these effects.
+  - **Resolution test** The authors should either (a) perform additional simulations with capped termini to remove the charge density difference, (b) include a clear statement in the abstract and conclusions that the chain-length effect is conflated with terminal charge density, or (c) provide a quantitative estimate of the relative contributions of chain length and charge density to the observed effect.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The manuscript claims that inner-core water exhibits substantially longer residence times than outer-layer water, and that this separation is clear in all systems.
+  - **Evidence pointer** Fig 7A, 7B, Methods section
+  - **Concern** The assignment of water molecules to inner core versus outer layer relies on proximity to peptide residues with cutoffs of 3.3 Å and 3.0 Å, respectively. The choice of these cutoffs is not justified, and the sensitivity of the results to these values is not tested. Water molecules within 3.3 Å of any inner-core residue are assigned to the core, but the distinction between core and outer layer is based on the peptide residue assignment from GITIM, not on the water position itself. This could lead to artifacts, particularly for small condensates where the distinction between core and interface is blurred.
+  - **Why it matters** The core versus outer-layer distinction is central to the paper's claim that sticker patterning decouples global dynamics from core hydration. If the assignment is sensitive to arbitrary cutoffs, the conclusions may not be robust.
+  - **Resolution test** The authors should perform a sensitivity analysis varying the cutoffs and the GITIM parameters, and show that the qualitative conclusions are unchanged. Alternatively, they could use a more physical definition of core versus interface based on water density profiles or a Voronoi tessellation approach.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The manuscript claims that the results have implications for understanding and engineering condensate material properties, and that hydration could serve as a design variable.
+  - **Evidence pointer** Discussion section
+  - **Concern** The connection between the simulation results and experimentally relevant material properties is not well developed. The authors compare their water-to-peptide ratios to FUS LC but do not discuss how the differences in hydration would manifest in measurable properties such as viscosity, surface tension, or molecular diffusivity. The claim that hydration could serve as a design variable is plausible but not supported by any direct evidence or quantitative framework.
+  - **Why it matters** The broader impact of the work depends on the relevance to experimental systems and material properties. Without a clearer link, the significance of the findings is diminished.
+  - **Resolution test** The authors should either (a) provide a more quantitative discussion of how the observed hydration differences would affect experimentally measurable properties, (b) perform additional simulations to compute properties such as water diffusivity or viscosity, or (c) temper the claims about engineering implications in the abstract and conclusions.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** The manuscript claims that the force field choice is appropriate and that relative trends should be robust to force field variation.
+  - **Evidence pointer** Discussion section
+  - **Concern** The authors acknowledge that AMBER99SB-ILDN-Q with TIP3P can overstabilize compact conformations and protein-protein interactions, but they argue that their short peptides do not display helical biases or overly collapsed states. This argument is not supported by any data shown in the main text. The authors do not provide any validation of the force field for their specific systems, such as comparison to experimental data or to simulations with an alternative force field.
+  - **Why it matters** The reliability of the conclusions depends on the accuracy of the force field. If the force field biases the results toward overly compact or overly hydrated states, the quantitative findings could be affected.
+  - **Resolution test** The authors should either (a) provide evidence that their systems do not exhibit the known artifacts of this force field, (b) perform a subset of simulations with an alternative force field to confirm the trends, or (c) more prominently acknowledge this limitation in the abstract and conclusions.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract uses terms such as "sticker patterning" and "water-bridged contacts" without defining them. While these terms are standard in the field, the abstract could be more accessible to a broader readership.
+  - **Required correction** Briefly define or rephrase these terms in the abstract, or provide a short parenthetical explanation.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Methods, water residence dynamics
+  - **Evidence pointer** Methods section
+  - **Issue** The cutoff for water residence (dw=4.0 Å) is stated, but the sensitivity of the results to this value is not discussed. Different cutoffs could lead to different residence times.
+  - **Required correction** Add a brief statement about the sensitivity of the results to the choice of cutoff, or cite previous work that used a similar value.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Methods, linear regression analysis
+  - **Evidence pointer** Methods section
+  - **Issue** The linear regression analysis reports R values but no confidence intervals or p-values. It is unclear whether the reported correlations are statistically significant given the small number of systems (fourteen).
+  - **Required correction** Report confidence intervals or p-values for the correlations, or state that the analysis is exploratory given the small sample size.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Results, Fig 2D
+  - **Evidence pointer** Fig 2D
+  - **Issue** The two-dimensional representation of cluster size versus SASA per atom is described as separating systems into distinct regimes, but the figure is not shown in the provided text. The description is difficult to follow without the figure.
+  - **Required correction** Ensure the figure is clear and self-explanatory, and consider adding a brief explanation of how to interpret the regimes in the figure legend.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Results, water dynamics
+  - **Evidence pointer** Fig 6C
+  - **Issue** The positive correlation between water residence time and condensate contact lifetime is reported, but the causal direction is not discussed. It is unclear whether longer water residence causes longer contact lifetimes or vice versa.
+  - **Required correction** Add a brief discussion of the potential causal relationship or note that the correlation does not imply causation.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (chain length vs. charge density confound), R1-M2 (cutoff sensitivity for core/outer-layer assignment), R1-M4 (force field validation).
+- **Assessment against Nature-style criteria** Originality: The work is original in its systematic approach to disentangling sequence determinants of hydration in peptide condensates. The finding that sticker patterning decouples global dynamics from core hydration is novel. Scientific importance: The work addresses a fundamental question about the role of water in biomolecular condensates, which is of broad interest. However, the connection to experimentally relevant material properties is not fully developed, limiting the immediate impact. Interdisciplinary readership: The work should appeal to researchers in biophysics, physical chemistry, and soft matter physics. The writing is generally accessible, though some terms could be better defined for nonspecialists. Technical soundness: The simulation methodology is appropriate, but the confound between chain length and charge density, the arbitrary cutoffs for core/outer-layer assignment, and the lack of force field validation are significant concerns. Readability for nonspecialists: The manuscript is generally well-written, but the abstract and some figure descriptions assume familiarity with condensate terminology.
+- **Recommendation posture** Supportive if technical concerns are resolved. The manuscript addresses an important question with a systematic approach, and the central findings are potentially significant. However, the confound between chain length and terminal charge density, the sensitivity of the core/outer-layer assignment to arbitrary cutoffs, and the lack of force field validation need to be addressed before the conclusions can be fully supported.
+
+## Risk / unsupported claims
+- The claim that chain length is the dominant control on water residence time is not fully supported because chain length and terminal charge density covary by construction.
+- The claim that inner-core water is more structured and slower than outer-layer water relies on arbitrary cutoffs for region assignment that are not justified or tested for sensitivity.
+- The claim that the results have implications for engineering condensate material properties is not supported by direct evidence or a quantitative framework.
+- The claim that the force field choice is appropriate for these systems is not validated by comparison to experimental data or alternative force fields.
+- The comparison to experimental FUS LC hydration is cursory and does not account for differences in sequence composition, chain length, or experimental conditions.

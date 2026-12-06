@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** The claims and analyses presented in the abstract, without access to the full manuscript, methods, figures, or supplementary materials
+- **Shared manuscript claim summary** The study integrates public genomic, structural, and predictive resources to characterize determinants of pathogenic missense variation in hydroxymethylbilane synthase (HMBS), the gene associated with acute intermittent porphyria. The authors report that pathogenic-class variants are enriched at buried residues and near the ligand in an AlphaFold model, that AlphaMissense outperforms combined structural and substitution descriptors in discriminating pathogenic from unlabelled variants, that predicted-pathogenic variants are depleted in population exome data, and that a four-tier structural triage prioritizes a subset of unresolved variants. They also estimate a carrier frequency of 28.5 per 100,000 for pathogenic-class alleles.
+- **Visible evidence base** Abstract text only; no methods, tables, figures, or supplementary data were provided
+- **Missing materials affecting confidence** Full methods, statistical analysis details, variant-level data, model performance metrics, crystal structure alignment details, tier definitions, and validation procedures
+
+## Reviewer
+- **Overall assessment** The abstract addresses a clinically relevant problem, namely the interpretation of variants of uncertain significance in HMBS, and integrates multiple public resources in a potentially useful way. The reported associations between structural features and pathogenic-class variants are plausible and of interest to the porphyria and clinical genomics communities. However, the abstract alone does not provide sufficient methodological detail to assess the robustness of the analyses, the handling of potential confounders, or the generalizability of the findings. The authors appropriately acknowledge that the added value of structural descriptors beyond AlphaMissense was not established, which tempers the strength of the central claim. The carrier frequency estimate is presented without confidence intervals or derivation details, limiting its interpretability.
+- **Who would be interested in the results, and why** Clinical laboratory geneticists and molecular diagnosticians interpreting HMBS variants would find the tiered triage framework potentially useful for prioritizing functional studies. Researchers studying porphyria genetics and the structural basis of enzyme dysfunction would also be interested. Additionally, methodologists developing variant interpretation tools that combine structural and predictive scores may find the comparative performance data relevant.
+- **Major strengths** The study leverages large-scale public datasets, including ClinVar, gnomAD, AlphaFold, and AlphaMissense, which provides a broad evidence base. The focus on a clinically actionable question, namely the interpretation of variants of uncertain significance, is timely and practical. The authors report effect sizes with confidence intervals for key associations, which aids transparency. The acknowledgment of the limitation regarding the incremental value of structural descriptors is commendable.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that pathogenic-class substitutions occur more often at buried residues of the AlphaFold model (odds ratio 7.0, 95% CI 3.0 to 16.2) and that this association weakens when burial is derived from crystal structure (odds ratio 2.27, 0.92 to 5.62)
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The discrepancy between the AlphaFold-based and crystal structure-based burial associations is substantial, with the latter not reaching statistical significance. The abstract does not explain why the predicted model and crystal structure yield different results, nor does it address which metric is more biologically relevant. Potential reasons, such as differences in residue numbering, ligand occupancy, or conformational states, are not discussed.
+  - **Why it matters** If the primary structural association is dependent on the choice of model, the robustness of the central claim is questionable. The weaker and non-significant association with crystal structure burial suggests that the finding may be an artifact of the AlphaFold model rather than a true biological property.
+  - **Resolution test** The authors should provide a detailed comparison of the two burial metrics, including a discussion of structural differences between the AlphaFold model and the crystal structures, and demonstrate that the association is consistent across reasonable alternative definitions of burial or explain the biological basis for the discrepancy.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that AlphaMissense achieved a concordance statistic of 0.82 for discrimination of pathogenic-class substitutions from unlabelled comparators, relative to 0.73 for combined structural and substitution descriptors and 0.78 when AlphaMissense was added to those descriptors
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract does not specify how the concordance statistic was computed, whether it is an area under the receiver operating characteristic curve or another metric, nor does it describe the cross-validation or resampling procedure. The comparison between models is presented without measures of uncertainty, such as confidence intervals or statistical tests for differences. Additionally, the authors note that 41.7% of comparators were predicted pathogenic, which complicates the interpretation of the discrimination metric.
+  - **Why it matters** Without clarity on the statistical methodology and uncertainty estimates, the reader cannot assess whether the reported differences in concordance are meaningful or within the range of chance variation. The clinical utility of the model comparison depends on robust statistical evidence.
+  - **Resolution test** The authors should describe the exact metric, the validation scheme, and provide confidence intervals or significance tests for the differences between models. They should also clarify how the high proportion of predicted-pathogenic comparators affects the interpretation of the concordance statistic.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that a 4-tier structural triage placed 12 of 220 unresolved variants in the highest-priority tier, in which 7.4 pathogenic-class records occurred among 100 substitutions, relative to 0.33 in the lowest tier
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract does not define the criteria for the four tiers, nor does it explain how the tier boundaries were chosen. The rates of pathogenic-class records per 100 substitutions are presented without confidence intervals, and the number of variants in each tier is not reported. The abstract also does not state whether the tier assignments were validated in an independent dataset or whether the rates are based on the same data used to derive the tiers.
+  - **Why it matters** The tiered triage is presented as a practical output, but without clear definitions and validation, its utility for clinical laboratories cannot be assessed. The apparent enrichment in the highest tier may be an artifact of overfitting to the training data.
+  - **Resolution test** The authors should provide the tier definitions, the number of variants per tier, confidence intervals for the rates, and a validation strategy, such as cross-validation or an independent cohort, to demonstrate that the triage performs reliably.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that the estimated carrier frequency of pathogenic-class alleles was 28.5 in 100,000 individuals
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract provides no details on how the carrier frequency was estimated, including the source population, the criteria for defining pathogenic-class alleles, or the statistical method. No confidence interval is given, and the potential impact of variant filtering or population stratification is not discussed.
+  - **Why it matters** Carrier frequency estimates have direct clinical implications for genetic counseling and public health planning. An estimate without uncertainty or methodological transparency cannot be interpreted or compared with existing literature.
+  - **Resolution test** The authors should describe the estimation method, the denominator, the inclusion criteria for variants, and provide a confidence interval. They should also discuss how the estimate compares with previously reported frequencies for acute intermittent porphyria.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract uses several technical terms without definition, such as "concordance statistic" and "buried residues," which may be unclear to readers outside the computational genomics field.
+  - **Required correction** Briefly define these terms or provide context in the abstract to improve accessibility for a broader clinical audience.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract does not discuss how the findings relate to existing variant interpretation guidelines, such as those from the American College of Medical Genetics and Genomics, or to previous studies of HMBS variant pathogenicity.
+  - **Required correction** Add a sentence contextualizing the results within the current variant interpretation framework to enhance the perceived importance and applicability.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract states that the concordance statistic "is not a measure of specificity," which is a useful clarification, but it does not report sensitivity or specificity values for the models.
+  - **Required correction** Provide sensitivity and specificity estimates for the key models to give a more complete picture of their performance.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4
+- **Assessment against Nature-style criteria** 
+  - Originality: The integration of structural, population, and predictive resources for HMBS variant interpretation is somewhat novel, but the general approach of combining AlphaFold and AlphaMissense is not unprecedented. The specific application to HMBS adds a disease-focused contribution.
+  - Scientific importance: The clinical relevance of interpreting variants of uncertain significance in a porphyria gene is clear, but the abstract does not demonstrate a major advance over existing tools or guidelines. The limited incremental value of structural descriptors, as acknowledged, reduces the significance.
+  - Interdisciplinary readership: The work bridges structural biology, population genetics, and clinical diagnostics, which could appeal to multiple communities, but the abstract is written in a way that may be most accessible to computational geneticists.
+  - Technical soundness: The abstract lacks sufficient methodological detail to assess the robustness of the analyses, particularly regarding the structural metrics, model comparisons, and tier validation. The discrepancy between AlphaFold and crystal structure results is a specific concern.
+  - Readability for nonspecialists: The abstract is dense and uses technical jargon without adequate explanation, which may limit its accessibility to clinical readers.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents potentially useful observations, but the lack of methodological detail and the acknowledged limitation regarding the added value of structural descriptors prevent a definitive assessment. The authors should address the major concerns, particularly the structural metric discrepancy and the statistical rigor of the model comparisons, before the case is established.
+
+## Risk / unsupported claims
+- The claim that burial in the AlphaFold model and ligand proximity are associated with pathogenic-class missense variation is weakened by the non-significant crystal structure-based association and is not fully supported without additional analysis.
+- The comparative performance of AlphaMissense versus structural descriptors is presented without uncertainty measures, making the reported differences unsupported.
+- The four-tier structural triage is described without definitions or validation, so its utility is not assessable.
+- The carrier frequency estimate of 28.5 per 100,000 is unsupported due to the absence of methodological details and confidence intervals.
+- The statement that the added value of structural descriptors beyond AlphaMissense was not established is appropriately cautious, but it undermines the central claim of the study.

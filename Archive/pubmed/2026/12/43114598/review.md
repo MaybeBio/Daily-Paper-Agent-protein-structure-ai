@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Full manuscript text (Introduction, Method and implementation, Limitations, Results and Discussion, Conclusion) without supplementary materials or figures beyond those referenced in the text.
+- **Assessment boundary** Methodological soundness, validity of performance claims, reproducibility of the described approach, and adequacy of the evidence presented for the stated conclusions.
+- **Shared manuscript claim summary** The authors present PROPTIMUS RAPHAN, an iterative per-residue optimisation method for protein structures that partitions a protein into overlapping residue-centred substructures, optimises each independently with the GFN-FF force field, and reconstructs the optimised structure. They claim linear computational scaling with protein size, results comparable to conventional GFN-FF optimisation with constrained alpha carbons, and improved hydrogen-bond recovery relative to unrestrained AMBER19 optimisation.
+- **Visible evidence base** Tables 1-3, Figures 1-5, and the accompanying text in the Results and Discussion section. The manuscript text references supplementary files for additional data, but these were not provided for review.
+- **Missing materials affecting confidence** Supplementary files (datasets, scripts, percentiles, histograms, low-pLDDT exclusion results), the full figure set (only Figure 1 is described in text; Figures 2-5 are referenced but not shown), and any details of the internal testing used to select the 4, 6, and 8 Å distance thresholds.
+
+## Reviewer
+- **Overall assessment** The manuscript describes a practically motivated divide-and-conquer approach to local protein structure optimisation that addresses a real computational bottleneck. The core idea is clearly presented and the implementation is described in sufficient detail to be reproduced. However, the evidence provided in the main text is insufficient to fully substantiate the central claims of accuracy equivalence and linear scaling. The comparison to GFN-FF with constrained alpha carbons is based on geometric similarity metrics only, with no assessment of energetic quality or downstream application performance. The hydrogen-bond analysis is a useful practical demonstration but is limited to a small subset of ten structures. The scaling claim is supported by a single figure without quantitative fitting or statistical analysis. The manuscript would benefit from a more rigorous and complete presentation of the validation data.
+- **Who would be interested in the results, and why** Computational structural biologists and cheminformaticians who work with predicted protein structures and need to refine them prior to downstream applications such as docking, QM/MM calculations, or partial charge derivation. The method is also relevant to developers of force-field-based optimisation workflows who face memory and time constraints with large structures.
+- **Major strengths** The divide-and-conquer strategy is conceptually simple and directly addresses a known scalability limitation. The method is force-field agnostic in principle, which broadens its applicability. The authors provide a reference implementation and scripts, supporting reproducibility. The use of a large test set (461 structures) spanning a wide size range is a strength, and the comparison to a standard constrained-alpha-carbon optimisation is an appropriate baseline.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency for accuracy claim
+  - **Claim pointer** The manuscript claims that PROPTIMUS RAPHAN produces structures "generally similar" to those from GFN-FF with constrained alpha carbons, with mean absolute deviations of 0.074 Å in atomic positions and 0.075 pm in bond lengths.
+  - **Evidence pointer** Table 1, Section "Comparison of PROPTIMUS RAPHAN GFN-FF and GFN-FF Cα optimised structures"
+  - **Concern** The accuracy claim rests entirely on geometric similarity metrics between two optimised structures. No reference is made to the energy of the resulting structures, the gradient norms, or any physical quality indicator. Two structures can be geometrically close while differing in energetic quality, and the significance of a 0.074 Å mean atomic deviation depends on the context of the downstream application. Furthermore, the comparison is made against a single baseline method, and the manuscript does not report how the deviations are distributed across the test set beyond a single worst-case example.
+  - **Why it matters** The stated purpose of the method is to provide structures suitable for applications sensitive to local quality. Geometric similarity to another optimisation method does not by itself establish that the structures are physically improved or even equivalent in quality. Without an energy-based or application-based validation, the central claim of the manuscript is not fully supported.
+  - **Resolution test** Provide an analysis of the energy distributions of the optimised structures (e.g., GFN-FF total energies before and after optimisation for both methods), or demonstrate equivalent performance in a downstream application such as docking or QM/MM single-point energy calculations on a representative subset. Report the distribution of per-structure deviations, not only the mean.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency for scaling claim
+  - **Claim pointer** The manuscript claims that PROPTIMUS RAPHAN exhibits "linear computational dependence on protein size" and reports an average speed of 5,000 atoms per hour.
+  - **Evidence pointer** Section "Comparison of PROPTIMUS RAPHAN GFN-FF and GFN-FF Cα computational efficiency", Figure 5
+  - **Concern** The linear scaling claim is supported only by a figure showing computation times. No quantitative analysis is presented, such as a fitted scaling exponent, a comparison of the scaling of the two methods on the same hardware, or a statistical measure of the fit. The reported average speed of 5,000 atoms per hour is a single summary statistic that does not convey the variability across the test set, and the manuscript does not report the time for the conventional GFN-FF method on the same structures, which is essential for a meaningful comparison.
+  - **Why it matters** The primary practical advantage claimed for the method is its scalability. If the scaling is not rigorously demonstrated, the central motivation for the method is weakened. A reader cannot assess whether the method is genuinely faster for large structures without a direct comparison and a quantitative scaling analysis.
+  - **Resolution test** Provide a log-log plot of computation time versus number of atoms for both methods, with a fitted power-law exponent and confidence intervals. Report the time for the conventional GFN-FF method on the same test set, and discuss the crossover point where the per-residue method becomes advantageous.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Completeness of methodological description
+  - **Claim pointer** The manuscript states that the distance thresholds of 4, 6, and 8 Å were "selected based on internal testing" and that the method is applicable to any force field.
+  - **Evidence pointer** Section "Method and implementation"
+  - **Concern** The internal testing that led to the choice of the 4, 6, and 8 Å thresholds is not described. No data are shown to justify these values, and the manuscript does not report how sensitive the results are to these parameters. Additionally, the claim of force-field agnosticism is not tested; all results are obtained with GFN-FF only.
+  - **Why it matters** The distance thresholds are central to the method's behaviour, as they determine the size of the substructures and therefore the balance between speed and accuracy. Without a sensitivity analysis, a reader cannot know whether the method is robust to these choices or whether the reported performance is contingent on a narrow parameter range. The force-field agnosticism claim, if it is to be made, requires at least one demonstration with a different force field.
+  - **Resolution test** Provide a sensitivity analysis of the results to the distance thresholds (e.g., a small grid of values) and report the effect on accuracy and speed. If the force-field agnosticism claim is retained, include a demonstration with a second force field, or soften the claim to reflect the current evidence.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Adequacy of the hydrogen-bond validation
+  - **Claim pointer** The manuscript concludes that PROPTIMUS RAPHAN "systematically captures hydrogen bonds and therefore stabilises the protein structures," citing an average increase of 18.7% in detected hydrogen bonds for original structures and 9.4% for AMBER19-optimised structures.
+  - **Evidence pointer** Section "Comparison of PROPTIMUS RAPHAN GFN-FF with AMBER19", Table 3
+  - **Concern** The hydrogen-bond analysis is performed on only 10 structures, selected as the largest for which AMBER19 templates were available. This is a small and potentially biased subset. The manuscript does not report the criteria used for hydrogen-bond detection, the statistical significance of the observed increases, or whether the additional hydrogen bonds are physically plausible. The claim that more hydrogen bonds imply stabilisation is an inference that is not directly tested.
+  - **Why it matters** The hydrogen-bond analysis is the only application-oriented validation in the manuscript. If it is based on a small, non-random subset and lacks statistical rigour, the conclusion that the method improves structural quality is not well supported.
+  - **Resolution test** Expand the hydrogen-bond analysis to a larger, more diverse subset, or report the results for the full test set. Provide the hydrogen-bond detection criteria, a statistical test of the observed differences, and an assessment of whether the newly formed hydrogen bonds are consistent with the local structure.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of terminology
+  - **Affected element** The term "optimised atoms" in the Method section
+  - **Evidence pointer** Section "Method and implementation"
+  - **Issue** The definition of "optimised atoms" is given in a single sentence and is easy to miss. The distinction between optimised, flexible, and constrained atoms is central to the method and should be presented more prominently, possibly with a small schematic or table.
+  - **Required correction** Consider adding a brief summary table or a more detailed explanation of the three atom categories and their roles in the optimisation.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility of the test set
+  - **Affected element** Dataset description
+  - **Evidence pointer** Section "Datasets"
+  - **Issue** The manuscript states that structures were selected from AlphaFold DB v4 for Swiss-Prot sequences, with one random structure per interval of 10 on a size scale from 200 to 5,000 heavy atoms. The selection criteria are described, but the manuscript does not state whether the selection was deterministic or reproducible, nor does it provide the list of UniProt accession numbers in the main text.
+  - **Required correction** Provide the full list of UniProt accession numbers in the supplementary material, and state the random seed or selection procedure to ensure reproducibility.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Presentation of results
+  - **Affected element** Tables 1 and 2
+  - **Evidence pointer** Tables 1 and 2
+  - **Issue** The tables report mean absolute deviations but do not include measures of dispersion, such as standard deviations or percentiles. Given the stated variability in the data, this omission limits the reader's ability to assess the consistency of the results.
+  - **Required correction** Add standard deviations or percentile ranges to the tables, or refer explicitly to the supplementary figures where these are shown.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Interpretation of hydrogen-bond results
+  - **Affected element** Section "Comparison of PROPTIMUS RAPHAN GFN-FF with AMBER19"
+  - **Evidence pointer** Table 3
+  - **Issue** The manuscript reports the total number of hydrogen bonds before and after optimisation but does not discuss whether the increase is uniform across structures or driven by a few outliers. The average increase of 18.7% could be misleading if the distribution is skewed.
+  - **Required correction** Report the range and distribution of hydrogen-bond increases across the 10 structures, and discuss any outliers.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Software availability
+  - **Affected element** Section "Method and implementation"
+  - **Evidence pointer** Section "Method and implementation"
+  - **Issue** The manuscript states that the implementation and scripts are provided in the supplementary material, but it does not specify a software repository, versioning, or a persistent identifier such as a DOI. This limits the long-term accessibility of the code.
+  - **Required correction** Provide a persistent repository link (e.g., Zenodo, GitHub with a DOI) and specify the version of the code used for the reported results.
+
+## Risk / unsupported claims
+- The claim that PROPTIMUS RAPHAN provides "almost QM-accurate" optimisation is not directly supported by the data presented, as no comparison to QM reference calculations is provided.
+- The claim of linear computational scaling is not quantitatively demonstrated.
+- The claim that the method "systematically captures hydrogen bonds and therefore stabilises the protein structures" is an inference from a small, non-random subset and is not statistically tested.
+- The claim that the method is applicable to any force field is untested.
+- The statement that the distance thresholds were "selected based on internal testing" is not verifiable without a description of that testing.
+- The practical significance of the reported geometric deviations (e.g., 0.074 Å) for downstream applications is not established.

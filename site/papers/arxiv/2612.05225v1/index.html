@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHARK: A Sequential Head for Agentic Roadmaps over Evolving ToolKits · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-low">0</span>
+    <div>
+      <h1>SHARK: A Sequential Head for Agentic Roadmaps over Evolving ToolKits</h1>
+      <div class="meta">Shuquan Man; Huiping Zhuang</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-03
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.05225v1">原文</a>
+      </div>
+      <p class="one-liner">该文研究大语言模型智能体的工具调用规划，与蛋白质结构计算完全无关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Function-calling large language model (LLM) agents must plan dependencies across tools and adapt each call to intermediate observations. Existing planners are usually trained separately from the executor. Their plans can be structurally valid yet difficult for the target model to execute. Toolkits also evolve after deployment, but planner updates often require retraining, replay, or growing textual memory. We introduce SHARK, an executor-grounded planner that shares the target model&#39;s frozen backbone. During training, SHARK retains teacher-proposed routes with positive target-executor outcomes and fits them with a compact sequential head. During inference, the head provides a non-binding roadmap before execution. The native LM head still generates arguments and revises actions from tool observations. This shared-backbone design removes the need for a separate planner LM. Recursive sufficient-statistic updates incorporate new tools without storing previous tasks. Across three executor families and two tool-use benchmarks, SHARK leads five of six settings and outperforms the strongest baseline by up to 6.64 percentage points. On a continual BFCL stream, SHARK improves AULC by 7.74 points over the strongest baseline without replay. Crossed planner-executor analysis confirms that useful planning depends on whether the executor can realize the roadmap. SHARK therefore provides executor-compatible global guidance and replay-free adaptation for evolving multi-tool agents.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">函数调用大型语言模型（LLM）代理必须规划工具间的依赖关系，并根据中间观察调整每次调用。现有的规划器通常与执行器分开训练。它们的计划可能在结构上有效，但难以被目标模型执行。工具包在部署后也会演变，但规划器的更新通常需要重新训练、重放或增加文本记忆。我们引入了SHARK，一种基于执行器的规划器，共享目标模型的冻结骨干网络。在训练期间，SHARK保留教师提出的路线，这些路线具有正面的目标执行器结果，并用紧凑的顺序头进行拟合。在推理期间，该头在执行前提供非约束性的路线图。原生LM头仍生成参数并根据工具观察修正动作。这种共享骨干设计消除了对单独规划器LM的需求。递归充分统计更新在不存储先前任务的情况下整合新工具。跨三个执行器家族和两个工具使用基准，SHARK在六个设置中领先五个，并比最强基线高出最多6.64个百分点。在持续的BFCL流上，SHARK在不重放的情况下将AULC提高了7.74点，优于最强基线。交叉规划器-执行器分析确认，有用的规划取决于执行器能否实现路线图。因此，SHARK为演化的多工具代理提供执行器兼容的全局指导和无需重放的适应。</div>
+  </section>
+  
+  
+  
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no full text, figures, tables, or methods were available for evaluation
+- **Shared manuscript claim summary** The authors argue that recombinant protein production is transitioning from an empirical practice to a predictive engineering discipline, enabled by integration of synthetic biology, omics-guided host engineering, cell-free systems, and artificial intelligence. They propose a protein-centric framework linking molecular determinants of folding, translational kinetics, post-translational modifications, and cellular stress responses to rational decisions across the production pipeline. They further claim that unresolved challenges for structurally complex proteins remain and that emerging opportunities will redefine protein biomanufacturing, structural biology, and therapeutic development.
+- **Visible evidence base** Abstract text only; no experimental data, case studies, figures, tables, or references were provided
+- **Missing materials affecting confidence** Full manuscript, figures, tables, methods, literature review depth, and any quantitative or qualitative evidence supporting the proposed framework and claims
+
+## Reviewer
+- **Overall assessment** The abstract presents a broad, forward-looking perspective on recombinant protein production, positioning it as a convergence of classical biochemistry and modern computational and synthetic biology tools. The writing is clear and conceptually ambitious. However, the abstract is largely declarative and lacks specific evidence, examples, or a defined framework structure. The central claim of a "protein-centric perspective" is not substantiated with any concrete methodology, case study, or comparative analysis. As an abstract, it functions as an outline of intent rather than a demonstration of a cohesive framework. The scientific value is plausible but currently not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in protein biochemistry, bioprocess engineering, synthetic biology, and structural biology would find the perspective relevant. Those working on difficult-to-express proteins, such as membrane proteins, glycoproteins, or intrinsically disordered proteins, may benefit from a consolidated view of expression and purification strategies. Computational biologists and AI practitioners interested in protein design and production optimization may also find the conceptual framing useful.
+- **Major strengths** The abstract identifies a genuine gap in the field, namely the lack of an integrated framework connecting molecular determinants to production decisions. It correctly highlights the complexity of producing structurally challenging proteins and acknowledges the role of emerging technologies. The writing is accessible and logically organized, moving from problem statement to proposed perspective and future outlook.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence and support for central claim
+  - **Claim pointer** The authors claim to present a "protein-centric perspective" that links molecular determinants to rational decisions throughout the production pipeline.
+  - **Evidence pointer** Abstract only; no framework description, case studies, or data provided
+  - **Concern** The abstract asserts the existence of a cohesive framework but provides no indication of how this framework is structured, applied, or validated. No examples, comparative analyses, or quantitative outcomes are mentioned.
+  - **Why it matters** Without evidence of the framework's utility or novelty, the central contribution of the manuscript cannot be assessed. The claim risks being a restatement of known challenges rather than a new synthesis.
+  - **Resolution test** The full manuscript must present a clearly defined framework with at least one worked example or case study demonstrating its application, ideally with comparative data showing improved outcomes over conventional approaches.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Specificity and actionable content
+  - **Claim pointer** The abstract states that advances in synthetic biology, omics-guided host engineering, and cell-free systems enable fine-tuning of interconnected processes.
+  - **Evidence pointer** Abstract only; no specific technologies, platforms, or results cited
+  - **Concern** The abstract lists technologies and concepts but does not specify which advances are most relevant, how they integrate, or what limitations remain. The statements are generic and could apply to any review in this area.
+  - **Why it matters** For a perspective article to be valuable, it must offer a distinct viewpoint or synthesis. The current abstract does not differentiate this work from existing reviews on recombinant protein production.
+  - **Resolution test** The full text should identify specific technological breakthroughs, name representative platforms or methods, and discuss their relative strengths and weaknesses in the context of the proposed framework.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Treatment of artificial intelligence
+  - **Claim pointer** The abstract positions artificial intelligence as a key enabler of predictive engineering in recombinant protein production.
+  - **Evidence pointer** Abstract only; no specific AI methods, models, or applications described
+  - **Concern** The role of AI is mentioned but not elaborated. It is unclear whether the authors discuss AI for sequence design, expression optimization, folding prediction, or process control. The abstract does not convey any specific insight about AI's current or future contribution.
+  - **Why it matters** Given the title emphasizes the "era of artificial intelligence," the abstract should provide at least a minimal indication of how AI is transforming the field, otherwise the title overpromises relative to the content.
+  - **Resolution test** The full manuscript should include a dedicated section on AI applications with concrete examples, such as machine learning models for codon optimization, expression yield prediction, or protein solubility assessment.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of scope
+  - **Affected element** Abstract scope statement
+  - **Evidence pointer** Abstract, first paragraph
+  - **Issue** The abstract lists many disciplines and technologies but does not clearly state the intended audience or the specific scope of the review, such as whether it covers prokaryotic and eukaryotic systems equally or focuses on particular protein classes.
+  - **Required correction** Add a sentence specifying the scope, such as the range of expression hosts, protein classes, and the intended readership.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology precision
+  - **Affected element** Use of "predictive engineering discipline"
+  - **Evidence pointer** Abstract, first and third paragraphs
+  - **Issue** The phrase "predictive engineering discipline" is used repeatedly but not defined. It is unclear what predictive capability is being claimed, such as predicting yield, folding, or activity.
+  - **Required correction** Define the term explicitly and provide an example of a predictive outcome that the framework enables.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Balance of perspective
+  - **Affected element** Discussion of challenges
+  - **Evidence pointer** Abstract, final paragraph
+  - **Issue** The abstract mentions unresolved challenges but does not hint at what these are, which weakens the forward-looking statement.
+  - **Required correction** Briefly name one or two specific challenges, such as membrane protein stabilization or glycosylation heterogeneity, to ground the discussion.
+- **Technical failings that need to be addressed before the case is established** The abstract does not provide sufficient technical detail to evaluate the proposed framework. The full manuscript must include a clear articulation of the framework, at least one illustrative case study, and a discussion of how AI and synthetic biology tools are concretely integrated. Without these, the central claim of a novel protein-centric perspective remains unsupported.
+- **Assessment against Nature-style criteria** 
+  - Originality: The abstract suggests a synthesis of existing ideas but does not demonstrate a novel conceptual contribution. The originality is plausible but not verifiable from the abstract alone.
+  - Scientific importance: The topic is important and timely, but the abstract does not convey a specific advance or insight that would elevate its significance beyond existing reviews.
+  - Interdisciplinary readership: The abstract touches on multiple disciplines, which could appeal to a broad audience, but the lack of specificity may limit engagement from specialists in any single field.
+  - Technical soundness: Not assessable from the abstract. No methods, data, or technical arguments are presented.
+  - Readability for nonspecialists: The abstract is readable and avoids excessive jargon, which is a positive feature.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract outlines a promising perspective but does not provide sufficient substance to evaluate the scientific contribution. A decision would require the full manuscript, particularly the framework description, case studies, and depth of literature synthesis.
+
+## Risk / unsupported claims
+- The claim that a "cohesive framework" integrating host selection, construct engineering, purification, and computational design is presented is unsupported by the abstract.
+- The assertion that recombinant protein production is "evolving from a largely empirical practice into a predictive engineering discipline" is a general statement without specific evidence or examples.
+- The role of artificial intelligence as a transformative enabler is asserted but not elaborated or evidenced.
+- The statement that "emerging opportunities are poised to redefine the future of protein biomanufacturing" is speculative and not grounded in specific developments.

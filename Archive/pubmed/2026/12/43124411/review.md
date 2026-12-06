@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material provided
+- **Shared manuscript claim summary** The authors report a machine-learning algorithm trained on a dataset of protein structures, DNA binding sites, and binding energies to predict binding free energy via a latent invariant representation of the protein interface and DNA sequence. They validate the method and apply it to map the energy profile of the transcription factor PU.1 sliding on mammalian chromosomes, predicting binding regions and quantifying statistical properties of their stability and kinetic accessibility.
+- **Visible evidence base** Abstract text only; no quantitative results, validation metrics, dataset details, or methodological specifics are provided
+- **Missing materials affecting confidence** Full manuscript, methods section, figures, tables, validation statistics, dataset composition, code availability, and any supplementary information
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting approach to reconstructing genome-wide energy landscapes of DNA-binding proteins using machine learning. The idea of combining structural and sequence information into a latent invariant representation for free-energy prediction is timely and potentially valuable. However, the abstract provides insufficient detail to assess the technical soundness, the validity of the training data, the performance of the model, or the biological significance of the PU.1 application. The claims are broad and the evidence base is essentially absent at this level of presentation.
+- **Who would be interested in the results, and why** Researchers in computational biophysics, protein-DNA recognition, transcription factor biology, and machine-learning applications to molecular biology would be interested. The potential to predict genome-wide binding energetics from structure could inform studies of gene regulation, chromatin organization, and the biophysical basis of transcription factor specificity.
+- **Major strengths** The problem addressed is important and timely. The proposed approach, combining structural and sequence information via a learned latent representation, is conceptually novel and could offer advantages over purely sequence-based or purely structure-based methods. The application to a real transcription factor on mammalian chromosomes demonstrates ambition and potential practical relevance.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The algorithm "predicts the free energy" of protein-DNA binding with sufficient accuracy for genome-wide profiling.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No validation metrics, benchmark comparisons, or error estimates are reported. The abstract states the method was "validated" but provides no quantitative evidence of predictive accuracy, generalizability, or robustness across different protein families or DNA contexts.
+  - **Why it matters** Without demonstrated accuracy, the subsequent genome-wide predictions for PU.1 cannot be trusted. The core value of the work hinges on the reliability of the free-energy predictions.
+  - **Resolution test** Provide validation statistics such as correlation coefficients, root-mean-square errors, or classification performance on held-out datasets, ideally benchmarked against existing methods.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Data provenance and representativeness
+  - **Claim pointer** The dataset of "protein structures and DNA binding sites, together with their binding energies" is sufficient to train a generalizable model.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not describe the size, composition, source, or quality of the training dataset. It is unclear whether binding energies are experimental or computed, how many protein-DNA complexes are included, and whether the dataset covers sufficient structural and sequence diversity.
+  - **Why it matters** Machine-learning models are only as good as their training data. If the dataset is small, biased, or contains inconsistent energy definitions, the model will not generalize to new proteins or genomic contexts.
+  - **Resolution test** Describe dataset size, source, energy calculation method, and diversity analysis. Show that the training set spans relevant structural folds and sequence space.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Biological validity of the application
+  - **Claim pointer** The method "determines the energy profile of PU.1 sliding on mammalian chromosomes, predicting its binding regions and quantifying the statistical properties that determine their stability and kinetic accessibility."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No results from the PU.1 application are presented. There is no indication of how predicted binding regions compare to known PU.1 targets, ChIP-seq data, or other experimental benchmarks. The statistical properties mentioned are not specified.
+  - **Why it matters** The biological relevance of the work depends on whether the predicted energy landscape recapitulates known biology and offers new insights. Without any comparison to experimental data, the claims remain unsubstantiated.
+  - **Resolution test** Provide a comparison of predicted PU.1 binding regions against experimental datasets, and specify the statistical properties computed and their biological interpretation.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "latent invariant representation" is not defined. It is unclear what invariance refers to, for example, invariance to sequence mutations, structural conformations, or genomic context.
+  - **Required correction** Define the term explicitly and explain what transformations the representation is invariant to.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methodological detail
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not state whether the machine-learning model is publicly available, whether code is released, or whether the training dataset is accessible.
+  - **Required correction** State data and code availability in the abstract or indicate where they will be provided.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scope
+  - **Affected element** Generalizability claim
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract implies general applicability to "DNA-binding proteins" but only demonstrates a single-domain transcription factor. It is unclear whether the method extends to multi-domain proteins, dimeric complexes, or structurally diverse families.
+  - **Required correction** Clarify the intended scope and discuss limitations or plans for broader validation.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of validation metrics, dataset details, and biological benchmarking means the central claims are currently unsupported.
+- **Assessment against Nature-style criteria** 
+  - Originality: The conceptual combination of structural and sequence information in a latent representation for free-energy prediction appears novel and potentially original.
+  - Scientific importance: The problem of predicting genome-wide binding energetics is important, but the significance of the specific contribution cannot be evaluated without results.
+  - Interdisciplinary readership: The topic bridges structural biology, genomics, and machine learning, which could attract a broad audience if the results are compelling.
+  - Technical soundness: Currently not assessable due to missing methodological and validation details.
+  - Readability for nonspecialists: The abstract is concise and accessible, but key terms and claims are underspecified.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a promising approach, but the absence of quantitative validation, dataset description, and biological benchmarking prevents any assessment of whether the claims are supported. A full manuscript with detailed methods and results would be required to evaluate the work properly.
+
+## Risk / unsupported claims
+- The claim that the algorithm "predicts the free energy" with sufficient accuracy is unsupported without validation metrics.
+- The claim that the method "determines the energy profile of PU.1 sliding on mammalian chromosomes" is unsupported without any presented results or comparison to experimental data.
+- The claim that the method quantifies "statistical properties that determine their stability and kinetic accessibility" is unsupported as the properties are not specified.
+- The generalizability of the method to all DNA-binding proteins is unsubstantiated given the single-domain example.

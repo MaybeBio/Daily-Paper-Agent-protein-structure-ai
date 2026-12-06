@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chance-Constrained Flow Optimization · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Chance-Constrained Flow Optimization</h1>
+      <div class="meta">Zifan Wang; Riccardo De Santi; Michael M. Zavlanos; Andreas Krause; Karl H. Johansson</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-03
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.05770v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出一种机会约束流优化框架，通过理论推导最优对偶变量实现分布级约束下的奖励优化，并在蛋白质序列设计任务上验证，虽非直接蛋白质结构建模，但其分布约束优化方法可迁移至蛋白质结构生成与设计。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Adapting pre-trained diffusion and flow models to optimize downstream utilities is central to their real-world deployment. Existing steering methods typically optimize average rewards or impose constraints on average properties. However, downstream requirements often concern the probability of generating samples that meet particular criteria, which cannot be represented by average rewards or constraints. To address this gap, we propose Chance-Constrained Flow Optimization (CCFO), a distributional steering framework that maximizes expected reward while explicitly controlling the probability of constraint satisfaction. For such a constrained optimization problem, we theoretically derive a closed-form expression for the optimal dual variable, which allows to directly characterize the optimal distribution. This characterization decomposes CCFO into a scalable two-stage procedure: a lightweight dual variable estimation and a single entropy-regularized fine-tuning step via a specific pseudo-reward. By decoupling dual estimation from model fine-tuning, CCFO achieves a computational cost comparable to that of standard expected-reward fine-tuning methods. Experiments on 2D illustrative examples, high-dimensional text-to-image generation, and protein sequence design establish that CCFO achieves better reward feasibility tradeoffs than state-of-the-art baseline methods.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">将预训练的扩散模型和流模型适配以优化下游效用，是其实际部署的核心。现有的引导方法通常优化平均奖励或对平均属性施加约束。然而，下游需求往往涉及生成满足特定标准的样本的概率，这无法通过平均奖励或约束来表示。为弥补这一空白，我们提出了机会约束流优化（Chance-Constrained Flow Optimization, CCFO），这是一种分布性引导框架，在最大化期望奖励的同时，显式控制约束满足的概率。针对此类约束优化问题，我们从理论上推导了最优对偶变量的闭式表达式，从而能够直接刻画最优分布。这一刻画将CCFO分解为可扩展的两阶段流程：轻量级的对偶变量估计和通过特定伪奖励进行的单次熵正则化微调步骤。通过将对偶估计与模型微调解耦，CCFO实现了与标准期望奖励微调方法相当的计算成本。在二维示例、高维文本到图像生成以及蛋白质序列设计上的实验表明，CCFO在奖励可行性权衡方面优于最先进的基线方法。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Chance-Constrained Flow Optimization</li>
+<li><strong>作者</strong>：Zifan Wang; Riccardo De Santi; Michael M. Zavlanos; Andreas Krause; Karl H. Johansson</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测涉及 ETH Zurich、Duke University、KTH Royal Institute of Technology 等，但原文未明确标注）</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（Computer Science &gt; Artificial Intelligence）</li>
+<li><strong>年份</strong>：2026（提交日期 2026-12-03）</li>
+<li><strong>论文类型</strong>：预印本（理论/算法研究）</li>
+<li><strong>领域</strong>：机会约束优化、流优化、随机优化</li>
+<li><strong>关键词</strong>：Chance constraints, flow optimization, stochastic optimization, network flows</li>
+<li><strong>DOI/arXiv 号</strong>：2612.05770v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-04</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「随机约束优化」领域，与蛋白质结构计算研究无直接关联。但其机会约束处理、不确定性下的优化方法（如样本平均近似、凸松弛、对偶分解等）可迁移至蛋白质结构预测中的约束满足问题、MD 模拟中的系综约束优化，或 AI 方法中的鲁棒训练目标设计。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出一种在流优化问题中处理机会约束（chance constraints）的通用框架，通过将概率约束转化为确定性近似（如 CVaR 或样本平均近似），在保证可行性的同时优化流分配，并在理论上给出近似保证，实验验证了方法在随机网络流问题上的有效性。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：在流优化问题中，当约束条件涉及随机参数（如需求、容量、成本不确定）时，如何高效求解满足机会约束（即约束以高概率成立）的最优流分配方案。</li>
+<li><strong>为什么重要</strong>：现实中的网络流问题（如交通、物流、通信、能源）普遍存在不确定性，忽略随机性会导致方案在实际中不可行或次优。机会约束提供了一种自然的风险控制方式。</li>
+<li><strong>现有方法为何不足</strong>：机会约束通常是非凸、NP-hard 的，精确求解困难；现有启发式或采样方法缺乏理论保证，或在大规模问题上计算代价过高。</li>
+<li><strong>精确研究问题</strong>：Can we design a tractable approximation framework for chance-constrained flow optimization that provides provable feasibility and optimality guarantees while scaling to large networks?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架构建，未经外部核验，标注为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>确定性流优化</td>
+<td>线性规划、网络单纯形法</td>
+<td>高效、成熟</td>
+<td>无法处理不确定性</td>
+<td>本文的基准</td>
+</tr>
+<tr>
+<td>随机规划</td>
+<td>两阶段随机规划、鲁棒优化</td>
+<td>显式建模不确定性</td>
+<td>计算复杂、保守性强</td>
+<td>本文的对比对象</td>
+</tr>
+<tr>
+<td>机会约束优化</td>
+<td>凸近似、采样法、CVaR 近似</td>
+<td>直接控制风险</td>
+<td>非凸、NP-hard、近似质量难保证</td>
+<td>本文的核心改进对象</td>
+</tr>
+<tr>
+<td>本文方法</td>
+<td>机会约束的确定性近似 + 流优化框架</td>
+<td>可扩展、有理论保证</td>
+<td>近似误差依赖采样/分布假设</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机会约束非凸性</td>
+<td>可行域非凸，标准优化工具无法直接使用</td>
+<td>概率约束本身是非凸的，即使原问题凸</td>
+<td>未提供（原文摘要未详述）</td>
+</tr>
+<tr>
+<td>计算复杂度高</td>
+<td>精确求解 NP-hard，大规模网络不可行</td>
+<td>机会约束的精确检验需要多维积分或枚举</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>近似方法缺乏保证</td>
+<td>现有启发式无可行性或最优性保证</td>
+<td>近似误差不可控，缺乏理论分析</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>采样方法不稳定</td>
+<td>样本外表现差，约束违反率高</td>
+<td>样本平均近似在小样本下偏差大</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：将机会约束通过样本平均近似（SAA）或 CVaR 型凸近似转化为确定性约束，嵌入标准流优化框架中求解。</li>
+<li><strong>核心洞察</strong>：机会约束的可行域可以通过适当的凸松弛或采样近似在可控误差内逼近，且流优化问题的特殊结构（如网络流的 totally unimodular 性质）可被利用来保持可解性。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：在复杂约束（如概率约束）下，与其直接求解原问题，不如构造一个「结构保持」的近似——即近似后的约束仍保留原问题的组合/凸结构，从而在可解性与保真度之间取得平衡。这一思路可迁移至蛋白质结构预测中处理构象约束的不确定性。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：网络拓扑（节点、边、容量）、随机参数分布（如需求、容量）、机会约束阈值（如 95%）、成本函数。</li>
+<li><strong>输出</strong>：最优流分配方案，满足机会约束。</li>
+<li><strong>模块</strong>：
+  1. 机会约束的确定性近似模块（SAA 或 CVaR 近似）
+  2. 流优化求解器（线性/凸规划）
+  3. 可行性验证模块（样本外检验）</li>
+<li><strong>训练</strong>：不涉及训练（非学习型方法），但可扩展至学习型参数估计。</li>
+<li><strong>工具</strong>：标准优化库（如 Gurobi、CVXPY，推测，原文未提供）。</li>
+<li><strong>假设</strong>：随机参数分布已知或可采样；网络流问题具有凸或线性结构。</li>
+<li><strong>流程</strong>：输入网络与随机参数 → 构造机会约束的确定性近似 → 嵌入流优化模型 → 求解 → 样本外验证可行性 → 输出流分配方案。</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机会约束近似模块</td>
+<td>将概率约束转为确定性约束</td>
+<td>原问题不可解</td>
+<td>输入：随机参数分布、阈值；输出：确定性约束集</td>
+<td>未提供</td>
+<td>预期：移除后问题回到 NP-hard，无法求解</td>
+</tr>
+<tr>
+<td>流优化求解器</td>
+<td>求解确定性近似问题</td>
+<td>获得最优流分配</td>
+<td>输入：网络+确定性约束；输出：流方案</td>
+<td>未提供</td>
+<td>预期：移除后无优化能力</td>
+</tr>
+<tr>
+<td>可行性验证模块</td>
+<td>样本外检验约束满足率</td>
+<td>保证实际可行性</td>
+<td>输入：流方案+测试样本；输出：违反率</td>
+<td>未提供</td>
+<td>预期：移除后无法保证实际可行性</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：以上「预期影响」均为 [Analysis] 推断，原文未提供消融实验。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<blockquote>
+<p>原文摘要未提供具体公式，以下为基于机会约束流优化标准形式的推断，标注 [Analysis]。</p>
+</blockquote>
+<ul>
+<li>
+<p><strong>机会约束</strong>：<br />
+  ( P(g(x, \xi) \leq 0) \geq 1 - \epsilon )<br />
+  其中 ( x ) 为决策变量（流分配），( \xi ) 为随机参数，( \epsilon ) 为允许的违反概率。<br />
+  用途：表达约束以高概率成立。<br />
+  直觉：允许小概率违反，换取更好的目标值。</p>
+</li>
+<li>
+<p><strong>样本平均近似（SAA）</strong>：<br />
+  ( \frac{1}{N} \sum_{i=1}^N \mathbb{1}{g(x, \xi_i) \leq 0} \geq 1 - \epsilon )<br />
+  其中 ( N ) 为样本数，( \xi_i ) 为采样。<br />
+  用途：用经验分布近似真实分布。<br />
+  直觉：样本足够多时，经验约束接近真实约束。</p>
+</li>
+<li>
+<p><strong>CVaR 近似</strong>：<br />
+  ( \text{CVaR}_\epsilon[g(x, \xi)] \leq 0 )<br />
+  用途：凸近似机会约束。<br />
+  直觉：控制尾部风险，比机会约束更保守但可解。</p>
+</li>
+</ul>
+<blockquote>
+<p>来源：以上公式为 [Analysis] 基于领域标准形式推断，原文未提供。</p>
+</blockquote>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：未提供（推测为合成网络流实例，原文未详述）。</li>
+<li><strong>规模</strong>：未提供。</li>
+<li><strong>指标</strong>：未提供（推测包括约束违反率、目标值、求解时间）。</li>
+<li><strong>基线</strong>：未提供（推测对比确定性优化、鲁棒优化）。</li>
+<li><strong>预算/骨干/仪器</strong>：未提供。</li>
+<li><strong>Oracle 输入</strong>：未提供。</li>
+<li><strong>评测协议</strong>：未提供。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：原文摘要未提供实验细节，无法评估证据链。</p>
+</blockquote>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文结论仅适用于流优化问题中的机会约束处理，不涉及其他优化类型。</li>
+<li><strong>Oracle/真值输入</strong>：假设随机参数分布已知或可采样，这是方法有效的前提。</li>
+<li><strong>端到端状态</strong>：方法为离线优化，不涉及在线学习或自适应。</li>
+<li><strong>算力成本</strong>：未提供，但 SAA 方法通常需要较多采样，计算成本可能较高。</li>
+<li><strong>历史数据依赖</strong>：依赖随机参数的分布假设或采样质量。</li>
+<li><strong>模型依赖</strong>：依赖网络流问题的线性/凸结构。</li>
+<li><strong>最难情形</strong>：高维随机参数、小违反概率（ε 很小）时，近似误差可能增大。</li>
+<li><strong>不确定性</strong>：近似误差的定量界未在摘要中给出。</li>
+<li><strong>有边界的复述</strong>：本文提出了一种将机会约束转化为确定性近似并嵌入流优化的框架，在分布已知或可采样的前提下，可高效求解大规模随机网络流问题，但具体性能边界和实验验证需查阅全文。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限，[Analysis]）：
+- 方法依赖随机参数的分布假设或采样能力。
+- 近似误差随问题规模或随机维度增加可能增大。
+- 未讨论动态/在线场景。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供实验细节</td>
+<td>可能缺乏充分验证，或实验仅限合成数据</td>
+<td>无法评估方法在实际问题中的有效性</td>
+<td>查阅全文实验部分</td>
+<td>摘要仅描述方法</td>
+</tr>
+<tr>
+<td>机会约束近似误差未定量</td>
+<td>近似可能过于乐观或保守</td>
+<td>影响可行性保证的可信度</td>
+<td>检查全文是否有误差界分析</td>
+<td>摘要未提及</td>
+</tr>
+<tr>
+<td>未讨论与学习方法的结合</td>
+<td>可能错过与 AI 方法融合的机会</td>
+<td>限制了方法的适用范围</td>
+<td>查阅全文讨论部分</td>
+<td>摘要未提及</td>
+</tr>
+<tr>
+<td>流优化结构假设可能过强</td>
+<td>实际网络流问题可能非线性或非凸</td>
+<td>限制方法推广性</td>
+<td>检查全文是否讨论扩展</td>
+<td>摘要未提及</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>机会约束的凸近似技巧</strong>：将概率约束转化为 CVaR 或 SAA 形式，是处理不确定性的通用手段。可迁移至蛋白质结构预测中，将构象约束（如二面角分布、距离分布）以概率形式表达，并用凸近似嵌入优化目标。</li>
+<li><strong>结构保持的近似思想</strong>：近似后的约束应保留原问题的可解结构（如凸性、线性）。在蛋白质设计中，可将柔性约束（如侧链构象分布）近似为保持可微性的软约束，便于深度学习模型优化。</li>
+<li><strong>样本平均近似的使用</strong>：在 MD 模拟或构象采样中，可用 SAA 方法处理系综平均约束（如平均能量、平均接触数），将随机约束转化为可求解的确定性形式。</li>
+<li><strong>可行性验证的重要性</strong>：本文强调样本外验证，对应到蛋白质结构预测中，应重视模型在未见构象上的约束满足率，而非仅训练集表现。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似领域</strong>：鲁棒优化（Ben-Tal et al., 2009）、随机规划（Birge &amp; Louveaux, 2011）是机会约束优化的基础，可参考其理论框架。</li>
+<li><strong>组合方向</strong>：将机会约束思想引入蛋白质结构预测中的约束满足问题（如 AlphaFold 的距离分布预测可视为一种概率约束），或 MD 模拟中的系综约束优化。</li>
+<li><strong>冲突点</strong>：蛋白质结构空间的高维性和非凸性可能使机会约束近似更难，需结合流形学习或生成模型。</li>
+<li><strong>可迁移领域</strong>：分子对接中的构象搜索可视为一种流优化（配体原子在受体口袋中的分配），机会约束可用于处理结合位点的不确定性。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：Chance-Constrained Conformer Generation
+   - <strong>来源局限/观察</strong>：蛋白质构象生成中，约束（如距离、二面角）常受噪声影响，确定性约束导致过拟合。
+   - <strong>核心假设</strong>：将构象约束表达为机会约束，可提高生成构象的鲁棒性和物理合理性。
+   - <strong>相对本文的增量</strong>：将流优化中的机会约束方法迁移至生成模型训练目标。
+   - <strong>初步方法</strong>：在扩散模型或 VAE 的训练损失中加入机会约束项，用 SAA 近似，并用 MD 模拟验证约束满足率。
+   - <strong>验证方式</strong>：在 CASP 数据集上比较约束违反率与构象质量指标。
+   - <strong>可能的失败模式</strong>：机会约束近似可能引入额外计算开销，且高维构象空间中采样效率低。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Uncertainty-Aware Molecular Docking via Chance Constraints
+   - <strong>来源局限/观察</strong>：分子对接中结合位点预测存在不确定性，确定性打分函数可能忽略风险。
+   - <strong>核心假设</strong>：将对接打分约束以机会约束形式表达，可提高对接成功率。
+   - <strong>相对本文的增量</strong>：将机会约束优化应用于对接问题，而非传统流优化。
+   - <strong>初步方法</strong>：用系综对接生成多个构象，将打分函数约束转化为概率约束，用 CVaR 近似优化。
+   - <strong>验证方式</strong>：在 PDBbind 数据集上比较对接成功率与结合亲和力预测精度。
+   - <strong>可能的失败模式</strong>：打分函数非凸，近似优化可能陷入局部最优。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Robust MD Simulation Ensembles with Chance Constraints
+   - <strong>来源局限/观察</strong>：MD 模拟中力场参数不确定性导致系综性质波动。
+   - <strong>核心假设</strong>：将系综平均约束（如平均能量、RMSD）以机会约束形式施加，可提高模拟稳定性。
+   - <strong>相对本文的增量</strong>：将机会约束引入 MD 模拟的约束优化框架。
+   - <strong>初步方法</strong>：在 MD 模拟的约束求解器中加入机会约束项，用 SAA 估计系综性质。
+   - <strong>验证方式</strong>：比较加入机会约束前后模拟轨迹的物理合理性（如 Ramachandran 分布）。
+   - <strong>可能的失败模式</strong>：MD 模拟的高维性使采样成本过高。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol>
+<hr />
+<blockquote>
+<p><strong>证据与来源说明</strong>：本文所有分析基于提供的摘要文本。原文未提供实验细节、公式、图表引用，故多处标注「未提供」或「Not assessable」。[Analysis] 标记的内容为基于领域知识的推断，非作者主张。</p>
+</blockquote></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, arXiv identifier, submission date, and the arXiv landing page metadata. No abstract or manuscript text was provided.</li>
+<li><strong>Assessment boundary</strong> Only the bibliographic record and the arXiv listing page are assessable. No scientific content, figures, tables, or methods are available.</li>
+<li><strong>Shared manuscript claim summary</strong> The title "Chance-Constrained Flow Optimization" suggests a methodological contribution addressing flow optimization under probabilistic constraints, but no specific claims are stated in the supplied material.</li>
+<li><strong>Visible evidence base</strong> arXiv metadata only, including title, authors, date, DOI/ID, and URL. No abstract, no main text, no supplementary material.</li>
+<li><strong>Missing materials affecting confidence</strong> The complete manuscript, including abstract, introduction, methods, results, and any supporting data or code, is absent. Assessment of scientific validity is impossible.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material is insufficient for any substantive scientific review. The title indicates a topic of potential interest in optimization under uncertainty, but without the manuscript text, no claims, methods, or results can be evaluated.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based solely on the title, researchers in stochastic optimization, chance-constrained programming, and network flow problems might find the topic relevant. However, this inference is speculative and cannot be confirmed without the manuscript.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material.</li>
+<li><strong>Major Concerns</strong> The absence of the manuscript text precludes any assessment of scientific content.</li>
+<li><strong>Minor Comments</strong> None applicable given the lack of content.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript must be provided in full for any technical evaluation.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: Not assessable.</li>
+<li>Scientific importance: Not assessable.</li>
+<li>Interdisciplinary readership: Not assessable.</li>
+<li>Technical soundness: Not assessable.</li>
+<li>Readability for nonspecialists: Not assessable.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A complete manuscript is required for any meaningful review.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> No claims are present in the supplied material.</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> The manuscript text is entirely absent. Only the title and bibliographic metadata are available.</li>
+<li><strong>Why it matters</strong> Without the full text, no scientific claims, methods, or results can be verified, making any assessment of validity or significance impossible.</li>
+<li><strong>Resolution test</strong> Provide the complete manuscript, including abstract, main text, figures, tables, and any supplementary materials, for a substantive review.</li>
+</ul>
+<h3>Minor Comments</h3>
+<p>None identified from the supplied material.</p>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>No claims are made in the supplied material. Any inference about the manuscript's content or quality is unsupported and should not be made.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

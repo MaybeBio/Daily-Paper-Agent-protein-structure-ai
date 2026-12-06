@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2611.39223v1",
+  "title": "Where to Decompose: Expert Composition and Structured Prediction for Electrodiagnostic Interpretation",
+  "authors": "Jongwoon Lee; Zhenghong Zhou; Jon Nutt; Eric L. Logigian; Jiebo Luo",
+  "journal": "",
+  "published_date": "2026-11-29",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 0,
+  "one_liner_zh": "该文研究电诊断报告中的专家组合与结构化预测，属于临床医学文本处理，不涉及蛋白质结构计算或AI/物理模拟方法，与本课题无关。",
+  "abstract": "Disease-specific specialization may improve medical interpretation, but simply combining specialized models does not necessarily improve a strong domain-adapted model. We study when specialization helps on a cohort of 15,247 real electrodiagnostic (EDX) studies. We augment a domain-adapted Qwen3-8B backbone with 4 selected disease-specific experts, whose claims are checked against the study measurements before combination. This improves diagnosis-slot F1 from 0.848 for the backbone alone to 0.883 (+0.034, 95% CI [+0.021, +0.049]). Under reference-only F1, which counts every prediction absent from the physician report as an error, the gain is +0.003 (95% CI [-0.013, +0.020]) and not significant. Ablations show why each design choice matters. Replacing the backbone with all 6 trained experts reduces F1 to 0.808, and adding unchecked expert claims to the backbone gives 0.855, no significant gain over the backbone alone. Backbone preservation contributes +0.049 F1 along the ablation path, and claim checking contributes +0.028 when the backbone is kept. Frontier LLMs do not provide a better fusion mechanism: given both the backbone prediction and expert claims, GPT-5.6 and Sonnet-4.6 reach only 0.805 and 0.807, respectively. We further use the predicted diagnostic slots as an explicit intermediate state for report generation. Providing these slots improves diagnosis preservation, the agreement of report diagnoses with the physician reference, from 0.749 to 0.799 for GPT-5.6 and from 0.604 to 0.758 for Sonnet-4.6. These results support selective expert augmentation of a domain-adapted backbone and structured diagnosis before report generation.",
+  "abstract_zh": "疾病特异性专业化可能改善医学解读，但简单组合专业化模型并不必然提升一个强领域适应模型。我们在一个包含15,247项真实电诊断（EDX）研究的队列中研究专业化何时有帮助。我们用一个领域适应的Qwen3-8B骨干模型，增强4个选定的疾病特异性专家，其主张在组合前对照研究测量值进行核查。这将诊断槽位的F1从骨干模型单独的0.848提升至0.883（+0.034，95% CI [+0.021, +0.049]）。在仅参考F1下，即每个未出现在医生报告中的预测均计为错误，增益为+0.003（95% CI [-0.013, +0.020]），且不显著。消融实验显示每个设计选择为何重要。用全部6个训练专家替换骨干模型，F1降至0.808，而将未核查的专家主张添加到骨干模型得到0.855，与骨干模型单独相比无显著增益。沿消融路径，骨干模型保留贡献+0.049的F1，而在保留骨干模型时，主张核查贡献+0.028。前沿LLM并未提供更好的融合机制：给定骨干模型预测和专家主张，GPT-5.6和Sonnet-4.6分别仅达到0.805和0.807。我们进一步将预测的诊断槽位用作报告生成的显式中间状态。提供这些槽位将诊断保留度（即报告诊断与医生参考的一致性）从0.749提升至0.799（GPT-5.6），并从0.604提升至0.758（Sonnet-4.6）。这些结果支持对领域适应骨干模型进行选择性专家增强，并在报告生成前进行结构化诊断。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "",
+  "review_path": "",
+  "url": "https://arxiv.org/abs/2611.39223v1",
+  "source_url": "https://arxiv.org/abs/2611.39223v1",
+  "paper_page_path": "papers/arxiv/2611.39223v1/index.html"
+}

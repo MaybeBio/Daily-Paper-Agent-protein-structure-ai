@@ -1,0 +1,124 @@
+## Review setup
+- **Input scope** Full manuscript text (Abstract, Introduction, Computational methodology, Results and discussion, Conclusion, Supporting information list)
+- **Assessment boundary** Scientific soundness, methodological rigor, validity of conclusions, and clarity of the reported computational study
+- **Shared manuscript claim summary** The authors claim that clinically relevant ETV6 point mutations (Q347P, R396G, R399C, R418G, W380R) reduce larotrectinib binding stability and affinity relative to wild-type ETV6, as determined by duplicate 100 ns molecular dynamics simulations and MM/PBSA free-energy analysis, with implications for therapeutic response in Ewing-like tumors.
+- **Visible evidence base** Text descriptions of methods and results, including reported numerical values for RMSD, RMSF, SASA, Rg, hydrogen bonding, interaction energies, and MM/PBSA binding free energies. References to figures (Fig 1-11) and tables (Table 1-3) are made, but the actual figures and tables are not provided in the supplied material.
+- **Missing materials affecting confidence** Figures 1-11, Tables 1-3, and all supporting information files (S1-S42) are referenced but not included. This substantially limits the ability to verify the reported results, assess data quality, and evaluate the validity of the stated trends.
+
+## Reviewer
+- **Overall assessment** This manuscript presents a computational investigation into the effects of five ETV6 point mutations on larotrectinib binding, using MD simulations and MM/PBSA analysis. The topic is of potential interest to researchers studying drug resistance in NTRK-fusion-driven cancers. However, the manuscript has several significant methodological and conceptual weaknesses. The biological premise is questionable, as ETV6 is a transcription factor and larotrectinib targets TRK kinases, not ETV6 directly. The authors do not adequately justify why larotrectinib would bind to ETV6 or why this interaction is clinically relevant. The methods section lacks critical details on docking validation, force field parameters for the ligand, and convergence assessment. The results are presented descriptively without statistical rigor, and the absence of figures and tables makes verification impossible. The conclusions overreach the computational evidence, particularly regarding clinical implications. The manuscript requires major revisions and additional validation before the claims can be considered established.
+- **Who would be interested in the results, and why** Computational biophysicists and structural biologists studying protein-ligand interactions and mutation effects on binding affinity may find the methodological approach of interest. Researchers working on drug resistance mechanisms in NTRK-fusion cancers might be interested if the biological premise were better justified. However, the questionable relevance of ETV6 as a direct larotrectinib target limits the broader appeal.
+- **Major strengths** 1. The study addresses a clinically relevant topic, namely drug resistance mechanisms in targeted cancer therapy. 2. The use of duplicate 100 ns MD simulations and MM/PBSA analysis represents a standard and generally acceptable computational approach. 3. The authors include multiple analysis metrics (RMSD, RMSF, SASA, Rg, hydrogen bonds, interaction energies) to characterize the systems. 4. The manuscript is generally well-written and organized, with a clear logical flow from methods to results to conclusions.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Biological relevance and justification
+  - **Claim pointer** The manuscript claims that ETV6 mutations affect larotrectinib binding and that this has implications for therapeutic response in Ewing-like tumors.
+  - **Evidence pointer** Abstract, Introduction, Conclusion
+  - **Concern** The biological premise is not adequately justified. ETV6 is a transcription factor, while larotrectinib is a selective inhibitor of TRK kinases (NTRK1/2/3). The authors do not provide any experimental evidence or structural data demonstrating that larotrectinib binds to ETV6. The manuscript does not explain why a TRK kinase inhibitor would interact with a transcription factor, nor does it address the physiological relevance of such an interaction. The connection to Ewing sarcoma is also tenuous, as the authors state ETV6 constrains EWS-FLI1 activity but do not establish a direct link between larotrectinib binding to ETV6 and therapeutic outcomes.
+  - **Why it matters** If the fundamental premise that larotrectinib binds to ETV6 is not established, the entire study lacks biological relevance. The conclusions about drug resistance and therapeutic response are unsupported without this foundation.
+  - **Resolution test** The authors must provide experimental or high-confidence structural evidence that larotrectinib binds to ETV6, or substantially reframe the study as a purely theoretical investigation of mutation effects on a hypothetical binding site, removing all clinical claims.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological rigor and validation
+  - **Claim pointer** The manuscript claims that docking and MD simulations accurately predict larotrectinib binding to ETV6 and that the observed differences between wild-type and mutants are meaningful.
+  - **Evidence pointer** Computational methodology, Molecular docking, Molecular dynamics simulations
+  - **Concern** The docking methodology lacks critical validation. The authors do not report the docking score for larotrectinib, do not compare against known binding sites or experimental structures, and do not justify the choice of binding site. The manuscript does not describe how the ligand parameters were generated for the CHARMM36 force field, which is essential for reliable MD simulations. Additionally, no convergence assessment is reported, and the use of only two 100 ns replicates is insufficient to establish statistical significance for the observed differences, particularly given the large fluctuations reported for mutant systems.
+  - **Why it matters** Without proper docking validation and force field parameterization, the initial binding pose may be incorrect, invalidating all subsequent MD and MM/PBSA analyses. The lack of statistical rigor means the reported differences between systems may not be significant.
+  - **Resolution test** The authors must provide detailed docking validation, including comparison with experimental data or known binding modes, report ligand parameter generation, perform convergence analysis, and include statistical testing (e.g., block averaging, multiple independent replicates with error estimates) to support the significance of observed differences.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Data availability and verification
+  - **Claim pointer** The manuscript reports specific numerical values for RMSD, RMSF, SASA, Rg, interaction energies, and MM/PBSA binding free energies for all systems.
+  - **Evidence pointer** Results and discussion sections, Figures 1-11, Tables 1-3, Supporting information S1-S42
+  - **Concern** All figures, tables, and supporting information files are referenced but not provided in the submitted material. This makes it impossible to verify the reported values, assess the quality of the data, evaluate the convergence of simulations, or confirm the validity of the stated trends. The manuscript text alone is insufficient to support the claims made.
+  - **Why it matters** Peer review requires access to the actual data to assess the validity of the results. Without figures and tables, the reported numerical values cannot be independently verified, and the quality of the analysis cannot be evaluated.
+  - **Resolution test** The authors must provide all figures, tables, and supporting information files in a revised submission, with clear axis labels, error bars where appropriate, and sufficient resolution to evaluate the data.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Internal consistency and interpretation
+  - **Claim pointer** The manuscript claims that lower RMSF values in some mutants do not indicate stability but rather mask localized flexibility, and that increased compactness in R399C reduces binding affinity.
+  - **Evidence pointer** RMSF analysis, Radius of Gyration, MM/PBSA binding free energy analysis
+  - **Concern** The interpretation of the results is sometimes contradictory. For example, the authors state that R399C shows enhanced compactness and reduced RMSD but also reduced binding affinity, which they attribute to restricted ligand accommodation. However, this interpretation is speculative and not supported by direct evidence such as per-residue interaction analysis or binding site volume calculations. Similarly, the claim that lower RMSF values in mutants mask localized flexibility requires quantitative support that is not provided.
+  - **Why it matters** The conclusions depend on the interpretation of these seemingly contradictory results. Without additional analysis, the explanations offered are post-hoc rationalizations rather than evidence-based conclusions.
+  - **Resolution test** The authors should provide per-residue fluctuation analysis, binding site volume or shape analysis, and per-residue energy decomposition to support their interpretations of the observed differences.
+  - **Concern ID** R1-M5
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Overstatement of clinical relevance
+  - **Claim pointer** The manuscript concludes that the findings have implications for therapeutic response and clinical interpretation of larotrectinib treatment in Ewing-like tumors.
+  - **Evidence pointer** Conclusion, Abstract
+  - **Concern** The clinical claims are not supported by the computational evidence presented. The study is purely computational, with no experimental validation, no cellular assays, no patient data, and no pharmacokinetic or pharmacodynamic considerations. The leap from MD simulation results to clinical implications is not justified.
+  - **Why it matters** Overstating clinical relevance can mislead readers and potentially influence clinical decision-making based on insufficient evidence.
+  - **Resolution test** The authors should either remove or substantially temper the clinical claims, or provide experimental validation (e.g., biochemical binding assays, cellular studies) to support the translational relevance.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity and completeness of methods
+  - **Affected element** Molecular docking section
+  - **Evidence pointer** Computational methodology, Molecular docking
+  - **Issue** The docking section is incomplete. The authors do not specify the grid box dimensions, the search space, the exhaustiveness parameter, or the number of docking runs performed. The statement "Molecular docking a computational which predicts" contains a grammatical error.
+  - **Required correction** Provide complete docking parameters, correct the grammatical error, and describe the selection criteria for the final binding pose.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical accuracy
+  - **Affected element** MM/PBSA methodology
+  - **Evidence pointer** Free energy calculation section
+  - **Issue** The MM/PBSA equation is mentioned but not shown, and the specific parameters used (e.g., solute dielectric constant, solvent dielectric constant, temperature) are not reported. The authors state that the entire 100 ns trajectory was used, but it is unclear whether equilibration was excluded.
+  - **Required correction** Provide the full MM/PBSA equation, report all parameters used, and clarify which portion of the trajectory was included in the analysis.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Consistency of reported values
+  - **Affected element** RMSD analysis
+  - **Evidence pointer** Root Mean Square Deviation section
+  - **Issue** The manuscript reports wild-type backbone RMSD as 0.21 Å, which is unusually low for a protein MD simulation. Typical values for a folded protein are in the range of 1-3 Å. This value may indicate that the protein is overly constrained or that the analysis was performed on a subset of atoms.
+  - **Required correction** Clarify which atoms were included in the RMSD calculation and verify that the reported value is correct. If the value is accurate, explain why it is so low.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Figure quality and accessibility
+  - **Affected element** All figures
+  - **Evidence pointer** Figures 1-11
+  - **Issue** The figures are not provided, so their quality cannot be assessed. However, based on the text descriptions, it is unclear whether the figures include error bars, statistical annotations, or clear labels for all panels.
+  - **Required correction** Ensure all figures are provided with proper labels, legends, and error bars where applicable.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Language and clarity
+  - **Affected element** Throughout the manuscript
+  - **Evidence pointer** Multiple sections
+  - **Issue** There are several instances of awkward phrasing and grammatical errors, such as "Molecular docking a computational which predicts" and "the ligand remains consistently positioned within the binding pocket across all three time points, exhibiting only minor orientational adjustments."
+  - **Required correction** The manuscript should be carefully edited for language and grammar.
+  - **Concern ID** R1-m6
+  - **Severity** Minor
+  - **Axis** Inconsistency in mutation nomenclature
+  - **Affected element** Results and discussion
+  - **Evidence pointer** Protein sequence conservation and structural modeling section
+  - **Issue** The text mentions "Q347A" in the structural analysis section, but the abstract and title refer to "Q347P". This inconsistency is confusing and needs to be resolved.
+  - **Required correction** Verify the correct mutation designation and use it consistently throughout the manuscript.
+  - **Concern ID** R1-m7
+  - **Severity** Minor
+  - **Axis** Missing statistical analysis
+  - **Affected element** All quantitative comparisons
+  - **Evidence pointer** Results and discussion sections
+  - **Issue** The manuscript reports differences between wild-type and mutant systems without any statistical analysis. No standard deviations, confidence intervals, or significance tests are reported for the MD-derived quantities.
+  - **Required correction** Provide appropriate statistical measures for all reported quantities, including standard deviations across replicates and, where appropriate, statistical tests comparing systems.
+  - **Concern ID** R1-m8
+  - **Severity** Minor
+  - **Axis** Reference to supporting information
+  - **Affected element** Results and discussion sections
+  - **Evidence pointer** Multiple sections
+  - **Issue** The manuscript frequently refers to supporting information files (S1-S42) but does not describe what each file contains. This makes it difficult for readers to know what to expect.
+  - **Required correction** Provide a brief description of each supporting information file in the text or in a supplementary table.
+
+## Risk / unsupported claims
+- The claim that larotrectinib binds to ETV6 is unsupported. No experimental or high-confidence structural evidence is provided for this interaction.
+- The claim that ETV6 mutations affect therapeutic response to larotrectinib in Ewing-like tumors is unsupported. The study is purely computational with no experimental validation.
+- The reported wild-type backbone RMSD of 0.21 Å is unusually low and may indicate an artifact or a non-standard analysis, making the comparison with mutants potentially unreliable.
+- The claim that "lower average RMSF values do not necessarily equate to superior structural stability" is presented as a general conclusion but is based on a single computational study without experimental validation.
+- The MM/PBSA binding free energy values are reported without statistical uncertainty estimates, making it impossible to assess whether the differences between systems are significant.
+- The biological relevance of the selected mutations to Ewing sarcoma is asserted but not established. The authors do not provide evidence that these specific mutations occur in Ewing sarcoma patients or that they affect ETV6 function in this disease context.
+- The statement that "ETV6 constrains EWS-FLI1 activity" is presented without citation or experimental support in the context of this study.
+- The conclusion that "ETV6 is a promising therapeutic target" is not supported by the data presented, which only shows computational predictions of binding affinity changes.

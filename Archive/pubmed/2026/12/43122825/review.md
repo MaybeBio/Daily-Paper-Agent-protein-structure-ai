@@ -1,0 +1,64 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no methods, figures, or supplementary material were provided for evaluation
+- **Shared manuscript claim summary** The authors propose that differential Na+ occupancy at two sites (NaS1 and NaS2) in the Drosophila melanogaster serotonin transporter (DmSERT) modulates conformational states, switching cavity accessibility between intracellular and extracellular orientations, and that conserved ionic-coupling logic with species-specific S1 pocket residues provides a structural basis for species-selective ligand design.
+- **Visible evidence base** Abstract text only; no methods, figures, tables, or statistical details were supplied
+- **Missing materials affecting confidence** Full methods, simulation parameters, force field details, homology model construction and validation, docking protocols, convergence and sampling assessments, replicate information, uncertainty quantification, and any experimental validation
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible computational hypothesis linking NaS2 occupancy to conformational switching in DmSERT. The idea is mechanistically interesting and builds on prior structural work in human SERT. However, the evidence base provided is insufficient to evaluate the technical rigor of the simulations, the robustness of the conformational assignments, or the translational claims. The manuscript may have merit, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in membrane transporter biophysics, particularly those studying neurotransmitter:sodium symporters and the structural basis of ion-coupled transport. The potential species-selective ligand design angle may also interest medicinal chemists working on insecticide development or comparative pharmacology of monoamine transporters.
+- **Major strengths** The question addressed is timely and mechanistically relevant, given unresolved questions about the second Na+ site in SERT. The use of a genetically tractable model organism adds comparative value. The proposed ionic switch model is conceptually clear and testable.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that C1 occupancy favors a dynamically open, intracellularly accessible ensemble and C2 occupancy stabilizes a compact transporter with extracellular accessibility
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No methodological details are provided regarding the molecular dynamics simulations, including force field parameters, simulation length, temperature and pressure coupling, equilibration protocols, or the number of replicates. Without this information, the conformational assignments cannot be assessed for convergence or statistical robustness.
+  - **Why it matters** Conformational conclusions from MD simulations are highly sensitive to sampling quality and force field choice. If the simulations are under-sampled or the system is not equilibrated, the reported open and compact states may be artifacts rather than genuine ensembles.
+  - **Resolution test** Provide full simulation protocols, convergence metrics (e.g., RMSD stabilization, principal component overlap), replicate information, and free energy or population analyses supporting the distinct ensembles.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The claim that NaS2 occupancy acts as a regulator of DmSERT conformational dynamics, switching cavity accessibility
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports only qualitative descriptions of "open" and "compact" states. No quantitative metrics are given, such as cavity volume calculations, solvent accessibility measurements, or pore radius profiles, that would substantiate the claimed accessibility switch.
+  - **Why it matters** Without quantitative descriptors, the distinction between the two states is subjective and cannot be independently verified or compared to prior structural data on SERT.
+  - **Resolution test** Provide quantitative measurements of cavity dimensions, solvent accessible surface area, or channel radius along the permeation pathway for both C1 and C2 conditions, with error estimates.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Translational claim support
+  - **Claim pointer** The claim that conserved ionic-coupling logic and S1 pocket divergences (D164/A169 and M167/I172) define a structural window for species-selective ligand design
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states these residues contribute to a structural window but provides no docking results, binding free energy estimates, or comparative analysis with human SERT to support the selectivity argument.
+  - **Why it matters** The translational claim is a key selling point of the work. Without comparative binding data or at least structural rationale supported by calculations, the claim is speculative.
+  - **Resolution test** Present docking scores, interaction fingerprints, or binding free energy comparisons for the identified residues between DmSERT and human SERT, or clearly frame this as a hypothesis for future work.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology "C1" and "C2"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The labels C1 and C2 are introduced without explicit definition of the ionic conditions they represent beyond "occupation of only the NaS1 site" and "dual occupancy of NaS1 and NaS2."
+  - **Required correction** Define C1 and C2 explicitly in the abstract or first mention, including the ionic concentrations used in simulations.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Model validation
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions homology modeling but does not state the template used or the sequence identity between DmSERT and the template.
+  - **Required correction** State the template and sequence identity, and briefly note model validation (e.g., Ramachandran statistics or comparison to known structures).
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Translational framing
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "genetically tractable model for human disease" is vague regarding which disease is relevant to serotonin transporter dysfunction.
+  - **Required correction** Specify the disease context (e.g., depression, anxiety, or neurodevelopmental disorders) to clarify the translational relevance.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The absence of simulation details and quantitative conformational metrics prevents assessment of whether the central claim of an ionic switch is supported. R1-M3 is non-blocking but requires reframing or additional data.
+- **Assessment against Nature-style criteria** Originality: moderate. The concept of a second Na+ site modulating conformational states has been discussed in the SERT field, and this work applies it to a new organism, but the novelty is incremental. Scientific importance: potentially relevant to transporter biophysics and comparative pharmacology, but the impact depends on the robustness of the simulations. Interdisciplinary readership: likely limited to structural biologists and computational chemists; the translational angle could broaden appeal if substantiated. Technical soundness: not assessable from the abstract alone; the lack of methodological detail is a major gap. Readability for nonspecialists: the abstract is reasonably clear but uses field-specific terminology without sufficient context.
+- **Recommendation posture** Currently not established from the provided evidence. The hypothesis is interesting and worth pursuing, but the abstract alone does not provide sufficient technical detail to support the conformational switching claim. A revised submission with full methods, quantitative analyses, and appropriate framing of the translational claims would be needed for a supportive assessment.

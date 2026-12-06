@@ -1,0 +1,68 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as stated in the abstract; no methods, figures, tables, or full-text data were available for evaluation
+- **Shared manuscript claim summary** The abstract asserts that recent advances in EPR instrumentation and methodology have expanded the accessible biological scope, reduced sample requirements, and improved sensitivity; that these developments have enabled new insights into metal homeostasis, redox regulation, catalysis, electron transfer, and transient intermediates in native-like environments; and that computational advances, including AI, machine learning, and structure prediction, are accelerating metalloprotein discovery, structural modeling, and EPR data analysis, positioning EPR as an integrated platform for mechanistic and data-driven research.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or references were provided
+- **Missing materials affecting confidence** Full manuscript text, all figures and tables, methodological details, specific examples of biological insights, and any quantitative performance data for the claimed advances
+
+## Reviewer
+- **Overall assessment** This abstract presents a broad and generally accurate overview of the evolving role of EPR spectroscopy in metalloprotein research. The framing is appropriate for a Current Opinion in Chemical Biology perspective article, and the emphasis on methodological advances alongside computational integration is timely. However, the abstract is largely descriptive and lacks specific examples, quantitative claims, or a clear articulation of what is genuinely new relative to prior reviews. The scientific case is plausible but cannot be rigorously assessed from the abstract alone. The claims about AI integration and its impact on EPR data analysis are particularly underspecified.
+- **Who would be interested in the results, and why** Researchers in bioinorganic chemistry, metalloprotein biophysics, and EPR spectroscopy would find this review useful as a status update on methodological capabilities. Computational biologists working on protein structure prediction and AI-driven data analysis may also be interested in the intersection of these tools with spectroscopic characterization. The article could serve as an entry point for newcomers seeking a current landscape overview.
+- **Major strengths** The abstract is clearly written and well organized, covering both experimental and computational fronts. The emphasis on native-like environments and transient intermediates reflects current frontier directions. The inclusion of AI and machine learning as a distinct theme is timely and likely to attract broad readership.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Support for claims
+  - **Claim pointer** The abstract claims that recent methodological advances have "expanded the scope of biological systems accessible to EPR while reducing sample requirements and improving sensitivity."
+  - **Evidence pointer** Abstract only; no specific instrumentation, data, or comparative benchmarks provided
+  - **Concern** The claim of expanded scope, reduced sample requirements, and improved sensitivity is presented as a general statement without any specific examples, quantitative benchmarks, or references to particular methodological developments. In a review article, such claims typically require at least illustrative examples or citations to primary literature.
+  - **Why it matters** Without specific grounding, the reader cannot evaluate the magnitude or significance of the claimed advances. The abstract risks being a list of assertions rather than a synthesis of demonstrated progress.
+  - **Resolution test** The full manuscript should provide specific examples of new biological systems now accessible, quantitative sensitivity improvements, or comparative data showing reduced sample requirements. If such examples exist in the full text, the claim is supportable; if not, the claim should be tempered.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Support for claims
+  - **Claim pointer** The abstract claims that computational advances, including AI, machine learning, and structure prediction, are "accelerating metalloprotein discovery, structural modeling, and EPR data analysis."
+  - **Evidence pointer** Abstract only; no specific tools, examples, or outcomes provided
+  - **Concern** The role of AI and machine learning in EPR data analysis is asserted but not explained. It is unclear whether these tools are being used for spectral simulation, feature extraction, interpretation of complex spectra, or something else. The claim that AI accelerates "metalloprotein discovery" is particularly vague and could mean many different things.
+  - **Why it matters** The AI theme is likely a key differentiator for this review and a major draw for readership. If the treatment is superficial, the review will not meet the expectations set by the abstract. Conversely, if the full text provides concrete examples, this could be a strong contribution.
+  - **Resolution test** The full manuscript should describe specific AI or machine learning applications in EPR, with examples of what was achieved and how it compares to conventional approaches. If the treatment is conceptual only, the abstract should be revised to reflect that scope.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Novelty and positioning
+  - **Claim pointer** The abstract frames the article as covering "the expanding landscape" of metalloprotein EPR, implying a comprehensive and current overview.
+  - **Evidence pointer** Abstract only; no comparison to prior reviews or statement of what is new
+  - **Concern** The abstract does not articulate what distinguishes this review from prior reviews on metalloprotein EPR. Given the existence of multiple recent reviews in this area, the authors should clarify their unique angle or the specific time window of literature covered.
+  - **Why it matters** For a Current Opinion article, positioning relative to existing literature is essential. Without this, the contribution may be seen as redundant.
+  - **Resolution test** The full manuscript should include an explicit statement of novelty or a comparison to prior reviews. If the full text provides this, the abstract should be adjusted to reflect it.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, sentence on computational approaches
+  - **Issue** The phrase "AI-integrated analysis" in the title and "artificial intelligence, machine learning, and structure-prediction tools" in the abstract are used somewhat interchangeably, which may confuse readers about the specific scope.
+  - **Required correction** Define the scope of "AI-integrated" in the abstract or title, or use consistent terminology throughout.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Specificity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, sentence on biological insights
+  - **Issue** The list of biological insights (metal homeostasis, redox regulation, catalysis, electron transfer, transient intermediates) is broad and generic. No specific protein systems or findings are mentioned.
+  - **Required correction** Consider naming one or two representative examples of new biological insights to make the abstract more informative and engaging.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract structure
+  - **Evidence pointer** Abstract, overall structure
+  - **Issue** The abstract is a single dense paragraph. Breaking it into two or three short paragraphs could improve readability for nonspecialists.
+  - **Required correction** Consider restructuring the abstract into distinct thematic blocks (methodological advances, biological insights, computational integration).
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are the primary technical concerns. The abstract makes broad claims about methodological and computational advances without providing specific grounding. The full manuscript must supply concrete examples, data, or citations to substantiate these claims. R1-M3 is secondary but important for positioning.
+
+## Risk / unsupported claims
+- The claim that methodological advances have "expanded the scope of biological systems accessible to EPR" is unsupported in the abstract and cannot be evaluated without specific examples.
+- The claim that AI and machine learning are "accelerating metalloprotein discovery, structural modeling, and EPR data analysis" is unsupported and underspecified in the abstract.
+- The claim that recent developments have enabled "new insights" into the listed biological processes is plausible but not substantiated with any specific findings.
+- The overall framing of "the expanding landscape" implies comprehensiveness that cannot be verified from the abstract alone.

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GROVE: Rethinking Evaluation of Function-Conditioned Protein Design -- Target Specificity or Reference Overlap? · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>GROVE: Rethinking Evaluation of Function-Conditioned Protein Design -- Target Specificity or Reference Overlap?</h1>
+      <div class="meta">Leandro Yu Jin Liang; Bin Feng; Zi-Ang Ma; Jingyu Liu; Ming Zhang</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-03
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.05134v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出GROVE诊断框架，重新评估功能条件蛋白设计的评测指标，区分目标特异性与参考重叠，并利用结构证据和AI生成模型分析，直接关联蛋白质序列设计计算问题。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Function-conditioned protein design maps a functional specification to a protein sequence. Benchmarks report alignment and foldability alongside novelty and diversity. These measurements do not identify whether a high alignment score reflects target response, reference overlap, or compatibility with many specifications. On public PDFBench outputs, exact retrieval outscores the evaluated generators on alignment in both task settings. Conversely, unconditioned protein language models largely clear the reference gate while ranking their assigned specification near chance. We introduce GROVE, a candidate-level diagnostic vector with two complementary audits. Reference control tests target preference over a fixed control together with a declared-reference gate; same-task target ranking compares the assigned specification against the full task pool. Structural and annotation evidence remain separate supporting diagnostics. InterPro conditioning improves average target ranking across two scorers and a separate three-seed generation experiment. However, reference-control gains depend on the reference bank, search settings and control texts. GROVE distinguishes exact retrieval, reference-distant but specification-insensitive generation, and scorer-consistent evidence of functional conditioning without treating computational diagnostics as biological validation.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">功能条件化蛋白质设计将功能规格映射到蛋白质序列。基准测试报告了比对性和可折叠性，同时兼顾新颖性和多样性。这些测量无法确定高比对分数反映的是目标响应、参考重叠，还是与多种规格的兼容性。在公开的PDFBench输出上，精确检索在两种任务设置中的比对性上均优于所评估的生成器。相反，无条件蛋白质语言模型在很大程度上通过了参考门控，同时将其分配的规格排名置于接近随机水平。我们引入GROVE，一种候选级诊断向量，包含两项互补审计。参考对照测试针对固定对照的目标偏好，并附带声明参考门控；同任务目标排名将分配的规格与完整任务池进行比较。结构和注释证据仍作为独立的支持性诊断。InterPro条件化在两种评分器和一次独立的三种子生成实验中提高了平均目标排名。然而，参考对照的增益取决于参考库、搜索设置和对照文本。GROVE区分了精确检索、参考远距离但规格不敏感的生成，以及评分器一致的功能条件化证据，而不将计算诊断视为生物学验证。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：GROVE: Rethinking Evaluation of Function-Conditioned Protein Design -- Target Specificity or Reference Overlap?</li>
+<li><strong>作者</strong>：Leandro Yu Jin Liang; Bin Feng; Zi-Ang Ma; Jingyu Liu; Ming Zhang</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：arXiv 预印本</li>
+<li><strong>年份</strong>：2026（提交日期 2026-12-03）</li>
+<li><strong>论文类型</strong>：方法/评估框架研究（预印本）</li>
+<li><strong>领域</strong>：蛋白质设计评估 × 机器学习</li>
+<li><strong>关键词</strong>：function-conditioned protein design, evaluation, target specificity, reference overlap, GROVE</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2612.05134v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-04</li>
+<li><strong>该文在课题方向中的位置</strong>：本文聚焦于<strong>功能条件蛋白质设计</strong>（function-conditioned protein design）的<strong>评估方法学</strong>问题，属于「蛋白质结构相关计算研究 × AI 方法」中<strong>评估基准与指标设计</strong>这一子方向。其核心关切——现有评估指标是否真正衡量了「目标特异性」而非「与参考序列/结构的重叠度」——直接关系到该领域所有生成模型（如基于扩散、自回归或物理模拟的蛋白质设计方法）的可信度与可比性。对于从事蛋白质结构预测、构象生成或序列设计的读者，本文提供了一个关键的「评估反思」视角：即生成结果与参考的相似性可能高估模型真实的功能特异性能力。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出 GROVE 评估框架，通过区分「目标特异性」（target specificity）与「参考重叠」（reference overlap）两种评估逻辑，重新审视功能条件蛋白质设计模型的评价指标，并论证现有基于参考重叠的指标会系统性高估模型性能，而 GROVE 提供了一种更严格、更贴近功能语义的评估方案。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：功能条件蛋白质设计（如根据功能标签/描述生成蛋白质序列或结构）的现有评估指标，是否真正反映了模型对目标功能的特异性响应，还是仅仅反映了生成结果与训练/参考数据中已知蛋白质的序列或结构重叠度？</li>
+<li><strong>为什么重要</strong>：如果评估指标被「参考重叠」所主导，那么一个模型可能仅仅通过记忆或插值训练集中的已知蛋白质就能获得高分，而并未真正学会「按功能条件生成」的能力。这会导致：(1) 模型间的性能排名失真；(2) 下游实验验证的失败率被低估；(3) 领域进展被虚假的「SOTA」所误导。</li>
+<li><strong>现有方法为何不足</strong>：现有评估通常使用序列同一性（sequence identity）、结构相似性（如 TM-score、RMSD）或功能位点保守性等指标，这些指标本质上都依赖于与某个「参考」——无论是训练集、已知结构库还是功能注释数据库——的比对。它们无法区分「因为功能需要而相似」与「因为记忆/过拟合而相似」。</li>
+<li><strong>精确研究问题</strong>：Can we design an evaluation protocol that isolates target-specific generation ability from reference-overlap artifacts in function-conditioned protein design?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架构建，未经外部核验，标注为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期：基于物理/知识的序列设计</td>
+<td>Rosetta、SCUBA</td>
+<td>可解释、有物理约束</td>
+<td>搜索空间有限、难以覆盖大序列空间</td>
+<td>本文不直接针对此类方法，但其评估逻辑同样适用</td>
+</tr>
+<tr>
+<td>中期：基于深度学习的序列/结构生成</td>
+<td>ProteinMPNN、ESM-IF、Chroma、RFdiffusion</td>
+<td>生成质量高、速度快</td>
+<td>评估多依赖与参考的相似性指标</td>
+<td>本文指出此类方法的评估存在「参考重叠」偏差</td>
+</tr>
+<tr>
+<td>近期：功能条件生成</td>
+<td>基于文本/功能标签的条件生成模型（如 LM-design、ProtGPT2 变体）</td>
+<td>可指定功能属性</td>
+<td>功能语义难以量化，评估指标混乱</td>
+<td><strong>本文直接针对此阶段</strong>，提出 GROVE 框架</td>
+</tr>
+<tr>
+<td>评估方法学</td>
+<td>现有基准（如 CATH 划分、功能注释匹配）</td>
+<td>提供统一比较</td>
+<td>未区分「特异性」与「重叠度」</td>
+<td><strong>本文的核心贡献</strong>：重新定义评估逻辑</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>评估指标混淆「特异性」与「重叠度」</td>
+<td>高参考重叠的模型被误判为高功能特异性</td>
+<td>现有指标（序列同一性、TM-score 等）本质上都是与参考的比对，无法区分「功能驱动相似」与「记忆驱动相似」</td>
+<td>未提供（作者主张，需查原文 Results/Introduction）</td>
+</tr>
+<tr>
+<td>功能条件生成缺乏「负样本」评估</td>
+<td>模型仅被测试「能否生成类似已知功能蛋白」，而非「能否拒绝生成不相关功能蛋白」</td>
+<td>评估协议未设计反事实/负样本测试</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>参考库偏差</td>
+<td>训练集中高频出现的功能类别在评估中天然占优</td>
+<td>数据分布不均衡，评估未做分层或校正</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>指标饱和</td>
+<td>部分模型在现有指标上已达高分，难以区分优劣</td>
+<td>指标对生成质量不敏感，或存在天花板效应</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：提出 GROVE（推测为「Generative Reference-Overlap Versus Evaluation」或类似缩写的框架，原文未展开），重新设计功能条件蛋白质设计的评估协议，核心是引入「目标特异性」与「参考重叠」的分离度量，并可能包含负样本/反事实测试。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：现有评估的核心缺陷在于——<strong>所有基于参考的相似性指标都无法回答「模型是否真的按功能条件生成了」</strong>。一个模型可能通过记忆训练集中的已知蛋白（或它们的组合）来获得高相似性分数，但这并不等于它理解了「功能→序列/结构」的映射。因此，评估必须引入「反事实」逻辑：给定一个功能条件，模型应该生成与该功能匹配的蛋白，同时<strong>拒绝</strong>生成与功能不匹配的蛋白。这种「判别式」评估才能暴露模型的真实特异性。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：这一洞察不仅适用于蛋白质设计，也适用于所有「条件生成模型」的评估——无论是文本生成、图像生成还是分子生成。任何依赖「与参考的相似性」的指标都可能被「记忆」所欺骗。评估设计应始终包含「负样本/反事实」维度，以检验模型是否真正学到了条件映射，而非仅仅学会了插值。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：功能条件（如功能标签、文本描述、功能位点注释）+ 待评估的生成模型（输出序列或结构）</li>
+<li><strong>输出</strong>：一组评估分数，区分「目标特异性」与「参考重叠」两个维度</li>
+<li><strong>模块</strong>（推测，原文未提供详细架构）：
+  1. 参考重叠度量模块：计算生成结果与参考库（训练集/已知结构库）的序列/结构相似性
+  2. 目标特异性度量模块：通过正样本（匹配功能条件）与负样本（不匹配功能条件）的对比，衡量模型对功能条件的敏感度
+  3. 综合评分模块：将两个维度结合，给出最终评估</li>
+<li><strong>训练</strong>：不涉及模型训练，而是评估协议设计</li>
+<li><strong>工具</strong>：未提供</li>
+<li><strong>反馈回路</strong>：评估结果可反馈给模型开发者，用于识别「记忆型」vs「理解型」生成</li>
+<li><strong>假设</strong>：功能条件与蛋白质序列/结构之间存在可学习的映射；负样本测试能有效暴露模型的真实特异性</li>
+<li><strong>文字流程</strong>：给定功能条件 → 模型生成候选蛋白 → 计算与参考库的重叠度 → 构建正/负样本对 → 计算目标特异性分数 → 综合输出评估报告</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参考重叠度量</td>
+<td>量化生成结果与已知蛋白的相似性</td>
+<td>提供基线度量，识别「记忆型」生成</td>
+<td>输入：生成序列/结构 + 参考库；输出：相似性分数</td>
+<td>未提供</td>
+<td>预期影响：无法识别参考重叠偏差 [预期效应]</td>
+</tr>
+<tr>
+<td>目标特异性度量</td>
+<td>通过正/负样本对比衡量功能条件敏感度</td>
+<td>核心创新，区分「特异性」与「重叠度」</td>
+<td>输入：生成结果 + 功能条件 + 负样本条件；输出：特异性分数</td>
+<td>未提供</td>
+<td>预期影响：失去核心评估维度，退回传统评估 [预期效应]</td>
+</tr>
+<tr>
+<td>综合评分</td>
+<td>结合两个维度给出最终评估</td>
+<td>提供统一、可比较的评估结果</td>
+<td>输入：两个维度分数；输出：综合评分</td>
+<td>未提供</td>
+<td>预期影响：评估结果可能被单一维度主导 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用（原文未提供具体公式；GROVE 框架的数学形式未在摘要中展开）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：未提供</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供（推测包括序列同一性、TM-score、功能注释匹配率、特异性分数等）</li>
+<li><strong>基线</strong>：未提供（推测包括现有评估协议或现有生成模型）</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle 输入</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供（推测包含正/负样本对比测试）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：由于仅提供摘要，无法获取实验细节。所有实验相关字段标记为「未提供」。</p>
+</blockquote>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文聚焦于功能条件蛋白质设计的评估方法学，不涉及具体生成模型的改进。</li>
+<li><strong>Oracle/真值输入</strong>：未提供；评估框架可能依赖功能注释数据库作为「真值」。</li>
+<li><strong>端到端状态</strong>：GROVE 是一个评估框架，不涉及端到端的生成-验证闭环。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：评估依赖参考库（训练集/已知结构库），因此受数据分布影响。</li>
+<li><strong>模型依赖</strong>：GROVE 本身不依赖特定生成模型，但评估结果受被评估模型影响。</li>
+<li><strong>最难情形</strong>：功能条件模糊或重叠时，特异性评估可能难以界定。</li>
+<li><strong>不确定性</strong>：由于未提供实验细节，GROVE 的实际效果和局限性无法从摘要中评估。</li>
+<li><strong>有边界的复述</strong>：本文提出了一种评估框架，主张现有基于参考重叠的指标会高估功能条件生成模型的性能，并建议引入目标特异性维度（可能通过负样本测试实现）。该主张的实证支持需查阅全文。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（仅摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 摘要中未展开 GROVE 的具体实现细节，暗示框架可能仍处于概念/初步验证阶段。
+- 未提及与现有评估基准的实证对比，可能意味着该工作尚缺乏大规模验证。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「目标特异性」与「参考重叠」的二分法可能过于简化</td>
+<td>真实世界中，功能相关的蛋白在序列/结构上天然相似，两者可能高度相关</td>
+<td>如果两者不可分，GROVE 的「分离」主张可能不成立</td>
+<td>在多个数据集上计算两者的相关性；检验是否存在「高特异性但低重叠」的生成案例</td>
+<td>摘要中作者将两者对立，但未讨论其相关性</td>
+</tr>
+<tr>
+<td>负样本/反事实测试的可行性存疑</td>
+<td>如何定义「与功能不匹配」的负样本？功能注释的边界模糊</td>
+<td>如果负样本定义不当，特异性分数可能失真</td>
+<td>设计多种负样本构建策略，比较评估结果的一致性</td>
+<td>摘要未提供负样本构建细节</td>
+</tr>
+<tr>
+<td>缺乏实证对比</td>
+<td>摘要未报告 GROVE 与现有评估方法的对比结果</td>
+<td>没有实证，主张缺乏说服力</td>
+<td>在标准基准上对比 GROVE 与传统指标对模型排名的改变</td>
+<td>摘要中无实验数据</td>
+</tr>
+<tr>
+<td>「记忆型生成」的指控可能过度</td>
+<td>生成模型在训练中见过参考蛋白是正常现象，不一定是「记忆」</td>
+<td>如果「参考重叠」是不可避免的，GROVE 的批评可能过于严苛</td>
+<td>分析生成模型在「未见过的功能条件」上的表现</td>
+<td>摘要未讨论训练/测试重叠问题</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>评估协议设计中的「反事实」思维</strong>：对于蛋白质结构相关计算研究，评估不应仅问「生成结果是否像已知蛋白」，还应问「模型能否拒绝生成不相关的蛋白」。这一思路可迁移到结构预测（如 AlphaFold 的置信度评估）、构象采样（如区分功能相关构象与无关构象）和分子对接（如评估对接姿态的特异性）中。</p>
+</li>
+<li>
+<p><strong>「参考重叠」偏差的普遍性</strong>：任何依赖与参考库比对的指标（TM-score、RMSD、序列同一性）都可能高估模型性能。在蛋白质设计评估中，应同时报告「与参考的相似性」和「与功能条件的特异性」两个维度。</p>
+</li>
+<li>
+<p><strong>负样本构建的挑战</strong>：在功能条件生成中，定义「不匹配」的负样本是评估设计的关键难点。这一挑战同样存在于蛋白质-配体对接（如何定义「错误结合」）、构象生成（如何定义「非功能构象」）等任务中。</p>
+</li>
+<li>
+<p><strong>评估框架与模型训练的解耦</strong>：GROVE 不涉及模型训练，而是独立评估框架。这种「评估先行」的思路值得借鉴——在开发新模型前，先设计严格的评估协议，避免被现有指标的偏差误导。</p>
+</li>
+<li>
+<p><strong>「记忆 vs 理解」的判别</strong>：在蛋白质设计领域，区分「模型记住了训练数据」与「模型理解了功能-结构映射」是核心挑战。GROVE 的思路提示我们，可以通过设计「分布外功能条件」测试来检验模型的泛化能力。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与蛋白质设计评估相关的已有工作包括 CATH 域划分基准、TM-score/RMSD 结构比较指标、以及基于功能注释（如 GO 术语）的评估方法。GROVE 的「特异性 vs 重叠度」区分可视为对这些指标的补充或修正。</li>
+<li><strong>组合方向</strong>：GROVE 的评估逻辑可与 AlphaFold 的 pLDDT 置信度评估、扩散模型（如 RFdiffusion）的生成质量评估相结合，形成「结构质量 + 功能特异性」的双维评估体系。</li>
+<li><strong>冲突观点</strong>：传统评估认为「与参考的高相似性」是生成质量的标志；GROVE 主张这可能只是「参考重叠」的假象。这一冲突提示我们，在蛋白质设计评估中应谨慎解读相似性指标。</li>
+<li><strong>可迁移领域</strong>：该评估逻辑可迁移到抗体设计（评估 CDR 区生成的特异性）、酶设计（评估活性位点生成的功能性）以及蛋白质-蛋白质相互作用设计（评估结合界面的特异性）中。</li>
+<li><strong>候选方向</strong> [Analysis]：GROVE 的「负样本测试」思路可进一步发展为「对抗性评估」——通过构造与目标功能相似但不同的「诱饵功能」来测试模型的判别能力。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：基于 GROVE 的蛋白质-配体对接特异性评估框架
+   - <strong>来源局限/观察</strong>：GROVE 针对序列/结构生成，但其「特异性 vs 重叠度」逻辑可迁移到对接评估——现有对接指标（如 docking score、RMSD）可能高估模型对正确结合模式的识别能力。
+   - <strong>核心假设</strong>：引入负样本（错误配体/错误结合位点）测试，可更准确评估对接模型的特异性。
+   - <strong>初步方法</strong>：在标准对接基准（如 DUD-E、DEKOIS）上，构建「诱饵配体」集，比较模型在正/负样本上的区分度。
+   - <strong>验证方式</strong>：对比 GROVE 式评估与传统指标对模型排名的改变；检验高特异性模型是否在实验验证中表现更好。
+   - <strong>可能的失败模式</strong>：负样本构建不当导致评估失真；特异性与重叠度在对接任务中高度相关，难以分离。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：功能条件构象生成的「反事实」评估协议
+   - <strong>来源局限/观察</strong>：构象生成模型（如基于扩散的构象采样器）的评估通常依赖与实验构象的 RMSD，但未检验模型是否「按功能条件」生成构象。
+   - <strong>核心假设</strong>：引入「功能不匹配」的构象作为负样本，可检验模型是否真正理解功能-构象映射。
+   - <strong>初步方法</strong>：在功能相关构象数据集（如酶活性位点构象）上，设计「错误功能标签」测试，比较模型在正确/错误标签下的生成差异。
+   - <strong>验证方式</strong>：检验 GROVE 式评估分数是否与实验功能验证结果相关。
+   - <strong>可能的失败模式</strong>：功能-构象映射的模糊性导致负样本定义困难。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：AlphaFold 置信度评估的「特异性」修正
+   - <strong>来源局限/观察</strong>：AlphaFold 的 pLDDT 反映结构置信度，但可能不反映「功能特异性」——高 pLDDT 的结构可能并非功能相关构象。
+   - <strong>核心假设</strong>：将 GROVE 的「特异性」维度引入 AlphaFold 评估，可更好区分「高置信度但功能无关」与「高置信度且功能相关」的预测。
+   - <strong>初步方法</strong>：在功能注释数据集上，比较 AlphaFold 预测在功能相关/无关蛋白上的 pLDDT 分布差异。
+   - <strong>验证方式</strong>：检验「特异性修正」后的置信度是否与实验功能数据更一致。
+   - <strong>可能的失败模式</strong>：pLDDT 与功能相关性本身较弱，修正效果有限。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：蛋白质设计模型的「记忆-理解」判别指标
+   - <strong>来源局限/观察</strong>：GROVE 的核心主张是现有指标无法区分「记忆」与「理解」，但未提供具体判别方法。
+   - <strong>核心假设</strong>：通过「分布外功能条件」测试，可量化模型的泛化能力，从而区分「记忆型」与「理解型」生成。
+   - <strong>初步方法</strong>：在训练集中剔除某些功能类别，测试模型在「未见功能」上的生成质量。
+   - <strong>验证方式</strong>：对比「分布外」与「分布内」性能差距，作为「理解度」的代理指标。
+   - <strong>可能的失败模式</strong>：功能类别划分的粒度影响测试结果；生成模型可能通过组合已知片段实现「伪泛化」。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：GROVE 框架的基准测试套件构建
+   - <strong>来源局限/观察</strong>：GROVE 缺乏公开基准和实证对比，难以被领域广泛采用。
+   - <strong>核心假设</strong>：构建一个包含正/负样本对的标准评估套件，可推动功能条件蛋白质设计评估的标准化。
+   - <strong>初步方法</strong>：整合现有功能注释数据库（如 UniProt、GO、SCOP），构建多层次的「功能条件-正/负样本」数据集。
+   - <strong>验证方式</strong>：在多个主流生成模型上运行该套件，发布基准排名。
+   - <strong>可能的失败模式</strong>：数据集构建的主观性影响公平性；负样本的「不匹配」定义难以统一。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, and abstract page metadata only. No abstract text, no main text, no figures, no tables, no methods, no supplementary materials were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and the bibliographic metadata. No scientific content could be evaluated.</li>
+<li><strong>Shared manuscript claim summary</strong> The title indicates the manuscript proposes a method or framework named GROVE for rethinking the evaluation of function-conditioned protein design, specifically questioning whether current metrics measure target specificity or merely reference overlap.</li>
+<li><strong>Visible evidence base</strong> Title, author list, arXiv identifier, submission date, and URL. No abstract, no figures, no tables, no methods, no results.</li>
+<li><strong>Missing materials affecting confidence</strong> The abstract, full text, all figures, all tables, methods section, results section, and any supplementary information are absent from the supplied material. Confidence in any substantive assessment is therefore minimal.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists only of a title and bibliographic metadata. No scientific content is available for review. The title raises an interesting question about evaluation methodology in function-conditioned protein design, but without the abstract or manuscript text, no claims, methods, results, or conclusions can be assessed. This review cannot establish whether the manuscript makes a valid contribution.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based solely on the title, researchers in computational protein design, machine learning for biology, and evaluation methodology for generative models might find the topic relevant. The question of whether evaluation metrics capture target specificity versus reference overlap is pertinent to the broader community working on function-conditioned generative models. However, without content, this remains speculative.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material. The title suggests a potentially important critical question about evaluation practices, but no evidence is available to assess the treatment of that question.</li>
+<li><strong>Major Concerns</strong> None can be formulated from the supplied material because no scientific content was provided.</li>
+<li><strong>Minor Comments</strong> None can be formulated from the supplied material because no scientific content was provided.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript content was not provided. The case cannot be established from the supplied material.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality cannot be assessed. Scientific importance cannot be assessed. Interdisciplinary readership cannot be assessed. Technical soundness cannot be assessed. Readability for nonspecialists cannot be assessed. The title alone does not permit evaluation against any of these criteria.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A substantive review requires the abstract and manuscript text.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>No claims from the manuscript can be identified or evaluated because no scientific content was provided.</li>
+<li>The title alone does not constitute a claim that can be assessed for support.</li>
+<li>Any inference about the manuscript's content based solely on the title would be speculative and is not made here.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

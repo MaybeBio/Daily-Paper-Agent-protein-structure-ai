@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guiding Where the Antibody Binds: Amortised Cross-Subsample Particle Steering for Antibody–Antigen Co-Folding · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Guiding Where the Antibody Binds: Amortised Cross-Subsample Particle Steering for Antibody–Antigen Co-Folding</h1>
+      <div class="meta">Wang L; Gonzalez F; He X; Fabregat R; Gerard L</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-30
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.26.769440">原文</a>
+      </div>
+      <p class="one-liner">该文提出CAST方法，通过跨子样本摊销粒子引导扩散轨迹，实现抗体-抗原共折叠中的表位定向采样，显著提升对接位点覆盖率和DockQ分数，属于蛋白质结构预测与构象生成的核心计算建模创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">&lt;h4&gt; A bstract &lt;/h4&gt; Co-folding models have advanced antibody-antigen structure prediction, but a dominant failure mode persists. They often dock the antibody onto the wrong epitope. Docking has two problems. A sampler must produce an acceptable complex at the correct interface, and a verifier must then rank it above the alternatives. We address the first, site coverage , since a verifier cannot select an epitope the sampler never proposed. Drawing more seeds or samples adds variety around the pose the model already favours, but does not relocate it. We introduce CAST ( Cross-subsample Amortised Site Tilting ), which steers diffusion trajectories toward a binding site using a reward built from a candidate epitope map, training-free and with no reference structure. The sampler approximates an ideal target whose tilt provably changes the site marginal but not the pose at a site. Amortising K alignment-subsample latents into one steered pool cuts the cost of exploring them from O ( KN ) to O ( N + K ) for a pool of N particles. At a matched 720 structures and 4 conditionings, CAST holds an acceptable pose on 36 of the 50 difficulty-balanced CFA50 targets against 26 for Best-of- N , and raises mean max DockQ from 0.322 to 0.373, a gain of 15.8%. On 21 targets that a 1,000-seed run fails to reach CAPRI-medium quality, CAST reaches mean max DockQ 0.370 at 720 structures and brings 18 of the 21 to an acceptable pose against 9 at the same budget. Best-of- N flattens, spending 5.3× the compute and trailing by 20.1%. Raising the latent count alongside the samples carries this to 0.457, beyond every Best-of- N budget. On CFA50 CAST also matches the best Best-of- N allocation of 720 structures, at 1.5× less compute. Such steering is a reallocation, changing little where the base model already succeeds and much where it does not.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">&lt;h4&gt;摘要&lt;/h4&gt; 共折叠模型推进了抗体-抗原结构预测，但一个主要的失败模式仍然存在。它们常常将抗体对接至错误的表位。对接存在两个问题。采样器必须在正确的界面上生成可接受的复合物，而验证器则必须将其排在备选方案之上。我们解决第一个问题，即位点覆盖（site coverage），因为验证器无法选择采样器从未提出的表位。抽取更多种子或样本会在模型已偏好的姿态周围增加多样性，但不会重新定位它。我们引入CAST（Cross-subsample Amortised Site Tilting，跨子样本摊销位点倾斜），它利用由候选表位图构建的奖励来引导扩散轨迹朝向结合位点，无需训练且无需参考结构。该采样器近似一个理想目标，其倾斜可证明改变位点边际分布，但不改变位点内的姿态。将K个对齐子样本潜变量摊销到一个引导池中，可将探索N个粒子池的成本从O(KN)降至O(N+K)。在匹配的720个结构和4个条件设置下，CAST在50个难度平衡的CFA50靶标中的36个上保持可接受姿态，而Best-of-N为26个，并将平均最大DockQ从0.322提升至0.373，增益为15.8%。在21个1,000种子运行无法达到CAPRI中等质量的靶标上，CAST在720个结构下达到平均最大DockQ 0.370，并将其中18个提升至可接受姿态，而相同预算下Best-of-N为9个。Best-of-N趋于平缓，消耗5.3倍计算量且落后20.1%。将潜变量数量与样本同步增加，可将此提升至0.457，超越所有Best-of-N预算。在CFA50上，CAST还匹配了720个结构的最佳Best-of-N分配，但计算量减少1.5倍。这种引导是一种重新分配，在基础模型已成功的区域变化很小，而在其失败的区域变化很大。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Guiding Where the Antibody Binds: Amortised Cross-Subsample Particle Steering for Antibody–Antigen Co-Folding</li>
+<li><strong>作者与单位</strong>: Wang L; Gonzalez F; He X; Fabregat R; Gerard L（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: bioRxiv（预印本）</li>
+<li><strong>年份</strong>: 2026-11-30</li>
+<li><strong>论文类型</strong>: 预印本（方法学论文）</li>
+<li><strong>领域</strong>: 蛋白质结构预测 × 抗体-抗原共折叠 × 扩散模型采样</li>
+<li><strong>关键词</strong>: antibody-antigen co-folding, diffusion model, epitope steering, particle sampling, amortised inference</li>
+<li><strong>DOI/arXiv 号</strong>: 10.64898/2026.11.26.769440</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: CFA50 基准（50 个难度平衡的抗体-抗原复合物靶标）；另有 720 结构预算下的评估</li>
+<li><strong>阅读日期</strong>: 2026-12-01</li>
+<li><strong>在该方向中的位置</strong>: 本文属于「蛋白质结构预测 × 扩散模型采样」子方向，聚焦于抗体-抗原共折叠中的<strong>表位（epitope）覆盖</strong>问题——即采样器能否在正确界面生成可接受复合物。与 AlphaFold 类判别式方法不同，本文在生成式扩散模型框架内，通过<strong>训练无关（training-free）的奖励引导</strong>来偏置采样轨迹，属于「采样端改进」而非「评分端改进」的工作。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>针对抗体-抗原共折叠中采样器常将抗体停靠在错误表位的问题，本文提出 CAST（Cross-subsample Amortised Site Tilting），利用候选表位图构建奖励、在扩散轨迹中做训练无关的倾斜（tilting）引导，将采样预算从 O(KN) 压缩至 O(N+K)，在 CFA50 上以 720 结构将可接受姿态数从 Best-of-N 的 26/50 提升至 36/50，平均 max DockQ 从 0.322 提升至 0.373（+15.8%）。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 抗体-抗原共折叠模型中，采样器经常把抗体停靠在错误的表位（epitope）上，导致即使有好的排序器（verifier）也无法选出正确复合物——因为正确表位从未被采样器提出。</li>
+<li><strong>为什么重要</strong>: 抗体-抗原结构预测是治疗性抗体设计和疫苗研发的关键步骤。若采样器无法覆盖正确表位，后续任何排序或筛选都无济于事。这是共折叠模型的实际部署瓶颈。</li>
+<li><strong>现有方法为何不足</strong>: 增加种子数或样本数（如 Best-of-N）只是在模型已偏好的姿态附近增加多样性，无法将采样分布<strong>迁移</strong>到不同表位。作者明确指出「drawing more seeds or samples adds variety around the pose the model already favours, but does not relocate it」。</li>
+<li><strong>精确研究问题</strong>: Can we steer diffusion trajectories toward a specified binding site without retraining, using only a candidate epitope map, while provably preserving the pose distribution at a given site and reducing the cost of exploring multiple alignment subsamples from O(KN) to O(N+K)?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：此脉络为「仅本文框架」——基于本文引言与相关工作推断，未经外部核验）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 单体结构预测</td>
+<td>AlphaFold2, ESMFold</td>
+<td>高精度单链预测</td>
+<td>无法处理复合物构象变化</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>2. 复合物共折叠</td>
+<td>AlphaFold-Multimer, AF2Complex</td>
+<td>直接预测复合物结构</td>
+<td>对构象变化大的复合物（如抗体-抗原）精度有限</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>3. 生成式共折叠</td>
+<td>Diffusion models (e.g., RoseTTAFold Diffusion, FrameFlow 类)</td>
+<td>可采样多样构象</td>
+<td>采样分布偏向错误表位</td>
+<td>本文改进对象</td>
+</tr>
+<tr>
+<td>4. 采样增强</td>
+<td>Best-of-N, 增加种子数</td>
+<td>简单、无需训练</td>
+<td>只在原分布附近增多样，不迁移表位</td>
+<td>本文对比基线</td>
+</tr>
+<tr>
+<td>5. 引导式采样</td>
+<td>CAST（本文）</td>
+<td>训练无关、可指定表位、计算高效</td>
+<td>需要候选表位图作为输入</td>
+<td><strong>本文贡献</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>错误表位停靠</td>
+<td>共折叠模型常把抗体停靠在非目标表位</td>
+<td>采样器偏向模型先验分布，无法覆盖正确界面</td>
+<td>Abstract: "They often dock the antibody onto the wrong epitope"</td>
+</tr>
+<tr>
+<td>增加样本无效</td>
+<td>Best-of-N 增加种子/样本只在原姿态附近增多样</td>
+<td>采样分布未迁移，只是局部扰动</td>
+<td>Abstract: "adds variety around the pose the model already favours, but does not relocate it"</td>
+</tr>
+<tr>
+<td>排序器受限于采样</td>
+<td>即使有好的 verifier 也无法选出未采到的表位</td>
+<td>排序器只能从采样器提出的候选中选择</td>
+<td>Abstract: "a verifier cannot select an epitope the sampler never proposed"</td>
+</tr>
+<tr>
+<td>多对齐子样本计算昂贵</td>
+<td>探索 K 个 alignment subsample 需 O(KN) 计算</td>
+<td>每个子样本需独立采样 N 个粒子</td>
+<td>Abstract: "cuts the cost of exploring them from O(KN) to O(N+K)"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>:
+CAST 是一个训练无关（training-free）的采样引导框架。它利用候选表位图（candidate epitope map）构建奖励函数，在扩散模型的采样轨迹中施加「倾斜」（tilting）——即对每一步的噪声预测或坐标更新做偏置，使采样分布向目标表位迁移。同时，通过<strong>跨子样本摊销</strong>（cross-subsample amortisation），将 K 个 alignment subsample 的潜在变量合并为一个引导池，从而将计算成本从 O(KN) 降至 O(N+K)。</p>
+<p><strong>2) 核心洞察</strong>:
+- 采样失败的主因不是<strong>精度不足</strong>而是<strong>覆盖不足</strong>——模型在错误表位附近高度自信，增加样本无法跳出局部吸引域。
+- 引导（steering）应当作用于<strong>采样分布</strong>而非<strong>评分函数</strong>——通过奖励倾斜改变 site marginal（表位边缘分布），同时<strong>可证明地</strong>不改变 site 内的姿态分布（pose at a site）。
+- 多个 alignment subsample 之间存在共享结构信息，可以摊销——不必对每个子样本独立采样，而是将它们的潜在变量合并引导，大幅降低计算成本。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>:
+- 在生成式蛋白质结构预测中，「采样覆盖」与「排序精度」是正交问题——改进采样器本身（而非仅改进排序器）是提升端到端性能的杠杆。
+- 训练无关的引导（reward-based steering）比重新训练更实用——因为表位信息往往是任务特定的，无法在训练时穷举。
+- 摊销（amortisation）思想可推广到其他多假设采样场景——当多个采样轨迹共享底层结构时，合并潜在变量可显著降本。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: 抗体序列、抗原序列、候选表位图（candidate epitope map，指定目标结合位点）</li>
+<li><strong>输出</strong>: 一组抗体-抗原复合物构象（粒子池），其中至少一个粒子位于正确表位且姿态可接受</li>
+<li><strong>模块</strong>:
+  1. <strong>基础扩散模型</strong>: 抗体-抗原共折叠的扩散采样器（具体架构未提供）
+  2. <strong>奖励构建</strong>: 从候选表位图构建奖励函数，衡量当前采样位置与目标表位的接近程度
+  3. <strong>倾斜机制（Tilting）</strong>: 在扩散轨迹的每一步，用奖励梯度偏置采样方向
+  4. <strong>跨子样本摊销（Cross-subsample Amortisation）</strong>: 将 K 个 alignment subsample 的潜在变量合并为一个引导池</li>
+<li><strong>训练</strong>: 无（training-free），仅需推理时引导</li>
+<li><strong>工具</strong>: 未提供具体实现细节</li>
+<li><strong>反馈回路</strong>: 奖励信号在每一步扩散迭代中反馈到采样方向</li>
+<li><strong>假设</strong>: 候选表位图可用（可由实验或预测获得）；基础扩散模型已能生成合理复合物骨架，但表位选择有偏</li>
+</ul>
+<p><strong>文字流程</strong>:
+1. 输入抗体/抗原序列与候选表位图
+2. 初始化 N 个扩散粒子，每个粒子对应一个 alignment subsample 的潜在变量
+3. 在扩散去噪的每一步，计算每个粒子与目标表位的奖励
+4. 用奖励梯度对采样方向施加倾斜，使粒子向目标表位迁移
+5. 通过跨子样本摊销，将 K 个子样本的潜在变量合并为一个引导池，减少重复计算
+6. 迭代至去噪完成，输出粒子池
+7. 用排序器（verifier）从粒子池中选出最终复合物</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础扩散模型</td>
+<td>生成抗体-抗原复合物骨架</td>
+<td>提供初始采样分布</td>
+<td>输入: 序列; 输出: 复合物构象</td>
+<td>未提供具体架构</td>
+<td>无此模块则无采样基础（预期）</td>
+</tr>
+<tr>
+<td>奖励构建</td>
+<td>从表位图量化粒子与目标位点的匹配度</td>
+<td>引导需要可微的偏置信号</td>
+<td>输入: 表位图+当前构象; 输出: 标量奖励</td>
+<td>Abstract: "reward built from a candidate epitope map"</td>
+<td>无奖励则无法引导（预期）</td>
+</tr>
+<tr>
+<td>倾斜机制</td>
+<td>在扩散轨迹中偏置采样方向</td>
+<td>改变 site marginal 而不改变 site 内姿态</td>
+<td>输入: 奖励梯度+当前噪声预测; 输出: 偏置后的更新方向</td>
+<td>Abstract: "provably changes the site marginal but not the pose at a site"</td>
+<td>移除后退化为普通扩散采样（预期）</td>
+</tr>
+<tr>
+<td>跨子样本摊销</td>
+<td>合并 K 个 alignment subsample 的潜在变量</td>
+<td>将 O(KN) 降至 O(N+K)</td>
+<td>输入: K 个子样本潜在变量; 输出: 合并引导池</td>
+<td>Abstract: "cuts the cost from O(KN) to O(N+K)"</td>
+<td>移除后计算成本随 K 线性增长（预期）</td>
+</tr>
+<tr>
+<td>排序器（verifier）</td>
+<td>从粒子池中选出最终复合物</td>
+<td>采样后需选择最优构象</td>
+<td>输入: 粒子池; 输出: 排名最高的复合物</td>
+<td>Abstract: "a verifier must then rank it above the alternatives"</td>
+<td>本文不改进此模块，但依赖其存在（预期）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：本文未提供消融实验数据，以上「移除后影响」均为 [Analysis] 预期推断，非实测结果。</em></p>
+<h2>09 关键公式符号</h2>
+<p>本文为预印本，提供的材料中未包含具体公式推导。基于摘要描述，可推断以下关键概念（标注为 [Analysis] 推断，非原文公式）：</p>
+<table>
+<thead>
+<tr>
+<th>符号/概念</th>
+<th>含义</th>
+<th>用途</th>
+<th>直觉</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O(KN) → O(N+K)</td>
+<td>计算复杂度从 K×N 降至 N+K</td>
+<td>衡量采样成本</td>
+<td>摊销后无需对每个子样本独立采样</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>site marginal</td>
+<td>表位边缘分布</td>
+<td>衡量采样器覆盖目标表位的概率</td>
+<td>引导改变的是「停靠在哪」而非「怎么停」</td>
+<td>Abstract: "changes the site marginal but not the pose at a site"</td>
+</tr>
+<tr>
+<td>DockQ</td>
+<td>复合物质量指标（0-1）</td>
+<td>评估预测复合物与真实结构的相似度</td>
+<td>越高越好，0.23 为可接受，0.49 为中等</td>
+<td>Results 中 max DockQ 数值</td>
+</tr>
+<tr>
+<td>CAPRI-medium quality</td>
+<td>CAPRI 中等质量阈值</td>
+<td>定义预测是否达到可用水平</td>
+<td>用于判断采样是否成功</td>
+<td>Abstract: "fails to reach CAPRI-medium quality"</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：原文未提供完整公式，以上为基于摘要的概念性推断。</em></p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集与规模</strong>:
+- CFA50: 50 个难度平衡的抗体-抗原复合物靶标
+- 评估预算: 720 个结构（matched budget）
+- 另有 1,000 个种子的运行作为对照</p>
+<p><strong>指标</strong>:
+- 可接受姿态数（acceptable pose count）: 达到 CAPRI 可接受质量以上的复合物数
+- 平均 max DockQ: 每个靶标上最佳粒子的 DockQ 的平均值</p>
+<p><strong>基线</strong>:
+- Best-of-N: 从 N 个样本中选最佳的传统策略</p>
+<p><strong>评测协议</strong>:
+- 在 720 结构预算下对比 CAST 与 Best-of-N
+- 在 21 个 1,000 种子运行无法达到 CAPRI-medium 的困难靶标上单独评估</p>
+<p><strong>实验列表</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CFA50 全靶标评估</td>
+<td>CAST 在匹配预算下优于 Best-of-N</td>
+<td>720 结构, 4 个 conditioning</td>
+<td>CAST 36/50 可接受 vs Best-of-N 26/50</td>
+<td>CAST 显著提升表位覆盖</td>
+<td>未提供统计显著性检验</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>平均 max DockQ</td>
+<td>CAST 提升复合物质量</td>
+<td>720 结构</td>
+<td>CAST 0.373 vs Best-of-N 0.322 (+15.8%)</td>
+<td>CAST 不仅增加覆盖还提升质量</td>
+<td>未提供方差或置信区间</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>困难靶标子集</td>
+<td>CAST 在困难案例上有效</td>
+<td>21 个 1,000 种子失败的靶标, 720 结构</td>
+<td>CAST 平均 max DockQ 0.370, 18/21 可接受 vs Best-of-N 9/21</td>
+<td>CAST 能挽救采样器无法覆盖的案例</td>
+<td>未说明 18/21 中是否包含全部 9 个 Best-of-N 成功的</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>计算效率</td>
+<td>摊销降低计算成本</td>
+<td>对比 O(KN) 与 O(N+K)</td>
+<td>理论复杂度降低</td>
+<td>摊销有效</td>
+<td>未提供实际 wall-clock 时间对比</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>高预算对比</td>
+<td>CAST 在高预算下仍优于 Best-of-N</td>
+<td>提高 latent count 与样本数</td>
+<td>CAST 达 0.457, 超过所有 Best-of-N 预算</td>
+<td>CAST 的引导优势随预算增加而保持</td>
+<td>未说明 Best-of-N 的最大预算值</td>
+<td>Abstract</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文仅解决「采样覆盖」问题——即确保采样器提出正确表位的复合物。排序（verifier）问题不在本文范围内。</li>
+<li><strong>oracle/真值输入</strong>: 需要候选表位图作为输入。这意味着 CAST 依赖外部表位信息（实验或预测获得），并非完全无监督。</li>
+<li><strong>端到端状态</strong>: 本文是采样端改进，端到端性能还取决于排序器质量。若排序器无法从 CAST 的粒子池中选出正确复合物，端到端收益可能被抵消。</li>
+<li><strong>算力成本</strong>: 摊销将计算从 O(KN) 降至 O(N+K)，但实际 wall-clock 时间未报告。</li>
+<li><strong>历史数据依赖</strong>: 基础扩散模型可能有训练数据偏差，CAST 的引导无法完全消除模型先验中的系统性偏差。</li>
+<li><strong>模型依赖</strong>: 结果依赖于基础扩散模型的质量。若基础模型完全无法生成合理复合物骨架，引导也无济于事。</li>
+<li><strong>最难情形</strong>: 21 个 1,000 种子失败的靶标中，CAST 达到 18/21 可接受，但仍有 3 个失败——说明引导并非万能。</li>
+<li><strong>群体/领域边界</strong>: 结果仅在抗体-抗原复合物上验证，未推广到其他蛋白-蛋白相互作用。</li>
+<li><strong>不确定性</strong>: 未提供统计显著性检验、置信区间或多次运行的标准差。</li>
+<li><strong>有边界的复述</strong>: CAST 在抗体-抗原共折叠中，以 720 结构预算将可接受姿态数从 26/50 提升至 36/50，平均 max DockQ 从 0.322 提升至 0.373，且计算成本低于 Best-of-N 的 5.3 倍。此结论限于 CFA50 基准、有候选表位图输入、且依赖基础扩散模型质量的条件下成立。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中，作者未明确列出局限性。摘要仅提及方法本身的设计与结果。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限，基于摘要推断）:
+- CAST 需要候选表位图作为输入——这本身是一种约束，因为表位信息可能不可得或不准确。
+- 作者将问题限定为「site coverage」——即只解决采样覆盖，不解决排序问题。
+- 作者承认「a verifier cannot select an epitope the sampler never proposed」——暗示排序器是必要的下游组件。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需要候选表位图作为输入</td>
+<td>表位图可能来自实验或预测，若预测不准，引导可能将采样器推向错误表位</td>
+<td>这引入了对上游表位预测的依赖，可能限制实际部署</td>
+<td>测试 CAST 在表位图有噪声/错误时的鲁棒性</td>
+<td>Abstract: "reward built from a candidate epitope map"</td>
+</tr>
+<tr>
+<td>仅报告 max DockQ</td>
+<td>max DockQ 是「最佳粒子」指标，可能高估实际性能——若排序器无法选出该最佳粒子，端到端性能可能远低于此</td>
+<td>采样改进的收益可能被排序器瓶颈抵消</td>
+<td>报告 top-1 或 top-5 DockQ，或端到端（采样+排序）性能</td>
+<td>Abstract: "raises mean max DockQ"</td>
+</tr>
+<tr>
+<td>未报告统计显著性</td>
+<td>36/50 vs 26/50 的差异是否显著未知</td>
+<td>小样本（50 靶标）下差异可能不稳健</td>
+<td>提供置信区间或 bootstrap 分析</td>
+<td>Abstract 未提供统计检验</td>
+</tr>
+<tr>
+<td>摊销机制细节未披露</td>
+<td>摘要未说明如何具体合并 K 个子样本的潜在变量，可能存在信息损失</td>
+<td>摊销的代价（如姿态多样性下降）未评估</td>
+<td>对比摊销前后姿态多样性指标</td>
+<td>Abstract: "Amortising K alignment-subsample latents into one steered pool"</td>
+</tr>
+<tr>
+<td>与 Best-of-N 的对比公平性</td>
+<td>Best-of-N 的 N 值、采样策略未详细说明</td>
+<td>若 Best-of-N 未调优，对比可能不公</td>
+<td>提供 Best-of-N 的详细配置和超参数</td>
+<td>Abstract 仅提及 "matched 720 structures"</td>
+</tr>
+<tr>
+<td>基础扩散模型未指定</td>
+<td>不同基础模型下 CAST 的增益可能不同</td>
+<td>方法可迁移性未知</td>
+<td>在多个基础模型上测试 CAST</td>
+<td>未提供基础模型信息</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:</p>
+<ol>
+<li>
+<p><strong>采样覆盖 vs 排序精度分离</strong>: 在蛋白质复合物预测中，采样器覆盖正确界面是排序器工作的前提。这一「先覆盖、后排序」的视角可迁移到其他构象采样任务（如 MD 模拟中的增强采样、构象生成中的多样性控制）。</p>
+</li>
+<li>
+<p><strong>训练无关的奖励引导</strong>: CAST 展示了无需重新训练即可偏置扩散模型采样的可行性。这对蛋白质结构预测领域尤为重要——因为表位/结合位点信息往往是任务特定的，无法在训练时穷举。可迁移到：分子对接中的结合位点引导、构象生成中的功能态偏置。</p>
+</li>
+<li>
+<p><strong>摊销思想降低多假设采样成本</strong>: 将 K 个 alignment subsample 的潜在变量合并为一个引导池，从 O(KN) 降至 O(N+K)。这一摊销策略可推广到任何需要探索多个假设的采样场景，如 ensemble docking、多构象 MD 模拟的初始化。</p>
+</li>
+<li>
+<p><strong>「倾斜」改变边缘分布而非条件分布</strong>: CAST 的核心洞察是引导应改变「停靠在哪」（site marginal）而不改变「怎么停」（pose at a site）。这一区分在蛋白质设计中也有对应——设计应改变「结合哪个位点」而不破坏「结合模式」。</p>
+</li>
+<li>
+<p><strong>困难案例的定向评估</strong>: 作者专门评估了 21 个 1,000 种子失败的靶标，这种「失败案例聚焦」的评估策略值得借鉴——比全靶标平均更能揭示方法的真实增益。</p>
+</li>
+<li>
+<p><strong>计算预算的显式匹配</strong>: 在 matched budget 下对比（720 结构），避免「更多计算换更好结果」的混淆。这是采样方法评估的重要方法论。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold-Multimer (Evans et al., 2022)</strong>: 判别式共折叠模型的代表，其已知局限之一是对构象变化大的复合物（如抗体-抗原）精度有限。本文的生成式采样视角是对这一局限的补充——不改进判别器，而是改进采样覆盖。</li>
+<li><strong>扩散模型在蛋白质设计中的应用 (e.g., Watson et al., 2023, RFdiffusion)</strong>: RFdiffusion 展示了扩散模型可生成功能性蛋白质。本文的引导机制可视为 RFdiffusion 类方法的「可控生成」扩展——通过奖励引导而非条件输入来控制生成位点。</li>
+<li><strong>增强采样方法 (e.g., metadynamics, umbrella sampling)</strong>: MD 模拟中的增强采样通过偏置势引导系统跨越能垒。CAST 的「倾斜」思想与偏置势有概念相似性，但作用于扩散模型的噪声空间而非物理势能面。</li>
+<li><strong>Best-of-N 采样策略</strong>: 这是生成模型中的常见基线，本文明确指出其局限——增加样本不迁移分布。这与「增加 MD 模拟时长不保证探索新构象」的观察一致。</li>
+<li><strong>表位预测方法 (e.g., DiscoTope, BepiPred)</strong>: CAST 依赖候选表位图，这与表位预测方法形成上下游关系。表位预测的精度直接影响 CAST 的引导质量。</li>
+<li><strong>DockQ 与 CAPRI 评估体系</strong>: 本文使用 DockQ 和 CAPRI 质量标准，这是复合物预测领域的标准评估工具，与 AlphaFold-Multimer 等方法的评估一致。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 表位图噪声鲁棒性分析
+   - <strong>来源局限/观察</strong>: CAST 依赖候选表位图，但摘要未讨论表位图不准确时的表现
+   - <strong>核心假设</strong>: CAST 在表位图有噪声时仍能保持部分引导效果，但存在噪声阈值
+   - <strong>初步方法</strong>: 在 CFA50 上对表位图施加不同程度的空间扰动（平移、扩大、随机噪声），测量 CAST 的 max DockQ 衰减曲线
+   - <strong>验证方式</strong>: 对比不同噪声水平下 CAST vs Best-of-N 的性能差距
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 引导强度自适应调度
+   - <strong>来源局限/观察</strong>: CAST 的倾斜强度是固定的，但扩散过程早期与晚期对引导的敏感度不同
+   - <strong>核心假设</strong>: 在扩散早期施加强引导（快速迁移到目标表位）、晚期减弱引导（保持姿态质量）可进一步提升性能
+   - <strong>初步方法</strong>: 设计时间相关的引导权重函数，在 CFA50 上网格搜索最优调度
+   - <strong>验证方式</strong>: 对比固定引导 vs 自适应调度的 max DockQ 和可接受姿态数
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 摊销引导用于多表位同时覆盖
+   - <strong>来源局限/观察</strong>: CAST 针对单一目标表位引导，但实际中可能同时考虑多个候选表位
+   - <strong>核心假设</strong>: 摊销框架可扩展为同时引导多个表位，生成覆盖多个候选位点的粒子池
+   - <strong>初步方法</strong>: 将 K 个子样本分配到不同表位目标，用摊销池统一引导
+   - <strong>验证方式</strong>: 评估多表位覆盖率和各表位上的 max DockQ
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 引导信号与排序器联合优化
+   - <strong>来源局限/观察</strong>: 本文只改进采样器，排序器是外部的。但采样分布的改变可能影响排序器的判别边界
+   - <strong>核心假设</strong>: 将排序器的梯度信号纳入引导奖励，可形成采样-排序的闭环优化
+   - <strong>初步方法</strong>: 在 CAST 的奖励中叠加排序器对当前粒子的评分梯度
+   - <strong>验证方式</strong>: 端到端（采样+排序）性能对比
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 跨任务迁移的摊销引导
+   - <strong>来源局限/观察</strong>: CAST 的引导是针对抗体-抗原的，但摊销思想可能迁移到其他蛋白-蛋白相互作用
+   - <strong>核心假设</strong>: 摊销引导框架可泛化到一般蛋白复合物，只需替换表位图为结合位点图
+   - <strong>初步方法</strong>: 在一般蛋白-蛋白复合物基准（如 Docking Benchmark 5.5）上测试 CAST 的变体
+   - <strong>验证方式</strong>: 对比 CAST 变体 vs 标准扩散采样的成功率和 DockQ
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors introduce CAST, a training-free method that steers diffusion-based antibody-antigen co-folding trajectories toward a specified binding site using a reward built from a candidate epitope map. They claim provable properties of the steering target, computational savings via amortisation, and substantial improvements in docking accuracy over Best-of-N sampling on the CFA50 benchmark.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; quantitative results reported for CFA50 targets, including acceptable pose counts, mean max DockQ values, and compute comparisons</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, mathematical derivations, benchmark details, baseline configurations, code, and all figures or tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a conceptually interesting approach to a well-recognised problem in antibody-antigen co-folding, namely the failure to sample the correct epitope. The proposed method, CAST, addresses site coverage via a steering mechanism and claims both theoretical guarantees and empirical gains. However, the evidence provided in the abstract is insufficient to assess the validity of the theoretical claims, the robustness of the empirical results, or the generalisability of the method. Several key details are missing, including the nature of the candidate epitope map, the definition of the reward, the precise meaning of "alignment-subsample latents," and the statistical significance of the reported improvements. The abstract is promising but the case is not established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational structural biologists, machine learning researchers working on protein structure prediction, and developers of antibody design tools would be interested. The problem of epitope selection is central to therapeutic antibody development, and a method that improves site coverage without additional training could have practical utility in virtual screening and design pipelines.</li>
+<li><strong>Major strengths</strong> The problem addressed is clearly defined and practically important. The proposed method is training-free, which is a practical advantage. The theoretical claim that steering changes the site marginal but not the pose at a site is interesting and, if proven, would be a valuable contribution. The amortisation argument for computational savings is also appealing.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "The sampler approximates an ideal target whose tilt provably changes the site marginal but not the pose at a site."</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Concern</strong> The abstract states a provable property of the ideal target but provides no statement of the theorem, its assumptions, or a proof sketch. The relationship between the ideal target and the practical approximation is also unspecified.</li>
+<li><strong>Why it matters</strong> This is a central theoretical claim that distinguishes the method from heuristic steering. Without the theorem and its conditions, the reader cannot judge whether the property holds in realistic settings or whether the approximation preserves it.</li>
+<li><strong>Resolution test</strong> Provide the formal statement of the theorem, its assumptions, and a proof or a clear reference. Demonstrate, either analytically or empirically, that the approximation preserves the stated property on relevant test cases.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility and evidence quality</li>
+<li><strong>Claim pointer</strong> "At a matched 720 structures and 4 conditionings, CAST holds an acceptable pose on 36 of the 50 difficulty-balanced CFA50 targets against 26 for Best-of-N, and raises mean max DockQ from 0.322 to 0.373, a gain of 15.8%."</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Concern</strong> The abstract reports a single comparison point with no error bars, no statistical tests, and no description of how the 50 targets were selected or balanced. The baseline "Best-of-N" is not fully specified in terms of sampling strategy, number of seeds, or compute allocation.</li>
+<li><strong>Why it matters</strong> Without measures of variance or significance, the reported gains could be within noise. The benchmark selection and baseline configuration materially affect the comparison, and the reader cannot assess whether the improvement is robust.</li>
+<li><strong>Resolution test</strong> Provide per-target results, confidence intervals or significance tests, a full description of the benchmark construction, and a precise specification of the baseline compute and sampling protocol.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Clarity and completeness of method</li>
+<li><strong>Claim pointer</strong> "Amortising K alignment-subsample latents into one steered pool cuts the cost of exploring them from O(KN) to O(N+K) for a pool of N particles."</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Concern</strong> The terms "alignment-subsample latents" and "steered pool" are not defined. The complexity claim is stated without derivation or algorithmic detail. It is unclear what operation is being amortised and under what conditions the complexity bound holds.</li>
+<li><strong>Why it matters</strong> The computational advantage is a key selling point. Without a clear algorithmic description, the complexity claim cannot be verified, and the practical implementation remains opaque.</li>
+<li><strong>Resolution test</strong> Provide a precise algorithmic description, define all terms, and give a step-by-step derivation of the complexity bound. Clarify the conditions under which the bound is valid.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generality and external validity</li>
+<li><strong>Claim pointer</strong> "On CFA50 CAST also matches the best Best-of-N allocation of 720 structures, at 1.5x less compute."</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Concern</strong> All reported results are on a single benchmark, CFA50. The abstract does not discuss whether the method requires a known or predicted epitope map, how sensitive it is to the quality of that map, or how it would perform on other benchmarks or on targets with multiple plausible epitopes.</li>
+<li><strong>Why it matters</strong> The utility of the method depends on its robustness to the input epitope map and its performance beyond one benchmark. The abstract does not address these factors.</li>
+<li><strong>Resolution test</strong> Report results on additional benchmarks, analyse sensitivity to the quality of the candidate epitope map, and discuss scenarios where the method might fail or underperform.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The term "site coverage" is used but not formally defined. The distinction between "site coverage" and "pose accuracy" is central to the paper, and a precise definition would help.</li>
+<li><strong>Required correction</strong> Define "site coverage" explicitly, for example in terms of the fraction of targets where the correct epitope is sampled above a DockQ threshold.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Baseline specification</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The baseline "Best-of-N" is mentioned but the number of seeds, the sampling protocol, and the compute accounting are not specified.</li>
+<li><strong>Required correction</strong> Specify the exact protocol for Best-of-N, including how compute is measured and how the comparison is matched.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation</li>
+<li><strong>Affected element</strong> Quantitative claims</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The phrase "5.3x the compute and trailing by 20.1%" is ambiguous. It is unclear whether the 20.1% refers to a relative or absolute difference in DockQ.</li>
+<li><strong>Required correction</strong> Clarify the basis of the percentage and report the underlying values.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Related work</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The abstract does not situate the method relative to existing epitope-conditioned or guided sampling approaches.</li>
+<li><strong>Required correction</strong> Add a brief statement in the abstract or introduction that distinguishes CAST from prior guided sampling methods.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The theoretical claim that steering changes the site marginal but not the pose at a site is unsupported in the abstract, as no theorem statement or proof is provided.</li>
+<li>The computational complexity claim of O(N+K) is unsupported without an algorithmic description.</li>
+<li>The reported empirical improvements are unsupported by statistical measures or per-target data.</li>
+<li>The claim that "Best-of-N flattens" is a qualitative statement without supporting data.</li>
+<li>The generalisability of the method beyond CFA50 is not assessable from the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

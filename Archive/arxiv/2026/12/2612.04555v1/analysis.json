@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.04555v1",
+  "title": "GPA: Generative Population Annealing for Test-Time Sequence Design with Pretrained Generative Models",
+  "authors": "Anirban Sarkar; Alejandra Duran; Peter K Koo",
+  "journal": "",
+  "published_date": "2026-12-02",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 6,
+  "one_liner_zh": "该文提出生成式群体退火（GPA）方法，用于在预训练生成模型下进行测试时序列设计，虽以DNA序列为对象，但其退火序贯蒙特卡洛采样框架可迁移至蛋白质序列设计，与蛋白质结构计算课题相关但非直接针对蛋白质结构。",
+  "abstract": "Oracle-guided biological sequence design must improve predicted function without moving outside the sequence distribution where the oracle is trustworthy. We introduce Generative Population Annealing (GPA), a test-time sampler for sequence design with a frozen generator and frozen oracle. GPA uses established annealed sequential Monte Carlo machinery in an outer loop over completed sequences. Effective sample size determines the reward increment, after which sequences are reweighted, systematically resampled, and mutated through a model-specific operation supplied by the frozen generator. The terminal population is retained for downstream selection. A reward-tilted prior provides the theoretical reference; practical variants modify the proposal or objective to trade activity, specificity, fidelity, and diversity. Across enhancer and promoter benchmarks, GPA scales to thousands of sequences and is competitive with inference-time samplers, gradient-based editors, tree-search diffusion, and reward-fine-tuned generators. The same inference loop is evaluated with masked discrete-diffusion and autoregressive DNA generators. Within a fixed inference configuration, varying the terminal reward temperature produces different activity-fidelity operating points without reward-specific generator fine-tuning. We characterize this trade-off together with the contributions of population search and downstream selection. Specialized baselines retain higher raw activity, accessibility, or diversity at their own operating points. Cross-oracle evaluation tests transfer to a held-out predictor, and a sequence-level audit finds shorter homopolymer runs than Ctrl-DNA in the HepG2 design pools (5.1 bp mean maximum run versus 20.9 bp). All validation remains computational.",
+  "abstract_zh": "Oracle引导的生物序列设计必须在不偏离oracle可信赖的序列分布的前提下，提升预测功能。我们引入了生成式群体退火（Generative Population Annealing, GPA），这是一种用于序列设计的测试时采样器，配备冻结的生成器和冻结的oracle。GPA在已完成序列的外循环中，利用成熟的退火序贯蒙特卡洛机制。有效样本量决定奖励增量，随后序列被重新加权、系统重采样，并通过冻结生成器提供的模型特定操作进行突变。最终群体被保留用于下游选择。奖励倾斜先验提供理论参考；实际变体修改提议或目标，以权衡活性、特异性、保真度和多样性。在增强子和启动子基准测试中，GPA可扩展至数千条序列，并与推理时采样器、基于梯度的编辑器、树搜索扩散和奖励微调生成器相竞争。同一推理循环在掩蔽离散扩散和自回归DNA生成器上进行了评估。在固定推理配置下，改变终端奖励温度可产生不同的活性-保真度工作点，而无需针对奖励的生成器微调。我们表征了这一权衡，以及群体搜索和下游选择的贡献。专门基线在其自身工作点上保持更高的原始活性、可及性或多样性。跨oracle评估测试了对保留预测器的迁移能力，序列级审计发现HepG2设计池中同聚物运行长度短于Ctrl-DNA（平均最大运行长度5.1 bp对比20.9 bp）。所有验证仍为计算性的。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2612.04555v1",
+  "source_url": "https://arxiv.org/abs/2612.04555v1",
+  "paper_page_path": "papers/arxiv/2612.04555v1/index.html"
+}

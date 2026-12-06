@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract
+- **Shared manuscript claim summary** The authors report a computational and experimental workflow combining random forest classification models and two molecular docking protocols to identify novel dual-target inhibitors of HPPD and PPO. Six candidate compounds were selected, and two of these, ZPX-2 and ZPX-3, are claimed to show potential as dual-target herbicides based on herbicidal activity and crop safety experiments.
+- **Visible evidence base** Abstract text only. No figures, tables, methods details, or experimental data are provided.
+- **Missing materials affecting confidence** Full methods for model construction and validation, docking protocol details, compound structures, molecular dynamics simulation parameters and results, herbicidal activity data, crop safety data, statistical analyses, and any comparison with known inhibitors.
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful integrated virtual screening strategy for dual-target herbicide discovery. However, the current evidence base is insufficient to evaluate the validity of the computational models, the robustness of the screening results, or the strength of the experimental claims. The central conclusion that ZPX-2 and ZPX-3 are potential dual-target herbicides is not supported by the data presented in the abstract alone.
+- **Who would be interested in the results, and why** Researchers in agrochemical discovery, computational drug and pesticide design, and herbicide resistance management would be interested. The combination of machine learning and structure-based screening for dual-target inhibitors is a relevant methodological contribution if the underlying validation is sound.
+- **Major strengths** The dual-target approach addresses a real problem in herbicide resistance. The combination of ligand-based machine learning and structure-based docking is a reasonable strategy for expanding chemical space. The inclusion of molecular dynamics and experimental validation indicates an attempt to move beyond purely computational predictions.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The random forest classification model was constructed according to the physicochemical properties of HPPD and PPO active compounds and employed to screen compounds.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** No information is provided on the training data, feature selection, model performance metrics, cross-validation, or external validation of the random forest models. Without these details, the reliability of the model predictions cannot be assessed.
+  - **Why it matters** The screening outcome depends entirely on the predictive quality of the models. If the models are overfitted or poorly validated, the selected compounds may not be credible starting points.
+  - **Resolution test** Provide model performance statistics, validation strategy, and a clear description of the training and test sets.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** Two molecular docking protocols were selected for virtual screening based on HPPD and PPO protein structure information.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract does not specify which docking programs, scoring functions, protein structures, or binding site definitions were used. The criteria for selecting the two protocols are also not stated.
+  - **Why it matters** Docking results are highly sensitive to these choices. Without this information, the reproducibility and reliability of the docking-based screening cannot be evaluated.
+  - **Resolution test** Describe the docking software, protein preparation, binding site definition, scoring function, and the rationale for protocol selection.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** ZPX-2 and ZPX-3 exhibited the potential dual-target herbicides based on herbicidal activity and crop safety experiments.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** No quantitative data are provided for herbicidal activity, crop safety, or target selectivity. The term "potential" is vague, and it is unclear whether these compounds inhibit both HPPD and PPO in vitro or in vivo, or whether the observed effects are due to off-target mechanisms.
+  - **Why it matters** The central claim of the study is that these compounds are dual-target herbicides. Without dose-response data, selectivity data, and crop safety metrics, this claim is not established.
+  - **Resolution test** Provide IC50 or EC50 values for both targets, selectivity indices, herbicidal efficacy data, and crop safety measurements with appropriate statistical analysis.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The phrase "A novel HPPD and PPO inhibitor was discovered" is stated without qualification, which overstates the findings given that only "potential" activity is later claimed.
+  - **Required correction** Rephrase to reflect the preliminary nature of the findings, for example "A novel scaffold with potential dual HPPD and PPO inhibitory activity was identified."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Molecular dynamics simulation
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The molecular dynamics simulation is mentioned but no results or conclusions from it are described.
+  - **Required correction** Either state the key findings from the simulation or remove the mention if it does not contribute to the abstract's conclusions.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Compound naming
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The compounds are referred to as ZPX-2 and ZPX-3 without any structural context or relationship to the six selected candidates.
+  - **Required correction** Clarify how ZPX-2 and ZPX-3 relate to the six compounds obtained from the combined screening.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3
+- **Assessment against Nature-style criteria** Originality: The combination of machine learning and docking for dual-target herbicide discovery is not entirely new but may offer a useful variation. Scientific importance: The problem of herbicide resistance is significant, but the importance of this specific contribution cannot be assessed without validation data. Interdisciplinary readership: The work spans computational chemistry, structural biology, and agrochemistry, which could appeal to a broad audience if well executed. Technical soundness: Not assessable from the abstract due to missing methodological details. Readability for nonspecialists: The abstract is concise and generally understandable, though some terms and claims require more context.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible workflow but lacks the data needed to support the central claims. A full manuscript with detailed methods and quantitative results would be required for a supportive assessment.
+
+## Risk / unsupported claims
+- The claim that a "novel HPPD and PPO inhibitor was discovered" is unsupported because no structural or activity data are provided.
+- The claim that ZPX-2 and ZPX-3 "exhibited the potential dual-target herbicides" is unsupported because no quantitative experimental data are presented.
+- The effectiveness of the random forest models and docking protocols is not assessable from the abstract.
+- The molecular dynamics simulation is mentioned but its contribution to the conclusions is not described.

@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report that targeted mutations at the HisH-HisF interface of imidazole glycerol phosphate synthase (IGPS) differentially alter allosteric activation. The hK181A mutation disrupts a salt bridge with fD98 and increases basal glutaminase activity and substrate affinity, while hR18A disrupts a salt bridge with fE71 and weakens effector-induced activation. NMR relaxation dispersion and molecular dynamics simulations indicate that hK181A remodels millisecond-timescale dynamics and enhances sampling of catalytically competent conformations. Network and energy decomposition analyses suggest redistribution of allosteric communication pathways.
+- **Visible evidence base** Abstract text only; no experimental details, numerical data, statistical analyses, or methodological descriptions provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, NMR data and fitting parameters, MD simulation protocols and convergence criteria, network analysis methodology, interaction-energy decomposition details, statistical treatment, and any control experiments
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting approach to engineering allosteric regulation through interface mutations in a well-studied enzyme system. The central observation that two different salt-bridge disruptions produce opposite functional outcomes is potentially valuable. However, the abstract alone provides insufficient methodological detail and quantitative evidence to evaluate the robustness of the claims. The link between dynamics remodeling and functional output is asserted rather than demonstrated, and the mechanistic interpretation relies heavily on computational analyses whose validation criteria are not described. The work may be of interest to the enzymology and protein engineering communities, but the case as presented is not fully established from the supplied material.
+- **Who would be interested in the results, and why** Enzymologists studying allosteric mechanisms, protein engineers interested in reprogramming enzyme function, and computational biologists working on dynamic allostery. The demonstration that specific interface contacts act as tunable gates for allosteric output could inform rational design strategies for other multi-subunit enzymes.
+- **Major strengths** The study addresses a fundamental question about how individual interfacial contacts contribute to allosteric communication. The use of two mutations targeting distinct salt bridges provides a comparative framework that reveals functional asymmetry. The integration of NMR dynamics, MD simulations, and network analysis represents a multi-pronged approach that, if properly executed, could provide a comprehensive picture.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The claim that hK181A "converts IGPS into a constitutively more active enzyme, increasing basal glutaminase activity and substrate affinity" is presented without quantitative data.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract reports increased basal activity and substrate affinity for hK181A but provides no kinetic parameters, fold changes, or statistical significance. Without these values, the magnitude and reliability of the effect cannot be assessed.
+  - **Why it matters** The central functional claim underpins the entire mechanistic interpretation. If the activity increase is modest or within experimental noise, the conclusion that hK181A creates a constitutively active enzyme would be unsupported.
+  - **Resolution test** Provide kinetic parameters (kcat, KM, kcat/KM) for wild-type and both mutants under basal and activated conditions, with replicates and error estimates.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Mechanistic support
+  - **Claim pointer** The claim that hK181A "remodels millisecond-timescale dynamics throughout HisF, consistent with molecular dynamics simulations indicating enhanced sampling of catalytically competent conformations" links NMR dynamics to functional output.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract states that NMR and MD results are "consistent" but does not specify how this consistency was established. No correlation metrics, overlap coefficients, or direct comparisons between experimental and simulated populations are described. The phrase "catalytically competent conformations" is not operationally defined.
+  - **Why it matters** The mechanistic narrative depends on establishing that the observed dynamics changes are causally related to the activity increase. Mere consistency between two methods does not demonstrate causation, and the absence of a defined relationship weakens the central thesis.
+  - **Resolution test** Show quantitative agreement between NMR-derived populations and MD-sampled states, and demonstrate that the identified conformations are catalytically relevant through additional experiments or structural analysis.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The claim that "network traffic analysis and interaction-energy decomposition further indicate redistribution of the structural and energetic responses associated with long-range allosteric communication" is presented as supporting evidence.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** No details are given for the network analysis or energy decomposition methods. It is unclear what "traffic" means in this context, how networks were constructed, what energy terms were decomposed, or how statistical significance was assessed.
+  - **Why it matters** These computational analyses are used to support the mechanistic interpretation. Without methodological transparency, the reader cannot evaluate whether the results are robust or whether the interpretation is overreaching.
+  - **Resolution test** Describe the network construction and analysis parameters, define the energy decomposition scheme, and provide uncertainty estimates or validation against independent methods.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract text
+  - **Issue** The prefix convention for h and f is explained parenthetically after the first mutant is introduced, which may confuse readers encountering hR18A later.
+  - **Required correction** Define the prefix convention at first use before introducing any mutant names.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Effector response
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract states that hR18A "weakens effector-induced activation" but does not specify whether this is a partial reduction or complete loss, nor whether basal activity is affected.
+  - **Required correction** Quantify the degree of weakening and state whether basal activity changes for hR18A.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretive caution
+  - **Affected element** Generalization
+  - **Evidence pointer** Abstract text
+  - **Issue** The concluding statement that "interface reengineering can be used to rationally reprogram allosteric output" is a broad generalization based on two mutations in one enzyme.
+  - **Required correction** Soften the claim to reflect the specific system studied, or provide additional evidence for generalizability.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (quantitative functional data missing), R1-M2 (no defined link between dynamics and function), R1-M3 (computational methods not described)
+- **Assessment against Nature-style criteria** 
+  - Originality: The concept of using interface mutations to rewire allosteric output is not entirely new, but the specific focus on salt-bridge asymmetry in IGPS may offer a fresh perspective. The originality cannot be fully assessed from the abstract alone.
+  - Scientific importance: If the claims are fully supported, the work could contribute to understanding allosteric mechanisms and to protein engineering. However, the importance is currently tempered by the lack of quantitative evidence.
+  - Interdisciplinary readership: The topic bridges enzymology, structural biology, and computational biophysics, which could attract a broad audience. The abstract is written in a way that is largely accessible to nonspecialists.
+  - Technical soundness: Cannot be evaluated from the abstract. The absence of methodological details and quantitative data prevents assessment of experimental and computational rigor.
+  - Readability for nonspecialists: The abstract is generally clear and well structured, though some terms such as "network traffic analysis" and "interaction-energy decomposition" are introduced without explanation.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framework is promising and the system is well chosen, but the abstract does not provide sufficient quantitative or methodological detail to support the central claims. A full evaluation would require the complete manuscript.
+
+## Risk / unsupported claims
+- The claim that hK181A produces a "constitutively more active enzyme" is unsupported without kinetic parameters and statistical analysis.
+- The claim that NMR dynamics and MD simulations are "consistent" is unsupported without defined comparison metrics.
+- The claim that network and energy analyses indicate "redistribution" of allosteric communication is unsupported without methodological details.
+- The general statement about "rationally reprogram allosteric output" extends beyond the evidence presented for two mutations in one enzyme.

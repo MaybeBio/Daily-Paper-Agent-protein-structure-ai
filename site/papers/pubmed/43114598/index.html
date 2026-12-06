@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Per-residue optimisation of protein structures: rapid alternative to local optimisation with constrained alpha carbons. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Per-residue optimisation of protein structures: rapid alternative to local optimisation with constrained alpha carbons.</h1>
+      <div class="meta">Schindler, Ondrej; Svoboda, Tomas; Bucekova, Gabriela; Svobodova, Radka</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of cheminformatics</span>
+        · 2026-12-01
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43114598/">原文</a>
+      </div>
+      <p class="one-liner">提出一种基于残基子结构划分的蛋白质结构局部优化方法，使用GFN-FF力场线性加速优化，可快速提升AlphaFold预测结构的局部质量，属于蛋白质结构计算优化但方法创新有限。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">In recent years, the number of known protein structures has increased significantly. Predictive algorithms and experimental methods provide the global topology and fold of proteins with high accuracy. However, the local quality of the protein structures, including bond lengths, angles, and positions of individual atoms, often lacks the same level of precision due to, for example, the accuracy of the predictive algorithms or the resolution of the experiments. For this reason, protein structures are usually optimised by a force field prior to their application in further research sensitive to structural quality. Protein structure optimisation, however, is computationally challenging. In this paper, we introduce a method Per-residue optimisation of protein structures: Rapid alternative to local optimisation with constrained alpha carbons (PROPTIMUS RAPHAN), which is applicable to any force field. Rather than optimising the entire protein structure at once, PROPTIMUS RAPHAN divides the structure into overlapping residual substructures and optimises each substructure individually. This approach results in computational time that scales linearly with the size of the structure. Additionally, we present PROPTIMUS RAPHAN GFN-FF , a reference implementation of our method employing a generic, almost QM-accurate force field, GFN-FF. We tested PROPTIMUS RAPHAN GFN-FF on 461 AlphaFold DB structures and demonstrated that our approach achieves results comparable to the optimisation of the structure with constrained alpha carbons in significantly less time.Scientific contribution The main contribution of this work is the PROPTIMUS RAPHAN method and its reference parallelisable implementation PROPTIMUS RAPHAN GFN-FF . Because the time requirement increases linearly with the size of the structure, PROPTIMUS RAPHAN GFN-FF optimises on average 5,000 atoms per hour on the CPU used for testing. Therefore, prior to any research sensitive to protein structure quality, our method can be employed to obtain protein structures closer to QM-accuracy.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">近年来，已知蛋白质结构的数量显著增加。预测算法和实验方法能够以高精度提供蛋白质的全局拓扑结构和折叠方式。然而，蛋白质结构的局部质量，包括键长、键角及单个原子的位置，往往因预测算法的精度或实验的分辨率等因素而缺乏同等水平的精确性。因此，在将蛋白质结构应用于对结构质量敏感的研究之前，通常需要通过力场对其进行优化。然而，蛋白质结构优化在计算上具有挑战性。本文介绍了一种方法——蛋白质结构的逐残基优化：受约束α碳的局部优化的快速替代方案（PROPTIMUS RAPHAN），该方法适用于任何力场。PROPTIMUS RAPHAN并非一次性优化整个蛋白质结构，而是将结构划分为重叠的残基子结构，并分别优化每个子结构。这种方法使得计算时间随结构大小线性增长。此外，我们提出了PROPTIMUS RAPHAN GFN-FF，这是我们方法的一个参考实现，采用了一种通用的、几乎达到量子力学精度的力场GFN-FF。我们在461个AlphaFold DB结构上测试了PROPTIMUS RAPHAN GFN-FF，并证明我们的方法在显著更短的时间内达到了与受约束α碳优化结构相当的结果。科学贡献：本工作的主要贡献在于PROPTIMUS RAPHAN方法及其参考并行化实现PROPTIMUS RAPHAN GFN-FF。由于时间需求随结构大小线性增加，PROPTIMUS RAPHAN GFN-FF在用于测试的CPU上平均每小时优化5,000个原子。因此，在任何对蛋白质结构质量敏感的研究之前，我们的方法可用于获得更接近量子力学精度的蛋白质结构。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Per-residue optimisation of protein structures: rapid alternative to local optimisation with constrained alpha carbons</li>
+<li><strong>作者</strong>：Schindler, Ondrej; Svoboda, Tomas; Bucekova, Gabriela; Svobodova, Radka</li>
+<li><strong>单位</strong>：未提供（致谢提及 CEITEC Masaryk University, ELIXIR CZ）</li>
+<li><strong>期刊/平台</strong>：Journal of Cheminformatics</li>
+<li><strong>年份</strong>：2026-12-01</li>
+<li><strong>论文类型</strong>：方法学（Methodology）</li>
+<li><strong>领域</strong>：蛋白质结构优化、计算化学、力场方法</li>
+<li><strong>关键词</strong>：蛋白质结构优化、per-residue optimisation、GFN-FF、AlphaFold、约束α碳</li>
+<li><strong>DOI/arXiv</strong>：10.1186/s13321-026-01303-5</li>
+<li><strong>代码</strong>：补充材料中提供（Python 实现）</li>
+<li><strong>数据</strong>：补充材料中提供（461 个 AlphaFold DB 结构）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>课题方向定位</strong>：本文属于「蛋白质结构相关计算研究 × 物理模拟」方向，聚焦于蛋白质结构局部优化的计算效率问题，提出一种基于分治策略的逐残基优化方法，作为传统约束α碳全局优化的快速替代方案。该方法与 AI 结构预测（AlphaFold）输出后处理直接相关，可作为 AI 预测结构精修管线中的物理模拟组件。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 PROPTIMUS RAPHAN 方法，通过将蛋白质分解为逐残基的重叠子结构并独立优化，以线性计算复杂度实现与约束α碳全局优化（GFN-FF_Cα）高度一致（原子位置 MAD 0.074 Å）的局部优化结果，同时显著降低内存需求（最大结构仅需 0.5 GB RAM）。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在不牺牲优化质量的前提下，克服蛋白质力场优化中计算复杂度随体系大小二次增长（O(N²)）的瓶颈？</li>
+<li><strong>为什么重要</strong>：AlphaFold DB 已提供超过 2 亿个预测结构，这些结构在用于对接、MD 模拟、QM/MM 等下游计算前通常需要局部优化。传统约束α碳优化方法虽然有效，但计算成本随蛋白质尺寸急剧增长，限制了其在大型蛋白质上的应用。</li>
+<li><strong>现有方法不足</strong>：约束α碳的全局优化方法（如 GFN-FF_Cα）虽然能保持蛋白质整体折叠，但单点能量计算和整体优化过程具有二次计算复杂度，对大型蛋白质（&gt;10,000 原子）内存和时间消耗巨大。</li>
+<li><strong>精确研究问题（Can...?）</strong>：Can a divide-and-conquer per-residue optimisation strategy achieve comparable accuracy to global constrained-alpha-carbon optimisation while reducing computational complexity from quadratic to linear?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络基于本文 Introduction 与参考文献，属「经外部核验」的领域发展框架）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验结构测定</td>
+<td>X-ray crystallography, Cryo-EM</td>
+<td>高精度</td>
+<td>耗时、成本高、覆盖有限</td>
+</tr>
+<tr>
+<td>AI 结构预测</td>
+<td>AlphaFold [3,4], ESM [5]</td>
+<td>大规模覆盖（&gt;7 亿结构）</td>
+<td>局部结构质量（侧链、键长键角）不够精确</td>
+</tr>
+<tr>
+<td>力场优化</td>
+<td>约束α碳优化 [12,15]</td>
+<td>保持整体折叠、改善局部质量</td>
+<td>二次计算复杂度，大型蛋白质内存/时间消耗大</td>
+</tr>
+<tr>
+<td>分治策略</td>
+<td>Cover approach [18-20]（用于部分原子电荷计算）</td>
+<td>线性复杂度、可并行</td>
+<td>此前仅用于静态结构电荷计算，未用于动态结构优化</td>
+</tr>
+<tr>
+<td><strong>本文位置</strong></td>
+<td><strong>PROPTIMUS RAPHAN</strong></td>
+<td><strong>线性复杂度 + 力场无关 + 可并行</strong></td>
+<td><strong>局部优化（仅到最近能量极小值）</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算复杂度高</td>
+<td>约束α碳优化时间随原子数二次增长</td>
+<td>全局优化需同时考虑所有原子间的相互作用</td>
+<td>Introduction: "force field methods still retain their quadratic computational complexity"</td>
+</tr>
+<tr>
+<td>内存消耗大</td>
+<td>15/461 个结构超出 196 GB 内存限制</td>
+<td>全局优化需存储和处理大规模体系的能量与梯度信息</td>
+<td>Datasets 节: "for 15 structures it exceeded our operating memory limit of 196 GB"</td>
+</tr>
+<tr>
+<td>AI 预测结构局部质量不足</td>
+<td>键长、键角、侧链互作不精确</td>
+<td>ML 方法主要优化 α 碳位置，对局部化学细节预测精度有限</td>
+<td>Introduction: "detailed characteristics of amino acid side chains... are not predicted with the same precision"</td>
+</tr>
+<tr>
+<td>下游应用对结构质量敏感</td>
+<td>对接、QSPR、QM/MM 结果受结构质量影响</td>
+<td>局部几何误差会传播到下游计算</td>
+<td>Introduction: "Applications sensitive to structure quality are, for example, docking, QSPR modelling..."</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：将蛋白质按残基分解为重叠子结构（每个残基及其邻域），对每个子结构独立进行 GFN-FF 力场优化，然后从优化后的子结构中提取中心残基的原子坐标，重建完整蛋白质结构。迭代进行直至收敛。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：蛋白质的局部化学环境（键长、键角、侧链互作）主要由局部相互作用决定，长程弱相互作用（如范德华力、静电）对局部几何的影响可以通过重叠子结构部分捕获。通过将全局优化问题分解为局部子问题，可以在保持精度的同时将计算复杂度从 O(N²) 降为 O(N)。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：分治策略（divide-and-conquer）在蛋白质结构优化中的成功应用表明，对于具有局部主导相互作用模式的生物大分子体系，将全局问题分解为可独立求解的局部子问题是一种有效的计算加速策略。这一思想可迁移至 AI 结构预测的后处理、MD 模拟的局部能量最小化、以及基于深度学习的构象精修等场景。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质三维结构（PDB 格式，需含氢原子）</li>
+<li><strong>输出</strong>：优化后的蛋白质结构（PDB 格式）</li>
+<li><strong>核心模块</strong>：
+  1. <strong>子结构构建</strong>：对每个残基，生成包含该残基所有原子及 6 Å（第二轮 8 Å）范围内所有原子的子结构；确保切割键为 C-C 键
+  2. <strong>原子分类</strong>：子结构中原子分为优化原子（中心残基除 α 碳和 N-H 肽键原子外的所有原子）、柔性原子（4 Å 内非 α 碳原子）和约束原子（其余原子）
+  3. <strong>独立优化</strong>：每个子结构用 GFN-FF 力场 + ALPB 隐式溶剂模型独立优化，限制优化步数（随迭代递增）
+  4. <strong>结构重建</strong>：从优化后的子结构中提取中心残基的优化原子坐标，更新目标结构
+  5. <strong>迭代收敛</strong>：重复上述步骤，逐步排除已收敛残基，直至所有残基收敛</li>
+<li><strong>工具</strong>：Python、Biopython、RDKit、xtb（GFN-FF）</li>
+<li><strong>并行化</strong>：子结构独立优化可并行执行</li>
+<li><strong>假设</strong>：局部化学环境主要由短程相互作用决定；重叠子结构足以捕获关键相互作用</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>子结构构建</td>
+<td>为每个残基生成局部环境</td>
+<td>将全局优化分解为局部问题</td>
+<td>输入：完整结构；输出：N 个子结构</td>
+<td>Methods 节描述；基于 Cover approach [18-20]</td>
+<td>无法分解问题，回到全局优化</td>
+</tr>
+<tr>
+<td>原子分类</td>
+<td>区分可优化、柔性、约束原子</td>
+<td>保持子结构间一致性，避免边界效应</td>
+<td>输入：子结构；输出：三类原子标记</td>
+<td>Methods 节描述</td>
+<td>边界原子过度移动，结构不连续</td>
+</tr>
+<tr>
+<td>独立优化</td>
+<td>对每个子结构进行力场优化</td>
+<td>核心计算步骤</td>
+<td>输入：子结构+原子分类；输出：优化后子结构</td>
+<td>Methods 节描述；GFN-FF [16]</td>
+<td>无法获得优化后坐标</td>
+</tr>
+<tr>
+<td>结构重建</td>
+<td>从子结构提取中心残基坐标</td>
+<td>组装最终优化结构</td>
+<td>输入：N 个优化后子结构；输出：完整优化结构</td>
+<td>Methods 节描述</td>
+<td>无法生成完整输出</td>
+</tr>
+<tr>
+<td>迭代收敛</td>
+<td>重复优化直至稳定</td>
+<td>提高精度，处理边界效应</td>
+<td>输入：当前结构；输出：收敛结构</td>
+<td>Methods 节描述；两轮不同参数</td>
+<td>单轮精度不足</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>（本文为方法学论文，未使用数学公式描述方法；核心指标为 MAD（Mean Absolute Deviation），为统计量而非公式）</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：461 个 AlphaFold DB v4 预测结构（Swiss-Prot 序列），大小范围 200-5,000 重原子（筛选后），最大结构 9,940 原子</li>
+<li><strong>基线</strong>：GFN-FF_Cα（全局约束α碳优化）</li>
+<li><strong>指标</strong>：MAD（原子位置、键长、键角、二面角、ϕ/ψ/ω/χ1）</li>
+<li><strong>评测协议</strong>：三种优化流程对比：(1) GFN-FF_Cα；(2) PROPTIMUS RAPHAN_GFN-FF；(3) PROPTIMUS RAPHAN_GFN-FF + GFN-FF_Cα 组合</li>
+<li><strong>硬件</strong>：单颗 AMD EPYC 9454 CPU</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构相似性</td>
+<td>PROPTIMUS RAPHAN 与 GFN-FF_Cα 结果高度一致</td>
+<td>SET_RAPHAN vs SET_Cα</td>
+<td>原子位置 MAD 0.074 Å；键长 MAD 0.075 pm；键角 MAD 0.136°；二面角 MAD 1.61°</td>
+<td>两种方法产生高度相似的结构</td>
+<td>不能证明在能量景观上等价</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>相对原始结构改进</td>
+<td>PROPTIMUS RAPHAN 显著改善局部质量</td>
+<td>SET_ORIG vs SET_Cα</td>
+<td>原子位置 MAD 0.407 Å；键长 MAD 4.851 pm；键角 MAD 2.071°；二面角 MAD 111.1°</td>
+<td>原始结构存在显著局部几何误差</td>
+<td>—</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>组合优化</td>
+<td>组合方法进一步接近 GFN-FF_Cα 局部极小值</td>
+<td>SET_RAPHAN vs SET_RAPHAN+Cα</td>
+<td>原子位置 MAD 0.033 Å；键长 MAD 0.063 pm；键角 MAD 0.080°；二面角 MAD 0.66°</td>
+<td>组合方法可达到 GFN-FF_Cα 的局部极小值</td>
+<td>不能证明组合方法优于单独 GFN-FF_Cα</td>
+<td>Table 2</td>
+</tr>
+<tr>
+<td>计算效率</td>
+<td>PROPTIMUS RAPHAN 线性扩展</td>
+<td>时间 vs 原子数</td>
+<td>平均速度 5,000 原子/小时；最小 3,600 原子/小时</td>
+<td>线性计算复杂度</td>
+<td>未与 GFN-FF_Cα 直接对比时间</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>内存效率</td>
+<td>PROPTIMUS RAPHAN 内存友好</td>
+<td>最大结构 9,940 原子</td>
+<td>仅需 0.5 GB RAM（单 CPU）；3 GB（16 CPU）</td>
+<td>内存消耗极低</td>
+<td>未与 GFN-FF_Cα 直接对比内存</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>氢键分析</td>
+<td>PROPTIMUS RAPHAN 增加氢键数量</td>
+<td>原始 vs 优化后</td>
+<td>原始结构平均增加 18.7%；AMBER19 优化后增加 9.4%</td>
+<td>优化改善氢键网络</td>
+<td>不能证明氢键增加与功能相关</td>
+<td>Table 3</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对蛋白质结构的<strong>局部优化</strong>（local optimisation），即从给定初始结构出发寻找最近的能量极小值，不涉及全局构象搜索或折叠问题。</li>
+<li><strong>输入依赖</strong>：需要含氢原子的 PDB 格式结构；AlphaFold 预测结构需先加氢。</li>
+<li><strong>力场依赖</strong>：方法本身力场无关，但验证仅基于 GFN-FF；其他力场（如 AMBER、CHARMM）的适用性未验证。</li>
+<li><strong>端到端状态</strong>：方法已实现为 Python 工具，但未打包为正式软件发布，仅提供补充材料中的脚本。</li>
+<li><strong>算力成本</strong>：平均 5,000 原子/小时（单 CPU），但未与 GFN-FF_Cα 直接对比时间；内存优势明确（0.5 GB vs 196 GB 上限）。</li>
+<li><strong>边界条件</strong>：需要 PDB 格式（xtb 限制）；多模型 PDB 仅优化第一个模型；不支持生物组装选择。</li>
+<li><strong>有边界的复述</strong>：PROPTIMUS RAPHAN 是一种线性复杂度的局部优化方法，在 461 个 AlphaFold 结构上产生与全局约束α碳优化高度一致的结果（原子位置偏差 0.074 Å），且内存消耗极低；但该方法仅保证到达最近局部极小值，不适用于需要全局构象搜索的场景。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅限 PDB 格式</td>
+<td>xtb 不支持 mmCIF 格式</td>
+<td>未明确提及</td>
+<td>Limitations 节</td>
+</tr>
+<tr>
+<td>仅优化第一个模型</td>
+<td>多模型 PDB 文件只处理第一个</td>
+<td>未明确提及</td>
+<td>Limitations 节</td>
+</tr>
+<tr>
+<td>不支持生物组装选择</td>
+<td>需手动写入 PDB 文件</td>
+<td>使用 gemmi 库可绕过</td>
+<td>Limitations 节</td>
+</tr>
+<tr>
+<td>必须含氢原子</td>
+<td>AlphaFold 结构需先加氢</td>
+<td>使用 PDB2PQR 或 Hydride</td>
+<td>Limitations 节</td>
+</tr>
+<tr>
+<td>仅局部优化</td>
+<td>只到达最近能量极小值</td>
+<td>建议先进行全局优化或构象搜索（如 ROSIE Relax Server）</td>
+<td>Limitations 节</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未与 GFN-FF_Cα 直接对比计算时间</td>
+<td>线性 vs 二次复杂度优势未量化</td>
+<td>核心卖点是速度，但缺乏直接时间对比</td>
+<td>在相同硬件上对相同结构运行两种方法并记录时间</td>
+<td>Results 节仅报告 PROPTIMUS 速度</td>
+</tr>
+<tr>
+<td>结构相似性指标可能掩盖能量差异</td>
+<td>MAD 0.074 Å 很小，但可能对应不同能量态</td>
+<td>下游应用关心的是能量学而非几何偏差</td>
+<td>比较两种方法优化后结构的能量值</td>
+<td>Table 1 仅报告几何指标</td>
+</tr>
+<tr>
+<td>氢键数量增加的解释不唯一</td>
+<td>可能是力场伪影而非真实物理改善</td>
+<td>氢键是结构稳定的关键因素</td>
+<td>与实验结构或 MD 模拟结果交叉验证</td>
+<td>Table 3 无对照实验</td>
+</tr>
+<tr>
+<td>数据集仅含 AlphaFold 预测结构</td>
+<td>未测试实验结构或不同预测方法</td>
+<td>方法泛化性未知</td>
+<td>在 PDB 实验结构、ESMFold 等预测结构上测试</td>
+<td>Datasets 节</td>
+</tr>
+<tr>
+<td>未报告迭代收敛次数</td>
+<td>收敛速度影响实际使用体验</td>
+<td>迭代次数决定总耗时</td>
+<td>报告不同大小蛋白质的迭代次数分布</td>
+<td>Methods 节未提供</td>
+</tr>
+<tr>
+<td>未与 AMBER 等主流力场直接对比</td>
+<td>仅与 GFN-FF_Cα 对比</td>
+<td>实际用户可能使用其他力场</td>
+<td>在相同结构上运行 AMBER 优化并对比</td>
+<td>仅 Table 3 间接涉及 AMBER</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>分治策略在蛋白质优化中的有效性</strong>：将蛋白质分解为重叠子结构独立优化，可以线性复杂度达到与全局优化高度一致的结果。这一策略可迁移至：(a) 大规模蛋白质的 MD 模拟局部能量最小化；(b) 深度学习构象生成模型的物理约束精修；(c) 蛋白质设计中的侧链优化。</p>
+</li>
+<li>
+<p><strong>子结构重叠与边界处理</strong>：6 Å 子结构半径 + 4 Å 柔性原子 + C-C 键切割的组合，有效平衡了局部精度与计算效率。这一参数化策略可迁移至其他基于分治的蛋白质计算任务。</p>
+</li>
+<li>
+<p><strong>迭代收敛与逐步排除策略</strong>：先优化所有残基，然后逐步排除已收敛残基，可显著加速整体收敛。这一策略可迁移至 AI 结构预测的迭代精修管线。</p>
+</li>
+<li>
+<p><strong>力场无关的方法设计</strong>：PROPTIMUS RAPHAN 的核心逻辑与具体力场解耦，可适配不同力场。这一设计思想可迁移至开发通用的结构精修工具。</p>
+</li>
+<li>
+<p><strong>与 AI 预测的互补性</strong>：AlphaFold 预测结构虽整体折叠准确，但局部几何（键长、键角、侧链）存在系统误差。物理力场优化可作为 AI 预测的后处理步骤，这一「AI 预测 + 物理精修」的范式对结构预测、对接、MD 模拟等下游任务均有参考价值。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>Cover approach</strong> [18-20]：本文方法直接基于该分治策略，原用于部分原子电荷计算，本文将其扩展至结构优化场景。</li>
+<li><strong>GFN-FF 力场</strong> [16]：本文使用的力场，为半经验方法，接近 DFT 精度但计算更快。</li>
+<li><strong>AlphaFold DB</strong> [3,4]：本文测试数据来源，代表 AI 结构预测的大规模产出。</li>
+<li><strong>AMBER 力场</strong> [37]：本文在氢键对比实验中使用的传统力场，代表经典 MD 力场。</li>
+<li><strong>ROSIE Relax Server</strong> [30]：作者建议用于全局优化的工具，代表现有结构精修方法。</li>
+<li><strong>PDB2PQR</strong> [28]：本文用于加氢的工具，代表结构预处理流程。</li>
+<li><strong>候选连接方向</strong> [Analysis]：本文的分治优化思想与深度学习的「局部感受野」概念有相似之处，可探索将分治策略与图神经网络（GNN）结合，实现可学习的局部结构优化器。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：基于分治策略的深度学习结构精修器
+   - <strong>来源局限/观察</strong>：PROPTIMUS RAPHAN 依赖 GFN-FF 力场，计算仍受限于力场精度；深度学习可学习更复杂的局部几何修正模式
+   - <strong>核心假设</strong>：GNN 可在子结构级别学习局部几何修正，达到或超过力场优化精度，且推理速度更快
+   - <strong>初步方法</strong>：将 PROPTIMUS RAPHAN 的子结构构建策略与 GNN 结合，训练模型预测子结构优化后的中心残基坐标
+   - <strong>验证方式</strong>：在 AlphaFold DB 结构上对比 GNN 精修与 PROPTIMUS RAPHAN 的 MAD 和计算时间
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：分治策略在 MD 模拟局部最小化中的应用
+   - <strong>来源局限/观察</strong>：PROPTIMUS RAPHAN 仅做静态优化，未利用 MD 模拟的动力学信息
+   - <strong>核心假设</strong>：将分治策略应用于 MD 模拟的周期性局部能量最小化，可加速模拟收敛
+   - <strong>初步方法</strong>：在 MD 模拟的每个时间步或每隔若干步，对高能量区域进行分治局部优化
+   - <strong>验证方式</strong>：对比标准 MD 与分治增强 MD 的构象采样效率和能量收敛速度
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：力场感知的 AI 结构预测后处理管线
+   - <strong>来源局限/观察</strong>：AlphaFold 预测结构局部质量不足，PROPTIMUS RAPHAN 提供了一种解决方案，但需手动选择力场和参数
+   - <strong>核心假设</strong>：可训练一个元学习器，根据输入结构特征自动选择最优的优化策略（力场、子结构参数、迭代次数）
+   - <strong>初步方法</strong>：在多种蛋白质结构上运行不同优化配置，收集性能数据，训练分类器或回归器预测最优配置
+   - <strong>验证方式</strong>：在独立测试集上对比元学习器选择的配置与默认配置的优化质量
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：分治策略与扩散模型结合的构象生成
+   - <strong>来源局限/观察</strong>：PROPTIMUS RAPHAN 仅做局部优化，扩散模型可生成全局构象但局部几何可能不精确
+   - <strong>核心假设</strong>：将分治局部优化作为扩散模型生成过程的精修步骤，可同时保证全局多样性和局部化学合理性
+   - <strong>初步方法</strong>：在扩散模型采样后，对每个样本执行 PROPTIMUS RAPHAN 式局部优化
+   - <strong>验证方式</strong>：对比有无局部优化的生成构象的化学有效性（键长、键角、碰撞）和多样性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (Introduction, Method and implementation, Limitations, Results and Discussion, Conclusion) without supplementary materials or figures beyond those referenced in the text.</li>
+<li><strong>Assessment boundary</strong> Methodological soundness, validity of performance claims, reproducibility of the described approach, and adequacy of the evidence presented for the stated conclusions.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present PROPTIMUS RAPHAN, an iterative per-residue optimisation method for protein structures that partitions a protein into overlapping residue-centred substructures, optimises each independently with the GFN-FF force field, and reconstructs the optimised structure. They claim linear computational scaling with protein size, results comparable to conventional GFN-FF optimisation with constrained alpha carbons, and improved hydrogen-bond recovery relative to unrestrained AMBER19 optimisation.</li>
+<li><strong>Visible evidence base</strong> Tables 1-3, Figures 1-5, and the accompanying text in the Results and Discussion section. The manuscript text references supplementary files for additional data, but these were not provided for review.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary files (datasets, scripts, percentiles, histograms, low-pLDDT exclusion results), the full figure set (only Figure 1 is described in text; Figures 2-5 are referenced but not shown), and any details of the internal testing used to select the 4, 6, and 8 Å distance thresholds.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript describes a practically motivated divide-and-conquer approach to local protein structure optimisation that addresses a real computational bottleneck. The core idea is clearly presented and the implementation is described in sufficient detail to be reproduced. However, the evidence provided in the main text is insufficient to fully substantiate the central claims of accuracy equivalence and linear scaling. The comparison to GFN-FF with constrained alpha carbons is based on geometric similarity metrics only, with no assessment of energetic quality or downstream application performance. The hydrogen-bond analysis is a useful practical demonstration but is limited to a small subset of ten structures. The scaling claim is supported by a single figure without quantitative fitting or statistical analysis. The manuscript would benefit from a more rigorous and complete presentation of the validation data.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational structural biologists and cheminformaticians who work with predicted protein structures and need to refine them prior to downstream applications such as docking, QM/MM calculations, or partial charge derivation. The method is also relevant to developers of force-field-based optimisation workflows who face memory and time constraints with large structures.</li>
+<li><strong>Major strengths</strong> The divide-and-conquer strategy is conceptually simple and directly addresses a known scalability limitation. The method is force-field agnostic in principle, which broadens its applicability. The authors provide a reference implementation and scripts, supporting reproducibility. The use of a large test set (461 structures) spanning a wide size range is a strength, and the comparison to a standard constrained-alpha-carbon optimisation is an appropriate baseline.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency for accuracy claim</li>
+<li><strong>Claim pointer</strong> The manuscript claims that PROPTIMUS RAPHAN produces structures "generally similar" to those from GFN-FF with constrained alpha carbons, with mean absolute deviations of 0.074 Å in atomic positions and 0.075 pm in bond lengths.</li>
+<li><strong>Evidence pointer</strong> Table 1, Section "Comparison of PROPTIMUS RAPHAN GFN-FF and GFN-FF Cα optimised structures"</li>
+<li><strong>Concern</strong> The accuracy claim rests entirely on geometric similarity metrics between two optimised structures. No reference is made to the energy of the resulting structures, the gradient norms, or any physical quality indicator. Two structures can be geometrically close while differing in energetic quality, and the significance of a 0.074 Å mean atomic deviation depends on the context of the downstream application. Furthermore, the comparison is made against a single baseline method, and the manuscript does not report how the deviations are distributed across the test set beyond a single worst-case example.</li>
+<li><strong>Why it matters</strong> The stated purpose of the method is to provide structures suitable for applications sensitive to local quality. Geometric similarity to another optimisation method does not by itself establish that the structures are physically improved or even equivalent in quality. Without an energy-based or application-based validation, the central claim of the manuscript is not fully supported.</li>
+<li><strong>Resolution test</strong> Provide an analysis of the energy distributions of the optimised structures (e.g., GFN-FF total energies before and after optimisation for both methods), or demonstrate equivalent performance in a downstream application such as docking or QM/MM single-point energy calculations on a representative subset. Report the distribution of per-structure deviations, not only the mean.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency for scaling claim</li>
+<li><strong>Claim pointer</strong> The manuscript claims that PROPTIMUS RAPHAN exhibits "linear computational dependence on protein size" and reports an average speed of 5,000 atoms per hour.</li>
+<li><strong>Evidence pointer</strong> Section "Comparison of PROPTIMUS RAPHAN GFN-FF and GFN-FF Cα computational efficiency", Figure 5</li>
+<li><strong>Concern</strong> The linear scaling claim is supported only by a figure showing computation times. No quantitative analysis is presented, such as a fitted scaling exponent, a comparison of the scaling of the two methods on the same hardware, or a statistical measure of the fit. The reported average speed of 5,000 atoms per hour is a single summary statistic that does not convey the variability across the test set, and the manuscript does not report the time for the conventional GFN-FF method on the same structures, which is essential for a meaningful comparison.</li>
+<li><strong>Why it matters</strong> The primary practical advantage claimed for the method is its scalability. If the scaling is not rigorously demonstrated, the central motivation for the method is weakened. A reader cannot assess whether the method is genuinely faster for large structures without a direct comparison and a quantitative scaling analysis.</li>
+<li><strong>Resolution test</strong> Provide a log-log plot of computation time versus number of atoms for both methods, with a fitted power-law exponent and confidence intervals. Report the time for the conventional GFN-FF method on the same test set, and discuss the crossover point where the per-residue method becomes advantageous.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Completeness of methodological description</li>
+<li><strong>Claim pointer</strong> The manuscript states that the distance thresholds of 4, 6, and 8 Å were "selected based on internal testing" and that the method is applicable to any force field.</li>
+<li><strong>Evidence pointer</strong> Section "Method and implementation"</li>
+<li><strong>Concern</strong> The internal testing that led to the choice of the 4, 6, and 8 Å thresholds is not described. No data are shown to justify these values, and the manuscript does not report how sensitive the results are to these parameters. Additionally, the claim of force-field agnosticism is not tested; all results are obtained with GFN-FF only.</li>
+<li><strong>Why it matters</strong> The distance thresholds are central to the method's behaviour, as they determine the size of the substructures and therefore the balance between speed and accuracy. Without a sensitivity analysis, a reader cannot know whether the method is robust to these choices or whether the reported performance is contingent on a narrow parameter range. The force-field agnosticism claim, if it is to be made, requires at least one demonstration with a different force field.</li>
+<li><strong>Resolution test</strong> Provide a sensitivity analysis of the results to the distance thresholds (e.g., a small grid of values) and report the effect on accuracy and speed. If the force-field agnosticism claim is retained, include a demonstration with a second force field, or soften the claim to reflect the current evidence.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Adequacy of the hydrogen-bond validation</li>
+<li><strong>Claim pointer</strong> The manuscript concludes that PROPTIMUS RAPHAN "systematically captures hydrogen bonds and therefore stabilises the protein structures," citing an average increase of 18.7% in detected hydrogen bonds for original structures and 9.4% for AMBER19-optimised structures.</li>
+<li><strong>Evidence pointer</strong> Section "Comparison of PROPTIMUS RAPHAN GFN-FF with AMBER19", Table 3</li>
+<li><strong>Concern</strong> The hydrogen-bond analysis is performed on only 10 structures, selected as the largest for which AMBER19 templates were available. This is a small and potentially biased subset. The manuscript does not report the criteria used for hydrogen-bond detection, the statistical significance of the observed increases, or whether the additional hydrogen bonds are physically plausible. The claim that more hydrogen bonds imply stabilisation is an inference that is not directly tested.</li>
+<li><strong>Why it matters</strong> The hydrogen-bond analysis is the only application-oriented validation in the manuscript. If it is based on a small, non-random subset and lacks statistical rigour, the conclusion that the method improves structural quality is not well supported.</li>
+<li><strong>Resolution test</strong> Expand the hydrogen-bond analysis to a larger, more diverse subset, or report the results for the full test set. Provide the hydrogen-bond detection criteria, a statistical test of the observed differences, and an assessment of whether the newly formed hydrogen bonds are consistent with the local structure.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of terminology</li>
+<li><strong>Affected element</strong> The term "optimised atoms" in the Method section</li>
+<li><strong>Evidence pointer</strong> Section "Method and implementation"</li>
+<li><strong>Issue</strong> The definition of "optimised atoms" is given in a single sentence and is easy to miss. The distinction between optimised, flexible, and constrained atoms is central to the method and should be presented more prominently, possibly with a small schematic or table.</li>
+<li><strong>Required correction</strong> Consider adding a brief summary table or a more detailed explanation of the three atom categories and their roles in the optimisation.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility of the test set</li>
+<li><strong>Affected element</strong> Dataset description</li>
+<li><strong>Evidence pointer</strong> Section "Datasets"</li>
+<li><strong>Issue</strong> The manuscript states that structures were selected from AlphaFold DB v4 for Swiss-Prot sequences, with one random structure per interval of 10 on a size scale from 200 to 5,000 heavy atoms. The selection criteria are described, but the manuscript does not state whether the selection was deterministic or reproducible, nor does it provide the list of UniProt accession numbers in the main text.</li>
+<li><strong>Required correction</strong> Provide the full list of UniProt accession numbers in the supplementary material, and state the random seed or selection procedure to ensure reproducibility.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation of results</li>
+<li><strong>Affected element</strong> Tables 1 and 2</li>
+<li><strong>Evidence pointer</strong> Tables 1 and 2</li>
+<li><strong>Issue</strong> The tables report mean absolute deviations but do not include measures of dispersion, such as standard deviations or percentiles. Given the stated variability in the data, this omission limits the reader's ability to assess the consistency of the results.</li>
+<li><strong>Required correction</strong> Add standard deviations or percentile ranges to the tables, or refer explicitly to the supplementary figures where these are shown.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interpretation of hydrogen-bond results</li>
+<li><strong>Affected element</strong> Section "Comparison of PROPTIMUS RAPHAN GFN-FF with AMBER19"</li>
+<li><strong>Evidence pointer</strong> Table 3</li>
+<li><strong>Issue</strong> The manuscript reports the total number of hydrogen bonds before and after optimisation but does not discuss whether the increase is uniform across structures or driven by a few outliers. The average increase of 18.7% could be misleading if the distribution is skewed.</li>
+<li><strong>Required correction</strong> Report the range and distribution of hydrogen-bond increases across the 10 structures, and discuss any outliers.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Software availability</li>
+<li><strong>Affected element</strong> Section "Method and implementation"</li>
+<li><strong>Evidence pointer</strong> Section "Method and implementation"</li>
+<li><strong>Issue</strong> The manuscript states that the implementation and scripts are provided in the supplementary material, but it does not specify a software repository, versioning, or a persistent identifier such as a DOI. This limits the long-term accessibility of the code.</li>
+<li><strong>Required correction</strong> Provide a persistent repository link (e.g., Zenodo, GitHub with a DOI) and specify the version of the code used for the reported results.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that PROPTIMUS RAPHAN provides "almost QM-accurate" optimisation is not directly supported by the data presented, as no comparison to QM reference calculations is provided.</li>
+<li>The claim of linear computational scaling is not quantitatively demonstrated.</li>
+<li>The claim that the method "systematically captures hydrogen bonds and therefore stabilises the protein structures" is an inference from a small, non-random subset and is not statistically tested.</li>
+<li>The claim that the method is applicable to any force field is untested.</li>
+<li>The statement that the distance thresholds were "selected based on internal testing" is not verifiable without a description of that testing.</li>
+<li>The practical significance of the reported geometric deviations (e.g., 0.074 Å) for downstream applications is not established.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

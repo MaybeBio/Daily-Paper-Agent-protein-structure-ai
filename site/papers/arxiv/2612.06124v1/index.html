@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlanSimArt: Image-Grounded Structural Planning with a Multimodal Large Language Model for Simulation-Ready Articulated Asset Generation · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-low">4</span>
+    <div>
+      <h1>PlanSimArt: Image-Grounded Structural Planning with a Multimodal Large Language Model for Simulation-Ready Articulated Asset Generation</h1>
+      <div class="meta">Xiaoye Wang; Yang Miao; Runyi Yang; Letian Shi; Deheng Zhang; Lei Sun; Luc Van Gool; Danda Pani Paudel</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-03
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.06124v1">原文</a>
+      </div>
+      <p class="one-liner">该文利用多模态大语言模型从单视图图像生成仿真就绪的铰接物体资产，虽涉及结构规划与几何生成，但对象为通用物体而非蛋白质，且方法未直接面向蛋白质结构计算问题，仅算法框架对蛋白结构生成有潜在启发。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Simulation-ready articulated assets require more than visible surfaces: part decomposition, kinematic structure, and physical properties must all be inferred from a single partial view. We observe that an object&#39;s structure can be specified far more coarsely than its geometry, and propose PlanSimArt, which first plans an articulated object and then decodes its geometry under that plan. A multimodal large language model produces an explicit structural plan, comprising part semantics, 3D part layouts, image-space part grounding, joint parameters, and physical attributes. A query-based decoder aggregates contextual representations from the full multimodal conversation with dense image features, enabling parallel prediction of whole-object geometry codes. Since an accurate plan can become a shortcut that allows the geometry decoder to bypass visual evidence, we introduce structural-context corruption during training and supervise decoded shapes with input silhouettes, keeping geometry grounded in visual evidence. The planned layout and decoded shape then condition part synthesis and kinematic assembly, yielding assets directly exportable to URDF and MJCF. On 1,310 objects from PhysXNet and PhysX-Mobility, PlanSimArt achieves the best geometric fidelity and 3D part-layout accuracy among existing methods while remaining competitive in physical-attribute prediction, with roughly $5\times$ less training compute and a $20\times$ faster structured-prediction stage than the strongest prior approach. Its image-space grounding further enables a fully automatic pipeline with negligible loss in quality, and the generated assets support robotic manipulation in reconstructed scenes.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">可用于仿真的关节化资产所需的不只是可见表面：部件分解、运动学结构和物理属性都必须从单一视角中推断出来。我们观察到，物体的结构可以比其几何形状更粗略地指定，并提出PlanSimArt，它首先规划一个关节化物体，然后在该规划下解码其几何形状。一个多模态大语言模型生成显式的结构规划，包括部件语义、3D部件布局、图像空间部件接地、关节参数和物理属性。一个基于查询的解码器从完整的多模态对话中聚合上下文表示，并结合密集图像特征，实现整体物体几何代码的并行预测。由于准确的规划可能成为捷径，使几何解码器绕过视觉证据，我们在训练期间引入结构上下文损坏，并用输入轮廓监督解码形状，使几何保持基于视觉证据。规划的布局和解码后的形状随后调节部件合成和运动学装配，生成可直接导出到URDF和MJCF的资产。在来自PhysXNet和PhysX-Mobility的1,310个物体上，PlanSimArt在现有方法中实现了最佳的几何保真度和3D部件布局准确性，同时在物理属性预测方面保持竞争力，其训练计算量约为最强先前方法的$5\times$更少，结构化预测阶段快$20\times$。其图像空间接地还支持全自动流程，质量损失可忽略不计，生成的资产支持在重建场景中的机器人操作。</div>
+  </section>
+  
+  
+  
+</article>
+</main>
+</body>
+</html>

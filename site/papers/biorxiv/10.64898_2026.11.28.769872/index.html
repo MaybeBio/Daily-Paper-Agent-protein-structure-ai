@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpha-Mod: Structure Prediction of Chemically Modified Peptides Using Machine Learning Force Fields · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Alpha-Mod: Structure Prediction of Chemically Modified Peptides Using Machine Learning Force Fields</h1>
+      <div class="meta">Varun; Jain S; Mehta NK; Raghava GPS</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-30
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.28.769872">原文</a>
+      </div>
+      <p class="one-liner">该文提出Alpha-Mod混合框架，结合AlphaFold2/ESMFold与机器学习力场MACE-OFF23，预测含非天然氨基酸的化学修饰肽三维结构，属于蛋白质结构预测方法创新，与课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Many peptide-based drugs incorporate chemical modifications to improve their stability, bioavailability, and therapeutic properties. Accurate prediction of the tertiary structures of these modified peptides are therefore essential for rational drug design. However, current structure-prediction methods exhibit significant limitations when handling non-canonical amino acids (NCAAs) or exotic chemical modifications. While AlphaFold3 (AF3) supports a broader chemical vocabulary than its predecessor, it remains restricted to a pre-defined set of residues. Conversely, specialized methods like PEPstrMOD2 rely on classical Amber force fields, failing to cover the rapidly expanding, novel chemical space of synthetic therapeutic peptides. Density functional theory (DFT) calculations offer accurate, parameter-free alternatives but are computationally prohibitive for large-scale screening. To bridge this gap, we present Alpha-Mod, an efficient, hybrid framework that couples deep-learning backbone generation with a universal, quantum-accurate Machine Learned Interatomic Potential (MLIP). Alpha-Mod first predicts the native peptide backbone using AlphaFold2 (AF2) or ESMFold, integrates custom chemical modifications via ET-Flow, and subsequently relaxes the modified structure using MACE-OFF23. We benchmarked Alpha-Mod against state-of-the-art methods across three benchmark datasets. On ModPep_257, Alpha-Mod achieved an all-atom Root-Mean-Square Deviation (RMSD) of 4.30 Å, outperforming AF3 (4.89 Å) and PEPstrMOD (5.00 Å), while approaching PEPstrMOD2 (3.83 Å). On ModPep_16, Alpha-Mod achieved an RMSD of 2.87 Å, outperforming PEPstrMOD (5.88 Å) and remaining competitive with PEPstrMOD2 (2.42 Å). Crucially, on the challenging PEPSOLO_23 dataset, Alpha-Mod achieved an RMSD of 6.44 Å, outperforming PEPstrMOD2 (6.53 Å). By eliminating the traditional force-field parameterization bottleneck, Alpha-Mod enables physically rigorous 3D modeling across a broad range of chemically modified linear peptides, including novel alpha-amino-acid-like residues specified by SMILES. The framework is freely available as an open-source repository with an interactive Google Colab notebook at http://github.com/raghavagps/Alpha-Mod , enabling reproducible, browser-based peptide modeling. &lt;h4&gt;Author’s Biography&lt;/h4&gt; Varun holds an integrated BS-MS degree in Biology from the Indian Institute of Science Education and Research (IISER) Pune, India. He conducted his master’s thesis research as an intern in the Department of Computational Biology at the Indraprastha Institute of Information Technology Delhi (IIIT-Delhi), New Delhi, India, where he worked on developing Alpha-Mod for predicting the tertiary structures of chemically modified peptides. Saloni Jain is currently working as a Ph.D. scholar in Computational Biology in the Department of Computational Biology, Indraprastha Institute of Information Technology, New Delhi, India. Naman Kumar Mehta is currently working as a Ph.D. scholar in Computational Biology in the Department of Computational Biology, Indraprastha Institute of Information Technology, New Delhi, India. Gajendra P. S. Raghava is currently working as a Professor in the Department of Computational Biology, Indraprastha Institute of Information Technology, New Delhi, India. &lt;h4&gt;Highlights&lt;/h4&gt; Alpha-Mod enables accurate tertiary structure prediction for peptides containing NCAAs Supports chemically modified linear peptides through SMILES, MAP, or CCD-code input, without a residue-specific parameter library Outperforms AlphaFold3 and PEPstrMOD on ModPep_257 (4.30 Å vs 4.89 Å and 5.00 Å RMSD) Achieves near-PEPstrMOD2 accuracy without requiring AMBER parameters or DFT calculations MACE-OFF23 MLIP refinement reduces steric clashes and improves stereochemical quality</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">许多基于肽的药物通过引入化学修饰来改善其稳定性、生物利用度和治疗特性。因此，准确预测这些修饰肽的三级结构对于合理药物设计至关重要。然而，当前的结构预测方法在处理非天然氨基酸（NCAAs）或特殊化学修饰时表现出显著局限性。尽管AlphaFold3（AF3）相比其前身支持更广泛的化学词汇，但仍仅限于预定义的残基集合。相反，像PEPstrMOD2这样的专门方法依赖于经典的Amber力场，无法覆盖合成治疗肽快速扩展的新颖化学空间。密度泛函理论（DFT）计算提供了准确、无参数的替代方案，但对于大规模筛选而言计算成本过高。为弥合这一差距，我们提出了Alpha-Mod，一种高效的混合框架，将深度学习骨架生成与通用的、量子精度的机器学习原子间势（MLIP）相结合。Alpha-Mod首先使用AlphaFold2（AF2）或ESMFold预测天然肽骨架，通过ET-Flow整合自定义化学修饰，随后使用MACE-OFF23对修饰结构进行松弛。我们在三个基准数据集上将Alpha-Mod与最先进的方法进行了基准测试。在ModPep_257上，Alpha-Mod实现了4.30 Å的全原子均方根偏差（RMSD），优于AF3（4.89 Å）和PEPstrMOD（5.00 Å），同时接近PEPstrMOD2（3.83 Å）。在ModPep_16上，Alpha-Mod实现了2.87 Å的RMSD，优于PEPstrMOD（5.88 Å），并与PEPstrMOD2（2.42 Å）保持竞争力。关键的是，在具有挑战性的PEPSOLO_23数据集上，Alpha-Mod实现了6.44 Å的RMSD，优于PEPstrMOD2（6.53 Å）。通过消除传统力场参数化的瓶颈，Alpha-Mod能够对广泛化学修饰的线性肽（包括由SMILES指定的新型α-氨基酸样残基）进行物理上严谨的3D建模。该框架以开源仓库形式免费提供，并附带交互式Google Colab笔记本，网址为http://github.com/raghavagps/Alpha-Mod，支持可复现的、基于浏览器的肽建模。
+
+&lt;h4&gt;作者简介&lt;/h4&gt; Varun持有印度浦那科学教育与研究学院（IISER）生物学综合BS-MS学位。他在印度新德里Indraprastha信息技术学院（IIIT-Delhi）计算生物学系实习期间完成了硕士论文研究，致力于开发Alpha-Mod以预测化学修饰肽的三级结构。Saloni Jain目前是印度新德里Indraprastha信息技术学院计算生物学系的计算生物学博士生。Naman Kumar Mehta目前是印度新德里Indraprastha信息技术学院计算生物学系的计算生物学博士生。Gajendra P. S. Raghava目前是印度新德里Indraprastha信息技术学院计算生物学系的教授。
+
+&lt;h4&gt;亮点&lt;/h4&gt; Alpha-Mod能够对含有NCAAs的肽进行准确的三级结构预测 支持通过SMILES、MAP或CCD代码输入化学修饰的线性肽，无需残基特异性参数库 在ModPep_257上优于AlphaFold3和PEPstrMOD（4.30 Å对比4.89 Å和5.00 Å RMSD） 在无需AMBER参数或DFT计算的情况下，达到接近PEPstrMOD2的精度 MACE-OFF23 MLIP精修减少了空间冲突并改善了立体化学质量</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Alpha-Mod: Structure Prediction of Chemically Modified Peptides Using Machine Learning Force Fields</li>
+<li><strong>作者</strong>：Varun; Jain S; Mehta NK; Raghava GPS</li>
+<li><strong>单位</strong>：Indraprastha Institute of Information Technology Delhi (IIIT-Delhi), New Delhi, India（作者单位，据作者简介）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：方法学论文（预印本）</li>
+<li><strong>领域</strong>：蛋白质/多肽结构预测 × 机器学习力场（MLIP）</li>
+<li><strong>关键词</strong>：化学修饰多肽、非规范氨基酸（NCAA）、结构预测、机器学习力场、MACE-OFF23、AlphaFold2、ET-Flow</li>
+<li><strong>DOI/arXiv</strong>：10.64898/2026.11.28.769872</li>
+<li><strong>代码</strong>：http://github.com/raghavagps/Alpha-Mod（含 Google Colab notebook）</li>
+<li><strong>数据</strong>：ModPep_257、ModPep_16、PEPSOLO_23 三个基准数据集（具体下载链接未提供）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI/深度学习」交叉方向，聚焦于化学修饰多肽（含 NCAA）的三级结构预测。其核心贡献在于将深度学习骨干生成（AF2/ESMFold）与通用机器学习原子间势（MACE-OFF23）结合，绕开传统力场参数化瓶颈，为结构预测中「非标准化学空间」问题提供了一种可迁移的混合框架。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>针对含非规范氨基酸或化学修饰的多肽，Alpha-Mod 用 AF2/ESMFold 预测骨干、ET-Flow 整合修饰、MACE-OFF23 做结构弛豫，在三个基准集上达到 2.87–6.44 Å 的全原子 RMSD，其中在 PEPSOLO_23 上超过 PEPstrMOD2，且无需 AMBER 参数或 DFT 计算。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何准确预测含非规范氨基酸（NCAA）或化学修饰的多肽三级结构？</li>
+<li><strong>为什么重要</strong>：多肽药物常引入化学修饰以提升稳定性、生物利用度和治疗性质；准确的三级结构是理性药物设计的前提。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>AlphaFold3（AF3）虽支持更广化学词汇，但仍限于预定义残基集合，无法覆盖新型修饰。</li>
+<li>PEPstrMOD2 依赖经典 Amber 力场，无法覆盖快速扩展的合成治疗多肽化学空间。</li>
+<li>DFT 计算准确但计算成本过高，不适合大规模筛选。</li>
+<li><strong>精确研究问题</strong>：能否构建一个无需残基特异性参数库、无需 DFT 计算的混合框架，在含 NCAA 的线性多肽上达到接近或超过现有专用方法的预测精度？</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文引言及作者论述整理，标注为「仅本文框架」，未经外部系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典力场方法</td>
+<td>PEPstrMOD / PEPstrMOD2</td>
+<td>对标准残基有效；PEPstrMOD2 精度较高</td>
+<td>依赖 Amber 参数，无法覆盖新型 NCAA/修饰</td>
+<td>本文对比基线之一</td>
+</tr>
+<tr>
+<td>深度学习端到端预测</td>
+<td>AlphaFold2 / ESMFold</td>
+<td>对天然蛋白/多肽骨干预测精度高</td>
+<td>不支持非标准残基</td>
+<td>本文骨干生成模块</td>
+</tr>
+<tr>
+<td>扩展化学词汇的深度方法</td>
+<td>AlphaFold3</td>
+<td>支持比 AF2 更广的化学词汇</td>
+<td>仍限于预定义残基集合</td>
+<td>本文主要对比对象</td>
+</tr>
+<tr>
+<td>量子化学方法</td>
+<td>DFT</td>
+<td>无参数、精度高</td>
+<td>计算成本过高，不适合大规模筛选</td>
+<td>本文明确避免的路径</td>
+</tr>
+<tr>
+<td>机器学习力场</td>
+<td>MACE-OFF23</td>
+<td>量子精度、通用、无需体系特定参数</td>
+<td>需要合理初始结构</td>
+<td>本文的弛豫/精修模块</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现有方法无法覆盖 NCAA/修饰化学空间</td>
+<td>AF3 限于预定义残基集；PEPstrMOD2 依赖 Amber 力场</td>
+<td>传统力场需要为每个新残基手工参数化，无法跟上合成多肽化学空间扩展速度</td>
+<td>摘要：「AF3 ... remains restricted to a pre-defined set of residues」「PEPstrMOD2 rely on classical Amber force fields, failing to cover the rapidly expanding ... chemical space」</td>
+</tr>
+<tr>
+<td>DFT 精度高但不可扩展</td>
+<td>大规模筛选不可行</td>
+<td>计算成本过高</td>
+<td>摘要：「DFT calculations offer accurate, parameter-free alternatives but are computationally prohibitive for large-scale screening」</td>
+</tr>
+<tr>
+<td>修饰多肽结构预测精度不足</td>
+<td>现有方法在修饰多肽上 RMSD 偏高</td>
+<td>缺乏统一的、可处理任意修饰的物理精修手段</td>
+<td>摘要中基准对比结果（Alpha-Mod 在 ModPep_257 上 4.30 Å vs AF3 4.89 Å）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：三段式流水线——AF2/ESMFold 预测天然骨干 → ET-Flow 将化学修饰整合到骨干 → MACE-OFF23（通用 MLIP）对修饰后结构做物理弛豫。</p>
+<p><strong>2) 核心洞察</strong>：将「骨干预测」与「侧链/修饰建模」解耦。骨干预测由深度学习完成（对天然序列高度准确），而修饰的物理合理性由通用 MLIP 保证——MLIP 不需要针对每个新残基手工参数化，从而绕开传统力场的参数化瓶颈。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：对于「超出训练分布」的化学实体（如 NCAA），与其扩展深度学习模型的化学词汇表（数据稀缺、成本高），不如将生成任务与物理精修任务分离，用通用物理势（MLIP）兜底。这一「生成-精修」解耦策略可能适用于其他涉及非标准化学实体的结构建模问题。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：多肽序列（含修饰信息，可通过 SMILES、MAP 或 CCD-code 指定修饰/NCAA）</li>
+<li><strong>输出</strong>：修饰后多肽的全原子三级结构（3D 坐标）</li>
+<li><strong>模块</strong>：
+  1. 骨干预测模块：AF2 或 ESMFold（预测未修饰序列的骨干结构）
+  2. 修饰整合模块：ET-Flow（将 NCAA/化学修饰整合到骨干上）
+  3. 结构弛豫模块：MACE-OFF23（MLIP，对整合后的结构做物理弛豫，消除立体冲突、改善立体化学质量）</li>
+<li><strong>训练</strong>：未提及端到端训练；各模块均为预训练模型（AF2/ESMFold、ET-Flow、MACE-OFF23），未见针对本任务的微调描述。</li>
+<li><strong>工具</strong>：开源代码 + Google Colab notebook（浏览器端可复现）</li>
+<li><strong>假设</strong>：① 未修饰骨干可由 AF2/ESMFold 准确预测；② ET-Flow 能正确将修饰整合到骨干；③ MACE-OFF23 作为通用 MLIP 能对含 NCAA 的结构提供合理的物理弛豫，无需体系特定参数。</li>
+<li><strong>流程</strong>：序列 → AF2/ESMFold 骨干预测 → ET-Flow 修饰整合 → MACE-OFF23 弛豫 → 最终全原子结构。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AF2/ESMFold 骨干预测</td>
+<td>生成未修饰多肽的骨干结构</td>
+<td>深度学习对天然序列骨干预测精度高，为后续修饰整合提供骨架</td>
+<td>输入：序列；输出：骨干坐标</td>
+<td>摘要：「predicts the native peptide backbone using AlphaFold2 (AF2) or ESMFold」</td>
+<td>[预期] 骨干质量下降将直接影响最终结构精度；无此模块则需从头建模，精度不可控</td>
+</tr>
+<tr>
+<td>ET-Flow 修饰整合</td>
+<td>将 NCAA/化学修饰嫁接到骨干上</td>
+<td>骨干预测器不支持非标准残基，需要专门模块处理修饰</td>
+<td>输入：骨干 + 修饰规格（SMILES/MAP/CCD-code）；输出：含修饰的全原子结构</td>
+<td>摘要：「integrates custom chemical modifications via ET-Flow」</td>
+<td>[预期] 移除后无法处理 NCAA/修饰，框架退化为普通多肽预测器</td>
+</tr>
+<tr>
+<td>MACE-OFF23 弛豫</td>
+<td>对修饰后结构做物理精修</td>
+<td>消除整合过程中产生的立体冲突，改善立体化学质量</td>
+<td>输入：ET-Flow 输出的粗结构；输出：弛豫后的全原子结构</td>
+<td>摘要：「relaxes the modified structure using MACE-OFF23」「reduces steric clashes and improves stereochemical quality」</td>
+<td>[预期] 移除后结构可能有立体冲突、立体化学质量下降，RMSD 可能恶化（具体数值未提供）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：文中未提供各模块的独立消融实验数据，上述「预期影响」为 [Analysis] 推断，非实测结果。</p>
+</blockquote>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用。</strong> 本文为方法学/基准测试论文，提供的材料中未包含数学公式或算法伪代码。评价指标（RMSD）为领域标准定义，无需额外公式说明。</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- ModPep_257：257 个含修饰多肽（规模据名称推断，具体构成未详述）
+- ModPep_16：16 个含修饰多肽
+- PEPSOLO_23：23 个含修饰多肽（据名称推断，具体构成未详述）</p>
+<p><strong>指标</strong>：全原子 RMSD（Å）</p>
+<p><strong>基线</strong>：AlphaFold3（AF3）、PEPstrMOD、PEPstrMOD2</p>
+<p><strong>评测协议</strong>：在三个基准集上对比 Alpha-Mod 与基线方法的全原子 RMSD</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ModPep_257 基准</td>
+<td>Alpha-Mod 在含修饰多肽上优于 AF3 和 PEPstrMOD</td>
+<td>对比 AF3、PEPstrMOD、PEPstrMOD2</td>
+<td>Alpha-Mod 4.30 Å；AF3 4.89 Å；PEPstrMOD 5.00 Å；PEPstrMOD2 3.83 Å</td>
+<td>Alpha-Mod 优于 AF3 和 PEPstrMOD，但未超过 PEPstrMOD2</td>
+<td>不能声称 Alpha-Mod 在所有基准上最优</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>ModPep_16 基准</td>
+<td>Alpha-Mod 在较小基准上具有竞争力</td>
+<td>对比 PEPstrMOD、PEPstrMOD2</td>
+<td>Alpha-Mod 2.87 Å；PEPstrMOD 5.88 Å；PEPstrMOD2 2.42 Å</td>
+<td>Alpha-Mod 大幅优于 PEPstrMOD，接近 PEPstrMOD2</td>
+<td>样本量小（16），统计显著性未报告</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>PEPSOLO_23 基准</td>
+<td>Alpha-Mod 在挑战性数据集上超过 PEPstrMOD2</td>
+<td>对比 PEPstrMOD2</td>
+<td>Alpha-Mod 6.44 Å；PEPstrMOD2 6.53 Å</td>
+<td>Alpha-Mod 在此数据集上超过 PEPstrMOD2</td>
+<td>差异较小（0.09 Å），显著性未报告</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：各数据集的详细构成、误差棒、统计检验、计算资源消耗等未在提供的材料中详述。</p>
+</blockquote>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对线性多肽（linear peptides），含 NCAA 或化学修饰（alpha-amino-acid-like residues，由 SMILES 指定）。不涵盖环肽、非 alpha-氨基酸骨架或其他复杂修饰类型。</li>
+<li><strong>Orcale/真值输入</strong>：修饰信息需由用户以 SMILES、MAP 或 CCD-code 提供；框架不自动识别修饰类型。</li>
+<li><strong>端到端状态</strong>：三段式流水线，各模块独立预训练，未见端到端联合训练或微调。</li>
+<li><strong>算力成本</strong>：未报告具体计算资源消耗；但作者声称「efficient」且提供 Colab notebook，暗示中等算力可运行。</li>
+<li><strong>历史数据依赖</strong>：骨干预测依赖 AF2/ESMFold 的训练数据分布；MLIP 依赖 MACE-OFF23 的训练覆盖范围。</li>
+<li><strong>模型依赖</strong>：结果受限于所选骨干预测器（AF2/ESMFold）和 MLIP（MACE-OFF23）的各自性能。</li>
+<li><strong>不确定性</strong>：三个基准集规模较小（257/16/23），未报告方差或置信区间；PEPSOLO_23 上相对 PEPstrMOD2 的优势（0.09 Å）可能不具统计显著性。</li>
+<li><strong>最难情形</strong>：PEPSOLO_23 上所有方法 RMSD 均较高（&gt;6 Å），提示该数据集包含更具挑战性的修饰类型。</li>
+<li><strong>有边界的复述</strong>：Alpha-Mod 在三个含修饰多肽基准集上达到 2.87–6.44 Å 的全原子 RMSD，在 ModPep_257 上优于 AF3 和 PEPstrMOD，在 PEPSOLO_23 上优于 PEPstrMOD2，但未在 ModPep_257/16 上超过 PEPstrMOD2；其适用范围为 SMILES/MAP/CCD-code 可描述的线性多肽修饰。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要 + 作者简介 + Highlights）中，未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 框架针对「linear peptides」设计，未提及环肽或非线性拓扑。
+- 修饰类型限于「alpha-amino-acid-like residues specified by SMILES」，未覆盖所有可能的化学修饰。
+- 基准数据集规模有限（257/16/23），且未报告统计显著性检验。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准集规模小（16–257）</td>
+<td>结果可能受特定数据集偏差影响，泛化性存疑</td>
+<td>小样本上的 RMSD 差异可能不具统计显著性</td>
+<td>在更大、更多样化的修饰多肽基准上验证；报告置信区间</td>
+<td>摘要中数据集规模</td>
+</tr>
+<tr>
+<td>PEPSOLO_23 上优势仅 0.09 Å</td>
+<td>可能不具实际意义或统计显著性</td>
+<td>若差异不显著，则「超过 PEPstrMOD2」的 claim 需弱化</td>
+<td>要求作者提供统计检验或效应量</td>
+<td>摘要数值 6.44 vs 6.53</td>
+</tr>
+<tr>
+<td>未报告各模块独立贡献</td>
+<td>无法判断瓶颈在骨干预测、修饰整合还是弛豫</td>
+<td>影响后续方法改进方向</td>
+<td>请求消融实验（如去掉 MACE 弛豫、替换骨干预测器）</td>
+<td>摘要未提及消融</td>
+</tr>
+<tr>
+<td>未报告计算成本对比</td>
+<td>「efficient」claim 缺乏量化支撑</td>
+<td>实际应用中算力是重要考量</td>
+<td>对比 AF3/PEPstrMOD2 的推理时间和资源消耗</td>
+<td>摘要仅定性描述</td>
+</tr>
+<tr>
+<td>未报告失败案例</td>
+<td>无法了解方法在哪些修饰类型上失效</td>
+<td>有助于界定方法适用范围</td>
+<td>要求作者提供按修饰类型分层的误差分析</td>
+<td>摘要未提及</td>
+</tr>
+<tr>
+<td>未与 AlphaFold3 的完整能力对比</td>
+<td>AF3 可能在某些修饰类型上更强</td>
+<td>用户需根据修饰类型选择工具</td>
+<td>按修饰类型分层对比 AF3 与 Alpha-Mod</td>
+<td>摘要仅给总体 RMSD</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>「生成-精修」解耦策略</strong>：将结构预测拆分为「深度学习生成骨干」+「通用 MLIP 物理弛豫」两阶段，可有效处理训练分布外的化学实体。此策略可迁移至其他涉及非标准残基/修饰的结构预测任务（如修饰蛋白、核酸修饰）。</p>
+</li>
+<li>
+<p><strong>MLIP 作为通用物理精修器的价值</strong>：MACE-OFF23 作为预训练 MLIP，无需体系特定参数即可对含 NCAA 的结构做弛豫。这提示在结构预测流水线中，MLIP 可替代传统力场（如 AMBER/CHARMM）作为通用精修步骤，尤其当体系含非标准化学实体时。</p>
+</li>
+<li>
+<p><strong>输入格式设计</strong>：通过 SMILES/MAP/CCD-code 指定修饰，而非依赖残基名称匹配，使框架能处理任意新型修饰。这种「化学感知」的输入设计值得借鉴。</p>
+</li>
+<li>
+<p><strong>基准测试的分层思维</strong>：使用多个规模不同的基准集（257/16/23）分别测试，其中 PEPSOLO_23 作为「挑战性」集。这种分层评测设计有助于揭示方法在不同难度下的表现。</p>
+</li>
+<li>
+<p><strong>Colab 可复现性</strong>：提供浏览器端 Colab notebook 作为交互式入口，降低使用门槛，值得在工具发布时借鉴。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2 / ESMFold</strong>：本文使用 AF2/ESMFold 作为骨干预测器，与蛋白质结构预测领域的主流深度学习模型直接相关。AF2 的 Evoformer 架构和 ESMFold 的语言模型方法均为本课题读者熟悉的基础工具。</li>
+<li><strong>AlphaFold3</strong>：本文的主要对比对象。AF3 支持更广化学词汇但仍有预定义残基限制，本文针对此局限提出替代方案。</li>
+<li><strong>MACE 系列 MLIP</strong>：MACE-OFF23 属于机器学习原子间势（MLIP）家族，与 NequIP、Allegro、GNoME 等等变图神经网络势函数相关。MLIP 在材料科学和化学中已广泛应用，本文将其引入多肽结构精修，是跨领域迁移的案例。</li>
+<li><strong>ET-Flow</strong>：基于 Flow Matching 的生成模型，与蛋白质设计中的扩散模型（如 RFdiffusion）和流匹配方法相关，用于将修饰整合到骨干上。</li>
+<li><strong>PEPstrMOD / PEPstrMOD2</strong>：多肽结构预测的经典方法，依赖 Amber 力场，代表传统「参数化力场」路线。</li>
+<li><strong>候选方向 [Analysis]</strong>：本文的「生成-精修」框架与蛋白质设计中的「序列设计 → 结构验证」流水线有相似逻辑；MLIP 精修步骤或可迁移至设计结构的物理验证环节。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：MLIP 精修对设计蛋白结构有效性的系统评测
+   - <strong>来源局限/观察</strong>：本文仅针对修饰多肽评测 MACE-OFF23 精修效果；未涉及从头设计的蛋白结构。
+   - <strong>核心假设</strong>：MACE-OFF23 精修可改善生成式模型（如 RFdiffusion、Chroma）输出结构的物理合理性，且不损害功能位点几何。
+   - <strong>初步方法</strong>：在多个设计蛋白数据集上对比「生成 → MLIP 精修」与「生成 → 传统力场精修（AMBER/CHARMM）」的结构质量指标（Ramachandran 分布、clash score、Rosetta energy）。
+   - <strong>验证方式</strong>：与实验解析结构对比 RMSD；功能位点保守性分析。
+   - <strong>可能的失败模式</strong>：MLIP 训练分布偏向小分子/多肽，对大型蛋白可能精度不足；精修可能过度改变设计结构。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：基于 MLIP 的环肽结构预测扩展
+   - <strong>来源局限/观察</strong>：Alpha-Mod 仅支持线性多肽；环肽是重要的治疗模态，但闭合环的建模更具挑战。
+   - <strong>核心假设</strong>：将 Alpha-Mod 的「骨干生成 + MLIP 弛豫」框架扩展至环肽，需在骨干生成阶段加入环闭合约束，MLIP 弛豫可处理闭合应力。
+   - <strong>初步方法</strong>：修改 ET-Flow 整合逻辑以支持环化；在环肽基准集上对比 AF3 和 PEPstrMOD2。
+   - <strong>验证方式</strong>：环肽 NMR/晶体结构对比 RMSD；环闭合成功率。
+   - <strong>可能的失败模式</strong>：环闭合约束与骨干生成冲突；MLIP 对环张力处理不当。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：MLIP 精修对 AlphaFold3 预测结构的增强
+   - <strong>来源局限/观察</strong>：Alpha-Mod 用 AF2/ESMFold 生成骨干，但未测试 AF3 输出 + MLIP 精修的组合。
+   - <strong>核心假设</strong>：AF3 对含修饰多肽的预测结构经 MACE-OFF23 精修后，RMSD 和立体化学质量可进一步提升。
+   - <strong>初步方法</strong>：在 ModPep_257 上运行 AF3 → MACE-OFF23 精修，对比 AF3 原始输出。
+   - <strong>验证方式</strong>：RMSD 对比；立体化学指标（clash score、Ramachandran outliers）。
+   - <strong>可能的失败模式</strong>：AF3 输出已较优，精修增益有限；MLIP 可能破坏 AF3 的全局折叠。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：MLIP 力场与显式水分子精修的组合策略
+   - <strong>来源局限/观察</strong>：MACE-OFF23 为真空或隐式溶剂条件训练；多肽药物在生理环境中需考虑溶剂效应。
+   - <strong>核心假设</strong>：在 MLIP 精修后加入显式水分子 MD 模拟（短时），可进一步改善修饰多肽的构象 ensemble 与实验结构一致性。
+   - <strong>初步方法</strong>：Alpha-Mod 输出 → 显式水盒子 → 短时 MD（AMBER 或 OpenMM + MLIP 混合）→ 聚类取代表性结构。
+   - <strong>验证方式</strong>：与实验结构对比；ensemble 多样性分析。
+   - <strong>可能的失败模式</strong>：计算成本增加；显式溶剂模拟可能引入新偏差。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：修饰多肽结构预测的置信度评估框架
+   - <strong>来源局限/观察</strong>：Alpha-Mod 未报告预测置信度或失败检测机制；用户无法判断何时结果可靠。
+   - <strong>核心假设</strong>：基于 MLIP 精修前后的能量变化、骨干预测器的 pLDDT 分数、以及 ET-Flow 整合的似然分数，可构建一个多信号融合的置信度指标。
+   - <strong>初步方法</strong>：在三个基准集上提取上述特征，训练一个轻量级分类器预测「预测是否可靠（RMSD &lt; 阈值）」。
+   - <strong>验证方式</strong>：交叉验证 AUC；与单一信号（如 pLDDT）对比。
+   - <strong>可能的失败模式</strong>：特征间相关性高，增益有限；基准集规模小，过拟合风险。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract and highlights</li>
+<li><strong>Assessment boundary</strong> Claims and results as presented in the abstract and highlights; no full manuscript, methods, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present Alpha-Mod, a hybrid framework combining AlphaFold2 or ESMFold for backbone generation, ET-Flow for integrating chemical modifications, and MACE-OFF23 for structure relaxation. They claim accurate tertiary structure prediction for chemically modified peptides containing non-canonical amino acids, with benchmark results on three datasets showing competitive or superior performance against AlphaFold3 and PEPstrMOD2.</li>
+<li><strong>Visible evidence base</strong> Abstract text, highlights section, author biography, repository URL</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods description, benchmark dataset details, statistical significance testing, comparison methodology, validation metrics beyond RMSD, code availability verification, figure and table contents</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially useful computational framework for an important problem in peptide drug design. The hybrid approach of combining deep-learning backbone prediction with a machine-learned interatomic potential is conceptually sound and addresses a genuine gap in current methodology. However, the evidence provided in the abstract is insufficient to fully evaluate the claims. Key details on benchmark construction, statistical significance, and methodological rigor are absent. The reported performance improvements are modest and may not be robust given the small dataset sizes implied by the names ModPep_16 and PEPSOLO_23.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians working on peptide structure prediction, medicinal chemists involved in peptide drug design, and developers of structure-prediction tools. The framework addresses a practical bottleneck in modeling chemically modified peptides, which are increasingly important in therapeutic development.</li>
+<li><strong>Major strengths</strong> The problem addressed is timely and relevant. The hybrid architecture is innovative in combining existing backbone predictors with a universal MLIP, avoiding the parameterization bottleneck of classical force fields. The framework is presented as open-source with a Colab notebook, supporting reproducibility and accessibility. The benchmark includes comparison against state-of-the-art methods including AlphaFold3.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical validity</li>
+<li><strong>Claim pointer</strong> The claim that Alpha-Mod outperforms AF3 and PEPstrMOD on ModPep_257 and PEPSOLO_23, and remains competitive with PEPstrMOD2</li>
+<li><strong>Evidence pointer</strong> Abstract benchmark results, location not provided</li>
+<li><strong>Concern</strong> The abstract reports RMSD values without any measure of variance, statistical significance, or number of test cases per dataset. The dataset names suggest small sizes, particularly ModPep_16 and PEPSOLO_23. Without confidence intervals or significance testing, the reported differences, such as 4.30 Å versus 4.89 Å on ModPep_257, cannot be distinguished from noise.</li>
+<li><strong>Why it matters</strong> The core claim of improved or competitive performance rests entirely on these RMSD comparisons. If the differences are not statistically significant, the central contribution of the work is not established.</li>
+<li><strong>Resolution test</strong> Provide per-dataset sample sizes, standard deviations or confidence intervals for RMSD values, and appropriate statistical tests comparing methods. Report whether the observed differences reach significance.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Benchmark validity</li>
+<li><strong>Claim pointer</strong> The claim that Alpha-Mod was benchmarked against state-of-the-art methods across three benchmark datasets</li>
+<li><strong>Evidence pointer</strong> Abstract benchmark section, location not provided</li>
+<li><strong>Concern</strong> No details are provided on how the benchmark datasets were constructed, whether they are independent of the training data of the component models, how modifications were defined, or how the comparison methods were configured. The PEPSOLO_23 dataset is not described at all. Without this information, the fairness and validity of the comparisons cannot be assessed.</li>
+<li><strong>Why it matters</strong> Benchmark results are only meaningful if the evaluation protocol is transparent and unbiased. Potential issues include data leakage from AF2 or ESMFold training sets, unfair parameter settings for comparison methods, or selection of easy cases.</li>
+<li><strong>Resolution test</strong> Describe dataset construction, including source, selection criteria, and independence from training data. Specify the exact configuration and version of each comparison method. Provide the full benchmark protocol.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Metric completeness</li>
+<li><strong>Claim pointer</strong> The claim that Alpha-Mod enables accurate tertiary structure prediction and that MACE-OFF23 refinement improves stereochemical quality</li>
+<li><strong>Evidence pointer</strong> Abstract results and highlights, location not provided</li>
+<li><strong>Concern</strong> Only all-atom RMSD is reported. No other structure quality metrics are provided, such as TM-score, GDT-TS, clash scores, Ramachandran outliers, or side-chain accuracy. The highlight claim about reduced steric clashes and improved stereochemical quality is not supported by any quantitative evidence in the abstract.</li>
+<li><strong>Why it matters</strong> RMSD alone is insufficient to establish structural accuracy, particularly for peptides where local geometry and stereochemistry are critical. The specific claim about stereochemical improvement requires direct evidence.</li>
+<li><strong>Resolution test</strong> Report additional quality metrics, including clash scores, Ramachandran statistics, and side-chain accuracy. Provide quantitative evidence for the stereochemical improvement claim.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scope of applicability</li>
+<li><strong>Claim pointer</strong> The claim that Alpha-Mod enables physically rigorous 3D modeling across a broad range of chemically modified linear peptides, including novel alpha-amino-acid-like residues specified by SMILES</li>
+<li><strong>Evidence pointer</strong> Abstract final paragraph, location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify the range of modifications tested, the diversity of NCAA types covered, or any limitations of the approach. The claim of broad applicability is not supported by the evidence presented.</li>
+<li><strong>Why it matters</strong> The practical utility of the method depends on its coverage of chemical modification space. Without knowing what was tested and what failed, the scope claim is unverifiable.</li>
+<li><strong>Resolution test</strong> Provide a detailed description of the chemical space covered in benchmarks, including the types and numbers of modifications tested, and any known limitations.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract first sentence</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The sentence "Accurate prediction of the tertiary structures of these modified peptides are therefore essential" contains a subject-verb agreement error.</li>
+<li><strong>Required correction</strong> Change "are" to "is".</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Code availability statement</li>
+<li><strong>Evidence pointer</strong> Abstract final paragraph</li>
+<li><strong>Issue</strong> The repository URL is provided but there is no version number, license information, or statement of code review status. The Colab notebook is mentioned but not linked directly.</li>
+<li><strong>Required correction</strong> Provide a direct link to the Colab notebook, specify the software license, and include a version or commit identifier for the repository.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> Method description</li>
+<li><strong>Evidence pointer</strong> Abstract methods description</li>
+<li><strong>Issue</strong> The term "quantum-accurate" for MACE-OFF23 is used without qualification. The accuracy of MLIPs is system-dependent and this claim requires context.</li>
+<li><strong>Required correction</strong> Qualify the accuracy claim with reference to the relevant benchmark or specify the accuracy metric used.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Benchmark description</li>
+<li><strong>Evidence pointer</strong> Abstract benchmark section</li>
+<li><strong>Issue</strong> The dataset names ModPep_257, ModPep_16, and PEPSOLO_23 are introduced without any description of their origin or content.</li>
+<li><strong>Required correction</strong> Provide brief descriptions of each dataset, including source, peptide types, and modification types.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The absence of statistical validation, benchmark protocol details, and additional quality metrics means the central performance claims are not currently established.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The hybrid approach combining deep-learning backbone prediction with a universal MLIP is a novel contribution. The specific combination of AF2 or ESMFold with ET-Flow and MACE-OFF23 has not been previously reported to my knowledge.</li>
+<li>Scientific importance: The problem of structure prediction for chemically modified peptides is significant for drug design. If the method performs as claimed, it would be a useful tool. However, the incremental improvement over PEPstrMOD2 is modest based on the reported numbers.</li>
+<li>Interdisciplinary readership: The work bridges computational biology, machine learning, and medicinal chemistry. The abstract is written accessibly for a broad audience, though some domain expertise is assumed.</li>
+<li>Technical soundness: Cannot be fully assessed from the abstract. The approach is plausible, but the lack of methodological detail and statistical rigor prevents evaluation of technical soundness.</li>
+<li>Readability for nonspecialists: The abstract is generally clear and well-structured. Technical terms are used appropriately, though some acronyms are introduced without expansion.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual approach is promising and the problem is important, but the abstract-level evidence is insufficient to support the performance claims. The authors should provide full methodological details, statistical validation, and additional quality metrics before the case for the method's utility can be assessed.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of outperforming AF3 and PEPmod on ModPep_257 is unsupported without statistical significance testing.</li>
+<li>The claim of "quantum-accurate" MLIP is unqualified and not verifiable from the abstract.</li>
+<li>The claim of broad applicability across chemically modified peptides is unsupported by the evidence presented.</li>
+<li>The claim of improved stereochemical quality from MACE-OFF23 refinement is not supported by any quantitative data.</li>
+<li>The competitive performance with PEPstrMOD2 on ModPep_16 cannot be evaluated without variance information.</li>
+<li>The performance on PEPSOLO_23, described only as "challenging," cannot be contextualized without dataset description.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

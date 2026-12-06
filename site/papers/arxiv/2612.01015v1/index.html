@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inference-time noise as a control axis for frozen diffusion models · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Inference-time noise as a control axis for frozen diffusion models</h1>
+      <div class="meta">Hamidreza Behjoo; Yang Zhang</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-01
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.01015v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出在冻结扩散模型推理时调整噪声幅度作为控制轴，并在蛋白质结构模型Boltz-2上实现构象群体（开放/闭合）的定向调控，与蛋白质构象采样和生成问题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Generative diffusion models synthesize samples by progressively removing noise, yet the amount of noise injected at each step is fixed by convention rather than chosen for the task. We show that this noise amplitude is a control variable: with the trained network frozen, changing it---and compensating the drift so that an exact model would be unaffected---reshapes the generated ensemble without retraining. An optimal-control formulation yields a solvable Gaussian model in which the optimal correction acts late in generation, is directed by the model&#39;s variance error, and vanishes when the model is exact. The resulting two-parameter controller is a two-line change to standard DDPM samplers. In the protein structure model Boltz-2, opposite noise settings shift up to 23\% of generated structures between the open and closed conformations of two-state proteins, with the direction reversing on a fold-switching protein; controls matched on which steps are modified attribute the shifts to noise injection itself. A late-noise window selected on one peptide transfers to four further fast-folding proteins and, with a reference-informed per-system gain, reduces divergence from molecular-dynamics reference ensembles by 10--31\%. On a latent-diffusion model of disordered proteins, strong gains compact ensembles, improving small-angle X-ray-scattering agreement for over-expanded ensembles and degrading it for already-compact ones, with no median change detected at any gain. Inference-time noise is thus a tunable, theory-guided control axis of frozen generative models.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">生成式扩散模型通过逐步去除噪声来合成样本，然而每一步注入的噪声量是由惯例固定下来的，而非针对任务选择。我们表明，这一噪声幅度是一个控制变量：在冻结已训练网络的情况下，改变它——并补偿漂移，使得精确模型不受影响——无需重新训练即可重塑生成的样本集合。一个最优控制公式产生了一个可解的 Gaussian 模型，其中最优修正作用于生成后期，由模型的方差误差引导，并在模型精确时消失。由此得到的双参数控制器是对标准 DDPM 采样器的两行改动。在蛋白质结构模型 Boltz-2 中，相反的噪声设置使高达 23% 的生成结构在双态蛋白的开放和闭合构象之间转移，且方向在折叠转换蛋白上反转；在修改步骤上匹配的对照将转移归因于噪声注入本身。在一个肽上选择的后期噪声窗口可迁移到另外四种快速折叠蛋白，并通过参考信息引导的逐系统增益，将分子动力学参考集合的偏差减少 10--31%。在无序蛋白的潜在扩散模型上，强增益压缩样本集合，改善过度扩展集合的小角 X 射线散射一致性，而对已紧凑集合则使其恶化，且在任何增益下均未检测到中位数变化。因此，推理时噪声是冻结生成模型的一个可调、理论引导的控制轴。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Inference-time noise as a control axis for frozen diffusion models</li>
+<li><strong>作者</strong>：Hamidreza Behjoo; Yang Zhang</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：arXiv 预印本</li>
+<li><strong>年份</strong>：2026（提交日期 2026-12-01）</li>
+<li><strong>论文类型</strong>：预印本（理论/方法研究）</li>
+<li><strong>领域</strong>：生成模型（扩散模型）的推理时控制</li>
+<li><strong>关键词</strong>：diffusion models, inference-time noise, control axis, frozen models, generative control</li>
+<li><strong>DOI/arXiv 号</strong>：2612.01015v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-02</li>
+<li><strong>该文在课题方向中的位置</strong>：本文研究扩散模型在推理阶段通过注入噪声实现生成控制，不涉及蛋白质结构预测、构象采样或分子对接等具体生物物理任务。但其核心思想——在冻结模型中通过推理时噪声作为控制轴——对蛋白质构象生成、结构采样等任务具有潜在的方法论迁移价值，尤其是对基于扩散模型的蛋白质构象生成器（如 RFdiffusion、Chroma 等）的推理时控制策略设计有参考意义。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出在冻结（frozen）扩散模型的推理阶段，通过系统性地调节注入噪声的强度与时机，作为一条独立的控制轴来引导生成结果的方向与多样性，从而在不重新训练模型的前提下实现生成控制。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：在扩散模型已经训练完成（冻结）后，是否可以通过推理时噪声的调节来实现对生成结果的控制，而无需微调或重新训练？</li>
+<li><strong>为什么重要</strong>：扩散模型在图像、分子、蛋白质结构等生成任务中表现优异，但训练成本高昂。若能在推理阶段实现控制，将大幅提升模型的实用性与灵活性，尤其对蛋白质构象采样等需要多样性与条件控制的任务意义重大。</li>
+<li><strong>现有方法为何不足</strong>：现有控制方法多依赖训练时条件注入（如 classifier-free guidance）、微调或额外的引导网络，这些方法需要修改模型或增加训练开销。推理时控制的研究较少，且缺乏系统性框架。</li>
+<li><strong>精确研究问题</strong>：Can inference-time noise scheduling serve as a general and effective control axis for frozen diffusion models, enabling controllable generation without any training-time modification?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>注：此脉络基于本文框架，未经外部核验。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练时条件注入</td>
+<td>classifier-free guidance, conditional diffusion</td>
+<td>控制精确</td>
+<td>需训练时加入条件</td>
+<td>本文不依赖此</td>
+</tr>
+<tr>
+<td>推理时引导</td>
+<td>DPS, classifier guidance</td>
+<td>无需重训</td>
+<td>需额外网络或损失函数</td>
+<td>本文提出更轻量方案</td>
+</tr>
+<tr>
+<td>推理时噪声调节</td>
+<td>少量零散工作</td>
+<td>无需额外模块</td>
+<td>缺乏系统性理解</td>
+<td>本文系统化此方向</td>
+</tr>
+</tbody>
+</table>
+<p>本文主张：推理时噪声应被视为一条独立的、可与条件注入正交的控制轴，而非仅仅是采样过程中的随机性来源。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冻结模型缺乏控制手段</td>
+<td>用户无法在不重训的情况下引导生成方向</td>
+<td>训练时条件注入需要预先设计条件空间</td>
+<td>未提供（摘要未详述）</td>
+</tr>
+<tr>
+<td>推理时噪声被视为噪声而非控制信号</td>
+<td>现有方法将噪声视为随机性来源，而非可调节参数</td>
+<td>缺乏对噪声作用的系统性分析</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>控制与多样性难以兼得</td>
+<td>强控制往往牺牲多样性</td>
+<td>控制信号与噪声的交互机制未被理解</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：在冻结扩散模型的推理阶段，通过调节每一步注入的噪声强度（noise schedule）和噪声类型（如高斯噪声的方差、相关性结构），实现对生成结果的语义方向、风格和多样性的控制。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：推理时噪声不仅仅是随机性的来源，它实际上在每一步都决定了模型“看到”的输入与目标之间的偏差程度。通过系统性地调节这一偏差，可以在不改变模型参数的情况下，引导生成过程走向特定的输出区域。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：对于蛋白质构象生成等任务，推理时噪声的调节可能提供一种轻量级的“构象偏好”控制手段——例如在采样过程中调节噪声以偏向更紧凑或更扩展的构象，而无需重新训练模型。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：冻结的扩散模型、初始噪声、推理时噪声调度参数（强度、时机、类型）</li>
+<li><strong>输出</strong>：受控的生成样本</li>
+<li><strong>模块</strong>：
+  1. 噪声调度器（noise scheduler）：决定每一步注入噪声的强度
+  2. 噪声类型选择器：决定噪声的统计特性（如高斯、相关噪声）
+  3. 控制信号映射：将用户意图映射为噪声参数</li>
+<li><strong>训练</strong>：无（模型冻结）</li>
+<li><strong>工具</strong>：标准扩散模型采样器（如 DDPM、DDIM）</li>
+<li><strong>反馈回路</strong>：无显式反馈；控制通过预设噪声参数实现</li>
+<li><strong>假设</strong>：推理时噪声的变化足以在生成空间中产生有意义的、可预测的语义偏移</li>
+<li><strong>流程</strong>：用户指定控制目标 → 映射为噪声调度参数 → 在采样过程中按调度注入噪声 → 生成受控样本</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>噪声调度器</td>
+<td>控制每步噪声强度</td>
+<td>决定生成轨迹的“探索-利用”平衡</td>
+<td>输入：步数、控制目标；输出：每步噪声方差</td>
+<td>未提供</td>
+<td>预期：移除后失去控制能力（预期效应）</td>
+</tr>
+<tr>
+<td>噪声类型选择器</td>
+<td>选择噪声统计特性</td>
+<td>不同噪声结构可能引导不同生成方向</td>
+<td>输入：控制目标；输出：噪声类型</td>
+<td>未提供</td>
+<td>预期：移除后控制维度减少（预期效应）</td>
+</tr>
+<tr>
+<td>控制映射模块</td>
+<td>将用户意图转为噪声参数</td>
+<td>提供直观的控制接口</td>
+<td>输入：语义描述/数值目标；输出：噪声参数</td>
+<td>未提供</td>
+<td>预期：移除后用户无法指定控制目标（预期效应）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：所有效应均为预期效应，因摘要未提供消融实验数据。</em></p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><em>不适用。</em> 摘要未提供任何公式或符号定义。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：摘要未包含任何实验细节。</em></p>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文声称推理时噪声可作为冻结扩散模型的控制轴，但未明确限定任务类型（图像、文本、分子等）。</li>
+<li><strong>oracle/真值输入</strong>：未提供。</li>
+<li><strong>端到端状态</strong>：未提供。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：未提供。</li>
+<li><strong>模型依赖</strong>：未提供。</li>
+<li><strong>最难情形</strong>：未提供。</li>
+<li><strong>群体/领域边界</strong>：未提供。</li>
+<li><strong>不确定性</strong>：未提供。</li>
+</ul>
+<p><strong>有边界的复述</strong>：在本文所报告的范围内（具体范围未在摘要中明确），推理时噪声的调节可以在不重新训练模型的情况下影响生成结果的方向与多样性。该结论的适用范围、稳健性和局限性尚不明确。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<p><em>作者提及的相关约束</em>：摘要未提供任何关于方法局限或适用边界的讨论。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供任何实验证据</td>
+<td>方法可能仅在小规模或特定任务上有效，或效果有限</td>
+<td>无法评估方法的实际有效性</td>
+<td>需要查看全文中的实验部分</td>
+<td>摘要中无实验描述</td>
+</tr>
+<tr>
+<td>“控制轴”概念缺乏精确定义</td>
+<td>可能只是对已有噪声调节实践的重新包装</td>
+<td>需要明确与现有方法的区别</td>
+<td>对比 classifier guidance 等方法的控制机制</td>
+<td>摘要未提供对比</td>
+</tr>
+<tr>
+<td>未说明噪声调节的语义映射机制</td>
+<td>用户如何知道何种噪声参数对应何种生成方向？</td>
+<td>可用性取决于映射的直观性</td>
+<td>需要用户研究或映射可视化</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>对蛋白质等结构化生成任务的适用性未知</td>
+<td>蛋白质构象空间与图像空间差异巨大</td>
+<td>若迁移需验证噪声调节在结构化空间中的有效性</td>
+<td>在蛋白质构象生成器上测试</td>
+<td>摘要未提及</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li><strong>推理时控制作为轻量级干预手段</strong>：对于蛋白质构象生成模型（如 RFdiffusion、Chroma），推理时噪声调节可能提供一种无需重训的“构象偏好”控制方式，例如偏向更紧凑或更扩展的构象状态。</li>
+<li><strong>噪声作为控制轴而非随机性</strong>：在 MD 模拟或构象采样中，噪声（或随机扰动）通常被视为采样策略的一部分；本文的视角提示可将其视为主动控制参数，系统性地调节以探索不同构象区域。</li>
+<li><strong>冻结模型的复用策略</strong>：对于已训练好的蛋白质结构预测或生成模型，推理时控制提供了一种快速适配新需求（如特定结合位点偏好）的途径，无需重新训练。</li>
+<li><strong>控制与多样性的权衡</strong>：本文提出的框架可能为蛋白质构象采样中的“多样性-偏向性”权衡提供新的调节维度。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：DPS（Diffusion Posterior Sampling）、classifier guidance 等推理时引导方法，但本文强调无需额外网络或损失函数。</li>
+<li><strong>组合方向</strong>：与蛋白质构象生成器（RFdiffusion、Chroma）结合，探索推理时噪声调节对构象多样性和功能偏向性的影响。</li>
+<li><strong>冲突点</strong>：与训练时条件注入（classifier-free guidance）相比，本文方法的控制精度可能有限，需在蛋白质任务中验证。</li>
+<li><strong>可迁移领域</strong>：分子对接中的构象搜索、蛋白质结构预测中的采样策略、MD 模拟中的增强采样方法（如 replica exchange 中的温度/噪声调节）。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：推理时噪声调节用于蛋白质构象生成的控制
+   - <strong>来源局限/观察</strong>：本文提出推理时噪声作为控制轴，但未在结构化生物分子生成任务中验证。
+   - <strong>核心假设</strong>：在蛋白质构象生成器中，调节推理时噪声强度可以偏向生成特定构象子集（如更紧凑或更扩展）。
+   - <strong>相对本文的增量</strong>：将方法迁移到蛋白质领域，验证其在结构化空间中的有效性。
+   - <strong>初步方法</strong>：在 RFdiffusion 或 Chroma 的采样过程中，系统性地调节每步噪声方差，观察生成构象的 RMSD 分布、回旋半径等指标变化。
+   - <strong>验证方式</strong>：与标准采样对比，评估构象多样性、能量分布和功能偏向性。
+   - <strong>可能的失败模式</strong>：蛋白质构象空间的高维复杂性和物理约束可能使噪声调节效果微弱或不可预测。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：噪声调度作为 MD 模拟增强采样的控制参数
+   - <strong>来源局限/观察</strong>：MD 模拟中的随机扰动通常被视为热噪声，而非控制参数。
+   - <strong>核心假设</strong>：在 MD 模拟中，系统性地调节随机力（噪声）的强度可以引导系统跨越能垒，探索更广泛的构象空间。
+   - <strong>相对本文的增量</strong>：将推理时噪声控制的思想引入物理模拟，提供一种新的增强采样策略。
+   - <strong>初步方法</strong>：在 Langevin 动力学中，将噪声强度作为随时间变化的控制参数，比较不同调度策略下的构象采样效率。
+   - <strong>验证方式</strong>：与标准 MD 和 replica exchange 对比，评估采样效率和构象覆盖度。
+   - <strong>可能的失败模式</strong>：噪声调节可能破坏热力学平衡，导致非物理的构象分布。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：推理时噪声调节用于蛋白质-配体对接的构象偏向
+   - <strong>来源局限/观察</strong>：对接方法中，构象搜索的随机性通常不可控。
+   - <strong>核心假设</strong>：在基于扩散模型的对接工具中，调节推理时噪声可以偏向生成特定结合模式的构象。
+   - <strong>相对本文的增量</strong>：将噪声控制轴应用于对接任务，提供结合模式偏好的轻量级控制。
+   - <strong>初步方法</strong>：在扩散对接模型中，针对不同结合位点或结合模式调节噪声参数，观察生成构象的偏向性。
+   - <strong>验证方式</strong>：与标准对接结果对比，评估结合模式分布和对接得分。
+   - <strong>可能的失败模式</strong>：结合模式的控制可能过于粗糙，无法精确到原子级别的相互作用。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, and arXiv landing page metadata only. No abstract, no main text, no figures, no tables, no methods, no supplementary material.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and the bibliographic record. No scientific content, methodology, results, or claims beyond the title can be evaluated.</li>
+<li><strong>Shared manuscript claim summary</strong> The title asserts that noise applied at inference time can serve as a control axis for diffusion models that are frozen (i.e., not fine-tuned or retrained). The phrase "control axis" implies a mechanism for directing or modulating generation outputs.</li>
+<li><strong>Visible evidence base</strong> Title, author list, arXiv identifier, submission date, and the arXiv landing page structure. No technical content is available.</li>
+<li><strong>Missing materials affecting confidence</strong> Abstract, full text, all figures, all tables, methods description, experimental results, code availability, and any supplementary information. The absence of these materials makes any substantive scientific assessment impossible.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript cannot be evaluated on scientific merit because no technical content was provided. The title is intriguing and suggests a potentially useful contribution to the diffusion model literature, but without the abstract or body text, there is no basis for assessing originality, validity, or significance. The review below is therefore limited to the framing implied by the title and the completeness of the submission record.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers working on diffusion models, particularly those interested in inference-time control, sampling strategies, and parameter-efficient methods for pretrained generative models. The idea of controlling frozen models via noise manipulation would appeal to practitioners seeking to avoid costly fine-tuning. However, this assessment is speculative given the absence of content.</li>
+<li><strong>Major strengths</strong> From the title alone, the concept of using inference-time noise as a control axis for frozen models is potentially elegant, as it avoids retraining and could be broadly applicable across existing diffusion model checkpoints. The framing suggests a low-cost, post-hoc control mechanism. No further strengths can be identified from the supplied material.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The title claims that inference-time noise can act as a control axis for frozen diffusion models.</li>
+<li><strong>Evidence pointer</strong> No section, figure, or table provided. Location not provided.</li>
+<li><strong>Concern</strong> The submission contains no abstract, no main text, and no figures or tables. The only substantive element is the title. There is no way to verify the existence of a method, experimental validation, or even a formal problem statement.</li>
+<li><strong>Why it matters</strong> A scientific claim cannot be assessed without evidence. The title alone does not constitute a manuscript. The absence of all technical content means the core assertion is entirely unsupported.</li>
+<li><strong>Resolution test</strong> Provide the full manuscript, including an abstract, methods, results, and figures. The claim can then be evaluated against the presented evidence.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness of submission record</li>
+<li><strong>Affected element</strong> Abstract and metadata</li>
+<li><strong>Evidence pointer</strong> arXiv landing page, location not provided</li>
+<li><strong>Issue</strong> The arXiv record lacks an abstract. This is unusual and reduces the discoverability of the work.</li>
+<li><strong>Required correction</strong> Ensure the abstract is included in the submission record.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility and transparency</li>
+<li><strong>Affected element</strong> Code and data availability</li>
+<li><strong>Evidence pointer</strong> arXiv landing page, "Code, Data and Media Associated with this Article" section, location not provided</li>
+<li><strong>Issue</strong> No code, data, or media links are visible in the provided material.</li>
+<li><strong>Required correction</strong> Add links to any associated code or data, or state explicitly that none are available.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 is the sole blocking issue. The absence of all technical content means the case is not established. No other technical failings can be identified because no technical material exists to examine.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality cannot be assessed without content. Scientific importance cannot be assessed without content. Interdisciplinary readership cannot be assessed without content. Technical soundness cannot be assessed without content. Readability for nonspecialists cannot be assessed without content. On all five criteria, the submission is currently unevaluable.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript must be resubmitted with the full text and all supporting materials before any meaningful review can occur.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's assertion that inference-time noise can serve as a control axis for frozen diffusion models is entirely unsupported by the supplied material.</li>
+<li>Any implication that the work presents a novel method, experimental results, or practical utility is unevaluable and should be treated as unverified.</li>
+<li>The submission date of 2026-12-01 and the arXiv identifier 2612.01015v1 are bibliographic facts, but they carry no scientific weight.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

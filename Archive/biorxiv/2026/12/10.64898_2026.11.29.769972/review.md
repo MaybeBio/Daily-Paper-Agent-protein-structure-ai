@@ -1,0 +1,102 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the supplied abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present CreatiPhage-1.5, a 140.27M-parameter autoregressive DNA language model for bacteriophages, pretrained on 787,316 viral records (33.06 billion bases). They report architectural modifications (reduced and delayed feed-forward weight decay, narrower final feed-forward layer, auxiliary three-base readout) that eliminate near-zero optimizer momentum and lower validation loss. They report improved test perplexity (2.9753 vs 3.3550 for CreatiPhage-1 and 3.5491 for megaDNA), superior frozen-representation performance on five of six downstream assays, improved generated-sequence structure confidence (median ESMFold pLDDT 36.06 vs 26.05), and recovery of a co-directional terminase–portal–major head packaging module in 73 generated sequences, including a capsid marker with mean pLDDT 92.21 sharing a structural core with HK97 gp5.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary data
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, training and evaluation details, downstream assay descriptions, generation protocol specifics, statistical analyses, and code or data availability statements
+
+## Reviewer
+- **Overall assessment** The abstract reports a technically plausible incremental improvement to a phage-specific DNA language model, with a coherent set of architectural modifications and a broad evaluation suite. However, the evidence base available for review is limited to the abstract, which prevents verification of the central claims regarding architectural benefits, benchmark performance, and biological relevance of generated sequences. Several claims are presented without statistical context or comparison to appropriate baselines, and the biological significance of the generated module recovery is not established from the supplied material. The work is potentially of interest to the phage genomics and generative model communities, but the case is not fully established from the abstract alone.
+- **Who would be interested in the results, and why** Researchers in phage genomics and metagenomics, computational biologists working on DNA language models, and synthetic biologists interested in phage engineering would find the results relevant. The reported improvements in perplexity, downstream task performance, and generated-sequence quality suggest practical utility for phage gene annotation, fitness prediction, and design of phage genomes with desired packaging modules.
+- **Major strengths** The evaluation suite is broad, spanning language-model perplexity, frozen-representation transfer to six biological assays, and generative quality assessed by both structure prediction and biological module recovery. The architectural modifications are specific and mechanistically motivated, targeting optimizer dynamics in feed-forward layers. The comparison to two prior models (CreatiPhage-1 and megaDNA) provides a clear baseline context. The inclusion of a structural validation against an experimentally resolved capsid protein (HK97 gp5) is a strong attempt to link generated sequences to experimentally known biology.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The architectural modifications (reduced and delayed feed-forward weight decay, narrower final feed-forward layer, auxiliary three-base readout) eliminated near-zero optimizer momentum and lowered validation loss at matched training steps.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states that the modifications "eliminated near-zero optimizer momentum" and "lowered validation loss," but provides no quantitative data, no comparison of validation loss curves, no ablation isolating each modification, and no description of how "matched training steps" was defined or verified. The mechanism linking weight decay and layer width to optimizer momentum is asserted without supporting analysis.
+  - **Why it matters** The central technical contribution of the work is the architectural modification set. Without ablations or quantitative validation-loss comparisons, the reader cannot determine which modification (if any) drives the improvement, or whether the effect is robust across training runs. This is the foundation on which all downstream claims rest.
+  - **Resolution test** Provide validation loss curves for the full model and for each modification removed individually, with multiple training seeds and error bars. Report optimizer momentum statistics (e.g., mean and variance of momentum values in feed-forward layers) before and after the modifications. Define "matched training steps" precisely and confirm equal compute per step.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** CreatiPhage-1.5 reduced test perplexity to 2.9753, compared with 3.3550 for CreatiPhage-1 and 3.5491 for megaDNA.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** Perplexity values are reported as point estimates with no variance, no number of evaluation runs, and no statistical test. The differences (0.38 and 0.57) may be meaningful, but without confidence intervals or significance testing, the improvement cannot be distinguished from run-to-run variation. Additionally, the evaluation set (7,500 held-out genomes) is described but the composition, potential overlap with training data, and preprocessing are not specified.
+  - **Why it matters** Perplexity is the primary quantitative claim of model quality. If the improvement is not statistically robust, the entire case for the architectural modifications weakens. The held-out set composition also affects whether the comparison is fair across models.
+  - **Resolution test** Report perplexity with standard deviation or confidence intervals across multiple evaluation runs or model seeds. Perform a significance test (e.g., paired bootstrap or Wilcoxon) between models on the same held-out genomes. Describe the held-out set construction, including how genomes were selected and any deduplication against training data.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** Frozen representations from CreatiPhage-1.5 achieved the highest five-fold Spearman correlations on infA mutational fitness and four bacterial translation-efficiency assays, whereas CreatiPhage-1 scored highest on phage λ gene essentiality.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports that CreatiPhage-1.5 wins on five of six assays but provides no correlation values, no confidence intervals, no effect sizes, and no description of the assays themselves. The single assay where CreatiPhage-1 wins (phage λ gene essentiality) is not discussed or explained. Without quantitative results and statistical context, the claim of "highest" performance is unverifiable.
+  - **Why it matters** Downstream task performance is a key measure of representation quality and determines practical utility. The mixed results across assays also raise questions about whether the improvement is general or assay-specific, which the abstract does not address.
+  - **Resolution test** Report Spearman correlation values with standard errors or confidence intervals for all six assays and all three models. Describe each assay briefly, including data source, sequence length, and number of samples. Discuss why CreatiPhage-1 outperforms on gene essentiality and whether this reflects a trade-off.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** Across 1,024 sequences generated per model under a shared sampling protocol, CreatiPhage-1.5 raised median marker-protein structure confidence (ESMFold pLDDT) from 26.05 to 36.06; CheckV assigned 65 generated sequences to its high-quality tier and 220 to medium-quality, with 558 undetermined.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The median pLDDT increase from 26.05 to 36.06 is reported, but both values are far below the threshold typically considered confident (pLDDT above 70 is often used for high-confidence structure prediction). The biological meaning of improved structure confidence at these low absolute values is unclear. The CheckV results are also incomplete: 558 sequences are "undetermined," and the fate of the remaining sequences (1,024 minus 65 minus 220 minus 558 equals 181) is not stated. The "shared sampling protocol" is not described.
+  - **Why it matters** The generative quality claim rests on these metrics. If the absolute pLDDT values are too low to indicate meaningful structure, the improvement may be biologically irrelevant. The incomplete CheckV accounting and unspecified sampling protocol prevent full evaluation of the generation results.
+  - **Resolution test** Report the full distribution of pLDDT values, not just the median, and discuss the fraction of sequences exceeding biologically meaningful thresholds. Provide a complete accounting of all 1,024 sequences per model in the CheckV classification. Describe the sampling protocol in detail, including temperature, top-p, and any filtering steps.
+  - **Concern ID** R1-M5
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** Seventy-three CreatiPhage-1.5 sequences recovered a co-directional terminase–portal–major head packaging module, compared with one from CreatiPhage-1, and the highest-confidence generated capsid marker (mean pLDDT 92.21) shared a structural core with the experimentally resolved HK97 gp5 capsid protein.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The recovery of a packaging module in 73 generated sequences is presented as a key biological result, but the abstract does not state the total number of sequences that contain any detectable packaging genes, the false-positive rate, or how "recovered" was defined. The comparison to one module from CreatiPhage-1 is striking but lacks statistical context. The structural similarity to HK97 gp5 is based on a single sequence with mean pLDDT 92.21, but the abstract does not report the structural alignment score (e.g., TM-score or RMSD) or the fraction of the protein that shares the structural core.
+  - **Why it matters** The biological relevance of generated sequences is the ultimate test of the model's utility for phage design. Without false-positive rates, alignment metrics, and a clear definition of module recovery, the claim of biological module generation is not quantitatively supported.
+  - **Resolution test** Define the criteria for "recovered" module detection, including gene prediction method and synteny requirements. Report the false-positive rate using a negative control (e.g., random sequences or a shuffled model). For the HK97 gp5 comparison, report TM-score, RMSD, and the aligned residue fraction. State how many generated sequences contain any packaging genes and how many contain the full module.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** Terms such as "reduced and delayed feed-forward weight decay," "auxiliary three-base readout," and "near-zero optimizer momentum" are used without brief explanation, which may hinder nonspecialist readers in phage biology or genomics.
+  - **Required correction** Add one sentence in the abstract or methods defining these terms in plain language, or provide a brief parenthetical explanation at first use.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Model size comparison
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The model is described as 140.27M parameters, but the parameter counts of CreatiPhage-1 and megaDNA are not stated, making it difficult to assess whether the perplexity improvement is achieved at comparable model scale.
+  - **Required correction** Report parameter counts for all three models in the abstract or a table.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Downstream assay selection
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions "four bacterial translation-efficiency assays" but does not name them or describe their relevance to phage biology, which weakens the case for biological utility.
+  - **Required correction** Briefly name the assays and state their biological relevance in one sentence.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** CheckV terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The CheckV quality tiers ("high-quality," "medium-quality," "undetermined") are used without defining what these categories mean, which may confuse readers unfamiliar with viral sequence quality assessment.
+  - **Required correction** Add a brief definition of the CheckV quality tiers or cite the CheckV publication in the abstract.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Generation protocol
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "shared sampling protocol" is vague; it is unclear whether the protocol is identical across models and what specific parameters were used.
+  - **Required correction** Specify the sampling parameters (e.g., temperature, top-p, nucleus size) and confirm they were identical across all models.
+
+## Risk / unsupported claims
+- The claim that architectural modifications "eliminated near-zero optimizer momentum" is unsupported without quantitative optimizer statistics or ablations.
+- The perplexity improvement (2.9753 vs 3.3550 and 3.5491) is reported without variance, confidence intervals, or significance testing, making the improvement unverifiable.
+- The downstream task performance claim ("highest" on five of six assays) is unsupported without correlation values, confidence intervals, or assay descriptions.
+- The biological significance of the median pLDDT increase from 26.05 to 36.06 is questionable given the low absolute values, and the claim of improved generative quality is not established.
+- The recovery of 73 co-directional packaging modules is reported without false-positive rates, a definition of "recovered," or a negative control, making the biological relevance claim unverifiable.
+- The structural similarity to HKgp5 is reported without alignment metrics (TM-score, RMSD, aligned fraction), so the claim of shared structural core is not quantitatively supported.
+- The fate of 181 of 1,024 generated sequences (not accounted for in the CheckV categories) is unexplained, indicating incomplete reporting.

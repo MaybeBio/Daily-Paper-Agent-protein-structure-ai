@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction of residue-level protein hydrogen exchange using a physics-informed graph neural network and characterization of the information limits of mHDX-MS · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Prediction of residue-level protein hydrogen exchange using a physics-informed graph neural network and characterization of the information limits of mHDX-MS</h1>
+      <div class="meta">Zhongyuan Kan; Haihong Zhou; Derrick Meinhold; Raoul Rosenthal; Mayuri Gupta</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-02
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.01.770242">原文</a>
+      </div>
+      <p class="one-liner">该文开发了物理信息图神经网络预测残基级蛋白质氢交换保护因子，结合弱监督mHDX-MS和强监督HDX-NMR数据，属于蛋白质结构相关计算建模，方法创新且对象、问题、方法三者齐备。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Hydrogen-deuterium exchange (HDX) measurements provide experimentally grounded views of protein stability and conformational accessibility, but the extent to which different HDX modalities can supervise residue-level machine-learning models remains unclear. Motivated by the recent release of high-throughput intact-protein multiplexed HDX-MS (mHDX-MS) data, we developed a physics-informed graph neural network for residue-level HDX protection prediction that integrates large-scale weak HDX constraints with sparse residue-resolved HDX-NMR supervision. Proteins were represented as multi-relational residue graphs with backbone, hydrogen-bond-like, and spatial edges. Node features encoded amino acid chemistry, burial/exposure, local geometry, source/topology indicators, and explicit Best-Vendruscolo (BV)-derived terms. Weak supervision was derived from 3,590 proteins in the mHDX-MS dataset using sorted opening-energy profiles matched through a permutation-invariant distributional loss, whereas strong supervision was provided by 16 residue-resolved HDX-NMR anchor proteins curated from the mHDX-MS study and previous literature. In leave-one-protein-out evaluation, the final joint model achieved mean Pearson and Spearman correlations of 0.437 and 0.407, respectively, with a mean absolute error of 0.821, and significantly outperformed classical structure-based baselines, including BV (Pearson 0.320; paired bootstrap Δr = +0.117, 95% CI [+0.037, +0.197], P(favorable) = 0.998). A strong-only model trained on residue-resolved anchors performed nearly as well (Pearson 0.428; Δr vs. BV = +0.107, 95% CI [+0.032, +0.178]), whereas weak-only training from intact-protein mHDX-MS labels alone remained uninformative for residue-level prediction (Pearson 0.049). Together with prior work, these results indicate that intact-protein mHDX-MS provides faithful distribution-level energetic constraints but is inherently limited for residue-level supervision on its own because it does not resolve residue identity. More broadly, our findings identify label resolvability as a key determinant of what HDX measurements make learnable in machine-learning models and suggest that future progress is likely to depend on higher-throughput HDX modalities that retain at least partial residue disambiguation.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">氢-氘交换（HDX）测量为蛋白质稳定性和构象可及性提供了基于实验的视角，但不同HDX模式在多大程度上能够监督残基级机器学习模型仍不清楚。受近期高通量完整蛋白质多重HDX-MS（mHDX-MS）数据发布的启发，我们开发了一种物理信息图神经网络，用于残基级HDX保护预测，该网络将大规模弱HDX约束与稀疏的残基分辨HDX-NMR监督相结合。蛋白质被表示为具有骨架、氢键样和空间边的多关系残基图。节点特征编码了氨基酸化学性质、埋藏/暴露状态、局部几何结构、来源/拓扑指标以及显式的Best-Vendruscolo（BV）衍生项。弱监督来源于mHDX-MS数据集中的3,590种蛋白质，通过排序的开放能谱匹配，并采用置换不变分布损失进行对齐；而强监督则由从mHDX-MS研究和先前文献中精选的16种残基分辨HDX-NMR锚定蛋白质提供。在留一蛋白质评估中，最终联合模型实现了平均Pearson和Spearman相关系数分别为0.437和0.407，平均绝对误差为0.821，并显著优于基于经典结构的基线方法，包括BV（Pearson 0.320；配对bootstrap Δr = +0.117，95% CI [+0.037, +0.197]，P(有利) = 0.998）。仅使用残基分辨锚定蛋白质训练的强监督模型表现几乎相当（Pearson 0.428；与BV的Δr = +0.107，95% CI [+0.032, +0.178]），而仅使用完整蛋白质mHDX-MS标签的弱监督训练对残基级预测无信息量（Pearson 0.049）。结合先前工作，这些结果表明，完整蛋白质mHDX-MS提供了忠实的分布级能量约束，但因其不解析残基身份，本质上限制了其单独用于残基级监督的能力。更广泛地，我们的发现将标签可分辨性确定为HDX测量在机器学习模型中可学习性的关键决定因素，并表明未来进展可能依赖于至少保留部分残基去歧义能力的高通量HDX模式。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Prediction of residue-level protein hydrogen exchange using a physics-informed graph neural network and characterization of the information limits of mHDX-MS</li>
+<li><strong>作者与单位</strong>：Zhongyuan Kan; Haihong Zhou; Derrick Meinhold; Raoul Rosenthal; Mayuri Gupta（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：bioRxiv</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 实证研究）</li>
+<li><strong>领域</strong>：蛋白质结构计算 × 深度学习（图神经网络）+ 实验质谱数据（HDX-MS）</li>
+<li><strong>关键词</strong>：hydrogen-deuterium exchange (HDX), graph neural network, physics-informed, mHDX-MS, HDX-NMR, residue-level prediction, protection factor</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.12.01.770242</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：mHDX-MS 数据集（3,590 个蛋白质）；16 个 residue-resolved HDX-NMR anchor 蛋白质（来自 mHDX-MS 研究及既往文献）</li>
+<li><strong>阅读日期</strong>：2026-12-02</li>
+<li><strong>在该方向中的位置</strong>：本文处于「蛋白质结构相关计算研究 × AI 方法」交叉点，具体为利用深度学习（GNN）从实验 HDX 数据预测残基级氢交换保护因子，并系统刻画不同 HDX 模态（intact-protein mHDX-MS vs. residue-resolved HDX-NMR）对监督学习的信息极限。与 AlphaFold 类结构预测任务不同，本文聚焦于动态/构象可及性相关的残基级标签预测，属于结构-功能关系建模范畴。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文开发了一个物理信息图神经网络（physics-informed GNN），将大规模 intact-protein mHDX-MS 弱监督与稀疏 residue-resolved HDX-NMR 强监督结合，用于残基级 HDX 保护预测，并证明 intact-protein mHDX-MS 单独无法提供残基级监督信息（Pearson 0.049），但作为分布级约束与强监督联合时能提升预测性能（联合模型 Pearson 0.437，显著优于结构基线 BV 的 0.320）。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：不同 HDX 测量模态（intact-protein mHDX-MS vs. residue-resolved HDX-NMR）在多大程度上能够监督残基级机器学习模型？intact-protein mHDX-MS 数据是否包含足够的残基级信息？</li>
+<li><strong>为什么重要</strong>：HDX 测量提供蛋白质稳定性和构象可及性的实验依据，但高分辨率残基级 HDX 数据（如 HDX-NMR）稀疏且昂贵；intact-protein mHDX-MS 高通量但缺乏残基分辨率。若后者可用于残基级监督，将大幅扩展训练数据规模。</li>
+<li><strong>现有方法不足</strong>：经典结构基线（如 Best-Vendruscolo, BV）基于结构特征预测保护因子，但精度有限；此前缺乏对 HDX 模态信息极限的系统量化。</li>
+<li><strong>精确研究问题</strong>：Can intact-protein mHDX-MS data alone provide sufficient residue-level supervision for training accurate residue-level HDX prediction models?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」的领域常识与本文框架的结合）</em>
+1. <strong>经典物理/结构方法</strong>：Best-Vendruscolo (BV) 模型等基于蛋白质三维结构的氢键、溶剂可及性等特征预测 HDX 保护因子。优点：可解释、无需训练数据；局限：精度有限，未利用实验 HDX 数据。
+2. <strong>实验 HDX 模态发展</strong>：HDX-NMR 提供残基级分辨率但通量低；intact-protein mHDX-MS 高通量但仅提供整体/分布级信息（不解析残基身份）。
+3. <strong>机器学习用于 HDX 预测</strong>：早期方法使用序列/结构特征 + 传统 ML；近年出现基于深度学习的预测器，但受限于残基级标签稀疏性。
+4. <strong>图神经网络在蛋白质建模中的应用</strong>：GNN 已成功用于结构预测（如 AlphaFold 的 Evoformer 模块）、蛋白-配体相互作用等；本文将其引入 HDX 预测，并显式编码物理信息（BV 项、氢键样边）。
+5. <strong>本文主张的位置</strong>：首次系统量化 HDX 模态的信息极限，提出「标签可解析性」（label resolvability）作为决定 HDX 数据可学习性的关键因素，并展示弱监督 + 强监督联合训练的有效性。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>残基级 HDX 标签稀疏</td>
+<td>仅有 16 个 HDX-NMR anchor 蛋白质可用于强监督</td>
+<td>HDX-NMR 实验成本高、通量低</td>
+<td>摘要：16 个 anchor 蛋白质</td>
+</tr>
+<tr>
+<td>intact-protein mHDX-MS 缺乏残基分辨率</td>
+<td>弱监督单独训练时残基级预测无效（Pearson 0.049）</td>
+<td>mHDX-MS 仅提供整体/分布级信息，不解析残基身份</td>
+<td>摘要：weak-only 模型 Pearson 0.049</td>
+</tr>
+<tr>
+<td>经典结构基线精度有限</td>
+<td>BV 模型 Pearson 仅 0.320</td>
+<td>未利用实验 HDX 数据，仅依赖静态结构特征</td>
+<td>摘要：BV Pearson 0.320</td>
+</tr>
+<tr>
+<td>弱监督与强监督模态异质</td>
+<td>需要设计统一训练框架整合分布级与残基级标签</td>
+<td>两种模态标签形式不同（分布 vs. 逐残基）</td>
+<td>摘要：permutation-invariant distributional loss</td>
+</tr>
+<tr>
+<td>标签可解析性未被系统研究</td>
+<td>此前不清楚不同 HDX 模态的信息极限</td>
+<td>缺乏对模态信息内容的量化分析</td>
+<td>摘要：label resolvability 作为关键发现</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建多关系残基图（multi-relational residue graph），包含 backbone、hydrogen-bond-like、spatial 三类边；节点特征编码氨基酸化学性质、埋藏/暴露、局部几何、来源/拓扑指示符及显式 BV 衍生项。训练时联合使用两类监督：3,590 个蛋白质的 mHDX-MS 弱监督（通过排序 opening-energy 分布匹配）和 16 个蛋白质的 HDX-NMR 强监督。</li>
+<li><strong>核心洞察</strong>：intact-protein mHDX-MS 提供的是「分布级」能量约束（faithful distribution-level energetic constraints），而非残基级信息；其信息内容本质上受限于「不解析残基身份」这一物理事实。因此，弱监督单独无法实现残基级预测，但可作为分布级正则化与强监督联合提升性能。作者提出「标签可解析性」（label resolvability）作为决定实验数据可学习性的关键维度。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：在蛋白质结构计算研究中，实验模态的分辨率（residue-level vs. whole-protein）直接决定其作为监督信号的可行性上限；设计多模态学习时应先量化各模态的信息内容，而非盲目堆叠数据。这一原则可迁移至其他残基级预测任务（如 B-factor、pLDDT、构象可及性等）。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质序列 + 结构（或预测结构）；mHDX-MS 分布数据（3,590 蛋白质）；HDX-NMR 残基级标签（16 蛋白质）</li>
+<li><strong>输出</strong>：残基级 HDX 保护因子（protection factor）预测</li>
+<li><strong>模块</strong>：
+  1. 图构建：多关系残基图（backbone 边、hydrogen-bond-like 边、spatial 边）
+  2. 节点特征：氨基酸化学、埋藏/暴露、局部几何、来源/拓扑指示符、BV 衍生项
+  3. GNN 编码器：消息传递聚合邻居信息
+  4. 弱监督头：预测 opening-energy 分布，与 mHDX-MS 观测分布匹配（permutation-invariant distributional loss）
+  5. 强监督头：预测残基级保护因子，与 HDX-NMR 标签回归</li>
+<li><strong>训练</strong>：联合优化弱监督 + 强监督损失；leave-one-protein-out 评估</li>
+<li><strong>工具</strong>：未提供具体框架（如 PyTorch/PyG 等未说明）</li>
+<li><strong>假设</strong>：残基级保护因子可由局部结构/化学特征预测；mHDX-MS 分布可提供全局能量约束；两类监督可互补</li>
+<li><strong>流程</strong>：序列/结构 → 图构建 → 特征编码 → GNN 前向 → 双头输出 → 联合损失 → 反向传播</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多关系图构建</td>
+<td>编码残基间多种空间/化学关系</td>
+<td>蛋白质功能依赖局部与全局相互作用</td>
+<td>输入：结构；输出：三类边的图</td>
+<td>摘要：backbone、H-bond-like、spatial 边</td>
+<td>预期：仅用 backbone 边将丢失氢键/空间邻近信息，预测精度下降 [Analysis]</td>
+</tr>
+<tr>
+<td>物理信息节点特征（BV 项）</td>
+<td>注入经典物理先验</td>
+<td>弥补纯数据驱动对物理机制的忽视</td>
+<td>输入：结构；输出：BV 衍生特征</td>
+<td>摘要：显式 BV 衍生项</td>
+<td>预期：移除后模型依赖纯学习特征，小样本下泛化下降 [Analysis]</td>
+</tr>
+<tr>
+<td>弱监督头（分布匹配）</td>
+<td>利用 3,590 蛋白质的 mHDX-MS 数据</td>
+<td>大规模数据提供全局能量约束</td>
+<td>输入：GNN 嵌入；输出：opening-energy 分布</td>
+<td>摘要：weak-only 模型 Pearson 0.049（单独无效）</td>
+<td>实测：单独使用无残基级预测能力；联合时贡献分布约束</td>
+</tr>
+<tr>
+<td>强监督头（残基回归）</td>
+<td>利用 16 个 HDX-NMR anchor</td>
+<td>提供残基级真值</td>
+<td>输入：GNN 嵌入；输出：保护因子</td>
+<td>摘要：strong-only 模型 Pearson 0.428</td>
+<td>实测：单独使用接近联合模型性能</td>
+</tr>
+<tr>
+<td>联合训练</td>
+<td>整合两类监督</td>
+<td>弱监督提供规模，强监督提供分辨率</td>
+<td>输入：两类损失；输出：联合模型</td>
+<td>摘要：联合模型 Pearson 0.437</td>
+<td>预期：移除弱监督后性能略降（0.437 vs 0.428）[Analysis]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><em>（注：原文未提供公式细节，以下基于摘要描述推断必要概念，标注为 [Analysis]）</em>
+1. <strong>Permutation-invariant distributional loss</strong>（弱监督损失）：
+   - 符号：( L_{weak} = D(P_{pred}, P_{obs}) )，其中 ( P_{pred} ) 为预测的 opening-energy 分布，( P_{obs} ) 为 mHDX-MS 观测分布，( D ) 为分布距离（如 Wasserstein 或 KL）
+   - 直觉：因 mHDX-MS 不解析残基身份，损失需对残基排列不变
+   - 来源：摘要「permutation-invariant distributional loss」
+2. <strong>联合损失</strong>：
+   - 符号：( L = L_{strong} + \lambda L_{weak} )，( \lambda ) 为弱监督权重
+   - 直觉：平衡残基级回归与分布匹配
+   - 来源：摘要「joint model」描述 [Analysis]
+3. <strong>Pearson/Spearman 相关系数</strong>（评估指标）：
+   - 符号：( r = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \sum (y_i - \bar{y})^2}} )
+   - 直觉：衡量预测与真值保护因子的单调/线性关联
+   - 来源：摘要「mean Pearson and Spearman correlations」</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：mHDX-MS 数据集（3,590 个蛋白质，弱监督）；16 个 residue-resolved HDX-NMR anchor 蛋白质（强监督，来自 mHDX-MS 研究及既往文献）</li>
+<li><strong>规模</strong>：3,590（弱监督）+ 16（强监督）</li>
+<li><strong>指标</strong>：Pearson 相关系数、Spearman 相关系数、平均绝对误差（MAE）</li>
+<li><strong>基线</strong>：Best-Vendruscolo (BV) 经典结构基线</li>
+<li><strong>评估协议</strong>：leave-one-protein-out 交叉验证</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>oracle 输入</strong>：未提供（推测使用实验结构或预测结构，未说明）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>联合模型 vs BV</td>
+<td>GNN 联合训练优于经典结构基线</td>
+<td>联合模型 vs BV，leave-one-protein-out</td>
+<td>联合模型 Pearson 0.437 vs BV 0.320；Δr = +0.117，95% CI [+0.037, +0.197]，P(favorable) = 0.998</td>
+<td>GNN 联合模型显著优于 BV</td>
+<td>未证明 GNN 架构本身优于其他 ML 方法</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>强监督-only vs BV</td>
+<td>仅用 16 个 anchor 即可超越 BV</td>
+<td>strong-only 模型 vs BV</td>
+<td>Pearson 0.428；Δr = +0.107，95% CI [+0.032, +0.178]</td>
+<td>少量残基级数据足以超越结构基线</td>
+<td>未证明 strong-only 与联合模型无差异</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>弱监督-only</td>
+<td>mHDX-MS 单独能否提供残基级监督</td>
+<td>weak-only 模型</td>
+<td>Pearson 0.049</td>
+<td>mHDX-MS 单独无法实现残基级预测</td>
+<td>未测试弱监督对分布预测的准确性</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>联合 vs 强监督-only</td>
+<td>弱监督是否带来额外增益</td>
+<td>联合模型 vs strong-only</td>
+<td>联合 0.437 vs 强监督 0.428（数值上略高）</td>
+<td>弱监督提供边际增益</td>
+<td>未报告显著性检验</td>
+<td>摘要 [Analysis]</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限残基级 HDX 保护因子预测，非 HDX 实验模拟或构象采样。</li>
+<li><strong>oracle/真值输入</strong>：16 个 HDX-NMR anchor 蛋白质的残基级标签；3,590 个 mHDX-MS 分布数据。</li>
+<li><strong>端到端状态</strong>：模型端到端可训练，但依赖预计算结构（来源未明确）。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖 mHDX-MS 数据集（3,590 蛋白质）和既往 HDX-NMR 文献数据。</li>
+<li><strong>模型依赖</strong>：GNN 架构、多关系图定义、BV 特征注入方式均影响结果。</li>
+<li><strong>最难情形</strong>：弱监督单独训练时完全失效（Pearson 0.049），说明残基分辨率是硬性瓶颈。</li>
+<li><strong>群体/领域边界</strong>：结论限于 HDX 预测领域；「标签可解析性」原则可能泛化至其他残基级预测任务，但未验证。</li>
+<li><strong>不确定性</strong>：未报告置信区间（除 bootstrap CI 外）、未做多数据集外部验证。</li>
+<li><strong>有边界的复述</strong>：在 3,590 个 mHDX-MS 蛋白质和 16 个 HDX-NMR anchor 的范围内，联合 GNN 模型（Pearson 0.437）显著优于 BV 基线（0.320），且证明 intact-protein mHDX-MS 单独无法提供残基级监督信息；该结论受限于 HDX 数据模态和当前数据集规模。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p><em>（注：基于摘要，作者未明确列出局限章节；以下为摘要中隐含的约束）</em>
+| 局限 | 具体表现 | 作者提出的未来方向 | 来源 |
+|------|----------|-------------------|------|
+| 未提供 | 摘要中未含局限讨论 | 未提供 | 摘要全文 |</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 弱监督单独训练无效（Pearson 0.049），作者将其归因于 mHDX-MS 不解析残基身份，这既是发现也是方法边界。
+- 强监督数据仅 16 个蛋白质，规模有限。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>强监督-only 已接近联合模型（0.428 vs 0.437）</td>
+<td>弱监督增益可能不显著；3,590 个蛋白质的弱监督数据贡献有限</td>
+<td>若弱监督无实质增益，则大规模 mHDX-MS 数据的价值存疑</td>
+<td>对 Δr（联合 vs 强监督）做显著性检验</td>
+<td>摘要数值</td>
+</tr>
+<tr>
+<td>未报告结构来源</td>
+<td>若使用预测结构（如 AlphaFold），误差可能传播至 HDX 预测</td>
+<td>结构质量直接影响图构建和 BV 特征</td>
+<td>对比实验结构 vs 预测结构下的性能</td>
+<td>摘要未提及</td>
+</tr>
+<tr>
+<td>基线仅对比 BV</td>
+<td>未与现有 ML/DL HDX 预测器对比</td>
+<td>无法判断 GNN 是否优于已有深度学习方法</td>
+<td>与近期 SOTA HDX 预测器对比</td>
+<td>摘要未提及</td>
+</tr>
+<tr>
+<td>16 个 anchor 蛋白质的异质性</td>
+<td>不同蛋白质的 HDX-NMR 数据质量/覆盖度可能差异大</td>
+<td>影响强监督信号质量</td>
+<td>按蛋白质逐一分析预测误差</td>
+<td>摘要未提供细节</td>
+</tr>
+<tr>
+<td>「标签可解析性」概念</td>
+<td>该结论可能仅适用于 HDX 数据，未必泛化至其他残基级任务</td>
+<td>若过度泛化，可能误导其他领域的数据选择</td>
+<td>在其他残基级预测任务（如 B-factor）中验证</td>
+<td>摘要为作者主张，未经外部验证</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>多模态监督的联合训练策略</strong>：当强监督数据稀疏、弱监督数据丰富但分辨率低时，可设计 permutation-invariant 损失将弱监督转化为分布级约束。可迁移至蛋白质构象采样任务（如用整体 SAXS 分布辅助残基级 MD 模拟）。
+2. <strong>标签可解析性作为先验分析框架</strong>：在构建训练数据集前，先量化各数据模态的信息分辨率（residue-level vs. whole-protein），避免无效监督。可迁移至 B-factor 预测、pLDDT 校准等任务。
+3. <strong>物理信息注入 GNN</strong>：将经典物理模型（如 BV）的衍生项作为节点特征，可提升小样本下的泛化。可迁移至分子对接（将物理打分项编码为图特征）或 MD 模拟（将力场能量项作为节点特征）。
+4. <strong>多关系图构建</strong>：backbone、H-bond-like、spatial 三类边的设计可迁移至其他残基级预测任务（如二硫键预测、接触图预测）。
+5. <strong>leave-one-protein-out 评估</strong>：在蛋白质级泛化评估中，该协议比随机分割更严格，可迁移至其他蛋白质性质预测任务。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>Best-Vendruscolo (BV) 模型</strong>：经典 HDX 预测方法，本文将其作为基线和特征来源。BV 模型基于蛋白质结构的热力学稳定性预测保护因子（Vendruscolo et al., 2003, <em>Proteins</em>）。</li>
+<li><strong>HDX-MS 实验方法</strong>：intact-protein mHDX-MS 是近年高通量 HDX 技术（如 HX-MS），本文利用其分布级信息。</li>
+<li><strong>图神经网络在蛋白质领域的应用</strong>：与 AlphaFold 的 Evoformer（Jumper et al., 2021, <em>Nature</em>）和 GVP-GNN（Jing et al., 2021, <em>ICLR</em>）等结构建模方法相关，本文将其扩展至 HDX 预测。</li>
+<li><strong>弱监督学习</strong>：与半监督/多实例学习（MIL）相关，本文的 permutation-invariant loss 与 MIL 中的池化策略有相似性。</li>
+<li><strong>候选方向</strong>：本文的「标签可解析性」概念可与主动学习（active learning）结合，指导实验数据采集优先级。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：HDX 标签可解析性引导的主动学习采样策略
+   - <strong>来源局限/观察</strong>：本文证明 mHDX-MS 单独无法提供残基级监督，但未探索如何优化实验设计以最大化信息增益。
+   - <strong>核心假设</strong>：通过主动选择能最大化残基级信息增益的实验条件（如不同温度、pH、配体状态），可减少所需 HDX-NMR 实验数量。
+   - <strong>初步方法</strong>：训练一个不确定性估计器（如 ensemble GNN），在未标注蛋白质上预测残基级不确定性，优先选择不确定性高的区域进行 HDX-NMR 验证。
+   - <strong>验证方式</strong>：模拟实验，比较随机采样 vs 主动采样下的学习曲线。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：物理信息 GNN 迁移至 B-factor 预测
+   - <strong>来源局限/观察</strong>：本文的物理信息注入（BV 项）和三类图边设计可迁移至其他残基级动态属性预测。
+   - <strong>核心假设</strong>：B-factor（晶体温度因子）与 HDX 保护因子共享物理决定因素（构象柔性、氢键稳定性），GNN 架构可迁移。
+   - <strong>初步方法</strong>：复用本文图构建和特征编码，将输出头改为 B-factor 回归，在 PDB 数据集上训练。
+   - <strong>验证方式</strong>：与现有 B-factor 预测器（如 DeepBfactor）对比。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：多模态 HDX 数据融合的分布-残基联合训练框架
+   - <strong>来源局限/观察</strong>：本文仅用 mHDX-MS 分布和 HDX-NMR 残基标签，未探索其他 HDX 模态（如 HDX-MS 肽段水平数据）。
+   - <strong>核心假设</strong>：肽段水平 HDX-MS 数据（部分残基解析）可作为中间监督，进一步提升预测精度。
+   - <strong>初步方法</strong>：设计三级监督（分布级、肽段级、残基级），用层次化损失函数联合训练。
+   - <strong>验证方式</strong>：在包含肽段水平 HDX-MS 的公开数据集上测试。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：HDX 保护因子作为构象采样验证指标
+   - <strong>来源局限/观察</strong>：本文预测的残基级保护因子反映构象可及性，可用于验证 MD 模拟或构象采样生成的集合。
+   - <strong>核心假设</strong>：MD 模拟生成的构象集合计算的 HDX 预测值（如通过 BV 模型）与实验 HDX 数据的一致性，可作为采样充分性的指标。
+   - <strong>初步方法</strong>：对同一蛋白质运行不同 MD 采样协议，计算各集合的 HDX 预测分布，与实验 mHDX-MS 分布比较。
+   - <strong>验证方式</strong>：在已知构象动态的蛋白质（如激酶）上测试。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：标签可解析性作为通用数据质量指标
+   - <strong>来源局限/观察</strong>：本文提出「标签可解析性」决定可学习性，但未形式化该指标。
+   - <strong>核心假设</strong>：可定义一种可计算的「标签可解析性分数」（如基于信息论或互信息），用于预测任意实验数据模态对残基级任务的监督能力。
+   - <strong>初步方法</strong>：对多种实验模态（HDX-MS、SAXS、FRET、化学交联）计算该分数，与下游任务性能关联。
+   - <strong>验证方式</strong>：在多个蛋白质性质预测任务上验证分数与性能的相关性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose a physics-informed graph neural network for residue-level hydrogen exchange protection prediction, integrating weak supervision from 3,590 intact-protein mHDX-MS datasets and strong supervision from 16 residue-resolved HDX-NMR anchor proteins. They report that the joint model outperforms classical structure-based baselines, that strong-only training performs nearly as well, and that weak-only training is uninformative for residue-level prediction. They conclude that intact-protein mHDX-MS provides distribution-level constraints but is inherently limited for residue-level supervision, and identify label resolvability as a key determinant of learnability.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods, or supplementary information</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, model architecture details, training and evaluation protocols, dataset curation procedures, baseline implementations, statistical test specifications, and all numerical results beyond those stated in the abstract</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a plausible and potentially valuable contribution to computational protein biophysics, with a clear conceptual message about the information limits of intact-protein HDX measurements for residue-level supervision. The reported performance gains over classical baselines are modest but appear internally consistent. However, the abstract alone does not provide sufficient detail to assess the technical soundness of the model, the validity of the weak supervision strategy, or the robustness of the statistical claims. The central conclusion about label resolvability is interesting but requires stronger evidence than the reported aggregate correlations.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in computational structural biology, protein dynamics, and machine learning applied to biophysical data would be interested. The work addresses a practical question about how different HDX measurement modalities can supervise predictive models, which is relevant to those developing or using HDX-based tools for protein stability and conformational analysis. The negative result for weak-only training and the emphasis on label resolvability may also inform experimental design for future HDX datasets.</li>
+<li><strong>Major strengths</strong> The conceptual framing is clear and addresses a timely question about the utility of high-throughput HDX data for machine learning. The use of a physics-informed graph neural network with explicit Best-Vendruscolo terms is a reasonable design choice. The comparison of joint, strong-only, and weak-only training regimes provides a useful ablation that directly supports the main claim about label resolvability. The reported bootstrap confidence intervals and favorable probability for the key comparison suggest some attention to statistical rigor.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The joint model achieved mean Pearson and Spearman correlations of 0.437 and 0.407, respectively, with a mean absolute error of 0.821, and significantly outperformed classical structure-based baselines including BV.</li>
+<li><strong>Evidence pointer</strong> Abstract, results section; location not provided</li>
+<li><strong>Concern</strong> The abstract reports aggregate correlation and error metrics but does not specify the evaluation protocol in sufficient detail. Leave-one-protein-out evaluation is mentioned, but the number of test proteins, the variance across folds, and the criteria for selecting the 16 anchor proteins are not described. The mean absolute error of 0.821 is reported without context regarding the scale of the target variable, making it impossible to judge whether this is a meaningful level of accuracy.</li>
+<li><strong>Why it matters</strong> Without understanding the evaluation setup and the distribution of the target variable, the reported performance metrics cannot be interpreted. The claim of significant improvement over BV depends on the comparability of the baselines and the statistical test, neither of which is fully specified.</li>
+<li><strong>Resolution test</strong> Provide full details of the leave-one-protein-out protocol, including the number of test proteins, per-fold performance distributions, the definition and scale of the target variable, and a complete description of the baseline implementations and the bootstrap procedure.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence quality</li>
+<li><strong>Claim pointer</strong> Weak supervision was derived from 3,590 proteins in the mHDX-MS dataset using sorted opening-energy profiles matched through a permutation-invariant distributional loss.</li>
+<li><strong>Evidence pointer</strong> Abstract, methods description; location not provided</li>
+<li><strong>Concern</strong> The abstract states that weak supervision was derived from sorted opening-energy profiles, but the mechanism by which these profiles are converted into training signals for residue-level predictions is not explained. The permutation-invariant distributional loss is mentioned but its formulation, the nature of the opening-energy profiles, and how they relate to residue-level protection factors are unclear. The claim that weak-only training was uninformative (Pearson 0.049) is presented as a key result, but without understanding the weak supervision design, it is difficult to determine whether this negative result reflects a fundamental information limit or a limitation of the specific implementation.</li>
+<li><strong>Why it matters</strong> The central conclusion about the information limits of mHDX-MS depends on the validity of the weak supervision approach. If the weak supervision is poorly designed, the negative result may be an artifact rather than a fundamental finding.</li>
+<li><strong>Resolution test</strong> Provide a detailed description of the weak supervision loss, the construction of opening-energy profiles, the mapping from intact-protein profiles to residue-level predictions, and a validation that the weak supervision signal is correctly propagated through the model.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> Together with prior work, these results indicate that intact-protein mHDX-MS provides faithful distribution-level energetic constraints but is inherently limited for residue-level supervision on its own because it does not resolve residue identity.</li>
+<li><strong>Evidence pointer</strong> Abstract, discussion; location not provided</li>
+<li><strong>Concern</strong> The claim that mHDX-MS provides faithful distribution-level energetic constraints is supported only by the weak-only training result, which shows near-zero correlation. The authors argue that this indicates distribution-level information is present but not residue-resolved, yet the abstract does not provide direct evidence that the distribution-level information is faithfully captured. The phrase "together with prior work" suggests reliance on external evidence, but no specific prior work is cited in the abstract.</li>
+<li><strong>Why it matters</strong> The broader conclusion about label resolvability as a key determinant of learnability is the main conceptual contribution. If the distribution-level fidelity claim is not directly supported, the conclusion is weakened.</li>
+<li><strong>Resolution test</strong> Provide direct evidence that the weak supervision captures distribution-level information, such as a comparison of predicted and experimental opening-energy distributions, or a demonstration that the weak-only model captures some global properties even if residue-level accuracy is low.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability</li>
+<li><strong>Affected element</strong> Abstract, results</li>
+<li><strong>Evidence pointer</strong> Abstract, results section; location not provided</li>
+<li><strong>Issue</strong> The abstract uses the term "mHDX-MS" without defining it in the abstract text, although it is likely defined in the full manuscript. For a general readership, the abbreviation should be expanded at first use.</li>
+<li><strong>Required correction</strong> Define "mHDX-MS" as "intact-protein multiplexed hydrogen-deuterium exchange mass spectrometry" at first mention in the abstract.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Statistical reporting</li>
+<li><strong>Evidence pointer</strong> Abstract, results; location not provided</li>
+<li><strong>Issue</strong> The bootstrap confidence interval is reported as Δr = +0.117, 95% CI [+0.037, +0.197], but the number of bootstrap resamples and the exact resampling unit are not specified. The P(favorable) value is reported but its definition is not given.</li>
+<li><strong>Required correction</strong> Specify the number of bootstrap resamples, the resampling unit (e.g., proteins or residues), and define P(favorable) in the methods or a footnote.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability</li>
+<li><strong>Affected element</strong> Abstract, conclusion</li>
+<li><strong>Evidence pointer</strong> Abstract, final sentence; location not provided</li>
+<li><strong>Issue</strong> The phrase "higher-throughput HDX modalities that retain at least partial residue disambiguation" is vague. It is unclear what specific modalities the authors have in mind.</li>
+<li><strong>Required correction</strong> Provide one or two concrete examples of such modalities in the abstract or clarify the statement.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 and R1-M2 are blocking because the evaluation protocol and weak supervision design are not sufficiently described to assess the validity of the core claims. R1-M3 is non-blocking but should be addressed to strengthen the conceptual conclusion.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The idea of using intact-protein HDX data as weak supervision and systematically comparing weak, strong, and joint training regimes is a useful contribution, though the underlying concept of label resolvability is not entirely novel. Scientific importance: The question of what HDX modalities can supervise residue-level models is relevant to a broad community, but the reported performance gains are modest and the practical impact is not yet clear. Interdisciplinary readership: The work bridges machine learning and biophysics, which could attract interest from both communities, but the abstract assumes familiarity with HDX terminology. Technical soundness: Cannot be fully assessed from the abstract; the blocking concerns above must be resolved. Readability for nonspecialists: The abstract is generally clear but uses field-specific jargon without sufficient context.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The conceptual message is interesting and the ablation design is appropriate, but the abstract does not provide enough detail to establish the technical validity of the model or the robustness of the statistical claims. A revised version with full methodological transparency and additional validation of the weak supervision approach would be needed to support the main conclusions.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that mHDX-MS provides "faithful distribution-level energetic constraints" is not directly supported by the abstract evidence; the weak-only training result shows near-zero correlation, and the distribution-level fidelity is inferred rather than demonstrated.</li>
+<li>The claim that "label resolvability is a key determinant of what HDX measurements make learnable" is a broad generalization that is not fully supported by the single dataset and model presented.</li>
+<li>The reported performance metrics (Pearson 0.437, Spearman 0.407, MAE 0.821) cannot be interpreted without knowledge of the target variable scale and the evaluation protocol details.</li>
+<li>The statistical significance claim (P(favorable) = 0.998) is reported without a clear definition of the test or the resampling procedure.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

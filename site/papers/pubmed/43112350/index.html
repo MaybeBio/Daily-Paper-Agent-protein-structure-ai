@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sparse networks of conformational fluctuations communicate digital signals within proteins. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Sparse networks of conformational fluctuations communicate digital signals within proteins.</h1>
+      <div class="meta">Trenfield, Kaitlin; Lin, Milo M</div>
+      <div class="meta muted">
+        
+        <span class="journal">PLoS computational biology</span>
+        · 2026-11-30
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43112350/">原文</a>
+      </div>
+      <p class="one-liner">该文从原子模拟数据推断残基构象并构建最大似然树状网络，以残基熵网络解释蛋白质变构通讯，属于蛋白质构象采样与结构计算建模研究，与课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Proteins are macromolecules that can serve as communication channels: sensing angstrom-scale signals and communicating them to distant functional sites, thereby tuning their activities in response to external cues. This process, called allostery, forms the molecular foundation for computing in living systems. We lack testable thermodynamic models of how intramolecular interactions encode communication networks, although much of the information is thought to be contained in protein fluctuations about the mean structure. Atomistic simulations theoretically capture these fluctuations, offering a pathway to predict communication networks from first principles. However, the high-dimensional atomic fluctuations must be represented by collective variables and couplings that are coarse-grained to align with experimental observations, while ensuring thermodynamic consistency and adherence to the physical properties of folded proteins. To this end, we developed a framework which infers discrete whole-residue conformations from atomistic molecular simulation data and models their joint probability distribution using a maximum-likelihood tree-structured network. The tree structure allows self-consistent calculation of entropy contributions of arbitrary amino acid subsets, enabling direct prediction of diverse experimental measurements. We experimentally validate our approach against sequence and ligand-dependent functional data on PDZ and estrogen receptor ligand-binding domains, identifying allosteric hotspots in saturation mutagenesis with residue-scale resolution, local entropies correlated with NMR and HDX, and global entropies in agreement with calorimetry without fitting. Whereas thermal fluctuations are typically considered noise in communication systems, we show that residue-level fluctuations encode &#34;geometric bits&#34; that communicate long-range protein signals within sparse 3D networks of shared entropy. Comparing networks of different human steroid receptors recovers phylogeny, indicating that the functional diversity of these proteins has evolved through the reconfiguration of residue entropy networks within conserved protein structures. We propose that residue entropy networks are thermodynamic codes by which sequence programs molecular signaling.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质是能够充当通信通道的大分子：感知埃级信号并将其传递至远端功能位点，从而根据外部线索调节其活性。这一过程称为别构调控 (allostery)，构成了生命系统中计算的分子基础。我们缺乏可检验的热力学模型来解释分子内相互作用如何编码通信网络，尽管大部分信息被认为包含在蛋白质围绕平均结构的涨落中。原子级模拟理论上能捕获这些涨落，为从第一性原理预测通信网络提供了途径。然而，高维原子涨落必须通过集体变量和耦合来表示，这些变量和耦合需粗粒化以与实验观测对齐，同时确保热力学一致性并遵循折叠蛋白质的物理特性。为此，我们开发了一个框架，从原子级分子模拟数据中推断离散的全残基构象，并使用最大似然树结构网络对其联合概率分布进行建模。树结构允许对任意氨基酸子集的熵贡献进行自洽计算，从而直接预测多种实验测量结果。我们针对PDZ和雌激素受体配体结合域上的序列及配体依赖性功能数据进行了实验验证，在饱和突变中识别出残基尺度的别构热点，局部熵与NMR和HDX相关，全局熵与量热法一致而无需拟合。尽管热涨落通常被视为通信系统中的噪声，我们表明残基级涨落编码了“几何位元”，在共享熵的稀疏3D网络中传递长程蛋白质信号。比较不同人类类固醇受体的网络恢复了系统发育，表明这些蛋白质的功能多样性是通过保守蛋白质结构内残基熵网络的重构而演化的。我们提出，残基熵网络是序列编程分子信号传导的热力学代码。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Sparse networks of conformational fluctuations communicate digital signals within proteins</li>
+<li><strong>作者</strong>: Trenfield, Kaitlin; Lin, Milo M</li>
+<li><strong>单位</strong>: 未提供</li>
+<li><strong>期刊/平台</strong>: PLoS Computational Biology</li>
+<li><strong>年份</strong>: 2026</li>
+<li><strong>论文类型</strong>: 研究论文（方法学 + 应用验证）</li>
+<li><strong>领域</strong>: 蛋白质变构计算研究 × 统计物理模型 × 分子动力学模拟</li>
+<li><strong>关键词</strong>: allostery, conformational entropy, mutual information, maximum spanning tree, molecular dynamics, PDZ domain, estrogen receptor</li>
+<li><strong>DOI/ID</strong>: 10.1371/journal.pcbi.1014876</li>
+<li><strong>代码</strong>: 未提供（文中提及"open source framework"，但未给出仓库地址）</li>
+<li><strong>数据</strong>: 未提供（MD 模拟轨迹未公开）</li>
+<li><strong>阅读日期</strong>: 2026-12-01</li>
+<li><strong>在课题方向中的位置</strong>: 该文属于「蛋白质结构相关计算研究 × 物理模拟 (MD) + 统计推断」交叉方向，提出从原子模拟中提取离散残基构象并构建树状概率模型的方法，用于预测变构热点、熵贡献及功能信号传导网络，与 AlphaFold 等结构预测方法互补，聚焦于构象系综的信息编码。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>该文提出 ciMIST 框架，从原子级 MD 模拟中推断残基级离散构象，用最大信息生成树建模其联合分布，从而计算任意残基子集的构象熵贡献，并在 PDZ3 和雌激素受体配体结合域上验证了其预测变构热点、与 NMR/HDX/量热实验一致的能力。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 如何从原子级 MD 模拟中构建可检验的热力学模型，以残基分辨率预测蛋白质内的变构通信网络？</li>
+<li><strong>为什么重要</strong>: 变构是生命系统中计算的基础，理解其热力学机制对药物设计、蛋白工程和合成生物学至关重要。</li>
+<li><strong>现有方法不足</strong>: </li>
+<li>序列共进化方法（如 EVcouplings）缺乏物理机制解释</li>
+<li>弹性网络模型忽略侧链化学细节和离散构象态</li>
+<li>Potts 模型需要大量序列数据，且耦合参数难以映射到实验可观测量</li>
+<li>直接计算 MD 轨迹中所有原子对的互信息维度灾难严重，且难以与实验比较</li>
+<li><strong>精确研究问题</strong>: Can a maximum-likelihood tree-structured model of discrete residue conformations inferred from atomistic MD simulations predict experimentally measurable allosteric hotspots, local entropies, and global entropy changes without fitting?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」+「仅本文框架」混合，具体见各条目）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列共进化分析</td>
+<td>EVcouplings, DCA [3-6]</td>
+<td>残基分辨率、无需动力学</td>
+<td>缺乏物理机制、无法解释时间尺度</td>
+<td>本文提供热力学机制补充</td>
+</tr>
+<tr>
+<td>弹性网络模型</td>
+<td>ANM, GNM [9-14,18-20]</td>
+<td>计算简单、可预测变构路径</td>
+<td>忽略侧链、假设谐波、无法处理离散态</td>
+<td>本文引入离散构象态</td>
+</tr>
+<tr>
+<td>Potts/Ising 模型</td>
+<td>[15-17]</td>
+<td>可处理离散态和耦合</td>
+<td>需大量序列、耦合无直接实验对应</td>
+<td>本文从 MD 推断而非序列</td>
+</tr>
+<tr>
+<td>MD + 互信息分析</td>
+<td>[43-45]</td>
+<td>原子级精度</td>
+<td>维度灾难、难以与实验比较</td>
+<td>本文用树结构降维</td>
+</tr>
+<tr>
+<td>本文 ciMIST</td>
+<td>树结构最大似然 + 离散构象</td>
+<td>可计算任意子集熵、与多种实验直接比较</td>
+<td>依赖 MD 力场精度、树结构近似</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><em>（注：外部文献引用编号来自原文，具体内容未逐一核验，但方法分类为常识性知识）</em></p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高维原子涨落难以映射到实验</td>
+<td>MD 轨迹中原子坐标维度极高，无法直接与残基分辨率的实验比较</td>
+<td>实验测量（NMR、HDX、量热）在残基或整体水平，而 MD 输出为原子坐标</td>
+<td>Introduction 第 4 段</td>
+</tr>
+<tr>
+<td>现有模型缺乏热力学一致性</td>
+<td>弹性网络和 Potts 模型无法自洽计算熵</td>
+<td>谐波假设或序列统计缺乏物理系综基础</td>
+<td>Introduction 第 2-3 段</td>
+</tr>
+<tr>
+<td>变构热点预测精度不足</td>
+<td>序列方法无法解释时间尺度和动态机制</td>
+<td>共进化信号反映选择压力而非直接热力学耦合</td>
+<td>Introduction 第 2 段</td>
+</tr>
+<tr>
+<td>互信息估计偏差</td>
+<td>高维分布直接估计需要指数级样本</td>
+<td>有限 MD 采样下高维互信息估计有偏</td>
+<td>Methods 节（未提供具体公式）</td>
+</tr>
+<tr>
+<td>无法计算任意残基子集的熵</td>
+<td>全原子模型熵分解困难</td>
+<td>熵的非可加性需要联合分布</td>
+<td>公式 2-3 推导</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>ciMIST 框架：从 MD 模拟中提取每个残基的离散构象态（通过混合模型拟合二面角分布），计算所有残基对的互信息，然后用最大生成树算法构建树状概率模型，最后用树结构自洽计算任意残基子集的构象熵。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>离散化是关键</strong>：残基构象可被有效离散为少数"几何位"（geometric bits），涨落表现为这些位在不同态之间的切换</li>
+<li><strong>稀疏性是本质</strong>：虽然全对互信息矩阵是稠密的，但最大生成树捕捉了信息传递的主干，树结构足以近似联合分布</li>
+<li><strong>熵的可分解性</strong>：树结构使熵分解为单残基项和成对互信息项，从而可计算任意子集的熵贡献</li>
+<li><strong>热涨落不是噪声而是信号</strong>：残基级构象涨落编码了功能信息，形成"稀疏 3D 网络"</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>复杂高维系统（如蛋白质）的有效描述可能天然是稀疏的，树或稀疏图模型是合理的先验</li>
+<li>将连续涨落离散化为符号态（bits）可以桥接分子模拟与信息论/计算理论的语言</li>
+<li>从模拟到实验的预测需要中间表示（如残基级离散态），而非直接比较原子坐标</li>
+</ul>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>: 原子级 MD 模拟轨迹（显式溶剂，多副本）</p>
+<p><strong>输出</strong>: 
+- 残基级构象熵贡献（公式 3）
+- 变构热点预测（高 MI 残基）
+- 熵网络可视化（树结构图）</p>
+<p><strong>模块</strong>:
+1. <strong>构象推断</strong>：对每个残基的 backbone 和 side-chain 二面角拟合 von Mises 混合模型，用 DBSCAN 聚类（重叠度距离，最小簇概率 0.01）得到离散构象态
+2. <strong>互信息计算</strong>：从离散构象态的联合频率估计所有残基对的互信息
+3. <strong>最大生成树</strong>：以互信息为边权，用 Prim/Kruskal 算法构建最大生成树
+4. <strong>熵分解</strong>：用公式 2-3 计算总熵和单残基贡献
+5. <strong>不确定性量化</strong>：多随机种子初始化，汇总熵分布</p>
+<p><strong>训练</strong>: 无监督（无标签），仅需 MD 轨迹</p>
+<p><strong>工具</strong>: 未提供具体软件栈</p>
+<p><strong>假设</strong>:
+- 残基构象可离散化为有限态
+- 树结构足以近似联合分布
+- MD 力场精度足够捕捉相关涨落</p>
+<p><strong>文字流程</strong>:
+MD 轨迹 → 提取每个残基的二面角时间序列 → 拟合混合模型 + DBSCAN 聚类 → 得到离散构象态标签 → 计算所有残基对的经验联合分布 → 估计互信息 → 构建最大生成树 → 用树结构计算熵贡献 → 与实验数据比较验证</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>构象推断（von Mises 混合 + DBSCAN）</td>
+<td>将连续二面角涨落离散化为有限构象态</td>
+<td>离散态是信息论分析的前提；连续分布无法定义互信息</td>
+<td>输入：二面角轨迹；输出：每个残基的离散态标签</td>
+<td>Fig 1, Fig C-D</td>
+<td>预期影响：聚类参数改变会直接影响熵估计；过度聚类导致态数过多、样本不足</td>
+</tr>
+<tr>
+<td>互信息估计</td>
+<td>量化残基对构象耦合强度</td>
+<td>互信息是构建树和熵分解的核心量</td>
+<td>输入：离散态标签；输出：L×L 互信息矩阵</td>
+<td>公式 1-3</td>
+<td>预期影响：低采样下互信息高估，需偏差校正</td>
+</tr>
+<tr>
+<td>最大生成树构建</td>
+<td>选择 L−1 对残基对近似联合分布</td>
+<td>树结构使熵可解析计算且避免环状结构</td>
+<td>输入：互信息矩阵；输出：树结构</td>
+<td>Methods 节</td>
+<td>实测影响：树近似与全模型的 KL 散度未报告；预期影响：丢失弱但非冗余的耦合信息</td>
+</tr>
+<tr>
+<td>熵分解（公式 2-3）</td>
+<td>计算任意残基子集的熵贡献</td>
+<td>熵贡献是预测实验观测量（NMR、HDX、量热）的基础</td>
+<td>输入：树结构 + 单残基/对概率；输出：残基级熵贡献</td>
+<td>公式 2-3, Fig 2C-2D</td>
+<td>预期影响：树结构错误会导致熵分解系统性偏差</td>
+</tr>
+<tr>
+<td>不确定性量化</td>
+<td>评估熵估计的统计误差</td>
+<td>MD 采样有限，需要误差条</td>
+<td>输入：多随机种子运行；输出：熵分布</td>
+<td>Methods 节, Fig J-K</td>
+<td>预期影响：忽略会导致过度自信的预测</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>公式 1</strong>（树分布分解）:
+p(x₁...x_L) = ∏<em>{u∈V} p(x_u) × ∏</em>{(u,v)∈E(T)} p(x_u, x_v) / (p(x_u)p(x_v))</p>
+<p><strong>公式 2</strong>（树分布熵）:
+S = Σ_u S_u − Σ_{(u,v)∈E(T)} I_uv</p>
+<p><strong>公式 3</strong>（单残基熵贡献分解）:
+S = Σ_u [S_u − (1/2) Σ_{v∈Neighbors(u)} I_uv]</p>
+<p>符号含义:
+- x_u: 残基 u 的离散构象态
+- L: 残基总数
+- E(T): 生成树的边集
+- S_u: 残基 u 的边际熵
+- I_uv: 残基 u,v 之间的互信息
+- Neighbors(u): 树中与 u 相连的残基集合</p>
+<p>直觉:
+- 树分布假设全局概率仅由单残基项和树边上的成对项决定
+- 总熵 = 所有残基边际熵之和 − 树边上的互信息（因为互信息减少不确定性）
+- 公式 3 将互信息均分到两个端点，实现残基级分解</p>
+<p>来源: Methods 节（公式编号为原文顺序）</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/体系</strong>:
+1. PDZ3/PSD95（残基 302-402）及截短体 PDZ3Δ7ct（缺失 H3 螺旋），apo 和 CRIPT 肽结合态
+2. 雌激素受体 α 配体结合域（ERα-LBD），野生型、Y537S 突变体、prsERα 工程化热稳定突变体
+3. 六种人甾体激素受体（ERα, ERβ, PR, AR, GR, MR）配体结合域</p>
+<p><strong>MD 模拟设置</strong>:
+- 显式溶剂，多副本（每体系 6 个重复）
+- 微秒级总采样（"microseconds of MD simulations"）
+- 起始结构：PDB 晶体结构（PDZ3）或同源建模（ERα apo 态）</p>
+<p><strong>实验数据用于验证</strong>:
+- PDZ3: 饱和突变扫描（deep mutational scan）变构敏感性 [8]
+- PDZ3: ITC 结合熵 [27]
+- ERα: HDX 数据 [58,61]
+- ERα: ITC 结合熵 [59]
+- ERα: 饱和突变扫描 [8]</p>
+<p><strong>评测指标</strong>:
+- 预测变构热点 vs 实验突变敏感性的相关性
+- 预测熵变化 vs ITC 熵变化的定量比较
+- 预测局部熵变化 vs HDX 变化的相关性
+- 熵网络距离 vs 系统发育距离的相关性</p>
+<p><strong>基线/对比方法</strong>:
+- RMSF（均方根涨落）作为朴素动力学指标
+- TM-score 结构相似性
+- 边际熵（不含互信息项）作为消融</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDZ3 变构热点预测</td>
+<td>MI 网络预测饱和突变变构敏感性</td>
+<td>用 PDZ3Δ7ct 树特征构建 Bayesian GLM，预测 deep mutational scan 数据</td>
+<td>显著相关（具体数值未提供）</td>
+<td>树网络特征编码变构敏感性</td>
+<td>相关性不等于因果；GLM 线性假设可能遗漏非线性效应</td>
+<td>Results 图 2E</td>
+</tr>
+<tr>
+<td>PDZ3 熵变化 vs ITC</td>
+<td>ciMIST 预测结合熵变化</td>
+<td>比较 PDZ3 vs PDZ3Δ7ct 的 ΔΔS 预测与 ITC 测量</td>
+<td>预测与实验在误差内一致</td>
+<td>树模型定量捕捉结合熵变化</td>
+<td>仅两个突变体比较，统计功效有限</td>
+<td>Results 图 2F</td>
+</tr>
+<tr>
+<td>PDZ3 熵变化 vs NMR</td>
+<td>残基级熵变化与 backbone 动力学相关</td>
+<td>比较 apo 态 PDZ3 vs PDZ3Δ7ct 的熵变化与 NMR order parameter 变化</td>
+<td>Pearson r=−0.69, p&lt;10⁻⁸ (backbone)；side-chain 不显著 (r=−0.09, p=0.67)</td>
+<td>backbone 动力学被捕捉；side-chain 熵贡献未被 NMR order parameter 反映</td>
+<td>side-chain 熵可能被力场误差或离散化丢失</td>
+<td>Results 图 G</td>
+</tr>
+<tr>
+<td>ERα 配体区分</td>
+<td>熵网络区分不同配体态</td>
+<td>比较 ERα 结合雌二醇、他莫昔芬、拉索昔芬的熵网络</td>
+<td>熵网络差异显著（具体数值未提供）</td>
+<td>配体通过重排熵网络传递信号</td>
+<td>未与功能实验直接关联</td>
+<td>Results 图 3B-3D</td>
+</tr>
+<tr>
+<td>ERα 熵 vs HDX</td>
+<td>局部熵变化与溶液态动力学一致</td>
+<td>比较雌二醇 vs 他莫昔芬结合态的熵变化与 HDX 变化</td>
+<td>Pearson r=0.58, p=8×10⁻⁵</td>
+<td>熵网络预测与 HDX 一致</td>
+<td>HDX 反映的是保护因子而非纯熵</td>
+<td>Results 图 3E</td>
+</tr>
+<tr>
+<td>ERα 熵 vs ITC</td>
+<td>全局熵变化与量热一致</td>
+<td>比较 ERα vs prsERα 的配体结合熵差</td>
+<td>预测与实验在误差内一致（具体数值未提供）</td>
+<td>工程化突变通过改变熵网络改变结合熵</td>
+<td>仅两个蛋白比较</td>
+<td>Results 图 3F</td>
+</tr>
+<tr>
+<td>甾体受体系统发育</td>
+<td>熵网络距离反映进化关系</td>
+<td>六种受体熵网络两两相关 vs 序列系统发育树</td>
+<td>熵网络距离与系统发育距离一致</td>
+<td>熵网络编码进化信息</td>
+<td>相关性可能由序列相似性混淆</td>
+<td>Results 图 6B-6C</td>
+</tr>
+<tr>
+<td>消融：边际熵 vs 总熵</td>
+<td>互信息项对预测必要</td>
+<td>仅用边际熵（无 MI 项）预测变构热点</td>
+<td>边际熵预测力显著低于总熵（具体数值未提供）</td>
+<td>互信息项是关键</td>
+<td>未系统扫描其他消融</td>
+<td>Results 图 2E</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>: 该文聚焦于平衡态涨落中的构象熵网络，不涉及非平衡动力学、折叠路径或共价修饰的变构效应。</p>
+<p><strong>oracle/真值输入</strong>: 
+- 变构热点真值来自 deep mutational scan 的功能读数（结合亲和力变化）
+- 熵真值来自 ITC（全局）和 NMR order parameter（局部 backbone）
+- 系统发育真值来自序列比对</p>
+<p><strong>端到端状态</strong>: 方法需要 MD 模拟作为输入，不是端到端预测工具；MD 力场精度直接影响结果。</p>
+<p><strong>算力成本</strong>: 未提供具体计算时间；微秒级显式溶剂 MD 通常需要 GPU 集群数周。</p>
+<p><strong>历史数据依赖</strong>: 不依赖序列共进化数据，但依赖 MD 力场参数（如 CHARMM/AMBER）的准确性。</p>
+<p><strong>模型依赖</strong>: 树结构假设是强近似；von Mises 混合模型和 DBSCAN 参数选择影响结果。</p>
+<p><strong>最难情形</strong>: 
+- 侧链熵（NMR side-chain order parameter 不相关）
+- 无晶体结构的 apo 态（需同源建模，引入结构误差）
+- 弱耦合但功能重要的残基对可能被树结构截断</p>
+<p><strong>群体/领域边界</strong>: 验证限于 PDZ 和核受体家族；对 intrinsically disordered proteins 或膜蛋白的适用性未测试。</p>
+<p><strong>有边界的复述</strong>: ciMIST 在 PDZ3 和 ERα-LBD 体系中，用 MD 模拟的离散残基构象构建树模型，能预测 deep mutational scan 的变构热点、与 NMR backbone 动力学和 HDX 相关、定量匹配 ITC 熵变，并恢复甾体受体的系统发育关系；这些结论限于所研究的蛋白家族和 MD 力场精度范围内。</p>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>树结构近似的有效性</td>
+<td>"cannot be exactly true"；信息结构可能含环</td>
+<td>更 comprehensive assessment of tree approximation validity</td>
+<td>Conclusions 第 1 段</td>
+</tr>
+<tr>
+<td>侧链熵与 NMR 不相关</td>
+<td>side-chain order parameter 相关性不显著 (r=−0.09)</td>
+<td>未明确提及</td>
+<td>Results 图 G</td>
+</tr>
+<tr>
+<td>apo 态结构不确定性</td>
+<td>ERα apo 态无晶体结构，需同源建模</td>
+<td>未明确提及</td>
+<td>Methods 节（未提供细节）</td>
+</tr>
+<tr>
+<td>一般性验证不足</td>
+<td>仅 PDZ 和核受体两个家族</td>
+<td>未明确提及</td>
+<td>Conclusions 第 1 段</td>
+</tr>
+<tr>
+<td>与实验的定量比较有限</td>
+<td>仅两个突变体/两个蛋白的 ITC 比较</td>
+<td>未明确提及</td>
+<td>Results 图 2F, 3F</td>
+</tr>
+</tbody>
+</table>
+<p><em>（注：作者在 Conclusions 中承认树近似"cannot be exactly true"，但未系统列出其他局限；上表为文中可辨识的明确承认）</em></p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>树结构近似缺乏系统验证</td>
+<td>作者仅声称"good approximation"，但未报告树模型与完整图模型的 KL 散度或预测差异</td>
+<td>树结构是方法核心假设，若近似失效则熵分解不可靠</td>
+<td>在相同数据上比较树模型与稠密图模型的预测差异</td>
+<td>Conclusions 第 1 段</td>
+</tr>
+<tr>
+<td>变构热点预测的因果性存疑</td>
+<td>GLM 相关性可能由序列保守性、表达水平等混淆因素驱动</td>
+<td>若预测仅反映序列特征而非动力学耦合，则方法增量有限</td>
+<td>控制序列保守性后重新检验相关性</td>
+<td>Results 图 2E</td>
+</tr>
+<tr>
+<td>MD 力场依赖性未测试</td>
+<td>不同力场（CHARMM vs AMBER）可能给出不同离散构象态和 MI 网络</td>
+<td>方法若对力场敏感则难以推广</td>
+<td>用多种力场重复 PDZ3 分析</td>
+<td>Methods 节（未提供力场细节）</td>
+</tr>
+<tr>
+<td>离散化参数敏感性未报告</td>
+<td>von Mises 混合模型分量数和 DBSCAN 参数固定，未做敏感性分析</td>
+<td>离散态数直接影响熵估计的偏差-方差权衡</td>
+<td>系统扫描聚类参数并报告熵估计变化</td>
+<td>Methods 节</td>
+</tr>
+<tr>
+<td>系统发育恢复可能由序列相似性驱动</td>
+<td>序列相似的受体可能有相似的力场参数和采样行为，而非真正的动力学保守</td>
+<td>若熵网络距离仅反映序列距离，则"进化重连"结论被削弱</td>
+<td>控制序列距离后检验熵网络距离的增量预测力</td>
+<td>Results 图 6B-6C</td>
+</tr>
+<tr>
+<td>与实验比较的统计功效有限</td>
+<td>PDZ3 仅 2 个突变体、ERα 仅 2 个蛋白的 ITC 比较</td>
+<td>定量一致性可能是个例而非普遍规律</td>
+<td>扩大突变体和蛋白数量</td>
+<td>Results 图 2F, 3F</td>
+</tr>
+<tr>
+<td>"数字信号"隐喻缺乏严格定义</td>
+<td>离散态切换被类比为"geometric bits"，但未定义编码/解码规则</td>
+<td>隐喻可能过度承诺，实际是连续涨落的离散近似</td>
+<td>检验离散态切换是否具有符号动力学特征（如确定性、可预测性）</td>
+<td>Conclusions 第 2 段</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li>
+<p><strong>离散化 + 稀疏图模型</strong>：将连续 MD 轨迹离散化为残基级符号态，再用最大生成树近似联合分布，是处理高维涨落数据的有效降维策略。可迁移到其他构象采样分析（如 Markov state model 的粗粒化）。</p>
+</li>
+<li>
+<p><strong>熵分解公式</strong>：公式 3 将总熵分解为单残基项和成对 MI 项，可直接用于任意残基子集的熵贡献计算。可迁移到自由能计算、变构路径分析。</p>
+</li>
+<li>
+<p><strong>MI 网络作为变构热点预测器</strong>：用树边上的 MI 作为特征预测 deep mutational scan 的变构敏感性，比传统 RMSF 或保守性分析更有效。可迁移到其他蛋白的变构位点预测。</p>
+</li>
+<li>
+<p><strong>熵网络距离作为系统发育度量</strong>：残基熵贡献向量之间的相关性可恢复系统发育关系，提示动力学特征可能比结构更保守。可迁移到蛋白家族进化分析。</p>
+</li>
+<li>
+<p><strong>实验验证的多层次策略</strong>：从全局（ITC）到局部（NMR/HDX）再到功能（deep mutational scan）的多层次验证框架，值得在类似方法学论文中借鉴。</p>
+</li>
+<li>
+<p><strong>不确定性量化</strong>：多随机种子初始化 + 汇总熵分布，为 MD 采样有限性提供误差估计。可迁移到其他 MD 分析方法。</p>
+</li>
+<li>
+<p><strong>"几何位"概念</strong>：将残基构象态类比为信息位（bits），为理解变构信号传导提供了计算理论视角。可迁移到合成蛋白电路设计。</p>
+</li>
+<li>
+<p><strong>工程化蛋白的熵网络比较</strong>：通过比较天然 vs 工程化蛋白（ERα vs prsERα）的熵网络，定位功能差异的动力学来源。可迁移到蛋白设计中的稳定性-活性权衡分析。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>与共进化分析互补</strong>：本文的 MI 网络与 DCA/EVcouplings 的序列共进化网络 [3-6] 互补——前者从动力学、后者从序列出发，两者结合可能提供更完整的变构位点预测。</li>
+<li><strong>与弹性网络模型的关系</strong>：ANM/GNM [9-14,18-20] 假设谐波涨落，本文引入离散态和非谐波效应，是对弹性网络模型的推广。</li>
+<li><strong>与 Markov state models (MSM)</strong>：本文的离散构象态类似于 MSM 的粗粒化状态，但本文关注平衡态熵而非动力学转移。</li>
+<li><strong>与 NMR 熵测量</strong>：本文预测的残基熵贡献与 NMR order parameter 相关（backbone r=−0.69），与 side-chain 不相关，提示 backbone 和 side-chain 熵的物理来源不同。</li>
+<li><strong>与深度学习结构预测</strong>：AlphaFold 等预测静态结构，本文方法补充了系综信息；两者可结合——用 AlphaFold 结构作为 MD 起点，再用 ciMIST 分析系综。</li>
+<li><strong>与变构数据库</strong>：Allosteric Database (ASD) 等资源可提供更多验证体系。</li>
+<li><strong>与蛋白设计</strong>：本文发现的"熵补偿"机制（PHE461/H10）提示设计变构蛋白时需考虑熵网络重排，而非仅优化结构稳定性。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: ciMIST-Δ 变构突变设计
+   - <strong>来源局限/观察</strong>: 本文识别了 ERα 中 PHE461/H10 熵补偿机制，但未反向设计突变
+   - <strong>核心假设</strong>: 通过计算熵网络扰动，可设计具有预定变构响应的突变
+   - <strong>初步方法</strong>: 对 PDZ3 或 ERα 进行饱和突变 MD 模拟，用 ciMIST 计算熵网络变化，筛选与实验变构响应相关的特征
+   - <strong>验证方式</strong>: 与 deep mutational scan 数据比较，或设计新突变进行实验验证
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 熵网络引导的 AlphaFold 系综校正
+   - <strong>来源局限/观察</strong>: AlphaFold 预测单一结构，忽略系综信息；本文方法可从 MD 提取系综特征
+   - <strong>核心假设</strong>: AlphaFold 结构作为 MD 起点 + ciMIST 分析可预测 AlphaFold 无法捕捉的变构效应
+   - <strong>初步方法</strong>: 对 AlphaFold 预测结构进行短 MD 模拟，用 ciMIST 计算熵网络，与实验变构数据比较
+   - <strong>验证方式</strong>: 在多个蛋白家族上测试预测精度
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 树结构 vs 稠密图模型的系统比较
+   - <strong>来源局限/观察</strong>: 作者承认树近似"cannot be exactly true"但未系统验证
+   - <strong>核心假设</strong>: 树结构在强耦合区域（如活性位点）可能丢失关键信息
+   - <strong>初步方法</strong>: 在 PDZ3 和 ERα 上比较树模型与稠密图模型的熵估计、变构热点预测差异
+   - <strong>验证方式</strong>: 用留一法交叉验证预测精度
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 熵网络距离作为蛋白功能分类器
+   - <strong>来源局限/观察</strong>: 本文发现熵网络距离恢复甾体受体系统发育，提示动力学特征编码功能分类
+   - <strong>核心假设</strong>: 熵网络距离可区分不同功能类别的蛋白（如激酶 vs 磷酸酶）
+   - <strong>初步方法</strong>: 对多个蛋白家族进行 MD 模拟 + ciMIST 分析，构建熵网络距离矩阵，与功能分类比较
+   - <strong>验证方式</strong>: 聚类分析与已知功能注释的一致性
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 配体诱导的熵网络重连预测
+   - <strong>来源局限/观察</strong>: 本文比较了不同配体态的 ERα 熵网络，但未系统预测配体特异性响应
+   - <strong>核心假设</strong>: 配体通过重排熵网络（而非仅结构变化）实现功能选择性
+   - <strong>初步方法</strong>: 对多种配体-受体复合物进行 MD + ciMIST 分析，构建配体特异性熵网络指纹
+   - <strong>验证方式</strong>: 与实验选择性数据比较
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: ciMIST 与深度学习变构预测的集成
+   - <strong>来源局限/观察</strong>: 本文方法需要 MD 模拟，计算成本高；深度学习可快速预测
+   - <strong>核心假设</strong>: 深度学习可从序列预测 ciMIST 熵网络特征
+   - <strong>初步方法</strong>: 用已有 MD + ciMIST 结果训练图神经网络，预测新序列的熵网络
+   - <strong>验证方式</strong>: 在留出集上比较预测与 MD 计算的熵网络
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods description, results, conclusions) without figures, tables, or supplementary files</li>
+<li><strong>Assessment boundary</strong> Scientific claims, methodological soundness, evidence quality, and internal consistency as presented in the provided text</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present ciMIST, a computational framework that infers discrete whole-residue conformational states from atomistic molecular dynamics simulations and models their joint distribution using a maximum-likelihood tree-structured network. They claim this approach enables prediction of allosteric hotspots, local entropies, and global entropy changes that agree with experimental data across PDZ3 and estrogen receptor ligand-binding domains, and that comparing entropy networks across steroid receptors recovers phylogenetic relationships.</li>
+<li><strong>Visible evidence base</strong> Text descriptions of results, statistical correlations, and comparisons to experimental data; references to figures and supplementary materials that were not provided</li>
+<li><strong>Missing materials affecting confidence</strong> All figures, tables, supplementary files, methods details, simulation parameters, and experimental datasets referenced in the text; the full Methods section is not included</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript presents an ambitious and potentially valuable framework for extracting thermodynamic information from molecular dynamics simulations. The core idea of using tree-structured probabilistic models to capture sparse networks of conformational coupling is conceptually appealing and the authors demonstrate several correlations with experimental data. However, the provided text lacks the methodological detail and figure evidence necessary to evaluate the technical soundness of the approach. The claims of quantitative agreement with calorimetry, correlation with HDX and NMR data, and phylogenetic recapitulation are stated but cannot be verified from the supplied material. The conceptual framing of "geometric bits" and "digital signals" is provocative but the evidence that fluctuations are truly digital rather than continuous is not established.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biophysicists and protein chemists studying allostery, molecular dynamics method developers, and researchers interested in information-theoretic approaches to biomolecular function. The framework could also interest experimentalists studying allosteric regulation in PDZ domains and nuclear receptors, as it offers a route to interpret simulation data in terms of experimentally testable predictions.</li>
+<li><strong>Major strengths</strong> The conceptual framework addresses a real gap in the field by attempting to connect atomistic simulations to experimentally measurable thermodynamic quantities through a tractable probabilistic model. The use of tree-structured networks is computationally efficient and provides interpretable decompositions of entropy. The authors demonstrate awareness of limitations, such as the need to compare with calorimetry through differences between states to cancel solvent contributions. The application to multiple protein systems and the attempt to connect entropy networks to phylogeny is ambitious and potentially impactful.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that ciMIST provides "self-consistent calculation of entropy contributions of arbitrary amino acid subsets" and that global entropy predictions agree with calorimetry "to within measurement uncertainty"</li>
+<li><strong>Evidence pointer</strong> Abstract; Results sections on PDZ3 and ERα; Figure 2F and Figure 3F (not provided)</li>
+<li><strong>Concern</strong> The text states that ciMIST-predicted entropy differences are "within 1–2 kcal mol–1 of experimental values" for ERα and that TΔΔS "falls within statistical uncertainty of experiment," but the methods for calculating entropy from the tree model, the uncertainty quantification, and the comparison to calorimetry are not described in sufficient detail in the provided text. The relationship between the tree-structured model's entropy and the full thermodynamic entropy of the protein is not established. The text acknowledges that only conformational entropy is estimated, but the magnitude of neglected contributions (vibrational, solvent, ligand) is not discussed.</li>
+<li><strong>Why it matters</strong> The central quantitative claim of the paper is that ciMIST predictions match experimental thermodynamics. Without a clear derivation of how the tree model's entropy relates to measurable quantities, and without details on how uncertainties are propagated, the agreement could be coincidental or the uncertainty estimates could be overly optimistic.</li>
+<li><strong>Resolution test</strong> Provide a complete derivation of the entropy calculation, including how the tree approximation bounds the true entropy, and show explicit comparisons with experimental values including error bars on both simulation and experimental sides. Demonstrate that the uncertainty quantification captures finite-sampling effects and model-selection uncertainty.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence quality</li>
+<li><strong>Claim pointer</strong> The claim that ciMIST identifies "allosteric hotspots at residue-scale precision across a saturation mutagenesis library" for PDZ3</li>
+<li><strong>Evidence pointer</strong> Results section on PDZ3; Figure 2E (not provided)</li>
+<li><strong>Concern</strong> The text reports a Bayesian GLM with credible intervals for coefficients, but the actual correlation coefficient between ciMIST features and experimental allosteric propensities is not stated. The text says "excellent correlation" but does not provide the value. The choice of features (marginal entropy and neighbor-summed MI) is justified post hoc, and it is unclear whether these features were selected based on the experimental data or a priori.</li>
+<li><strong>Why it matters</strong> The predictive claim is central to the paper's thesis that entropy networks encode allosteric function. Without a quantitative correlation value and a clear statement of feature selection methodology, the strength of the claim cannot be assessed.</li>
+<li><strong>Resolution test</strong> Report the correlation coefficient and its uncertainty, describe the model selection procedure, and ideally validate on held-out data or a second protein system.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that comparing entropy networks across steroid receptors "recovers phylogeny" and that this indicates evolutionary conservation of information-processing networks</li>
+<li><strong>Evidence pointer</strong> Results section on steroid receptors; Figure 6B and 6C (not provided)</li>
+<li><strong>Concern</strong> The text states that entropy-based distances recapitulate the accepted phylogeny, but the method for comparing entropy vectors across proteins with different sequences is not described. The alignment of entropy contributions is mentioned but the details of how residues are matched, how gaps are handled, and how the distance metric is defined are absent. The claim that RMSF and TM-scores do not recover phylogeny is stated without quantitative comparison.</li>
+<li><strong>Why it matters</strong> This is the most speculative claim in the paper and the one most likely to be contested. If the entropy-based phylogeny is trivially related to sequence similarity (e.g., through alignment artifacts), the claim would be circular.</li>
+<li><strong>Resolution test</strong> Describe the alignment and distance calculation in detail, show the actual trees, and demonstrate that the entropy-based tree is not simply a recapitulation of sequence similarity by controlling for sequence identity.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Conceptual framing</li>
+<li><strong>Claim pointer</strong> The claim that protein fluctuations encode "geometric bits" and that proteins transmit "digital signals"</li>
+<li><strong>Evidence pointer</strong> Abstract; Conclusions</li>
+<li><strong>Concern</strong> The digital/analog framing is used throughout the paper, but the evidence that conformational states are discrete and that information transmission is digital rather than graded is not presented. The authors note that residues typically have fewer than 10 conformations, but this does not establish that the system operates in a digital regime. The relationship between the tree model's discrete states and the continuous energy landscape is not discussed.</li>
+<li><strong>Why it matters</strong> The title and framing of the paper depend on this digital interpretation. If the discreteness is an artifact of the clustering procedure rather than a physical property, the central metaphor would be misleading.</li>
+<li><strong>Resolution test</strong> Provide evidence that the discrete states correspond to physically meaningful basins (e.g., metastable states in the free energy landscape) and that information transmission is robust to perturbations in a way that is characteristic of digital rather than analog systems.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Introduction, description of existing methods</li>
+<li><strong>Evidence pointer</strong> Introduction, paragraph 3</li>
+<li><strong>Issue</strong> The text states that "we leverage the discreteness of free energy wells in dihedral angle degrees of freedom" and "sparsity of intra-protein couplings" as building on past work, but the specific prior work is not cited in the provided text.</li>
+<li><strong>Required correction</strong> Add citations to the specific prior work on discrete dihedral states and sparse coupling inference.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Methods description</li>
+<li><strong>Evidence pointer</strong> Results section on ciMIST; "Materials and Methods" referenced but not provided</li>
+<li><strong>Issue</strong> The text mentions "over-parameterized von Mises mixture models" and DBSCAN clustering with "minimum cluster probability of 0.01" but does not describe how these parameters were chosen or whether results are sensitive to them.</li>
+<li><strong>Required correction</strong> Provide a sensitivity analysis or justify the parameter choices in the Methods section.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Affected element</strong> Correlation analyses</li>
+<li><strong>Evidence pointer</strong> Results sections on PDZ3 and ERα; Figures 2E, 3E, 5D</li>
+<li><strong>Issue</strong> The text reports Pearson correlation coefficients and p-values for comparisons with HDX and NMR data, but does not state whether these correlations are corrected for multiple comparisons or whether the data points are independent.</li>
+<li><strong>Required correction</strong> State the number of comparisons made and whether corrections were applied, or justify the absence of correction.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Discussion of limitations</li>
+<li><strong>Evidence pointer</strong> Conclusions</li>
+<li><strong>Issue</strong> The text acknowledges that the tree approximation may not be exact but does not discuss the potential impact of the approximation on the biological conclusions.</li>
+<li><strong>Required correction</strong> Add a paragraph discussing the limitations of the tree approximation and the conditions under which it might fail.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> Abstract and throughout</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The term "geometric bits" is introduced without a formal definition. The relationship between conformational states and bits is not made precise.</li>
+<li><strong>Required correction</strong> Define the term formally or replace with more standard terminology.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that ciMIST predictions agree with calorimetry "to within measurement uncertainty" is not verifiable from the provided text, as the comparison methodology and uncertainty estimates are not described.</li>
+<li>The claim that entropy networks recover phylogeny is stated without showing the actual trees or describing the distance metric.</li>
+<li>The claim that "residue-level fluctuations encode geometric bits" implies a digital information-processing framework that is not established by the evidence presented.</li>
+<li>The claim that the tree approximation is "a good approximation for all proteins studied" is stated without quantitative criteria for what constitutes "good."</li>
+<li>The claim that ciMIST provides "self-consistent calculation of entropy contributions of arbitrary amino acid subsets" is not supported by a derivation or validation in the provided text.</li>
+<li>The claim that the framework "enables direct prediction of diverse experimental measurements" is overstated given that only correlations with specific datasets are reported, and the predictive power is not demonstrated on held-out data.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

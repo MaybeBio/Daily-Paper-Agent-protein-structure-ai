@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rpcfold: Residual Parallel Convolutional Neural Network to Decipher RNA Folding From RNA Sequence. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Rpcfold: Residual Parallel Convolutional Neural Network to Decipher RNA Folding From RNA Sequence.</h1>
+      <div class="meta">Sharma, Nandita; Mitra, Pralay</div>
+      <div class="meta muted">
+        
+        <span class="journal">IEEE transactions on computational biology and bioinformatics</span>
+        · 2026-12-01
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43117878/">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于残差并行卷积神经网络的RNA二级结构预测模型rpcFold，虽对象为RNA而非蛋白质，但其结构预测方法可迁移至蛋白质结构计算，具有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Precise secondary structure information offers deeper insights into the functionality of many RNA molecules. Earlier approaches, which primarily relied on free-energy minimization, proved inadequate, as RNA often adopts complex folds, especially with increasing length. We present rpcFold, a residual parallel convolutional neural network-based model for RNA secondary structure prediction. From the nucleotide sequences, we compute a base-pairing possibility score using a locally weighted Gaussian function. It captures the intricate canonical and noncanonical pairing patterns, which enhance the modelling of short- and long-range dependencies. The features are mapped into an image that is the input to rpcFold. Our sliding window mechanism accommodates sequences of arbitrary length, thereby explicitly addressing the prediction of pseudoknots, which are often overlooked in prior works. The performance of rpcFold is demonstrated on nested and on non-nested (pseudoknot) base-pairs. While tested on within-family and cross-family benchmark datasets, rpcFold shows improved performance over existing state-of-the-art methods. Additionally, for long nucleotide sequences with complex pseudoknots, rpcFold achieves $ 82.13\%$ F1-score in jointly predicting nested and pseudoknot pairs. Performance on unseen RNA families further confirms the robustness and adaptability of our approach. The prediction accuracy of rpcFold, particularly in long-range RNAs and pseudoknots, improves our understanding of RNA functions. The source code is available at https://github.com/sharma-nandita/rpcFold.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">精确的二级结构信息能够更深入地揭示许多RNA分子的功能。早期方法主要依赖自由能最小化，但被证明不够充分，因为RNA常常采用复杂的折叠方式，尤其是随着长度增加。我们提出了rpcFold，一种基于残差并行卷积神经网络的RNA二级结构预测模型。从核苷酸序列中，我们使用局部加权高斯函数计算碱基配对可能性得分。它捕捉了复杂的规范和非规范配对模式，从而增强了对短程和长程依赖性的建模。这些特征被映射为图像，作为rpcFold的输入。我们的滑动窗口机制能够适应任意长度的序列，从而明确处理先前工作中常被忽视的假结预测问题。rpcFold的性能在嵌套和非嵌套（假结）碱基对上得到了展示。在家族内和跨家族基准数据集上测试时，rpcFold显示出优于现有最先进方法的性能。此外，对于具有复杂假结的长核苷酸序列，rpcFold在联合预测嵌套和假结对时达到了$ 82.13\%$的F1分数。在未见过的RNA家族上的性能进一步证实了我们方法的鲁棒性和适应性。rpcFold的预测准确性，特别是在长程RNA和假结方面，增进了我们对RNA功能的理解。源代码可在https://github.com/sharma-nandita/rpcFold获取。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Rpcfold: Residual Parallel Convolutional Neural Network to Decipher RNA Folding From RNA Sequence</li>
+<li><strong>作者</strong>：Sharma, Nandita; Mitra, Pralay</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：IEEE Transactions on Computational Biology and Bioinformatics</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：方法学（Method）论文</li>
+<li><strong>领域</strong>：RNA 二级结构预测 × 深度学习（卷积神经网络）</li>
+<li><strong>关键词</strong>：RNA folding, secondary structure, pseudoknots, convolutional neural network, residual learning</li>
+<li><strong>DOI/arXiv 号</strong>：10.1109/TCBBIO.2026.3758910</li>
+<li><strong>代码</strong>：https://github.com/sharma-nandita/rpcFold</li>
+<li><strong>数据</strong>：未提供（提及 within-family 与 cross-family benchmark datasets，具体名称未在摘要中给出）</li>
+<li><strong>阅读日期</strong>：2026-05-14（基于 DOI 年份推断，实际阅读日期以读者为准）</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「RNA 结构预测 × 深度学习」方向，与蛋白质结构预测中的 CNN 方法（如 AlphaFold 的 Evoformer 之前的 2D-CNN 思路）在方法论上可类比。其核心贡献在于：1) 用局部加权高斯函数生成 base-pairing possibility score 作为特征图像；2) 用滑动窗口处理任意长度序列并显式建模 pseudoknots。对蛋白质结构计算研究的可迁移点在于：残差并行 CNN 架构、基于物理先验（高斯函数）的特征编码、以及滑动窗口处理长序列的策略。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出 rpcFold——一个残差并行卷积神经网络，通过将 RNA 序列编码为基于局部加权高斯函数的 base-pairing possibility 图像，并用滑动窗口机制显式预测 nested 与 pseudoknot 碱基对，在 within-family 和 cross-family 基准上优于现有方法，对长序列复杂 pseudoknots 达到 82.13% F1-score。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何从 RNA 核苷酸序列准确预测二级结构，特别是包含 pseudoknots 的复杂折叠？</li>
+<li><strong>为什么重要</strong>：RNA 二级结构是理解其功能（如催化、调控、配体结合）的关键；pseudoknots 在多种功能性 RNA（如核酶、端粒酶 RNA）中普遍存在，但多数方法忽略或处理不佳。</li>
+<li><strong>现有方法为何不足</strong>：传统 free-energy minimization 方法对长序列和复杂折叠（如 pseudoknots）表现不佳；早期深度学习方法要么忽略 pseudoknots，要么无法处理任意长度序列。</li>
+<li><strong>精确研究问题</strong>：Can a residual parallel CNN with Gaussian-based feature encoding and sliding window mechanism achieve state-of-the-art performance on both nested and pseudoknot base-pair prediction across RNA families?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文摘要的叙述框架，未做外部文献核验，标记为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 物理方法</td>
+<td>Free-energy minimization（如 MFE 方法）</td>
+<td>有物理基础，不需训练数据</td>
+<td>对长序列和 pseudoknots 效果差</td>
+<td>本文的对比基线</td>
+</tr>
+<tr>
+<td>2. 早期 ML/DL</td>
+<td>传统分类器或简单 NN</td>
+<td>比物理方法快</td>
+<td>忽略 pseudoknots，序列长度受限</td>
+<td>本文的改进对象</td>
+</tr>
+<tr>
+<td>3. 本文方法</td>
+<td>rpcFold（残差并行 CNN + 高斯特征 + 滑动窗口）</td>
+<td>显式处理 pseudoknots，任意长度，跨家族泛化</td>
+<td>依赖训练数据，未见对 3D 结构预测的扩展</td>
+<td>当前 SOTA 主张</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长序列折叠不准</td>
+<td>序列越长，结构越复杂，传统方法精度下降</td>
+<td>Free-energy minimization 无法捕捉复杂折叠的能量景观</td>
+<td>摘要第 2-3 句</td>
+</tr>
+<tr>
+<td>Pseudoknots 被忽略</td>
+<td>多数方法只预测 nested base-pairs</td>
+<td>非嵌套配对在算法上更难处理，早期方法回避</td>
+<td>摘要第 6 句 "often overlooked in prior works"</td>
+</tr>
+<tr>
+<td>序列长度限制</td>
+<td>固定长度输入无法处理任意长度 RNA</td>
+<td>传统 CNN/RNN 需要固定输入或截断</td>
+<td>摘要第 5 句 "sliding window mechanism accommodates sequences of arbitrary length"</td>
+</tr>
+<tr>
+<td>跨家族泛化差</td>
+<td>在未见 RNA 家族上表现下降</td>
+<td>模型过拟合训练家族的特征</td>
+<td>摘要第 8 句 "Performance on unseen RNA families further confirms robustness"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：将 RNA 序列转换为 base-pairing possibility score 图像，输入残差并行 CNN，用滑动窗口处理长序列，输出 nested 和 pseudoknot 碱基对预测。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：
+   - 用局部加权高斯函数对序列进行特征编码，能同时捕捉 canonical 和 non-canonical 配对模式，且天然编码短程和长程依赖。
+   - 将配对可能性映射为图像，使 2D-CNN 的空间归纳偏置（局部性、平移等变性）直接作用于碱基对矩阵。
+   - 滑动窗口不是简单截断，而是显式保留 pseudoknot 所需的跨窗口依赖。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：
+   - 物理先验（如高斯函数的距离衰减）可以作为深度学习的特征编码器，减少模型对纯数据驱动的依赖。
+   - 对结构预测问题，将序列对映射为 2D 图像并用 CNN 处理，是一种可迁移到蛋白质接触图预测、DNA 结构预测的思路。
+   - 滑动窗口 + 残差连接是处理长序列结构预测的实用工程方案，可借鉴到蛋白质长链的接触预测。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：RNA 核苷酸序列（任意长度）</li>
+<li><strong>输出</strong>：nested base-pairs 和 pseudoknot base-pairs 的预测</li>
+<li><strong>模块</strong>：
+  1. 特征编码：局部加权高斯函数计算 base-pairing possibility score
+  2. 图像映射：将 score 映射为 2D 特征图
+  3. 滑动窗口：将长序列切分为可重叠窗口
+  4. 残差并行 CNN：多个并行卷积分支 + 残差连接
+  5. 输出层：对每个碱基对位置输出配对概率</li>
+<li><strong>训练</strong>：未提供具体损失函数、优化器、训练集规模（摘要未给出）</li>
+<li><strong>工具</strong>：未提供（代码在 GitHub，但摘要未列依赖）</li>
+<li><strong>假设</strong>：RNA 二级结构的配对模式可以通过局部序列上下文的高斯加权来有效编码；CNN 能学习配对模式的组合规则</li>
+<li><strong>流程</strong>：序列 → 高斯特征编码 → 图像映射 → 滑动窗口切分 → 并行残差 CNN → 碱基对概率输出 → 联合预测 nested + pseudoknot</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>局部加权高斯函数</td>
+<td>计算 base-pairing possibility score</td>
+<td>捕捉 canonical/non-canonical 配对及短/长程依赖</td>
+<td>输入：序列；输出：score 矩阵</td>
+<td>摘要第 4 句 "captures the intricate canonical and noncanonical pairing patterns"</td>
+<td>[预期] 移除后特征编码失去物理先验，模型需纯数据学习配对规则，可能降低长程依赖捕捉能力</td>
+</tr>
+<tr>
+<td>图像映射</td>
+<td>将 score 转为 2D 图像</td>
+<td>适配 CNN 的 2D 卷积操作</td>
+<td>输入：score 矩阵；输出：特征图</td>
+<td>摘要第 5 句 "features are mapped into an image"</td>
+<td>[预期] 移除后无法直接使用 2D-CNN，需改用其他架构</td>
+</tr>
+<tr>
+<td>滑动窗口</td>
+<td>处理任意长度序列</td>
+<td>突破固定长度输入限制，显式处理 pseudoknots</td>
+<td>输入：长序列；输出：重叠窗口</td>
+<td>摘要第 5 句 "accommodates sequences of arbitrary length"</td>
+<td>[预期] 移除后无法处理长序列，或需截断导致 pseudoknot 信息丢失</td>
+</tr>
+<tr>
+<td>残差并行 CNN</td>
+<td>学习配对模式</td>
+<td>并行分支捕捉多尺度特征，残差连接缓解梯度消失</td>
+<td>输入：特征图；输出：碱基对概率</td>
+<td>摘要第 3 句 "residual parallel convolutional neural network"</td>
+<td>[预期] 移除残差连接可能影响深层训练稳定性；移除并行分支可能降低多尺度特征捕捉能力</td>
+</tr>
+<tr>
+<td>联合输出层</td>
+<td>同时预测 nested 和 pseudoknot</td>
+<td>避免两阶段误差累积</td>
+<td>输入：CNN 特征；输出：两类碱基对概率</td>
+<td>摘要第 7 句 "jointly predicting nested and pseudoknot pairs"</td>
+<td>[预期] 分离预测可能降低 pseudoknot 的 recall</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<ul>
+<li><strong>局部加权高斯函数</strong>（摘要第 4 句提及，具体形式未给出）：</li>
+<li>符号：未提供具体公式</li>
+<li>用途：计算 base-pairing possibility score</li>
+<li>直觉：对序列位置 i, j 的配对可能性，用高斯核加权局部序列上下文</li>
+<li>
+<p>来源：摘要第 4 句，具体公式未在摘要中给出 → <strong>Not assessable</strong></p>
+</li>
+<li>
+<p><strong>F1-score</strong>（摘要第 7 句）：</p>
+</li>
+<li>公式：F1 = 2 × (Precision × Recall) / (Precision + Recall)</li>
+<li>用途：评估 nested 和 pseudoknot 联合预测性能</li>
+<li>直觉：平衡精确率和召回率的调和平均</li>
+<li>来源：摘要第 7 句 "82.13% F1-score"</li>
+</ul>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：within-family 和 cross-family benchmark datasets（具体名称未提供）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：F1-score（主要报告指标）</li>
+<li><strong>基线</strong>：现有 state-of-the-art 方法（具体名称未提供）</li>
+<li><strong>评测协议</strong>：未提供（如交叉验证、独立测试集划分等）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Within-family 测试</td>
+<td>rpcFold 在已知家族上优于 SOTA</td>
+<td>与现有 SOTA 方法对比</td>
+<td>未提供具体数值</td>
+<td>rpcFold 在家族内表现更好</td>
+<td>无法判断优势幅度</td>
+<td>摘要第 7 句</td>
+</tr>
+<tr>
+<td>Cross-family 测试</td>
+<td>rpcFold 泛化到未见家族</td>
+<td>与现有 SOTA 方法对比</td>
+<td>未提供具体数值</td>
+<td>rpcFold 跨家族泛化更好</td>
+<td>无法判断是否对所有家族都优</td>
+<td>摘要第 7-8 句</td>
+</tr>
+<tr>
+<td>长序列 + 复杂 pseudoknots</td>
+<td>长序列联合预测能力</td>
+<td>特定长序列 benchmark</td>
+<td>82.13% F1-score</td>
+<td>长序列 pseudoknot 预测可行</td>
+<td>未与其他方法在该子集对比</td>
+<td>摘要第 7 句</td>
+</tr>
+<tr>
+<td>Unseen families</td>
+<td>鲁棒性和适应性</td>
+<td>未见 RNA 家族</td>
+<td>未提供具体数值</td>
+<td>模型具有泛化能力</td>
+<td>无法判断泛化边界</td>
+<td>摘要第 8 句</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：RNA 二级结构预测，包括 nested 和 pseudoknot 碱基对；不涉及三级结构。</li>
+<li><strong>oracle/真值输入</strong>：使用已知的 RNA 序列作为输入，无外部 oracle 特征（如进化信息、同源序列）。</li>
+<li><strong>端到端状态</strong>：从序列到结构预测的端到端模型，但特征编码（高斯函数）是手工设计的，非端到端学习。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖训练数据中的 RNA 家族覆盖度；cross-family 测试显示一定泛化能力，但边界未知。</li>
+<li><strong>模型依赖</strong>：CNN 架构对 2D 图像输入的依赖；滑动窗口大小是超参数，影响 pseudoknot 捕捉范围。</li>
+<li><strong>最难情形</strong>：长序列 + 复杂 pseudoknots（82.13% F1-score 表明仍有提升空间）。</li>
+<li><strong>群体/领域边界</strong>：结果基于 benchmark 数据集，真实生物场景中的噪声和可变性未测试。</li>
+<li><strong>不确定性</strong>：未提供置信区间或方差分析。</li>
+</ul>
+<p><strong>有边界的复述</strong>：rpcFold 在 benchmark 数据集上，对 nested 和 pseudoknot 碱基对的联合预测达到优于现有方法的 F1-score，在长序列复杂 pseudoknots 上达到 82.13%，但具体优势幅度、跨家族泛化边界和真实场景表现未在摘要中量化。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 摘要提到 "earlier approaches... proved inadequate, especially with increasing length"，暗示长度仍是挑战，但未明确承认 rpcFold 在极长序列上的局限。
+- 未提及对 3D 结构预测的扩展，可能暗示当前方法仅限二级结构。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高斯函数特征编码的物理合理性</td>
+<td>高斯核宽度是超参数，可能对某些 RNA 家族不最优；局部加权可能丢失全局结构信息</td>
+<td>特征编码是模型核心，若先验不当则性能受限</td>
+<td>对不同高斯宽度做敏感性分析；对比无高斯先验的纯学习特征</td>
+<td>摘要第 4 句</td>
+</tr>
+<tr>
+<td>滑动窗口的 pseudoknot 捕捉能力</td>
+<td>窗口大小决定 pseudoknot 的最大跨度；超出窗口的 pseudoknot 可能被截断</td>
+<td>Pseudoknot 是本文核心卖点，若窗口限制则卖点削弱</td>
+<td>对不同窗口大小测试 pseudoknot recall；对比全局注意力机制</td>
+<td>摘要第 5 句</td>
+</tr>
+<tr>
+<td>82.13% F1-score 的上下文缺失</td>
+<td>未提供基线在该子集上的分数，无法判断相对提升</td>
+<td>数字本身无意义，需对比才能评估</td>
+<td>在相同子集上运行 SOTA 方法</td>
+<td>摘要第 7 句</td>
+</tr>
+<tr>
+<td>Cross-family 泛化的具体定义</td>
+<td>"Unseen families" 的划分标准未说明，可能包含与训练集相似的家族</td>
+<td>泛化主张的强度取决于测试集与训练集的相似度</td>
+<td>检查家族划分的序列相似性阈值</td>
+<td>摘要第 8 句</td>
+</tr>
+<tr>
+<td>与蛋白质结构预测方法的对比缺失</td>
+<td>未讨论与 RNA 专用方法（如 SPOT-RNA）或蛋白质方法（如 AlphaFold）的关系</td>
+<td>定位不清晰，读者难以判断 novelty</td>
+<td>补充与 SPOT-RNA、UFold 等方法的对比</td>
+<td>摘要全文</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>物理先验作为特征编码器</strong>：用高斯函数对序列位置对进行加权，将物理直觉（距离越近越可能配对）编码为特征，可迁移到蛋白质接触图预测——用类似的高斯核编码残基对距离先验，再输入 CNN。</p>
+</li>
+<li>
+<p><strong>滑动窗口 + 残差 CNN 处理长序列</strong>：对蛋白质长链（如 &gt;1000 残基）的接触预测，滑动窗口策略可避免 2D 特征图过大导致的内存问题，同时保留局部结构信息。</p>
+</li>
+<li>
+<p><strong>并行 CNN 分支捕捉多尺度特征</strong>：不同卷积核大小的并行分支可捕捉不同尺度的配对模式，类似思路可用于蛋白质二级结构预测中的多尺度 motif 检测。</p>
+</li>
+<li>
+<p><strong>联合预测 nested + pseudoknot</strong>：将结构预测视为多标签分类（同时预测多种配对类型），而非两阶段 pipeline，可减少误差累积——对蛋白质的二级结构 + 接触图联合预测有借鉴意义。</p>
+</li>
+<li>
+<p><strong>跨家族泛化测试</strong>：在未见家族上测试是评估模型泛化能力的关键，蛋白质结构预测中可类比为跨折叠类型（fold）测试。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：SPOT-RNA（RNA 二级结构预测的深度学习方法）、UFold（基于 CNN 的 RNA 结构预测）、E2Efold（端到端 RNA 折叠）——这些方法同样用深度学习预测 RNA 结构，但 rpcFold 的独特之处在于高斯特征编码和滑动窗口。</li>
+<li><strong>可迁移领域</strong>：蛋白质接触图预测（如 AlphaFold 的 2D-CNN 阶段、ResNet 类方法）——rpcFold 的残差并行 CNN 架构和特征编码思路可直接迁移。</li>
+<li><strong>组合方向</strong>：将 rpcFold 的高斯特征编码与 Transformer 架构结合，可能进一步提升长程依赖捕捉能力（类似 AlphaFold 的 Evoformer 思路）。</li>
+<li><strong>冲突/对比</strong>：rpcFold 依赖手工设计的特征编码，而端到端学习方法（如 AlphaFold 的端到端训练）可能更灵活；但 rpcFold 的优势在于无需大量同源序列（MSA），对孤儿序列更友好。</li>
+<li><strong>候选连接</strong>：rpcFold 的滑动窗口机制可与蛋白质结构预测中的分块策略（如 AlphaFold 的 crop 策略）对比，两者都处理长序列内存问题。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：Gaussian-Encoded Contact Prediction for Proteins (GECPP)
+   - <strong>来源局限/观察</strong>：rpcFold 的高斯特征编码在 RNA 上有效，但蛋白质接触图预测通常依赖 MSA 特征，对孤儿蛋白效果差。
+   - <strong>核心假设</strong>：用局部加权高斯函数编码残基对距离先验，可减少对 MSA 的依赖，提升孤儿蛋白接触预测。
+   - <strong>相对本文的增量</strong>：将 RNA 方法迁移到蛋白质，并对比 MSA-free 与 MSA-based 特征。
+   - <strong>初步方法</strong>：序列 → 高斯特征编码 → 残差 CNN → 接触图预测；在孤儿蛋白 benchmark 上测试。
+   - <strong>验证方式</strong>：与 MSA-free 方法（如 AlphaFold 的 MSA-free 变体）对比；消融高斯特征。
+   - <strong>可能的失败模式</strong>：蛋白质接触模式比 RNA 更复杂，高斯先验可能不够表达。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Sliding-Window Transformer for Long-Range Structure Prediction (SWT-Long)
+   - <strong>来源局限/观察</strong>：rpcFold 的滑动窗口处理长序列，但窗口边界可能截断长程相互作用。
+   - <strong>核心假设</strong>：滑动窗口 + 全局注意力（稀疏）可同时处理内存限制和长程依赖。
+   - <strong>相对本文的增量</strong>：将 CNN 替换为 Transformer，用滑动窗口 + 全局 token 保留长程信息。
+   - <strong>初步方法</strong>：序列 → 高斯特征 → 滑动窗口 Transformer → 结构预测。
+   - <strong>验证方式</strong>：在长 RNA（&gt;500nt）和长蛋白（&gt;1000 残基）上测试。
+   - <strong>可能的失败模式</strong>：Transformer 训练成本高，滑动窗口的全局 token 可能成为瓶颈。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Joint Nested + Pseudoknot Prediction for Protein-RNA Complexes
+   - <strong>来源局限/观察</strong>：rpcFold 联合预测 nested 和 pseudoknot，但仅限 RNA 单链。
+   - <strong>核心假设</strong>：类似的多标签联合预测可用于蛋白质-RNA 相互作用界面。
+   - <strong>相对本文的增量</strong>：扩展 rpcFold 思路到复合物结构预测。
+   - <strong>初步方法</strong>：将 RNA 序列和蛋白序列编码为联合特征图，用残差 CNN 预测相互作用碱基对。
+   - <strong>验证方式</strong>：在蛋白质-RNA 复合物 benchmark 上测试。
+   - <strong>可能的失败模式</strong>：复合物结构数据稀缺，训练数据不足。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Gaussian Prior as Physics-Informed Regularization for Structure Prediction
+   - <strong>来源局限/观察</strong>：rpcFold 的高斯特征是硬编码先验，可能限制模型灵活性。
+   - <strong>核心假设</strong>：将高斯先验作为正则化项（而非硬编码特征），可保留物理直觉同时允许模型学习偏差。
+   - <strong>相对本文的增量</strong>：从特征工程转向正则化设计。
+   - <strong>初步方法</strong>：在损失函数中加入高斯先验的 KL 散度项，模型自由学习特征。
+   - <strong>验证方式</strong>：对比硬编码特征与正则化先验的性能。
+   - <strong>可能的失败模式</strong>：正则化强度难调，可能过强或过弱。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose rpcFold, a residual parallel convolutional neural network for RNA secondary structure prediction. The method computes a base-pairing possibility score using a locally weighted Gaussian function, maps features into an image, and uses a sliding window mechanism to handle arbitrary sequence length and pseudoknots. The authors report improved performance over state-of-the-art methods on within-family and cross-family benchmark datasets, an F1-score of 82.13% for joint prediction of nested and pseudoknot pairs on long sequences, and robustness on unseen RNA families.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative comparisons, dataset descriptions, baseline specifications, or statistical analyses are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, dataset definitions, baseline method details, hyperparameter settings, ablation studies, code verification, and any statistical significance testing</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a plausible deep learning approach to RNA secondary structure prediction with pseudoknot handling. However, the evidence provided is insufficient to evaluate the core claims. Key performance metrics are reported without context, baseline comparisons are not quantified, and the methodological novelty relative to existing convolutional and transformer-based RNA folding models is not established. The claim of improved performance over state-of-the-art methods cannot be assessed from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians working on RNA structure prediction, particularly those interested in pseudoknot modeling and deep learning approaches. Researchers developing sequence-to-structure prediction methods for long non-coding RNAs may find the sliding window mechanism and image-based feature representation relevant.</li>
+<li><strong>Major strengths</strong> The explicit focus on pseudoknot prediction addresses a recognized limitation in many RNA folding methods. The use of a locally weighted Gaussian function for base-pairing possibility scoring is an interesting feature engineering choice. The reported availability of source code supports reproducibility.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "rpcFold shows improved performance over existing state-of-the-art methods" on within-family and cross-family benchmark datasets</li>
+<li><strong>Evidence pointer</strong> Abstract, performance claims section; location not provided</li>
+<li><strong>Concern</strong> The abstract states improved performance but provides no numerical comparisons, no list of compared methods, no dataset names, and no evaluation metrics other than a single F1-score for one condition. Without baseline values and dataset specifications, this claim is unverifiable.</li>
+<li><strong>Why it matters</strong> The central contribution of the work is claimed superiority over existing methods. If this comparison is not rigorously documented with appropriate benchmarks and statistical testing, the scientific case for the method is not established.</li>
+<li><strong>Resolution test</strong> Provide a table comparing rpcFold against at least three established methods (e.g., RNAfold, IPknot, SPOT-RNA, UFold) on named benchmark datasets (e.g., RNAStralign, ArchiveII, PDB-derived test sets) with metrics such as F1-score, Matthews correlation coefficient, and precision/recall for both nested and pseudoknot pairs, including standard deviations or confidence intervals.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "Our sliding window mechanism accommodates sequences of arbitrary length, thereby explicitly addressing the prediction of pseudoknots"</li>
+<li><strong>Evidence pointer</strong> Abstract, method description; location not provided</li>
+<li><strong>Concern</strong> The abstract does not explain how the sliding window mechanism handles long-range dependencies that are critical for pseudoknot formation. Pseudoknots often involve interactions between distant regions of the sequence. A sliding window that limits the receptive field may truncate these long-range interactions. The claim that this mechanism "explicitly addresses" pseudoknots requires a detailed explanation of how the window size is chosen, how overlapping windows are integrated, and how the model maintains global context.</li>
+<li><strong>Why it matters</strong> If the sliding window truncates long-range interactions, the method may fail on precisely the complex pseudoknots it claims to handle. The technical mechanism must be shown to preserve the necessary sequence context.</li>
+<li><strong>Resolution test</strong> Provide a detailed description of the sliding window implementation, including window size selection, stride, and how predictions from overlapping windows are merged. Include an ablation study showing performance with and without the sliding window, and demonstrate that the method captures pseudoknots with long-range interactions (e.g., &gt;200 nucleotides apart).</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "for long nucleotide sequences with complex pseudoknots, rpcFold achieves 82.13% F1-score in jointly predicting nested and pseudoknot pairs"</li>
+<li><strong>Evidence pointer</strong> Abstract, performance claim; location not provided</li>
+<li><strong>Concern</strong> The F1-score is reported without specifying the dataset, the number of sequences, the sequence length range, the definition of "complex pseudoknots," or the comparison baseline. A single F1-score without context is not interpretable. It is unclear whether this score represents an average across sequences, a best-case result, or a single test instance.</li>
+<li><strong>Why it matters</strong> Without context, the reported F1-score cannot be evaluated for significance or compared to other methods. The claim of strong performance on long sequences with complex pseudoknots is a key selling point and must be substantiated with detailed experimental setup.</li>
+<li><strong>Resolution test</strong> Specify the dataset (e.g., a named benchmark for pseudoknots such as PDB-derived pseudoknot structures), the number and length distribution of test sequences, the definition of "complex," and provide per-sequence performance distributions. Compare against at least one dedicated pseudoknot prediction method (e.g., IPknot, KnotFold) on the same data.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Originality</li>
+<li><strong>Claim pointer</strong> "We present rpcFold, a residual parallel convolutional neural network-based model for RNA secondary structure prediction"</li>
+<li><strong>Evidence pointer</strong> Abstract, method introduction; location not provided</li>
+<li><strong>Concern</strong> The abstract does not articulate how rpcFold differs from existing deep learning approaches for RNA secondary structure prediction, such as SPOT-RNA (which uses residual networks), UFold (which uses image-based representations), or E2Efold (which handles pseudoknots). The use of convolutional networks for RNA folding is well established. The novelty of the residual parallel architecture and the Gaussian-based scoring must be clearly distinguished from prior work.</li>
+<li><strong>Why it matters</strong> For a methods paper, the contribution must be clearly novel relative to the state of the art. If the architecture is a minor variation of existing models, the scientific contribution is limited.</li>
+<li><strong>Resolution test</strong> Provide a clear statement of novelty in the introduction, including a comparison table of architectural components against at least three recent deep learning RNA folding methods. Include an ablation study showing the contribution of each novel component (e.g., parallel convolutions, Gaussian scoring) to final performance.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Method description</li>
+<li><strong>Evidence pointer</strong> Abstract, feature computation; location not provided</li>
+<li><strong>Issue</strong> The phrase "locally weighted Gaussian function" is not defined. It is unclear what "locally weighted" means in this context and how the Gaussian function is parameterized.</li>
+<li><strong>Required correction</strong> Provide a mathematical definition of the Gaussian function, including the parameters (e.g., bandwidth, window size) and how they are determined or learned.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Dataset description</li>
+<li><strong>Evidence pointer</strong> Abstract, benchmark evaluation; location not provided</li>
+<li><strong>Issue</strong> The terms "within-family" and "cross-family" benchmark datasets are not defined. It is unclear what constitutes a "family" and how the train/test split was constructed.</li>
+<li><strong>Required correction</strong> Specify the dataset names, the number of RNA families, the train/validation/test split ratios, and the criteria for family assignment.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Performance reporting</li>
+<li><strong>Evidence pointer</strong> Abstract, performance claims; location not provided</li>
+<li><strong>Issue</strong> Only one F1-score is reported. No precision, recall, or Matthews correlation coefficient values are given, and no comparison to baseline methods is provided in the abstract.</li>
+<li><strong>Required correction</strong> Include a summary table in the full manuscript with multiple metrics for rpcFold and all baseline methods on all benchmark datasets.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Affected element</strong> Robustness claim</li>
+<li><strong>Evidence pointer</strong> Abstract, "Performance on unseen RNA families"; location not provided</li>
+<li><strong>Issue</strong> The claim of robustness on unseen RNA families is stated without specifying how "unseen" families were selected or how many families were held out.</li>
+<li><strong>Required correction</strong> Describe the cross-family validation protocol, including the number of held-out families and the criteria for selecting them.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "improved performance over existing state-of-the-art methods" is unsupported because no comparative data are provided in the abstract.</li>
+<li>The reported F1-score of 82.13% is uninterpretable without dataset context, sequence length distribution, or comparison baselines.</li>
+<li>The claim that the sliding window mechanism "explicitly addresses" pseudoknot prediction is not technically substantiated in the abstract.</li>
+<li>The robustness claim on unseen RNA families is not supported by any quantitative evidence in the abstract.</li>
+<li>The novelty of the residual parallel convolutional architecture relative to existing deep learning RNA folding methods is not established.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

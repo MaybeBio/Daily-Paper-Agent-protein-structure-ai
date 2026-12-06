@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no figures, tables, methods, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present ANM-LD Path, an implementation of ANM-guided deformations combined with all-atom Langevin dynamics, as a Google Colab notebook and Python package. They claim applicability across seven proteins of diverse architectures and transition types, and for three proteins they compare bidirectional ANM-LD pathways with predictions from eight deep-learning approaches. They conclude that DL models sample broad conformational diversity but lack temporal ordering and intermediate coverage along specific pathways, whereas ANM-LD Path generates continuous, directional, and mechanistically plausible pathways.
+- **Visible evidence base** Abstract text only; no quantitative results, performance metrics, validation statistics, or methodological details are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods section, code repository details, benchmark definitions, DL model specifications, and any quantitative comparisons
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful computational tool for generating conformational transition pathways. The conceptual combination of ANM-guided deformation with Langevin dynamics relaxation is reasonable and builds on prior work by the same group. However, the abstract provides no quantitative evidence, no validation metrics, and no methodological detail sufficient to assess technical soundness. The comparative claims against eight DL approaches are stated without any supporting numbers or statistical analysis. As presented, the case for the tool's utility and superiority over alternatives is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational biophysicists and structural biologists studying protein conformational transitions, allostery, and functional dynamics would be the primary audience. Researchers developing or applying pathway sampling methods, particularly those interested in physics-based alternatives or complements to deep-learning approaches, would find the tool relevant. The Google Colab and Python package distribution may also appeal to method developers seeking accessible implementations.
+- **Major strengths** The conceptual approach is clear and physically motivated. The tool is presented as accessible through multiple distribution channels, which addresses a practical barrier in the field. The inclusion of diverse protein systems and transition types suggests an effort toward generalizability. The explicit comparison with DL approaches addresses a timely and relevant question in the field.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that ANM-LD Path "generates continuous, directional, and mechanistically plausible pathways between specified functional states" and that DL models "generally lack temporal ordering" and show "considerable" variation in intermediate coverage.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No quantitative data are presented to support the comparative claims. There are no metrics for pathway quality, no measures of intermediate coverage, no temporal ordering analysis, and no statistical comparison between ANM-LD and the eight DL approaches. The terms "continuous," "directional," and "mechanistically plausible" are not operationally defined.
+  - **Why it matters** The central contribution of the abstract is the comparative claim that ANM-LD outperforms DL approaches on specific criteria. Without quantitative evidence, these claims are assertions rather than demonstrated results. The reader cannot evaluate whether the differences are meaningful, consistent, or statistically significant.
+  - **Resolution test** Provide quantitative metrics for pathway continuity, directionality, and mechanistic plausibility for all seven proteins, and for the three comparison proteins provide per-method coverage statistics, temporal ordering measures, and appropriate statistical tests comparing ANM-LD against each DL approach.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The abstract states that the method "iteratively deforms structures along ANM modes toward a target state, interleaving short LD relaxation cycles."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No details are provided on key methodological parameters: the number of ANM modes used, the deformation step size, the length and number of LD relaxation cycles, the force field and thermostat used, the criteria for convergence, or the computational cost. Without these details, the method cannot be reproduced or assessed for technical soundness.
+  - **Why it matters** Reproducibility is a core requirement for computational methods. The absence of parameter values and algorithmic details prevents independent implementation and makes it impossible to judge whether the approach is robust, efficient, or sensitive to user choices.
+  - **Resolution test** Provide a complete methods section with all parameter values, algorithmic pseudocode or a clear step-by-step description, and a discussion of parameter sensitivity and computational cost.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validation adequacy
+  - **Claim pointer** The abstract claims applicability across seven proteins and demonstrates "bidirectional pathways" for three of them.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No validation criteria are described. There is no indication of how pathway quality was assessed, whether generated pathways were compared with known experimental structures or transition states, or whether the pathways are physically realistic in terms of energy barriers, steric clashes, or hydrogen bonding. The choice of the three comparison proteins is stated but not justified.
+  - **Why it matters** For a method that generates transition pathways, validation against known or experimentally supported conformational states is essential. Without defined validation criteria, the claim of "mechanistically plausible" pathways is unfalsifiable.
+  - **Resolution test** Describe validation protocols, including comparison with experimental structures, energy profiles along pathways, and any metrics for structural plausibility. Justify the selection of the three comparison proteins and report validation results for all seven proteins.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The term "bidirectional pathways" is used without definition. It is unclear whether this refers to forward and reverse transitions between the same two states, or pathways computed in both directions along the same mode.
+  - **Required correction** Define "bidirectional" explicitly in the abstract or methods.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** DL model specification
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The eight DL approaches are not named. Without identification, the reader cannot assess whether these are state-of-the-art methods, whether they are used with appropriate settings, or whether the comparison is fair.
+  - **Required correction** List the eight DL approaches and describe their input requirements and output formats.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Accessibility
+  - **Affected element** Software availability
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The abstract states the tool is available as a Google Colab notebook and Python package but provides no repository URL, version information, or dependency list.
+  - **Required correction** Provide a persistent repository link, version number, and installation instructions.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of quantitative comparative data, methodological parameters, and validation criteria means the central claims cannot be evaluated from the supplied material.
+- **Assessment against Nature-style criteria** Originality: The combination of ANM-guided deformation with Langevin dynamics is not entirely novel, as the abstract itself notes prior applications by the same group. The contribution appears incremental rather than conceptually new. Scientific importance: The question of how to generate reliable conformational transition pathways is important, and a robust physics-based tool would be valuable. However, the importance of this specific contribution cannot be assessed without validation data. Interdisciplinary readership: The topic is relevant to structural biology, biophysics, and computational chemistry, but the abstract is written in a way that assumes familiarity with ANM and LD methods, which may limit accessibility to a broader readership. Technical soundness: Cannot be assessed from the abstract alone. The absence of methodological detail and quantitative results prevents evaluation of the algorithm's correctness, robustness, or efficiency. Readability for nonspecialists: The abstract is concise and generally clear, but terms such as "ANM-guided deformations," "Langevin dynamics," and "temporal ordering" are used without explanation, which may hinder nonspecialist comprehension.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible approach and an interesting comparative question, but the absence of quantitative results, methodological detail, and validation criteria means the claims cannot be evaluated. The manuscript may become suitable for consideration if the full text provides the missing evidence and addresses the major concerns.
+
+## Risk / unsupported claims
+- The claim that ANM-LD Path "generates continuous, directional, and mechanistically plausible pathways" is unsupported without operational definitions and quantitative metrics.
+- The claim that DL models "generally lack temporal ordering" is unsupported without a defined measure of temporal ordering and per-model results.
+- The claim that DL models' "coverage of intermediate conformations along specific ANM-LD pathways varies considerably" is unsupported without quantitative coverage statistics.
+- The claim of applicability across seven proteins is unverifiable without per-protein results or validation data.
+- The comparative conclusion that ANM-LD Path is "complementary to DL-based sampling" is an interpretation that requires the missing comparative data to be meaningful.

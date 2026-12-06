@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract, without access to full-text methods, figures, or supplementary data
+- **Shared manuscript claim summary** The authors report the first crystal structure of valine decarboxylase VlmD from *Streptomyces viridifaciens* (SvVlmD) at 2.9 Å resolution in complex with PLP, describe its homodimeric Fold Type I architecture with a Schiff-base linkage to Lys393, place it within the Group II clade via sequence similarity network and phylogenetic analyses of 329 decarboxylases, and use structural comparisons with MetDC and human GAD67 plus docking and pocket analyses to rationalize substrate specificity and guide engineering.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary materials provided
+- **Missing materials affecting confidence** Full methods, crystallographic statistics, electron density maps, sequence alignment details, phylogenetic tree construction parameters, docking protocols, pocket analysis definitions, and any validation data
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable structural contribution to the PLP-dependent decarboxylase field, with the first reported SvVlmD structure offering a foundation for understanding substrate specificity in Group II decarboxylases. However, the evidence base is limited to the abstract, and several claims regarding structural interpretation, phylogenetic placement, and functional implications cannot be independently verified without full data. The work appears technically plausible but the case for broad significance is not fully established from the supplied material.
+- **Who would be interested in the results, and why** Enzymologists and structural biologists studying PLP-dependent enzymes, particularly those focused on decarboxylase diversity and evolution. Biocatalysis researchers interested in engineering amino acid decarboxylases for industrial amine production would also find the structural insights relevant for rational design efforts.
+- **Major strengths** The first crystal structure of SvVlmD fills a clear gap in structural coverage of Group II decarboxylases. The combination of phylogenetic analysis with structural comparison provides a multi-level approach to understanding enzyme relationships. The identification of open and closed conformations and their analysis via docking and pocket analysis offers a practical framework for engineering.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The structure was determined at 2.9 Å resolution in complex with PLP, with the cofactor forming a Schiff-base linkage to Lys393 at the dimer interface.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract reports a single resolution value and a specific lysine residue but provides no crystallographic validation metrics such as R-free, Ramachandran statistics, or B-factor information. The 2.9 Å resolution is modest for detailed mechanistic interpretation, and the claim of a Schiff-base linkage at Lys393 requires electron density evidence that is not visible.
+  - **Why it matters** Without validation statistics, the reliability of the structural model and the specific assignment of the PLP linkage cannot be assessed. This is foundational for all subsequent structural comparisons and functional inferences.
+  - **Resolution test** Provide crystallographic data collection and refinement statistics, electron density maps for the PLP binding site and Lys393 region, and coordinate validation metrics in the full manuscript.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** Sequence similarity network and phylogenetic analyses of 329 amino acid decarboxylases place SvVlmD within the Group II clade, forming a sister pair with methionine decarboxylase.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract states analyses of 329 decarboxylases but does not specify the sequence identity thresholds, alignment methods, or statistical support for the phylogenetic placement. The sister relationship with MetDC is asserted without bootstrap or posterior probability values.
+  - **Why it matters** The phylogenetic assignment underpins the classification of SvVlmD as Group II and the structural comparison with MetDC. Weak statistical support would undermine the evolutionary and functional inferences drawn from this placement.
+  - **Resolution test** Report alignment parameters, network generation criteria, phylogenetic tree construction methods, and support values for key nodes in the full manuscript.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** Structural comparison with MetDC and human GAD67, together with molecular docking and pocket analysis of open and closed conformations, provides structural insight for understanding VlmD substrate specificity and for guiding future engineering.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract claims that docking and pocket analysis provide insight into substrate specificity, but no specific residues, binding determinants, or conformational differences are described. The nature of the open and closed conformations and how they relate to substrate binding is not articulated.
+  - **Why it matters** The stated value of the work for engineering depends on concrete structural features that can be targeted. Without specific findings, the claim of guiding future engineering remains aspirational rather than demonstrated.
+  - **Resolution test** Describe specific residues or structural motifs that distinguish substrate preferences, quantify pocket volume or electrostatic differences between conformations, and present docking results with clear binding modes in the full manuscript.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract terminology
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract uses terms such as "Fold Type I aspartate aminotransferase superfamily" and "Schiff-base linkage" without brief explanatory context, which may limit accessibility for readers outside structural enzymology.
+  - **Required correction** Add a short parenthetical explanation for Fold Type I classification and Schiff-base chemistry, or rephrase to make the functional relevance clearer.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Functional validation
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract mentions substrate promiscuity toward aliphatic amino acids but does not state which specific substrates were tested or the kinetic parameters that support this claim.
+  - **Required correction** Include a brief summary of substrate range and key kinetic values, or reference a table in the full manuscript where these data are presented.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Conformational states
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract refers to open and closed conformations but does not clarify whether both were observed experimentally or if one was modeled.
+  - **Required correction** State explicitly whether both conformations were crystallographically observed or if one was generated by computational methods.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the structural validity and phylogenetic placement are foundational claims that cannot be evaluated from the abstract alone. R1-M3 is significant but not blocking, as the structural data may support the specificity insights even if the abstract does not detail them.
+- **Assessment against Nature-style criteria** Originality: the first SvVlmD structure is a novel contribution, though the fold and mechanism are expected to be similar to known decarboxylases. Scientific importance: moderate, as the work adds structural detail to a specific enzyme but does not yet demonstrate a conceptual advance in understanding decarboxylase diversity or function. Interdisciplinary readership: limited, as the abstract is primarily of interest to structural biologists and enzymologists, with potential appeal to biocatalysis researchers. Technical soundness: cannot be fully assessed from the abstract, but the blocking concerns on crystallographic validation and phylogenetic support must be resolved. Readability for nonspecialists: the abstract is dense with specialized terminology and would benefit from clearer framing of the broader significance.
+- **Recommendation posture** Supportive if technical concerns are resolved. The structural data are likely to be of value to the specialist community, but the current abstract does not provide sufficient evidence to establish the validity of the crystallographic model or the robustness of the phylogenetic placement. Full manuscript review is necessary to assess whether the claims are fully supported.
+
+## Risk / unsupported claims
+- The specific resolution of 2.9 Å and the Lys393 Schiff-base assignment are unverifiable without crystallographic statistics and electron density maps.
+- The phylogenetic placement of SvVlmD as a sister pair with MetDC is unsupported without alignment and tree-building details.
+- The claim that structural comparisons and docking provide insight for engineering is not substantiated by specific findings in the abstract.
+- The substrate promiscuity toward aliphatic amino acids is stated but not quantified or detailed.
+- The existence of open and closed conformations is ambiguous, as it is unclear whether both were experimentally observed.

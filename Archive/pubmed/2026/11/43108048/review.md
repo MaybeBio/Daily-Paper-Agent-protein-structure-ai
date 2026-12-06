@@ -1,0 +1,80 @@
+## Review setup
+- **Input scope** Full manuscript text including abstract, introduction, results, discussion, methods, and figure legends
+- **Assessment boundary** Scientific validity of the claims, experimental design, data interpretation, and consistency between evidence and conclusions
+- **Shared manuscript claim summary** The authors propose that alternating access in the MFS proton/multidrug antiporter LmrP is governed by sequential protonation and deprotonation of paired catalytic carboxylates (D68–D142 and D235–E327), with these residues acting in a coordinated, transport cycle-dependent manner to control substrate binding, proton relay, gate control, and transporter resetting in a native membrane environment.
+- **Visible evidence base** Cysteine accessibility assays in membrane vesicles at pH 5.0 and 8.0; erythromycin binding assays; propidium transport assays; structural analysis of three conformations (sb-OO, apo-OO, apo-IO); MD simulations (500 ns); pKa calculations
+- **Missing materials affecting confidence** Raw data files, full statistical outputs, MD simulation parameter files, validation of the apo-OO model, and details on the reproducibility of the cysteine accessibility assay across biological replicates
+
+## Reviewer
+- **Overall assessment** This manuscript addresses a fundamental and unresolved question in membrane transport: the timing and mechanism of proton coupling in MFS multidrug antiporters. The authors combine a well-established cysteine accessibility approach with binding assays, structural analysis, and MD simulations to propose a sequential protonation/deprotonation model for LmrP. The work is timely and of potential interest to the transport and antimicrobial resistance communities. However, several technical concerns regarding the interpretation of the cysteine accessibility data, the use of permanent protonation mimics, and the limited scope of the MD simulations need to be addressed before the proposed mechanistic model is fully supported.
+- **Who would be interested in the results, and why** Researchers studying membrane transport mechanisms, particularly MFS transporters and proton-coupled antiport; structural biologists interested in conformational dynamics; and investigators working on antimicrobial resistance mechanisms and drug efflux pump inhibition.
+- **Major strengths** The use of native membrane vesicles for conformational analysis is a significant methodological strength. The combination of experimental and computational approaches provides complementary evidence. The identification of paired carboxylate function and the proposal of a sequential mechanism offer a testable framework for future studies.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Experimental design and interpretation
+  - **Claim pointer** The cysteine accessibility data are interpreted as showing that wild-type LmrP populates both inward-open and outward-open conformations at pH 5.0 and 8.0, and that carboxylate-to-carboxamide mutants shift this equilibrium in opposite directions.
+  - **Evidence pointer** Figure 2, Results section "Cysteine accessibility experiments"
+  - **Concern** The cysteine accessibility assay relies on the assumption that MTSET can only access C270 when the chamber is open to the external buffer. However, the authors do not provide a control demonstrating that MTSET does not permeate the membrane or that C270 is not accessible in the occluded state. Furthermore, the interpretation that similar IR-Dye signals in ISOVs and RSOVs for wild-type indicate equal populations of inward- and outward-open states is not directly supported, as the assay measures cumulative labelling over time and does not provide kinetic or equilibrium information. The claim that the mutants "populated inward-open or outward-open conformations" based on differential labelling is an oversimplification, as the assay cannot distinguish between a shift in equilibrium and a change in the rate of interconversion.
+  - **Why it matters** The central conclusion of the manuscript, that specific carboxylates stabilise specific conformations, depends critically on the correct interpretation of the accessibility data. If the assay does not faithfully report on conformational state populations, the proposed model is not supported.
+  - **Resolution test** Provide control experiments demonstrating MTSET impermeability and C270 inaccessibility in occluded states. Perform time-course labelling experiments to distinguish equilibrium shifts from kinetic effects. Ideally, validate the assay with a known conformationally locked mutant or with an independent method such as DEER under the same conditions.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Interpretation of mutant phenotypes
+  - **Claim pointer** The manuscript states that carboxamide substitutions (D68N, D142N, D235N, E327Q) "mimic permanent protonation" of the carboxylates and that this mimicry is used to infer the protonation state-dependent conformational preferences.
+  - **Evidence pointer** Results sections "Cysteine accessibility experiments" and "Conformational equilibrium"; Discussion
+  - **Concern** The assumption that carboxamide substitutions faithfully mimic the protonated state of a carboxylate is not rigorously established. While carboxamides are neutral and can donate hydrogen bonds, they differ from protonated carboxylates in geometry, hydrogen-bonding capacity, and electrostatic character. The authors do not provide any validation (e.g., pH-dependent behaviour of the mutants, comparison with a true protonation-mimicking approach, or computational evidence) that the carboxamide is a reliable proxy for the protonated state in this specific context. The interpretation of the mutant phenotypes as directly reporting on the protonated state is therefore not fully justified.
+  - **Why it matters** The proposed mechanism relies on the idea that protonation of specific carboxylates drives specific conformational states. If the carboxamide mutants do not accurately mimic protonation, the link between protonation state and conformation is weakened.
+  - **Resolution test** Provide additional evidence supporting the protonation mimicry assumption, such as pH-dependent conformational analysis of the wild-type protein, comparison with alternative mimics, or computational pKa calculations that support the assignment of protonation states in the relevant conformations.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Computational support
+  - **Claim pointer** The MD simulations are presented as supporting the conformational equilibrium and the protonation-dependent closure of the inward-open state.
+  - **Evidence pointer** Figures 9 and 10, Results section "Molecular dynamics (MD) simulations"
+  - **Concern** The MD simulations are limited to 500 ns, which is short relative to the timescales of large-scale conformational rearrangements in transporters. The authors observe closure at the cytoplasmic side for the fully protonated state, but it is unclear whether this represents a stable conformational state or a transient fluctuation. The simulations are performed without a proton gradient or substrate, and the authors acknowledge that the transition from apo-occluded to apo-IO was not observed. The claim that the simulations "support" the proposed equilibrium is therefore overstated; they provide suggestive but not conclusive evidence.
+  - **Why it matters** The MD simulations are used to bolster the mechanistic model, but their limited scope and the absence of key physiological conditions (substrate, proton gradient) limit their ability to validate the proposed cycle.
+  - **Resolution test** Extend simulation timescales, include substrate and/or proton gradient conditions, and perform enhanced sampling or free energy calculations to assess the stability of the proposed conformational states and transitions.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Structural model validity
+  - **Claim pointer** The apo-IO model is derived from AlphaFold2 and used for structural analysis and MD simulations, with the claim that it represents a valid inward-open conformation.
+  - **Evidence pointer** Results section "Catalytic carboxylates in a structural context"; Methods section "Structural analyses"
+  - **Concern** The AlphaFold2 model has not been experimentally validated for LmrP in the inward-open state. The authors note that the pLDDT score is high for the transmembrane regions, but the model's accuracy for the specific conformational state and for the local interactions involving the catalytic carboxylates is uncertain. The use of this model as a basis for structural conclusions and MD simulations introduces potential bias.
+  - **Why it matters** The structural interpretation of carboxylate interactions and the MD simulation results depend on the accuracy of the starting model. If the model is not representative of the true inward-open state, the conclusions drawn from it may be incorrect.
+  - **Resolution test** Validate the AlphaFold2 model against experimental data (e.g., cross-linking, DEER, or crystallographic data if available), or use multiple independent models to test the robustness of the conclusions.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Figure 2 and Figure 4 statistical analyses
+  - **Evidence pointer** Figure legends 2 and 4
+  - **Issue** The statistical methods are described in the Methods section, but the figure legends do not specify the number of replicates for each condition or the exact statistical test used for each comparison. The adjusted P-values are listed, but the degrees of freedom and effect sizes are not reported.
+  - **Required correction** Add full statistical details to the figure legends, including the number of replicates, the statistical test used, and the effect sizes or confidence intervals.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity of model presentation
+  - **Affected element** Figure 8 and the transport cycle description
+  - **Evidence pointer** Figure 8, Results section "Transport cycle"
+  - **Issue** The transport cycle in Figure 8 is presented as a series of cartoon states, but the transitions between states are not clearly annotated with the specific protonation/deprotonation events and substrate binding/release steps. The reader must infer the sequence of events from the text.
+  - **Required correction** Add explicit annotations to Figure 8 indicating the order of protonation/deprotonation and substrate binding/release events, and ensure the text clearly maps each step to the corresponding state in the figure.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Discussion of limitations
+  - **Affected element** Discussion section
+  - **Evidence pointer** Discussion
+  - **Issue** The Discussion does not adequately address the limitations of the study, particularly the reliance on permanent protonation mimics, the absence of direct proton translocation measurements, and the lack of high-resolution structural data for the occluded states.
+  - **Required correction** Add a paragraph explicitly discussing the limitations of the current approach and what additional experiments would be needed to fully validate the proposed mechanism.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (cysteine accessibility interpretation), R1-M2 (protonation mimicry assumption), R1-M3 (MD simulation scope), R1-M4 (structural model validity)
+- **Assessment against Nature-style criteria** Originality: The work is original in its attempt to directly measure conformational states in a native membrane and link them to specific protonation events. Scientific importance: The question of proton coupling timing in MFS antiporters is of high importance for understanding multidrug efflux mechanisms. Interdisciplinary readership: The work will appeal to membrane biochemists, structural biologists, and antimicrobial resistance researchers. Technical soundness: The experimental approach is sound in principle, but the interpretation of key data (cysteine accessibility, mutant mimicry) requires additional validation. Readability for nonspecialists: The manuscript is generally well-written and accessible, though the transport cycle description could be clearer.
+- **Recommendation posture** Supportive if technical concerns are resolved, particularly the interpretation of the cysteine accessibility data and the validation of the protonation mimicry assumption.
+
+## Risk / unsupported claims
+- The claim that wild-type LmrP "populates inward- and outward-open conformations" equally at pH 5.0 and 8.0 is not directly supported by the data, as the assay measures cumulative labelling and does not provide quantitative population information.
+- The claim that carboxamide substitutions "mimic permanent protonation" is an assumption that is not validated in this study.
+- The claim that the MD simulations "support" the proposed conformational equilibrium is overstated given the limited simulation timescale and conditions.
+- The claim that D68 might act as a fourth proton-binding site is speculative and not directly tested.
+- The statement that "earlier DEER distance measurements in detergent solution captured a limited subset of conformations" is based on comparison with the current data but is not rigorously established, as the two methods measure different properties under different conditions.

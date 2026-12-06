@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Immunogenicity-aware profiling and redesign of de novo protein binders · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Immunogenicity-aware profiling and redesign of de novo protein binders</h1>
+      <div class="meta">Zeng B; Tang P; Kim D; Choi JW; Pan X; Hong JH; Liu L; Liu R</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-01
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.30.770255">原文</a>
+      </div>
+      <p class="one-liner">该研究提出群体感知框架，对生成式设计的从头蛋白结合物进行HLA-I免疫原性预测与去免疫改造，虽以免疫原性为核心问题，但涉及蛋白结构计算（结合物设计、结合能评估）且使用AI预测方法，可迁移至蛋白结构设计流程。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Generative protein design workflows have transformed binder discovery, yet immunogenicity of designed binders is rarely treated as a design objective. HLA presentation, self-similarity, and population coverage have never been simultaneously addressed for these binders. Here, we present a population-aware framework that quantifies and reduces predicted HLA class I immunogenicity in de novo binders. The framework integrates population-specific HLA presentation prediction, self-tolerance adjustment, and deimmunization of high-risk peptide hotspots. Across 345 binders from three generative workflows against 23 targets, predicted immunogenicity varies more between design models than between reference populations. RFdiffusion/ProteinMPNN binders carry the most self-similar peptides and are the most immunogenic, largely through motifs matching A*02:01, whose P2 and P9 anchors lie on the same hydrophobic face of an amphipathic α-helix, linking a motif favored by generative design to immunogenicity risk. One to three targeted substitutions in highly immunogenic PD-L1 binders reduce predicted immunogenicity scores by 39.6% for a binding-energy penalty of 1.03 kcal/mol. In human PBMC co-culture, a deimmunized PD-L1 binder reduced T-cell activation by 3.2 folds relative to its wild-type while preserving binding-dependent cytotoxic activity. HLA-I immunogenicity is therefore an actionable design objective for generative protein engineering.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">生成式蛋白设计流程已变革了结合剂（binder）的发现，然而设计结合剂的免疫原性很少被视为设计目标。HLA呈递、自身相似性和人群覆盖率从未针对这些结合剂被同时考虑。在此，我们提出一个群体感知框架，用于量化并降低从头设计结合剂中预测的HLA I类免疫原性。该框架整合了群体特异性HLA呈递预测、自身耐受性调整以及高风险肽热点区域的去免疫化处理。针对来自三种生成式工作流程、覆盖23个靶标的345个结合剂，预测免疫原性在设计模型之间的差异大于参考人群之间的差异。RFdiffusion/ProteinMPNN结合剂携带最多自身相似肽段，且免疫原性最强，主要通过匹配A*02:01的基序实现，其P2和P9锚定残基位于两亲性α-螺旋的同一疏水面，将生成式设计偏好的基序与免疫原性风险联系起来。在高免疫原性PD-L1结合剂中，1至3个靶向替换将预测免疫原性评分降低39.6%，同时结合能代价为1.03 kcal/mol。在人外周血单核细胞（PBMC）共培养中，去免疫化的PD-L1结合剂相对于其野生型将T细胞激活降低3.2倍，同时保留依赖结合性的细胞毒性活性。因此，HLA-I免疫原性可作为生成式蛋白工程中一个可操作的设计目标。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Immunogenicity-aware profiling and redesign of de novo protein binders</li>
+<li><strong>作者</strong>：Zeng B; Tang P; Kim D; Choi JW; Pan X; Hong JH; Liu L; Liu R</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（研究论文）</li>
+<li><strong>领域</strong>：蛋白质设计 × 免疫原性预测 × 生成式蛋白设计</li>
+<li><strong>关键词</strong>：de novo binder、immunogenicity、HLA presentation、self-similarity、deimmunization、RFdiffusion、ProteinMPNN、PD-L1</li>
+<li><strong>DOI/ID</strong>：10.64898/2026.11.30.770255</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-01</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>生成式蛋白设计后处理/评估</strong>环节，聚焦于将免疫原性（HLA-I presentation、self-similarity、population coverage）作为设计目标引入 de novo binder 工作流。与 AlphaFold 结构预测、MD 模拟等物理方法无直接关联，但与 RFdiffusion/ProteinMPNN 等生成式设计工具直接衔接，属于设计输出端的可操作性评估与优化层。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出一个群体感知的免疫原性评估与去免疫化框架，对来自三种生成式工作流的 345 个 de novo binders 进行 HLA-I 呈递、自身相似性和群体覆盖度的量化分析，并通过 1–3 个靶向替换将高免疫原性 PD-L1 binders 的预测免疫原性评分降低 39.6%（结合能代价 1.03 kcal/mol），在 PBMC 共培养实验中使 T 细胞激活降低 3.2 倍且保留结合依赖性细胞毒性。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：de novo 蛋白 binder 的免疫原性（HLA-I 呈递、自身相似性、群体覆盖度）是否可以被量化并作为设计目标进行优化？</li>
+<li><strong>为什么重要</strong>：生成式蛋白设计（如 RFdiffusion/ProteinMPNN）已能高效产生高亲和力 binder，但免疫原性从未被系统纳入设计目标。若设计的 binder 在体内引发 T 细胞免疫反应，其治疗潜力将大打折扣。</li>
+<li><strong>现有方法为何不足</strong>：现有免疫原性预测工具（如 NetMHCpan、MixMHCpred）多用于天然蛋白或抗体工程，未针对 de novo binders 的序列特征（如高疏水性 α-helix 富集）进行校准；且从未将 HLA presentation、self-similarity、population coverage 三者同时纳入一个统一框架。</li>
+<li><strong>精确研究问题</strong>：Can predicted HLA class I immunogenicity of de novo binders be quantified across populations and reduced via targeted substitutions without compromising binding affinity and function?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络为「仅本文框架」——基于本文引言与讨论的叙述，未经外部文献系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 生成式 binder 设计</td>
+<td>RFdiffusion + ProteinMPNN、Chroma、FrameFlow</td>
+<td>可快速生成高亲和力、高特异性 binders</td>
+<td>未考虑免疫原性；设计序列常富集特定疏水 motif</td>
+<td>本文的输入来源</td>
+</tr>
+<tr>
+<td>2. 免疫原性预测</td>
+<td>NetMHCpan、MixMHCpred、HLApresent</td>
+<td>可预测肽段-HLA 结合亲和力</td>
+<td>针对天然蛋白/病原体肽段校准；未处理 self-similarity 与群体覆盖度</td>
+<td>本文的组件之一</td>
+</tr>
+<tr>
+<td>3. 去免疫化工程</td>
+<td>点突变扫描、T 细胞表位去除（如抗体人源化）</td>
+<td>可降低已知表位免疫原性</td>
+<td>通常逐表位处理，缺乏全局群体视角；未与生成式设计工作流整合</td>
+<td>本文的优化层</td>
+</tr>
+<tr>
+<td>4. 本文框架</td>
+<td>群体感知免疫原性评估 + 热点去免疫化</td>
+<td>首次同时处理 HLA presentation、self-similarity、population coverage；直接对接生成式设计输出</td>
+<td>依赖预测模型；实验验证仅限 PD-L1 一个靶点</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>免疫原性未纳入设计目标</td>
+<td>生成式 binder 工作流只优化亲和力/结构，不评估 T 细胞表位风险</td>
+<td>缺乏统一的免疫原性评估框架；预测工具未针对 de novo 序列校准</td>
+<td>摘要： "immunogenicity of designed binders is rarely treated as a design objective"</td>
+</tr>
+<tr>
+<td>不同设计模型间免疫原性差异大</td>
+<td>345 个 binders 中，免疫原性评分在模型间的差异大于人群间差异</td>
+<td>各生成模型对序列空间的偏好不同，导致 HLA 呈递 motif 富集程度不同</td>
+<td>摘要： "predicted immunogenicity varies more between design models than between reference populations"</td>
+</tr>
+<tr>
+<td>RFdiffusion/ProteinMPNN binders 免疫原性最高</td>
+<td>该类 binders 携带最多 self-similar 肽段，且富集 A*02:01 结合 motif</td>
+<td>A*02:01 的 P2/P9 锚点位于同一疏水面，与生成式设计偏好的两亲性 α-helix 结构耦合</td>
+<td>摘要： "largely through motifs matching A*02:01, whose P2 and P9 anchors lie on the same hydrophobic face of an amphipathic α-helix"</td>
+</tr>
+<tr>
+<td>去免疫化可能损害结合亲和力</td>
+<td>替换高风险肽段可能破坏 binder-靶标界面</td>
+<td>免疫原性热点与结合界面残基可能重叠</td>
+<td>摘要： "reduced predicted immunogenicity scores by 39.6% for a binding-energy penalty of 1.03 kcal/mol"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>构建一个三模块框架：(a) 群体特异性 HLA-I 呈递预测（基于等位基因频率加权）；(b) self-tolerance 调整（通过序列与人类蛋白质组的相似性评分）；(c) 高免疫原性肽段热点的去免疫化（通过靶向替换）。</p>
+<h3>2) 核心洞察</h3>
+<p><strong>生成式设计模型对序列空间的偏好会系统性富集特定 HLA 结合 motif</strong>——RFdiffusion/ProteinMPNN 生成的两亲性 α-helix 恰好匹配 A*02:01 的 P2/P9 锚点疏水面，导致该类 binders 天然携带更高免疫原性风险。这意味着免疫原性不是随机分布，而是与设计模型的序列偏好结构性耦合，因此可以通过理解模型偏好来预测和干预。</p>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>生成式蛋白设计模型的输出并非免疫学中性——序列空间的偏好会与宿主免疫系统的呈递规则产生系统性耦合。任何 de novo 设计工作流都应内置免疫原性评估层。</li>
+<li>免疫原性优化与亲和力优化并非不可调和：少量（1–3 个）靶向替换即可显著降低免疫原性，代价是有限的结合能损失。</li>
+<li>群体覆盖度（population coverage）应作为设计指标之一，而非仅使用单一参考等位基因。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：来自三种生成式工作流（RFdiffusion/ProteinMPNN 及其他两种，具体名称未提供）的 345 个 de novo binders，针对 23 个靶标。</li>
+<li><strong>输出</strong>：每个 binder 的预测免疫原性评分（含 HLA-I 呈递、self-similarity、population coverage 三个维度）；去免疫化后的 binder 序列。</li>
+<li><strong>模块</strong>：
+  1. <strong>HLA-I 呈递预测</strong>：对每个 binder 的肽段进行 HLA-I 结合预测，按参考人群等位基因频率加权。
+  2. <strong>Self-tolerance 调整</strong>：评估 binder 肽段与人类蛋白质组的序列相似性，高相似性肽段视为耐受（低免疫原性）。
+  3. <strong>去免疫化</strong>：识别高免疫原性肽段热点，通过 1–3 个靶向替换降低预测免疫原性，同时评估结合能变化。</li>
+<li><strong>工具</strong>：未提供具体预测工具名称（如 NetMHCpan 等）。</li>
+<li><strong>反馈回路</strong>：去免疫化后的序列重新评估免疫原性与结合能，形成迭代优化。</li>
+<li><strong>假设</strong>：HLA-I 呈递预测可近似反映 T 细胞免疫原性；self-similarity 可近似反映中枢耐受。</li>
+<li><strong>文字流程</strong>：binder 序列 → 肽段切割 → HLA-I 结合预测（按人群加权）→ self-similarity 评分 → 综合免疫原性评分 → 热点识别 → 靶向替换 → 重新评分 → 实验验证（PD-L1 binders）。</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HLA-I 呈递预测（群体加权）</td>
+<td>量化 binder 肽段被不同人群 HLA-I 分子呈递的概率</td>
+<td>免疫原性核心决定因素；不同人群 HLA 等位基因频率差异大</td>
+<td>输入：binder 序列 + 参考人群等位基因频率；输出：群体加权呈递评分</td>
+<td>摘要： "population-specific HLA presentation prediction"</td>
+<td>预期影响：失去群体视角，仅能评估单一等位基因，无法反映真实人群异质性 [预期效应]</td>
+</tr>
+<tr>
+<td>Self-tolerance 调整</td>
+<td>评估 binder 肽段与人类蛋白质组的相似性</td>
+<td>高自身相似性肽段更可能被中枢耐受，降低免疫原性</td>
+<td>输入：binder 肽段 + 人类蛋白质组数据库；输出：self-similarity 评分</td>
+<td>摘要： "self-tolerance adjustment"</td>
+<td>预期影响：高估免疫原性，无法区分真正危险表位与耐受表位 [预期效应]</td>
+</tr>
+<tr>
+<td>去免疫化（热点替换）</td>
+<td>通过靶向替换降低高免疫原性肽段的呈递风险</td>
+<td>将免疫原性从评估指标转化为可操作的设计变量</td>
+<td>输入：高免疫原性 binder + 替换候选；输出：去免疫化序列 + 结合能变化</td>
+<td>摘要： "One to three targeted substitutions ... reduce predicted immunogenicity scores by 39.6% for a binding-energy penalty of 1.03 kcal/mol"</td>
+<td>实测效应：免疫原性降低 39.6%，结合能损失 1.03 kcal/mol；移除后无法实现免疫原性优化 [实测消融效应]</td>
+</tr>
+<tr>
+<td>实验验证（PBMC 共培养）</td>
+<td>验证去免疫化 binder 的免疫原性降低与功能保留</td>
+<td>计算预测需实验确认</td>
+<td>输入：去免疫化 PD-L1 binder + 人 PBMC；输出：T 细胞激活倍数、细胞毒性活性</td>
+<td>摘要： "reduced T-cell activation by 3.2 folds ... while preserving binding-dependent cytotoxic activity"</td>
+<td>预期影响：无实验验证则无法确认计算预测的生物学相关性 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用。本文为预印本，提供的材料（摘要）中未包含具体公式或符号定义。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：345 个 de novo binders，来自三种生成式工作流，针对 23 个靶标。</li>
+<li><strong>规模</strong>：345 个 binder 序列；实验验证聚焦 PD-L1 binders。</li>
+<li><strong>指标</strong>：预测免疫原性评分（HLA-I 呈递 + self-similarity + population coverage）；结合能变化（kcal/mol）；T 细胞激活倍数；细胞毒性活性。</li>
+<li><strong>基线</strong>：未提供具体基线（如野生型 binder 的免疫原性评分）。</li>
+<li><strong>预算</strong>：未提供。</li>
+<li><strong>骨干/仪器</strong>：未提供。</li>
+<li><strong>Oracle 输入</strong>：未提供。</li>
+<li><strong>评测协议</strong>：PBMC 共培养实验，检测 T 细胞激活与细胞毒性。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨模型免疫原性比较</td>
+<td>不同生成工作流的 binder 免疫原性存在差异</td>
+<td>345 个 binders，三种工作流，23 个靶标</td>
+<td>模型间差异 &gt; 人群间差异</td>
+<td>生成模型对免疫原性有系统性影响</td>
+<td>未说明具体模型间差异幅度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>RFdiffusion/ProteinMPNN 免疫原性分析</td>
+<td>该类 binders 免疫原性最高</td>
+<td>与其他两种工作流对比</td>
+<td>携带最多 self-similar 肽段，富集 A*02:01 motif</td>
+<td>模型序列偏好与免疫原性风险耦合</td>
+<td>未说明是否所有靶标一致</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>A*02:01 motif 结构分析</td>
+<td>P2/P9 锚点位于同一疏水面</td>
+<td>结构分析</td>
+<td>锚点位于两亲性 α-helix 同一疏水面</td>
+<td>结构特征解释 motif 富集</td>
+<td>未提供具体结构证据</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>PD-L1 binder 去免疫化</td>
+<td>靶向替换可降低免疫原性</td>
+<td>1–3 个替换</td>
+<td>免疫原性评分降低 39.6%，结合能损失 1.03 kcal/mol</td>
+<td>免疫原性是可操作设计目标</td>
+<td>未说明是否所有替换均有效</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>PBMC 共培养</td>
+<td>去免疫化 binder 降低 T 细胞激活</td>
+<td>去免疫化 vs 野生型</td>
+<td>T 细胞激活降低 3.2 倍，保留细胞毒性</td>
+<td>计算预测具有生物学相关性</td>
+<td>未说明样本量、供体数</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对 HLA-I 类免疫原性，未涉及 HLA-II（CD4+ T 细胞）或 B 细胞表位。</li>
+<li><strong>Oracle/真值输入</strong>：免疫原性预测基于计算模型，未提供预测工具名称或验证集；实验验证仅限 PD-L1 一个靶点。</li>
+<li><strong>端到端状态</strong>：框架已实现从评估到优化的闭环，但实验验证仅覆盖一个靶点，未证明通用性。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：self-similarity 评估依赖人类蛋白质组数据库，但未说明具体版本或比对方法。</li>
+<li><strong>模型依赖</strong>：HLA 呈递预测依赖具体预测工具，未提供工具名称或版本。</li>
+<li><strong>最难情形</strong>：未讨论高多态性 HLA 区域、罕见等位基因、或非典型 HLA 呈递路径。</li>
+<li><strong>群体/领域边界</strong>：参考人群未具体说明（如哪些人群）；结果可能不适用于非参考人群。</li>
+<li><strong>不确定性</strong>：预测免疫原性评分与真实体内免疫原性之间的相关性未系统验证；3.2 倍 T 细胞激活降低仅基于一个实验设置。</li>
+<li><strong>有边界的复述</strong>：在本文所述框架下，对来自三种生成工作流的 345 个 binders 的预测 HLA-I 免疫原性可被量化，且对 PD-L1 binders 的靶向替换可在有限结合能代价下降低预测免疫原性，并在 PBMC 共培养中减少 T 细胞激活。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 实验验证仅覆盖 PD-L1 一个靶点（摘要中仅提及 PD-L1 binders 的实验数据）。
+- 免疫原性预测为计算模型，未提供工具名称或验证集。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>免疫原性评分完全依赖计算预测</td>
+<td>预测工具可能对 de novo 序列（非天然肽段）校准不足，导致评分偏差</td>
+<td>若预测不可靠，则 39.6% 降低和 3.2 倍 T 细胞激活降低可能源于预测误差而非真实免疫原性变化</td>
+<td>使用多种 HLA 结合预测工具交叉验证；或使用体外 HLA 结合实验验证预测</td>
+<td>摘要未提供预测工具名称或验证集</td>
+</tr>
+<tr>
+<td>实验验证仅限 PD-L1 一个靶点</td>
+<td>PD-L1 可能具有特殊的免疫学特征（如高表达于肿瘤微环境），结果不可泛化</td>
+<td>框架的通用性未证实</td>
+<td>在多个靶点、多种 binder 骨架上重复去免疫化实验</td>
+<td>摘要仅提及 PD-L1 binders 的实验</td>
+</tr>
+<tr>
+<td>模型间免疫原性差异可能源于序列长度/结构差异而非模型本身</td>
+<td>不同生成工作流可能产生不同长度、不同结构类型的 binder，混淆因素未控制</td>
+<td>若差异源于结构类型而非模型，则"模型偏好"结论不成立</td>
+<td>控制 binder 长度、结构类型后重新比较</td>
+<td>摘要未提供 binder 序列特征</td>
+</tr>
+<tr>
+<td>A*02:01 motif 富集与两亲性 α-helix 的关联可能为相关性而非因果</td>
+<td>生成模型可能因其他原因（如疏水核心设计）偏好 α-helix，而非直接偏好 A*02:01 motif</td>
+<td>若为相关性，则针对 motif 的替换策略可能无效</td>
+<td>对非 α-helix 结构的 binders 进行 motif 分析；或对 α-helix 但非 A*02:01 偏好的模型进行比较</td>
+<td>摘要仅提供相关性描述</td>
+</tr>
+<tr>
+<td>3.2 倍 T 细胞激活降低的生物学意义未明确</td>
+<td>3.2 倍降低可能不足以避免临床免疫原性；且 PBMC 共培养为体外模型</td>
+<td>临床相关免疫原性阈值未知</td>
+<td>在体内模型中验证；或使用更多供体 PBMC 评估变异性</td>
+<td>摘要未提供供体数或临床阈值</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li>
+<p><strong>免疫原性作为设计目标的可行性</strong>：本文证明免疫原性可以像亲和力一样被量化和优化，且代价可控（1.03 kcal/mol 结合能损失换取 39.6% 免疫原性降低）。对本课题的迁移：在 de novo binder 设计工作流中，可在序列设计阶段加入免疫原性评分作为正则化项或后处理筛选条件。</p>
+</li>
+<li>
+<p><strong>模型偏好与免疫原性的结构性耦合</strong>：RFdiffusion/ProteinMPNN 生成的两亲性 α-helix 天然匹配 A*02:01 的 P2/P9 锚点疏水面。对本课题的迁移：分析生成模型的序列/结构偏好，可预测其产物的免疫原性风险，从而在设计前就规避高风险 motif。</p>
+</li>
+<li>
+<p><strong>群体覆盖度作为评估维度</strong>：免疫原性评估不应使用单一参考等位基因，而应按人群等位基因频率加权。对本课题的迁移：在设计 binder 时，若目标适应症涉及特定人群（如中国人群），应使用该人群的 HLA 频率分布进行优化。</p>
+</li>
+<li>
+<p><strong>少量替换即可显著降低免疫原性</strong>：1–3 个靶向替换即可实现显著免疫原性降低，说明免疫原性热点是局部化的。对本课题的迁移：在 binder 优化中，优先识别并替换高免疫原性肽段热点，而非全局序列重设计。</p>
+</li>
+<li>
+<p><strong>self-similarity 作为耐受性代理指标</strong>：通过 binder 肽段与人类蛋白质组的相似性评估中枢耐受风险。对本课题的迁移：在蛋白设计评估中，可加入 self-similarity 评分以预测免疫耐受性，尤其对于治疗性蛋白。</p>
+</li>
+<li>
+<p><strong>实验验证设计</strong>：PBMC 共培养检测 T 细胞激活是评估计算预测免疫原性的可行实验范式。对本课题的迁移：在计算设计后，可用 PBMC 共培养作为中等通量验证手段，筛选低免疫原性候选。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>NetMHCpan / MixMHCpred</strong>：本文的 HLA-I 呈递预测模块很可能基于此类工具（未明确说明），这些工具广泛用于肽段-HLA 结合预测，是免疫原性评估的标准组件。</li>
+<li><strong>RFdiffusion / ProteinMPNN</strong>：本文分析的三种生成工作流之一，是当前 de novo binder 设计的代表性方法。本文发现其产物免疫原性最高，提示生成式设计需内置免疫原性评估。</li>
+<li><strong>抗体人源化与去免疫化</strong>：本文的去免疫化策略与抗体工程中的 T 细胞表位去除（如 Tregitope 去除、B-cell epitope removal）思路一致，但首次系统应用于 de novo binders。</li>
+<li><strong>AlphaFold 结构预测</strong>：本文未使用 AlphaFold，但其 binder 结构分析（如 A*02:01 motif 与 α-helix 的关联）可能依赖结构预测或实验结构。对本课题的迁移：AlphaFold 预测的结构可用于免疫原性 motif 的空间定位分析。</li>
+<li><strong>群体免疫学（population immunology）</strong>：本文的群体加权策略与疫苗设计中的 population coverage 分析（如 IEDB 的 population coverage 工具）一致。</li>
+<li><strong>[候选方向] 免疫原性与 MD 模拟的结合</strong>：本文未使用 MD 模拟，但结合能损失（1.03 kcal/mol）的评估可能基于 Rosetta 或 FoldX 等能量函数。MD 模拟可进一步验证替换后 binder 的构象稳定性与结合动力学。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：免疫原性感知的生成式 binder 设计（Immunogenicity-aware generative binder design）
+   - <strong>来源局限/观察</strong>：本文的免疫原性优化是后处理式的（先设计后去免疫化），未在生成阶段内置免疫原性约束。
+   - <strong>核心假设</strong>：在 RFdiffusion/ProteinMPNN 的序列设计阶段加入免疫原性评分作为损失项，可生成天然低免疫原性的 binders，减少后处理需求。
+   - <strong>初步方法</strong>：在 ProteinMPNN 的序列设计损失中加入 HLA-I 呈递预测评分（如 NetMHCpan 输出）作为正则化项；或在 RFdiffusion 的 motif 引导中排除高风险 A*02:01 结合 motif。
+   - <strong>验证方式</strong>：生成 100+ binders，比较内置免疫原性约束 vs 后处理去免疫化的免疫原性评分、结合亲和力、实验免疫原性。
+   - <strong>可能的失败模式</strong>：免疫原性约束可能过度限制序列空间，导致亲和力显著下降；或预测评分与真实免疫原性相关性不足。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：跨模型免疫原性偏差的系统性分析（Systematic immunogenicity bias analysis across generative models）
+   - <strong>来源局限/观察</strong>：本文发现模型间免疫原性差异大于人群间差异，但仅比较了三种工作流，未系统分析模型超参数、训练数据对免疫原性偏好的影响。
+   - <strong>核心假设</strong>：生成模型的训练数据分布（如天然蛋白 vs 设计蛋白）决定其产物的免疫原性偏好，可通过调整训练数据分布来控制。
+   - <strong>初步方法</strong>：对多种生成模型（RFdiffusion、Chroma、FrameFlow、EvoDiff）在相同靶标上生成 binders，系统比较免疫原性评分、motif 富集、self-similarity；分析训练数据中免疫原性相关特征。
+   - <strong>验证方式</strong>：统计模型间免疫原性差异的显著性；关联训练数据特征与产物免疫原性。
+   - <strong>可能的失败模式</strong>：模型间差异可能主要源于随机种子而非系统性偏好；训练数据不可得。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：HLA-II 类免疫原性在 de novo binders 中的评估（HLA-II immunogenicity assessment for de novo binders）
+   - <strong>来源局限/观察</strong>：本文仅关注 HLA-I（CD8+ T 细胞），未涉及 HLA-II（CD4+ T 细胞），而 CD4+ T 细胞在抗体/蛋白药物免疫应答中同样关键。
+   - <strong>核心假设</strong>：de novo binders 的 HLA-II 呈递风险与 HLA-I 风险不相关，需要独立优化。
+   - <strong>初步方法</strong>：使用 NetMHCIIpan 或类似工具对 345 个 binders 进行 HLA-II 呈递预测，分析其与 HLA-I 评分的相关性；对高风险 HLA-II 肽段进行去免疫化。
+   - <strong>验证方式</strong>：计算 HLA-II 与 HLA-I 评分的相关系数；实验验证 HLA-II 去免疫化效果。
+   - <strong>可能的失败模式</strong>：HLA-II 预测工具对 de novo 序列的准确性更低；HLA-II 去免疫化可能与 HLA-I 优化冲突。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：免疫原性-亲和力帕累托前沿的探索（Exploring the immunogenicity-affinity Pareto frontier）
+   - <strong>来源局限/观察</strong>：本文仅报告了单一去免疫化结果（39.6% 降低，1.03 kcal/mol 代价），未探索免疫原性与亲和力之间的权衡空间。
+   - <strong>核心假设</strong>：存在多个去免疫化方案，构成免疫原性-亲和力的帕累托前沿，可针对不同应用场景选择最优折中。
+   - <strong>初步方法</strong>：对 PD-L1 binder 进行饱和突变扫描，计算每个突变对免疫原性评分和结合能的影响；构建帕累托前沿；选择前沿上的多个候选进行实验验证。
+   - <strong>验证方式</strong>：实验验证前沿上不同位置的候选的免疫原性与功能。
+   - <strong>可能的失败模式</strong>：免疫原性评分与结合能高度相关，导致前沿退化；实验验证通量不足。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：免疫原性感知的 binder 设计基准测试集（Immunogenicity-aware binder design benchmark）
+   - <strong>来源局限/观察</strong>：本文的 345 个 binders 和 23 个靶标未作为公共基准发布，且缺乏标准化的评估协议。
+   - <strong>核心假设</strong>：一个公开的、带免疫原性标注的 binder 基准可推动该方向的发展。
+   - <strong>初步方法</strong>：整理本文数据（若可获取）或自行生成 500+ binders，标注 HLA-I 呈递评分、self-similarity、结合亲和力；发布为基准测试集，附带评估脚本。
+   - <strong>验证方式</strong>：邀请多个团队在基准上测试其免疫原性优化方法。
+   - <strong>可能的失败模式</strong>：数据获取受限；免疫原性标注的生物学验证不足。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and conclusions as stated in the abstract; no methods, figures, or supplementary data were provided for verification</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a population-aware computational framework that integrates HLA class I presentation prediction, self-tolerance adjustment, and deimmunization of high-risk peptide hotspots to quantify and reduce predicted immunogenicity in de novo protein binders. They report that predicted immunogenicity varies more between generative design models than between reference populations, that RFdiffusion/ProteinMPNN binders are the most immunogenic with self-similar peptides matching A*02:01, that targeted substitutions in PD-L1 binders reduce predicted immunogenicity by 39.6% with a binding-energy penalty of 1.03 kcal/mol, and that a deimmunized PD-L1 binder reduces T-cell activation by 3.2-fold in PBMC co-culture while preserving binding-dependent cytotoxic activity.</li>
+<li><strong>Visible evidence base</strong> Abstract text only. No figures, tables, methods, or supplementary materials were provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods descriptions, all figures and tables, computational pipeline details, HLA prediction algorithms and versions, binder sequences, experimental protocols for PBMC co-culture and cytotoxicity assays, statistical analyses, and any validation datasets.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially valuable contribution to the field of generative protein design by introducing immunogenicity as a design objective. The conceptual framing is timely and the reported results, if fully supported, would be of interest to both computational protein engineers and immunologists. However, the abstract alone provides insufficient evidence to evaluate the technical soundness of the framework, the validity of the computational predictions, or the robustness of the experimental validation. Several claims are stated without supporting detail, and the mechanistic interpretation linking A*02:01 anchor geometry to generative design bias requires substantially more evidence than is presented here. The work is promising but not yet established from the provided material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational protein designers developing generative workflows for therapeutic binders would be interested in the deimmunization strategy as an additional design objective. Immunologists studying HLA presentation and T-cell responses to engineered proteins would find the population-aware framework relevant. Researchers in protein therapeutics and vaccine design would value the demonstrated trade-off between immunogenicity reduction and binding affinity. The work also speaks to the broader community concerned with translational barriers in de novo protein therapeutics.</li>
+<li><strong>Major strengths</strong> The abstract addresses a genuine gap in generative protein design by treating immunogenicity as a quantifiable and optimizable design objective. The integration of population-specific HLA presentation, self-tolerance, and deimmunization in a single framework is conceptually novel. The reported experimental validation in PBMC co-culture, including a 3.2-fold reduction in T-cell activation with preserved cytotoxic activity, provides a functional readout beyond computational prediction. The quantitative reporting of binding-energy penalty alongside immunogenicity reduction is commendable for transparency.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The framework integrates population-specific HLA presentation prediction, self-tolerance adjustment, and deimmunization of high-risk peptide hotspots.</li>
+<li><strong>Evidence pointer</strong> Abstract only; methods not provided</li>
+<li><strong>Concern</strong> The abstract provides no description of the computational methods, training data, or validation of the HLA presentation prediction component. It is unclear whether the framework uses established tools such as NetMHCpan or MHCflurry, how population-specificity is encoded, how self-tolerance is quantified, and how deimmunization is performed at the sequence level. Without this information, the technical soundness of the framework cannot be assessed.</li>
+<li><strong>Why it matters</strong> The core contribution of the work is the framework itself. If the underlying prediction methods are not validated or are used inappropriately, all downstream claims about immunogenicity reduction are compromised. The field requires reproducibility and methodological transparency for computational tools.</li>
+<li><strong>Resolution test</strong> Provide a detailed methods section describing the prediction algorithms, training and validation datasets, population allele frequency sources, and the deimmunization optimization procedure. Include benchmarks against experimental HLA binding data or established prediction tools.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> One to three targeted substitutions in highly immunogenic PD-L1 binders reduce predicted immunogenicity scores by 39.6% for a binding-energy penalty of 1.03 kcal/mol.</li>
+<li><strong>Evidence pointer</strong> Abstract only; no figures or tables provided</li>
+<li><strong>Concern</strong> The abstract reports a single aggregate percentage reduction and a single energy penalty value without indicating the number of binders tested, the variance across binders, the number of substitutions per binder, or how binding energy was computed. It is unclear whether the 39.6% reduction is a mean, median, or best-case value, and whether the 1.03 kcal/mol penalty is acceptable in the context of functional binding.</li>
+<li><strong>Why it matters</strong> The central practical claim is that deimmunization can be achieved with modest binding penalties. Without distributional data and statistical context, the robustness of this trade-off cannot be evaluated. A single favorable example would not establish the general utility of the approach.</li>
+<li><strong>Resolution test</strong> Provide per-binder data showing immunogenicity scores before and after deimmunization, the number and positions of substitutions, computed binding energies, and appropriate statistical measures. Include a scatter plot or table showing the trade-off across all tested binders.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> In human PBMC co-culture, a deimmunized PD-L1 binder reduced T-cell activation by 3.2 folds relative to its wild-type while preserving binding-dependent cytotoxic activity.</li>
+<li><strong>Evidence pointer</strong> Abstract only; experimental details not provided</li>
+<li><strong>Concern</strong> The abstract reports a single experimental comparison with no information on the number of donors, the number of replicates, the assay conditions, the concentration of binders used, the time course of the co-culture, or the statistical significance of the 3.2-fold reduction. The claim of preserved binding-dependent cytotoxic activity is stated without any quantitative data.</li>
+<li><strong>Why it matters</strong> The experimental validation is the key translational evidence that computational deimmunization translates to reduced T-cell responses. Without adequate experimental detail and statistical support, the claim cannot be distinguished from a single anecdotal observation.</li>
+<li><strong>Resolution test</strong> Provide full experimental methods, including donor information, replicate numbers, statistical tests, dose-response data, and quantitative cytotoxicity measurements. Include representative flow cytometry plots and dose-response curves.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Interpretive validity</li>
+<li><strong>Claim pointer</strong> RFdiffusion/ProteinMPNN binders carry the most self-similar peptides and are the most immunogenic, largely through motifs matching A*02:01, whose P2 and P9 anchors lie on the same hydrophobic face of an amphipathic α-helix, linking a motif favored by generative design to immunogenicity risk.</li>
+<li><strong>Evidence pointer</strong> Abstract only; structural and sequence analyses not provided</li>
+<li><strong>Concern</strong> The mechanistic claim linking A*02:01 anchor geometry to generative design bias is presented as a causal explanation but is supported only by a correlational observation. The abstract does not explain how the structural geometry of the α-helix relates to the sequence preferences of RFdiffusion/ProteinMPNN, nor does it provide evidence that the motif enrichment is specific to these models rather than a general property of helical binders.</li>
+<li><strong>Why it matters</strong> This claim is presented as a mechanistic insight that could guide future design strategies. If the link is not rigorously established, the conclusion that generative models systematically favor immunogenic motifs may be overstated and could mislead subsequent design efforts.</li>
+<li><strong>Resolution test</strong> Provide sequence motif enrichment analyses with appropriate statistical controls, structural models showing the A*02:01 anchor geometry, and a comparison with non-generative or alternative design methods to establish specificity.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract wording</li>
+<li><strong>Evidence pointer</strong> Abstract, first sentence</li>
+<li><strong>Issue</strong> The phrase "immunogenicity of designed binders is rarely treated as a design objective" is vague. It is unclear whether the authors mean that immunogenicity is never considered, rarely considered explicitly, or considered only in post-hoc filtering.</li>
+<li><strong>Required correction</strong> Clarify the current state of the field with specific references to prior work that did or did not consider immunogenicity in design.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reporting completeness</li>
+<li><strong>Affected element</strong> Statistical reporting</li>
+<li><strong>Evidence pointer</strong> Abstract, results statements</li>
+<li><strong>Issue</strong> The abstract reports "varies more between design models than between reference populations" without any statistical measure. It is unclear whether this is a qualitative observation or a quantitatively tested hypothesis.</li>
+<li><strong>Required correction</strong> Report the relevant statistical test and effect size, or state clearly that this is a qualitative observation.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> "3.2 folds"</li>
+<li><strong>Evidence pointer</strong> Abstract, experimental result</li>
+<li><strong>Issue</strong> The phrase "reduced T-cell activation by 3.2 folds" is imprecise. It is unclear whether this is a 3.2-fold decrease, a 68.75% reduction, or a log-scale change.</li>
+<li><strong>Required correction</strong> Use a consistent and unambiguous format, such as "a 3.2-fold reduction" or "a 68% decrease," and specify the metric used to measure T-cell activation.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scope clarity</li>
+<li><strong>Affected element</strong> "345 binders from three generative workflows"</li>
+<li><strong>Evidence pointer</strong> Abstract, results</li>
+<li><strong>Issue</strong> The abstract does not specify which three generative workflows are included beyond RFdiffusion/ProteinMPNN. The identity of the third workflow is unclear.</li>
+<li><strong>Required correction</strong> Name all three generative workflows explicitly in the abstract or methods.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (framework methodology not described), R1-M2 (deimmunization trade-off lacks statistical context), R1-M3 (experimental validation lacks detail and statistical support). R1-M4 is a major interpretive concern but is not strictly a technical failing; it requires additional analysis rather than correction of methodology.</li>
+<li><strong>Assessment against Nature-style criteria</strong><br />
+<em>Originality</em>: The concept of treating immunogenicity as a design objective in generative protein design is original and addresses a real gap. The integration of population-aware HLA prediction with deimmunization is not previously described in the abstract's context.<br />
+<em>Scientific importance</em>: If the claims are fully supported, the work would have substantial importance for the therapeutic protein design field, potentially influencing how generative workflows are evaluated and optimized. The demonstrated trade-off between immunogenicity and binding is practically relevant.<br />
+<em>Interdisciplinary readership</em>: The work bridges computational protein design, immunology, and therapeutic development. The abstract is written in a way that is accessible to specialists in each field, though the mechanistic structural claim may require more context for non-structural biologists.<br />
+<em>Technical soundness</em>: Cannot be assessed from the abstract alone. The lack of methodological detail and statistical reporting prevents evaluation of the computational and experimental rigor.<br />
+<em>Readability for nonspecialists</em>: The abstract is generally readable, but terms such as "P2 and P9 anchors" and "amphipathic α-helix" assume structural immunology knowledge. The key results are stated clearly.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The conceptual contribution is valuable and the reported results are promising, but the current abstract-level evidence is insufficient to establish the claims. Full methods, statistical analyses, and experimental details are required before the case can be considered established.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "HLA presentation, self-similarity, and population coverage have never been simultaneously addressed for these binders" is a strong statement of novelty that cannot be verified from the abstract alone and may be difficult to substantiate.</li>
+<li>The mechanistic link between A*02:01 anchor geometry and generative design bias (R1-M4) is presented as causal but is supported only by correlation.</li>
+<li>The quantitative values (39.6% reduction, 1.03 kcal/mol penalty, 3.2-fold reduction) are reported without statistical context or variance, making them unverifiable.</li>
+<li>The claim that "HLA-I immunogenicity is therefore an actionable design objective" is a general conclusion drawn from a single experimental example and a computational analysis whose robustness is not established.</li>
+<li>The statement that "predicted immunogenicity varies more between design models than between reference populations" is presented without supporting data or statistical testing.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

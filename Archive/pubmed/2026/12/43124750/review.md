@@ -1,0 +1,69 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract, without access to the full manuscript, figures, tables, or supporting information
+- **Shared manuscript claim summary** The authors report a computational study of charge transport in solvated donor-acceptor functionalized peptoids, building on prior work that identified electronic coupling as the dominant factor in charge-transfer rate variation. The present study identifies structural coordinates that most strongly influence electronic coupling, quantifies their contributions to fluctuations, and examines the role of oriented external electric fields from local dipoles. The authors claim that these analyses establish a predictive framework for modeling electronic couplings in condensed-phase molecular assemblies.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or numerical results provided
+- **Missing materials affecting confidence** Full manuscript, computational methods, all figures and tables, quantitative results, comparison with prior work, and any validation or benchmarking data
+
+## Reviewer
+- **Overall assessment** The abstract presents a reasonable and potentially valuable extension of prior computational work on charge transport in peptoid-based donor-acceptor systems. The scientific question, namely identifying which structural coordinates govern electronic coupling fluctuations and how local electric fields modulate them, is well motivated and of interest to the computational chemistry and materials science communities. However, the abstract provides no quantitative results, no methodological detail, and no validation of the proposed predictive framework. The claims of establishing a predictive framework and enabling quantitative interpretation are not supported by the evidence visible in the abstract alone. The work may be sound, but the case is currently not established from the provided material.
+- **Who would be interested in the results, and why** Computational chemists and physicists working on charge transport in organic and bioinspired materials, researchers in the peptoid and peptidomimetic materials community, and those interested in structure-function relationships in donor-acceptor assemblies. The work may also appeal to experimentalists seeking design rules for programmable molecular materials, provided the predictive framework is validated and accessible.
+- **Major strengths** The research question is clearly framed and builds logically on prior work. The focus on identifying specific structural coordinates that control electronic coupling is a useful step beyond simply computing rates. The inclusion of environmental effects, specifically oriented external electric fields from local dipoles, adds a relevant dimension that is often neglected. The stated goal of a predictive framework is ambitious and potentially impactful if realized.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that the analyses "establish a predictive framework for modeling electronic couplings in condensed-phase molecular assemblies, enabling quantitative interpretation of the observed trends."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract provides no quantitative results, no description of the predictive framework's form, no validation against experimental or higher-level computational data, and no metrics for predictive accuracy. The claim of establishing a predictive framework is therefore unsupported by the visible evidence.
+  - **Why it matters** A predictive framework requires demonstration that the identified structural coordinates and electric field effects can reproduce or predict electronic couplings beyond the specific systems studied. Without such demonstration, the claim is aspirational rather than established.
+  - **Resolution test** Provide in the full manuscript a clear definition of the predictive framework, quantitative validation against independent data or higher-level calculations, and error metrics that demonstrate predictive skill.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The abstract states that the authors "identify the donor-acceptor structural coordinates that most strongly influence the electronic coupling and quantify their contributions to the observed fluctuations."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No information is given on how the structural coordinates were selected, how their contributions were quantified, or what statistical or sensitivity analysis was used. The method for identifying the most influential coordinates is not described.
+  - **Why it matters** Without methodological detail, the reader cannot assess whether the identification of influential coordinates is robust, whether it depends on arbitrary choices, or whether it is transferable to other systems. This is central to the paper's contribution.
+  - **Resolution test** Describe the sensitivity analysis or regression approach used, report the relative contributions of each coordinate, and discuss robustness to methodological choices.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Completeness of environmental effects analysis
+  - **Claim pointer** The abstract states that the authors "investigate the impact of oriented external electric fields arising from local dipoles within the peptoid molecular environment."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not state what was found regarding the impact of these electric fields. No direction or magnitude of the effect is reported, and it is unclear whether the fields enhance, suppress, or have negligible effect on electronic coupling.
+  - **Why it matters** The inclusion of electric field effects is presented as a key component of the study. Without reporting the outcome, the reader cannot evaluate the significance of this contribution or its role in the proposed framework.
+  - **Resolution test** Report the magnitude and direction of electric field effects on electronic coupling, and discuss their relative importance compared to structural coordinates.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The phrase "charge-localized states" is used without definition. It is likely clear to specialists but may benefit from a brief clarification of what is meant in this context.
+  - **Required correction** Add a brief parenthetical clarification, for example specifying that these are donor and acceptor states with localized charge distributions.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Contextualization
+  - **Affected element** Abstract, prior work reference
+  - **Evidence pointer** Abstract, reference to Huang et al.
+  - **Issue** The abstract references prior work but does not state what specific gap the current study fills beyond identifying structural coordinates. The novelty relative to the prior study could be stated more explicitly.
+  - **Required correction** Add one sentence clarifying what is new in this study relative to the prior work, for example whether the structural coordinate analysis and electric field investigation are entirely new or extend prior findings.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Abstract, "predictive framework"
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The term "predictive framework" is used without specifying its form, for example whether it is a regression model, a set of design rules, or a computational protocol.
+  - **Required correction** Briefly indicate the form of the framework, such as a structure-property relationship or a computational workflow, to set reader expectations.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The absence of quantitative results and methodological detail prevents assessment of whether the predictive framework is established and whether the structural coordinate identification is robust. R1-M3 is not blocking but requires reporting of the electric field findings.
+- **Assessment against Nature-style criteria** Originality: The work appears to be an incremental but useful extension of prior computational studies, with the structural coordinate analysis and electric field investigation adding new dimensions. Scientific importance: Moderate to high for the specialized community, but the abstract does not demonstrate broader significance beyond the specific peptoid systems. Interdisciplinary readership: The topic is relevant to computational chemistry, materials science, and bioinspired design, but the abstract is written in a specialist style that may limit accessibility. Technical soundness: Cannot be assessed from the abstract alone; no methods or validation are visible. Readability for nonspecialists: The abstract is concise but uses field-specific terminology without sufficient context for a general scientific audience.
+
+## Risk / unsupported claims
+- The claim of establishing a predictive framework is unsupported by the abstract, as no quantitative results or validation are provided.
+- The claim of quantifying contributions of structural coordinates to electronic coupling fluctuations is unsupported, as no numerical values or statistical measures are reported.
+- The impact of oriented external electric fields is stated as investigated but no findings are reported, making the outcome unassessable.
+- The overall conclusion that the analyses enable quantitative interpretation of observed trends is not supported by the visible evidence.

@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to methods, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors present CROWN, a machine-learning-ready dataset of protein-ligand complexes derived from the PDB, built on a repair-first curation philosophy. They claim 193,374 complexes from 81,606 PDB entries and 18,516 UniProt accessions, a greater than 5-fold increase in complex count and protein diversity relative to SPINDR, and superior or comparable performance of CROWN-trained knowledge-based potentials on CASF-2016 benchmarks.
+- **Visible evidence base** Abstract text only; no quantitative benchmark tables, methodological details, or dataset statistics beyond those stated in the abstract
+- **Missing materials affecting confidence** Full methods, dataset construction pipeline, validation protocols, benchmark results with statistical significance, comparison details with SPINDR, PDBbind, and HiQBind, and any code or data availability statements
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially valuable resource for structure-based machine learning in drug discovery. The repair-first curation philosophy is a sensible and timely contribution, addressing a recognized limitation of existing datasets. However, the abstract alone provides insufficient evidence to evaluate the technical soundness of the curation pipeline, the validity of the performance claims, or the practical utility of the dataset. Several claims are presented without supporting quantitative detail, and the absence of methodological transparency limits the ability to assess reproducibility and generalizability.
+- **Who would be interested in the results, and why** Researchers developing scoring functions, docking tools, and generative models for ligand design would find CROWN relevant. The dataset's scale and diversity, combined with geometry-centric annotations, could appeal to the machine learning for chemistry and structural biology communities. The repair-first approach may also interest curators of structural databases and those studying the impact of data quality on model performance.
+- **Major strengths** The repair-first curation philosophy is a clear conceptual advance over filter-heavy approaches. The reported scale increase relative to SPINDR is substantial and could meaningfully expand training data diversity. The geometry-centric design, decoupled from sparse affinity measurements, is a pragmatic choice for many structure-based tasks. The inclusion of multiaxis similarity annotations and a web interface suggests attention to usability.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The claim that CROWN achieves the highest scoring and ranking performance on CASF-2016 among five training resources, while matching PDBbind- and HiQBind-trained models in docking and screening and outperforming SPINDR-trained counterparts.  
+  - **Evidence pointer** Abstract, benchmark results section (location not provided)  
+  - **Concern** The abstract reports performance outcomes without any quantitative values, statistical measures, or details on the evaluation protocol. It is unclear how many benchmark targets were used, whether differences are statistically significant, and what specific metrics define "scoring," "ranking," "docking," and "screening" performance.  
+  - **Why it matters** Performance claims are central to the dataset's utility argument. Without quantitative evidence and significance testing, readers cannot assess whether observed differences are meaningful or within noise. This is particularly important given the claim of superiority over SPINDR, which requires careful benchmarking to rule out confounding factors.  
+  - **Resolution test** Provide benchmark tables with exact metric values, standard deviations or confidence intervals, and a description of the statistical tests used. Specify the number of CASF-2016 targets and the exact evaluation protocols for each task.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Reproducibility and transparency  
+  - **Claim pointer** The claim that CROWN resolves alternate conformers and connectivity errors, reconstructs complete interaction environments, repairs missing or nonstandard regions, assigns protonation states, and applies constrained energy minimization.  
+  - **Evidence pointer** Abstract, curation pipeline description (location not provided)  
+  - **Concern** The abstract lists several curation steps but provides no details on the algorithms, parameters, or validation of these steps. For example, how are alternate conformers resolved, what criteria define "conservative" repair, and how is the flat-bottomed restraint energy minimization parameterized? Without this information, the reproducibility of the pipeline is questionable.  
+  - **Why it matters** The dataset's value depends on the reliability and consistency of its curation. If the repair steps are not fully specified and validated, users cannot trust that the structures are uniformly processed or that the reported scale does not come at the cost of introduced artifacts.  
+  - **Resolution test** Provide a detailed methods section describing each curation step, including software versions, parameter choices, and validation checks. Include examples of repaired structures and an assessment of how often each repair type is applied.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Claim substantiation  
+  - **Claim pointer** The claim that CROWN represents a greater than 5-fold increase in both complex count and protein diversity relative to SPINDR.  
+  - **Evidence pointer** Abstract, dataset statistics (location not provided)  
+  - **Concern** The abstract states a 5-fold increase in complex count and protein diversity but does not define how "protein diversity" is measured. Is it the number of unique UniProt accessions, sequence similarity clusters, or something else? The comparison to SPINDR also lacks context on how SPINDR's counts are defined.  
+  - **Why it matters** This claim is a key selling point for the dataset. If the diversity metric is not clearly defined, the comparison may be misleading, and readers cannot evaluate whether the increase is meaningful for training generalizable models.  
+  - **Resolution test** Define the exact metric for protein diversity and provide a direct comparison table with SPINDR, including the number of complexes, PDB entries, and diversity measure for both datasets.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Generalizability and applicability  
+  - **Claim pointer** The claim that CROWN provides a scalable resource for scoring-function development, pose prediction, binder generation, ligand-conditioned protein design, and other structure-based machine-learning applications.  
+  - **Evidence pointer** Abstract, applications discussion (location not provided)  
+  - **Concern** The abstract lists several downstream applications but provides no evidence that CROWN is suitable for tasks beyond knowledge-based potential training. For example, no results are shown for pose prediction or generative modeling.  
+  - **Why it matters** The stated applications broaden the dataset's appeal, but unsupported claims of general utility may overstate its readiness. Users in these areas need evidence that the dataset's structure and annotations support their specific tasks.  
+  - **Resolution test** Provide at least one proof-of-concept result for a second application, or temper the claims to reflect that these are intended uses rather than validated capabilities.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Dataset name and acronym  
+  - **Evidence pointer** Abstract, title  
+  - **Issue** The acronym CROWN is defined as "Curated Repository Of Well-resolved Noncovalent interactions," but the capitalization in the expansion is inconsistent with the acronym.  
+  - **Required correction** Align the expansion with the acronym, for example, "Curated Repository of Well-resolved Noncovalent interactions" or adjust the acronym accordingly.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Data availability statement  
+  - **Evidence pointer** Abstract (location not provided)  
+  - **Issue** The abstract does not mention where the dataset, code, or web interface can be accessed, nor any licensing terms.  
+  - **Required correction** Add a data availability statement specifying the repository URL, access conditions, and any relevant licenses.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Benchmark rigor  
+  - **Affected element** Comparison with existing datasets  
+  - **Evidence pointer** Abstract, CASF-2016 results (location not provided)  
+  - **Issue** The comparison with PDBbind and HiQBind is described as "matching" performance, but it is unclear whether this means statistically equivalent or merely not significantly worse.  
+  - **Required correction** Clarify the statistical interpretation of "matching" and report effect sizes or equivalence tests where appropriate.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The performance claims require quantitative evidence and statistical validation, and the curation pipeline must be fully specified to establish reproducibility. Without these, the dataset's core value proposition cannot be assessed.
+- **Assessment against Nature-style criteria**  
+  - Originality: The repair-first philosophy is a novel contribution relative to existing filter-heavy datasets, and the geometry-centric design is a reasonable alternative to affinity-centric organization.  
+  - Scientific importance: The dataset could have broad impact on structure-based machine learning, but the importance is contingent on demonstrated reliability and performance, which are not yet established from the abstract.  
+  - Interdisciplinary readership: The work bridges structural biology, cheminformatics, and machine learning, and the abstract is written accessibly for these communities.  
+  - Technical soundness: Not assessable from the abstract alone. The curation pipeline and benchmark protocols require full methodological disclosure.  
+  - Readability for nonspecialists: The abstract is clear and well-structured, with technical terms introduced in context. The acronym-heavy style may challenge some readers, but the core message is understandable.
+- **Recommendation posture** Currently not established from the provided evidence. The concept is promising and the scale claim is intriguing, but the abstract lacks the quantitative and methodological detail needed to support the central performance and reproducibility claims. A revised manuscript with full methods, benchmark tables, and statistical analysis could change this assessment.
+
+## Risk / unsupported claims
+- The claim of highest scoring and ranking performance on CASF-2016 is unsupported without quantitative results and statistical tests.
+- The claim of matching PDBbind- and HiQBind-trained models in docking and screening is unsupported without defined metrics and significance testing.
+- The claim of a greater than 5-fold increase in protein diversity is unverifiable without a clear definition of the diversity metric.
+- The suitability of CROWN for pose prediction, binder generation, and ligand-conditioned protein design is asserted without any supporting evidence.
+- The reproducibility of the curation pipeline is not assessable from the abstract alone.

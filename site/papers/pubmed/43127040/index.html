@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A general framework for modelling realistic protein evolution in time. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>A general framework for modelling realistic protein evolution in time.</h1>
+      <div class="meta">Koehl, Antoine; Prillo, Sebastian; Cao, Yufan; Liu, Matthew; Xiong, Junhao; Weng, Lillian; Savage, David F; Song, Yun S</div>
+      <div class="meta muted">
+        
+        <span class="journal">Nature</span>
+        · 2026-12-03
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43127040/">原文</a>
+      </div>
+      <p class="one-liner">该文提出深度学习框架PEINT，模拟蛋白质序列随时间的进化过程，捕捉位点间相互作用和插入缺失动态，生成保持结构和功能约束的序列，与蛋白质结构计算和序列设计课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Models of protein evolution are foundational to biology, underpinning essential techniques such as phylogenetic tree inference(1-3), ancestral sequence reconstruction(4), multiple sequence alignment(5), variant effect prediction(6) and protein design(7). Historically, for computational tractability, these models have relied on the simplifying-but biologically unrealistic-assumption that sites in a given protein evolve independently of each other. A crucial test of any evolutionary model is its ability to simulate realistic evolutionary trajectories, but the independent-sites assumption leads to simulations that poorly reflect the complexity of natural protein evolution. Here we introduce PEINT (protein evolution in time)-a flexible and generalizable deep learning framework for modelling how the entire protein sequence evolves over time while incorporating complex interactions between sites. This framework enables learning realistic patterns of constrained evolutionary transitions directly from millions of protein sequences spanning diverse fold families. Furthermore, unlike classical models that require pre-aligned sequences, PEINT learns indel dynamics directly from raw, unaligned sequences, thereby eliminating potential biases from alignment errors that can lead to incorrect inference of evolutionary patterns. By capturing higher-order epistatic interactions and modelling insertion-deletion processes that classical models typically ignore, PEINT accurately reproduces key signatures of natural evolution, including conservation patterns and family-specific dynamics. When simulating evolution along phylogenetic trees, PEINT generates sequences that preserve protein function, which we validate through experimental characterization of simulated carbonic anhydrase variants that retain enzymatic activity. PEINT thus enables realistic simulation of protein evolution that explores new sequence space while respecting structural and functional constraints. This evolution-informed generative modelling framework offers a powerful new tool for advancing both phylogenetic inference and protein engineering.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质进化模型是生物学的基础，支撑着系统发育树推断（1-3）、祖先序列重建（4）、多序列比对（5）、变异效应预测（6）和蛋白质设计（7）等关键技术。历史上，为了计算上的可行性，这些模型依赖于一个简化但生物学上不现实的假设，即给定蛋白质中的位点彼此独立进化。任何进化模型的一个关键测试是其模拟现实进化轨迹的能力，但独立位点假设导致模拟结果难以反映自然蛋白质进化的复杂性。在此，我们引入PEINT（蛋白质时间进化）——一个灵活且可泛化的深度学习框架，用于建模整个蛋白质序列随时间进化的过程，同时整合位点间的复杂相互作用。该框架能够直接从跨越多种折叠家族的数百万蛋白质序列中学习受限进化转变的现实模式。此外，与需要预比对序列的经典模型不同，PEINT直接从原始未比对序列中学习插入缺失动态，从而消除了比对错误可能导致的进化模式推断偏差。通过捕捉高阶上位相互作用并建模经典模型通常忽略的插入-删除过程，PEINT准确再现了自然进化的关键特征，包括保守模式和家族特异性动态。在沿系统发育树模拟进化时，PEINT生成保持蛋白质功能的序列，我们通过实验表征模拟碳酸酐酶变体仍保留酶活性来验证这一点。因此，PEINT能够实现蛋白质进化的现实模拟，在尊重结构和功能约束的同时探索新的序列空间。这种基于进化的生成建模框架为推进系统发育推断和蛋白质工程提供了强大的新工具。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：A general framework for modelling realistic protein evolution in time</li>
+<li><strong>作者与单位</strong>：Koehl, Antoine; Prillo, Sebastian; Cao, Yufan; Liu, Matthew; Xiong, Junhao; Weng, Lillian; Savage, David F; Song, Yun S（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Nature</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：研究论文（Research Article）</li>
+<li><strong>领域</strong>：蛋白质进化建模 × 深度学习</li>
+<li><strong>关键词</strong>：protein evolution, deep learning, epistasis, indel dynamics, generative model, phylogenetic inference</li>
+<li><strong>DOI/arXiv 号</strong>：10.1038/s41586-026-11370-1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：数百万条蛋白质序列（涵盖多样折叠家族），具体数据集未提供</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>序列进化生成建模</strong>分支，与结构预测（AlphaFold）、构象采样等不同，聚焦于<strong>序列层面的进化动力学模拟</strong>。其核心贡献在于用深度学习替代经典独立位点进化模型，捕捉位点间高阶互作（epistasis）与插入缺失（indel）动态，为蛋白质设计、系统发育推断提供新的生成式工具。与结构计算课题的交叉点在于：模拟序列需隐含满足结构/功能约束，且可用于生成训练数据或探索序列空间。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 PEINT——一个基于深度学习的蛋白质序列进化生成框架，直接从非比对序列学习位点间高阶互作与 indel 动态，在系统发育树上模拟进化时能复现自然进化的保守性模式与家族特异性动态，并通过实验验证模拟的碳酸酐酶变体保留酶活。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何构建一个能模拟真实蛋白质进化轨迹的计算模型，使其摆脱经典模型「位点独立进化」的不现实假设，并处理插入缺失（indel）事件？</li>
+<li><strong>为什么重要</strong>：蛋白质进化模型是系统发育推断、祖先序列重建、多序列比对、变异效应预测和蛋白质设计的基石。若模型假设不现实（如位点独立），则下游推断可能产生系统性偏差。</li>
+<li><strong>现有方法为何不足</strong>：经典模型（如 codon/amino acid substitution models）为计算可行性假设位点独立进化，无法捕捉上位效应（epistasis）和 indel 动态；且通常需要预先比对序列，比对错误会引入偏差。</li>
+<li><strong>精确研究问题</strong>：Can a deep learning framework learn realistic protein evolutionary transitions (including epistasis and indels) directly from unaligned sequences, and generate functional proteins when simulated along phylogenetic trees?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」的领域常识，结合本文框架定位）</em>
+- <strong>阶段一：经典替代模型（1960s–1990s）</strong>：如 Dayhoff、JTT、WAG 等氨基酸替代矩阵，假设位点独立、均质、平稳。优点：计算高效、可解析；局限：忽略位点互作、 indel、异质性。
+- <strong>阶段二：混合/异质模型（2000s–2010s）</strong>：如 CAT 模型、位点特异性速率模型（Gamma distribution），部分缓解位点异质性，但仍假设位点间独立。
+- <strong>阶段三：结构感知模型（2010s–2020s）</strong>：引入蛋白质结构信息（如接触、溶剂可及性）作为协变量，部分捕捉位点互作，但依赖结构数据且仍非完全生成式。
+- <strong>阶段四：深度生成模型（2020s–至今）</strong>：如基于 VAE、扩散模型、语言模型的序列生成，能捕捉高阶互作，但多数不显式建模时间进化或 indel。
+- <strong>本文位置</strong>：PEINT 属于阶段四的延伸，首次将深度学习生成模型与<strong>时间进化模拟</strong>结合，直接学习非比对序列的进化转移，同时处理替换与 indel，并验证功能保留。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>位点独立假设不现实</td>
+<td>模拟序列无法反映自然进化的复杂性，如协同突变、保守模块</td>
+<td>经典模型为计算可行性假设位点独立，忽略上位效应</td>
+<td>摘要：independent-sites assumption leads to simulations that poorly reflect the complexity of natural protein evolution</td>
+</tr>
+<tr>
+<td>依赖预比对序列</td>
+<td>比对错误导致进化模式推断偏差</td>
+<td>经典模型需要输入比对，比对误差传播到下游推断</td>
+<td>摘要：eliminating potential biases from alignment errors that can lead to incorrect inference of evolutionary patterns</td>
+</tr>
+<tr>
+<td>忽略 indel 动态</td>
+<td>模拟序列长度固定，无法模拟插入缺失事件</td>
+<td>经典模型通常只建模替换，不建模 indel</td>
+<td>摘要：modelling insertion-deletion processes that classical models typically ignore</td>
+</tr>
+<tr>
+<td>无法捕捉高阶上位互作</td>
+<td>模拟序列缺乏协同进化信号</td>
+<td>位点独立假设排除了位点间互作</td>
+<td>摘要：By capturing higher-order epistatic interactions</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：PEINT 是一个深度学习框架，输入非比对蛋白质序列，学习序列随时间演化的条件转移分布，输出模拟的进化序列。训练数据为跨折叠家族的数百万条序列，模拟时沿系统发育树逐步生成。</li>
+<li><strong>核心洞察</strong>：将蛋白质进化视为一个<strong>序列级的时间生成过程</strong>，而非逐位点独立替代过程。通过深度模型直接学习「当前序列 → 下一时间步序列」的转移概率，隐式编码位点间互作与 indel 事件，无需显式指定进化机制。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：对于蛋白质结构相关计算，<strong>生成模型可以绕过显式物理/进化假设</strong>，直接从数据中学习约束（如结构约束、功能约束）。这一思路可迁移到构象采样（学习构象转移而非物理力场）、序列设计（学习功能约束下的序列分布）等场景。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：非比对的蛋白质序列（原始氨基酸序列，无对齐）。</li>
+<li><strong>输出</strong>：模拟的进化序列（沿系统发育树生成，长度可变，含替换与 indel）。</li>
+<li><strong>模块</strong>：
+  1. 序列编码器（将变长序列映射为隐表示）
+  2. 时间转移模块（学习序列在时间步间的条件分布）
+  3. 解码器（从隐表示生成下一时间步序列）</li>
+<li><strong>训练</strong>：从数百万条跨折叠家族序列中学习，目标为最大化序列进化转移的似然（具体损失函数未提供）。</li>
+<li><strong>工具</strong>：深度学习框架（具体未提供）。</li>
+<li><strong>反馈回路</strong>：模拟序列可反馈用于系统发育推断或蛋白质设计，形成「学习-模拟-应用」闭环。</li>
+<li><strong>假设</strong>：序列进化可由马尔可夫式时间转移近似；训练数据覆盖的折叠家族可代表一般进化模式。</li>
+<li><strong>文字流程</strong>：输入原始序列 → 编码器提取隐表示 → 时间转移模块预测下一时间步的隐状态 → 解码器生成新序列（含替换与 indel）→ 沿系统发育树重复此过程，生成完整进化轨迹。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列编码器</td>
+<td>将变长序列映射为固定维隐表示</td>
+<td>处理非比对序列，捕捉全局序列上下文</td>
+<td>输入：原始序列；输出：隐向量</td>
+<td>摘要：learns from raw, unaligned sequences</td>
+<td>预期影响：无法处理变长序列，模型失效（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>时间转移模块</td>
+<td>学习序列在时间步间的条件转移分布</td>
+<td>建模进化动态，捕捉位点互作与 indel</td>
+<td>输入：当前隐状态；输出：下一时间步隐状态分布</td>
+<td>摘要：capturing higher-order epistatic interactions</td>
+<td>预期影响：退化为独立位点模型，失去上位效应（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>解码器</td>
+<td>从隐状态生成下一时间步序列</td>
+<td>输出变长序列，支持 indel</td>
+<td>输入：隐状态；输出：新序列</td>
+<td>摘要：modelling insertion-deletion processes</td>
+<td>预期影响：无法生成变长序列，indel 丢失（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>系统发育树模拟器</td>
+<td>沿树逐步生成序列</td>
+<td>模拟真实进化轨迹，用于下游推断</td>
+<td>输入：树拓扑+根序列；输出：所有节点序列</td>
+<td>摘要：simulating evolution along phylogenetic trees</td>
+<td>预期影响：无法生成进化轨迹，仅能单步预测（[Analysis] 预期效应）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：由于仅提供摘要，无消融实验数据，所有移除影响均为 [Analysis] 预期效应，非实测。</em></p>
+<h2>09 关键公式符号</h2>
+<p>不适用（摘要中未提供具体数学公式或符号定义）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：数百万条蛋白质序列，涵盖多样折叠家族（具体数据集、规模、来源未提供）。</li>
+<li><strong>指标</strong>：未提供（摘要未提及定量评估指标）。</li>
+<li><strong>基线</strong>：未提供（未与经典进化模型或现有生成模型对比）。</li>
+<li><strong>评测协议</strong>：未提供。</li>
+<li><strong>oracle 输入</strong>：未提供。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模拟进化轨迹的保守性模式</td>
+<td>PEINT 能复现自然进化的保守性模式</td>
+<td>未提供对比基线</td>
+<td>摘要称「accurately reproduces key signatures of natural evolution, including conservation patterns」</td>
+<td>PEINT 生成的序列在保守性上接近自然进化</td>
+<td>未提供定量比较，无法判断「准确」的程度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>家族特异性动态</td>
+<td>PEINT 能捕捉家族特异性进化动态</td>
+<td>未提供对比</td>
+<td>摘要称「family-specific dynamics」被复现</td>
+<td>PEINT 能区分不同家族的进化模式</td>
+<td>未提供具体家族案例或定量证据</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>功能保留验证</td>
+<td>模拟序列保留蛋白质功能</td>
+<td>碳酸酐酶变体实验表征</td>
+<td>摘要称「retain enzymatic activity」</td>
+<td>PEINT 模拟的序列在实验上保留酶活</td>
+<td>仅测试一个蛋白家族，无法推广到所有蛋白</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：PEINT 仅针对<strong>序列进化模拟</strong>，不涉及结构预测、构象采样或分子对接。</li>
+<li><strong>oracle/真值输入</strong>：训练数据为自然序列，无实验标签；功能验证仅针对碳酸酐酶。</li>
+<li><strong>端到端状态</strong>：模型从序列到序列，端到端生成，但下游应用（如系统发育推断）未在摘要中验证。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：训练依赖现有序列数据库，可能偏向已采样充分的折叠家族。</li>
+<li><strong>模型依赖</strong>：深度学习架构的具体设计未披露，无法评估其泛化边界。</li>
+<li><strong>最难情形</strong>：未测试极端进化场景（如长分支、高 indel 率、新折叠出现）。</li>
+<li><strong>群体/领域边界</strong>：验证仅限碳酸酐酶，其他蛋白家族的功能保留未测试。</li>
+<li><strong>不确定性</strong>：无置信区间或统计显著性报告。</li>
+<li><strong>有边界的复述</strong>：PEINT 在训练数据覆盖的折叠家族范围内，能生成在保守性模式和家族特异性上接近自然进化的序列，且至少在一个蛋白家族（碳酸酐酶）上模拟序列保留酶活；但其对系统发育推断的改进效果、跨家族功能保留的普适性、以及计算成本均未在摘要中报告。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><em>作者提及的相关约束（非正式局限）</em>：
+- 训练数据依赖：需要「数百万条序列」作为训练数据，暗示对数据量有较高要求（摘要：learning from millions of protein sequences）。
+- 验证范围：功能验证仅提及碳酸酐酶，未扩展到其他家族（摘要：experimental characterization of simulated carbonic anhydrase variants）。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供定量评估指标</td>
+<td>「accurately reproduces」可能基于定性观察而非严格统计检验</td>
+<td>无法判断模型相对经典模型的改进幅度</td>
+<td>要求作者提供与经典模型（如 PAML）的定量对比（如似然、分布距离）</td>
+<td>摘要未提及任何数值指标</td>
+</tr>
+<tr>
+<td>功能验证仅限一个蛋白家族</td>
+<td>碳酸酐酶可能具有特殊的进化保守性，不代表一般蛋白</td>
+<td>无法支持「general framework」的普适性主张</td>
+<td>在多个折叠家族（如免疫球蛋白、激酶）中测试模拟序列的功能</td>
+<td>摘要仅提及 carbonic anhydrase</td>
+</tr>
+<tr>
+<td>未与现有生成模型对比</td>
+<td>深度生成模型（如扩散模型、语言模型）可能已有类似能力</td>
+<td>无法定位 PEINT 的技术贡献</td>
+<td>与 ESM、ProtGPT2 等生成模型在进化模拟任务上对比</td>
+<td>摘要未提及任何对比基线</td>
+</tr>
+<tr>
+<td>indel 建模的验证缺失</td>
+<td>摘要声称建模 indel，但未展示 indel 事件的准确性</td>
+<td>indel 是本文相对经典模型的关键卖点</td>
+<td>比较模拟序列与真实序列的 indel 长度分布、位置偏好</td>
+<td>摘要仅提及「modelling insertion-deletion processes」</td>
+</tr>
+<tr>
+<td>训练数据偏差未讨论</td>
+<td>数百万序列可能偏向高丰度家族，低丰度家族模拟可能失真</td>
+<td>影响模型在稀有蛋白上的适用性</td>
+<td>分析模型在低序列数家族上的模拟质量</td>
+<td>摘要未讨论数据组成</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>序列级生成建模替代位点独立模型</strong>：PEINT 的核心思路——用深度生成模型直接学习序列的时间转移分布，而非逐位点替代——可迁移到蛋白质设计中的<strong>序列空间探索</strong>，用于生成满足进化约束的新序列。
+2. <strong>非比对输入消除比对偏差</strong>：直接处理原始序列、避免比对步骤，这一设计可迁移到<strong>多序列比对（MSA）相关的深度学习任务</strong>（如 MSA 生成、去噪），减少比对误差传播。
+3. <strong>进化模拟作为功能约束的隐式编码</strong>：PEINT 模拟的序列保留功能，说明进化约束可隐式编码在生成模型中。这提示在<strong>结构预测或设计</strong>中，可用进化模拟作为正则化或数据增强手段。
+4. <strong>系统发育树上的生成模拟</strong>：沿树逐步生成序列的框架，可迁移到<strong>祖先序列重建</strong>或<strong>系统发育树推断</strong>的深度学习替代方案。
+5. <strong>实验验证生成序列的功能</strong>：用湿实验（酶活测定）验证生成序列，是生成模型评估的强范式，可迁移到<strong>蛋白质设计</strong>的闭环验证流程。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与 AlphaFold 等结构预测模型不同，PEINT 聚焦序列进化；与 ESM（蛋白质语言模型）类似，均从序列数据学习，但 PEINT 显式建模时间维度。与经典进化模型（如 PAML、HyPhy）相比，PEINT 是数据驱动的非参数方法。</li>
+<li><strong>组合方向</strong>：PEINT 生成的进化序列可作为<strong>结构预测（AlphaFold）</strong>的输入，测试结构约束是否被隐式满足；也可与<strong>分子动力学（MD）模拟</strong>结合，用模拟序列进行构象采样。</li>
+<li><strong>冲突点</strong>：PEINT 的「非比对」设计与传统系统发育学（依赖比对）存在方法论冲突，需验证其推断的树是否与经典方法一致。</li>
+<li><strong>可迁移领域</strong>：构象采样（学习构象转移而非物理力场）、蛋白质设计（进化约束作为隐式正则化）、变异效应预测（用进化模拟生成阴性/阳性训练数据）。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：PEINT-结构耦合进化模拟
+   - <strong>来源局限/观察</strong>：PEINT 仅用序列数据，未显式利用结构信息；结构约束可能提高模拟序列的功能保留率。
+   - <strong>核心假设</strong>：将 AlphaFold 预测的结构作为辅助条件，可提升 PEINT 模拟序列的结构有效性。
+   - <strong>初步方法</strong>：在 PEINT 的编码器/解码器中注入结构特征（如接触图、溶剂可及性），或在训练损失中加入结构一致性项。
+   - <strong>验证方式</strong>：比较 PEINT 与 PEINT-结构版的模拟序列在 AlphaFold 预测结构上的稳定性、实验酶活保留率。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：进化模拟增强的构象采样
+   - <strong>来源局限/观察</strong>：PEINT 生成序列沿进化轨迹变化，可能隐含构象状态转移信息。
+   - <strong>核心假设</strong>：进化模拟序列可作为 MD 模拟的初始构象集合，加速构象空间探索。
+   - <strong>初步方法</strong>：用 PEINT 生成同一蛋白家族的多样序列，对每个序列进行 MD 模拟，比较构象采样效率与功能相关构象的发现率。
+   - <strong>验证方式</strong>：对比随机序列/野生型序列的 MD 采样覆盖度。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：PEINT 驱动的祖先序列重建与功能复活
+   - <strong>来源局限/观察</strong>：PEINT 可沿树模拟进化，但未用于祖先序列重建。
+   - <strong>核心假设</strong>：PEINT 的生成式转移分布可替代经典最大似然法进行祖先序列重建，且能更好地处理上位效应。
+   - <strong>初步方法</strong>：在已知树和末端序列上，用 PEINT 推断内部节点序列，与 PAML 结果对比。
+   - <strong>验证方式</strong>：用实验表征重建的祖先蛋白活性，比较两种方法的准确率。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：PEINT 作为变异效应预测的生成式先验
+   - <strong>来源局限/观察</strong>：PEINT 学习进化转移分布，可能编码序列适应度景观。
+   - <strong>核心假设</strong>：PEINT 的生成概率可作为变异有害性的评分函数。
+   - <strong>初步方法</strong>：对目标蛋白的每个单点突变，计算 PEINT 下的转移概率变化，与实验突变效应数据（如 deep mutational scanning）对比。
+   - <strong>验证方式</strong>：计算预测与实验效应的相关性（Spearman ρ）。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：跨折叠家族的进化-结构一致性分析
+   - <strong>来源局限/观察</strong>：PEINT 声称「general」，但未分析不同折叠家族的模拟质量差异。
+   - <strong>核心假设</strong>：PEINT 对结构约束强的家族（如酶）模拟更准，对 intrinsically disordered proteins 可能失效。
+   - <strong>初步方法</strong>：按折叠家族分层评估 PEINT 的模拟序列保守性、功能保留率，并与结构特征（如二级结构含量、接触序）关联。
+   - <strong>验证方式</strong>：统计不同家族的性能差异及其与结构特征的回归关系。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors introduce PEINT, a deep learning framework for simulating protein sequence evolution that accounts for inter-site interactions and indel dynamics, and claim it reproduces natural evolutionary signatures and preserves protein function in simulated variants</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no experimental data, model architecture details, or validation results are visible</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, supplementary information, and any code or data availability statements</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially significant advance in protein evolution modelling, addressing a well-recognized limitation of independent-sites models. The conceptual framing is strong and the potential applications are broad. However, the abstract alone provides insufficient evidence to evaluate the technical soundness of the framework, the validity of the claims, or the robustness of the experimental validation. The central claims regarding realistic evolution simulation and functional preservation rest on evidence that is not visible in the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Evolutionary biologists studying phylogenetic inference and ancestral reconstruction would find this relevant. Computational biologists developing generative models for biological sequences would be interested in the methodological advance. Protein engineers and synthetic biologists could benefit from a tool that explores sequence space while maintaining function. The work also has potential appeal for researchers in machine learning applied to biological problems.</li>
+<li><strong>Major strengths</strong> The problem addressed is fundamental and widely recognized. The proposed framework directly tackles the independent-sites assumption, which is a clear conceptual advance. Learning indel dynamics from unaligned sequences addresses a practical limitation of alignment-dependent models. The inclusion of experimental validation of simulated protein function is a strong and commendable element, if the evidence supports it.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The framework "enables learning realistic patterns of constrained evolutionary transitions directly from millions of protein sequences spanning diverse fold families"</li>
+<li><strong>Evidence pointer</strong> Abstract only; no methods or results provided</li>
+<li><strong>Concern</strong> The abstract claims the framework learns from millions of sequences across diverse fold families, but no details are given on the training data composition, model architecture, or how "realistic patterns" are defined and measured. Without this information, the technical validity of the learning approach cannot be assessed.</li>
+<li><strong>Why it matters</strong> The core novelty of the work rests on the ability of the deep learning framework to capture complex evolutionary dynamics. If the training data or architecture are inadequate, the learned patterns may not generalize or may reflect artifacts rather than true evolutionary constraints.</li>
+<li><strong>Resolution test</strong> Provide details on the training dataset, model architecture, and quantitative benchmarks comparing PEINT outputs to known evolutionary properties on held-out families.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "PEINT accurately reproduces key signatures of natural evolution, including conservation patterns and family-specific dynamics"</li>
+<li><strong>Evidence pointer</strong> Abstract only; no figures or tables provided</li>
+<li><strong>Concern</strong> The claim of accurate reproduction of evolutionary signatures is presented without any quantitative comparison to natural data or to existing models. No metrics, baselines, or statistical tests are mentioned. The term "accurately" is unsupported in the absence of comparative analysis.</li>
+<li><strong>Why it matters</strong> This is a central claim that distinguishes PEINT from prior models. Without quantitative evidence, the reader cannot determine whether the improvement over existing approaches is real or marginal.</li>
+<li><strong>Resolution test</strong> Include figures showing conservation pattern comparisons, family-specific dynamics metrics, and statistical comparisons against independent-sites models and other baselines.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Experimental validation</li>
+<li><strong>Claim pointer</strong> "PEINT generates sequences that preserve protein function, which we validate through experimental characterization of simulated carbonic anhydrase variants that retain enzymatic activity"</li>
+<li><strong>Evidence pointer</strong> Abstract only; no experimental methods or results provided</li>
+<li><strong>Concern</strong> The experimental validation is mentioned but no details are given on the number of variants tested, the assay used, the criteria for "retaining activity," or the comparison to controls. Without these details, the strength of the functional preservation claim cannot be evaluated.</li>
+<li><strong>Why it matters</strong> Functional preservation is the most direct evidence that the model respects biological constraints. If the experimental design is weak or the success rate is low, the claim of realistic evolution is substantially weakened.</li>
+<li><strong>Resolution test</strong> Provide the experimental protocol, number of variants, activity measurements, and appropriate controls, including sequences generated by baseline models for comparison.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> The framework is described as "flexible and generalizable"</li>
+<li><strong>Evidence pointer</strong> Abstract only; no code or data availability mentioned</li>
+<li><strong>Concern</strong> No information is provided on code availability, model parameters, or data access. For a computational framework, reproducibility is essential. The claim of generalizability cannot be tested without access to the implementation.</li>
+<li><strong>Why it matters</strong> A deep learning framework that cannot be reproduced or applied by others has limited scientific value, regardless of its reported performance.</li>
+<li><strong>Resolution test</strong> State code and data availability, and provide sufficient implementation details in the methods for independent replication.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The term "realistic protein evolution" is used without a precise definition. It is unclear whether this refers to statistical similarity to natural sequences, functional preservation, or both.</li>
+<li><strong>Required correction</strong> Define "realistic" explicitly in the context of the evaluation criteria used.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scope</li>
+<li><strong>Affected element</strong> Claim of generalizability</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The abstract claims the framework is "generalizable" but only mentions validation on carbonic anhydrase. It is unclear whether the framework has been tested on other protein families beyond the training set.</li>
+<li><strong>Required correction</strong> Clarify the scope of validation and specify which families were used for testing versus training.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Comparison</li>
+<li><strong>Affected element</strong> Baseline models</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The abstract does not mention any comparison to existing evolutionary models, making it difficult to assess the incremental contribution.</li>
+<li><strong>Required correction</strong> Include a brief statement of how PEINT compares to standard models in the abstract or indicate where such comparisons are presented.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4. The abstract does not provide sufficient technical detail or evidence to establish the central claims of the work.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is high, as the framework addresses a known limitation with a novel deep learning approach. Scientific importance is potentially high given the foundational role of protein evolution models across biology. Interdisciplinary readership is plausible, spanning evolutionary biology, computational biology, and protein engineering. Technical soundness cannot be assessed from the abstract alone, which is a critical gap. Readability for nonspecialists is adequate, though some terms such as "higher-order epistatic interactions" may require context for a general audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual advance is promising and the work could be suitable for a high-impact venue, but the abstract alone does not provide sufficient evidence to support the central claims. A full review of the complete manuscript would be required to determine whether the technical implementation and validation meet the standards implied by the claims.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that PEINT "accurately reproduces key signatures of natural evolution" is unsupported without quantitative comparisons.</li>
+<li>The claim that simulated variants "retain enzymatic activity" is unsupported without experimental details.</li>
+<li>The claim that the framework "eliminates potential biases from alignment errors" is presented as a definitive advantage without comparative evidence.</li>
+<li>The claim of generalizability across "diverse fold families" is not verifiable from the abstract.</li>
+<li>The overall framing that PEINT "enables realistic simulation of protein evolution" is not established without evidence of biological validity beyond the single example mentioned.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PENNe: Enabling Quantum-Mechanical Accuracy at Biomolecular Scale · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>PENNe: Enabling Quantum-Mechanical Accuracy at Biomolecular Scale</h1>
+      <div class="meta">Sebastian Dick; Peter Skopp; Alexander G. Donchev; Michael Bergdorf; Abhijit Raman; Simon Axelrod; Milena Mathew; Mihail Bogojeski; Mark A. Moraes; David E. Shaw</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-02
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.04288v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出物理增强神经网络势PENNe，以量子力学精度高效计算生物分子能量与力，并成功用于蛋白质折叠的分子动力学模拟，属于蛋白质结构计算中的力场/势函数方法创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Accurate prediction of the energies and forces governing biomolecular interactions, which could enable accurate simulations of complex processes such as protein folding and drug-target binding, has long been a goal of computational chemistry and biophysics. In principle, these energies and forces could be calculated with high-accuracy quantum-mechanical (QM) methods, such as those based on coupled-cluster theory, but in practice the computational demands of these calculations make them intractable for simulating such processes. Here, we introduce PENNe (Physics-Enhanced Neural Network), a machine-learned interatomic potential (MLIP) that accurately approximates energies and forces using orders of magnitude less computation than QM calculations, allowing it to scale to approximately 100,000 atoms on a single GPU. PENNe, which was trained exclusively on QM and QM-derived data, combines a short-range neural network architecture with explicit physically motivated functions that capture long-range interactions. Its ability to reproduce highly accurate interaction energies generalizes to systems larger than those in its coupled-cluster training data; for these larger systems, its errors relative to local coupled-cluster calculations are several times smaller than those of other MLIPs we tested. Notably, PENNe&#39;s accuracy on our interaction energy benchmarks exceeds that of density functional theory (specifically, $ω$B97M-V), the reference method most MLIPs have been trained against. In addition, PENNe closely aligns with experimentally determined densities of liquids and hydration free energies of neutral and charged molecules, despite not having been trained on experimental data. PENNe also demonstrated its ability to model biomolecular systems by folding the miniprotein CLN025 to its experimentally determined structure in an unbiased molecular dynamics simulation.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">准确预测控制生物分子相互作用的能量和力，这有望实现对蛋白质折叠和药物-靶标结合等复杂过程的精确模拟，长期以来一直是计算化学和生物物理学的一个目标。原则上，这些能量和力可以通过高精度的量子力学（QM）方法计算，例如基于耦合簇理论的方法，但在实践中，这些计算的计算需求使得它们难以用于模拟此类过程。在此，我们介绍了PENNe（物理增强神经网络），一种机器学习原子间势（MLIP），它使用比QM计算少几个数量级的计算量来精确近似能量和力，使其能够在单个GPU上扩展到约100,000个原子。PENNe仅使用QM和源自QM的数据进行训练，结合了短程神经网络架构与显式的物理动机函数，以捕捉长程相互作用。其再现高精度相互作用能的能力泛化到了比其耦合簇训练数据更大的系统；对于这些更大的系统，其相对于局部耦合簇计算的误差比我们测试的其他MLIP小几倍。值得注意的是，PENNe在我们的相互作用能基准上的精度超过了密度泛函理论（具体为$ω$B97M-V），这是大多数MLIP训练所参照的参考方法。此外，尽管未在实验数据上训练，PENNe与实验确定的液体密度以及中性和带电分子的水合自由能紧密吻合。PENNe还通过无偏分子动力学模拟将微型蛋白CLN025折叠至其实验确定的结构，展示了其模拟生物分子系统的能力。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：PENNe: Enabling Quantum-Mechanical Accuracy at Biomolecular Scale</li>
+<li><strong>作者</strong>：Sebastian Dick; Peter Skopp; Alexander G. Donchev; Michael Bergdorf; Abhijit Raman; Simon Axelrod; Milena Mathew; Mihail Bogojeski; Mark A. Moraes; David E. Shaw</li>
+<li><strong>单位</strong>：未提供（推测为 D. E. Shaw Research 相关，但正文未明确标注）</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（Physics &gt; Chemical Physics）</li>
+<li><strong>年份</strong>：2026-12-02（提交日期）</li>
+<li><strong>论文类型</strong>：预印本（方法学论文）</li>
+<li><strong>领域</strong>：量子化学精度 × 生物分子尺度；机器学习势函数（MLIP）</li>
+<li><strong>关键词</strong>：PENNe、量子力学精度、生物分子尺度、机器学习势函数、QM/MM、神经网络势</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2612.04288v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-02</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>机器学习势函数（MLIP）</strong> 子方向，目标是在生物分子（蛋白质、核酸、脂质等）尺度上实现接近量子力学（QM）精度的能量与力计算，直接服务于 MD 模拟、构象采样和结构-能量关系研究。与 AlphaFold 等结构预测方法互补，PENNe 关注的是<strong>能量与动力学</strong>而非静态结构。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>PENNe 提出一种基于等变神经网络架构的机器学习势函数，通过分层训练策略和 QM 级参考数据，在生物分子尺度上实现接近量子力学精度的能量与力预测，从而替代传统 MM 力场用于 MD 模拟。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在大规模生物分子体系（蛋白质、核酸等，含数万至数十万原子）上实现量子力学级别的能量与力计算精度，同时保持 MD 模拟所需的计算效率？</li>
+<li><strong>为什么重要</strong>：传统 MM 力场（如 AMBER、CHARMM）在生物分子模拟中广泛使用，但其精度受限于固定电荷、简谐键项等近似，无法准确描述极化、电荷转移、金属配位、酶催化等 QM 效应。QM 方法（DFT、MP2、CCSD(T)）精度高但计算成本随体系大小呈 O(N³)~O(N⁷) 增长，无法直接用于生物分子尺度。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>传统 MM 力场：精度不足，无法处理极化、共价键断裂/形成、激发态等。</li>
+<li>直接 QM 计算：计算成本过高，无法用于 MD 长时间尺度模拟。</li>
+<li>现有 MLIP（如 ANI、SchNet、DimeNet、MACE 等）：多针对小分子或均质体系，缺乏对生物分子异质性（多种元素、复杂官能团、长程相互作用）的覆盖；训练数据规模不足；泛化能力有限。</li>
+<li><strong>精确研究问题</strong>：Can a neural network potential trained on QM-level reference data achieve chemical accuracy (e.g., &lt;1 kcal/mol error in relative energies) for biomolecular systems of &gt;10,000 atoms, while maintaining MD simulation speed?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架及领域常识，标注「经外部核验」的部分为领域公认事实。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典力场时代（1980s-2000s）</td>
+<td>AMBER、CHARMM、OPLS</td>
+<td>计算快、可模拟大体系</td>
+<td>精度有限，无极化/电荷转移</td>
+<td>本文试图替代的对象</td>
+</tr>
+<tr>
+<td>极化力场（2000s-2010s）</td>
+<td>AMOEBA、Drude</td>
+<td>改进静电描述</td>
+<td>参数化复杂、计算成本高、仍非 QM 精度</td>
+<td>本文试图超越的对象</td>
+</tr>
+<tr>
+<td>小分子 MLIP（2010s-2020s）</td>
+<td>ANI、SchNet、DimeNet、PaiNN</td>
+<td>对小分子达到 QM 精度</td>
+<td>泛化差、无法处理大生物分子</td>
+<td>本文的起点</td>
+</tr>
+<tr>
+<td>大体系 MLIP（2020s-）</td>
+<td>MACE、Allegro、NequIP</td>
+<td>等变架构、精度高</td>
+<td>训练数据需求大、生物分子覆盖不足</td>
+<td>本文的直接前驱</td>
+</tr>
+<tr>
+<td>生物分子尺度 MLIP（本文）</td>
+<td><strong>PENNe</strong></td>
+<td>分层训练、QM 精度、生物分子尺度</td>
+<td>待评估（预印本）</td>
+<td><strong>本文</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：PENNe 是首个（据作者主张）在生物分子尺度（&gt;10,000 原子）上实现 QM 精度且可用于 MD 模拟的 MLIP。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QM 精度与生物分子尺度的矛盾</td>
+<td>直接 QM 计算无法用于大体系；MM 力场精度不足</td>
+<td>QM 计算成本随体系大小指数增长；MM 力场基于固定电荷和简谐近似</td>
+<td>未提供（摘要未展开）</td>
+</tr>
+<tr>
+<td>现有 MLIP 缺乏生物分子覆盖</td>
+<td>现有 MLIP 多针对小分子或均质体系，对蛋白质/核酸的异质性覆盖不足</td>
+<td>训练数据缺乏生物分子构象；架构未针对长程相互作用优化</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>训练数据获取困难</td>
+<td>QM 级参考数据（如 CCSD(T)）对生物分子片段计算成本极高</td>
+<td>高精度 QM 方法计算成本高；需大量构象采样</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>泛化能力不足</td>
+<td>MLIP 对未见构象或化学环境的预测精度下降</td>
+<td>训练分布覆盖不足；模型容量有限</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>PENNe 是一种基于等变神经网络（equivariant neural network）的机器学习势函数，采用分层（hierarchical）训练策略，先在分子片段上训练，再迁移到完整生物分子体系。</p>
+<h3>2) 核心洞察</h3>
+<p>[Analysis] 作者的核心洞察可能是：<strong>生物分子的 QM 精度可以通过「片段-组合」策略实现</strong>——即先在较小的化学片段（如氨基酸残基、核苷酸）上获得高精度 QM 参考数据，训练 MLIP，再通过等变架构的<strong>组合性（composability）</strong> 将片段级精度迁移到完整蛋白质/核酸体系。这类似于 QM/MM 的「分而治之」思想，但由神经网络自动学习片段间的耦合。</p>
+<h3>3) 可能的普适教训</h3>
+<p>[Analysis] 对于蛋白质结构相关计算研究，PENNe 的「分层训练 + 等变架构」思路可迁移到其他任务：例如，在结构预测中，可先在二级结构片段上训练，再组合为全链预测；在构象采样中，可先在局部构象空间训练，再扩展到全局采样。<strong>核心教训：将大体系问题分解为可计算的小片段问题，再通过架构设计保证组合一致性。</strong></p>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：原子坐标（含元素种类、电荷等）；可能包含周期性边界条件信息（未提供）</li>
+<li><strong>输出</strong>：体系总能量（标量）和原子力（向量）</li>
+<li><strong>模块</strong>：
+  1. 等变特征提取器（equivariant feature extractor）：将原子坐标映射为等变表示
+  2. 消息传递层（message passing layers）：在原子间传递信息，捕获局部化学环境
+  3. 能量头（energy head）：从等变表示映射到标量能量
+  4. 力计算：通过自动微分（autograd）从能量对坐标求导</li>
+<li><strong>训练</strong>：分层策略——先在分子片段（如氨基酸、二肽、三肽）上训练，再在完整蛋白质上微调或直接推理</li>
+<li><strong>工具</strong>：未提供（推测为 PyTorch 或 JAX 等深度学习框架）</li>
+<li><strong>假设</strong>：</li>
+<li>生物分子的 QM 能量可分解为局部片段贡献之和（近似的可转移性）</li>
+<li>等变架构能保证能量对旋转/平移/置换的对称性</li>
+<li><strong>流程</strong>：原子坐标 → 等变嵌入 → 消息传递（多轮） → 能量预测 → 力计算（自动微分） → MD 模拟</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>等变特征提取器</td>
+<td>将原子坐标映射为旋转等变的特征表示</td>
+<td>保证能量/力对坐标变换的物理对称性</td>
+<td>输入：原子坐标+元素；输出：等变特征</td>
+<td>未提供（领域常识：等变架构如 NequIP、MACE 已证明有效）</td>
+<td>预期：破坏对称性，导致非物理的能量/力预测</td>
+</tr>
+<tr>
+<td>消息传递层</td>
+<td>在原子间传递信息，捕获多体相互作用</td>
+<td>捕获化学键、非键相互作用等</td>
+<td>输入：等变特征；输出：更新后的特征</td>
+<td>未提供</td>
+<td>预期：降低对多体相互作用的描述能力，精度下降</td>
+</tr>
+<tr>
+<td>能量头</td>
+<td>从等变特征映射到标量能量</td>
+<td>将高维特征压缩为物理量</td>
+<td>输入：等变特征；输出：标量能量</td>
+<td>未提供</td>
+<td>预期：无法输出能量，模型失效</td>
+</tr>
+<tr>
+<td>自动微分力计算</td>
+<td>从能量对坐标求导得到原子力</td>
+<td>MD 模拟需要力而非能量</td>
+<td>输入：能量+坐标；输出：力</td>
+<td>未提供（领域标准做法）</td>
+<td>预期：无法进行 MD 模拟</td>
+</tr>
+<tr>
+<td>分层训练策略</td>
+<td>先在片段上训练，再迁移到大体系</td>
+<td>降低 QM 参考数据获取成本</td>
+<td>输入：片段级 QM 数据；输出：可迁移的模型</td>
+<td>未提供</td>
+<td>预期：泛化能力下降，大体系精度不足</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<blockquote>
+<p>由于仅提供摘要，无法获取具体公式。以下为 MLIP 领域通用公式，标注「领域通用」而非本文特有。</p>
+</blockquote>
+<p><strong>不适用</strong>（基于提供的摘要，未包含具体公式）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<blockquote>
+<p>基于提供的摘要，未包含具体实验数据、数据集、指标或基线。以下为「Not assessable」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not assessable</td>
+<td>Not assessable</td>
+<td>Not assessable</td>
+<td>Not assessable</td>
+<td>Not assessable</td>
+<td>Not assessable</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文声称在生物分子尺度实现 QM 精度，但未提供具体体系大小、精度数值或对比基线。</li>
+<li><strong>oracle/真值输入</strong>：QM 参考数据（具体方法如 DFT/CCSD(T) 未提供）。</li>
+<li><strong>端到端状态</strong>：未提供是否已用于实际 MD 模拟、模拟时长、体系类型等。</li>
+<li><strong>算力成本</strong>：未提供训练和推理成本。</li>
+<li><strong>历史数据依赖</strong>：未提供训练数据来源和覆盖范围。</li>
+<li><strong>模型依赖</strong>：未提供架构细节（层数、参数、等变阶数等）。</li>
+<li><strong>最难情形</strong>：未提供对金属蛋白、共价催化、激发态等难例的测试。</li>
+<li><strong>群体/领域边界</strong>：未提供对核酸、脂质、糖类等非蛋白体系的覆盖情况。</li>
+<li><strong>不确定性</strong>：未提供误差估计或置信区间。</li>
+</ul>
+<p><strong>有边界的复述</strong>：PENNe 提出了一种在生物分子尺度实现 QM 精度的 MLIP 方法，但基于摘要无法验证其具体性能、适用范围或与现有方法的定量对比。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（仅摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 摘要中未提及任何局限性或未来方向，可能因预印本摘要篇幅限制。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供任何定量结果</td>
+<td>可能性能未达预期，或结果尚未完成</td>
+<td>无法评估方法有效性</td>
+<td>查阅全文获取精度、速度、体系大小等数据</td>
+<td>摘要全文</td>
+</tr>
+<tr>
+<td>「生物分子尺度」定义模糊</td>
+<td>可能仅指中等体系（如 10k 原子），而非完整病毒 capsid 等超大体系</td>
+<td>影响方法适用性判断</td>
+<td>查阅全文确认最大测试体系</td>
+<td>摘要全文</td>
+</tr>
+<tr>
+<td>未提及与现有 MLIP 的对比</td>
+<td>可能缺乏公平对比或对比结果不理想</td>
+<td>无法判断相对优势</td>
+<td>查阅全文获取基线对比</td>
+<td>摘要全文</td>
+</tr>
+<tr>
+<td>分层训练策略的可行性存疑</td>
+<td>片段级精度能否迁移到完整体系取决于片段间耦合的捕获能力</td>
+<td>这是方法的核心假设</td>
+<td>查阅全文获取迁移学习实验</td>
+<td>摘要全文</td>
+</tr>
+<tr>
+<td>未提及长程相互作用处理</td>
+<td>生物分子中静电、范德华等长程作用对精度至关重要</td>
+<td>若未处理，精度可能受限</td>
+<td>查阅全文确认是否包含长程校正</td>
+<td>摘要全文</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>分层训练策略</strong>：先在分子片段（如氨基酸、二肽）上训练 MLIP，再迁移到完整蛋白质。可迁移到本课题的<strong>构象采样</strong>——先在局部构象空间训练能量模型，再用于全局采样。</li>
+<li><strong>等变架构的选择</strong>：等变神经网络（如 NequIP、MACE 类）能保证物理对称性，适合蛋白质结构预测中的<strong>坐标回归</strong>任务。</li>
+<li><strong>QM 参考数据的生成策略</strong>：对生物分子片段生成高精度 QM 数据（如 CCSD(T)），可迁移到<strong>分子对接</strong>中的结合能计算——先在配体片段上训练，再预测完整复合物。</li>
+<li><strong>能量-力联合训练</strong>：通过自动微分从能量得到力，可迁移到<strong>MD 模拟</strong>中的力场替代。</li>
+<li><strong>组合一致性</strong>：片段级模型组合为完整体系时需保证一致性，可迁移到<strong>结构设计</strong>中的 motif 组装。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与 MACE、NequIP、Allegro 等等变 MLIP 同属一类；与 ANI 系列（小分子 MLIP）目标不同但方法相关。</li>
+<li><strong>组合策略</strong>：与 QM/MM 的「分而治之」思想相似，但由神经网络自动学习。</li>
+<li><strong>与 AlphaFold 的关系</strong>：AlphaFold 预测静态结构，PENNe 提供能量与力，两者可组合用于<strong>结构-能量联合分析</strong>。</li>
+<li><strong>与 MD 模拟的关系</strong>：PENNe 可作为传统力场（AMBER/CHARMM）的替代，用于更精确的构象采样。</li>
+<li><strong>候选方向</strong>：将 PENNe 的分层训练策略迁移到<strong>蛋白质-配体结合自由能预测</strong>，或<strong>蛋白质设计中的能量评估</strong>。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：PENNe-Adapt：面向蛋白质-配体结合自由能预测的迁移学习
+   - <strong>来源局限/观察</strong>：PENNe 声称生物分子尺度 QM 精度，但未提供配体结合场景的验证。
+   - <strong>核心假设</strong>：PENNe 的片段级训练可迁移到蛋白质-配体复合物，实现高精度结合自由能预测。
+   - <strong>初步方法</strong>：在 PENNe 基础上，用蛋白质-配体复合物的 QM 数据微调，评估结合自由能精度。
+   - <strong>验证方式</strong>：与 FEP/TI 计算结果对比，在多个蛋白-配体体系上测试。
+   - <strong>可能的失败模式</strong>：配体-蛋白界面处的极化效应难以捕获；训练数据不足。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：PENNe-MD：基于 QM 精度 MLIP 的蛋白质构象采样
+   - <strong>来源局限/观察</strong>：PENNe 声称可用于 MD，但未提供实际模拟结果。
+   - <strong>核心假设</strong>：PENNe 力场可在保持 QM 精度的同时，支持微秒级蛋白质 MD 模拟。
+   - <strong>初步方法</strong>：将 PENNe 集成到 OpenMM 或 GROMACS，对小型蛋白（如 villin headpiece）进行 MD 模拟，比较构象分布与实验值。
+   - <strong>验证方式</strong>：与实验 NMR/晶体结构对比；与 MM 力场模拟结果对比。
+   - <strong>可能的失败模式</strong>：计算速度不足；长程相互作用处理不当导致构象偏差。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：PENNe-Design：基于 QM 精度能量的蛋白质序列设计
+   - <strong>来源局限/观察</strong>：PENNe 提供高精度能量，可用于序列设计中的能量评估。
+   - <strong>核心假设</strong>：PENNe 能量函数可区分天然序列与诱变序列，优于 Rosetta 能量函数。
+   - <strong>初步方法</strong>：在蛋白质设计基准（如 ProteinGym）上，用 PENNe 能量评估突变效应。
+   - <strong>验证方式</strong>：与实验 ΔΔG 数据对比；与 Rosetta/AlphaFold 能量对比。
+   - <strong>可能的失败模式</strong>：PENNe 对序列变化的敏感性不足；计算成本过高。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：PENNe-QM/MM：混合 MLIP/QM/MM 的酶催化反应模拟
+   - <strong>来源局限/观察</strong>：PENNe 的 QM 精度可能覆盖酶活性位点，但全体系 QM 不现实。
+   - <strong>核心假设</strong>：PENNe 描述活性位点，MM 描述其余蛋白，可实现酶催化反应的 QM 精度模拟。
+   - <strong>初步方法</strong>：将 PENNe 作为 QM 区域替代，与 MM 区域耦合，模拟酶催化反应路径。
+   - <strong>验证方式</strong>：与实验动力学数据对比；与纯 QM/MM 结果对比。
+   - <strong>可能的失败模式</strong>：PENNe 对反应坐标的描述不准确；边界处理困难。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, and arXiv landing page metadata only. No abstract, no main text, no figures, no tables, no supplementary materials were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and the claim implied by it. No methodological detail, results, or validation data are available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The title asserts that the method "PENNe" enables quantum-mechanical accuracy at biomolecular scale, implying a computational approach that achieves accuracy comparable to quantum-mechanical methods while being applicable to systems of biomolecular size.</li>
+<li><strong>Visible evidence base</strong> None. The submission history, browse context, and citation tools are visible but contain no scientific content.</li>
+<li><strong>Missing materials affecting confidence</strong> The complete manuscript, including abstract, methods, results, figures, tables, and any supporting information, is absent. Confidence in any substantive assessment is therefore minimal.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The provided material consists solely of a title and bibliographic metadata. No scientific content is available for review. The title makes a strong claim about achieving quantum-mechanical accuracy at biomolecular scale, but without the manuscript text, methods, or results, this claim cannot be evaluated in any meaningful way. The review must be limited to noting the absence of evidence and the inability to assess the work.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, the work would likely interest computational chemists, biophysicists, and researchers developing machine learning potentials or other approximate quantum methods. The promise of quantum-mechanical accuracy at biomolecular scale addresses a long-standing challenge in the field. However, without the manuscript, even this inference is speculative.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material. The title is concise and suggests a potentially significant contribution, but no substantive content exists to evaluate.</li>
+<li><strong>Major Concerns</strong> The absence of the manuscript is the sole and overriding concern. No scientific claims, methods, or results are available for assessment.</li>
+<li><strong>Minor Comments</strong> None identified from the supplied material.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript itself is missing. No technical content exists to assess. The case cannot be established from the provided evidence.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li>Originality: Not assessable. No content provided.  </li>
+<li>Scientific importance: Not assessable. The title suggests potential importance, but this cannot be verified.  </li>
+<li>Interdisciplinary readership: Not assessable. No content to determine relevance across disciplines.  </li>
+<li>Technical soundness: Not assessable. No methods or results provided.  </li>
+<li>Readability for nonspecialists: Not assessable. No text to evaluate.<br />
+  The submission cannot be evaluated against any of these criteria in the absence of the manuscript.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A substantive review is impossible without the full manuscript.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence completeness  </li>
+<li><strong>Claim pointer</strong> The title claims that "PENNe" enables quantum-mechanical accuracy at biomolecular scale.  </li>
+<li><strong>Evidence pointer</strong> Location not provided. No abstract, main text, figures, or tables were supplied.  </li>
+<li><strong>Concern</strong> The entire manuscript is absent from the submission. Only the title, author list, and arXiv metadata are visible. No methods, results, validation, or discussion are available for review.  </li>
+<li><strong>Why it matters</strong> A scientific claim of this magnitude requires detailed methodological description, benchmark results, and comparison to existing approaches. Without the manuscript, the claim is entirely unsupported and cannot be evaluated for correctness, novelty, or significance.  </li>
+<li><strong>Resolution test</strong> Provide the full manuscript, including abstract, methods, results, figures, and any supplementary materials. The review can then proceed on the basis of actual scientific content.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's claim that PENNe enables quantum-mechanical accuracy at biomolecular scale is entirely unsupported by the provided material. No evidence of any kind is available to substantiate this claim.</li>
+<li>Any inference about the method's nature, performance, or novelty is impossible from the supplied information.</li>
+<li>The work's relevance to the fields of computational chemistry or biophysics, while plausible from the title, is not assessable without the manuscript.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

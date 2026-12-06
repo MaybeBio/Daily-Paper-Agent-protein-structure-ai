@@ -1,0 +1,68 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and statistical inferences as stated in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors isolate the contribution of frozen ESM-2 embeddings versus encoder architecture for protein secondary structure prediction, reporting that the representation dominates the encoder under a fixed training and evaluation protocol, with the effect persisting after homology filtering.
+- **Visible evidence base** Abstract text only; no figures, tables, code, or data files
+- **Missing materials affecting confidence** Full methods, model architecture details, hyperparameters, ANOVA tables, per-seed results, homology filtering procedure, and all figures/tables
+
+## Reviewer
+- **Overall assessment** The abstract addresses a timely and important question in protein structure prediction, namely the attribution of performance gains to input representations versus model architecture. The experimental design, a factorial crossing of representations and encoder variants with matched seeds and a seed-blocked ANOVA, is methodologically thoughtful. However, the abstract alone does not provide sufficient detail to verify the statistical claims, the homology filtering procedure, or the generalizability of the conclusions. The reported effect sizes are large and the variance decomposition is striking, but the lack of visible evidence prevents full confidence in the results.
+- **Who would be interested in the results, and why** Researchers in protein structure prediction, computational biology, and machine learning for bioinformatics would be interested. The work directly informs practical decisions about whether to invest in pLM embeddings or encoder complexity, and it contributes to the broader debate on the relative importance of data representation versus model architecture in deep learning.
+- **Major strengths** The study cleanly separates two confounded factors that are typically varied together in the literature. The use of a factorial design with multiple seeds and a seed-blocked ANOVA is a rigorous approach to variance attribution. The inclusion of a homology-filtered analysis is a critical robustness check that strengthens the claim that the representation effect is not merely a memorization artifact.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical validity
+  - **Claim pointer** "Frozen ESM-2 raises the full model from 84.35 to 87.35% Q3 (+3.00, 95% CI [2.77, 3.24]) and from 72.71 to 77.07% Q8, and the representation accounts for 17-20 times more variance than the encoder"
+  - **Evidence pointer** Location not provided
+  - **Concern** The abstract reports precise confidence intervals and variance ratios, but no ANOVA table, effect size calculations, or per-seed data are visible. The claim that the representation accounts for 17-20 times more variance than the encoder is a strong quantitative statement that cannot be verified from the abstract alone.
+  - **Why it matters** The central conclusion of the paper rests on this variance decomposition. Without visible statistical output, a reader cannot assess whether the ANOVA assumptions were met, whether the variance ratio is stable across seeds, or whether the confidence intervals were computed correctly.
+  - **Resolution test** Provide the full ANOVA table, including sums of squares, degrees of freedom, F-statistics, and p-values for all factors and interactions, along with per-seed performance values for all 40 models.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Homology filtering validity
+  - **Claim pointer** "Because 393 CB513 chains have training homologues, we re-scored all models on the 121 chains without one and retrained the key models on our own CB513-filtered training set (5260 chains). Absolute accuracy falls (85.67% Q3 after filtering), but the ESM-2 gain persists (+3.69 and +3.97 Q3)"
+  - **Evidence pointer** Location not provided
+  - **Concern** The abstract states that 393 CB513 chains have training homologues, but the criterion for defining a "homologue" is not specified. The threshold for sequence identity, the alignment method, and the coverage of the alignment are all unknown. Furthermore, the filtered training set is described as "CB513-filtered," but the exact procedure for removing homologous chains from CullPDB is not described.
+  - **Why it matters** The homology filtering is a key robustness check. If the filtering criterion is too lenient, the filtered set may still contain near-duplicates, and if it is too strict, the training set may be unrepresentative. The persistence of the ESM-2 gain after filtering is a central claim, but its validity depends entirely on the filtering procedure.
+  - **Resolution test** Specify the sequence identity threshold, alignment tool, and coverage criteria used to define homologues. Describe the exact procedure for constructing the filtered training set, including how many chains were removed and why.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability of the effect
+  - **Claim pointer** "The gain grows with similarity to the pLM's pretraining corpus, is not detectable on the 15 chains below 50% identity, and is concentrated in difficult chains and at helix-strand transitions"
+  - **Evidence pointer** Location not provided
+  - **Concern** The abstract reports that the ESM-2 gain is not detectable on 15 chains below 50% identity. This is a very small subsample, and the lack of a detectable effect could be due to low statistical power rather than a true absence of effect. The claim that the gain is "concentrated in difficult chains and at helix-strand transitions" is qualitative and not supported by any visible quantitative analysis.
+  - **Why it matters** These claims are used to argue that the representation effect is biologically meaningful and not an artifact. However, the small sample size for the low-identity subset and the lack of a defined metric for "difficulty" or "helix-strand transitions" make these claims difficult to evaluate.
+  - **Resolution test** Provide a power analysis for the 15-chain subset, or report effect sizes with confidence intervals. Define "difficult chains" and "helix-strand transitions" operationally, and provide quantitative evidence for the concentration of the effect.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Experimental design description
+  - **Evidence pointer** Location not provided
+  - **Issue** The abstract states "A 2 x 4 x 5 factorial crosses two input representations with four variants of a TCN-BiLSTM-Transformer-CRF encoder over five matched seeds," but it is unclear whether the "5" refers to seeds or to a third factor. The phrase "20 ESM-2-only models complete the design" suggests that the 5 is seeds, but this should be stated explicitly.
+  - **Required correction** Clarify the factorial design by explicitly labeling each factor and its levels, e.g., "2 representations x 4 encoder variants x 5 seeds."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reporting completeness
+  - **Affected element** Dataset description
+  - **Evidence pointer** Location not provided
+  - **Issue** The abstract mentions "the unfiltered CullPDB release (5926 chains)" and "TS115 (115 chains)," but does not specify the release date or version of CullPDB, nor the source of TS115.
+  - **Required correction** Provide the specific CullPDB release identifier and the citation or source for TS115.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "Matched seeds"
+  - **Evidence pointer** Location not provided
+  - **Issue** The term "matched seeds" is used, but it is not clear whether the same random seed was used across all conditions or whether seeds were matched in some other way.
+  - **Required correction** Define "matched seeds" explicitly, e.g., "the same five random seeds were used for all 40 model configurations."
+
+## Risk / unsupported claims
+- The claim that "the representation accounts for 17-20 times more variance than the encoder" is unsupported without the ANOVA table.
+- The claim that "an apparent representation x encoder interaction disappears" after filtering is unsupported without visible interaction statistics.
+- The claim that the gain "is not detectable on the 15 chains below 50% identity" is unsupported due to the small sample size and lack of a power analysis.
+- The claim that the gain "is concentrated in difficult chains and at helix-strand transitions" is unsupported without operational definitions and quantitative evidence.
+- The overall conclusion that "the representation rather than the encoder accounts for most of the improvement" is plausible but not fully verifiable from the abstract alone.

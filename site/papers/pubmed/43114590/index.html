@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G-screen: scalable protein-aware virtual screening through flexible ligand alignment. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>G-screen: scalable protein-aware virtual screening through flexible ligand alignment.</h1>
+      <div class="meta">Jung, Nuri; Park, Hahnbeom; Yang, Jinsol; Seok, Chaok</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of cheminformatics</span>
+        · 2026-12-01
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43114590/">原文</a>
+      </div>
+      <p class="one-liner">该文提出G-screen，一种基于柔性配体全局对齐和蛋白感知药效团评估的可扩展虚拟筛选框架，用于超大型化学库的蛋白感知预过滤，虽以配体筛选为核心，但涉及蛋白-配体复合物结构建模与对齐，方法可迁移至蛋白质结构计算领域。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Virtual screening has long been a central computational tool for rational ligand discovery, enabling the systematic prioritization of candidate molecules from large chemical libraries. Although docking and related approaches that explicitly account for protein-ligand interactions have been developed and refined over several decades, achieving both reliable protein-aware interaction modeling and computational scalability remains an open challenge, particularly for ultra-large chemical spaces. Ligand-based methods are fast and robust but do not explicitly incorporate protein structure, whereas docking-based approaches model protein-ligand interactions more directly at substantially higher computational cost. Here, we present G-screen, a freely available and scalable protein-aware virtual screening framework designed for cases in which an experimentally determined or predicted reference protein-ligand complex structure is available. Rather than performing computationally intensive full docking with explicit pose sampling and optimization, G-screen rapidly generates alignment-guided pose hypotheses using a flexible global alignment algorithm (G-align). The resulting aligned poses are subsequently evaluated using protein-aware pharmacophore interactions derived from the reference complex, enabling explicit atomic-level interaction analysis while retaining the scalability and robustness of ligand-based alignment methods. Benchmarking on DUD-E, LIT-PCBA, and MUV datasets shows that G-screen provides practical protein-aware screening performance and useful early enrichment, while maintaining millisecond-scale per-molecule runtimes under multi-threaded execution. These results position G-screen as a practical and scalable protein-aware prefiltering strategy between conventional ligand-based virtual screening and computationally intensive docking workflows for efficiently filtering ultra-large chemical libraries when a reference complex structure is available. G-screen and G-align are freely available at https://github.com/seoklab/gscreen and https://github.com/seoklab/galign , respectively.Scientific contributionWe have developed a scalable virtual screening framework for efficiently filtering ultra-large chemical libraries using a flexible global alignment algorithm combined with protein-aware pharmacophore evaluations and alignment-guided pose hypotheses. Despite explicitly capturing atomic-level interactions, the method remains highly efficient, maintaining millisecond-scale per-molecule runtimes under parallel execution. It provides practical protein-aware screening performance and useful early enrichment, serving as a scalable protein-aware prefilter between conventional ligand-based virtual screening and computationally intensive docking for ultra-large chemical libraries.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">虚拟筛选长期以来一直是理性配体发现的核心计算工具，能够从大型化学库中系统性地优先排序候选分子。尽管对接及相关方法明确考虑了蛋白质-配体相互作用，并经过数十年的开发和完善，但在实现可靠的蛋白质感知相互作用建模和计算可扩展性方面仍面临开放挑战，尤其是在超大型化学空间中。基于配体的方法快速且稳健，但未明确纳入蛋白质结构，而基于对接的方法更直接地建模蛋白质-配体相互作用，但计算成本显著更高。在此，我们提出G-screen，一个免费可用且可扩展的蛋白质感知虚拟筛选框架，专为已有实验测定或预测的参考蛋白质-配体复合物结构的情况而设计。G-screen不进行计算密集型的完整对接（包括显式构象采样和优化），而是利用灵活的全局限位算法（G-align）快速生成基于比对的构象假设。随后，使用从参考复合物衍生的蛋白质感知药效团相互作用评估生成的比对构象，从而实现显式的原子级相互作用分析，同时保留基于配体比对方法的可扩展性和稳健性。在DUD-E、LIT-PCBA和MUV数据集上的基准测试表明，G-screen提供了实用的蛋白质感知筛选性能和有用的早期富集，同时在多线程执行下保持每分子毫秒级的运行时间。这些结果使G-screen定位为一种实用且可扩展的蛋白质感知预过滤策略，介于传统基于配体的虚拟筛选和计算密集型对接工作流之间，用于在存在参考复合物结构时高效过滤超大型化学库。G-screen和G-align分别在https://github.com/seoklab/gscreen和https://github.com/seoklab/galign免费提供。科学贡献我们开发了一个可扩展的虚拟筛选框架，利用灵活的全局限位算法结合蛋白质感知药效团评估和基于比对的构象假设，高效过滤超大型化学库。尽管显式捕获了原子级相互作用，该方法仍保持高效，在并行执行下维持每分子毫秒级的运行时间。它提供了实用的蛋白质感知筛选性能和有用的早期富集，作为超大型化学库中传统基于配体虚拟筛选和计算密集型对接之间的可扩展蛋白质感知预过滤器。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: G-screen: scalable protein-aware virtual screening through flexible ligand alignment</li>
+<li><strong>作者与单位</strong>: Jung, Nuri; Park, Hahnbeom; Yang, Jinsol; Seok, Chaok（首尔国立大学，Seok Lab）</li>
+<li><strong>期刊/预印本平台</strong>: Journal of Cheminformatics</li>
+<li><strong>年份</strong>: 2026</li>
+<li><strong>论文类型</strong>: 方法学（算法/软件工具）研究</li>
+<li><strong>领域</strong>: 计算化学 / 虚拟筛选 / 分子对接 / 配体比对</li>
+<li><strong>关键词</strong>: Virtual screening; Protein-aware scoring; Ligand alignment; Pharmacophore; Ultra-large library; DUD-E; LIT-PCBA; MUV</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1186/s13321-026-01297-0</li>
+<li><strong>代码</strong>: https://github.com/seoklab/gscreen（G-screen）；https://github.com/seoklab/galign（G-align）</li>
+<li><strong>数据</strong>: DUD-E、LIT-PCBA、MUV 基准数据集（公开）</li>
+<li><strong>阅读日期</strong>: 未提供</li>
+<li><strong>在课题方向中的位置</strong>: 本文属于「蛋白质结构相关计算研究 × 物理模拟/几何方法」中的<strong>基于参考复合物结构的配体虚拟筛选</strong>方向。它不依赖 AI 模型，而是通过快速柔性配体比对（G-align）生成姿态假设，再以参考复合物衍生的蛋白感知药效团相互作用进行打分。其定位介于传统配体相似性方法（如 PharmaGist）与全对接方法（如 AutoDock Vina）之间，可作为超大规模库的预筛选层，也可与 AlphaFold3 类共折叠模型形成互补（预筛选 + 下游重打分）。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>G-screen 通过将每个库分子用快速柔性全局比对算法（G-align）对齐到参考复合物中的配体姿态，再以参考复合物衍生的蛋白感知药效团相互作用（氢键、疏水、π–π）进行打分排序，在保持毫秒级每分子运行时间的同时，在 DUD-E、LIT-PCBA 和 MUV 三个基准上提供了与配体比对方法（Flexi-LS-align）和配体药效团方法（PharmaGist）相当、且优于 AutoDock Vina 的早期富集性能。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 在超大规模化学库（数十亿分子）场景下，如何实现既<strong>蛋白感知</strong>（显式考虑蛋白–配体相互作用）又<strong>计算可扩展</strong>（毫秒级每分子）的虚拟筛选？</li>
+<li><strong>为什么重要</strong>: 传统对接方法（如 AutoDock Vina）蛋白感知但计算昂贵（每分子秒级），无法直接用于超大规模库；配体相似性方法（如指纹、药效团比对）快速但缺乏蛋白结构信息，难以发现骨架跃迁（scaffold hopping）的活性分子。</li>
+<li><strong>现有方法不足</strong>:</li>
+<li>对接方法：计算成本高，难以扩展到超大规模库。</li>
+<li>配体相似性方法：不显式使用蛋白结构，对活性分子的排序易受配体相似性偏差影响。</li>
+<li>现有柔性比对方法（如 Flexi-LS-align）：内存随分子数线性增长，缺乏多线程支持，并行扩展受限。</li>
+<li><strong>精确研究问题（Can ... ?）</strong>: Can a flexible ligand alignment algorithm combined with protein-aware pharmacophore scoring derived from a reference complex provide virtual screening performance comparable to docking-based methods while maintaining millisecond-scale per-molecule runtime suitable for ultra-large libraries?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文框架，部分经外部核验（标注）。</p>
+</blockquote>
+<ol>
+<li><strong>配体相似性方法（LBVS）</strong>：指纹相似性搜索、药效团比对（如 PharmaGist）。优点：快速、鲁棒；缺点：不显式使用蛋白结构，难以捕捉蛋白特异性的相互作用要求。</li>
+<li><strong>结构基虚拟筛选（SBVS）/ 对接</strong>：AutoDock Vina 等。优点：显式建模蛋白–配体相互作用；缺点：计算昂贵，对超大规模库不实用；姿态采样和打分函数精度有限。</li>
+<li><strong>基于参考复合物的配体比对方法</strong>：CSAlign 等。通过将配体对齐到参考复合物中的已知配体姿态，间接利用蛋白结构信息。优点：比对接快；缺点：CSAlign 计算成本仍较高，不适合超大规模筛选。</li>
+<li><strong>AI 共折叠模型（AlphaFold3、Boltz-2、Protenix）</strong>：可预测蛋白–配体复合物结构，但计算成本更高，尚不适用于超大规模库筛选；可作为下游重打分工具。</li>
+<li><strong>本文位置</strong>：G-screen 将 CSAlign 的比对思想简化为 G-align（去掉内部能量项、简化优化），并引入参考复合物衍生的蛋白感知药效团打分，在保持比对精度的同时实现约 20,000 倍加速（128 线程），填补了配体相似性方法与全对接之间的空白，可作为超大规模库的预筛选层。</li>
+</ol>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对接方法计算成本过高</td>
+<td>AutoDock Vina 每分子需秒级运行时间，无法处理超大规模库</td>
+<td>显式姿态采样与打分优化计算量大</td>
+<td>Results 表 3：Vina 相对运行时间为 GS-SP 的 425–513 倍</td>
+</tr>
+<tr>
+<td>配体相似性方法缺乏蛋白感知</td>
+<td>PharmaGist 等仅基于配体特征，无法区分蛋白特异性的关键相互作用</td>
+<td>不使用蛋白结构信息，仅依赖配体药效团特征</td>
+<td>Results 表 3：在 MUV 上 PharmaGist 的 EF1% 低于 GS-SP（1.76 vs 2.43）</td>
+</tr>
+<tr>
+<td>现有柔性比对方法内存扩展性差</td>
+<td>Flexi-LS-align 内存随分子数线性增长，128 线程下约 30% 基准目标在 1000 分子/核时超出 256 GB 内存预算</td>
+<td>算法设计未考虑大规模并行场景</td>
+<td>Results 图 S3；表 3 中标注 "N/A (memory scaling)"</td>
+</tr>
+<tr>
+<td>配体相似性偏差导致骨架跃迁分子被低估</td>
+<td>在 MUV 上 Flexi-LS-align 的 EF1% 仅为 0.73，远低于 GS-SP 的 2.43</td>
+<td>纯形状比对无法识别与参考配体结构不同但相互作用兼容的活性分子</td>
+<td>Results 表 3；图 9 案例（MUV-548，相似度 0.05 的活性分子被 G-screen 正确识别）</td>
+</tr>
+<tr>
+<td>蛋白感知打分与计算效率难以兼得</td>
+<td>现有方法要么快但不感知蛋白，要么感知蛋白但慢</td>
+<td>蛋白感知打分通常需要显式计算蛋白–配体相互作用，计算量大</td>
+<td>Introduction 第 2–3 段</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>: G-screen 是一个两阶段流程：(1) 用 G-align 将库分子柔性对齐到参考复合物中的配体姿态（最大化形状相似性）；(2) 在比对姿态下，计算库分子与参考复合物蛋白之间的药效团相互作用（氢键、疏水、π–π），与参考配体的相互作用谱比较，得到蛋白感知打分。可选地结合形状打分（GS-SP 为加权组合）。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>: 
+   - <strong>参考复合物作为蛋白感知的桥梁</strong>：不需要显式对接，只需将分子对齐到参考配体姿态，即可在参考复合物的蛋白环境中评估相互作用。这避免了对接的高昂计算成本，同时保留了蛋白结构信息。
+   - <strong>药效团相互作用谱的比较</strong>：不是直接计算结合能，而是比较库分子与参考配体在相同蛋白环境下的相互作用模式（哪些残基形成氢键、哪些区域疏水接触、哪些芳香环参与 π–π）。这种"相互作用指纹"比较对配体结构差异不敏感，因此能识别骨架跃迁分子。
+   - <strong>动态权重策略</strong>：当库分子与参考配体相似度高时，形状打分权重高；相似度低时，药效团打分权重高。这使方法在相似性搜索和骨架跃迁发现之间自适应平衡。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]: 
+   - 在超大规模筛选中，"预筛选 + 精筛"的分层策略是必要的，而预筛选层的关键不是精度最高，而是在可接受精度下最大化吞吐量。
+   - 蛋白感知不一定要通过全原子物理模拟或 AI 预测实现；参考复合物提供的"相互作用模板"可以以极低计算成本传递蛋白结构信息。
+   - 打分函数的设计应明确区分"全局相似性"和"局部相互作用兼容性"，后者对骨架跃迁更鲁棒。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: (1) 参考蛋白–配体复合物结构（实验或预测）；(2) 待筛选分子库（3D 结构或可生成 3D 结构的 2D 表示）；(3) 参考配体。</li>
+<li><strong>输出</strong>: 每个库分子的打分（GS-S、GS-P 或 GS-SP），用于排序和富集。</li>
+<li><strong>模块</strong>:
+  1. <strong>G-align（柔性全局比对）</strong>: 将库分子对齐到参考配体姿态。目标函数为形状相似性（原子重叠体积，原子半径缩至 0.8 倍 vdW 半径，不同 SYBYL 原子类型重叠惩罚 0.7 倍）。用遗传算法（10 个个体，30 个 trial/代，最多 50 代）全局优化平移、旋转、扭转自由度。局部优化用 Nelder–Mead 最大化形状分减去内部冲突惩罚。
+  2. <strong>药效团相互作用检测</strong>: 在比对姿态下，检测库分子与蛋白之间的氢键（供体/受体距离和角度阈值）、疏水相互作用（疏水原子对距离）、π–π 相互作用（芳香环几何判据）。参考复合物同样检测得到参考相互作用谱。
+  3. <strong>打分</strong>: GS-S = 形状分；GS-P = 库分子药效团相互作用与参考谱的匹配比例（匹配的库分子相互作用数 / 参考相互作用总数）；GS-SP = 加权组合，权重 w 由库分子与参考配体的 ECFP4 Tanimoto 相似度决定（相似度 ≥0.25 时 w=0.9；0.1–0.25 时 w=6×(sim−0.1)；&lt;0.1 时 w=0）。</li>
+<li><strong>训练</strong>: 无监督，无训练过程。所有参数为启发式设定。</li>
+<li><strong>工具</strong>: Open Babel（pybel 接口，芳香环识别、氢键供受体识别）、UCSF Chimera（氢键检测参考实现）、GNU time（资源测量）。</li>
+<li><strong>流程</strong>: 参考复合物 → 检测参考药效团相互作用 → 对每个库分子：G-align 对齐到参考配体 → 检测库分子–蛋白药效团相互作用 → 计算 GS-S、GS-P、GS-SP → 排序输出。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-align 柔性比对</td>
+<td>将库分子对齐到参考配体姿态，最大化形状相似性</td>
+<td>生成姿态假设，使后续药效团检测在合理结合姿态下进行</td>
+<td>输入：库分子 3D 结构、参考配体结构；输出：对齐后姿态</td>
+<td>表 2：G-align 自比对平均 RMSD 0.77 Å，与 CSAlign (0.59 Å) 相当</td>
+<td>[预期] 移除后无法生成姿态假设，药效团检测无意义；比对精度下降会降低药效团匹配的可靠性</td>
+</tr>
+<tr>
+<td>遗传算法全局优化</td>
+<td>在平移/旋转/扭转空间搜索形状分最大值</td>
+<td>避免局部最优，实现全局姿态搜索</td>
+<td>输入：初始种群（10 个随机扰动结构）；输出：最优姿态</td>
+<td>Methods "Global optimization algorithm" 节；表 2 精度数据</td>
+<td>[预期] 移除或简化会降低比对精度，可能导致药效团误检</td>
+</tr>
+<tr>
+<td>药效团相互作用检测（氢键/疏水/π–π）</td>
+<td>在比对姿态下检测库分子与蛋白的相互作用</td>
+<td>将蛋白结构信息转化为可比较的相互作用谱</td>
+<td>输入：比对后库分子、参考复合物蛋白；输出：相互作用列表</td>
+<td>Methods "Assessment of pharmacophore interactions" 节；图 9–10 案例</td>
+<td>[预期] 移除后失去蛋白感知能力，退化为纯形状方法</td>
+</tr>
+<tr>
+<td>参考相互作用谱比较（GS-P）</td>
+<td>计算库分子相互作用与参考谱的匹配比例</td>
+<td>评估库分子是否重现参考配体的关键相互作用</td>
+<td>输入：库分子相互作用列表、参考谱；输出：0–1 分数</td>
+<td>表 3：GS-P 在 MUV 上 EF1% 2.29，优于 GS-S 的 0.75</td>
+<td>[预期] 移除后无法区分蛋白特异性的关键相互作用</td>
+</tr>
+<tr>
+<td>动态权重组合（GS-SP）</td>
+<td>根据相似度自适应组合形状和药效团打分</td>
+<td>在相似性搜索和骨架跃迁发现间平衡</td>
+<td>输入：GS-S、GS-P、相似度；输出：组合分数</td>
+<td>Methods 式 3；表 3：GS-SP 综合表现最佳</td>
+<td>[预期] 固定权重会降低对相似度差异的适应性</td>
+</tr>
+<tr>
+<td>多线程并行</td>
+<td>128 线程并行处理分子</td>
+<td>实现毫秒级吞吐量</td>
+<td>输入：分子批次；输出：并行打分结果</td>
+<td>表 3：GS-SP 128 线程 0.014x 相对运行时间</td>
+<td>[预期] 移除后吞吐量下降约 2 个数量级，失去超大规模库可行性</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<ol>
+<li>
+<p><strong>形状打分（式 1）</strong>:
+   $$S_{Shape}(\mathbf{r}<em>Q; \mathbf{r}<em>R) = \frac{\sum</em>{i \in Q} \sum</em>{j \in R} V_{QR}^{ij}}{\sum_{i \in R} \sum_{j \in R} V_{RR}^{ij}}$$
+   - $S_{Shape}$: 形状相似性分数
+   - $\mathbf{r}<em>Q$, $\mathbf{r}<em>R$: 查询配体、参考配体的结构坐标（含扭转自由度）
+   - $V</em>{QR}^{ij}$: 查询配体原子 i 与参考配体原子 j 的重叠体积（原子半径缩至 0.8 倍 vdW 半径；SYBYL 类型不同时重叠贡献乘 0.7）
+   - $V</em>{RR}^{ij}$: 参考配体原子 i 与 j 的重叠体积（归一化分母）</p>
+</li>
+<li>
+<p><strong>药效团打分（式 2）</strong>:
+   $$S_{Pharm} = \frac{|{p : p \in P_Q \text{ matches some } q \in P_R}|}{|P_R|}$$
+   - $S_{Pharm}$: 药效团相互作用匹配分数
+   - $P_Q$, $P_R$: 查询配体、参考配体与蛋白形成的药效团相互作用集合（氢键、疏水、π–π）
+   - 分子表示匹配的相互作用数；分母为参考相互作用总数（非排他匹配，可 &gt;1）</p>
+</li>
+<li>
+<p><strong>组合打分（式 3）</strong>:
+   $$S_{Combined} = w \cdot S_{Shape} + (1-w) \cdot S_{Pharm}$$
+   - $w$: 权重，由查询分子与参考配体的 ECFD4 Tanimoto 相似度决定：</p>
+<ul>
+<li>相似度 ≥ 0.25: $w = 0.9$</li>
+<li>0.1 ≤ 相似度 &lt; 0.25: $w = 6 \times (\text{Similarity} - 0.1)$</li>
+<li>相似度 &lt; 0.1: $w = 0$</li>
+</ul>
+</li>
+<li>
+<p><strong>内部冲突惩罚（局部优化用）</strong>:
+   $$E_{Clash}(\mathbf{r}<em>Q) = \sum</em>{i \in Q} \sum_{j &gt; i \in Q} \begin{cases} 0, &amp; d^2 \geq 5 \, \text{Å}^2 \ 1, &amp; 5 &gt; d^2 \geq 4 \, \text{Å}^2 \ 10, &amp; \text{otherwise} \end{cases}$$
+   - $d^2$: 查询配体原子 i 与 j 的平方欧氏距离
+   - 用于局部优化（Nelder–Mead）中惩罚内部原子冲突</p>
+</li>
+</ol>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>:</li>
+<li>DUD-E: 102 个靶标，平均 14,059 个配体/靶标（含 actives 和 decoys）</li>
+<li>LIT-PCBA: 15 个靶标，平均 176,798 个配体/靶标</li>
+<li>MUV: 14 个靶标，平均 14,698 个配体/靶标</li>
+<li>每个靶标使用一个参考蛋白–配体复合物结构（实验或 AF3 预测）</li>
+<li><strong>指标</strong>: AUROC、早期富集因子（EF0.1%、EF1%、EF5%）</li>
+<li><strong>基线方法</strong>: Flexi-LS-align（配体比对）、PharmaGist（配体药效团）、AutoDock Vina（对接）</li>
+<li><strong>评测协议</strong>: 每个靶标独立计算 AUROC 和 EF；跨靶标取平均；相似性富集定义为 top 1% 分子的平均 ECFP4 Tanimoto 相似度与全体分子的比值</li>
+<li><strong>资源测量</strong>: 100 分子/靶标子集，单线程与多线程（128 线程）分别测量；G-align/G-screen 用 5000 次重复（100 分子 × 50 次）降低噪声</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-align 自比对精度</td>
+<td>G-align 保持与 CSAlign 相当的比对精度</td>
+<td>同一数据集，G-align vs CSAlign vs Flexi-LS-align</td>
+<td>平均 RMSD: G-align 0.77 Å, CSAlign 0.59 Å, Flexi-LS-align 1.62 Å</td>
+<td>G-align 精度与 CSAlign 相当，优于 Flexi-LS-align</td>
+<td>未在对接姿态预测任务上验证</td>
+<td>表 2</td>
+</tr>
+<tr>
+<td>G-align 运行时间</td>
+<td>G-align 比 CSAlign 快多个数量级</td>
+<td>单线程与 128 线程</td>
+<td>128 线程下 G-align 约 2.07×10⁻³ s/分子，比 CSAlign 快约 20,000 倍</td>
+<td>G-align 的简化与并行化实现了数量级加速</td>
+<td>未与 GPU 加速方法对比</td>
+<td>表 2</td>
+</tr>
+<tr>
+<td>DUD-E 筛选性能</td>
+<td>GS-SP 达到与配体方法相当的 AUROC</td>
+<td>GS-S, GS-P, GS-SP vs Flexi-LS-align, PharmaGist, AutoDock Vina</td>
+<td>GS-SP AUROC 0.76；Flexi-LS-align 0.74；PharmaGist 0.72（表 3 中未直接给出，但 EF 数据支持）；Vina 0.70</td>
+<td>GS-SP 在 DUD-E 上达到与最佳配体方法相当的 AUROC</td>
+<td>DUD-E 的 decoy 生成方式可能有利于相似性方法</td>
+<td>表 3</td>
+</tr>
+<tr>
+<td>LIT-PCBA 筛选性能</td>
+<td>GS-SP 在低相似性偏差数据集上表现稳健</td>
+<td>同上</td>
+<td>GS-SP AUROC 0.56；EF1% 4.80，优于 GS-S (3.67) 和 GS-P (3.78)</td>
+<td>蛋白感知打分在低相似性偏差数据集上优于纯形状或纯药效团</td>
+<td>AUROC 绝对值较低（0.56），反映数据集难度</td>
+<td>表 3</td>
+</tr>
+<tr>
+<td>MUV 筛选性能</td>
+<td>蛋白感知打分在无相似性偏差数据上显著优于配体方法</td>
+<td>同上</td>
+<td>GS-SP AUROC 0.56，EF1% 2.43；Flexi-LS-align EF1% 0.73；PharmaGist EF1% 1.76；Vina EF1% 2.27</td>
+<td>蛋白感知打分在 MUV 上显著优于纯配体比对方法，与 Vina 相当</td>
+<td>MUV 靶标数较少（14），统计功效有限</td>
+<td>表 3</td>
+</tr>
+<tr>
+<td>相似性富集分析</td>
+<td>GS-SP 对配体相似性依赖低于配体方法</td>
+<td>top 1% 分子的平均 ECFP4 相似度</td>
+<td>GS-SP 相似性富集 +57.3%（DUD-E），低于 Flexi-LS-align 的 +104.6%</td>
+<td>GS-SP 的排序较少依赖配体相似性，有利于骨架跃迁</td>
+<td>未直接测量骨架跃迁恢复率</td>
+<td>表 3；图 8</td>
+</tr>
+<tr>
+<td>层级筛选工作流</td>
+<td>GS-SP 预筛选可加速下游方法</td>
+<td>GS-SP top 1% + 下游方法 vs 全库下游方法</td>
+<td>中位加速约 80 倍（Vina），EF1% 保持或改善</td>
+<td>GS-SP 可作为超大规模库的预筛选层</td>
+<td>加速估计基于单线程运行时间，实际并行环境可能不同</td>
+<td>图 7</td>
+</tr>
+<tr>
+<td>AF3 预测结构鲁棒性</td>
+<td>GS-SP 在使用预测参考结构时仍有效</td>
+<td>AF3 预测 vs 实验参考结构</td>
+<td>LIT-PCBA 上 EF0.1% 15.72（AF3）vs 15.73（实验）；EF1% 5.08 vs 4.80</td>
+<td>GS-SP 对参考结构质量不敏感，可用于无实验结构场景</td>
+<td>仅测试了 AF3 一种预测方法</td>
+<td>表 S1；Results "Robustness" 节</td>
+</tr>
+<tr>
+<td>带电相互作用消融</td>
+<td>显式带电项不改善性能</td>
+<td>默认 vs 含带电项</td>
+<td>含带电项未提升 AUROC/EF，部分靶标下降</td>
+<td>带电相互作用的显式建模在粗粒打分中无一致收益</td>
+<td>可能对特定靶标类型（如激酶）有差异</td>
+<td>表 S1</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文评估的是<strong>虚拟筛选的排序/富集能力</strong>（AUROC、EF），而非结合亲和力预测精度或姿态预测精度。G-screen 的目标是"预筛选"，即从超大规模库中快速缩小候选集，而非给出最终结合模式。</li>
+<li><strong>oracle/真值输入</strong>: 每个靶标需要一个<strong>参考蛋白–配体复合物结构</strong>（实验或预测）。这是 G-screen 的硬性前提——没有参考复合物，方法无法运行。AF3 预测结构可用，但性能略低于实验结构。</li>
+<li><strong>端到端状态</strong>: G-screen 是完整的筛选流程（输入分子库 + 参考复合物 → 输出排序），但<strong>不包含</strong>分子 3D 构象生成、质子化状态处理、立体化学枚举等前置步骤，这些需要外部工具。</li>
+<li><strong>算力成本</strong>: 单线程下 GS-SP 约 0.87 倍于 PharmaSist 的运行时间（即略快于 PharmaGist），128 线程下达到毫秒级每分子。但注意：G-align 的 20,000 倍加速是相对于 CSAlign 的，不是相对于对接方法。</li>
+<li><strong>历史数据依赖</strong>: 无监督方法，不依赖训练数据。但参考复合物的选择会影响结果——不同参考复合物可能导致不同排序。</li>
+<li><strong>模型依赖</strong>: 不依赖 AI 模型。与 AlphaFold3 类方法的对比仅为"上下文参考"，非直接基准。</li>
+<li><strong>最难情形</strong>: MUV 数据集（无相似性偏差）上所有方法 AUROC 均接近 0.5–0.6，说明该任务本身极难；G-screen 的优势主要体现在 EF 而非 AUROC。</li>
+<li><strong>群体/领域边界</strong>: 评估覆盖 DUD-E（102 靶）、LIT-PCBA（15 靶）、MUV（14 靶），主要为酶和受体靶标。未覆盖蛋白–蛋白相互作用、共价抑制剂、核酸靶标等场景。</li>
+<li><strong>不确定性</strong>: 跨靶标性能方差较大（图 5–7 小提琴图）；部分靶标上 GS-SP 低于基线方法。作者未提供置信区间或显著性检验（除交叉模板分析中的 Wilcoxon 检验）。</li>
+<li><strong>有边界的复述</strong>: G-screen 在"有参考复合物、需快速筛选超大规模库"的场景下，提供了与配体方法相当的富集性能，同时比对接方法快 2–3 个数量级，且对配体相似性依赖更低；但其绝对性能在无偏数据集上仍有限，不能替代精筛方法。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>依赖参考复合物结构</td>
+<td>需要已知或可预测的蛋白–配体复合物；无参考结构时无法应用</td>
+<td>探索使用预测结构（AF3）作为参考；已在 LIT-PCBA 上初步验证</td>
+<td>Results "Robustness to template selection and predicted structures" 节</td>
+</tr>
+<tr>
+<td>模板选择影响性能</td>
+<td>交叉模板分析显示性能随参考复合物选择波动</td>
+<td>建议多模板集成或模板质量评估</td>
+<td>Results "Robustness" 节；表 S4</td>
+</tr>
+<tr>
+<td>不建模蛋白柔性</td>
+<td>蛋白结构固定，无法处理诱导契合效应</td>
+<td>未明确提及，但暗示可结合柔性对接作为下游精筛</td>
+<td>Conclusions 第 2 段</td>
+</tr>
+<tr>
+<td>粗粒化打分精度有限</td>
+<td>药效团匹配为二值判据，不区分相互作用强度</td>
+<td>未明确提及</td>
+<td>Methods "Assessment of pharmacophore interactions" 节</td>
+</tr>
+<tr>
+<td>带电相互作用未显式建模</td>
+<td>消融实验显示带电项无一致收益，但可能对特定靶标重要</td>
+<td>未明确提及</td>
+<td>表 S1</td>
+</tr>
+<tr>
+<td>基准覆盖有限</td>
+<td>未覆盖共价抑制剂、核酸靶标等场景</td>
+<td>未明确提及</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>与 AlphaFold3 类方法的对比仅为"上下文参考"，非直接基准</td>
+<td>表 S3 的对比可能受不同评测协议影响（如是否使用相同分子集、相同参考结构）</td>
+<td>读者可能误读为 G-screen 与 AF3 类方法"可比"</td>
+<td>在相同分子集和参考结构下进行头对头对比</td>
+<td>Results "Screening performance" 节；表 S3</td>
+</tr>
+<tr>
+<td>相似性富集指标（+57.3%）可能受 DUD-E 自身偏差影响</td>
+<td>DUD-E decoy 生成方式（相似物筛选）可能使相似性方法天然占优；G-screen 的较低相似性富集可能反映其"去相似性偏差"能力，但也可能反映其排序噪声更大</td>
+<td>影响对 G-screen 优势的解读</td>
+<td>在更多无偏数据集（如 LIT-PCBA、MUV）上验证相似性富集与性能的关系</td>
+<td>图 8；表 3</td>
+</tr>
+<tr>
+<td>药效团匹配的"非排他"设计（可 &gt;1）可能导致分数膨胀</td>
+<td>多个查询相互作用匹配同一参考相互作用时，分数可能高估；作者未讨论此偏差的方向</td>
+<td>影响分数可解释性和跨靶标可比性</td>
+<td>分析分数分布与匹配重叠度；尝试排他匹配变体</td>
+<td>Methods 式 2 说明</td>
+</tr>
+<tr>
+<td>遗传算法参数（10 个体、30 trial、50 代）可能未充分优化</td>
+<td>作者未报告参数敏感性分析；不同靶标可能需要不同设置</td>
+<td>影响方法的泛化性和可复现性</td>
+<td>在子集上扫描关键参数（种群大小、代数、变异率）</td>
+<td>Methods "Global optimization algorithm" 节</td>
+</tr>
+<tr>
+<td>运行时间对比可能不公平</td>
+<td>G-align 用 C++ 实现且支持多线程，而 PharmaGist 和 Flexi-LS-align 可能未优化或单线程；"相对运行时间"未标准化到相同硬件和实现语言</td>
+<td>影响"可扩展性"结论的强度</td>
+<td>在相同硬件、相同语言实现下重新测量；报告 CPU 时间而非墙钟时间</td>
+<td>Results "Computational scalability" 节</td>
+</tr>
+<tr>
+<td>AF3 预测结构测试仅覆盖 LIT-PCBA 子集</td>
+<td>样本量小（15 靶），且 AF3 预测质量因靶标而异；结论"对预测结构鲁棒"可能过度推广</td>
+<td>影响方法在"无实验结构"场景下的可信度</td>
+<td>在更多靶标上测试，并报告 AF3 预测置信度与性能的关系</td>
+<td>Results "Robustness" 节；表 S1</td>
+</tr>
+<tr>
+<td>未报告失败案例或低性能靶标特征</td>
+<td>哪些靶标上 G-screen 失败？失败是否与参考复合物质量、配体柔性、药效团类型有关？</td>
+<td>影响方法的适用域界定</td>
+<td>按靶标特征（如口袋疏水性、配体柔性、参考结构分辨率）分层分析性能</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>（面向蛋白质结构相关计算研究 × AI/物理模拟）:</p>
+<ol>
+<li>
+<p><strong>参考复合物作为"蛋白感知"的低成本代理</strong>：G-screen 的核心可迁移思想是——不直接计算蛋白–配体相互作用，而是通过将分子对齐到参考配体姿态，间接继承参考复合物的蛋白环境信息。这一思想可迁移到：(a) 基于 AlphaFold3 预测复合物的虚拟筛选流程中，用预测结构替代实验结构作为参考；(b) 在缺乏实验复合物时，用共价对接或 MD 模拟生成参考姿态。</p>
+</li>
+<li>
+<p><strong>相互作用谱比较优于全局相似性比较</strong>：G-screen 的 GS-P 打分比较的是"库分子与参考配体各自与蛋白形成的相互作用集合"的匹配程度，而非分子结构相似性。这种"功能相似性"思路可迁移到：(a) 基于图神经网络的相互作用指纹学习；(b) 蛋白口袋相似性分析中，用相互作用谱而非序列/结构相似性定义口袋等价性。</p>
+</li>
+<li>
+<p><strong>动态权重策略处理相似性偏差</strong>：G-screen 根据分子相似度动态调整形状与药效团权重，在相似性搜索和骨架跃迁间自适应。此策略可迁移到：(a) 混合打分函数（如 AI 打分 + 物理打分）的权重自适应；(b) 主动学习流程中，根据查询分子与训练集距离调整模型置信度权重。</p>
+</li>
+<li>
+<p><strong>预筛选 + 精筛的分层架构</strong>：G-screen 定位为预筛选层，与下游精筛（对接、MD、AF3 重打分）形成互补。这种分层思想对超大规模库筛选是普适的，可迁移到：(a) 设计 AI 预筛选模型时，明确其"召回率优先"的优化目标而非整体精度；(b) 在 MD 模拟前用快速几何/药效团方法预筛构象。</p>
+</li>
+<li>
+<p><strong>简化算法换取数量级加速</strong>：G-screen 通过省略 CSAlign 的内部能量项、简化优化流程，换取了约 20,000 倍加速，而精度损失有限。这提示：在超大规模场景下，"足够好的近似 + 极快速度"往往优于"精确但慢"的方法。可迁移到：(a) 粗粒化 MD 或机器学习势函数的预筛选应用；(b) 在保持关键物理约束的前提下简化打分函数。</p>
+</li>
+<li>
+<p><strong>消融实验的价值</strong>：作者通过消融带电相互作用项，验证了其在粗粒打分中无一致收益。这提示：在开发新打分函数时，应系统评估每个能量项的增量贡献，避免过度参数化。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>CSAlign (Lee et al., 2011)</strong>: G-screen 的直接前身，G-align 是其简化加速版本。CSAlign 的原子重叠打分和遗传算法框架被保留，但内部能量项被省略。可对比两者在精度-速度权衡上的差异。</li>
+<li><strong>PharmaGist (Schneidman-Duhovny et al., 2008)</strong>: 配体药效团比对的代表方法。G-screen 的 GS-P 打分在概念上类似（比较药效团特征），但 G-screen 通过参考复合物引入了蛋白环境，而 PharmaGist 仅基于配体自身特征。</li>
+<li><strong>AutoDock Vina (Trott &amp; Olson, 2010)</strong>: 经典对接工具，作为 G-screen 的蛋白感知基准。G-screen 在速度上比 Vina 快 2–3 个数量级，但精度相当或略低，验证了"预筛选"定位。</li>
+<li><strong>AlphaFold3 (Abramson et al., 2024)</strong>: 本文使用 AF3 预测结构作为参考复合物，验证了 G-screen 在无实验结构场景下的可用性。这连接了 AI 结构预测与经典虚拟筛选流程。</li>
+<li><strong>DUD-E (Mysinger et al., 2012) / LIT-PCBA (Tran-Nguyen et al., 2022) / MUV (Rohrer &amp; Baumann, 2009)</strong>: 三个标准虚拟筛选基准，覆盖不同难度和偏差水平。G-screen 在这三个基准上的表现提供了与历史方法的可比性。</li>
+<li><strong>LigandScout (Wolber &amp; Langer, 2005)</strong>: 药效团定义（氢键、疏水、π–π）参考了 LigandScout 的框架，但 G-screen 的相互作用检测基于参考复合物的几何约束，而非配体独立药效团模型。</li>
+<li><strong>[Analysis] 候选连接方向</strong>: G-screen 的"参考复合物 + 药效团匹配"思路与基于口袋的药效团方法（如 GOLD 的 GoldScore 药效团约束）有概念重叠，但 G-screen 更强调速度。可探索将 G-screen 的相互作用谱作为图神经网络的输入特征，学习更精细的蛋白-配体兼容性函数。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>名称</strong>: G-screen-AF3：将 AlphaFold3 预测复合物作为参考的自动化虚拟筛选流程
+   - <strong>来源局限/观察</strong>: 本文仅初步验证了 AF3 参考结构在 LIT-PCBA 上的可用性，但未系统评估 AF3 预测质量（如 pLDDT、PAE）与 G-screen 性能的关系。
+   - <strong>核心假设</strong>: AF3 预测复合物的局部质量（配体结合位点残基的 pLDDT）可预测 G-screen 的筛选性能；高质量预测位点可达到与实验结构相当的性能。
+   - <strong>初步方法</strong>: 在 LIT-PCBA 和 MUV 上，按 AF3 位点 pLDDT 分层分析 G-screen 性能；比较 AF3 与实验参考结构的富集曲线；开发基于 pLDDT 的置信度加权打分。
+   - <strong>验证方式</strong>: 与本文表 3 结果对比；报告按 pLDDT 分层的 AUROC/EF。
+   - <strong>可能的失败模式</strong>: AF3 对配体姿态预测的系统性偏差（如芳香环取向错误）可能无法通过 pLDDT 捕捉；性能分层可能不显著。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 相互作用谱嵌入：将 G-screen 的药效团匹配转化为可学习的蛋白-配体兼容性模型
+   - <strong>来源局限/观察</strong>: G-screen 的药效团匹配为二值判据，不区分相互作用强度；且打分函数为启发式，无学习能力。
+   - <strong>核心假设</strong>: 将 G-screen 的相互作用谱（哪些残基形成氢键/疏水/π–π）编码为向量，用图神经网络或 Transformer 学习"谱-活性"映射，可超越手工打分。
+   - <strong>初步方法</strong>: 对 DUD-E/LIT-PCBA 的每个配体，用 G-screen 生成相互作用谱；训练一个浅层模型预测活性；与 G-screen 原始打分对比。
+   - <strong>验证方式</strong>: 交叉验证 AUROC/EF；消融不同相互作用类型。
+   - <strong>可能的失败模式</strong>: 相互作用谱维度低（仅三类），信息量不足以支持学习；训练数据偏差（DUD-E 的 decoy 生成方式）可能主导学习信号。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 多参考集成：利用多个参考复合物提高 G-screen 的鲁棒性
+   - <strong>来源局限/观察</strong>: 本文使用单一参考复合物，交叉模板分析显示性能随模板选择波动。
+   - <strong>核心假设</strong>: 集成多个参考复合物（如不同构象、不同共晶配体）的 G-screen 打分，可降低模板选择敏感性并提高平均性能。
+   - <strong>初步方法</strong>: 对每个靶标收集多个参考复合物；分别运行 G-screen 后取排名平均或分数平均；与单模板结果对比。
+   - <strong>验证方式</strong>: 在 LIT-PCBA 上比较单模板 vs 多模板的 AUROC/EF 分布；分析模板间一致性。
+   - <strong>可能的失败模式</strong>: 多模板集成可能引入噪声（低质量模板拉低性能）；计算成本线性增加。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: G-screen-MD：将 G-screen 预筛选与 MD 模拟结合的层级工作流
+   - <strong>来源局限/观察</strong>: 本文仅展示了 G-screen 与静态打分方法（PharmaGist、Vina）的对比，未与 MD 或 FEP 等精筛方法结合。
+   - <strong>核心假设</strong>: G-screen 预筛选出的 top 候选集，经 MD 或 MM-PBSA 精筛后，可达到与全库 MD 相当的富集性能，而计算成本降低 1–2 个数量级。
+   - <strong>初步方法</strong>: 在 3–5 个靶标上，比较 (a) 全库 Vina + top N MD；(b) G-screen top 1% + MD；(c) 全库 MD 的 EF 和计算时间。
+   - <strong>验证方式</strong>: EF1% 对比；计算时间对比（CPU 小时）。
+   - <strong>可能的失败模式</strong>: G-screen 预筛选可能系统性排除 MD 能正确识别的活性分子（即预筛选的假阴性不可逆）；MD 精筛的增益可能不足以弥补预筛选损失。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 参考复合物质量评估器：预测 G-screen 适用性的元模型
+   - <strong>来源局限/观察</strong>: G-screen 性能依赖参考复合物质量，但缺乏先验评估工具。
+   - <strong>核心假设</strong>: 参考复合物的可药性、配体埋藏深度、氢键网络复杂度等特征可预测 G-screen 在该靶标上的预期性能。
+   - <strong>初步方法</strong>: 从 DUD-E/LIT-PCBA 提取参考复合物特征（如口袋体积、疏水性、氢键供受体密度）；训练回归模型预测 G-screen 的 AUROC。
+   - <strong>验证方式</strong>: 留一靶标交叉验证；与随机基线对比。
+   - <strong>可能的失败模式</strong>: 特征与性能关系微弱；跨数据集泛化差。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods, results, discussion, conclusions) as provided</li>
+<li><strong>Assessment boundary</strong> Scientific content, methodological soundness, claims vs. evidence, and presentation quality of the described virtual screening framework</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present G-screen, a scalable protein-aware virtual screening method that uses flexible ligand alignment (G-align) to generate pose hypotheses, followed by protein-aware pharmacophore scoring. They claim practical screening performance comparable to established methods across DUD-E, LIT-PCBA, and MUV benchmarks, with millisecond-scale per-molecule runtimes under multi-threaded execution, positioning G-screen as a prefilter between ligand-based and docking-based approaches.</li>
+<li><strong>Visible evidence base</strong> Benchmark results on DUD-E, LIT-PCBA, and MUV datasets; alignment accuracy and runtime comparisons (Table 2); screening performance metrics (Table 3); computational efficiency analyses (Figure 6); hierarchical workflow results (Figure 7); robustness analyses (Tables S1, S4, S5; Figures S1, S3, S4); case studies (Figures 9, 10); alignment quality analyses (Figure 11)</li>
+<li><strong>Missing materials affecting confidence</strong> Full supplementary information (Method S1–S5, Tables S1–S5, Figures S1–S7) not provided; exact software versions and parameters for baseline methods not fully specified; statistical significance testing details for main benchmark comparisons not described; details on the AlphaFold3 prediction protocol not provided</li>
+</ul>
+<h2>Reviewer</h2>
+<h3>Overall assessment</h3>
+<p>This manuscript describes a practical and timely contribution to the virtual screening methodology landscape. The core idea of combining fast flexible ligand alignment with protein-aware pharmacophore scoring is sensible and addresses a genuine gap between purely ligand-based methods and computationally expensive docking. The benchmark results are presented with appropriate caveats, and the computational efficiency claims are well-supported by the data shown. However, several technical aspects require clarification and additional analysis before the case is fully established, particularly regarding the statistical robustness of performance comparisons, the handling of dataset-specific biases, and the generalizability of the method beyond the tested conditions.</p>
+<h3>Who would be interested in the results, and why</h3>
+<p>Computational chemists and drug discovery researchers working on ultra-large library screening would be the primary audience. The method offers a practical middle ground between fast ligand-based similarity searches and slow docking-based approaches. Researchers developing virtual screening pipelines for industrial applications would find the scalability and free availability particularly attractive. The methodological community interested in alignment algorithms and pharmacophore modeling would also benefit from the detailed description of G-align.</p>
+<h3>Major strengths</h3>
+<ol>
+<li>The method addresses a real and timely problem: the need for protein-aware screening at ultra-large scale.</li>
+<li>The algorithmic improvements to G-align over CSAlign are clearly described and well-motivated.</li>
+<li>The benchmark design includes datasets with varying levels of difficulty and bias, which strengthens the evaluation.</li>
+<li>The computational efficiency analysis is thorough, including memory scaling behavior and parallel performance.</li>
+<li>The hierarchical workflow demonstration provides practical guidance for real-world deployment.</li>
+<li>The robustness analyses (cross-template, AF3-predicted structures) add valuable context for applicability.</li>
+<li>The method is freely available, supporting reproducibility and adoption.</li>
+</ol>
+<h3>Who would be interested in the results, and why</h3>
+<p>Computational chemists and drug discovery researchers working on ultra-large library screening would be the primary audience. The method offers a practical middle ground between fast ligand-based similarity searches and slow docking-based approaches. Researchers developing virtual screening pipelines for industrial applications would find the scalability and free availability particularly attractive. The methodological community interested in alignment algorithms and pharmacophore modeling would also benefit from the detailed description of G-align.</p>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical rigor of performance comparisons</li>
+<li><strong>Claim pointer</strong> The manuscript claims that G-screen provides "practical protein-aware screening performance" and "useful early enrichment" compared with established methods across the three benchmark datasets.</li>
+<li><strong>Evidence pointer</strong> Table 3; Section "Screening performance across DUD-E, LIT-PCBA, and MUV"</li>
+<li><strong>Concern</strong> The performance comparisons in Table 3 are presented as point estimates without any measure of variability or statistical significance. For example, on DUD-E, GS-SP achieves EF1% of 14.38 versus 20.87 for Flexi-LS-align, but it is unclear whether this difference is meaningful given potential variance across targets. Similarly, on LIT-PCBA, the AUROC differences between methods (0.53–0.59) are small, and without confidence intervals or per-target breakdowns, the reader cannot assess whether these differences are robust or within noise. The manuscript mentions paired Wilcoxon tests only for the cross-template subset analysis, not for the main benchmark comparisons.</li>
+<li><strong>Why it matters</strong> Virtual screening benchmarks are known to be sensitive to dataset composition and target-specific effects. Without statistical assessment, the reader cannot determine whether the reported performance differences reflect genuine methodological advantages or target-specific artifacts. This is particularly important for a method positioned as a practical alternative to existing approaches.</li>
+<li>
+<p><strong>Resolution test</strong> Provide per-target performance distributions (e.g., box plots or scatter plots) for each method and dataset, and report paired statistical tests (e.g., Wilcoxon signed-rank) with multiple-testing correction for the main benchmark comparisons. Alternatively, provide bootstrap confidence intervals for the aggregate metrics.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Baseline method configuration and fairness</li>
+<li><strong>Claim pointer</strong> The manuscript compares G-screen against Flexi-LS-align, PharmaGist, and AutoDock Vina, implying these are representative baselines for ligand-based and docking-based approaches.</li>
+<li><strong>Evidence pointer</strong> Table 3; Section "Screening performance across DUD-E, LIT-PCBA, and MUV"</li>
+<li><strong>Concern</strong> The configuration of baseline methods is not described in sufficient detail. For AutoDock Vina, the manuscript does not specify the exhaustiveness setting, scoring function version, or whether protein flexibility was considered. For PharmaGist, the parameter settings and the number of pharmacophore features used are not stated. For Flexi-LS-align, the "default" versus "modified" options are mentioned in Table 2 but not clearly defined in the context of the screening benchmark. These details matter because baseline performance can vary substantially with configuration, and the comparison may be perceived as unfair if baselines are not optimally configured.</li>
+<li><strong>Why it matters</strong> The positioning of G-screen as a practical alternative to docking and ligand-based methods depends on a fair comparison. If baselines are not optimally configured, the performance claims may overstate the advantages of G-screen. Conversely, if baselines are well-configured, the claims are strengthened. The current level of detail does not allow the reader to make this assessment.</li>
+<li>
+<p><strong>Resolution test</strong> Provide complete configuration details for all baseline methods, including software versions, parameter settings, and any preprocessing steps. If default parameters were used, state this explicitly and justify why defaults are appropriate for the comparison.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability of the dynamic weighting scheme</li>
+<li><strong>Claim pointer</strong> The combined score uses a dynamic weighting scheme (Equation 3) where the weight w is determined by the ECFP4 Tanimoto similarity between the query and reference ligand, with w = 0.9 for similarity ≥ 0.25, w = 6(similarity − 0.1) for 0.1 ≤ similarity &lt; 0.25, and w = 0 otherwise.</li>
+<li><strong>Evidence pointer</strong> Equation 3; Section "Screening performance across DUD-E, LIT-PCBA, and MUV"</li>
+<li><strong>Concern</strong> The dynamic weighting scheme introduces a threshold at similarity = 0.25 where the weight drops discontinuously from 0.9 to 6(similarity − 0.1). At similarity = 0.25, the weight is 0.9, but just below this threshold, the weight drops to 0.84, creating a discontinuity in the scoring function. This could lead to ranking instabilities for molecules near the threshold. Additionally, the choice of 0.25 as the threshold and the linear interpolation function appear arbitrary and are not justified or validated. The manuscript does not report sensitivity analysis for these parameters.</li>
+<li><strong>Why it matters</strong> The dynamic weighting is a key component of the method's claimed advantage in balancing shape and pharmacophore information. If the weighting scheme is not robust to small changes in similarity values, the method's rankings could be unstable for molecules near the threshold, potentially affecting screening performance in practice. The lack of sensitivity analysis makes it difficult to assess whether the specific functional form is essential or incidental.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a sensitivity analysis showing how screening performance varies with the threshold value and the functional form of the weighting scheme. Alternatively, demonstrate that the discontinuity does not affect rankings in practice by analyzing the distribution of similarity values near the threshold in the benchmark datasets.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Comparison with modern deep learning approaches</li>
+<li><strong>Claim pointer</strong> The manuscript positions G-screen as a scalable protein-aware prefilter and compares it with classical methods (Flexi-LS-align, PharmaGist, AutoDock Vina), but does not compare with recent deep learning-based virtual screening approaches.</li>
+<li><strong>Evidence pointer</strong> Section "Screening performance across DUD-E, LIT-PCBA, and MUV"; Table 3</li>
+<li><strong>Concern</strong> The introduction mentions recent AI-based methods including AlphaFold3 and deep learning-based pose prediction, and the manuscript includes a contextual comparison with AlphaFold3-like methods (Table S3). However, the main benchmark comparison does not include any deep learning-based screening methods. Given the rapid progress in this area, the reader may wonder how G-screen compares with modern learned approaches in terms of both accuracy and speed. The contextual comparison in Table S3 is limited to five LIT-PCBA targets and is described as not a controlled comparison, which limits its informativeness.</li>
+<li><strong>Why it matters</strong> The virtual screening field is rapidly evolving, and the practical value of a new method depends on its performance relative to the current state of the art, which increasingly includes deep learning approaches. Without a more systematic comparison, the positioning of G-screen as a practical alternative may be incomplete.</li>
+<li>
+<p><strong>Resolution test</strong> Include a more systematic comparison with at least one or two representative deep learning-based screening methods on the same benchmark datasets, even if only as a supplementary analysis. If computational constraints prevent full benchmarking, provide a more extensive contextual comparison with clearly stated limitations.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M5</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Practical utility of the hierarchical workflow analysis</li>
+<li><strong>Claim pointer</strong> The hierarchical workflow analysis (Figure 7) claims that GS-SP pre-filtering followed by baseline tie-breaking "generally preserved or improved EF1%" relative to applying baselines to the full library, with substantial computational speedups.</li>
+<li><strong>Evidence pointer</strong> Figure 7; Section "Hierarchical screening workflow for ultra-large virtual screening"</li>
+<li><strong>Concern</strong> The hierarchical workflow analysis uses a tie-breaking approach where the baseline method is applied only to molecules with identical GS-SP scores within the top 1% region. This is an unusual design choice. In practice, a hierarchical workflow would typically apply the downstream method to the top N% of molecules ranked by the primary method, not just to those with tied scores. The tie-breaking design may underestimate the potential of the hierarchical approach (since only tied molecules are re-ranked) or overestimate it (since the downstream method is applied to a very small subset). The manuscript does not justify this design choice or compare it with alternative hierarchical strategies.</li>
+<li><strong>Why it matters</strong> The practical value of G-screen as a prefilter depends on how well it integrates with downstream methods in realistic workflows. The tie-breaking design is a specific implementation choice that may not reflect how practitioners would actually use the method. A more realistic evaluation would apply the downstream method to the top 1% of GS-SP-ranked molecules and compare the resulting enrichment with the full-library baseline.</li>
+<li><strong>Resolution test</strong> Re-run the hierarchical workflow analysis using a more realistic design where the downstream method is applied to the top 1% of molecules ranked by GS-SP, and compare the resulting EF1% with the full-library baseline. Report both the tie-breaking and top-N% designs to show the sensitivity of the conclusions to the workflow design.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of method description</li>
+<li><strong>Affected element</strong> G-align algorithm description</li>
+<li><strong>Evidence pointer</strong> Section "G-align: flexible structure alignment by global optimization"</li>
+<li><strong>Issue</strong> The description of the genetic algorithm parameters (population size, mutation rate, crossover probability, convergence criteria) is incomplete. The manuscript states that 10 structures are evolved and 30 new trial structures are generated per generation, but other parameters are not specified.</li>
+<li>
+<p><strong>Required correction</strong> Provide a complete list of genetic algorithm parameters, either in the main text or in a supplementary table, to support reproducibility.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Table 3</li>
+<li><strong>Evidence pointer</strong> Table 3</li>
+<li><strong>Issue</strong> The table reports aggregate metrics (AUROC, EF values) without any measure of spread or per-target variability. Given the known heterogeneity across targets in these benchmarks, this limits the interpretability of the results.</li>
+<li>
+<p><strong>Required correction</strong> Add per-target standard deviations or interquartile ranges to the aggregate metrics, or provide a supplementary figure showing per-target performance distributions.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Contextual comparison interpretation</li>
+<li><strong>Affected element</strong> Table S3 comparison with AlphaFold3-like methods</li>
+<li><strong>Evidence pointer</strong> Section "Screening performance across DUD-E, LIT-PCBA, and MUV"; Table S3</li>
+<li><strong>Issue</strong> The contextual comparison with AlphaFold3-like methods is described as not a controlled comparison, but the text does not clearly state the specific limitations (e.g., different data splits, different evaluation protocols, potential differences in the molecule sets used).</li>
+<li>
+<p><strong>Required correction</strong> Clearly enumerate the specific limitations of the contextual comparison in the main text, including any differences in evaluation protocols, data processing, or metric definitions.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Figure readability</li>
+<li><strong>Affected element</strong> Figure 6</li>
+<li><strong>Evidence pointer</strong> Figure 6</li>
+<li><strong>Issue</strong> The log-scale runtime plot is informative but would benefit from clear annotation of the key comparisons (e.g., GS-SP vs. AutoDock Vina) to guide the reader's interpretation.</li>
+<li>
+<p><strong>Required correction</strong> Add annotations or labels to Figure 6 highlighting the key comparisons discussed in the text.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology consistency</li>
+<li><strong>Affected element</strong> "Protein-aware" terminology</li>
+<li><strong>Evidence pointer</strong> Throughout the manuscript</li>
+<li><strong>Issue</strong> The term "protein-aware" is used throughout but is not formally defined. It appears to mean that the method uses protein structure information, but the distinction from "structure-based" is not made explicit.</li>
+<li>
+<p><strong>Required correction</strong> Provide a brief definition of "protein-aware" in the introduction or methods section, and clarify how it differs from related terms such as "structure-based" or "target-based."</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m6</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Software availability details</li>
+<li><strong>Affected element</strong> GitHub repository</li>
+<li><strong>Evidence pointer</strong> Abstract; Conclusions</li>
+<li><strong>Issue</strong> The manuscript states that G-screen and G-align are freely available at GitHub URLs, but does not specify the license type, supported platforms, or input/output formats.</li>
+<li>
+<p><strong>Required correction</strong> Add a "Data and code availability" section specifying the license, supported platforms, and basic usage instructions.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m7</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Discussion of limitations</li>
+<li><strong>Affected element</strong> Conclusions</li>
+<li><strong>Evidence pointer</strong> Conclusions section</li>
+<li><strong>Issue</strong> The conclusions do not explicitly discuss the limitations of the method, such as the dependence on reference complex quality, the lack of protein flexibility, and the potential limitations of the pharmacophore interaction definitions.</li>
+<li><strong>Required correction</strong> Add a brief limitations paragraph to the conclusions, acknowledging the key constraints of the method and suggesting directions for future improvement.</li>
+</ul>
+<h3>Technical failings that need to be addressed before the case is established</h3>
+<ol>
+<li>Statistical significance testing for main benchmark comparisons (R1-M1)</li>
+<li>Complete baseline method configuration details (R1-M2)</li>
+<li>Sensitivity analysis for the dynamic weighting scheme parameters (R1-M3)</li>
+<li>More systematic comparison with modern deep learning approaches (R1-M4)</li>
+<li>Realistic hierarchical workflow evaluation (R1-M5)</li>
+</ol>
+<h3>Assessment against Nature-style criteria</h3>
+<ul>
+<li><strong>Originality</strong>: The combination of flexible ligand alignment with protein-aware pharmacophore scoring is a sensible and practical contribution, though not conceptually groundbreaking. The dynamic weighting scheme and the specific algorithmic optimizations in G-align provide some novelty. The work is more incremental than transformative.</li>
+<li><strong>Scientific importance</strong>: The method addresses a genuine need in the field: scalable protein-aware screening for ultra-large libraries. The practical implications for drug discovery are significant, and the free availability of the software enhances its potential impact. However, the performance gains over existing methods are modest, and the method does not fundamentally change the screening paradigm.</li>
+<li><strong>Interdisciplinary readership</strong>: The work is primarily of interest to computational chemists and cheminformaticians. The methods and benchmarks are standard for the field, and the presentation is accessible to this audience. The broader drug discovery community may find the practical implications interesting, but the technical depth may limit wider readership.</li>
+<li><strong>Technical soundness</strong>: The algorithmic description is generally clear, and the benchmark design is reasonable. However, the lack of statistical rigor in the main performance comparisons and the incomplete configuration details for baselines are significant weaknesses. The robustness analyses are a positive feature but are limited in scope.</li>
+<li><strong>Readability for nonspecialists</strong>: The manuscript is well-structured and the main concepts are explained clearly. The figures are informative, though some (e.g., Figure 6) could benefit from clearer annotation. The abstract effectively summarizes the key contributions. The level of technical detail is appropriate for the target audience.</li>
+</ul>
+<h3>Recommendation posture</h3>
+<p>Supportive if technical concerns are resolved. The method is practical, well-motivated, and the computational efficiency claims are well-supported. However, the statistical rigor of the performance comparisons needs to be strengthened, and the baseline configurations need to be fully specified. The dynamic weighting scheme requires sensitivity analysis to demonstrate robustness. Once these issues are addressed, the manuscript would make a solid contribution to the virtual screening methodology literature.</p></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

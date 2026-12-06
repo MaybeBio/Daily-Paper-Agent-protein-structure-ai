@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toward Bounded Recursive Self-Improvement in Protein Design · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Toward Bounded Recursive Self-Improvement in Protein Design</h1>
+      <div class="meta">Han Zhang; Chen Tang; Aoran Wang; Mingxiao Li; Jinouwen Zhang; Linghao Kong; Yizhou Wang; Wanli Ouyang; Shixiang Tang; Lei Bai</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-02
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.01.770703">原文</a>
+      </div>
+      <p class="one-liner">该文提出ProtScribe，一个9B参数蛋白序列生成模型，通过利用自身失败构建递归自改进训练循环，在蛋白设计基准上超越现有模型，核心贡献在于蛋白质序列设计结合AI方法。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Can a protein design model use its own failures to decide what to learn next? We study this question with ProtScribe, a 9B-parameter model that generates protein sequences from natural-language descriptions of desired functions. To broaden the range of functions represented in training, we build a data pipeline that produces approximately 60B tokens of synthetic supervision from 92.71 million TrEMBL sequences retained after near-duplicate removal. We then use a protein knowledge graph to identify the functional requirements the model struggles to satisfy. After an initial stage of reinforcement learning, we combine requirements that the model still fails to meet into new prompts for a second stage. After two stages, ProtScribe reaches a ProTrek validation score of 29.18, exceeding both Claude Opus 5 (25.24) † and the laboratory-data reference (28.44) on the same metric. On the ProteinArena design benchmark, the supervised ProtScribe checkpoint achieves 78.11% mean InterPro recovery among sequences that pass validity filtering. This training loop provides a concrete step toward recursive self-improvement in protein design by turning the failures of one model checkpoint into training tasks for the next.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质设计模型能否利用自身的失败来决定接下来学习什么？我们通过ProtScribe来研究这一问题，这是一个拥有90亿参数的模型，能够根据所需功能的自然语言描述生成蛋白质序列。为了扩大训练中涵盖的功能范围，我们构建了一个数据管道，从去重后保留的9271万条TrEMBL序列中生成约600亿个token的合成监督数据。随后，我们利用蛋白质知识图谱来识别模型难以满足的功能需求。在初始的强化学习阶段之后，我们将模型仍未能满足的需求组合成新的提示，用于第二阶段。经过两个阶段后，ProtScribe在ProTrek验证集上的得分为29.18，超过了Claude Opus 5（25.24）†以及同一指标下的实验室数据参考值（28.44）。在ProteinArena设计基准测试中，经过监督训练的ProtScribe检查点在通过有效性过滤的序列中实现了78.11%的平均InterPro恢复率。这一训练循环通过将一个模型检查点的失败转化为下一个模型的训练任务，为蛋白质设计中的递归自我改进提供了具体步骤。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Toward Bounded Recursive Self-Improvement in Protein Design</li>
+<li><strong>作者</strong>：Han Zhang; Chen Tang; Aoran Wang; Mingxiao Li; Jinouwen Zhang; Linghao Kong; Yizhou Wang; Wanli Ouyang; Shixiang Tang; Lei Bai</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 实证研究）</li>
+<li><strong>领域</strong>：蛋白质设计 × 大语言模型 × 强化学习 × 递归自改进</li>
+<li><strong>关键词</strong>：protein design, recursive self-improvement, reinforcement learning, knowledge graph, language model</li>
+<li><strong>DOI/arXiv</strong>：10.64898/2026.12.01.770703</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：92.71 million TrEMBL sequences（经近重复去除后保留）；约 60B tokens 合成监督数据</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在课题方向中的位置</strong>：该文属于「蛋白质序列设计 × 大语言模型 × 强化学习」交叉方向，核心贡献在于提出一种<strong>有界递归自改进</strong>训练框架——利用模型自身失败（未能满足的功能需求）构造下一轮训练任务，实现两阶段 RL 迭代提升。与 AlphaFold 类结构预测不同，本文聚焦序列生成与功能注释匹配，但其「失败驱动数据选择」思想可迁移至结构预测/构象采样中的难例挖掘与迭代训练。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 ProtScribe——一个 9B 参数、从自然语言功能描述生成蛋白质序列的模型，通过知识图谱识别模型失败的功能需求，将其转化为新提示进行两阶段强化学习，使 ProTrek 验证分数达 29.18，超过 Claude Opus 5（25.24）和实验室数据参考（28.44），实现有界的递归自改进。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：蛋白质设计模型能否利用自身失败来决定下一步学习什么，从而实现递归自改进？</li>
+<li><strong>为什么重要</strong>：当前蛋白质设计模型受限于固定训练数据分布，无法系统性识别和弥补自身能力短板；递归自改进是突破数据瓶颈、持续提升模型能力的潜在路径。</li>
+<li><strong>现有方法为何不足</strong>：传统 RL 微调依赖人工设计的奖励或固定数据集，缺乏对「模型具体在哪些功能需求上失败」的细粒度诊断；数据扩充多采用随机采样或启发式规则，未与模型弱点对齐。</li>
+<li><strong>精确研究问题</strong>：Can a protein design model use its own failures to decide what to learn next?（能否通过自身失败决定下一步学习内容？）</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「仅本文框架」——基于本文引言与方法的推断，未经外部文献核验）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 序列设计早期</td>
+<td>基于物理/进化保守性（Rosetta, EVcouplings）</td>
+<td>可解释、数据需求低</td>
+<td>序列空间覆盖有限、难以功能导向</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>2. 深度学习生成</td>
+<td>ProteinMPNN, ESM, ProGen</td>
+<td>高吞吐、可条件生成</td>
+<td>对功能描述理解弱、缺乏迭代改进</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>3. 语言模型 + 功能描述</td>
+<td>ProtGPT2, ProLLM, 本文 ProtScribe</td>
+<td>自然语言条件生成、灵活</td>
+<td>训练数据分布固定、失败模式未诊断</td>
+<td>本文基础</td>
+</tr>
+<tr>
+<td>4. RL 微调</td>
+<td>RLHF/RLVR 用于蛋白设计</td>
+<td>对齐奖励信号</td>
+<td>奖励稀疏、未利用模型自身失败</td>
+<td>本文改进对象</td>
+</tr>
+<tr>
+<td>5. 递归自改进（本文）</td>
+<td>知识图谱诊断失败 → 构造新提示 → 两阶段 RL</td>
+<td>有界、可迭代、数据效率高</td>
+<td>依赖知识图谱覆盖度、两阶段上限</td>
+<td><strong>本文核心贡献</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练数据功能覆盖不足</td>
+<td>模型在部分功能需求上生成序列不满足要求</td>
+<td>单一阶段训练数据分布固定，无法覆盖全部功能空间</td>
+<td>摘要：知识图谱用于「identify the functional requirements the model struggles to satisfy」</td>
+</tr>
+<tr>
+<td>模型失败未被系统性利用</td>
+<td>失败样本被丢弃，不参与后续训练</td>
+<td>缺乏将失败转化为训练信号的机制</td>
+<td>摘要：将「requirements that the model still fails to meet」组合为新提示</td>
+</tr>
+<tr>
+<td>递归自改进缺乏边界控制</td>
+<td>无约束迭代可能导致发散或过拟合</td>
+<td>未设计有界机制</td>
+<td>标题中「Bounded」暗示作者设计了边界机制（具体机制文中未详述）</td>
+</tr>
+<tr>
+<td>评估指标与功能对齐不足</td>
+<td>生成序列虽有效但功能恢复率低</td>
+<td>监督训练未针对功能注释优化</td>
+<td>摘要：ProteinArena 上 78.11% InterPro recovery（经有效性过滤后）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建 9B 参数 ProtScribe 模型，用约 60B tokens 合成监督数据（源自 92.71M TrEMBL 序列）预训练；随后用蛋白质知识图谱诊断模型失败的功能需求，将失败需求组合为新提示，进行两阶段 RL 训练。</li>
+<li><strong>核心洞察</strong>：模型自身的失败模式是最高效的训练信号来源——通过知识图谱将「失败」结构化（具体哪些功能需求未满足），可将失败直接转化为下一轮训练的目标，实现「失败驱动」的递归改进，且通过限制迭代轮次（两阶段）保证有界性。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：任何生成模型（包括结构预测、构象采样）都可以通过「结构化诊断失败 → 构造针对性训练样本」实现迭代提升；关键在于将失败从标量奖励细化为可操作的类别/维度，而非仅用整体 loss 驱动。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：自然语言功能描述（如「设计一个能结合 X 的蛋白」）</li>
+<li><strong>输出</strong>：蛋白质序列</li>
+<li><strong>模块</strong>：
+  1. 数据管线：92.71M TrEMBL 序列 → 近重复去除 → 约 60B tokens 合成监督数据
+  2. ProtScribe 模型：9B 参数，序列生成
+  3. 蛋白质知识图谱：识别模型失败的功能需求
+  4. RL 训练：两阶段，第一阶段后诊断失败 → 构造新提示 → 第二阶段</li>
+<li><strong>训练</strong>：先监督预训练（60B tokens），再两阶段 RL</li>
+<li><strong>工具</strong>：未提供具体框架</li>
+<li><strong>假设</strong>：知识图谱能准确反映功能需求与序列的对应关系；失败需求可被组合为新提示且不引入噪声</li>
+<li><strong>流程</strong>：TrEMBL 序列 → 合成功能描述 → 监督训练 ProtScribe → 知识图谱诊断失败需求 → 失败需求组合为新提示 → 第一阶段 RL → 再次诊断 → 第二阶段 RL → 最终模型</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据管线（TrEMBL → 60B tokens）</td>
+<td>大规模合成监督数据</td>
+<td>提供广泛功能覆盖的预训练基础</td>
+<td>输入：92.71M 序列；输出：约 60B tokens</td>
+<td>摘要：数据规模明确</td>
+<td>预期：预训练质量下降，功能覆盖不足（[Analysis] 未消融验证）</td>
+</tr>
+<tr>
+<td>ProtScribe 9B 模型</td>
+<td>从功能描述生成序列</td>
+<td>核心生成能力</td>
+<td>输入：文本描述；输出：序列</td>
+<td>摘要：模型规模明确</td>
+<td>预期：生成能力显著下降（[Analysis] 未消融）</td>
+</tr>
+<tr>
+<td>蛋白质知识图谱</td>
+<td>诊断失败功能需求</td>
+<td>将失败结构化，指导下一轮训练</td>
+<td>输入：模型生成序列 + 功能注释；输出：失败需求列表</td>
+<td>摘要：明确用于识别失败需求</td>
+<td>预期：无法定位失败，递归改进失效（[Analysis] 未消融）</td>
+</tr>
+<tr>
+<td>两阶段 RL</td>
+<td>迭代优化</td>
+<td>实现有界递归自改进</td>
+<td>输入：失败需求提示 + 奖励信号；输出：更新后模型</td>
+<td>摘要：两阶段设计明确</td>
+<td>预期：单阶段可能提升不足，三阶段以上可能发散（[Analysis] 未验证）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用——本文为方法学/实证论文，摘要中未提供具体数学公式。核心机制（RL 损失、知识图谱诊断算法）在正文 Methods 中应有定义，但摘要未包含。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：92.71M TrEMBL 序列（近重复去除后）；约 60B tokens 合成数据</li>
+<li><strong>规模</strong>：9B 参数模型</li>
+<li><strong>指标</strong>：ProTrek 验证分数；ProteinArena 上 mean InterPro recovery（经有效性过滤）</li>
+<li><strong>基线</strong>：Claude Opus 5（25.24）；实验室数据参考（28.44）</li>
+<li><strong>评测协议</strong>：ProTrek 验证集；ProteinArena 设计基准（有效性过滤后计算 InterPro recovery）</li>
+<li><strong>oracle 输入</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两阶段 RL 后 ProTrek 分数</td>
+<td>递归自改进提升生成质量</td>
+<td>ProtScribe vs Claude Opus 5 vs 实验室参考</td>
+<td>29.18 vs 25.24 vs 28.44</td>
+<td>两阶段 RL 后超过强基线和实验室参考</td>
+<td>未证明单阶段 RL 是否已足够；未证明三阶段以上是否更好</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>ProteinArena 设计基准</td>
+<td>监督训练后的功能恢复能力</td>
+<td>有效性过滤后</td>
+<td>78.11% mean InterPro recovery</td>
+<td>监督训练具备较强功能恢复能力</td>
+<td>未报告过滤前分数；未与 RL 后模型对比</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限蛋白质序列生成（从自然语言功能描述），不涉及结构预测、构象采样或对接。</li>
+<li><strong>oracle/真值输入</strong>：功能需求来自知识图谱，其准确性直接影响失败诊断质量；摘要未说明知识图谱构建方式与验证。</li>
+<li><strong>端到端状态</strong>：模型端到端生成序列，但「功能满足」的判定依赖知识图谱注释，非实验验证。</li>
+<li><strong>算力成本</strong>：未提供训练算力、GPU 时长等。</li>
+<li><strong>历史数据依赖</strong>：依赖 TrEMBL 数据库（截至某时间点），新功能可能未被覆盖。</li>
+<li><strong>模型依赖</strong>：9B 参数规模；未测试更小/更大模型的可迁移性。</li>
+<li><strong>最难情形</strong>：摘要未报告失败案例或模型仍无法满足的功能类型。</li>
+<li><strong>不确定性</strong>：ProTrek 分数与实验室参考的差异是否统计显著未报告；InterPro recovery 的方差未报告。</li>
+<li><strong>有界性</strong>：标题称「Bounded」，但摘要未说明边界机制（如为何两阶段而非更多）。</li>
+<li><strong>有边界复述</strong>：在 TrEMBL 派生数据 + 知识图谱诊断 + 两阶段 RL 的设定下，ProtScribe 在 ProTrek 和 ProteinArena 上达到报告分数；该结果不构成对通用递归自改进的证明，仅表明在限定条件下两阶段失败驱动训练可提升生成质量。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><em>作者提及的相关约束（非正式局限）</em>：
+- 标题中「Bounded」暗示作者承认递归自改进需要边界，但摘要未展开说明边界条件。
+- 评估依赖 ProTrek 和 InterPro recovery，均为计算指标，非湿实验验证。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两阶段 RL 提升可能来自数据量增加而非「失败驱动」机制</td>
+<td>若第二阶段仅增加训练数据，任何新数据都可能提升性能；「失败驱动」的增量贡献未消融</td>
+<td>决定核心机制是否成立</td>
+<td>对比：随机选择等量新提示 vs 失败驱动提示，观察分数差异</td>
+<td>摘要未提供消融实验</td>
+</tr>
+<tr>
+<td>知识图谱诊断的准确性未验证</td>
+<td>若知识图谱本身有偏，失败诊断可能误导训练</td>
+<td>影响整个递归框架的可靠性</td>
+<td>人工评估知识图谱对失败需求的标注准确率</td>
+<td>摘要未提及知识图谱验证</td>
+</tr>
+<tr>
+<td>ProTrek 分数超过实验室参考（28.44 vs 29.18）但差异可能不显著</td>
+<td>未报告方差或显著性检验</td>
+<td>决定结论强度</td>
+<td>检查原文是否报告置信区间或重复实验</td>
+<td>摘要未报告统计检验</td>
+</tr>
+<tr>
+<td>78.11% InterPro recovery 仅限「通过有效性过滤」的序列</td>
+<td>若过滤率很低，实际性能可能远低于报告值</td>
+<td>影响对模型真实能力的判断</td>
+<td>报告过滤前后序列数量及过滤率</td>
+<td>摘要仅提及「among sequences that pass validity filtering」</td>
+</tr>
+<tr>
+<td>「Bounded」机制未定义</td>
+<td>两阶段是设计选择还是理论保证？若仅因计算资源限制，则「有界」概念被弱化</td>
+<td>影响对递归自改进框架普适性的判断</td>
+<td>检查原文是否讨论边界条件与发散风险</td>
+<td>摘要仅标题提及「Bounded」</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>失败驱动数据选择（可迁移至结构预测/构象采样）</strong>：核心思想——用结构化诊断（知识图谱）将模型失败细化为可操作类别，再构造针对性训练样本。迁移：在 AlphaFold 类模型中，可用「预测结构 vs 实验结构的差异模式」（如特定残基接触错误、域包装失败）作为失败类别，构造难例训练集进行迭代微调。</p>
+</li>
+<li>
+<p><strong>两阶段 RL 的有界迭代设计（可迁移至任意生成模型）</strong>：限制迭代轮次（本文为 2）而非无限自训练，避免发散。迁移：在构象生成模型中，可设计「采样失败模式诊断 → 针对性奖励塑形 → 再训练」的有限轮次循环。</p>
+</li>
+<li>
+<p><strong>知识图谱作为失败诊断工具（可迁移至功能注释/序列-功能关系建模）</strong>：将功能需求结构化，使「失败」可定位、可组合。迁移：在蛋白质设计中，可用 Gene Ontology 或 InterPro 条目作为功能维度，诊断模型在哪些功能类别上生成失败。</p>
+</li>
+<li>
+<p><strong>大规模合成数据管线（可迁移至低资源蛋白家族）</strong>：从 92.71M 序列生成 60B tokens，说明数据增强的规模效应。迁移：对低资源蛋白家族，可用同源序列合成变体描述，扩充训练数据。</p>
+</li>
+<li>
+<p><strong>评估指标选择（可迁移至设计基准）</strong>：ProTrek 和 InterPro recovery 作为功能对齐指标，比单纯序列困惑度更贴近设计目标。迁移：在结构设计中，可结合「结构有效性过滤 + 功能位点恢复率」双指标评估。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与 ProGen（Madani et al., 2023）、ProLLM 等蛋白语言模型同属「条件序列生成」范式；与 RLHF 在蛋白设计中的应用（如 ProteinRL 类工作）共享 RL 微调思路。本文差异在于「失败诊断驱动」的迭代机制。</li>
+<li><strong>组合方向</strong>：与 AlphaFold 类结构预测结合——用 ProtScribe 生成序列 → AlphaFold 预测结构 → 结构有效性作为奖励信号，形成序列-结构闭环。</li>
+<li><strong>冲突/张力</strong>：本文依赖 TrEMBL 序列的功能注释（可能含噪声），与高精度实验注释（如 PDB 子集）存在数据质量权衡；「递归自改进」与「灾难性遗忘」的张力在摘要中未讨论。</li>
+<li><strong>可迁移领域</strong>：小分子生成（用分子知识图谱诊断失败）、抗体设计（用表位-paratope 互作图谱诊断失败）、酶设计（用反应类别诊断失败）。</li>
+<li><strong>候选方向（未验证）</strong>：将本文「失败驱动」机制与扩散模型（如 FrameFlow, RFdiffusion）结合，用结构生成失败模式（如 clash、unfolded 区域）构造迭代训练信号。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：Structure-Failure-Driven Iterative Training for Diffusion-Based Protein Backbone Generation
+   - <strong>来源局限/观察</strong>：本文用知识图谱诊断序列生成失败；扩散结构生成模型（如 RFdiffusion）的失败模式（clash、低 pLDDT、折叠不稳定）未被系统利用。
+   - <strong>核心假设</strong>：用结构验证工具（AlphaFold2 预测 + 能量函数）诊断扩散模型的失败结构类别，构造针对性训练样本，可迭代提升生成结构质量。
+   - <strong>初步方法</strong>：生成结构 → AF2 打分 + 能量项诊断 → 失败类别聚类 → 构造条件训练样本 → 微调扩散模型 → 重复 2-3 轮。
+   - <strong>验证方式</strong>：对比随机采样新数据 vs 失败驱动数据，在自洽 RMSD、折叠成功率、功能位点恢复率上评估。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Bounded Self-Improvement for Conformational Sampling with RL on Rare Events
+   - <strong>来源局限/观察</strong>：本文两阶段 RL 有界迭代；MD/构象采样中罕见构象（如隐式态）采样不足是核心瓶颈，但失败模式（未采到的构象）未被结构化利用。
+   - <strong>核心假设</strong>：用增强采样轨迹中「未访问的构象空间区域」作为失败信号，构造奖励塑形，可提升罕见构象采样效率。
+   - <strong>初步方法</strong>：MD 轨迹 → 构象聚类 → 低密度区域标记为失败 → 设计偏置势/奖励 → RL 训练采样策略 → 迭代。
+   - <strong>验证方式</strong>：对比增强采样基线（metadynamics, RE-EDS），在罕见态访问频率、自由能面误差上评估。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Knowledge-Graph-Guided Failure Diagnosis for Antibody Design
+   - <strong>来源局限/观察</strong>：本文用蛋白质知识图谱诊断功能失败；抗体设计中的失败（如 CDR 环构象错误、亲和力不足）可用表位-结构知识图谱结构化。
+   - <strong>核心假设</strong>：将抗体设计失败按 CDR 环类别、表位类型、亲和力范围分层诊断，可构造更有效的迭代训练数据。
+   - <strong>初步方法</strong>：抗体生成模型 → 结构预测 + 亲和力预测 → 失败类别诊断（CDR-H3 长度、疏水核心等）→ 构造针对性提示 → RL 微调。
+   - <strong>验证方式</strong>：在公开抗体基准（如 SabDab 派生集）上对比迭代前后成功率、亲和力预测分数。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Failure-Mode-Aware Data Augmentation for Low-Resource Protein Families
+   - <strong>来源局限/观察</strong>：本文 60B tokens 来自大规模 TrEMBL；低资源家族（如设计酶）数据不足，但失败模式可指导定向增强。
+   - <strong>核心假设</strong>：对低资源家族，用模型失败的功能类别指导同源序列的定向突变增强，比随机增强更有效。
+   - <strong>初步方法</strong>：小样本训练 → 功能诊断失败类别 → 针对失败类别设计突变库（如活性位点残基偏好）→ 合成增强数据 → 重训练。
+   - <strong>验证方式</strong>：在低资源酶家族上对比随机增强 vs 失败驱动增强的活性预测/生成成功率。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose ProtScribe, a 9B-parameter protein sequence generation model trained on approximately 60B tokens of synthetic supervision derived from 92.71 million TrEMBL sequences. They describe a two-stage reinforcement learning pipeline in which a protein knowledge graph identifies functional requirements the model fails to satisfy, and these failures are converted into new prompts for subsequent training stages. The authors report a ProTrek validation score of 29.18 after two stages, exceeding both Claude Opus 5 (25.24) and a laboratory-data reference (28.44), and a 78.11% mean InterPro recovery on the ProteinArena design benchmark for the supervised checkpoint.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods sections, or supplementary information were provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, training details, hyperparameters, data processing pipeline specifics, knowledge graph construction and querying methodology, evaluation protocols for ProTrek and ProteinArena, statistical significance testing, baseline descriptions, and any ablation studies</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents an ambitious and potentially interesting training paradigm that uses model failures to generate subsequent training tasks. However, the evidence provided is insufficient to evaluate the validity of the central claims. Key methodological details are absent, including how the knowledge graph identifies failures, how failure-derived prompts differ from standard curriculum approaches, and whether the reported performance gains are statistically robust. The comparison against Claude Opus 5 and a laboratory-data reference lacks context regarding evaluation conditions, prompting strategies, and whether these baselines were assessed under identical protocols. The claim of "recursive self-improvement" is not established from the supplied material, as only two training stages are described and no evidence of iterative gains beyond the second stage is presented.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and machine learning researchers working on protein language models, self-improving AI systems, and automated scientific discovery would find this work relevant. The idea of using structured failure analysis to guide training data generation could interest researchers in active learning and curriculum design. However, the current abstract does not provide enough detail for these communities to assess the novelty or practical utility of the approach.</li>
+<li><strong>Major strengths</strong> The core idea of using a knowledge graph to systematically identify model weaknesses and convert them into training tasks is conceptually appealing and could represent a meaningful step toward more autonomous model improvement. The scale of training data (60B tokens from 92.71 million sequences) is substantial. The reported performance exceeding both a frontier commercial model and a laboratory-data reference on ProTrek is notable, assuming the comparisons are fair and properly controlled.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "After two stages, ProtScribe reaches a ProTrek validation score of 29.18, exceeding both Claude Opus 5 (25.24) and the laboratory-data reference (28.44) on the same metric."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract does not describe the evaluation protocol for ProTrek, including whether the same prompts, sampling strategies, and post-processing were applied to all models. It is unclear whether Claude Opus 5 was used as a zero-shot generator, fine-tuned, or prompted with the same natural-language descriptions. The "laboratory-data reference" is not defined, and its relationship to the evaluation metric is ambiguous.</li>
+<li><strong>Why it matters</strong> Without a controlled comparison, the reported performance advantage cannot be attributed to the proposed training method rather than to differences in model scale, prompting, or evaluation conditions. This is the central quantitative claim of the abstract.</li>
+<li><strong>Resolution test</strong> Provide a detailed evaluation protocol showing identical prompts, decoding parameters, and scoring procedures across all compared models. Report variance or confidence intervals for the ProTrek scores. Define the laboratory-data reference explicitly and justify its use as a baseline.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "We then use a protein knowledge graph to identify the functional requirements the model struggles to satisfy."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The mechanism by which the knowledge graph identifies failing functional requirements is not described. It is unclear whether this involves querying the graph for functions associated with sequences the model generates poorly, comparing predicted functions against known annotations, or some other procedure. The criteria for "struggles to satisfy" are not defined.</li>
+<li><strong>Why it matters</strong> This step is the core novelty of the proposed pipeline. Without a clear description, the approach cannot be reproduced or distinguished from simpler alternatives such as using validation loss or error analysis on individual sequences.</li>
+<li><strong>Resolution test</strong> Describe the knowledge graph construction, the querying procedure, the definition of failure, and provide examples of identified requirements and the prompts generated from them.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Originality and significance</li>
+<li><strong>Claim pointer</strong> "This training loop provides a concrete step toward recursive self-improvement in protein design by turning the failures of one model checkpoint into training tasks for the next."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract describes only two training stages. Recursive self-improvement implies an iterative process that can continue across multiple cycles with measurable gains at each step. No evidence is presented that the second stage improves upon the first, that further stages would yield additional gains, or that the loop can be sustained without human intervention.</li>
+<li><strong>Why it matters</strong> The claim of "recursive self-improvement" is substantially stronger than what the evidence supports. If the method only works for two stages or requires manual intervention to design the knowledge graph queries, the claim is misleading.</li>
+<li><strong>Resolution test</strong> Show performance after each stage, demonstrate that the second stage improves over the first, and discuss whether additional stages were attempted and what results were obtained. Clarify the degree of automation in the loop.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "On the ProteinArena design benchmark, the supervised ProtScribe checkpoint achieves 78.11% mean InterPro recovery among sequences that pass validity filtering."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The metric "mean InterPro recovery among sequences that pass validity filtering" is potentially misleading. If a large fraction of generated sequences fail validity filtering, the reported recovery rate may not reflect overall model quality. The abstract does not report the validity rate or the number of sequences evaluated.</li>
+<li><strong>Why it matters</strong> Selective reporting on a filtered subset can inflate apparent performance. Without the validity rate, readers cannot assess the practical utility of the model for real design tasks.</li>
+<li><strong>Resolution test</strong> Report the validity rate, the number of sequences evaluated, and the recovery metric computed on the full set of generated sequences. If filtering is necessary, justify it and discuss its implications.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract terminology</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> Terms such as "ProTrek validation score," "InterPro recovery," and "validity filtering" are used without definition or context. Nonspecialist readers in the broader AI community may not understand what these metrics measure or why they matter.</li>
+<li><strong>Required correction</strong> Provide brief definitions or intuitive explanations of these metrics in the abstract or cite the relevant benchmark papers clearly.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Baseline comparison</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The dagger symbol (†) next to Claude Opus 5 is not explained. It is unclear whether this indicates a footnote, a caveat, or a specific evaluation condition.</li>
+<li><strong>Required correction</strong> Explain the dagger in a footnote or remove it if it is not essential.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Data description</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract states "92.71 million TrEMBL sequences retained after near-duplicate removal" but does not specify the near-duplicate removal criteria or the fraction of sequences removed.</li>
+<li><strong>Required correction</strong> Provide the removal criteria and the number of sequences before and after filtering in the methods section.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (evaluation protocol for ProTrek comparison), R1-M2 (knowledge graph failure identification mechanism), R1-M3 (evidence for recursive self-improvement beyond two stages)</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The idea of using a knowledge graph to identify model failures and convert them into training tasks is moderately original, but the abstract does not provide enough detail to distinguish it from existing active learning or curriculum learning approaches. The claim of "recursive self-improvement" is not novel in concept but the specific application to protein design could be of interest.</li>
+<li>Scientific importance: If the method is validated, it could have implications for autonomous model improvement in scientific domains. However, the current evidence is insufficient to assess whether the approach generalizes beyond the specific protein design setting described.</li>
+<li>Interdisciplinary readership: The work sits at the intersection of machine learning, computational biology, and protein engineering. The abstract is accessible to these communities but may be opaque to broader audiences due to undefined domain-specific metrics.</li>
+<li>Technical soundness: The abstract does not provide sufficient methodological detail to assess technical soundness. Key mechanisms (knowledge graph querying, failure definition, evaluation protocols) are unspecified.</li>
+<li>Readability for nonspecialists: The abstract is reasonably clear in its high-level narrative but relies on domain-specific terms without explanation, limiting accessibility.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The central claims require substantial additional methodological detail and controlled evaluation before the case for recursive self-improvement in protein design can be assessed. The authors should provide full methods, evaluation protocols, and evidence of iterative gains across multiple stages.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that ProtScribe "exceeds" Claude Opus 5 and the laboratory-data reference on ProTrek is unsupported without a detailed description of the evaluation protocol and statistical significance testing.</li>
+<li>The claim of "recursive self-improvement" is unsupported as only two training stages are described and no evidence of sustained iterative improvement is provided.</li>
+<li>The claim that the knowledge graph identifies "functional requirements the model struggles to satisfy" is unsupported without a description of the graph construction and querying methodology.</li>
+<li>The ProteinArena result of 78.11% mean InterPro recovery is uninterpretable without the validity rate and the number of sequences evaluated.</li>
+<li>The abstract's statement that the pipeline "broaden[s] the range of functions represented in training" is not directly evidenced by any reported measurement of functional diversity before and after training.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

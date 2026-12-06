@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RATAN-PBind: Retrieval-Augmented, Target-Aware Nomination of de novo protein binders within a characterized applicability domain. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>RATAN-PBind: Retrieval-Augmented, Target-Aware Nomination of de novo protein binders within a characterized applicability domain.</h1>
+      <div class="meta">Kartic; Choi, Jiwon; Park, Tae-Sik</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of cheminformatics</span>
+        · 2026-12-04
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43133448/">原文</a>
+      </div>
+      <p class="one-liner">该文提出RATAN-PBind，用梯度提升模型结合ESM-2嵌入和结构特征对de novo蛋白结合物候选进行排序，并刻画适用域，属于蛋白质结构相关计算建模的工程化应用，方法创新有限但可借鉴。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">De novo binder design produces thousands of candidate sequences per campaign and experimental success stays low, so a campaign on a target that already has labelled candidates needs an inexpensive way to decide which to test. We present RATAN-PBind (Retrieval-Augmented, Target-Aware Nomination for Protein Binding), a gradient-boosted model that ranks candidate binders from composition and physicochemical descriptors, design-method priors, structure-derived scores and a target-conditioned prototype-similarity feature from ESM-2 embeddings, fitted on 1,846 of 2,630 labelled protein-target pairs across 24 targets. The central result is a measured applicability domain, with the regime reported for each candidate. In distribution the model reaches a held-out area under the receiver operating characteristic curve (AUROC) of 0.946 (95% confidence interval 0.920-0.969); a fresh campaign on a known target gives 0.70-0.76, and the leakage-free nested cross-validated estimate is 0.895. The top-ranked 10% is enriched 4.65-fold over the 17.1% test-set binding rate in distribution, and 1.7 to 3.6-fold when a design method or author is held out. Performance falls to near chance for a target held out of training and to chance for an independent external collection of binders. The new-target case is partly recoverable: over 100 support draws, adding two labelled binders and two non-binders to the prototype database raises mean AUROC from 0.574 to 0.685 without retraining, with draws from 0.302 to 0.994. The model classifies binding rather than ranking affinity, and its nominations have not been tested prospectively.Scientific contribution We give a quantitative applicability domain for de novo binder prioritization, mapping performance across four generalization axes with negative controls, leakage audits and grouped prospective splits, so a practitioner knows which predictions to act on. We introduce a target-conditioned prototype-similarity feature from protein language model embeddings, which contributes more to the discriminative signal than any other feature block on a random split and lets a new target be added without retraining. Scope: AUROC 0.946 in distribution, 0.70-0.76 for a fresh campaign on a known target, and near chance for an unseen target until a few labels are supplied.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">从头设计结合物（de novo binder design）每轮活动会产生数千个候选序列，而实验成功率仍然较低，因此，对于已有标记候选物的靶点，开展一轮活动需要一种低成本的方法来决定测试哪些候选物。我们提出了RATAN-PBind（检索增强、靶点感知的蛋白质结合物提名），这是一种梯度提升模型，根据组成和物理化学描述符、设计方法先验、结构衍生分数以及来自ESM-2嵌入的靶点条件原型相似性特征，对候选结合物进行排序，并在24个靶点的2,630个标记蛋白-靶点对中的1,846个上进行了拟合。核心结果是一个实测的适用域，每个候选物都报告了其适用区间。在分布内，模型在留出集上的受试者工作特征曲线下面积（AUROC）达到0.946（95%置信区间0.920-0.969）；对已知靶点的新一轮活动为0.70-0.76，无泄漏嵌套交叉验证估计值为0.895。排名前10%的候选物在分布内富集了4.65倍，相对于测试集17.1%的结合率，而当设计方法或作者被留出时，富集倍数为1.7至3.6倍。对于训练中未见的靶点，性能降至接近随机水平，对于独立的外部结合物集合，性能降至随机水平。新靶点情况部分可恢复：在100次支持抽取中，向原型数据库添加两个标记结合物和两个非结合物，无需重新训练即可将平均AUROC从0.574提高到0.685，抽取范围从0.302到0.994。该模型分类结合性而非排序亲和力，其提名尚未经过前瞻性测试。科学贡献：我们为从头设计结合物的优先级排序提供了定量适用域，通过负对照、泄漏审计和分组前瞻性分割，在四个泛化轴上映射性能，使实践者知道哪些预测可以采取行动。我们引入了来自蛋白质语言模型嵌入的靶点条件原型相似性特征，该特征在随机分割中对判别信号的贡献超过任何其他特征块，并允许在不重新训练的情况下添加新靶点。范围：分布内AUROC为0.946，已知靶点的新活动为0.70-0.76，未见过靶点在提供少量标签前接近随机水平。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: RATAN-PBind: Retrieval-Augmented, Target-Aware Nomination of de novo protein binders within a characterized applicability domain</li>
+<li><strong>作者</strong>: Kartic; Choi, Jiwon; Park, Tae-Sik</li>
+<li><strong>单位</strong>: 未提供</li>
+<li><strong>期刊/平台</strong>: Journal of Cheminformatics</li>
+<li><strong>年份</strong>: 2026</li>
+<li><strong>论文类型</strong>: 研究论文（含方法开发与系统评估）</li>
+<li><strong>领域</strong>: 蛋白质-蛋白质相互作用预测、de novo 蛋白 binder 排序、适用域分析</li>
+<li><strong>关键词</strong>: de novo protein binders, applicability domain, ESM-2 embeddings, LightGBM, few-shot learning, retrieval-augmented prediction</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1186/s13321-026-01345-9</li>
+<li><strong>代码</strong>: protbind Python 包（已发布，具体仓库未提供）</li>
+<li><strong>数据</strong>: Proteinbase 数据集（Adaptyv Bio, 2026-01-28 版本, ODC-BY 许可）</li>
+<li><strong>阅读日期</strong>: 2026-12-04</li>
+<li><strong>在课题方向中的位置</strong>: 该文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>序列-结构特征融合的 binder 预测与排序</strong>方向。它不直接做结构预测或生成，而是作为<strong>实验前筛选/排序层</strong>，与 RFdiffusion、BindCraft 等生成工具互补。其核心贡献在于<strong>系统刻画适用域（applicability domain）</strong>——这是该课题中常被忽视但实际决定方法可用性的关键问题。对从事 binder 设计、分子对接、MD 模拟排序的读者，其「检索增强原型相似度特征」和「少样本扩展协议」具有直接可迁移性。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>该文构建了一个基于 LightGBM 的 de novo 蛋白 binder 预测器 RATAN-PBind，通过 ESM-2 嵌入计算目标特异性原型相似度特征，在已知目标上达到 AUROC 0.946（嵌套交叉验证 0.895），但对未见目标降至 0.54–0.57，对独立外部数据集降至 0.503，并据此明确了模型可用的适用域边界。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 在 de novo 蛋白 binder 设计中，给定一个已有少量标记候选的目标，如何对新的候选序列进行<strong>排序</strong>（而非生成），使得实验测试优先级最大化？</li>
+<li><strong>为什么重要</strong>: 实验结合成功率仅 17.8%，测试所有候选不现实；需要一个计算上廉价的预筛选器来排序实验队列。</li>
+<li><strong>现有方法不足</strong>: </li>
+<li>基于结构预测（AlphaFold2/RoseTTAFold）的筛选需要折叠每个候选，计算成本高（分钟到小时/复合物）。</li>
+<li>现有序列模型（如 ESM-2 微调）缺乏对<strong>适用域</strong>的系统刻画，用户不知道预测在何时可信。</li>
+<li>随机划分的 train/test 会高估泛化性能（已有文献指出序列相似性控制的重要性）。</li>
+<li><strong>精确研究问题</strong>: 能否构建一个仅需序列输入的 binder 排序模型，使其在<strong>已知目标的新一轮设计</strong>中保持高排序能力，同时明确告知用户在<strong>新目标</strong>或<strong>外部数据集</strong>上预测何时失效？</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络为「经外部核验」+「仅本文框架」混合，具体标注见各阶段）</p>
+<ol>
+<li><strong>早期计算筛选（2010s）</strong>: 基于 docking 评分（如 ZDOCK、HADDOCK）或手工理化描述符（氨基酸组成、疏水性等）。优点：可解释、计算快；缺点：精度低，无法捕捉序列-结构-功能复杂关系。</li>
+<li><strong>深度结构预测时代（2020-2023）</strong>: AlphaFold2/RoseTTAFold 的出现使结构预测精度大幅提升。RFdiffusion、BindCraft 等生成工具可产出数千候选。筛选策略转向折叠候选并用 ipTM/ipSAE 等界面置信度排序。优点：结构信息丰富；缺点：计算成本高，且元分析显示 per-target 精度差异大（0.1-1.0）。</li>
+<li><strong>蛋白质语言模型（2021-2024）</strong>: ESM-2 等 PLM 提供序列嵌入，可捕捉进化与结构信息。优点：单序列前向传播，计算极快；缺点：直接用于 binder 预测时，随机划分会高估性能，跨目标泛化差。</li>
+<li><strong>适用域意识（本文主张的位置）</strong>: 借鉴 QSAR 建模中的适用域概念，系统刻画模型在四种泛化轴（in-distribution、新设计方法、新目标、新数据集）上的表现，并给出每个预测的适用域标签。这是该文区别于以往工作的核心位置。</li>
+</ol>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验结合率低</td>
+<td>整体结合率仅 17.8%</td>
+<td>de novo 设计序列缺乏自然进化筛选，多数候选不结合</td>
+<td>Dataset 节, Table 1</td>
+</tr>
+<tr>
+<td>结构筛选成本高</td>
+<td>每个复合物需分钟到小时</td>
+<td>需要折叠 binder-target 复合物</td>
+<td>Methods 节（Boltz-2 特征块仅 40.8% 可用）</td>
+</tr>
+<tr>
+<td>随机划分高估性能</td>
+<td>随机划分 AUROC 0.946 vs 嵌套 CV 0.895</td>
+<td>同目标同设计方法的序列在 train/test 间高度相似</td>
+<td>Results 图 2, Table 6</td>
+</tr>
+<tr>
+<td>跨目标泛化失败</td>
+<td>新目标 AUROC 0.54–0.57</td>
+<td>目标间序列特征分布差异大，无共享 binder 模式</td>
+<td>Results 图 4, Table 6</td>
+</tr>
+<tr>
+<td>外部数据集失效</td>
+<td>独立数据集 AUROC 0.503</td>
+<td>不同来源的 de novo 设计分布不同，且存在重复序列</td>
+<td>Results 节, Table 6</td>
+</tr>
+<tr>
+<td>特征可解释性不足</td>
+<td>黑箱模型难以指导设计</td>
+<td>需要 SHAP 归因和语言模型解释</td>
+<td>Methods 节（Interpretation）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>: 构建一个 LightGBM 分类器，输入 470 维特征（序列组成、理化性质、ESM-2 嵌入、设计方法编码、目标特异性原型相似度），输出结合概率，并附带适用域标签。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>: 
+   - <strong>原型相似度特征（prototype similarity）</strong>：对每个目标，计算其训练集 binder 和非 binder 的 ESM-2 嵌入均值作为原型，候选序列与两个原型的余弦相似度及其比值构成判别特征。这本质上是<strong>检索增强</strong>——将训练集中的标记信息压缩为原型，使模型能感知目标特异性模式。
+   - <strong>适用域不是事后分析，而是模型的一部分</strong>：作者将泛化能力沿四个轴系统测量，并将适用域标签（in-domain / few-shot / extrapolation）作为每个预测的输出，而非仅报告平均性能。
+   - <strong>少样本恢复</strong>：新目标只需 2 个 binder + 2 个非 binder 即可从 0.57 提升到 0.70 AUROC，且无需重训练——原型更新即可。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]: 
+   - 在蛋白质-配体/蛋白质-蛋白质相互作用预测中，<strong>目标特异性信号往往比通用序列特征更强</strong>。原型相似度是一种轻量级、可解释、可增量更新的方式，比端到端微调更实用。
+   - <strong>性能数字脱离适用域无意义</strong>：该文展示同一模型在四种轴上的性能从 0.95 到 0.50 的跨度，提醒读者在评估任何 binder 预测器时，必须明确其适用边界。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: 候选 binder 氨基酸序列（10-800 aa）+ 目标标识符</li>
+<li><strong>输出</strong>: 结合概率 + 适用域标签（in-domain / few-shot / extrapolation）+ SHAP 解释 + 语言模型摘要</li>
+<li><strong>模块</strong>:
+  1. <strong>特征提取</strong>: 序列级（AAC、DPC、理化性质、ESM-2 嵌入）+ 目标级（原型相似度）+ 设计方法编码
+  2. <strong>模型</strong>: LightGBM（梯度提升树），类别不平衡用 scale_pos_weight
+  3. <strong>适用域判定</strong>: 基于目标在训练集中的 binder 数量（≥20 in-domain，2-19 few-shot，&lt;2 extrapolation）
+  4. <strong>解释模块</strong>: SHAP 值 + Llama-3.3-70b 生成自然语言摘要
+  5. <strong>生成模块</strong>: 遗传算法 + ESM-2 masked LM 设计（作为附加功能）</li>
+<li><strong>训练流程</strong>: 70/15/15 划分（按目标分层），CD-HIT 80% 序列相似性去重，原型在训练集内计算</li>
+<li><strong>推理流程</strong>: 序列 → ESM-2 嵌入 → 特征拼接 → LightGBM 预测 → 适用域标签 → SHAP 解释 → 语言模型摘要</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原型相似度特征（7 维）</td>
+<td>将候选与目标已知 binder/non-binder 的 ESM-2 均值比较</td>
+<td>捕捉目标特异性结合模式，是检索增强的核心</td>
+<td>输入：候选嵌入 + 目标原型；输出：cosine/l2/投影距离</td>
+<td>移除后 AUROC 从 0.946 降至约 0.887（作者在 Table 2 中报告 LightGBM+interface 为 0.896，原型为最大增益来源）</td>
+<td>[实测] 移除后 in-distribution AUROC 下降约 0.05-0.06</td>
+</tr>
+<tr>
+<td>设计方法编码（17 维）</td>
+<td>编码生成候选的设计方法及其历史成功率</td>
+<td>不同设计方法产出序列的 binder 率差异大</td>
+<td>输入：方法标识；输出：one-hot + 历史成功率</td>
+<td>移除后 author-held-out AUROC 下降 0.013</td>
+<td>[实测] 跨设计方法泛化时贡献中等</td>
+</tr>
+<tr>
+<td>结构特征块（Boltz-2, 12 维）</td>
+<td>界面置信度、ipTM 等</td>
+<td>提供结构信息</td>
+<td>输入：binder-target 序列；输出：折叠指标</td>
+<td>仅 40.8% 数据可用，中位数填充；单独使用 AUROC 0.682</td>
+<td>[预期] 对折叠友好的目标有增益，但覆盖率低限制了实用性</td>
+</tr>
+<tr>
+<td>ESM-2 嵌入（1280 维 → 降维）</td>
+<td>序列的进化-结构表示</td>
+<td>捕捉序列深层特征</td>
+<td>输入：序列；输出：1280 维向量</td>
+<td>单独使用 AUROC 约 0.85</td>
+<td>[预期] 移除后模型依赖手工特征，性能下降</td>
+</tr>
+<tr>
+<td>适用域判定器</td>
+<td>基于目标 binder 数量分类</td>
+<td>告知用户预测可信度</td>
+<td>输入：目标在训练集中的 binder 数；输出：in-domain/few-shot/extrapolation</td>
+<td>Table 6 显示三档性能 0.895/0.70/0.54</td>
+<td>[预期] 移除后用户无法判断预测是否可信</td>
+</tr>
+<tr>
+<td>SHAP 解释 + LLM 摘要</td>
+<td>生成自然语言解释</td>
+<td>非专家用户理解预测依据</td>
+<td>输入：SHAP 值；输出：文本摘要</td>
+<td>87% 引用 grounded（n=24）</td>
+<td>[预期] 移除后可用性下降，但不影响预测精度</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<ol>
+<li>
+<p><strong>原型定义</strong>：
+   p⁺ = (1/N⁺) Σ eᵢ (训练集 binder 嵌入均值)
+   p⁻ = (1/N⁻) Σ eⱼ (训练集 non-binder 嵌入均值)</p>
+</li>
+<li>
+<p><strong>原型相似度特征</strong>：
+   - proto_cos_pos = cos(e, p⁺)
+   - proto_cos_neg = cos(e, p⁻)
+   - proto_l2_pos = ‖e − p⁺‖₂
+   - proto_disc_proj = e·(p⁺ − p⁻) / ‖p⁺ − p⁻‖
+   - proto_ratio = proto_cos_pos / (proto_cos_neg + ε)</p>
+</li>
+</ol>
+<p>直觉：proto_ratio 衡量候选更接近 binder 原型还是 non-binder 原型，是判别力最强的单一特征。</p>
+<ol start="3">
+<li>
+<p><strong>类别不平衡处理</strong>：scale_pos_weight = N_nonbinder / N_binder（XGBoost/LightGBM 参数）</p>
+</li>
+<li>
+<p><strong>评估指标</strong>：AUROC、AUPRC、F1、MCC、ECE（10 bins）</p>
+</li>
+</ol>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>: Proteinbase（Adaptyv Bio, 2026-01-28 版），5,253 个 de novo 设计蛋白，2,630 个带标记的蛋白-靶标对，24 个靶标，60+ 种设计方法。结合率 17.8%。最大靶标 Nipah G（1,030 对）和 EGFR（826 对）。</li>
+<li><strong>划分</strong>: 70/15/15（1,846/392/392），按靶标分层，CD-HIT 80% 去重。</li>
+<li><strong>基线</strong>: 逻辑回归、随机森林、XGBoost、LightGBM（无原型）、ESM-2 微调、深度模型（MLP、多任务、注意力）。</li>
+<li><strong>外部验证</strong>: Overath et al. 元分析（913 对，去重后 571 对，5 个共享靶标）；SKEMPI 2.0（3,796 个突变，271 个复合物）。</li>
+<li><strong>评测协议</strong>: 1000 次 bootstrap 95% CI；嵌套 5×3 折交叉验证（原型在训练折内计算）；配对 bootstrap 显著性检验。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型选择</td>
+<td>LightGBM 优于其他模型族</td>
+<td>7 个基线 vs LightGBM+Proto</td>
+<td>LightGBM+Proto AUROC 0.946，最优</td>
+<td>梯度提升树适合此特征集</td>
+<td>深度模型可能在小数据上欠拟合</td>
+<td>Table 2</td>
+</tr>
+<tr>
+<td>原型特征消融</td>
+<td>原型相似度是主要增益来源</td>
+<td>463 特征 vs 470 特征</td>
+<td>+0.059 AUROC（随机划分）</td>
+<td>原型特征携带强目标特异性信号</td>
+<td>跨目标时增益缩小至 +0.015</td>
+<td>Table 2, Table S1</td>
+</tr>
+<tr>
+<td>嵌套 CV</td>
+<td>随机划分高估性能</td>
+<td>嵌套 CV vs 单次划分</td>
+<td>0.895 ± 0.006 vs 0.946</td>
+<td>存在一定程度的序列泄漏</td>
+<td>泄漏程度小于预期（0.05）</td>
+<td>Table 6</td>
+</tr>
+<tr>
+<td>跨设计方法</td>
+<td>新设计方法泛化</td>
+<td>leave-author/method-out</td>
+<td>0.70–0.76</td>
+<td>模型对已知目标的新设计方法有一定泛化</td>
+<td>性能显著低于 in-distribution</td>
+<td>Table 6</td>
+</tr>
+<tr>
+<td>跨目标</td>
+<td>新目标零样本</td>
+<td>leave-one-target-out</td>
+<td>0.54–0.57</td>
+<td>零样本跨目标不可行</td>
+<td>目标特异性信号不可迁移</td>
+<td>Table 6</td>
+</tr>
+<tr>
+<td>少样本恢复</td>
+<td>少量标记可恢复性能</td>
+<td>k=0,1,2,5,10</td>
+<td>k=2 达 0.70，k=10 达 0.73</td>
+<td>原型机制支持少样本扩展</td>
+<td>恢复上限约 0.73，低于 in-domain 0.895</td>
+<td>Table 7, 图 5</td>
+</tr>
+<tr>
+<td>外部数据集</td>
+<td>跨数据集迁移</td>
+<td>Overath 去重后 571 对</td>
+<td>序列模型 AUROC 0.730 vs 折叠方法 0.733–0.788</td>
+<td>序列模型与折叠方法相当</td>
+<td>原型增强模型在外部数据上 per-target 为 chance</td>
+<td>Table S11, S12</td>
+</tr>
+<tr>
+<td>结构验证</td>
+<td>预测与结构证据一致</td>
+<td>PD-L1 折叠复合物</td>
+<td>binder ipTM 0.914 vs non-binder 0.660</td>
+<td>预测与结构置信度一致</td>
+<td>样本量小（12 个复合物）</td>
+<td>图 8</td>
+</tr>
+<tr>
+<td>能量验证</td>
+<td>MM-GBSA 区分 binder</td>
+<td>单轨迹 MM-GBSA</td>
+<td>binder −69 至 −85 kcal/mol</td>
+<td>能量有利</td>
+<td>加扰对照评分相当，噪声大</td>
+<td>图 8</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 该模型解决的是<strong>排序/筛选</strong>问题，而非生成或亲和力预测。它输出的是结合概率的排序，而非定量亲和力。</li>
+<li><strong>适用域边界</strong>: 模型仅在目标已存在于训练集（in-domain）或已有少量标记（few-shot）时可靠。对全新目标（零样本）预测接近随机。</li>
+<li><strong>外部数据限制</strong>: 在独立数据集上，即使有目标重叠，per-target 性能也降至 chance 水平，说明跨数据集迁移不可靠。</li>
+<li><strong>亲和力盲区</strong>: 模型不预测亲和力（Spearman ρ ≈ 0.02 vs 序数标记），不能用于亲和力成熟化。</li>
+<li><strong>结构验证的局限</strong>: 结构/能量验证仅在 PD-L1 一个靶标上进行，样本量小，不能推广到所有靶标。</li>
+<li><strong>正确表述</strong>: RATAN-PBind 是一个<strong>在已知目标上有效的 binder 排序工具</strong>，其适用域为「目标已有 ≥2 个标记 binder 且候选来自相似设计分布」。超出此范围，预测不可信。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无前瞻性湿实验验证</td>
+<td>所有评估基于历史数据，未进行新设计的前瞻性测试</td>
+<td>"a prospective test on a fresh campaign is the natural next step"</td>
+<td>Conclusions 节</td>
+</tr>
+<tr>
+<td>二值标签限制</td>
+<td>标签为结合/不结合，无法区分弱结合与强结合</td>
+<td>需要更细粒度的亲和力标签</td>
+<td>Conclusions 节</td>
+</tr>
+<tr>
+<td>结构/界面注释覆盖率低</td>
+<td>仅 40.8% 数据有 Boltz-2 注释，且集中在 Nipah G</td>
+<td>需要更多靶标的结构注释</td>
+<td>Methods 节</td>
+</tr>
+<tr>
+<td>跨数据集迁移失败</td>
+<td>外部数据集 per-target 为 chance</td>
+<td>需要跨数据集的标准化协议</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>语言模型解释的忠实度</td>
+<td>13% 引用为幻觉，方向正确率 84%</td>
+<td>改进提示策略或使用更强模型</td>
+<td>Results 节（Interpretation）</td>
+</tr>
+<tr>
+<td>生成模块未验证</td>
+<td>设计模块的产物未经过实验测试</td>
+<td>需要湿实验验证设计产物</td>
+<td>Results 节（Generative design）</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原型相似度特征可能过度依赖训练集分布</td>
+<td>当训练集 binder 与非 binder 的 ESM-2 嵌入可分时，原型特征有效；若嵌入空间无区分性，特征失效</td>
+<td>该特征是模型核心，其失效条件未充分探索</td>
+<td>在不同嵌入空间（如 ESM-2 不同层、ProtT5）上重复消融实验</td>
+<td>Table 2, 图 3</td>
+</tr>
+<tr>
+<td>适用域阈值（≥20/2-19/&lt;2）是人为设定</td>
+<td>作者承认是"conventions chosen for usability, not transitions found in the data"</td>
+<td>用户可能误将阈值视为数据驱动的边界</td>
+<td>在更多靶标上系统扫描阈值，检验性能跳变点</td>
+<td>Results 节（Applicability regime）</td>
+</tr>
+<tr>
+<td>外部验证的公平性存疑</td>
+<td>外部数据集的靶标与训练集靶标重叠，但 per-target 仍为 chance，可能反映数据分布差异而非模型缺陷</td>
+<td>跨数据集迁移的失败可能被过度解读为模型局限</td>
+<td>在更多公开数据集上重复，控制靶标重叠程度</td>
+<td>Table S11, S12</td>
+</tr>
+<tr>
+<td>与折叠方法比较不完整</td>
+<td>序列模型与折叠方法在外部数据上相当，但未比较计算成本、延迟、可扩展性</td>
+<td>实际部署时计算成本是关键因素</td>
+<td>系统比较端到端延迟和吞吐量</td>
+<td>Table S12</td>
+</tr>
+<tr>
+<td>语言模型解释的评估标准主观</td>
+<td>87% grounded 的评估基于人工判断，未报告评估者间一致性</td>
+<td>解释质量评估需要更客观的标准</td>
+<td>使用自动评估指标（如 ROUGE、事实一致性）</td>
+<td>Results 节（Interpretation）</td>
+</tr>
+<tr>
+<td>生成模块与预测模块的耦合未验证</td>
+<td>设计模块用预测器作为适应度函数，但预测器的误差可能被放大</td>
+<td>设计-预测闭环的可靠性未测试</td>
+<td>将设计产物进行湿实验验证，比较预测与实验的一致性</td>
+<td>Results 节（Generative design）</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>原型相似度（Prototype Similarity）作为轻量级目标适配机制</strong>：将训练集标记样本的嵌入均值作为原型，计算候选与正负原型的相似度比作为特征。这种方法比端到端微调更轻量、可解释、可增量更新。<strong>可迁移到</strong>：分子对接打分函数重排序、MD 模拟轨迹的 binder/non-binder 分类、AlphaFold 置信度分数的校准。</p>
+</li>
+<li>
+<p><strong>适用域（Applicability Domain）的系统刻画</strong>：将泛化能力沿多个轴（in-distribution、新方法、新靶标、新数据集）显式测量，并将适用域标签作为模型输出的一部分。<strong>可迁移到</strong>：任何蛋白质-配体预测任务，在部署前明确「何时可信、何时不可信」。</p>
+</li>
+<li>
+<p><strong>少样本恢复协议</strong>：新靶标只需 2+2 个标记样本即可从 chance 提升到 0.70 AUROC，且无需重训练。<strong>可迁移到</strong>：新靶标的快速适配，特别是当实验标记成本高时。</p>
+</li>
+<li>
+<p><strong>特征分层与成本排序</strong>：作者按计算成本分层报告配置（序列级 → 设计方法 → 结构级），让用户根据预算选择。<strong>可迁移到</strong>：设计筛选流程时，先跑低成本特征，再按需增加高成本特征。</p>
+</li>
+<li>
+<p><strong>类别不平衡下的评估</strong>：在 17.8% 结合率下，AUROC 可能乐观，AUPRC 和 top-k enrichment 更贴近实际决策。<strong>可迁移到</strong>：任何低正例率的筛选任务，评估指标应匹配决策场景。</p>
+</li>
+<li>
+<p><strong>LLM 作为解释层而非预测层</strong>：用 LLM 生成 SHAP 归因的自然语言摘要，但预测仍由判别模型完成。<strong>可迁移到</strong>：为湿实验科学家提供可读的筛选理由，而非直接让 LLM 做预测。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>: </li>
+<li><strong>BindCraft</strong>（生成工具，与本文互补——本文排序其产物）</li>
+<li><strong>RFdiffusion</strong>（生成工具，本文的排序层可与其对接）</li>
+<li><strong>AlphaFold2/RoseTTAFold 界面置信度筛选</strong>（本文的 Boltz-2 特征块即此类，但覆盖率低）</li>
+<li><strong>Overath et al. 2025 元分析</strong>（本文的外部验证基准，显示折叠方法在跨数据集时同样受限）</li>
+<li><strong>理论框架</strong>: </li>
+<li><strong>适用域概念</strong>源自 QSAR 建模（Tropsha 等），本文将其引入蛋白 binder 预测</li>
+<li><strong>原型网络</strong>（ProtoNet）思想在度量学习中的应用，本文将其简化为特征而非端到端</li>
+<li><strong>可组合方向</strong>:</li>
+<li>本文的排序器 + RFdiffusion/BindCraft 生成器 = 完整设计-筛选流水线</li>
+<li>本文的少样本协议 + 主动学习 = 新靶标快速适配</li>
+<li>本文的适用域分析 + MD 模拟 = 在模拟前预筛候选，减少计算浪费</li>
+<li><strong>冲突/张力</strong>:</li>
+<li>本文显示序列模型在跨数据集时失效，与「PLM 通用表示」的乐观预期形成张力</li>
+<li>本文的适用域分析结果（外部数据 chance）与「深度学习可泛化」的常见叙事冲突</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 适用域感知的 MD 模拟候选预筛
+   - <strong>来源局限/观察</strong>: 本文显示序列模型在适用域内有效，但 MD 模拟成本高，无法对所有候选进行
+   - <strong>核心假设</strong>: 在适用域内，序列模型的排序可以指导 MD 模拟的候选选择，且不会遗漏高潜力 binder
+   - <strong>初步方法</strong>: 对 in-domain 靶标，用 RATAN-PBind 排序候选，取 top-k 进行 MD 模拟；对比随机选择 + MD 模拟的命中率
+   - <strong>验证方式</strong>: 在已有实验标记的靶标上回顾性测试，比较 top-k 策略与随机策略的 MD 模拟命中率
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 原型相似度用于分子对接打分重排序
+   - <strong>来源局限/观察</strong>: 本文的原型相似度特征在蛋白 binder 上有效，但未测试小分子对接
+   - <strong>核心假设</strong>: 对已知靶标，小分子配体的原型相似度（基于已知活性分子的嵌入）可以重排序对接打分，提高富集因子
+   - <strong>初步方法</strong>: 用 ESM-2 或小分子嵌入（如 MolFormer）计算原型，与对接打分（如 Vina）融合，在 DUD-E 上测试
+   - <strong>验证方式</strong>: 对比纯对接打分与融合打分的 ROC-AUC 和富集因子
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 少样本 binder 适配的主动学习协议
+   - <strong>来源局限/观察</strong>: 本文显示 2+2 样本即可恢复部分性能，但未探索最优样本选择策略
+   - <strong>核心假设</strong>: 主动选择信息量最大的样本（如原型边界附近的候选）比随机选择更快恢复性能
+   - <strong>初步方法</strong>: 在 LOTO 设置下，比较随机采样、不确定性采样、原型距离采样的性能恢复曲线
+   - <strong>验证方式</strong>: 在多个靶标上重复，绘制 k=1-10 的性能曲线
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 跨数据集 binder 预测的域适应
+   - <strong>来源局限/观察</strong>: 本文显示跨数据集迁移失败，但未尝试域适应技术
+   - <strong>核心假设</strong>: 通过对抗训练或域自适应归一化，可以提升跨数据集的迁移性能
+   - <strong>初步方法</strong>: 在 Proteinbase 上训练，用 Overath 数据做目标域，尝试 DANN、CORAL 等域适应方法
+   - <strong>验证方式</strong>: 比较域适应前后的 per-target AUROC
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 适用域作为不确定性估计的替代
+   - <strong>来源局限/观察</strong>: 本文用目标 binder 数量作为适用域代理，但未与显式不确定性估计比较
+   - <strong>核心假设</strong>: 适用域标签与模型不确定性（如 MC-Dropout、深度集成）相关，但计算更廉价
+   - <strong>初步方法</strong>: 在测试集上比较适用域标签与不确定性估计的排序一致性
+   - <strong>验证方式</strong>: 计算 Spearman 相关性和校准曲线
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, methods, results, discussion, conclusions) with graphical abstract description and table/figure captions. Supplementary tables and figures referenced but not provided.</li>
+<li><strong>Assessment boundary</strong> Scientific validity, methodological soundness, reproducibility, and claims as supported by the provided text. No assessment of code functionality, web application performance, or supplementary material content beyond what is described.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present RATAN-PBind, a supervised machine learning model (LightGBM on 470 features) that prioritizes de novo protein binder candidates for targets with existing labelled data. The model combines ESM-2 embeddings with handcrafted sequence and structural features, including a novel target-conditioned prototype-similarity feature. The authors characterize the model's applicability domain across four generalization axes, report in-distribution AUROC of 0.946 (nested cross-validated 0.895), 0.70–0.76 for new campaigns on known targets, near-chance performance for held-out targets, and a few-shot protocol requiring only a handful of labels to reach ~0.70 AUROC. They also describe integrated interpretation and generative design modules.</li>
+<li><strong>Visible evidence base</strong> Main text with Tables 1–7, Figures 1–8 (captions and descriptions), and references to Supplementary Tables S1–S15 and Figures S1–S2. No raw data, code, or supplementary material were available for inspection.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary tables (S1–S15) and figures (S1–S2) are referenced throughout but not provided. The external validation dataset (Overath et al.) is described but not shown. No code, model weights, or reproducibility scripts were available. The graphical abstract contains quantitative claims (e.g., "4.65-fold top-decile enrichment") that are not fully traceable to specific tables in the main text.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This manuscript addresses a practically important problem: ranking de novo protein binder candidates for experimental testing. The authors are commendably honest about the model's limitations, particularly the stark drop in performance for held-out targets and the near-chance external transfer. The systematic characterization of the applicability domain, including leakage audits and negative controls, is a methodological strength that sets a good example for the field. However, the central scientific contribution is modest: the prototype-similarity feature is a simple mean-embedding retrieval mechanism, and the authors themselves show its advantage shrinks to within noise under leave-author-out splits. The few-shot results, while practically useful, are not benchmarked against simpler alternatives (e.g., fine-tuning a classifier on the support set). The external validation is presented as a failure case, which is honest but weakens the case for practical utility. The interpretation and generative modules are described with limited quantitative evaluation. Overall, the manuscript is technically sound but the novelty and impact are limited relative to the claims made.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational protein designers and experimental groups running de novo binder campaigns would find the applicability domain characterization and few-shot protocol practically useful. Researchers working on protein language model representations for interaction prediction would be interested in the prototype-similarity feature analysis. The negative results on target transfer and external datasets are informative for the broader community working on generalization in protein ML. The paper may also interest methodologists concerned with evaluation practices in protein ML, given the careful leakage audits.</li>
+<li><strong>Major strengths</strong>
+  1. Systematic and honest characterization of the applicability domain across four axes, with appropriate controls (label permutation, sequence-similarity bins, expression confound check).
+  2. Clear statement of the model's limitations, including near-chance zero-shot transfer and chance-level external performance, which is rare and valuable.
+  3. The few-shot protocol is practically relevant and clearly described, with explicit reporting of variance across support draws.
+  4. Reproducibility-oriented release (deterministic configuration, locked environments) is commendable.
+  5. The prototype-similarity feature is simple, interpretable, and shown to be the most informative input by SHAP.</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Scientific importance / novelty</li>
+<li><strong>Claim pointer</strong> The authors claim the prototype-similarity feature "captures binding signal, is the single most informative input by SHAP, and is not reducible to nearest-neighbour retrieval."</li>
+<li><strong>Evidence pointer</strong> Section "Controls and leakage audits", Table 4, Figure 3</li>
+<li><strong>Concern</strong> The claim that the prototype feature is "not reducible to nearest-neighbour retrieval" is not convincingly supported. The authors compare against a nearest-centroid baseline (AUROC 0.750), but this is a different method (centroid classification) than the prototype feature itself, which is a similarity to a mean embedding. The comparison shows the full model beats the centroid baseline, but this does not demonstrate that the prototype feature is not simply performing a form of nearest-neighbour retrieval. A more direct test would be to compare against a k-nearest-neighbour classifier on ESM-2 embeddings, or to ablate the prototype feature while retaining all other features and measure the drop. The current evidence is insufficient to support the strong claim of non-reducibility.</li>
+<li><strong>Why it matters</strong> The prototype feature is presented as a key novelty. If it is essentially a retrieval mechanism, the novelty claim is weakened, and the scientific contribution reduces to a well-engineered feature engineering exercise. The distinction matters for positioning the work relative to existing retrieval-augmented methods.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a direct comparison against a k-NN classifier on ESM-2 embeddings (with appropriate hyperparameter tuning) and report the performance difference. Alternatively, demonstrate that the prototype feature captures binding-relevant information beyond what a simple similarity search would provide, e.g., by showing that the model's performance degrades substantially when the prototype feature is removed while all other features are retained, and that this degradation is larger than what would be expected from removing a feature that merely encodes retrieval.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness / external validity</li>
+<li><strong>Claim pointer</strong> The authors state that on the external Overath benchmark, "a sequence model reaches AUROC 0.730 and AUPRC 0.352 on 3,760 of those designs (436 binders) on which the folding-based interface-confidence scores reported with that benchmark reach AUROC 0.733–0.788."</li>
+<li><strong>Evidence pointer</strong> Section "Independent and external validation", Table S12 (referenced, not provided)</li>
+<li><strong>Concern</strong> The external validation is presented in a way that is difficult to interpret. The sequence model is trained on the Overath labels in five-fold cross-validation, meaning it is supervised on the test distribution, whereas the folding scores are zero-shot. This is an unfair comparison that the authors acknowledge, but the presentation in the abstract and graphical abstract ("AUROC of 0.70 to 0.76 for fresh campaigns against known targets") conflates this external result with the more relevant leave-author-out result. The external result of 0.503 AUROC after de-duplication is buried in the text and not prominently displayed. The reader is left confused about what the model actually achieves on truly unseen data.</li>
+<li><strong>Why it matters</strong> The central practical claim is that the model is useful for ranking candidates in real campaigns. The external validation is the most realistic test of this claim, and it fails. The authors' framing obscures this failure, which undermines trust in the overall assessment of the model's utility.</li>
+<li>
+<p><strong>Resolution test</strong> Restructure the presentation of external validation to clearly separate (a) supervised transfer (model trained on Overath labels) from (b) zero-shot transfer (model trained on Proteinbase, tested on Overath). Report both clearly, with the zero-shot result as the headline external metric. If the zero-shot result is indeed at chance, state this prominently and discuss implications for the claimed applicability domain.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness / methodology</li>
+<li><strong>Claim pointer</strong> The authors claim the few-shot protocol "extends the model to a new target from a handful of labels without retraining."</li>
+<li><strong>Evidence pointer</strong> Section "Few-shot extension to new targets", Figure 5, Table 7</li>
+<li><strong>Concern</strong> The few-shot protocol is essentially adding support examples to the prototype database and re-scoring. This is a reasonable approach, but the authors do not compare against simpler baselines, such as: (a) training a logistic regression or small classifier on the support set alone (using ESM-2 embeddings), or (b) using the support set to fine-tune a small head on top of frozen ESM-2 embeddings. The reported AUROC of 0.70 at k=2 may be competitive, but without these baselines, the reader cannot assess whether the prototype mechanism is actually the best use of the support data. The variance across support draws is large (SD 0.160 at k=2), which further complicates interpretation.</li>
+<li><strong>Why it matters</strong> The few-shot capability is a key practical selling point. If a simpler method achieves similar or better performance, the contribution is diminished. The lack of baselines makes the claim of "extends the model" difficult to evaluate.</li>
+<li>
+<p><strong>Resolution test</strong> Add baseline comparisons for the few-shot setting: (a) a classifier trained only on the support set (e.g., logistic regression on ESM-2 embeddings), (b) a k-NN classifier on ESM-2 embeddings using the support set, and (c) the prototype similarity alone (already reported). Report AUROC and AUPRC for all methods at k=1, 2, 5, 10.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scientific importance / interdisciplinary readership</li>
+<li><strong>Claim pointer</strong> The authors state the model "is, to our knowledge, among the first binder predictors trained specifically on de novo designed sequences from standardized experimental campaigns with an explicit applicability domain and a few-shot deployment protocol."</li>
+<li><strong>Evidence pointer</strong> Section "The generalization gap, comparison with related tools, and limitations"</li>
+<li><strong>Concern</strong> The claim of being "among the first" is vague and not substantiated with a systematic comparison to prior work. The authors mention RFdiffusion, BindCraft, ESMFold, and ProteinMPNN as design tools, but do not discuss prior supervised predictors of binder likelihood (e.g., models trained on protein-protein interaction data, or on experimental binding screens). A more thorough literature review is needed to support the novelty claim. Additionally, the comparison to "related tools" is qualitative and does not include quantitative benchmarks against any existing predictor.</li>
+<li><strong>Why it matters</strong> The novelty claim is central to the paper's contribution. Without a rigorous comparison to prior work, the reader cannot assess whether the model advances the state of the art or merely applies known methods to a new dataset.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a table comparing RATAN-PBind against at least 2–3 existing supervised binder predictors (if available) on the same evaluation protocol, or clearly state why such comparison is not possible. At minimum, cite and discuss prior supervised approaches to binder prediction and explain the specific novelty relative to each.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M5</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness / reproducibility</li>
+<li><strong>Claim pointer</strong> The authors state that the model "reaches an AUROC of 0.946 on a random held-out split" and that this is the "released" model.</li>
+<li><strong>Evidence pointer</strong> Table 2, Section "Staged model performance"</li>
+<li><strong>Concern</strong> The reported AUROC of 0.946 is for a single random split, not averaged over multiple splits. The authors report a nested cross-validated estimate of 0.895, which is more reliable, but the headline number in the abstract and conclusions is the single-split 0.946. This is potentially misleading, as the single-split estimate is likely optimistic. The authors do report multi-seed stability for the deterministic configuration (SD &lt; 0.001), but this is for the same split, not across splits. The variance across different random splits is not reported.</li>
+<li><strong>Why it matters</strong> The headline performance metric should be the most robust estimate available. Reporting a single-split number as the primary result, while burying the more conservative nested estimate, overstates the model's performance.</li>
+<li>
+<p><strong>Resolution test</strong> Report the mean and standard deviation of the held-out test AUROC across at least 5–10 different random splits (with the same deterministic training configuration). Use the mean as the headline number, or clearly state that the nested cross-validated estimate is the primary result.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity / readability</li>
+<li><strong>Affected element</strong> Abstract and graphical abstract</li>
+<li><strong>Evidence pointer</strong> Graphical abstract description, Abstract</li>
+<li><strong>Issue</strong> The graphical abstract reports "4.65-fold top-decile enrichment" and "AUROC of 0.70 to 0.76 for fresh campaigns against known targets" without specifying which table or figure these numbers come from. The abstract similarly mixes in-distribution, leave-author-out, and external results without clear labels.</li>
+<li>
+<p><strong>Required correction</strong> Add explicit references to the relevant tables/figures in the graphical abstract, and in the abstract clearly label each performance number with its evaluation setting (e.g., "in-distribution held-out test", "leave-author-out", "external after de-duplication").</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness / methodology</li>
+<li><strong>Affected element</strong> Section "Dataset", Table 1</li>
+<li><strong>Evidence pointer</strong> Table 1, Section "Dataset"</li>
+<li><strong>Issue</strong> The dataset description notes that "Nipah glycoprotein G has 1,030 protein-protein pairs; the larger figure sometimes quoted (5,980) counts evaluation records, not pairs." This is useful, but the relationship between "pairs" and "evaluation records" is not explained. It is unclear whether multiple evaluation records per pair exist (e.g., replicates) and how these were handled in the modelling.</li>
+<li>
+<p><strong>Required correction</strong> Clarify the distinction between pairs and evaluation records, and state whether any aggregation was performed on multiple records per pair before modelling.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity / readability</li>
+<li><strong>Affected element</strong> Section "Interpretation module"</li>
+<li><strong>Evidence pointer</strong> Section "Interpretation module"</li>
+<li><strong>Issue</strong> The evaluation of the language model interpretation is limited to a single qualitative example and a faithfulness metric (87% grounded citations). The sample size (n=24 predictions) is small, and the metric is not compared against any baseline (e.g., random citation, or a simpler extractive summarizer).</li>
+<li>
+<p><strong>Required correction</strong> Provide a baseline comparison for the faithfulness metric (e.g., random feature selection) and discuss the limitations of the small sample size.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness / methodology</li>
+<li><strong>Affected element</strong> Section "Generative design module"</li>
+<li><strong>Evidence pointer</strong> Section "Generative design module"</li>
+<li><strong>Issue</strong> The generative design module is described as producing sequences with "higher predicted binding probability" and "favourable independent structural confidence," but no quantitative results are shown in the main text. The single example (nipah glycoprotein G, ipTM 0.788) is anecdotal.</li>
+<li>
+<p><strong>Required correction</strong> Provide a quantitative summary of the generative module's performance across multiple seeds or targets, or clearly state that the module is a proof-of-concept with limited evaluation.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity / readability</li>
+<li><strong>Affected element</strong> Section "Applicability regime"</li>
+<li><strong>Evidence pointer</strong> Section "Applicability regime"</li>
+<li><strong>Issue</strong> The thresholds for the applicability regime (≥20 binders = in-domain, 2–19 = few-shot, &lt;2 = extrapolation) are described as "conventions chosen for usability, not transitions found in the data." This is honest, but the choice of 20 is not justified. The smooth curve in Figure 5 suggests a gradual improvement, so the binary regime labels may be misleading.</li>
+<li><strong>Required correction</strong> Consider reporting the continuous relationship between support size and expected performance (as in Figure 5) as the primary guidance, and present the regime labels as a simplified summary with the caveat that they are conventions.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the prototype-similarity feature is "not reducible to nearest-neighbour retrieval" is not adequately supported by the provided evidence (R1-M1).</li>
+<li>The external validation result of 0.503 AUROC after de-duplication is presented in a way that obscures its significance; the claim of "0.70 to 0.76 for fresh campaigns against known targets" in the abstract may be misinterpreted as applying to external data (R1-M2).</li>
+<li>The claim of being "among the first binder predictors trained specifically on de novo designed sequences" is not substantiated with a systematic comparison to prior work (R1-M4).</li>
+<li>The headline AUROC of 0.946 is from a single split and may be optimistic; the more conservative nested cross-validated estimate (0.895) is not given equal prominence (R1-M5).</li>
+<li>The generative module's effectiveness is not quantitatively demonstrated beyond a single example.</li>
+<li>The language model interpretation faithfulness is evaluated on a small sample (n=24) without baseline comparison.</li>
+<li>The applicability regime thresholds (20 binders) are arbitrary conventions, not data-driven.</li>
+<li>The relationship between "pairs" and "evaluation records" in the dataset is unclear.</li>
+<li>All claims regarding supplementary tables (S1–S15) and figures (S1–S2) are not assessable from the provided material.</li>
+</ul>
+<h2>Assessment against Nature-style criteria</h2>
+<ul>
+<li><strong>Originality</strong>: Moderate. The prototype-similarity feature is a simple and interpretable idea, but it is essentially a form of retrieval-augmented classification that has been explored in other domains. The systematic applicability domain characterization is a methodological contribution, but the underlying modelling approach (gradient-boosted trees on embeddings plus handcrafted features) is not novel. The honest reporting of negative results is commendable but does not in itself constitute originality.</li>
+<li><strong>Scientific importance</strong>: Moderate. The problem of ranking de novo binder candidates is practically important, and the few-shot protocol could be useful. However, the model's failure to transfer to new targets or external datasets limits its scientific impact. The paper's main value may be as a cautionary tale about the limits of supervised binder prediction, rather than as a solution.</li>
+<li><strong>Interdisciplinary readership</strong>: Limited. The paper is written for a specialized audience of computational protein designers and ML practitioners. The methods and evaluation are technical, and the applicability domain framework, while useful, is not framed in a way that would engage a broader biological or clinical audience.</li>
+<li><strong>Technical soundness</strong>: Generally sound. The evaluation protocol is careful, with appropriate controls and leakage audits. The use of bootstrap confidence intervals and paired tests is appropriate. However, the lack of baseline comparisons in the few-shot setting and the single-split headline number are weaknesses. The external validation is methodologically problematic in its current framing.</li>
+<li><strong>Readability for nonspecialists</strong>: Below average. The paper is dense and assumes significant background in both protein ML and experimental binder characterization. The abstract and graphical abstract mix multiple evaluation settings without clear labels, which would confuse a nonspecialist. The applicability domain concept is explained, but the practical implications are not made accessible.</li>
+</ul>
+<h2>Recommendation posture</h2>
+<p>Supportive if technical concerns are resolved. The manuscript addresses a relevant problem with a careful evaluation framework, and the honest reporting of limitations is a strength. However, the novelty claim regarding the prototype feature needs to be substantiated with stronger evidence, the external validation needs to be reframed to avoid misleading impressions, and the few-shot results need baseline comparisons. The headline performance metric should be the more robust nested cross-validated estimate. If these issues are addressed, the paper could make a useful contribution to the field, particularly as a reference for evaluation practices in binder prediction.</p></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

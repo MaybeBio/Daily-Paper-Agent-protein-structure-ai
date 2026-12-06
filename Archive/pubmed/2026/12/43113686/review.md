@@ -1,0 +1,106 @@
+## Review setup
+- **Input scope** Full manuscript text, including abstract, introduction, results, discussion, methods, and figure captions. Supplementary information referenced but not provided.
+- **Assessment boundary** Scientific validity, methodological soundness, novelty, and significance of the claims made in the manuscript. Assessment is limited to the provided text; supplementary figures, tables, and algorithms are referenced but not available for direct evaluation.
+- **Shared manuscript claim summary** The authors present IDPForge, a transformer-based diffusion model that generates all-atom conformational ensembles for intrinsically disordered proteins (IDPs) and intrinsically disordered regions (IDRs) within folded domains. The model is claimed to outperform existing methods in agreement with NMR and SAXS experimental data, require no sequence-specific training, and support inference-time guidance with experimental restraints.
+- **Visible evidence base** Main text, Tables 1-3, Figures 1-4, and Methods section. Supplementary figures, tables, and algorithms are referenced but not provided.
+- **Missing materials affecting confidence** Supplementary Information (Figures S1-S12, Tables S1-S2, Algorithms S1-S3, Equations S1-S11), which contain critical details on training data, hyperparameters, back-calculator implementations, and additional benchmark results. Without these, several claims cannot be fully verified.
+
+## Reviewer
+- **Overall assessment** The manuscript presents a potentially valuable contribution to the field of IDP/IDR conformational sampling. The core idea of adapting a protein language model architecture to a diffusion framework for disordered proteins is timely and relevant. The reported benchmark results, if reproducible, suggest that IDPForge achieves state-of-the-art performance across multiple experimental data types. However, the manuscript has several significant weaknesses that must be addressed. The comparison with existing methods is confounded by training data overlap, the statistical analysis is incomplete, and the novelty relative to existing diffusion-based approaches (e.g., IDPFold, AlphaFlow) is not clearly delineated. The claim of "no sequence-specific training" is somewhat misleading given the model is trained on a large corpus of disordered sequences. The IDR-with-folded-domain results are promising but limited to a small number of test cases. The manuscript would benefit from a clearer articulation of the methodological advances over prior work and a more rigorous, unbiased evaluation protocol.
+- **Who would be interested in the results, and why** Computational biophysicists and structural biologists studying intrinsically disordered proteins and regions. Researchers developing generative models for biomolecular conformations. Experimentalists using NMR, SAXS, or smFRET who need tools to generate ensembles consistent with their data. The open-source availability of the tool will also appeal to the broader integrative modeling community.
+- **Major strengths**
+  1. The methodological approach of combining a protein language model (ESM2) with a diffusion framework is a sensible and potentially powerful design choice, leveraging existing strengths in sequence representation.
+  2. The evaluation against multiple experimental data types (CS, JC, NOE, PRE, Rg) on a reasonably sized test set (32 IDPs) is more comprehensive than many prior studies.
+  3. The demonstration of inference-time guidance with experimental restraints, without additional training, is a practically useful feature.
+  4. The zero-shot generation of IDRs within folded domains addresses a significant gap in current modeling tools.
+  5. The manuscript is generally well-written and the methodological details are presented with sufficient clarity for reproduction.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness / Evaluation fairness
+  - **Claim pointer** The claim that IDPForge outperforms existing methods on NMR data (Table 1) is undermined by the acknowledged training data overlap for several baselines.
+  - **Evidence pointer** Results section, Table 1, paragraph discussing training data overlap.
+  - **Concern** The authors state that 13 of 32 test proteins were in CALVADOS training data, 9 in IDPFold, and 13 in IDPGan, while IDPForge had less than 30% overlap. This creates a significant bias in favor of IDPForge. The comparison is not a fair test of generalization. The authors acknowledge this but dismiss it as "still useful." This is not acceptable for a claim of superiority. The evaluation protocol must be made fair, either by retraining baselines on non-overlapping data or by restricting the comparison to a subset of proteins where no method has seen training data.
+  - **Why it matters** The central claim of the paper is that IDPForge produces ensembles with better experimental agreement than existing methods. If the comparison is biased, this claim is not established. The scientific community relies on fair benchmarks to choose between methods.
+  - **Resolution test** Provide a comparison on a subset of test proteins where none of the methods (including IDPForge) have seen training data. Alternatively, retrain the baseline methods on the same training set as IDPForge (minus test proteins) and re-run the benchmark. If IDPForge still outperforms, the claim is strengthened.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness / Statistical rigor
+  - **Claim pointer** The claim that IDPForge shows "excellent agreement" and "outperforms" is based on averaged scores without a clear statistical significance test across all metrics.
+  - **Evidence pointer** Results section, Tables 1-3, Supplementary Figures S6-S7.
+  - **Concern** The authors mention a Wilcoxon signed-rank test in the text and refer to Supplementary Figures S6 and S7, but the main text does not report the results of this test for the key comparisons in Tables 1 and 2. The X-EISD scores are normalized, but the variance across proteins and the statistical significance of the ranking differences are not presented in the main text. A simple average of normalized scores can be misleading if the distribution is skewed.
+  - **Why it matters** Without a proper statistical test, the reader cannot assess whether the observed differences in performance are meaningful or within noise. The claim of "outperforming" requires statistical support.
+  - **Resolution test** Report the p-values from the Wilcoxon signed-rank test for the pairwise comparisons between IDPForge and each baseline method for the total X-EISD score and for each individual data type. Include these results in the main text or a main-text table.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Originality / Novelty
+  - **Claim pointer** The claim that IDPForge represents a novel approach is not fully supported by the description of related work.
+  - **Evidence pointer** Introduction section, Discussion section.
+  - **Concern** The authors mention IDPFold and AlphaFlow as related diffusion-based methods but do not clearly articulate the specific architectural or methodological differences that constitute the novel contribution of IDPForge. The use of ESM2 features is mentioned, but the ablation study (referenced in Methods) is not presented in the main text. The claim of "shedding the limitations of generic generative models" needs a more explicit comparison of the architectural innovations.
+  - **Why it matters** For a Nature Communications paper, the novelty must be clearly established. If IDPForge is essentially an incremental adaptation of existing diffusion models with a different backbone, the significance is diminished.
+  - **Resolution test** Add a dedicated section or figure in the main text that explicitly compares the architecture of IDPForge with IDPFold and AlphaFlow, highlighting the key differences. Present the results of the ablation study (e.g., with and without ESM2 features) in the main text to demonstrate the contribution of each component.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness / Validation
+  - **Claim pointer** The claim that IDPForge generates physically realistic ensembles is only weakly supported.
+  - **Evidence pointer** Results section, Supplementary Figure S1.
+  - **Concern** The validation of bond, angle, and torsion statistics is relegated to a supplementary figure. The main text does not provide a quantitative comparison of these properties against experimental or theoretical expectations. The statement that the model "captures the correct connectivity" is vague. A more rigorous validation of the local geometry is needed.
+  - **Why it matters** A generative model that produces unphysical geometries would be of limited use. The reader needs to be convinced that the generated ensembles are chemically plausible.
+  - **Resolution test** Move the structural validation to the main text or provide a quantitative summary in the main text (e.g., average deviations from ideal bond lengths/angles, Ramachandran outlier percentages). Compare these statistics against those from a well-established method like a short MD simulation.
+  - **Concern ID** R1-M5
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness / Reproducibility
+  - **Claim pointer** The claim that IDPForge is a general-purpose tool is not fully supported by the limited demonstration of IDR-with-folded-domain generation.
+  - **Evidence pointer** Results section, Figures 2-3, Discussion section.
+  - **Concern** The zero-shot generation of IDRs is demonstrated on only a few cases (ABL2, SLC26A9, PRAME20, Cullin-1, HuPrP, IL-6). The authors do not discuss the limitations of this approach, such as the maximum size of the folded domain that can be handled, the accuracy of the folded domain structure required, or potential artifacts at the junction between folded and disordered regions. The claim that this is a "general" capability is premature.
+  - **Why it matters** The ability to model IDRs in context is a key selling point of the method. If it only works for small or specific cases, the practical impact is limited.
+  - **Resolution test** Provide a more systematic evaluation of the IDR-with-folded-domain capability, including a discussion of failure cases and limitations. Test on a larger and more diverse set of proteins with IDRs of varying lengths and positions.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract states the model "does not require sequence-specific training" which is technically true but could be misinterpreted as "no training at all." The model is trained on a large dataset.
+  - **Required correction** Rephrase to "does not require per-sequence fine-tuning" or "is trained once on a diverse dataset and can be applied to new sequences without additional training."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity / Completeness
+  - **Affected element** Results section, Table 1
+  - **Evidence pointer** Table 1
+  - **Issue** The table reports "Normalized X-EISD score" but the normalization procedure is only described in the supplementary. A brief description in the table caption or main text would improve readability.
+  - **Required correction** Add a sentence to the Table 1 caption explaining the normalization procedure (e.g., "Scores are normalized per protein between 0 and 1 using Eq. S11").
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Methods section, Data preparation
+  - **Evidence pointer** Methods section, Data preparation
+  - **Issue** The authors state that the training set includes "CASP12 folded states from SidechainNet" but do not specify the exact number of folded proteins used or the balance between folded and disordered training data.
+  - **Required correction** Provide the exact counts of folded and disordered training sequences.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Results section, Figure 2
+  - **Evidence pointer** Figure 2
+  - **Issue** The figure caption mentions "Minor β-sheets variations of the modeled folded domains of SLC26A9 STAS domain" but this is not discussed in the main text.
+  - **Required correction** Either elaborate on this observation in the main text or remove it from the caption.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Discussion section
+  - **Evidence pointer** Discussion section
+  - **Issue** The discussion of limitations is brief. The authors mention computational cost but do not discuss potential biases in the training data or the model's behavior on sequences with unusual amino acid compositions.
+  - **Required correction** Expand the limitations paragraph to address these points.
+
+## Risk / unsupported claims
+- The claim of "outperforming all other methods" on NMR data is not fully supported due to the training data overlap bias in the benchmark.
+- The claim that IDPForge "maintains the folded domains" during IDR generation is based on visual inspection of RMSD values; a quantitative comparison of folded domain stability across the ensemble is not provided.
+- The claim that the model "does not require sequence-specific training" is technically correct but could be misleading without clarification.
+- The generalizability of the IDR-with-folded-domain approach to larger systems or multi-domain proteins is not demonstrated.
+- The performance of IDPForge on IDRs longer than 200 residues is not addressed, given the stated training limit.
+- The claim of "excellent agreement" with chemical shift data is based on chi-squared values that are within the uncertainty of the back-calculator, which is a weak criterion.

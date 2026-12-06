@@ -1,0 +1,78 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors compare AlphaFold2 (AF2) ensembles generated at eight MSA depths against deposited apo molecular dynamics (MD) simulations of five human class A GPCRs, using three feature spaces and calibrated reference distributions. They report that most receptor-setting combinations assign all predictions to one MD-derived cluster, that predictions at the 32:320 alignment cap exceed reference thresholds in distance principal components for four receptors, that all 40 ensembles exceed a random-frame reference for backbone torsional divergence, that 17 ensembles fall within the reference range of contiguous 20-ns windows, that paired resampling supports improved Cartesian motion agreement at 32:320 relative to the deepest cap, and that a harmonic model of the MD mean exceeds the best AF2 subspace overlap in four receptors. The authors conclude that AF2 captures selected motion features while sampling a restricted range of MD conformations.
+- **Visible evidence base** Abstract text only; no methods, figures, tables, or statistical details are available
+- **Missing materials affecting confidence** Full manuscript, methods description, all figures and tables, supplementary materials, exact statistical test specifications, definitions of feature spaces, details of the harmonic model, and the complete set of numerical results
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable comparison between AF2-generated ensembles and MD-derived conformational distributions for GPCRs, a topic of considerable interest to the structural biology and computational biophysics communities. The authors report a nuanced conclusion, namely that AF2 captures some motion features but does not reproduce the full conformational distribution. However, the abstract alone provides insufficient detail to evaluate the robustness of the methods, the validity of the statistical comparisons, or the generalizability of the findings. Several claims are stated without supporting numerical values or methodological specifics, and the relationship between the different reference thresholds and the biological significance of the results remains unclear. The work appears promising but is not fully assessable from the supplied material.
+- **Who would be interested in the results, and why** Computational structural biologists, GPCR researchers, and developers of protein structure prediction methods would be interested. The work addresses whether AF2 can generate conformational ensembles that reflect the dynamic range of GPCRs, which is directly relevant to understanding receptor signaling and to using predicted structures in drug discovery and mechanistic studies. The comparison between AF2 and MD also informs the community about the complementary strengths and limitations of these two approaches.
+- **Major strengths** The study addresses a timely and important question about the conformational diversity of AF2 predictions relative to MD simulations. The use of multiple MSA depths, three feature spaces, calibrated reference distributions, and multiple receptors and replicate trajectories suggests a systematic and rigorous design. The conclusion is balanced, acknowledging both the recovery of selected motion features and the restricted sampling of conformational space, rather than overstating the capabilities of AF2.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that "most receptor-setting combinations assigned all predictions to one MD-derived cluster" and that "at the 32:320 alignment cap, every prediction for four receptors exceeded the nearest-MD-frame reference threshold in 20 distance principal components."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract does not define the clustering method, the criteria for assigning predictions to clusters, the nature of the "nearest-MD-frame reference threshold," or the statistical basis for determining that predictions "exceeded" this threshold. Without these details, it is impossible to assess whether the clustering assignment is meaningful or whether the threshold comparison is statistically valid.
+  - **Why it matters** These claims are central to the conclusion that AF2 samples a restricted range of MD conformations. If the clustering or threshold methods are inappropriate or underpowered, the conclusion may not be supported.
+  - **Resolution test** Provide the full methods for clustering, the definition and calculation of the reference threshold, and the statistical tests used to compare predictions against the threshold. Include the numerical results for all receptor-setting combinations.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that "all 40 ensembles exceeded the random-frame reference for backbone torsional divergence from pooled MD, and 17 were within the reference range of contiguous 20-ns windows."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract does not specify what the "random-frame reference" is, how it was constructed, what statistical measure was used to determine that ensembles "exceeded" it, or what "within the reference range" means in quantitative terms. The distinction between exceeding a random-frame reference and being within a window-based reference is not explained.
+  - **Why it matters** These results are used to support the nuanced conclusion that AF2 captures some motion features. Without clear definitions and statistical criteria, the reader cannot determine whether these findings are robust or whether they arise from arbitrary threshold choices.
+  - **Resolution test** Define the random-frame reference and the window-based reference, specify the statistical tests and significance thresholds, and report the numerical values for all 40 ensembles.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that "paired resampling supported improved Cartesian motion agreement at 32:320 relative to the deepest cap" and that "a harmonic model of the MD mean exceeded the best AF2 subspace overlap in four receptors."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract does not describe the paired resampling procedure, the metric used for "Cartesian motion agreement," the construction of the harmonic model, or the definition of "subspace overlap." Without these details, the statistical support for these claims cannot be evaluated.
+  - **Why it matters** These claims are used to argue that AF2 can be steered toward improved agreement with MD at certain MSA depths, which is a key positive finding. If the resampling or harmonic model methods are flawed, this conclusion may be overstated.
+  - **Resolution test** Provide the full resampling protocol, the metric definitions, the harmonic model construction, and the numerical results for all receptors and settings.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract uses technical terms such as "MSA depths," "alignment cap," "distance principal components," and "subspace overlap" without defining them. Nonspecialist readers may struggle to understand the methods and results.
+  - **Required correction** Briefly define these terms in the abstract or provide a short explanatory phrase when they are first introduced.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract does not state the biological or practical implications of the findings. The reader is left to infer why the restricted sampling of MD conformations by AF2 matters for GPCR research.
+  - **Required correction** Add one or two sentences in the abstract that explicitly state the implications for understanding GPCR signaling or for using AF2 in drug discovery.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract reports that "17 were within the reference range of contiguous 20-ns windows" but does not specify how many ensembles were tested in total for this comparison or what the reference range represents.
+  - **Required correction** Clarify the total number of ensembles tested and provide a brief description of the reference range construction.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract lacks sufficient methodological detail to establish the validity of the central claims. Without the full methods and numerical results, the case that AF2 captures selected motion features but misses conformational distributions is not fully established.
+- **Assessment against Nature-style criteria**  
+  - Originality: The question of whether AF2 ensembles match MD conformational distributions for GPCRs is timely and not fully resolved in the literature. The use of multiple MSA depths and calibrated references appears novel, but the abstract does not provide enough detail to assess the degree of originality relative to prior work.  
+  - Scientific importance: The topic is important for structural biology and GPCR research, as it addresses the utility of AF2 for capturing conformational dynamics. However, the abstract does not articulate the broader significance clearly.  
+  - Interdisciplinary readership: The work is likely to interest computational biologists, structural biologists, and GPCR specialists. The abstract is somewhat technical and may not be fully accessible to a broader readership.  
+  - Technical soundness: The abstract suggests a systematic approach, but the lack of methodological detail prevents a full assessment of technical soundness. The statistical comparisons and reference constructions are not described in sufficient detail.  
+  - Readability for nonspecialists: The abstract is concise but uses technical jargon without definition, which may limit accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible and potentially valuable study, but the lack of methodological detail and numerical results means that the central claims cannot be verified. The authors should provide the full manuscript and supplementary materials for a complete evaluation. If the methods and results are sound, the work could be of interest to the target community, but the case is not made from the abstract alone.
+
+## Risk / unsupported claims
+- The claim that "most receptor-setting combinations assigned all predictions to one MD-derived cluster" is unsupported without details of the clustering method and assignment criteria.
+- The claim that "every prediction for four receptors exceeded the nearest-MD-frame reference threshold in 20 distance principal components" is unsupported without the definition of the threshold and the statistical test.
+- The claim that "all 40 ensembles exceeded the random-frame reference for backbone torsional divergence" is unsupported without the construction of the random-frame reference.
+- The claim that "17 were within the reference range of contiguous 20-ns windows" is unsupported without the definition of the reference range.
+- The claim that "paired resampling supported improved Cartesian motion agreement at 32:320 relative to the deepest cap" is unsupported without the resampling protocol and metric definitions.
+- The claim that "a harmonic model of the MD mean exceeded the best AF2 subspace overlap in four receptors" is unsupported without the model construction and overlap definition.
+- The overall conclusion that "AF2 captured selected motion features while sampling a restricted range of MD conformations" is not fully assessable from the abstract alone.

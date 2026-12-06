@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MGPO: Mutant Group Policy Optimization for Structure-Diverse Protein Reinforcement Learning · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>MGPO: Mutant Group Policy Optimization for Structure-Diverse Protein Reinforcement Learning</h1>
+      <div class="meta">Han Zhang; Aoran Wang; Yulin Li; Zhenyu Yang; Mingxiao Li; Jinouwen Zhang; Chen Tang; Yizhou Wang; Shixiang Tang</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-11-30
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2611.40761v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出MGPO框架，将突变增强的强化学习与邻域感知的信用分配结合，用于蛋白质结构生成中的多样化探索和质量提升，核心贡献在蛋白质结构生成与策略优化，方法创新性强。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Proteins can admit multiple structurally distinct solutions for the same amino-acid sequence, making broad structural exploration important for protein generative models. Mutation offers a natural way to expand policy exploration beyond ordinary autoregressive sampling, but we identify a previously under-characterized failure mode of mutation-augmented reinforcement learning: evolutionary exploration produces heterogeneous structural neighborhoods with different reward offsets, so a single global baseline can assign negative advantages to mutants that are improving within their own neighborhood. We introduce Mutant Group Policy Optimization (MGPO), which couples structured evolutionary exploration with neighborhood-aware credit assignment in the protein-structure-token space. MGPO generates structurally diverse mutant populations through reward-blind mutation and quality-diversity search, organizes them using reward-independent structural geometry, and computes each mutant&#39;s advantage relative to its full structural neighborhood before representative compression. This preserves learning signals for promising mutant families that would otherwise be suppressed by global population statistics. On the CAMEO22 benchmark, MGPO substantially improves mean lDDT-CA and TM-score. Diversity is evaluated in both structure token space and decoded 3D space; the measurements show that MGPO can improve the diversity of generated protein structures. A matched same-layout comparison, together with local-only ablations, shows that neighborhood-local credit assignment accounts for most of the improvement, while the evolutionary search provides the diverse structural neighborhoods on which this mechanism operates. These results establish MGPO as a mutation-aware policy-optimization framework for jointly improving structural quality and maintaining population-level exploration.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质对于同一氨基酸序列可以接受多种结构上不同的解决方案，这使得广泛的结构探索对蛋白质生成模型至关重要。突变提供了一种自然的方式，将策略探索扩展到普通自回归采样之外，但我们识别出突变增强强化学习的一个先前未被充分表征的失败模式：进化探索产生具有不同奖励偏移的异质结构邻域，因此单一全局基线可能将负优势分配给在其自身邻域内正在改进的突变体。我们引入了突变体组策略优化（Mutant Group Policy Optimization, MGPO），该方法在蛋白质结构-标记空间中结合了结构化进化探索与邻域感知的信用分配。MGPO通过奖励盲突变和质量-多样性搜索生成结构多样的突变体群体，使用奖励无关的结构几何对其进行组织，并在代表性压缩之前计算每个突变体相对于其完整结构邻域的优势。这保留了那些否则会被全局群体统计抑制的有前景突变家族的学习信号。在CAMEO22基准上，MGPO显著提高了平均lDDT-CA和TM-score。多样性在结构标记空间和解码后的3D空间中进行评估；测量结果表明MGPO可以提高生成蛋白质结构的多样性。一项匹配的相同布局比较，连同仅局部消融，表明邻域局部信用分配贡献了大部分改进，而进化搜索提供了该机制运作所依赖的多样结构邻域。这些结果确立了MGPO作为一种突变感知的策略优化框架，用于联合改善结构质量并维持群体级探索。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：MGPO: Mutant Group Policy Optimization for Structure-Diverse Protein Reinforcement Learning</li>
+<li><strong>作者</strong>：Han Zhang; Aoran Wang; Yulin Li; Zhenyu Yang; Mingxiao Li; Jinouwen Zhang; Chen Tang; Yizhou Wang; Shixiang Tang</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：arXiv 预印本</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：方法学（Method）</li>
+<li><strong>领域</strong>：蛋白质结构生成 × 强化学习 × 进化算法</li>
+<li><strong>关键词</strong>：蛋白质结构生成、强化学习、突变、质量-多样性搜索、结构token、信用分配</li>
+<li><strong>DOI/arXiv 号</strong>：2611.40761v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：CAMEO22 benchmark；AlphaFold Protein Structure Database v3（用于SFT初始化训练）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构预测/生成 × AI 方法」交叉方向，具体聚焦于<strong>蛋白质结构生成模型的强化学习微调</strong>。与 AlphaFold 等结构预测方法不同，本文关注的是<strong>自回归结构生成模型</strong>（基于 DPLM-2 结构 token）的 RL 训练策略，核心创新在于解决突变增强探索中因结构邻域异质性导致的信用分配失效问题。该工作将进化计算（遗传算法、质量-多样性搜索）与 RL 策略优化结合，为蛋白质结构生成模型的训练提供了新范式。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 MGPO（Mutant Group Policy Optimization）框架，通过将突变产生的结构多样候选按结构几何分组，并在每个结构邻域内计算局部优势函数（advantage），解决了全局基线在异质结构邻域中错误抑制改进型突变体的问题，从而在 CAMEO22 基准上同时提升蛋白质结构生成的质量（lDDT-CA、TM-score）和多样性。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：在蛋白质结构生成模型的强化学习微调中，当使用突变（mutation）扩展探索时，不同突变体可能落在不同的结构邻域（structural neighborhood），各邻域具有不同的奖励偏移（reward offset）。使用单一全局基线（global baseline）计算优势函数时，一个在其自身邻域内有所改进的突变体（R_i &gt; b_g）可能因低于全局均值（R_i &lt; b_global）而获得负优势，导致整个有前景的突变家族被错误抑制。</li>
+<li><strong>为什么重要</strong>：蛋白质同一氨基酸序列可对应多种结构上不同的构象（structure-diverse solutions），广泛的结构探索对蛋白质生成模型至关重要。突变是自然的探索机制，但若信用分配机制无法正确处理结构异质性，探索效率将严重受损。</li>
+<li><strong>现有方法不足</strong>：现有 RL 方法（如 PPO、GRPO）使用全局或组内基线，未考虑突变产生的结构邻域异质性；多样性感知方法（如多样性奖励、正则化）将多样性作为奖励信号而非信用分配参考，未解决基线偏移问题。</li>
+<li><strong>精确研究问题</strong>：Can structure-local credit assignment, computed within reward-blind structural neighborhoods of mutants, preserve learning signals for locally-improving mutant families that a global baseline would suppress, thereby improving both quality and diversity of generated protein structures?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（注：此脉络基于本文框架，未经外部核验）</em></p>
+<ol>
+<li><strong>蛋白质结构预测的深度学习方法</strong>：AlphaFold2 (Jumper et al., 2021)、AlphaFold3 (Abramson et al., 2024)、ESMFold (Lin et al., 2024) 等实现了高精度结构预测，但这些方法本质上是判别式模型，不直接生成结构。</li>
+<li><strong>自回归结构生成模型</strong>：DPLM-2 (Wang et al., 2025a) 通过离散结构 token（LFQ 编码）使自回归语言模型能够直接生成蛋白质结构，为结构生成提供了新范式。</li>
+<li><strong>RL 微调语言模型</strong>：PPO (Schulman et al., 2017)、GRPO (Shao et al., 2024)、TOPR (Le Roux et al., 2025) 等 RL 方法成功用于语言模型对齐，但这些方法的基线设计假设样本来自同质分布。</li>
+<li><strong>进化计算与质量-多样性搜索</strong>：遗传算法 (Holland, 1975)、新颖性搜索 (Lehman and Stanley, 2011)、质量-多样性优化 (Pugh et al., 2016)、MAP-Elites (Mouret and Stanley, 2015) 等提供了结构多样探索的工具。</li>
+<li><strong>本文位置</strong>：首次将进化突变系统性地引入蛋白质结构生成模型的 RL 微调，并识别出全局基线在异质结构邻域中的信用分配失效问题，提出结构局部信用分配作为解决方案。</li>
+</ol>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全局基线导致改进型突变体被抑制</td>
+<td>突变体在其自身结构邻域内优于邻域均值（R_i &gt; b_g），但低于全局均值（R_i &lt; b_global），获得负优势</td>
+<td>突变产生的候选分布在异质结构邻域中，各邻域奖励偏移不同，全局基线无法反映局部改进</td>
+<td>Section 3.2 公式 (2)-(3) 定义方向性失败指标；Section 5.3 固定批次干预实验</td>
+</tr>
+<tr>
+<td>简单单比特翻转探索不足</td>
+<td>仅靠单比特翻转无法充分多样化结构探索</td>
+<td>结构 token 空间中，单比特翻转产生的变异不足以覆盖结构多样性</td>
+<td>Section 3.1 指出需要更丰富的突变和进化搜索</td>
+</tr>
+<tr>
+<td>多样性奖励无法解决信用分配</td>
+<td>显式多样性奖励/正则化改变奖励信号，但未改变基线参考，无法解决基线偏移</td>
+<td>多样性作为奖励信号与信用分配参考是正交问题</td>
+<td>Section 2 Related Work 对比多样性感知方法</td>
+</tr>
+<tr>
+<td>进化搜索与 RL 训练的计算开销</td>
+<td>结构评估（解码+评分）成本高</td>
+<td>每个突变体需解码为3D结构并计算 lDDT-CA/TM-score</td>
+<td>Appendix F 记录并行化加速 10.4× 及剩余瓶颈分析</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：MGPO 是一个三阶段框架：(a) 通过九种进化/突变策略（遗传算法、质量-多样性搜索、MAP-Elites 等）在 DPLM-2 结构 token 空间生成结构多样的突变体；(b) 使用奖励无关的结构几何（LFQ 位汉明距离）将突变体分为 k 个结构邻域；(c) 在每个邻域内计算局部优势函数，并配合组权重和距离衰减进行策略更新。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：信用分配（credit assignment）的参考基线应与探索机制的结构特性匹配。当突变产生结构异质邻域时，全局基线会系统性地误判局部改进。将基线从全局均值改为结构邻域均值，可以保留那些在自身邻域内改进但被全局统计压制的突变家族的学习信号。关键设计是<strong>奖励无关分组</strong>（reward-blind grouping）——分组仅基于结构几何而非奖励，避免奖励信息泄漏到基线中。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：在 RL 训练中，当探索机制产生异质子群体时，信用分配的参考粒度应与探索的结构粒度匹配。这一原则可推广到其他具有内在分组结构的探索场景（如多智能体、多任务、多构象系统），不仅限于蛋白质结构生成。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质氨基酸序列 prompt x（长度 L）；SFT 初始化的自回归策略模型（基于 Qwen3.5-4B，词汇表扩展 8192 个 DPLM-2 结构 token）</li>
+<li><strong>输出</strong>：微调后的策略模型，能够生成结构多样且质量高的蛋白质结构 token 序列</li>
+<li><strong>模块</strong>：
+  1. <strong>锚点生成</strong>：策略模型对每个 prompt 采样 n_A=8 个锚点序列
+  2. <strong>突变/进化搜索</strong>：九种策略（标准 GA、Sequential QD、Batch-Cluster QD、CAMP、QDPP、ISLE、AOPS、ELEX、MAPX）生成 56 个结构评估突变体
+  3. <strong>奖励无关分组</strong>：基于 LFQ 位汉明距离的平衡 k-medoids 聚类，n_G=3 组
+  4. <strong>局部优势计算</strong>：每个突变体的优势相对于其所在结构邻域的均值计算
+  5. <strong>代表性压缩</strong>：每邻域选 n_R=8 个代表，共 24 个突变体参与训练
+  6. <strong>策略更新</strong>：结合组权重 W_g 和距离衰减 ω_i 的 RL 目标</li>
+<li><strong>训练</strong>：RL 冷启动模型在 AlphaFold Database v3 上预训练 200B tokens</li>
+<li><strong>工具</strong>：DPLM-2 冻结编码器/解码器；TMalign 计算 TM-score；Ray 分布式框架</li>
+<li><strong>流程</strong>：每个训练步 → 采样锚点 → 进化生成突变体 → 结构评估 → 分组 → 局部优势 → 策略更新</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构 token 表示（LFQ）</td>
+<td>将蛋白质结构编码为 13-bit 离散 token</td>
+<td>使自回归模型可直接生成结构；位翻转操作保证产生有效 token</td>
+<td>输入：3D 结构；输出：8192 个 token 的词汇表</td>
+<td>Section 3.1；DPLM-2 (Wang et al., 2025a)</td>
+<td>无法进行 token 级突变操作</td>
+</tr>
+<tr>
+<td>九种进化/突变策略</td>
+<td>生成结构多样的突变体</td>
+<td>单比特翻转不足以覆盖结构多样性</td>
+<td>输入：锚点 token 序列；输出：56 个候选突变体</td>
+<td>Table 1；Appendix E 完整规范</td>
+<td>探索多样性下降，结构邻域异质性降低</td>
+</tr>
+<tr>
+<td>奖励无关分组（k-medoids）</td>
+<td>基于结构几何将突变体分为 n_G=3 组</td>
+<td>分组是局部基线的前提；奖励无关避免信息泄漏</td>
+<td>输入：56 个突变体的 LFQ 距离矩阵；输出：3 个结构邻域</td>
+<td>Section 4.1；Appendix G.2</td>
+<td>退化为全局基线，改进型突变体被抑制</td>
+</tr>
+<tr>
+<td>局部优势计算</td>
+<td>突变体优势相对于邻域均值而非全局均值</td>
+<td>解决全局基线在异质邻域中的符号反转问题</td>
+<td>输入：邻域内奖励、邻域均值；输出：局部优势</td>
+<td>Section 3.2 公式 (2)-(3)；Section 5.3 固定批次干预</td>
+<td>全局基线导致改进型突变家族被抑制</td>
+</tr>
+<tr>
+<td>代表性压缩</td>
+<td>每邻域选 n_R=8 个代表</td>
+<td>控制训练序列数，保持邻域覆盖</td>
+<td>输入：56 个突变体；输出：24 个训练序列</td>
+<td>Section 4.1；Appendix G.3</td>
+<td>训练序列数增加，计算开销上升</td>
+</tr>
+<tr>
+<td>组权重与距离衰减</td>
+<td>调整不同邻域和不同距离突变体的学习权重</td>
+<td>稳定训练，防止远距离突变体产生过大更新</td>
+<td>输入：组均值、LFQ 距离；输出：权重 W_g、ω_i</td>
+<td>Section 4.2 公式 (5)-(6)；Appendix G.4-G.5</td>
+<td>训练不稳定，负优势突变体过度更新</td>
+</tr>
+<tr>
+<td>并行化构造</td>
+<td>多 prompt 并行生成突变体</td>
+<td>减少 CPU 端构造瓶颈</td>
+<td>输入：多 prompt；输出：并行候选集</td>
+<td>Appendix F；10.4× 加速</td>
+<td>训练吞吐下降 27%</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>符号含义</th>
+<th>用途</th>
+<th>直觉</th>
+<th>来源指针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>d(t,t′) = (1/L)Σᵢ Hamming(tᵢ, t′ᵢ)</td>
+<td>t, t′：结构 token 序列；L：序列长度</td>
+<td>归一化位汉明距离，用于分组和距离衰减</td>
+<td>token 空间中两序列的位差异比例</td>
+<td>Section 3.1 公式 (1)</td>
+</tr>
+<tr>
+<td>b_g = |G_g|⁻¹ Σ_{i∈G_g} R_i</td>
+<td>G_g：第 g 个结构邻域；R_i：突变体 i 的奖励</td>
+<td>邻域均值基线</td>
+<td>该结构邻域内突变体的平均质量</td>
+<td>Section 3.2</td>
+</tr>
+<tr>
+<td>𝕀[R_i − b_g(i) &lt; 0 ∧ R_i − b_global &gt; 0]</td>
+<td>b_global：全局均值基线</td>
+<td>方向性失败指标（正向翻转）</td>
+<td>全局基线将局部改进误判为退步</td>
+<td>Section 3.2 公式 (2)</td>
+</tr>
+<tr>
+<td>FlipRate, FlipMass</td>
+<td>见公式 (2)-(3)</td>
+<td>量化全局基线的误判频率和幅度</td>
+<td>描述信用分配失效的严重程度</td>
+<td>Section 3.2 公式 (2)-(3)</td>
+</tr>
+<tr>
+<td>A_i = (R_i − b_g(i)) / s_M</td>
+<td>s_M：全局奖励标准差</td>
+<td>局部优势函数</td>
+<td>突变体相对于其结构邻域的改进程度</td>
+<td>Section 4.1 公式 (4)</td>
+</tr>
+<tr>
+<td>W_g = exp(p_g / τ) / Σ exp(p_g / τ)</td>
+<td>p_g：组均值 softmax；τ：温度</td>
+<td>组权重</td>
+<td>高质量邻域获得更高学习权重</td>
+<td>Section 4.2 公式 (5)</td>
+</tr>
+<tr>
+<td>ω⁻ = q^a · e^{b(1−q)}</td>
+<td>q = exp(−κδ)；δ：LFQ 位移；a=b=1</td>
+<td>负优势衰减</td>
+<td>远距离突变体的负优势被衰减</td>
+<td>Section 4.2 公式 (6)</td>
+</tr>
+<tr>
+<td>L = E[ℓ̄_θ(y</td>
+<td>x) · A_i · W_g · ω_i]</td>
+<td>ℓ̄_θ：平均对数似然</td>
+<td>最终训练目标</td>
+<td>加权策略梯度</td>
+</tr>
+</tbody>
+</table>
+<h2>10 实验设计</h2>
+<ul>
+<li><strong>数据集</strong>：CAMEO22 benchmark（183 个 held-out 单链目标）；训练数据为 AlphaFold Protein Structure Database v3</li>
+<li><strong>评估指标</strong>：lDDT-CA（质量）、TM-score（质量）、LFQ 多样性（token 空间平均位汉明距离）、3D 多样性（1 − TM-score 平均对距离）、collapse rate（目标级 LFQ 多样性 &lt; 0.5×SFT 初始化的比例）</li>
+<li><strong>基线</strong>：SFT 初始化（零步 RL）、GRPO-8（8 样本组内基线）、GRPO-64（64 样本匹配计算预算）、Mutant-GRPO（突变+全局基线）、Mutant-AWR（奖励加权模仿）、Same-layout global（匹配布局的全局基线控制）</li>
+<li><strong>消融/控制</strong>：</li>
+<li>Same-layout global：匹配 MGPO 的锚点数、突变体数、分组算法、代表选择、组权重、距离规则、32 序列布局，仅将局部基线替换为全局基线</li>
+<li>局部-only 变体：移除组权重和距离衰减，仅保留局部基线</li>
+<li>固定批次干预（Section 5.3）：同一批数据，仅改变基线计算方式，隔离基线效应</li>
+<li>组粒度扫描：n_G ∈ {1, 2, 3, 4, 6}</li>
+<li>九种进化后端对比（Appendix D.1）</li>
+<li><strong>训练配置</strong>：8 GPU，TP=1/DP=8，训练 batch 256，最大响应长度 6784</li>
+<li><strong>统计</strong>：端点评估以 held-out 目标为聚合单位；机制审计先按目标聚合再按训练阶段汇总；小样本组件差异仅作描述性报告</li>
+</ul>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文结论仅适用于<strong>条件蛋白质结构生成</strong>（给定序列生成结构），不涉及序列设计（de novo design）或无条件生成。</li>
+<li><strong>端到端状态</strong>：MGPO 是 RL 微调方法，依赖 DPLM-2 的冻结编码器/解码器；最终评估为策略直接采样（policy-only），无测试时突变或选择。</li>
+<li><strong>关键边界条件</strong>：</li>
+<li>改进幅度在<strong>质量-多样性联合指标</strong>上显著，但组件级差异（组权重、距离衰减）为描述性报告，无显著性声明</li>
+<li>局部基线是主要贡献来源（Same-layout global 对比），进化搜索提供结构邻域基础</li>
+<li>距离衰减被明确定位为"辅助稳定化启发式"，非理论修正</li>
+<li>结构邻域是<strong>算法性分组</strong>（LFQ 几何），不等同于生物学构象状态</li>
+<li><strong>算力成本</strong>：RL 微调基于 4B 模型，每步需评估 56 个突变体结构；并行化后训练吞吐 1102 tok/s</li>
+<li><strong>不确定性</strong>：作者未报告置信区间或多次运行的标准差；机制审计为描述性诊断</li>
+<li><strong>有边界的复述</strong>：MGPO 在 CAMEO22 上，通过结构局部信用分配替代全局基线，在固定计算预算下同时提升了生成结构的质量（lDDT-CA、TM-score）和多样性（LFQ 与 3D 指标），且该改进主要归因于局部基线而非额外的多样性奖励或更大的采样预算。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>突变分支非无偏策略梯度估计器</td>
+<td>突变体由进化搜索产生，无记录突变密度，无法计算重要性权重</td>
+<td>作者未提出具体修正方案</td>
+<td>Section 4.2、Appendix H</td>
+</tr>
+<tr>
+<td>LFQ 距离不完全等价于 3D 结构距离</td>
+<td>LFQ 位移与 3D 结构差异仅中等相关（Spearman ρ ≈ 0.43-0.46）</td>
+<td>作者未提出替代距离度量</td>
+<td>Appendix D</td>
+</tr>
+<tr>
+<td>结构邻域为算法性分组</td>
+<td>LFQ 分组不等同于生物学构象状态</td>
+<td>作者明确限制声明为"算法性结构邻域"</td>
+<td>Appendix D、H</td>
+</tr>
+<tr>
+<td>距离衰减为启发式</td>
+<td>非理论修正，无无偏性保证</td>
+<td>作者建议视为辅助稳定化手段</td>
+<td>Section 4.2、Appendix H</td>
+</tr>
+<tr>
+<td>组件级差异无显著性声明</td>
+<td>组权重、距离衰减的贡献为描述性报告</td>
+<td>作者未提出显著性检验方案</td>
+<td>Section 5.2</td>
+</tr>
+<tr>
+<td>未验证生物学有效性</td>
+<td>多样性指标不证明恢复生物学有效构象</td>
+<td>作者明确不将结果解释为生物学构象恢复</td>
+<td>Appendix D.1、H</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>局部基线改进可能部分来自隐式多样性奖励</td>
+<td>分组本身基于结构距离，局部基线间接奖励了与邻域均值的偏离，可能等效于隐式多样性正则化</td>
+<td>若等效，则"信用分配"叙事可能高估，实际是多样性奖励的变体</td>
+<td>对比同计算预算下显式多样性奖励方法（如多样性正则化 RL）</td>
+<td>Section 5.2 对比 Mutant-AWR 和多样性基线</td>
+</tr>
+<tr>
+<td>Same-layout global 控制可能不完全匹配</td>
+<td>全局基线控制声称匹配布局，但组权重和距离衰减在全局版本中如何实现未完全明确</td>
+<td>若控制不完美，局部基线的归因可能被夸大</td>
+<td>检查 Appendix 中 Same-layout global 的完整实现细节</td>
+<td>Section 5.1、Appendix B</td>
+</tr>
+<tr>
+<td>九种进化策略对比缺乏统计检验</td>
+<td>后端对比为描述性报告，无显著性声明</td>
+<td>无法判断策略间差异是否超过噪声</td>
+<td>要求提供多次运行的标准差或置信区间</td>
+<td>Appendix D.1</td>
+</tr>
+<tr>
+<td>固定批次干预的梯度方向未报告</td>
+<td>仅报告了余弦相似度和范数比，未报告局部 vs 全局梯度是否导致不同的参数更新方向</td>
+<td>若梯度方向相似，则改进可能来自步长而非方向</td>
+<td>分析局部和全局梯度在主成分空间的投影</td>
+<td>Section 5.3、Table 3</td>
+</tr>
+<tr>
+<td>计算开销报告可能低估</td>
+<td>并行化加速 10.4× 仅针对构造阶段，端到端仅减少 24.8% 步时间；总训练成本未与基线公平对比</td>
+<td>若总成本显著高于 GRPO-64，则"同预算"声明需重新审视</td>
+<td>对比端到端训练总成本（GPU 小时）</td>
+<td>Appendix F.2、Table 7</td>
+</tr>
+<tr>
+<td>多样性指标可能受采样噪声影响</td>
+<td>LFQ 多样性和 3D 多样性均为有限采样估计，未报告采样方差</td>
+<td>若方差大，质量-多样性改进可能不稳健</td>
+<td>报告多次采样或 bootstrap 置信区间</td>
+<td>Section 5.1</td>
+</tr>
+</tbody>
+</table>
+<h2>14 个人收获与启发</h2>
+<ol>
+<li>
+<p><strong>信用分配粒度与探索结构匹配</strong>：本文最核心的可迁移思想是——当探索机制产生异质子群体时，信用分配的参考粒度应与探索的结构粒度匹配。这一原则可推广到其他 RL 场景（如多任务 RL、多智能体 RL、构象采样），不仅限于蛋白质结构生成。</p>
+</li>
+<li>
+<p><strong>奖励无关分组的设计智慧</strong>：分组仅基于结构几何而非奖励，避免了奖励信息泄漏到基线中。这种"先分组、后评分"的流程设计值得借鉴——在蛋白质构象采样中，可先基于结构相似性聚类，再在簇内计算相对改进。</p>
+</li>
+<li>
+<p><strong>进化搜索作为 RL 探索机制</strong>：将进化计算（GA、MAP-Elites、质量-多样性搜索）作为 RL 的探索策略，而非独立的优化方法，为蛋白质结构生成模型的训练提供了新思路。特别是 Batch-Cluster QD 的"先聚类再评估"策略，可显著降低结构评估的计算开销。</p>
+</li>
+<li>
+<p><strong>固定批次干预实验设计</strong>：通过保存同一批数据、仅改变基线计算方式，隔离了信用分配机制的因果效应。这种"最小干预"实验设计在蛋白质结构计算研究中具有通用价值，可用于检验其他训练技巧的独立贡献。</p>
+</li>
+<li>
+<p><strong>对蛋白质结构生成研究的启示</strong>：本文表明，结构 token 空间中的几何操作（位翻转、聚类）可以成为有效的探索工具。这提示我们，在蛋白质结构预测/生成中，token 空间的几何结构可能蕴含未被充分利用的结构先验。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold 系列 (Jumper et al., 2021; Abramson et al., 2024)</strong>：本文使用 AlphaFold Database v3 作为 SFT 训练数据，但目标不同——AlphaFold 是判别式预测，本文是生成式建模。可连接点：AlphaFold 的预测结构可作为 RL 奖励信号或参考结构。</li>
+<li><strong>DPLM-2 (Wang et al., 2025a)</strong>：本文直接采用 DPLM-2 的结构 token 编码器和解码器作为冻结组件。DPLM-2 的 LFQ 编码使结构可被离散化为 token，这是本文所有操作（突变、聚类、距离计算）的基础。</li>
+<li><strong>GRPO (Shao et al., 2024)</strong>：本文的锚点分支使用 GRPO 风格的优势计算，但将组内基线替换为结构邻域基线。GRPO 的组相对优势思想被推广到结构空间。</li>
+<li><strong>TOPR (Le Roux et al., 2025)</strong>：锚点分支使用 rollout-based TOPR 序列权重，与突变分支的局部优势形成互补。</li>
+<li><strong>质量-多样性优化 (Pugh et al., 2016; Mouret and Stanley, 2015)</strong>：MAP-Elites、新颖性搜索等 QD 算法被用作突变后端的模块化组件，与 RL 训练解耦。</li>
+<li><strong>蛋白质构象采样/生成</strong> [Analysis]：本文的"结构邻域"概念与构象系综中的"态"（state）概念相似。将 RL 信用分配与构象状态划分结合，可能为构象采样中的奖励设计提供新思路。</li>
+<li><strong>候选方向</strong>：将 MGPO 的局部信用分配思想应用于分子对接中的构象生成、MD 模拟中的增强采样奖励设计，或蛋白质设计中的多态性优化。</li>
+</ul>
+<h2>16 研究想法</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>来源局限/观察</th>
+<th>核心假设</th>
+<th>初步方法</th>
+<th>验证方式</th>
+<th>创新状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>构象系综 RL（Conformer-Ensemble RL）</td>
+<td>MGPO 的结构邻域是算法性分组，未验证生物学有效性</td>
+<td>将 RL 信用分配与构象状态（如 MD 模拟的 metastable states）结合，可提升多构象生成质量</td>
+<td>使用 MD 模拟或聚类算法定义构象状态，在状态内计算局部优势</td>
+<td>在已知多构象蛋白（如激酶）上对比全局 vs 状态局部基线</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>自适应邻域粒度</td>
+<td>MGPO 固定 n_G=3，未自适应调整</td>
+<td>邻域粒度应随训练阶段和结构复杂度自适应变化</td>
+<td>基于结构多样性指标动态调整 n_G 或聚类距离阈值</td>
+<td>对比固定 vs 自适应粒度的质量-多样性曲线</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>突变密度感知的信用分配</td>
+<td>作者承认突变分支非无偏估计器</td>
+<td>若记录突变操作的概率，可构造有偏但方差更小的估计器</td>
+<td>在进化搜索中记录突变轨迹，使用路径重要性加权</td>
+<td>对比无偏修正前后的梯度方差和训练稳定性</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>结构 token 空间中的对比学习预训练</td>
+<td>MGPO 依赖 DPLM-2 的 token 表示，未针对 RL 优化表示</td>
+<td>在 token 空间中预训练结构对比表示，可提升邻域分组的语义质量</td>
+<td>在 LFQ token 序列上训练对比学习目标，作为 RL 的初始化</td>
+<td>对比标准 vs 对比预训练初始化的 RL 性能</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>多目标质量-多样性 RL</td>
+<td>MGPO 将质量与多样性分开处理（质量=奖励，多样性=分组）</td>
+<td>将质量与多样性统一为多目标优化，可避免手工平衡</td>
+<td>使用多目标 RL 或 Pareto 优化框架联合优化质量和多样性</td>
+<td>对比单目标 vs 多目标框架的 Pareto 前沿</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>跨任务迁移的邻域结构</td>
+<td>MGPO 的邻域结构依赖具体任务奖励</td>
+<td>结构邻域结构可在不同任务间迁移（如预测→设计）</td>
+<td>预训练邻域分组器，在新任务中复用</td>
+<td>在结构预测和结构设计任务间迁移邻域结构</td>
+<td>unverified</td>
+</tr>
+</tbody>
+</table></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text including main text, appendices, and references</li>
+<li><strong>Assessment boundary</strong> Scientific claims, methodology, experimental design, and reported results as presented in the provided manuscript</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose Mutant Group Policy Optimization (MGPO), a reinforcement learning framework for protein structure generation that uses evolutionary mutation and structure-local credit assignment to improve both structural quality and population diversity. The central claim is that global baselines suppress learning signals from mutants improving within their own structural neighborhoods, and that computing advantages relative to structure-based groups preserves these signals.</li>
+<li><strong>Visible evidence base</strong> Main text tables (Tables 2-4), figures (Figures 1-3), appendix tables (Tables 6-10), and descriptive statistics reported in Sections 5.2-5.4 and Appendices D, F</li>
+<li><strong>Missing materials affecting confidence</strong> Training curves, per-target performance distributions, statistical significance tests, hyperparameter sensitivity analyses beyond the reported sweeps, and full experimental logs</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript addresses a relevant and timely problem in protein structure generation, and the proposed method is well-motivated. The identification of the global-baseline failure mode in mutation-augmented RL is a useful conceptual contribution. However, the evidence presented does not fully establish the claimed advantages. The primary concerns are the lack of statistical rigor in comparing methods, the absence of key baseline comparisons (e.g., against state-of-the-art structure generation methods), and the limited scope of evaluation (single benchmark, single model initialization). The mechanism audit is a strength, but its interpretation requires more careful consideration of alternative explanations.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers working on protein structure prediction and generation, particularly those interested in reinforcement learning approaches for biological sequence design. The work may also appeal to the broader RL community studying credit assignment in structured output spaces, and to computational biologists interested in diversity-preserving optimization methods.</li>
+<li><strong>Major strengths</strong> The problem is well-motivated and the proposed failure mode is clearly articulated. The experimental design includes appropriate controls (Same-layout global, Mutant-AWR, diversity-aware baselines) that help isolate the contribution of the local baseline. The mechanism audit in Section 5.3 is a thoughtful addition that directly tests the proposed mechanism. The authors are transparent about limitations, particularly in Appendix H.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Claim pointer</strong> "MGPO substantially improves mean lDDT-CA and TM-score" (abstract and Section 5.2)</li>
+<li><strong>Evidence pointer</strong> Table 2, Section 5.2</li>
+<li><strong>Concern</strong> The reported improvements are presented as aggregate means over the CAMEO22 benchmark, but no measures of variance, confidence intervals, or statistical significance tests are provided. Without this information, it is impossible to assess whether the observed differences are meaningful or within noise. The authors state in Section 5.6 that "smaller component-level differences are reported descriptively and are not assigned statistical-significance claims," but this caveat is not applied to the main results in Table 2.</li>
+<li><strong>Why it matters</strong> The central claim of the paper is that MGPO improves quality and diversity over baselines. If these improvements are not statistically robust, the main contribution is weakened. The lack of variance reporting is particularly concerning given the small number of targets (183) and the potential for high variance across protein targets.</li>
+<li><strong>Resolution test</strong> Provide confidence intervals or standard errors for all metrics in Tables 2 and 4, and perform appropriate statistical tests (e.g., paired tests across targets) comparing MGPO to each baseline. Report per-target distributions or at least quartiles to show the consistency of improvements.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Baseline completeness</li>
+<li><strong>Claim pointer</strong> "MGPO substantially improves mean lDDT-CA and TM-score" and "MGPO as a mutation-aware policy-optimization framework for jointly improving structural quality and maintaining population-level exploration" (abstract)</li>
+<li><strong>Evidence pointer</strong> Table 2, Section 5.2</li>
+<li><strong>Concern</strong> The baseline set is limited to variants of the proposed method and standard RL methods (GRPO). No comparison is made to state-of-the-art protein structure generation methods, such as fine-tuned language models or diffusion-based approaches, which are the current standard for this task. The claim of "substantial improvement" is therefore only established relative to a narrow set of baselines that all share the same underlying architecture and initialization.</li>
+<li><strong>Why it matters</strong> For the results to be of broad interest, the method must be competitive with or superior to existing approaches. Without such comparisons, the practical significance of MGPO is unclear, and the claim of "jointly improving structural quality" is not contextualized within the field.</li>
+<li><strong>Resolution test</strong> Add comparisons to at least one or two established protein structure generation methods (e.g., fine-tuned ESMFold or diffusion-based models) under matched evaluation conditions. If such comparisons are not feasible, clearly state this limitation and temper the claims accordingly.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> "MGPO improves the exploration effectiveness, structural diversity, and prediction quality of protein structure models" (conclusion)</li>
+<li><strong>Evidence pointer</strong> Section 5, Tables 2-4</li>
+<li><strong>Concern</strong> All experiments use a single model initialization (Qwen3.5-4B fine-tuned on AlphaFold DB v3) and a single benchmark (CAMEO22). The sensitivity of the results to the choice of base model, training data, and benchmark is not explored. The authors do not report results on other benchmarks or with different model sizes, which limits the generalizability of the findings.</li>
+<li><strong>Why it matters</strong> The proposed method may be sensitive to the specific characteristics of the base model or benchmark. Without evidence of robustness across settings, it is unclear whether the benefits of MGPO are specific to this configuration or represent a general principle.</li>
+<li><strong>Resolution test</strong> Report results with at least one additional base model (e.g., a smaller or larger variant) or on an additional benchmark. If this is not feasible, explicitly discuss the potential limitations of the current evaluation scope.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Section 3.1, Equation 1</li>
+<li><strong>Evidence pointer</strong> Section 3.1</li>
+<li><strong>Issue</strong> The definition of normalized bit-Hamming distance is incomplete. The equation is referenced but not fully displayed, and the normalization factor is not specified.</li>
+<li><strong>Required correction</strong> Provide the full equation and explicitly state the normalization factor (e.g., division by sequence length L).</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Section 5.1, hyperparameters</li>
+<li><strong>Evidence pointer</strong> Section 5.1, Appendix G</li>
+<li><strong>Issue</strong> While the reproducibility statement claims that key hyperparameters are specified, the main text does not list the learning rate, batch size, number of training steps, or reward weights. These are only partially available in the appendices.</li>
+<li><strong>Required correction</strong> Add a table in the main text or a prominent location in the appendix listing all key hyperparameters, including learning rate, batch size, training steps, and reward component weights.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interpretation</li>
+<li><strong>Affected element</strong> Section 5.4, Table 4</li>
+<li><strong>Evidence pointer</strong> Section 5.4</li>
+<li><strong>Issue</strong> The grouping granularity sweep varies n_G while holding the number of training sequences fixed, but the interpretation of the results is somewhat circular: the optimal n_G is the default value, which was presumably chosen based on these results. The authors should clarify whether n_G=3 was selected a priori or post hoc.</li>
+<li><strong>Required correction</strong> Clarify the selection procedure for n_G and discuss the risk of overfitting to the benchmark if the value was chosen post hoc.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation</li>
+<li><strong>Affected element</strong> Figure 2</li>
+<li><strong>Evidence pointer</strong> Section 5.6</li>
+<li><strong>Issue</strong> The PCA visualization is described as illustrative, but the choice of target 13 and the interpretation of the clusters are not discussed. The figure would benefit from a clearer caption explaining what the reader should observe.</li>
+<li><strong>Required correction</strong> Expand the figure caption to explain the key visual features and how they support the claim of diversity preservation.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The lack of statistical significance testing (R1-M1) and the absence of comparisons to state-of-the-art methods (R1-M2) are the most critical technical issues. Without addressing these, the core claims of the paper are not fully supported.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The identification of the global-baseline failure mode in mutation-augmented RL is a novel conceptual contribution, and the proposed remedy (structure-local credit assignment) is a reasonable and well-motivated solution. However, the individual components (evolutionary search, quality-diversity, grouping) are not new, and the novelty lies primarily in their combination.</li>
+<li>Scientific importance: The problem of diversity-preserving optimization in protein structure generation is important, and the proposed method could have practical implications. However, the importance is not fully established given the limited evaluation and lack of comparison to state-of-the-art methods.</li>
+<li>Interdisciplinary readership: The work bridges RL, evolutionary computation, and protein biology, which could appeal to a broad audience. However, the presentation is heavily focused on the RL methodology, and the biological significance of the results is not deeply discussed.</li>
+<li>Technical soundness: The method is technically sound in its design, and the mechanism audit is a strength. However, the lack of statistical rigor and the limited baseline set undermine the technical claims.</li>
+<li>Readability for nonspecialists: The manuscript is generally well-written, but the heavy use of equations and RL terminology may be challenging for readers outside the RL community. The authors do provide intuitive explanations of the key concepts, which helps.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The core idea is promising and the mechanism audit is a strength, but the evidence presented is insufficient to fully establish the claimed advantages. The authors should address the statistical rigor and baseline completeness concerns before the case is fully made.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "substantial improvement" in quality and diversity is not supported by statistical evidence (no confidence intervals or significance tests).</li>
+<li>The claim that MGPO "jointly improves structural quality and maintaining population-level exploration" is not contextualized against state-of-the-art methods.</li>
+<li>The claim that the method is "to our knowledge the first systematic application of evolutionary mutation to the RL fine-tuning of protein structure generation" is difficult to verify and should be softened or supported with a more thorough literature review.</li>
+<li>The generalizability of the findings to other base models, benchmarks, or protein types is not established and should not be implied.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

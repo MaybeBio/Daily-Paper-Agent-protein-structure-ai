@@ -1,0 +1,68 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to methods, figures, or supporting data
+- **Shared manuscript claim summary** The authors use molecular dynamics simulations to study how hydrophilic group density in beta-ketoenamine-linked covalent organic frameworks (COFs) affects water affinity and protein interactions. They report a trade-off between hydrophilicity and biocompatibility, with excessive polar linkage density causing protein unfolding, while a multilayer COF-2O configuration offers both enhanced hydrophilicity and protein preservation.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or numerical results provided
+- **Missing materials affecting confidence** Full methods, simulation parameters, force field details, system sizes, simulation timescales, convergence criteria, all figures and tables, statistical analyses, and any experimental validation
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting hypothesis regarding the balance between hydrophilicity and biocompatibility in COF nanomaterials, supported by molecular dynamics simulations. However, the current evidence base is insufficient to evaluate the technical soundness of the simulations or the robustness of the conclusions. The central claim of a trade-off mechanism is plausible but not verifiable from the abstract alone. The proposed design strategy for optimizing hydrophilic group density is potentially valuable, but the lack of methodological detail and quantitative results prevents a rigorous assessment.
+- **Who would be interested in the results, and why** Researchers in nanomedicine, biomaterials, and computational chemistry would find these results relevant. Those designing nanocarriers or surface-functionalized materials for biomedical applications would be interested in the proposed design principle for balancing dispersibility and biocompatibility. Computational chemists studying protein-material interfaces may also find the simulation approach of interest.
+- **Major strengths** The research addresses a genuine and important problem in nanomedicine, namely the frequent trade-off between hydrophilicity and biocompatibility. The use of two model proteins (YAP65WW and HP35) provides some breadth in testing protein responses. The finding that multilayer COF configurations may overcome the trade-off is a potentially useful design insight. The study combines a molecular-level mechanistic understanding with a practical design recommendation.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The authors claim that molecular dynamics simulations reveal a trade-off between hydrophilicity and biocompatibility in beta-ketoenamine-linked COFs.  
+  - **Evidence pointer** Abstract only; no methods or simulation details provided  
+  - **Concern** The abstract provides no information on the simulation methodology, including force field parameters, water model, simulation box size, equilibration protocols, simulation length, or replica sampling. Without these details, the reliability of the reported protein unfolding events and hydration behavior cannot be assessed. Protein unfolding in MD simulations can be an artifact of insufficient sampling, inappropriate force fields, or system size effects.  
+  - **Why it matters** The central conclusion that excessive hydrophilic density causes protein unfolding and potential incompatibility depends entirely on the fidelity of the simulations. If the unfolding events are simulation artifacts, the proposed trade-off mechanism and the design recommendation would be unsupported.  
+  - **Resolution test** Provide full methods including force field validation, simulation timescales, convergence checks, and replicate analyses. Demonstrate that the observed unfolding is reproducible and not dependent on specific simulation conditions.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The authors claim that the COF-2O multilayer more effectively confines proteins and preserves their biological activity while simultaneously enhancing hydrophilicity compared with its monolayer counterpart.  
+  - **Evidence pointer** Abstract only; no quantitative data or figures provided  
+  - **Concern** No quantitative metrics are provided to support the comparative claim about the multilayer versus monolayer COF-2O. Terms such as "more effectively confines" and "preserves their biological activity" are not defined or quantified. There is no indication of what measurements were used to assess protein confinement, activity preservation, or hydrophilicity enhancement.  
+  - **Why it matters** This is the key positive finding of the study and the basis for the proposed design strategy. Without quantitative evidence, the claim that multilayer configurations resolve the trade-off cannot be evaluated or reproduced.  
+  - **Resolution test** Provide quantitative comparisons with appropriate error estimates for protein binding affinity, structural stability metrics, and water contact or hydration free energy values for monolayer versus multilayer COF-2O.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Generalizability  
+  - **Claim pointer** The authors propose that optimizing hydrophilic group density is a pivotal strategy for designing efficient and safe nanomedicine platforms.  
+  - **Evidence pointer** Abstract only; two model proteins used  
+  - **Concern** The study uses only two small protein domains (YAP65WW and HP35) as models. The generalization to nanomedicine platforms, which encounter a wide variety of proteins, lipids, and other biomolecules in physiological environments, is a substantial extrapolation. The abstract does not discuss limitations of the model system or the range of conditions tested.  
+  - **Why it matters** The practical value of the proposed design strategy depends on whether the trade-off mechanism observed for these two proteins holds more broadly. Overgeneralization from limited model systems could mislead materials design efforts.  
+  - **Resolution test** Discuss the limitations of the model proteins and either provide additional simulations with diverse proteins or temper the generalizability claims appropriately.  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Terminology  
+  - **Evidence pointer** Abstract  
+  - **Issue** The term "biointerfacial effects" is used without definition, and the distinction between "water affinity" and "hydrophilicity" is not clarified.  
+  - **Required correction** Define these terms explicitly and clarify whether they refer to distinct measurable quantities.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** System description  
+  - **Evidence pointer** Abstract  
+  - **Issue** The COF systems are described by labels such as COF-3H, COF-1O, COF-2O, and COF-3O, but the chemical differences between them are not explained in the abstract.  
+  - **Required correction** Briefly describe the chemical structures or the nature of the linkage density variations for each system.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Interpretation  
+  - **Affected element** Mechanistic claim  
+  - **Evidence pointer** Abstract  
+  - **Issue** The statement that "intense local polarization in the COF-3O system causes severe structural distortion" attributes causation to polarization, but no evidence for this mechanism is presented in the abstract.  
+  - **Required correction** Either provide supporting evidence for the polarization mechanism or phrase this as a hypothesis rather than an established finding.  
+- **Technical failings that need to be addressed before the case is established** R1-M1 (simulation methodology not described), R1-M2 (no quantitative evidence for the key comparative claim)
+
+## Risk / unsupported claims
+- The claim that excessive hydrophilic density weakens protein-anchoring capacity due to competitive water adsorption is not supported by any quantitative data in the abstract.
+- The claim that COF-3O causes irreversible protein unfolding is presented without evidence of reversibility testing or statistical robustness.
+- The claim that multilayer COF-2O preserves biological activity is unsupported without functional assays or structural metrics.
+- The general design principle for nanomedicine platforms is an extrapolation beyond the evidence presented for two model proteins in silico.

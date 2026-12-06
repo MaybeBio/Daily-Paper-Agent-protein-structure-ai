@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.01015v1",
+  "title": "Inference-time noise as a control axis for frozen diffusion models",
+  "authors": "Hamidreza Behjoo; Yang Zhang",
+  "journal": "",
+  "published_date": "2026-12-01",
+  "window": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "score": 8,
+  "one_liner_zh": "该文提出在冻结扩散模型推理时调整噪声幅度作为控制轴，并在蛋白质结构模型Boltz-2上实现构象群体（开放/闭合）的定向调控，与蛋白质构象采样和生成问题高度相关。",
+  "abstract": "Generative diffusion models synthesize samples by progressively removing noise, yet the amount of noise injected at each step is fixed by convention rather than chosen for the task. We show that this noise amplitude is a control variable: with the trained network frozen, changing it---and compensating the drift so that an exact model would be unaffected---reshapes the generated ensemble without retraining. An optimal-control formulation yields a solvable Gaussian model in which the optimal correction acts late in generation, is directed by the model's variance error, and vanishes when the model is exact. The resulting two-parameter controller is a two-line change to standard DDPM samplers. In the protein structure model Boltz-2, opposite noise settings shift up to 23\\% of generated structures between the open and closed conformations of two-state proteins, with the direction reversing on a fold-switching protein; controls matched on which steps are modified attribute the shifts to noise injection itself. A late-noise window selected on one peptide transfers to four further fast-folding proteins and, with a reference-informed per-system gain, reduces divergence from molecular-dynamics reference ensembles by 10--31\\%. On a latent-diffusion model of disordered proteins, strong gains compact ensembles, improving small-angle X-ray-scattering agreement for over-expanded ensembles and degrading it for already-compact ones, with no median change detected at any gain. Inference-time noise is thus a tunable, theory-guided control axis of frozen generative models.",
+  "abstract_zh": "生成式扩散模型通过逐步去除噪声来合成样本，然而每一步注入的噪声量是由惯例固定下来的，而非针对任务选择。我们表明，这一噪声幅度是一个控制变量：在冻结已训练网络的情况下，改变它——并补偿漂移，使得精确模型不受影响——无需重新训练即可重塑生成的样本集合。一个最优控制公式产生了一个可解的 Gaussian 模型，其中最优修正作用于生成后期，由模型的方差误差引导，并在模型精确时消失。由此得到的双参数控制器是对标准 DDPM 采样器的两行改动。在蛋白质结构模型 Boltz-2 中，相反的噪声设置使高达 23% 的生成结构在双态蛋白的开放和闭合构象之间转移，且方向在折叠转换蛋白上反转；在修改步骤上匹配的对照将转移归因于噪声注入本身。在一个肽上选择的后期噪声窗口可迁移到另外四种快速折叠蛋白，并通过参考信息引导的逐系统增益，将分子动力学参考集合的偏差减少 10--31%。在无序蛋白的潜在扩散模型上，强增益压缩样本集合，改善过度扩展集合的小角 X 射线散射一致性，而对已紧凑集合则使其恶化，且在任何增益下均未检测到中位数变化。因此，推理时噪声是冻结生成模型的一个可调、理论引导的控制轴。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2612.01015v1",
+  "source_url": "https://arxiv.org/abs/2612.01015v1",
+  "paper_page_path": "papers/arxiv/2612.01015v1/index.html"
+}
