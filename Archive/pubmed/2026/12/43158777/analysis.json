@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43158777",
+  "title": "NucleoScan: Language-Model Prefix Scanning for Residue-Level Prioritization of Hydrogen/Deuterium-Exchange Protection.",
+  "authors": "Ahiri, Adil",
+  "journal": "The protein journal",
+  "published_date": "2026-12-09",
+  "window": {
+    "start": "2026-12-06",
+    "end": "2026-12-12"
+  },
+  "score": 7,
+  "one_liner_zh": "该文提出NucleoScan框架，利用ESMFold预测蛋白片段并计算片段涌现分数，用于残基级HDX保护排序，属于蛋白质结构预测在实验数据上的应用，方法有创新但贡献主要依赖天然拓扑而非AI预测。",
+  "abstract": "NucleoScan is an auditable framework that converts independently predicted amino-terminal protein fragments into residue-level rankings of hydrogen/deuterium-exchange (HDX) protection. Each prefix is predicted separately with ESMFold, and a fragment-emergence score (FES) combines a prefix-scan axis (native-contact recovery, backbone agreement, compactness and prediction confidence) with a native-topology axis (contact degree, secondary structure and betweenness). FES was benchmarked against six Start2Fold HDX protection classes in 57 proteins (184 protein-by-class evaluations) after sequence alignment of labels and native references, using per-protein area under the receiver-operating-characteristic curve (AUC-ROC) and precision at K (P@K), four baselines and five ablations. Median AUC-ROC was 0.746 (95% bootstrap confidence interval 0.721-0.803; n = 39) for early kinetic protection and 0.800 (0.780-0.816; n = 54) for strong equilibrium protection. For early protection, FES raised median P@K over a confidence-only baseline from 0.290 to 0.400 (paired difference 0.087, 95% confidence interval 0.026-0.200; Holm-adjusted P = 0.002). However, the native-topology axis alone, which uses no prediction, was not distinguishable from FES for early protection (AUC-ROC 0.772, paired difference - 0.005, 95% confidence interval - 0.018 to 0.007; P@K 0.414) and scored higher for strong protection, whereas the prefix-scan axis alone was weaker (0.626). The advantage over confidence therefore derives mainly from native topology, and an added contribution of prefix scanning was not demonstrated. Performance declined with chain length (Spearman rho = - 0.48), as it did for native contact degree. FES is a transparent, structure-informed prioritization score for small proteins with a known native structure.",
+  "abstract_zh": "NucleoScan是一个可审计的框架，将独立预测的氨基末端蛋白片段转化为氢/氘交换（HDX）保护的残基级别排名。每个前缀分别使用ESMFold进行预测，片段出现分数（FES）结合了前缀扫描轴（天然接触恢复、骨架一致性、紧凑性和预测置信度）与天然拓扑轴（接触度、二级结构和介数）。FES在57种蛋白质（184项蛋白质-类别评估）中，针对六个Start2Fold HDX保护类别进行了基准测试，通过序列比对标签和天然参考，使用每蛋白质的受试者工作特征曲线下面积（AUC-ROC）和K处精确度（P@K），以及四个基线和五个消融。早期动力学保护的中位AUC-ROC为0.746（95%自助置信区间0.721-0.803；n = 39），强平衡保护为0.800（0.780-0.816；n = 54）。对于早期保护，FES将仅基于置信度的基线的中位P@K从0.290提高到0.400（配对差异0.087，95%置信区间0.026-0.200；Holm调整P = 0.002）。然而，仅使用天然拓扑轴（不使用预测）在早期保护中与FES无法区分（AUC-ROC 0.772，配对差异-0.005，95%置信区间-0.018至0.007；P@K 0.414），并且在强保护中得分更高，而仅使用前缀扫描轴则较弱（0.626）。因此，相对于置信度的优势主要来源于天然拓扑，而前缀扫描的额外贡献未被证明。性能随链长下降（Spearman rho = -0.48），与天然接触度的情况相同。FES是一种透明、结构信息化的优先排序分数，适用于具有已知天然结构的小蛋白质。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43158777/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43158777/",
+  "paper_page_path": "papers/pubmed/43158777/index.html"
+}

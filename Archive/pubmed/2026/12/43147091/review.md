@@ -1,0 +1,77 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Statistical associations, odds ratios, simulation outcomes, and mechanistic interpretation as reported in the abstract
+- **Shared manuscript claim summary** The authors report that proteins containing native noncovalent lasso entanglements (NCLEs) show increased odds of age-associated structural changes in the aging S. cerevisiae proteome, as detected by limited proteolysis mass spectrometry (LiP-MS). They further report that NCLE residues are more likely to show structural changes, that NCLE-containing proteins are more prone to misfolding in simulations, and that these findings support a mechanistic link between NCLE-associated misfolding and proteome aging.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary materials provided
+- **Missing materials affecting confidence** Full manuscript, LiP-MS dataset details, statistical models and covariates, simulation parameters and force fields, definitions of NCLEs and structural-change thresholds, control analyses, and any sensitivity or validation analyses
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting hypothesis linking a specific geometric protein motif (NCLEs) to age-related structural changes in the proteome. The reported odds ratios are substantial and the combination of experimental proteomics data with molecular simulations is a reasonable approach. However, the abstract alone provides insufficient detail to evaluate the robustness of the statistical analyses, the biological relevance of the effect sizes, or the strength of the causal interpretation. The claim of a mechanistic contribution is not established from the provided evidence.
+- **Who would be interested in the results, and why** Researchers in protein folding and misfolding, biophysics of entangled protein topologies, aging biology, and proteostasis. The work could also interest computational biologists developing predictive models of protein misfolding and experimentalists using limited proteolysis to probe structural dynamics in complex proteomes.
+- **Major strengths** The study addresses a timely question about the molecular basis of proteome aging. The use of existing LiP-MS data to test a specific structural hypothesis is efficient and potentially powerful. The combination of statistical association with molecular simulation provides complementary evidence. The focus on a well-defined geometric motif (NCLEs) gives the work a clear mechanistic anchor.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical validity and confounding
+  - **Claim pointer** "globular proteins containing native noncovalent lasso entanglements (NCLEs) have 109% higher odds of exhibiting age-associated structural changes compared to those without these geometric motifs"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract reports odds ratios but provides no information on the statistical model, covariates, multiple-testing corrections, or how potential confounders (e.g., protein abundance, length, expression level, subcellular localization, or structural class) were handled. Without this information, the reported association could be driven by a correlated variable rather than NCLEs per se.
+  - **Why it matters** The central claim of the paper rests on the validity of this statistical association. If confounders are not adequately controlled, the reported effect size may be inflated or spurious, undermining the entire conclusion.
+  - **Resolution test** Provide details of the regression model, list of covariates, and results of sensitivity analyses excluding or adjusting for potential confounders. Show that the association persists in a fully adjusted model and after multiple-testing correction.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Causal inference
+  - **Claim pointer** "NCLE-misfolding has the potential to mechanistically contribute to structural changes in aging proteomes through the accumulation of soluble, nonfunctional protein molecules"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract presents correlational evidence (LiP-MS associations) and simulation evidence (misfolding propensity) but the leap to a mechanistic contribution is not supported. The simulations show that NCLE-containing proteins can misfold, but this does not demonstrate that such misfolding occurs in vivo or that it causes the observed structural changes. The direction of causality could be reversed, or both could be driven by a common upstream factor.
+  - **Why it matters** The mechanistic interpretation is the most significant claim of the paper. Without direct experimental evidence (e.g., manipulation of NCLE stability or misfolding in vivo), the causal link remains speculative.
+  - **Resolution test** Provide experimental evidence that perturbing NCLEs alters age-related structural changes, or clearly reframe the conclusion as a hypothesis supported by correlational and simulation data rather than an established mechanism.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Effect size interpretation
+  - **Claim pointer** "Residues composing NCLE regions within a protein have 58% higher odds of exhibiting LiP-MS-detected structural changes than residues outside these regions"
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract reports a residue-level odds ratio but does not specify how residues were classified, how within-protein correlation was handled, or whether the effect is consistent across proteins or driven by a subset. The biological significance of a 58% increase in odds at the residue level is unclear without context on baseline rates.
+  - **Why it matters** The residue-level analysis is used to support the protein-level finding. If the analysis is not statistically rigorous (e.g., ignoring within-protein clustering), the reported effect may be unreliable.
+  - **Resolution test** Describe the statistical approach for residue-level analysis, including handling of within-protein correlation, and report the distribution of effects across proteins.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of definitions
+  - **Affected element** NCLE definition
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract does not define what constitutes a "native noncovalent lasso entanglement" or how these were identified in the proteome.
+  - **Required correction** Provide a clear definition and the method used to identify NCLEs (e.g., geometric criteria, database, or algorithm).
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Data provenance
+  - **Affected element** LiP-MS dataset
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract references LiP-MS data of the aging S. cerevisiae proteome but does not specify the source, time points, or number of replicates.
+  - **Required correction** Cite the original dataset and describe the experimental design.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Simulation details
+  - **Affected element** Molecular simulations
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract states that NCLE-containing proteins are more likely to misfold "according to simulations" but provides no details on the simulation method, system, or criteria for misfolding.
+  - **Required correction** Summarize the simulation approach and define the misfolding criterion.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Quantitative reporting
+  - **Affected element** Odds ratios
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract reports odds ratios without confidence intervals or p-values.
+  - **Required correction** Include confidence intervals and significance levels for all reported effect sizes.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (statistical confounding), R1-M2 (causal interpretation), R1-M3 (residue-level analysis rigor)
+- **Assessment against Nature-style criteria** Originality: The hypothesis linking NCLEs to proteome aging is novel and potentially interesting. Scientific importance: If established, the work could provide a new molecular framework for understanding age-related protein misfolding, which is of broad significance. Interdisciplinary readership: The topic bridges structural biology, biophysics, and aging research, which could attract a wide audience. Technical soundness: Cannot be fully assessed from the abstract; the statistical and simulation methods require scrutiny. Readability for nonspecialists: The abstract is reasonably clear but uses specialized terms (e.g., LiP-MS, NCLEs) without sufficient explanation for a general audience.
+- **Recommendation posture** Currently not established from the provided evidence. The hypothesis is intriguing and the approach is promising, but the abstract alone does not provide sufficient methodological detail to assess the robustness of the statistical associations or the validity of the mechanistic interpretation. Supportive if the technical concerns regarding confounding, causal inference, and residue-level analysis are resolved in the full manuscript.
+
+## Risk / unsupported claims
+- The claim that NCLE-misfolding "has the potential to mechanistically contribute" to proteome aging is unsupported by the evidence presented in the abstract, which is correlational and simulation-based.
+- The reported odds ratios (109% and 58%) are not verifiable without details on the statistical model, covariates, and multiple-testing corrections.
+- The statement that NCLE-containing proteins "are two-and-a-half times more likely to misfold, according to simulations" is unverifiable without simulation details and criteria for misfolding.
+- The generalizability of the findings beyond S. cerevisiae is not addressed and should not be inferred.

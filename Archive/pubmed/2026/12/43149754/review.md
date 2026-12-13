@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors present a generative diffusion framework, RoseTTAFold diffusion-polymer (RFDpoly), for de novo design of RNA, DNA, and protein biopolymers. They report designing RNA structures with new folds, validating them via SHAPE-seq chemical footprinting and electron microscopy, and designing protein-nucleic acid assemblies, with one crystal structure nearly identical to the design model. They conclude that structure-based de novo protein design principles can be extended to nucleic acids.
+- **Visible evidence base** Abstract text only; no experimental details, model architecture descriptions, validation statistics, or structural coordinates are available
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, supplementary information, model code or availability statements, experimental protocols, and structural validation metrics
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially significant advance in de novo biopolymer design, extending generative diffusion approaches from proteins to nucleic acids. The claim of experimentally validated RNA structures and a near-identical crystal structure of a protein-nucleic acid complex is compelling. However, the abstract alone provides insufficient detail to assess the technical soundness of the method, the rigor of the experimental validation, or the generalizability of the approach. The core claims are plausible but not verifiable from the supplied material.
+- **Who would be interested in the results, and why** Researchers in RNA biology, structural biology, computational protein and nucleic acid design, and synthetic biology would be interested. The work could provide a new tool for designing RNA architectures and protein-nucleic acid complexes, with potential applications in RNA therapeutics, nanobiotechnology, and understanding RNA structure-function relationships.
+- **Major strengths** The work addresses a clear gap in the field, as de novo RNA tertiary structure design has lagged behind protein design. The use of a unified generative framework for multiple biopolymer types is conceptually elegant. The inclusion of multiple experimental validation methods (SHAPE-seq, EM, crystallography) strengthens the credibility of the design claims.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The framework "RFDpoly" is described as a "generative diffusion framework" for "generalized de novo biopolymer (RNA, DNA and protein) design," implying broad capability and robustness.  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract provides no details on the model architecture, training data, or performance benchmarks. It is unclear how the diffusion framework was adapted from protein design to nucleic acids, what the success rates are for generating designable RNA structures, and how the method compares to existing RNA structure prediction or design tools.  
+  - **Why it matters** Without these details, the technical novelty and reliability of the method cannot be evaluated. The claim of "generalized" design across biopolymers requires evidence of consistent performance across RNA, DNA, and protein targets, which is not presented.  
+  - **Resolution test** Provide model architecture details, training and test datasets, success rate metrics for designability (e.g., in silico folding agreement), and benchmarks against existing methods (e.g., Rosetta, AlphaFold3, or RNA design tools) in the full manuscript.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Experimental validation  
+  - **Claim pointer** "We design RNA structures with new folds and experimentally validate them using a combination of chemical footprinting (SHAPE-seq) and electron microscopy."  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract states experimental validation but provides no quantitative results. SHAPE-seq can indicate secondary structure but is limited for tertiary structure confirmation. EM can provide low-resolution envelopes but may not distinguish between designed and alternative folds. The number of validated designs, resolution of EM maps, and agreement between experimental and design models are not reported.  
+  - **Why it matters** The central claim of successful RNA design rests on experimental validation. Without quantitative metrics (e.g., correlation between SHAPE reactivity and design model, EM map-model fit, or resolution), the claim that "new folds" were validated is not established.  
+  - **Resolution test** Report the number of RNA designs tested, SHAPE-seq reactivity correlations with design models, EM map resolutions, and any model-to-map fitting statistics. If possible, include additional validation such as NMR or crystallography for at least one RNA design.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Structural validation of protein-nucleic acid complex  
+  - **Claim pointer** "The crystal structure of one such design is nearly identical to the design model."  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The claim of a near-identical crystal structure is strong but lacks any quantitative measure. "Nearly identical" is subjective; no RMSD, sequence identity, or interface agreement metrics are provided. It is also unclear whether this is a single success or representative of broader design success.  
+  - **Why it matters** This is the most concrete structural validation claim in the abstract. Without quantitative comparison (e.g., RMSD between design model and crystal structure, interface contacts), the claim cannot be assessed, and the generalizability of the approach to protein-nucleic acid complexes remains unclear.  
+  - **Resolution test** Provide the RMSD between the design model and crystal structure, a description of the interface conservation, and the number of protein-nucleic acid designs attempted versus successful. Include a structural figure with model and crystal structure overlay.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Generalizability and scope  
+  - **Claim pointer** "Use it to create diverse and designable RNA structures" and "generalized de novo biopolymer (RNA, DNA and protein) design."  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract claims diversity and generalizability but provides no information on the sequence or structural diversity of the designed RNAs, nor any demonstration of DNA design. The term "designable" is not defined.  
+  - **Why it matters** The claim of a "generalized" framework implies utility across biopolymer types. Without examples of DNA design or metrics of RNA structural diversity (e.g., fold family coverage, sequence identity distribution), the scope of the method is overstated.  
+  - **Resolution test** Include a diversity analysis of designed RNA structures (e.g., clustering by fold, sequence identity range) and at least one example of DNA design with validation or in silico assessment. Define "designable" with a clear metric (e.g., in silico folding success rate).  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Title and abstract framing  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The title emphasizes "RNA and nucleoprotein complexes," but the abstract also claims DNA design. The scope is broader than the title suggests.  
+  - **Required correction** Either revise the title to reflect the broader biopolymer scope or clarify in the abstract that DNA design is a secondary demonstration.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Reproducibility  
+  - **Affected element** Method availability  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** No mention of code, model weights, or data availability. For a computational method, this is essential for reproducibility.  
+  - **Required correction** State in the abstract or methods that the model, training data, and design scripts will be made available, with a link or accession number.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Contextualization  
+  - **Affected element** Comparison to prior work  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The abstract states that de novo RNA design "has not yet been achieved," but does not reference prior attempts (e.g., RNA design via Rosetta or other computational methods). This overstates novelty without context.  
+  - **Required correction** Add a brief sentence in the introduction or abstract acknowledging prior RNA design efforts and specifying what is newly enabled by this work.  
+- **Technical failings that need to be addressed before the case is established** R1-M1 (model details and benchmarks), R1-M2 (quantitative RNA validation), R1-M3 (quantitative crystal structure comparison). These are blocking because the core claims of method capability and experimental validation cannot be assessed from the abstract alone.
+- **Assessment against Nature-style criteria**  
+  - **Originality** The extension of diffusion-based generative design from proteins to nucleic acids is conceptually novel and addresses a recognized gap. However, the abstract does not provide enough detail to distinguish this from incremental adaptations of existing protein design frameworks.  
+  - **Scientific importance** If validated, the work could enable new RNA-based therapeutics, nanostructures, and protein-nucleic acid assemblies, making it potentially high-impact. The importance is currently plausible but not fully demonstrated.  
+  - **Interdisciplinary readership** The topic bridges computational biology, RNA biochemistry, and structural biology, and would appeal to a broad audience. The abstract is written accessibly, though technical terms (e.g., "generative diffusion") may require some background.  
+  - **Technical soundness** Not assessable from the abstract. The lack of model details, validation metrics, and benchmarks prevents evaluation of the method's reliability.  
+  - **Readability for nonspecialists** The abstract is clear and concise, but the significance of "new folds" and "nearly identical" would benefit from more explicit explanation of why these are important achievements.  
+- **Recommendation posture** Currently not established from the provided evidence. The claims are promising and potentially significant, but the abstract alone does not provide sufficient technical or experimental detail to support them. I would be supportive if the full manuscript addresses the blocking concerns with quantitative data and clear methodology.
+
+## Risk / unsupported claims
+- The claim of "generalized" biopolymer design (RNA, DNA, protein) is unsupported, as no DNA design examples or performance metrics are provided.
+- The claim of "diverse and designable RNA structures" is unsupported, as no diversity metrics or definition of "designable" are given.
+- The claim of "new folds" is unsupported, as no comparison to known RNA folds or structural novelty analysis is provided.
+- The claim of "nearly identical" crystal structure is unsupported, as no quantitative measure (e.g., RMSD) is given.
+- The claim that "principles of structure-based de novo protein design can be extended to nucleic acids" is a broad conclusion that cannot be evaluated without evidence of generalizability across multiple designs and biopolymer types.

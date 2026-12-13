@@ -1,0 +1,80 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose a structural model of Ikaros dimerization mediated by consecutive C2H2 zinc finger (ZF) residues, based on AlphaFold modeling, molecular dynamics simulations, and experimental mutational analysis. They claim that a specific monomer fold enables dimer assembly via beta-sheet and alpha-helix interactions, that key residues are conserved among Ikaros-like dimerization domains (DDs), that similar dimerization mechanisms are predicted across the family, and that sequences upstream of the ZFs contribute to dimerization in Ikaros but not in distant homologs. They further suggest that the model helps explain how mutations in the Ikaros DD may lead to human pathologies.
+- **Visible evidence base** Abstract text only; no methodological details, numerical results, structural coordinates, or experimental data are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods section, supplementary data, statistical analyses, and validation metrics for computational models
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting integration of computational and experimental approaches to address a biologically relevant question in transcription factor dimerization. However, the evidence base available for review is limited to the abstract, which precludes rigorous evaluation of the technical soundness of the methods, the robustness of the computational predictions, or the strength of the experimental validation. The central claims are plausible but currently not verifiable from the supplied material. The claim regarding upstream sequences contributing to dimerization is intriguing and could represent a novel contribution, but its support cannot be assessed here.
+- **Who would be interested in the results, and why** Structural biologists studying zinc finger proteins and transcription factor dimerization, computational biologists using AlphaFold and molecular dynamics for protein-protein interaction prediction, and clinical researchers interested in Ikaros-related hematological and immunological pathologies. The potential cross-family comparison with Pegasus, Trps1, and Hunchback may also interest evolutionary biologists studying zinc finger protein family diversification.
+- **Major strengths** The study addresses a mechanistically important question with clear biological relevance. The combination of AlphaFold modeling, molecular dynamics, and experimental mutagenesis represents a complementary approach that, if rigorously executed, could provide a credible structural model. The comparative analysis across Ikaros-like DDs and distant homologs adds evolutionary perspective. The potential link to disease-associated mutations increases translational relevance.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that AlphaFold modeling, molecular dynamics simulations, and experimental mutational analysis show that residues from consecutive ZFs interact to generate a specific monomer fold enabling dimer assembly.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract provides no information on the quality of the AlphaFold models, the confidence metrics used, the simulation lengths or force fields for molecular dynamics, or the specific mutations tested and their functional readouts. Without these details, the technical validity of the computational and experimental approaches cannot be evaluated.
+  - **Why it matters** The central conclusion rests on the reliability of both the structural predictions and the experimental validation. If the AlphaFold models are low confidence in the dimer interface regions, or if the mutations have off-target effects, the proposed mechanism could be incorrect.
+  - **Resolution test** Provide AlphaFold confidence scores (pLDDT, PAE) for the DD region, simulation convergence metrics, and a clear description of the mutational strategy with functional assays demonstrating specific disruption of dimerization without global misfolding.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence strength
+  - **Claim pointer** The authors claim that key residues involved in monomer folding and dimer association are highly conserved among proteins with Ikaros-like DDs, and that similar dimerization mechanisms are predicted across the family.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No sequence alignment data, conservation scores, or structural superimposition results are presented. The claim of cross-family mechanistic similarity is stated without supporting comparative data.
+  - **Why it matters** The generalizability of the proposed dimerization mechanism to other Ikaros family members is a significant part of the paper's broader impact. Without quantitative conservation analysis and structural comparisons, this claim remains speculative.
+  - **Resolution test** Show sequence alignments with conservation metrics, structural alignments of predicted DD models across family members, and quantitative measures of interface similarity.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** The authors claim that sequences upstream of the ZFs contribute to Ikaros dimerization, a feature not predicted for distant homologs.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** This is a potentially novel finding, but the abstract provides no experimental or computational evidence for this claim. It is unclear whether this is based on deletion constructs, additional AlphaFold predictions, or simulation data.
+  - **Why it matters** If supported, this finding would distinguish Ikaros from its homologs and could have implications for understanding isoform-specific regulation. However, as presented, it is an unsupported assertion.
+  - **Resolution test** Provide experimental data from truncation or deletion mutants showing that upstream sequences affect dimerization, and comparative modeling showing that this feature is absent in Pegasus, Trps1, and Hunchback.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Clinical relevance
+  - **Claim pointer** The authors suggest that the results provide a better understanding of how some mutations within the Ikaros DD may lead to human pathologies.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not identify which mutations are being referenced, whether they are known disease-associated variants, or how the structural model specifically explains their pathogenic effects.
+  - **Why it matters** The clinical implication is a stated motivation for the work, but without specific mutation mapping onto the structural model and functional validation, this claim is premature.
+  - **Resolution test** Map known disease-associated mutations onto the proposed structure, show how they disrupt monomer folding or dimer interface, and ideally provide functional data for at least one pathogenic variant.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "a specific monomer fold" is vague. It is unclear whether this refers to a novel fold not previously described, or a specific arrangement of the two ZFs that is required for dimerization.
+  - **Required correction** Clarify whether the monomer fold is novel or a specific conformational state, and define what distinguishes it from other C2H2 ZF arrangements.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Methods description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not specify the experimental system used for the mutational analysis (e.g., cell-based assays, biophysical measurements, in vitro binding).
+  - **Required correction** State the experimental system and the functional readout used to assess dimerization in the abstract or ensure this is clearly presented in the full manuscript.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Evolutionary comparison
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The statement that upstream sequences contribute to dimerization in Ikaros but not in distant homologs is presented as a binary distinction. It is unclear whether this reflects a true mechanistic difference or a limitation of the prediction methods for more divergent sequences.
+  - **Required correction** Discuss whether the absence of predicted upstream contributions in homologs could be due to lower sequence identity affecting prediction confidence, and address this caveat explicitly.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract does not provide sufficient methodological detail to assess the validity of the computational predictions or the experimental validation. The cross-family conservation claim and the upstream sequence contribution claim are both unsupported in the abstract. These need to be substantiated with data in the full manuscript.
+- **Assessment against Nature-style criteria** Originality: The proposed mechanism of dimerization through a specific monomer fold involving consecutive ZF residues may be novel, but this cannot be fully assessed from the abstract. Scientific importance: The question of Ikaros dimerization is biologically relevant, and the potential link to disease mutations adds significance. Interdisciplinary readership: The work bridges computational structural biology, biophysics, and molecular biology, which could appeal to a broad audience. Technical soundness: Not assessable from the abstract; the lack of methodological detail is a significant limitation for evaluation. Readability for nonspecialists: The abstract is reasonably accessible, though the structural details may require some background in protein structure.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible and potentially interesting study, but the evidence base is insufficient to evaluate the technical soundness of the methods or the strength of the claims. A full review of the manuscript would be required to determine whether the conclusions are supported.
+
+## Risk / unsupported claims
+- The claim that residues from consecutive ZFs generate a specific monomer fold enabling dimer assembly is unsupported in the abstract due to lack of methodological detail.
+- The claim that key residues are highly conserved among Ikaros-like DDs is unsupported without alignment or conservation data.
+- The claim that similar dimerization mechanisms are predicted across the Ikaros family is unsupported without comparative structural data.
+- The claim that upstream sequences contribute to Ikaros dimerization is unsupported without experimental evidence.
+- The claim that the results explain how mutations in the Ikaros DD lead to human pathologies is unsupported without specific mutation mapping and functional data.

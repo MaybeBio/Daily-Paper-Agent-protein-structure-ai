@@ -1,0 +1,83 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors report de novo designed protein binders targeting two tau hexapeptide motifs (VQIINK and VQIVYK), with affinities of 4 to 65 nM. The binders are claimed to bind monomeric tau and mature fibrils, inhibit fibril formation at substoichiometric ratios, promote disassembly of preformed fibrils in vitro, block fibril formation in cell models, enable tau clearance when engineered as bioPROTACs, and reduce phosphorylated tau in solution following lipid nanoparticle mRNA delivery.
+- **Visible evidence base** Abstract text only; no quantitative data, experimental details, or statistical analyses are visible
+- **Missing materials affecting confidence** Full manuscript, figures, tables, methods, supplementary information, and any statistical or reproducibility data
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially impactful application of deep learning-based protein design to a challenging target, tau aggregation. The reported affinities and functional outcomes are promising, but the absence of any experimental detail, structural validation, or quantitative results prevents independent evaluation of the core claims. The therapeutic implications are substantial, yet the evidence base is insufficient to assess technical soundness or reproducibility from the supplied material.
+- **Who would be interested in the results, and why** Researchers in protein design, neurodegeneration, and therapeutic development would be interested. The work addresses a long-standing challenge in targeting intrinsically disordered proteins, and the bioPROTAC and mRNA delivery strategies could appeal to those seeking novel modalities for tauopathies. The potential for programmable targeting of aggregation motifs may also interest structural biologists and drug discovery groups.
+- **Major strengths** The design strategy targets specific sequence motifs within tau, which is a rational and mechanistically grounded approach. The reported affinity range and substoichiometric inhibition suggest high potency. The inclusion of multiple functional assays, from in vitro fibril disassembly to in vivo-like delivery, indicates a broad experimental scope. The use of deep learning-based design is timely and aligns with current advances in computational protein engineering.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The binders engage tau motifs with affinities of 4 to 65 nM and inhibit fibril formation at substoichiometric ratios.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract provides no experimental details on how affinities were measured, what assay formats were used, or how substoichiometric inhibition was defined and quantified. No binding curves, kinetic parameters, or inhibition data are shown.
+  - **Why it matters** Affinity and inhibition potency are central to the claimed therapeutic relevance. Without these data, the quantitative claims cannot be verified, and the functional significance of the reported values remains unclear.
+  - **Resolution test** Provide binding assay details, including method, replicates, and error estimates, and show inhibition data with clear stoichiometric ratios and statistical analysis.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The designs bind both monomeric tau and mature fibrils and promote disassembly of preformed fibrils in vitro.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No data are presented to support binding to monomeric tau versus fibrils, nor is there any description of the disassembly assay, including fibril preparation, time course, or quantification of disassembly.
+  - **Why it matters** The ability to target both monomeric and fibrillar forms is a key differentiator for therapeutic potential. Without experimental evidence, the claim of broad reactivity is unsupported.
+  - **Resolution test** Include binding data for both tau forms, with appropriate controls, and show disassembly kinetics with quantitative endpoints.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** In cell models, the designs block fibril formation, and bioPROTACs lead to substantial tau clearance.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not specify the cell models used, the readouts for fibril formation or clearance, or the magnitude of the effects. No controls or statistical comparisons are described.
+  - **Why it matters** Cellular efficacy is a critical step toward therapeutic relevance. Without defined experimental conditions and quantitative results, the claims cannot be evaluated for robustness or specificity.
+  - **Resolution test** Provide cell model details, assay descriptions, dose-response data, and statistical analysis for both inhibition and clearance.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** Lipid nanoparticle delivery of binder-encoding mRNA reduced phosphorylated tau in solution.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not describe the experimental system, the route of delivery, the time point of measurement, or the extent of reduction. The term "in solution" is ambiguous and may not reflect a physiological context.
+  - **Why it matters** This claim is central to the therapeutic narrative. Without clear experimental context and quantitative outcomes, the relevance of the result is unclear.
+  - **Resolution test** Specify the model system, delivery conditions, measurement method, and provide quantitative reduction data with controls.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "reduction of phosphorylated tau in solution" is vague and could be misinterpreted as a cell-free assay.
+  - **Required correction** Clarify whether the reduction was measured in cell culture, tissue, or another system, and specify the phosphorylated tau species.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Design methodology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states deep learning-based design was used but provides no information on the design pipeline, validation criteria, or number of designs tested.
+  - **Required correction** Include a brief description of the design approach and selection process in the main text or methods.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** Scope of claims
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract claims a foundation for therapeutics across tauopathies, but no data on different tau isoforms or disease-relevant mutations are presented.
+  - **Required correction** Limit the claim to the tested conditions or provide evidence of broader applicability.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The absence of quantitative data and experimental details for all major functional claims means the case is not established from the provided material.
+- **Assessment against Nature-style criteria** Originality is high, as the application of de novo design to tau aggregation motifs is novel. Scientific importance is potentially high given the therapeutic implications for Alzheimer's disease and related tauopathies. Interdisciplinary readership is likely, spanning protein engineering, neuroscience, and drug delivery. Technical soundness cannot be assessed from the abstract alone, as no methods or data are visible. Readability for nonspecialists is adequate, but the abstract assumes familiarity with tau biology and protein design terminology.
+- **Recommendation posture** Currently not established from the provided evidence. The claims are plausible and potentially significant, but the abstract alone does not provide sufficient data to support the conclusions. A full manuscript with detailed methods and quantitative results would be required for a supportive assessment.
+
+## Risk / unsupported claims
+- The specific affinity range of 4 to 65 nM is unsupported without binding data.
+- Substoichiometric inhibition of fibril formation is unsupported without assay details.
+- Binding to both monomeric tau and mature fibrils is unsupported without direct evidence.
+- Disassembly of preformed fibrils is unsupported without experimental data.
+- Blocking of fibril formation in cell models is unsupported without model and readout details.
+- Substantial tau clearance via bioPROTACs is unsupported without quantitative results.
+- Reduction of phosphorylated tau following LNP delivery is unsupported without experimental context and data.
+- The claim of a foundation for therapeutics across tauopathies is overreaching given the limited evidence presented.

@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to methods, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report RNA sequencing of 23 treatment-naive esophageal squamous cell carcinoma (ESCC) tumors from Kazakhstan, identify five RT-PCR and Sanger validated fusion genes, assess their structural and predicted protein consequences, and conclude that these fusions are more consistent with inactivating or passenger events than with canonical oncogenic drivers.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary data provided
+- **Missing materials affecting confidence** Full methods, fusion calling parameters, validation gel images, Sanger chromatograms, expression quantification, AlphaFold 3 prediction details, amplicon analysis methodology, clinical metadata, and cohort demographics
+
+## Reviewer
+- **Overall assessment** The abstract addresses a relevant gap in the genomic characterization of ESCC in a Central Asian population and applies a reasonable consensus approach to fusion detection. The finding that validated fusions are predominantly non-oncogenic is interesting but the abstract alone does not provide sufficient detail to assess the robustness of the computational and experimental pipeline, the statistical basis for recurrence, or the strength of the structural and functional interpretations. The central conclusion is plausible but currently under-supported by the visible evidence.
+- **Who would be interested in the results, and why** Researchers studying esophageal squamous cell carcinoma genomics, particularly in under-represented populations; investigators interested in fusion gene biology in solid tumors; and those working on transcriptomic structural variation in cancers with high mortality and late diagnosis. The negative result regarding canonical oncogenic fusions may inform future driver discovery efforts in ESCC.
+- **Major strengths** The study addresses an under-characterized population and tumor type. The use of a consensus pipeline with two independent callers and experimental validation by RT-PCR and Sanger sequencing is methodologically sound. The structural reconstruction and AlphaFold 3 analysis add a functional dimension that is often missing in fusion reports. The interpretation that most fusions are likely passenger events is appropriately cautious.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Fusion genes were called with a consensus pipeline requiring detection by both Arriba and STAR-Fusion and were validated by RT-PCR and Sanger sequencing."
+  - **Evidence pointer** Methods section not provided
+  - **Concern** The abstract does not specify the filtering thresholds, read depth requirements, or criteria for defining a fusion as recurrent. It is unclear how many total candidate fusions were identified before validation, what the false discovery rate might be, and whether the five validated fusions were the only ones tested or a subset of a larger set.
+  - **Why it matters** Without these details, the reader cannot assess whether the validation rate is acceptable or whether selection bias influenced which fusions were pursued. The claim of "recurrent" fusions requires a clear definition of recurrence across the 23 samples.
+  - **Resolution test** Provide the full fusion calling pipeline, including thresholds, the total number of candidates, the number tested by RT-PCR, and the definition of recurrence with per-sample counts.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Reconstruction of the fusion transcripts, combined with AlphaFold 3 structure prediction, showed that none encodes a chimeric protein retaining an intact catalytic or signaling domain."
+  - **Evidence pointer** Results section not provided
+  - **Concern** The abstract states that AlphaFold 3 was used for structure prediction, but no details are given on the input sequences, confidence metrics, or how "intact catalytic or signaling domain" was defined. For MAP4K5-L2HGDH, the claim that the kinase N-lobe is "catalytically incomplete" requires structural or functional evidence beyond sequence inspection.
+  - **Why it matters** The central conclusion that these fusions are not oncogenic drivers rests heavily on the structural interpretation. If the domain analysis is based solely on sequence alignment without structural validation, the claim may be overstated.
+  - **Resolution test** Provide AlphaFold 3 confidence scores, domain boundary definitions, and a clear rationale for why the retained domains are non-functional. If possible, include functional assays or comparative analysis with known oncogenic fusions.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** "In one tumor, the PLEKHA5 fusion and two further KRAS-associated candidates mapped to two discrete blocks of strongly co-overexpressed 12p genes including KRAS, consistent with a complex amplicon."
+  - **Evidence pointer** Results section not provided
+  - **Concern** The abstract describes a complex amplicon in a single tumor but does not provide the expression data, copy number analysis, or breakpoint mapping that would support this interpretation. The link between the fusion and the amplicon is asserted without visible evidence.
+  - **Why it matters** This is the only finding that hints at a potential oncogenic mechanism, and its under-specification weakens the overall narrative. If this is a key observation, it needs robust genomic and transcriptomic support.
+  - **Resolution test** Provide copy number profiles, expression quantifications, and breakpoint coordinates for the 12p region in the index tumor, along with a statistical test for co-overexpression.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The phrase "structural transcriptome is uncharacterized" is vague and may confuse readers unfamiliar with the term.
+  - **Required correction** Clarify what is meant by structural transcriptome, for example "fusion transcripts and other structural variants in RNA have not been characterized."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Fusion gene nomenclature
+  - **Evidence pointer** Abstract, results section
+  - **Issue** The fusion "ADAMTS2-ENSG00000253652" uses an Ensembl gene ID for the second partner, which is less informative than a gene symbol. This may reflect an unannotated locus.
+  - **Required correction** Provide the gene symbol if available, or state explicitly that the partner is an uncharacterized locus.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Cohort description
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The abstract does not mention the sex distribution, age range, tumor stage, or anatomical location of tumors, which are relevant for interpreting the generalizability of the findings.
+  - **Required correction** Add basic demographic and clinical characteristics of the 23 patients.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3
+- **Assessment against Nature-style criteria** Originality: The study is original in its population focus and in the systematic structural and functional analysis of fusions, but the finding that most fusions are passenger events is not conceptually novel. Scientific importance: Moderate; the negative result may help refocus driver discovery in ESCC, but the small cohort and single-tumor amplicon observation limit impact. Interdisciplinary readership: Limited; the abstract is primarily of interest to cancer genomics and structural biology specialists. Technical soundness: Not fully assessable from the abstract; the consensus calling approach is sound, but validation and structural interpretation details are missing. Readability for nonspecialists: The abstract is generally clear but uses some jargon without definition.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible and potentially valuable study, but the lack of methodological detail and supporting data for the structural and amplicon claims prevents a definitive assessment. I would be supportive if the technical concerns are resolved with full methods and results.
+
+## Risk / unsupported claims
+- The claim that "none has previously been validated in ESCC" is not verifiable from the abstract alone and would require a literature search to confirm.
+- The claim that four fusions are "computationally recurrent" is unsupported without a definition of recurrence and per-sample counts.
+- The conclusion that fusions are "more consistent with inactivating or passenger events" is under-supported because the functional impact of the fusions is inferred from structure prediction only, not from experimental validation.
+- The complex amplicon interpretation in one tumor is not assessable without copy number and expression data.

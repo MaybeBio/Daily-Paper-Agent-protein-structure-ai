@@ -1,0 +1,66 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** The claims and methods described in the abstract, without access to full methods, figures, or supplementary data
+- **Shared manuscript claim summary** The authors propose an integrated computational pipeline combining ESM-2 and physics-constrained filtering to prioritize non-canonical epitopes from PMS2 for HLA-A*02:01, identify a lead candidate CHSNQEDTG, design a linear nonapeptide binder CDTQNRKSG as a TCR-mimetic stabilizer, and use a single 100 ns MD simulation with MM/GBSA to suggest that the binder stabilizes the peptide-MHC interface. The work is explicitly framed as a hypothesis-generating proof-of-concept requiring experimental validation.
+- **Visible evidence base** Abstract text only; no figures, tables, methods details, or supplementary materials provided
+- **Missing materials affecting confidence** Full methods for ESM-2 processing, physics-constrained filtering criteria, MD simulation setup and convergence checks, MM/GBSA calculation details, and any validation or benchmarking data; also missing are the 11.32 million sequence source and processing details, and any comparison with known epitope prediction benchmarks
+
+## Reviewer
+- **Overall assessment** The abstract presents a clearly framed computational proof-of-concept with appropriate caveats about the speculative nature of the findings. The authors are transparent that the lead candidate is predicted to be a non-binder by NetMHCpan and that the MD/MM/GBSA results are indicative only. However, the scientific case is thin: the central claims rest on a single short MD trajectory and a single MM/GBSA estimate, with no experimental validation or even additional computational corroboration. The novelty of combining ESM-2 with physics-based filtering is plausible but not demonstrated from the abstract alone. The manuscript may be of interest to a niche computational immunology audience, but the evidence base is insufficient to establish the proposed "molecular stapling" concept as a viable approach.
+- **Who would be interested in the results, and why** Computational immunologists and bioinformaticians working on neoantigen prediction and peptide-MHC binding; researchers developing TCR-mimetic or stabilizing peptide strategies; those interested in applying protein language models to epitope discovery. The work may also attract readers interested in hypothesis-generating pipelines for cryptic antigen targets in dMMR tumors.
+- **Major strengths** The authors explicitly acknowledge the limitations of their approach, including the non-binder prediction for the lead candidate and the indicative nature of MM/GBSA values. The framing as a proof-of-concept hypothesis-generating workflow is honest and appropriate. The integration of a protein language model with physics-constrained filtering is a potentially interesting methodological combination.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that a single 100 ns MD simulation and single-trajectory MM/GBSA estimates suggest the binder reinforces the peptide-MHC interface, with a binding free energy of -22.1 kcal/mol versus -7.2 kcal/mol for peptide-MHC.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The entire quantitative basis for the proposed stabilization effect rests on one MD trajectory of 100 ns and a single MM/GBSA calculation. MM/GBSA is known to have substantial errors (often several kcal/mol), and single-trajectory approaches without convergence checks or multiple replicates are generally considered insufficient to support even qualitative binding affinity comparisons. The 14.9 kcal/mol difference is presented as meaningful, but no error estimates, convergence analysis, or replicate simulations are mentioned.
+  - **Why it matters** The central conceptual claim, that the designed binder can stabilize a weak peptide-MHC interaction, depends entirely on this MD/MM/GBSA result. Without evidence of convergence or multiple independent simulations, the claim is not technically established, even as a computational hypothesis.
+  - **Resolution test** Provide multiple independent MD simulations (e.g., at least three replicates) with convergence analysis (e.g., RMSD plateau, block averaging), and report MM/GBSA values with standard deviations. Alternatively, use a more rigorous free energy method (e.g., FEP or TI) or experimental binding assays to support the stabilization claim.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** The claim that the pipeline prioritizes a lead candidate CHSNQEDTG that lies close to known immunogenic peptides in ESM-2 latent space but is predicted to be a non-binder by NetMHCpan, and that this represents a meaningful "cryptic signal" worth stabilizing.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The lead candidate is explicitly predicted to be a non-binder by NetMHCpan 4.1 with a %Rank of 95.0. The authors argue that proximity in ESM-2 latent space to known immunogenic peptides justifies pursuing this candidate, but no evidence is provided that ESM-2 latent space proximity correlates with immunogenicity or peptide-MHC binding in any validated context. The candidate is therefore a computational hypothesis with no independent support.
+  - **Why it matters** The scientific rationale for the entire pipeline hinges on the idea that ESM-2 can identify non-canonical epitopes that conventional tools miss. Without any benchmarking or validation of this claim, the importance of the finding is not established. The abstract does not demonstrate that the prioritized candidate has any greater likelihood of being a real epitope than a randomly selected PMS2 peptide.
+  - **Resolution test** Provide benchmarking data showing that ESM-2 latent space proximity to known immunogenic peptides correlates with experimentally validated immunogenicity in a test set. Alternatively, present experimental validation (e.g., peptide-MHC binding or T-cell assays) for CHSNQEDTG to support the prioritization.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract uses several technical terms without definition (e.g., "non-canonical epitope," "molecular stapling," "TCR-mimetic stabilizer") that may be unclear to readers outside computational immunology.
+  - **Required correction** Briefly define these terms in the abstract or provide context for their meaning.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract states that 11.32 million sequences were processed but does not specify the source of these sequences or the computational resources required, which limits reproducibility assessment.
+  - **Required correction** Specify the sequence source (e.g., PMS2 variants from a database) and provide details on the processing pipeline in the full manuscript.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract restricts the work to a single HLA allele (HLA-A*02:01) and does not discuss how the approach might generalize to other alleles, which limits the scope of the claimed proof-of-concept.
+  - **Required correction** Add a sentence acknowledging the allele-specific limitation and discussing potential generalization strategies.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (insufficient MD/MM/GBSA evidence) and R1-M2 (unvalidated ESM-2 prioritization rationale) are the primary technical failings. The abstract does not provide enough methodological detail to assess the robustness of the computational pipeline.
+- **Assessment against Nature-style criteria** 
+  - Originality: Moderate. The combination of ESM-2 with physics-constrained filtering is somewhat novel, but the overall concept of using computational methods to identify and stabilize weak epitopes is not new.
+  - Scientific importance: Low to moderate. The work is framed as a proof-of-concept, but the lack of experimental validation and the explicit non-binder prediction for the lead candidate limit its immediate significance.
+  - Interdisciplinary readership: Low. The abstract is likely to appeal mainly to computational immunologists; the clinical relevance to dMMR immunotherapy is speculative and not demonstrated.
+  - Technical soundness: Weak. The central quantitative claim rests on a single MD trajectory and MM/GBSA calculation, which is insufficient for a robust computational conclusion.
+  - Readability for nonspecialists: Moderate. The abstract is generally clear but uses some undefined technical terms.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an honest and well-caveated hypothesis, but the technical evidence is insufficient to support the central claims. The manuscript would require substantial additional computational validation (e.g., multiple MD replicates, benchmarking of ESM-2 prioritization) or experimental data to be considered for publication in a high-impact venue.
+
+## Risk / unsupported claims
+- The claim that the designed binder CDTQNRKSG stabilizes the peptide-MHC interface is unsupported due to reliance on a single 100 ns MD simulation and single MM/GBSA estimate without error analysis or replicates.
+- The claim that CHSNQEDTG is a meaningful "cryptic signal" is unsupported because ESM-2 latent space proximity to known immunogenic peptides is not validated as a predictor of immunogenicity or binding.
+- The generalizability of the pipeline to other HLA alleles is not assessable from the abstract.
+- The therapeutic relevance to dMMR immunotherapy is speculative and not supported by any experimental or clinical data.

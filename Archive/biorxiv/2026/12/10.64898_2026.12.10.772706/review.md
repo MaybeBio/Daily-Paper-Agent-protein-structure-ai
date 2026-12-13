@@ -1,0 +1,77 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present AlphaFold Kinome (AFK), an AlphaFold 3-derived architecture for predicting kinase-substrate interactions (KSIs) from 3D structural representations. They claim that AFK outperforms peptide-specificity screens and sequence-based deep-learning models in recovering serine/threonine KSIs, provides calibrated interaction probabilities and site-level trust scores, transfers zero-shot across divergent eukaryotes, recovers canonical pathways in fission yeast, identifies unannotated mitotic substrates validated in vivo, and releases kinome-wide predictions across human and five model organisms.
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark details, validation protocols, or data release specifications are visible
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, benchmark datasets, baseline comparisons, statistical analyses, validation details for in vivo experiments, and the claimed database release contents
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially impactful approach to a long-standing problem in cell signalling research. The central idea of using 3D structural representations from an AlphaFold-derived architecture to predict kinase-substrate interactions is conceptually appealing and could represent a meaningful advance over sequence-based methods. However, the abstract alone provides insufficient evidence to evaluate the validity of the performance claims, the robustness of the methodology, or the significance of the biological findings. The claims of superiority over existing methods, zero-shot transfer, and in vivo validation are stated without quantitative support. The manuscript may be of interest to a broad audience in cell biology, structural biology, and computational biology, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Cell biologists studying signalling networks, kinase researchers, computational biologists developing interaction prediction tools, structural biologists interested in protein-protein interaction prediction, and researchers working on phosphoproteomics data interpretation would find these results relevant. The release of kinome-wide predictions across multiple organisms could provide a community resource for hypothesis generation and experimental prioritisation.
+- **Major strengths** The conceptual framing of using 3D structural representations to capture active-site complementarity and distal selectivity determinants is a plausible and potentially powerful advance over motif-based approaches. The stated inclusion of calibrated interaction probabilities and site-level trust scores addresses a recognised need in the field for reliability assessment. The plan to release predictions across multiple organisms in a public database would be a valuable community resource if realised.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "AFK outperforms peptide-specificity screens and sequence-based deep-learning models in recovering serine/threonine KSIs"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states that AFK outperforms existing methods but provides no quantitative metrics, benchmark datasets, evaluation protocols, or statistical significance measures. It is unclear what performance metric was used, how baselines were configured, whether the comparison was fair in terms of training data and evaluation splits, and whether the reported advantage is consistent across kinase families or substrate types.
+  - **Why it matters** The central claim of the manuscript rests on demonstrated superiority over existing approaches. Without quantitative evidence, the reader cannot assess whether the improvement is meaningful, marginal, or confined to specific conditions. This claim is the primary justification for the work's significance.
+  - **Resolution test** Provide benchmark results with clear metrics such as precision-recall curves or AUROC values, include comparisons against multiple baseline methods on standardised datasets, report statistical significance, and describe evaluation protocols in sufficient detail to allow reproduction.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Cross-species predictions transfer zero-shot across divergent eukaryotes, recovering canonical pathways in fission yeast and identifying unannotated mitotic substrates validated in vivo"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The claim of zero-shot transfer and in vivo validation is stated without any experimental details. It is unclear how many predictions were tested, what fraction were confirmed, what the false discovery rate was, how the in vivo validation was performed, and whether the validated substrates represent a statistically significant enrichment over random expectation.
+  - **Why it matters** The in vivo validation is presented as key evidence for biological relevance. Without details on the scale and rigour of the validation, the reader cannot determine whether the identified substrates are genuine discoveries or could have arisen by chance. This claim also underpins the broader utility of the method for hypothesis generation.
+  - **Resolution test** Describe the experimental validation protocol, report the number of predictions tested and confirmed, provide statistical analysis of enrichment, and include appropriate controls to demonstrate specificity.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "AFK provides site-level trust scores separating high-confidence from uncertain phosphosites" and "Alongside calibrated interaction probabilities"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract claims calibrated probabilities and trust scores but provides no information on how calibration was assessed, what calibration metric was used, how trust scores were derived, or whether they meaningfully stratify prediction quality in practice.
+  - **Why it matters** The utility of the resource for experimental prioritisation depends critically on the reliability of the confidence estimates. Uncalibrated or poorly discriminative scores would undermine the practical value of the predictions.
+  - **Resolution test** Report calibration curves or expected calibration error, demonstrate that trust scores correlate with empirical accuracy, and show that high-confidence predictions are significantly more reliable than low-confidence ones.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "agentic analyses" is used without definition or context. This is not a standard term in the signalling biology literature and may confuse readers unfamiliar with recent AI terminology.
+  - **Required correction** Define the term or replace it with a more accessible description of how the predictions are integrated into analytical workflows.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Resource description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that predictions are released for "human and five model organisms" but does not specify which organisms are included.
+  - **Required correction** List the five model organisms explicitly in the abstract or indicate where this information is available.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Scope of evaluation
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract specifies that AFK outperforms baselines in recovering "serine/threonine KSIs" but does not address whether the method applies to tyrosine kinases or other kinase classes.
+  - **Required correction** Clarify whether the method is restricted to serine/threonine kinases and, if so, discuss the implications for general applicability.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of quantitative performance data, experimental validation details, and calibration assessment means that the core claims of the manuscript cannot be evaluated from the supplied material.
+- **Assessment against Nature-style criteria** 
+  - Originality: The concept of using AlphaFold-derived 3D structural representations for KSI prediction appears novel and could represent a conceptual advance over sequence-based methods. However, the abstract does not provide enough detail to assess how distinct the approach is from existing structure-based prediction efforts.
+  - Scientific importance: The problem of mapping kinase-substrate interactions is of broad significance in cell biology. A reliable prediction method with confidence scoring would be valuable. The claimed cross-species transfer and in vivo validation, if substantiated, would increase the importance.
+  - Interdisciplinary readership: The work sits at the intersection of structural biology, computational biology, and cell signalling. The abstract is written in a way that is largely accessible across these fields, though the term "agentic analyses" may hinder accessibility.
+  - Technical soundness: Not assessable from the abstract. The core claims require quantitative evidence that is not provided.
+  - Readability for nonspecialists: The abstract is generally clear and well-structured. The main barrier is the undefined term "agentic analyses" and the lack of context for the claimed performance improvements.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framing is promising and the potential impact is high, but the abstract alone does not provide sufficient quantitative or methodological detail to support the central claims. A full review of the complete manuscript would be required to determine whether the technical concerns can be resolved.
+
+## Risk / unsupported claims
+- The claim that AFK outperforms peptide-specificity screens and sequence-based deep-learning models is unsupported by any quantitative data in the supplied material.
+- The claim of zero-shot transfer across divergent eukaryotes is stated without supporting evidence.
+- The claim of in vivo validation of unannotated mitotic substrates is stated without experimental details.
+- The claim of calibrated interaction probabilities and site-level trust scores is not substantiated with calibration metrics or validation.
+- The claim that predictions are released in the AlphaFold Protein Structure Database cannot be verified from the abstract alone.
+- The biological significance of the recovered canonical pathways in fission yeast is asserted but not demonstrated with specific examples or analyses.

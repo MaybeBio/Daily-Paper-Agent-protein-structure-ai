@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors propose SpeciefAI, a transformer-based generative model that operates directly on mRNA sequences to produce antibody and nanobody framework regions (FRs) conditioned on input complementarity-determining regions (CDRs). The model is trained on data from six species and evaluated on held-out sets for four species, with primary focus on human and dog targets. Reported results include high similarity of generated sequences to natural repertoires, low mean absolute difference in codon adaptation index (0.0148 for human, 0.0191 for dog), high humanness scores (0.95 T20) and high canineness scores (0.99 cT20), and demonstration of sequence diversity.
+- **Visible evidence base** Abstract text only; no quantitative distributions, model architecture details, training data composition, or evaluation protocols are visible
+- **Missing materials affecting confidence** Full manuscript, methods section, figures, tables, supplementary data, model code, and detailed evaluation metrics are not available. The abstract alone does not permit independent verification of the reported performance or the validity of the evaluation approach.
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially useful approach to species-conditioned antibody and nanobody framework generation in mRNA space, addressing a real translational need. However, the evidence provided is insufficient to assess the technical soundness of the model, the rigor of the evaluation, or the generalizability of the claims. Several key claims are either under-supported or not assessable from the supplied material. The work may be of interest to the antibody engineering and mRNA therapeutics communities, but the current evidence base does not establish the case.
+- **Who would be interested in the results, and why** Researchers and developers in therapeutic antibody engineering, mRNA-based protein delivery, and computational immunology would be interested. The approach targets a practical bottleneck in species-matched therapeutic design, particularly for veterinary applications and for reducing immunogenicity in human therapies. The use of mRNA-level generation is a distinctive angle that may appeal to those working on in vivo expression systems.
+- **Major strengths** The problem framing is clinically relevant and clearly articulated. The decision to operate directly in mRNA space is a novel and potentially impactful design choice. The inclusion of multiple species, including non-rodent and non-primate species such as dog and alpaca, broadens the applicability. The reported metrics, if accurate, suggest the model can produce sequences that closely match natural distributions.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The model is capable of generating sequences with a highly similar distribution to natural sequences and a mean absolute difference in codon adaptation index of 0.0148 and 0.0191 for humans and dogs, respectively.  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Concern** The abstract reports a single metric, mean absolute difference in codon adaptation index, as evidence of distributional similarity. No information is provided on how this metric was computed, what baseline it was compared against, or whether the difference is statistically or biologically meaningful. The claim of "highly similar distribution" is not supported by a single aggregate metric without additional distributional comparisons.  
+  - **Why it matters** Codon adaptation index is a limited proxy for expression efficiency and does not capture sequence-level diversity, structural constraints, or immunogenicity. Without a more comprehensive evaluation, the central claim of practical utility for in vivo expression is not established.  
+  - **Resolution test** Provide full distributional comparisons (e.g., sequence identity, k-mer frequency, codon usage profiles) against natural repertoires, with appropriate statistical tests and baselines. Report the variance and range of the codon adaptation index differences across the test set, not just the mean.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evaluation rigor  
+  - **Claim pointer** The generated human sequences are highly human (0.95 T20 score) and canine sequences are highly canine (0.99 cT20 score).  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Concern** The T20 and cT20 scores are presented without definition, without description of the reference datasets used, and without any comparison to baseline or existing methods. It is unclear whether these scores reflect a meaningful threshold for "humanness" or "canineness" in the context of therapeutic use.  
+  - **Why it matters** These scores are the primary evidence for the species-matching claim, which is central to the stated motivation of reducing immunogenicity. If the scoring method is not validated or the thresholds are arbitrary, the claim of species harmonization is not credible.  
+  - **Resolution test** Define the T20 and cT20 metrics precisely, describe the reference sequence sets, and provide comparative scores for natural sequences, random sequences, and sequences generated by a baseline model. Show that the reported scores are significantly different from those of mismatched species.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Generalizability  
+  - **Claim pointer** The model is trained on data from six species, learning the correspondence between FRs and CDRs across them. Four of these species, human, mouse, dog, and alpaca, have held-out validation and test sets, with the majority of the evaluation being performed on the clinically relevant targets of humans and dogs.  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Concern** The abstract does not specify which two species lack held-out sets, nor does it explain how the model performs on those species. The claim of "multispecies" capability is therefore only partially evaluated. Additionally, no information is given on the size, diversity, or source of the training data, which is critical for assessing the risk of overfitting or bias.  
+  - **Why it matters** The stated goal is multispecies harmonization. If the model is only validated on a subset of species, the generalizability claim is overstated. Data composition directly affects the model's ability to generalize to unseen species or to species with limited data.  
+  - **Resolution test** Report performance for all six species, including the two without held-out sets, or explicitly state the limitations. Provide details on training data size, species representation, and sequence diversity.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Reproducibility  
+  - **Claim pointer** We propose SpeciefAI, a transformer-based model for multispecies Ab and Nb sequence harmonization by generating novel framework regions (FRs) tailored to input complementarity-determining regions (CDRs).  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Concern** No architectural details, training procedure, hyperparameters, or inference strategy are provided. The abstract does not describe how the model handles the variable-length nature of CDRs, how FRs are generated in mRNA space, or how the model ensures that the generated mRNA sequences are translatable and stable.  
+  - **Why it matters** Without these details, the work cannot be reproduced or independently evaluated. The novelty claim rests on the specific design choices, which are not visible.  
+  - **Resolution test** Provide a full methods section with model architecture, training data preprocessing, loss functions, and generation strategy. Include code or a detailed pseudocode for reproducibility.  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Terminology  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Issue** The term "sequence harmonization" is used without definition. It is unclear whether this refers to codon optimization, species-specific amino acid preferences, or both.  
+  - **Required correction** Define "harmonization" explicitly in the context of the model's objective.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Diversity claim  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Issue** The claim that the method can generate diverse candidate sequences is not supported by any quantitative measure of diversity.  
+  - **Required correction** Report a diversity metric (e.g., average pairwise identity, number of unique sequences) and compare it to a relevant baseline.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Context  
+  - **Affected element** Comparison to existing methods  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Issue** No comparison to existing antibody generation or codon optimization tools is provided, so the relative advantage of the proposed method is unclear.  
+  - **Required correction** Include a comparison to at least one existing method for FR generation or codon optimization, using the same evaluation metrics.  
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The core claims of distributional similarity, species matching, multispecies generalizability, and model novelty cannot be verified from the abstract alone. The evaluation metrics are under-defined, and the model architecture is not described.
+- **Assessment against Nature-style criteria**  
+  - Originality: The idea of generating antibody frameworks directly in mRNA space with species conditioning is novel and potentially original. However, the abstract does not provide enough detail to distinguish it from existing codon optimization or sequence generation approaches.  
+  - Scientific importance: The problem is important for therapeutic development, particularly for reducing immunogenicity and enabling in vivo expression. The potential impact is high if the claims hold.  
+  - Interdisciplinary readership: The work bridges computational biology, immunology, and mRNA therapeutics, which could attract a broad readership. However, the abstract is written in a way that assumes familiarity with both antibody engineering and machine learning, which may limit accessibility.  
+  - Technical soundness: Not assessable from the abstract. The lack of methodological detail and the under-defined evaluation metrics prevent any judgment of technical rigor.  
+  - Readability for nonspecialists: The abstract is concise but uses field-specific terms (e.g., T20 score, codon adaptation index) without explanation, which would hinder nonspecialist understanding.  
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a promising direction, but the technical and evaluative details are insufficient to support the claims. A full manuscript with detailed methods, comprehensive evaluation, and comparison to baselines would be required to assess the work properly.
+
+## Risk / unsupported claims
+- The claim of "highly similar distribution to natural sequences" is unsupported by the single reported metric (mean absolute difference in codon adaptation index) without distributional analysis or statistical testing.
+- The T20 and cT20 scores are presented without definition or validation, making the humanness and canineness claims unverifiable.
+- The claim of "multispecies" capability is only partially supported, as performance on two of the six species is not reported.
+- The claim of generating "diverse candidate sequences" is not supported by any quantitative diversity measure.
+- The novelty of the model architecture and its advantages over existing methods are not assessable from the abstract.

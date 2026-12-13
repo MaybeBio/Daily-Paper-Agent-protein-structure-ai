@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no figures, methods, or supplementary material were provided
+- **Shared manuscript claim summary** The authors propose, based on domain annotation and structural comparisons of AlphaFold models, that the chromatin-side components of two meiotic telomere-attachment systems, the Bqt1-Bqt2 bridge of fission yeast and the TERB1-TERB2-MAJIN complex of animals, may share a common ancestor despite lacking detectable sequence similarity. Specific claims include detection of a TERB2 domain in the choanoflagellate Salpingoeca rosetta, structural similarity between the N-terminal globular domain of MAJIN and Bqt1, weaker similarity between Bqt2 and the N-terminal region of TERB2, and an unbiased structural search placing Bqt1 and MAJIN in a restricted family extending to several fungal phyla.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or statistical details were supplied
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods for structural comparisons, AlphaFold model details, statistical thresholds, control definitions, and search parameters
+
+## Reviewer
+- **Overall assessment** The abstract presents an intriguing hypothesis with potentially broad evolutionary implications, but the evidence base visible to this review is insufficient to evaluate the technical soundness of the structural comparisons or the robustness of the conclusions. The claims are plausible but currently rest on assertions without accessible methodological detail or quantitative support.
+- **Who would be interested in the results, and why** Evolutionary cell biologists, researchers studying meiotic chromosome dynamics, and structural biologists interested in deep homology detection beyond sequence similarity. The work could also interest those studying the origin of metazoan-specific molecular complexes.
+- **Major strengths** The hypothesis is conceptually novel and addresses a long-standing question about the evolutionary relationship between two functionally analogous but sequence-divergent systems. The use of AlphaFold models for structural comparison is timely and appropriate for detecting remote homology. The claim that part of the metazoan complex predates animals, based on detection in choanoflagellates, is a testable and potentially significant evolutionary insight.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that the N-terminal globular domain of MAJIN is structurally similar to Bqt1, well above unrelated controls, and that a weaker similarity is detected between Bqt2 and the N-terminal region of TERB2.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract provides no quantitative details on the structural comparison method, the scoring metric, the threshold for significance, or the nature of the unrelated controls. Without these, the claim of similarity "well above unrelated controls" cannot be independently assessed.
+  - **Why it matters** Structural similarity claims in the absence of sequence similarity are prone to false positives, especially with AlphaFold models that may share generic fold features. The strength of the conclusion depends entirely on the rigor of the comparison and the appropriateness of the controls.
+  - **Resolution test** Provide the full methods for structural alignment, the distribution of scores for the positive and control comparisons, and a clear statistical threshold. Show that the MAJIN-Bqt1 similarity is not an artifact of model quality or domain size.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The claim that an unbiased structural search places Bqt1 and MAJIN in a restricted family extending beyond fission yeast to Basidiomycota, Chytridiomycota, Zoopagomycota, and Glomeromycota.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not specify the search database, the search algorithm, the significance thresholds used, or how the "restricted family" was defined. The breadth of the claim, covering multiple fungal phyla, requires substantial evidence that is not visible here.
+  - **Why it matters** The evolutionary inference depends on the specificity of the structural family. If the search parameters are too permissive, the family could include many unrelated proteins, weakening the claim of a shared ancestor.
+  - **Resolution test** Provide the full search methodology, including database version, algorithm, scoring thresholds, and a list of hits with their taxonomic distribution. Show that the family is indeed restricted and not an artifact of permissive cutoffs.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** The claim that a TERB2 domain is detected in the choanoflagellate Salpingoeca rosetta, indicating that part of the metazoan complex predates animals.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not describe how the TERB2 domain was detected, the confidence of the detection, or whether the domain is part of a larger protein with predicted functional relevance. A single domain detection in a choanoflagellate is suggestive but requires validation.
+  - **Why it matters** The evolutionary conclusion that the complex predates animals hinges on this detection. If the domain assignment is weak or the sequence is too divergent, the claim may not hold.
+  - **Resolution test** Provide the domain annotation method, the confidence score, and the alignment details. Show that the detected domain is homologous to TERB2 and not a false positive from a generic domain model.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Title
+  - **Evidence pointer** Title
+  - **Issue** The phrase "Structural Signals Beyond the Sequence Twilight Zone" is evocative but may be unclear to nonspecialist readers.
+  - **Required correction** Consider a more descriptive subtitle that conveys the evolutionary hypothesis directly.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states "Experimental tests are needed" but does not specify what experiments would be most informative.
+  - **Required correction** Add one or two concrete examples of experimental validation, such as functional complementation or targeted mutagenesis.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Precision
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "may share a common ancestor" is appropriately cautious, but the subsequent claims are stated with more confidence, creating a slight inconsistency in tone.
+  - **Required correction** Ensure the level of certainty in each claim matches the strength of the underlying evidence.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, and R1-M3 are all blocking because the abstract alone does not provide sufficient methodological detail or quantitative evidence to support the central claims of structural similarity and evolutionary inference.
+- **Assessment against Nature-style criteria** Originality is high, as the hypothesis of a common ancestor for these two systems is novel and not previously proposed. Scientific importance is potentially significant for understanding the evolution of meiotic telomere attachment, but the current evidence is insufficient to establish the case. Interdisciplinary readership is plausible, spanning cell biology, evolution, and structural biology, but the abstract is written in a way that assumes familiarity with the specific systems. Technical soundness cannot be assessed from the abstract alone, as no methods or quantitative results are visible. Readability for nonspecialists is moderate, with some jargon and an unclear title, but the core message is accessible.
+- **Recommendation posture** Currently not established from the provided evidence. The hypothesis is interesting and worth pursuing, but the abstract does not provide enough detail to evaluate the technical rigor of the structural comparisons or the robustness of the evolutionary claims. A full manuscript with methods and results would be required to assess whether the case is made.
+
+## Risk / unsupported claims
+- The claim of structural similarity between MAJIN and Bqt1 is unsupported without quantitative comparison data.
+- The claim of a weaker similarity between Bqt2 and the N-terminal region of TERB2 is unsupported without alignment details.
+- The claim of a restricted structural family extending to multiple fungal phyla is unsupported without search methodology and hit lists.
+- The claim that TERB2 domain detection in Salpingoeca rosetta indicates the complex predates animals is unsupported without domain annotation confidence and validation.
+- The overall inference of a common ancestor is plausible but not established from the abstract alone.

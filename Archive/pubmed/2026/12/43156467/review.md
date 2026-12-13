@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report two NF1 mutations in two Chinese families with neurofibromatosis type 1 and spinal deformities, one of which is described as potentially novel (c.3974+1G>T in exon 29). They use whole-exome sequencing, in silico pathogenicity prediction, and AlphaFold structural modelling to support the claim that both mutations disrupt the neurofibromin GAP-related domain and the neurofibromin-Ras interaction module. They also report additional findings including CNVs and 171 nonsynonymous variants in spine-related genes, with pathway enrichment analyses.
+- **Visible evidence base** Abstract text only; no sequence data, variant tables, segregation data, structural figures, or statistical outputs are provided
+- **Missing materials affecting confidence** Full manuscript, variant calling details, segregation analysis, population frequency data, orthogonal validation of CNVs, AlphaFold model quality metrics, enrichment analysis details, and clinical phenotype descriptions
+
+## Reviewer
+- **Overall assessment** The abstract presents a clinically relevant and potentially useful contribution to the NF1 mutation spectrum, particularly for Chinese populations. However, the evidence base available for review is limited to the abstract, and several claims are either under-supported or not assessable without the full manuscript. The novelty claim for the splice-site mutation is plausible but not verifiable from the provided material. The structural modelling conclusions are presented with quantitative detail but lack methodological context. The exploratory findings on CNVs and spine-related gene variants are appropriately hedged but remain insufficiently supported for any definitive conclusion.
+- **Who would be interested in the results, and why** Clinical geneticists, molecular diagnosticians, and researchers studying NF1 genotype-phenotype correlations, particularly those focused on skeletal manifestations and population-specific mutation spectra. The structural modelling approach may also interest computational biologists working on protein structure-function relationships in Rasopathies.
+- **Major strengths** The study addresses an under-explored area, namely NF1-associated spinal deformities in Chinese families. The use of whole-exome sequencing combined with in silico pathogenicity prediction and AlphaFold structural modelling is a modern and integrated approach. The authors appropriately acknowledge limitations of WES-based CNV calling and the exploratory nature of pathway enrichment findings.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim of novelty and pathogenicity
+  - **Claim pointer** The abstract states that one mutation, c.3974+1G>T in exon 29, "appears potentially novel" and that both identified mutations are pathogenic based on structural modelling.
+  - **Evidence pointer** Abstract, Results section; location not provided
+  - **Concern** The novelty claim cannot be verified from the abstract alone. No information is provided on how novelty was established, such as checks against NF1 mutation databases (e.g., LOVD, HGMD, ClinVar) or population frequency databases (e.g., gnomAD). Furthermore, the pathogenicity assertion relies entirely on in silico prediction and structural modelling, with no functional validation or segregation data presented in the abstract.
+  - **Why it matters** Novelty and pathogenicity are central to the study's contribution. Without verifiable evidence of absence from existing databases and without functional or segregation support, the clinical significance of the reported mutations remains uncertain. Overclaiming novelty or pathogenicity could mislead clinical interpretation.
+  - **Resolution test** Provide database search results (with accession numbers and dates), population frequency data, segregation analysis within families, and ideally functional assays (e.g., minigene splicing assay for the splice-site variant) to confirm the predicted effect.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Structural modelling conclusions
+  - **Claim pointer** The abstract claims that AlphaFold modelling shows both variants "remove functionally essential domains" and "severely disrupt the neurofibromin-Ras interaction module," with specific RMSD values (0.380 A and 0.067 A).
+  - **Evidence pointer** Abstract, Results section; location not provided
+  - **Concern** The structural conclusions are presented with quantitative precision, but no methodological details are given. It is unclear which protein regions were modelled, whether full-length or truncated constructs were used, how the splice-site mutation was modelled (since the abstract states exon 29 skipping, but the structural consequence is inferred), and what the RMSD values refer to (e.g., superimposition of which domains). AlphaFold predictions for truncated proteins may be unreliable, and the functional significance of the GAP-related domain deletion is asserted without experimental evidence.
+  - **Why it matters** Structural modelling is used as a key line of evidence for pathogenicity. If the modelling approach is flawed or overinterpreted, the central conclusion is weakened. The RMSD values, while seemingly precise, do not by themselves establish functional disruption.
+  - **Resolution test** Provide details of the modelling protocol, including the exact protein constructs, the regions superimposed, and the confidence metrics (e.g., pLDDT) for the modelled regions. Ideally, complement with experimental validation of the splicing defect and protein expression/function.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability and clinical correlation
+  - **Claim pointer** The abstract states that spinal deformities affect up to 30% of NF1 patients and that the study characterizes clinical and genetic profiles in two families, but no clinical details are provided.
+  - **Evidence pointer** Abstract, Background and Methods sections; location not provided
+  - **Concern** The abstract does not describe the specific spinal deformity phenotypes, their severity, or the genotype-phenotype correlation within the families. It is unclear whether the two affected individuals with spinal deformities carry the NF1 mutations, and whether unaffected carriers without spinal deformities exist, which would affect the interpretation of the association.
+  - **Why it matters** The study's stated objective is to characterize NF1 with spinal deformities. Without clinical phenotype details and segregation data, the link between the identified mutations and the spinal phenotype is not established.
+  - **Resolution test** Provide a detailed clinical table of all ten individuals, including NF1 diagnostic criteria, spinal deformity type and severity, and genotype status. Clarify whether spinal deformities segregate with the NF1 mutations.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Reporting clarity
+  - **Affected element** CNV findings
+  - **Evidence pointer** Abstract, Results section; location not provided
+  - **Issue** The abstract mentions CNVs were detected but provides no details on their nature, size, or potential relevance. The statement is appropriately cautious but adds little without context.
+  - **Required correction** Either provide a brief summary of the CNV findings (e.g., number, type, genes affected) or remove the statement if it is not central to the conclusions.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Language and precision
+  - **Affected element** Pathway enrichment statement
+  - **Evidence pointer** Abstract, Results section; location not provided
+  - **Issue** The phrase "pathways may including dilated cardiomyopathy" is grammatically incorrect and the finding is presented with unclear significance. The connection between NF1 spinal deformities and dilated cardiomyopathy is not explained.
+  - **Required correction** Revise the sentence for grammatical accuracy and clarify whether this is a statistically significant enrichment or a nominal observation. If exploratory, state this explicitly and avoid implying biological relevance without further evidence.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Methodological transparency
+  - **Affected element** Variant filtering and prioritization
+  - **Evidence pointer** Abstract, Methods section; location not provided
+  - **Issue** The abstract lists bioinformatics tools but does not describe the filtering criteria (e.g., allele frequency thresholds, inheritance models, quality filters) used to select the reported variants.
+  - **Required correction** Provide a brief description of the variant prioritization strategy in the abstract or refer to a methods section in the full manuscript.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (novelty and pathogenicity verification) and R1-M2 (structural modelling validation) are blocking. R1-M3 (clinical correlation) is also critical for establishing the genotype-phenotype link.
+- **Assessment against Nature-style criteria** Originality: Moderate. The study adds to the NF1 mutation spectrum in a specific population, but the approach is not methodologically novel. Scientific importance: Moderate. Expanding the mutation spectrum is useful, but the clinical implications are limited without functional validation. Interdisciplinary readership: Limited. The work is primarily of interest to clinical geneticists and NF1 researchers. Technical soundness: Not assessable from the abstract alone; the structural modelling and variant interpretation require full methodological scrutiny. Readability for nonspecialists: The abstract is generally clear but includes technical terms (e.g., GAP-related domain, RMSD) that may be challenging for a broad audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible and potentially valuable study, but the central claims of novelty, pathogenicity, and genotype-phenotype association require verification from the full manuscript, including database checks, segregation data, and structural modelling details.
+
+## Risk / unsupported claims
+- The claim that c.3974+1G>T is "potentially novel" is unsupported without database search evidence.
+- The assertion that both mutations "severely disrupt the neurofibromin-Ras interaction module" is not supported by experimental evidence and relies on unverified structural modelling.
+- The statement that spinal deformities are associated with the identified mutations is not supported without segregation and clinical phenotype data.
+- The CNV findings are mentioned but not described, making them unassessable.
+- The pathway enrichment finding related to dilated cardiomyopathy is exploratory and not supported by statistical or biological context.

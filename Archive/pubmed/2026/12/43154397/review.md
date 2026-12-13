@@ -1,0 +1,86 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, methods, or supplementary material provided
+- **Shared manuscript claim summary** The authors use AlphaFold3 predictions and all-atom molecular dynamics to characterize DnaK interactions with firefly luciferase near a heat-sensitive helix, identifying three recurring binding arrangements and reporting detailed conformational behaviors of melted versus intact helix segments during binding and lid motion.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary information
+- **Missing materials affecting confidence** Full manuscript, methods details, simulation parameters, force fields, AlphaFold3 confidence metrics, trajectory analyses, structural figures, and any experimental validation data
+
+## Reviewer
+- **Overall assessment** The abstract presents a computational study with potentially interesting mechanistic observations about DnaK chaperone interactions with a misfolded client. The work addresses a relevant question in protein chaperone biology, and the use of AlphaFold3 combined with molecular dynamics is timely. However, the abstract alone provides insufficient detail to evaluate the technical rigor of the simulations, the statistical treatment of the trajectory data, or the biological significance of the findings. Several claims are presented without quantitative support, and the relationship between the computational predictions and the physiological context of DnaK function remains unclear. The authors appropriately acknowledge the lack of experimental validation, but the current evidence base does not establish the central mechanistic conclusions.
+- **Who would be interested in the results, and why** Researchers studying Hsp70 chaperone mechanisms, protein misfolding and aggregation, and computational approaches to protein-protein interactions would find these results relevant. The work could interest those exploring how chaperones recognize and process partially unfolded clients, and those developing computational pipelines for studying chaperone-client dynamics. The specific focus on DnaK and firefly luciferase connects to a well-established experimental model system, which may attract experimentalists seeking testable hypotheses.
+- **Major strengths** The study addresses a mechanistically important question about how DnaK engages locally damaged client proteins. The combination of AlphaFold3 predictions with all-atom molecular dynamics is a modern and potentially powerful approach. The authors report a large sampling of eligible geometries, suggesting systematic exploration. The distinction between melted and intact helix behaviors provides a clear comparative framework. The authors appropriately acknowledge that the findings await experimental validation and propose specific testable hypotheses.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that in 20 trajectories initiated near the canonical pocket, Fluc residues 402-417 contacted SBDbeta in at least 97 percent of sampled frames per trajectory.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract reports a high contact frequency but provides no information about how contacts were defined, what distance or interaction criteria were used, how the 20 trajectories were selected, what their lengths were, or how convergence was assessed. Without these details, the 97 percent figure cannot be evaluated for biological meaning or technical validity.
+  - **Why it matters** Contact frequency is a central quantitative claim that supports the canonical pocket binding arrangement. If the contact definition is too permissive or the trajectories are too short or non-converged, the claim could be misleading. The reader cannot assess whether this observation is robust or an artifact of simulation setup.
+  - **Resolution test** Provide the contact definition, trajectory lengths, convergence metrics, and a distribution of contact frequencies across all trajectories. Show that the result is insensitive to reasonable variations in contact criteria.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors state that representative late-trajectory structures showed hydrogen bonds to SBDbeta for all three melted-helix starts, whereas the intact helix remained near the pocket without such bonds in its representative structure.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The claim relies on representative structures, but the abstract does not specify how representatives were chosen, how many independent simulations were performed per helix state, or whether the hydrogen bond patterns were stable over time or transient. The comparison between melted and intact helix behavior is central to the mechanistic interpretation, yet the evidence for this distinction is presented only as a qualitative observation from selected structures.
+  - **Why it matters** If the hydrogen bond differences are not statistically robust across replicates or are not persistent over time, the conclusion that melted helices engage SBDbeta differently than intact helices would be unsupported. The use of representative structures without quantitative analysis raises concerns about cherry-picking.
+  - **Resolution test** Provide time series of hydrogen bond occupancy for all simulations, statistical comparison between melted and intact conditions, and a clear criterion for selecting representative structures.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors report that with Fluc bound to the NBD of open DnaK opposite SBDbeta, steered lid motion displaced the melted segment from the Fluc core while lid-segment hydrogen bonds persisted, and that the intact native helix resisted extraction.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The steered lid motion experiment is described without any details of the steering protocol, force constants, pulling velocity, or the number of replicates. The claim that the melted segment was displaced while the intact helix resisted extraction is a strong mechanistic statement that requires careful control of the steering parameters and multiple independent runs to establish reproducibility.
+  - **Why it matters** Steered molecular dynamics results are highly sensitive to simulation parameters. Without details on the protocol and replicate analysis, the differential behavior of melted versus intact helices under forced lid motion cannot be considered established. This observation is central to the proposed nucleotide-driven lid displacement mechanism.
+  - **Resolution test** Provide the full steering protocol, force calibration, replicate numbers, and statistical analysis of displacement trajectories for both melted and intact helix conditions.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** The authors state that three recurring arrangements placed Fluc at the NBD of closed DnaK, at the canonical SBDbeta pocket of open ATP-bound DnaK, or at the NBD of open DnaK opposite SBDbeta, and that all three also appeared with DnaJ.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The biological relevance of the NBD binding arrangements is unclear. The abstract does not explain why Fluc binding to the nucleotide-binding domain would be functionally significant, nor does it connect these arrangements to known DnaK allostery or client processing mechanisms. The appearance of all three arrangements with DnaJ is mentioned without any interpretation of what this means for the chaperone system.
+  - **Why it matters** Without a clear biological framework, the identification of multiple binding arrangements may represent computational sampling artifacts rather than functionally relevant states. The reader cannot judge whether these arrangements are expected from known DnaK biology or are novel predictions requiring experimental follow-up.
+  - **Resolution test** Provide a mechanistic rationale for each binding arrangement in the context of DnaK function, and discuss how these arrangements relate to or challenge existing models of Hsp70 client binding and allosteric regulation.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract uses specialized terminology such as SBDbeta, NBD, and melted-helix starts without sufficient context for readers unfamiliar with Hsp70 domain nomenclature or the specific experimental system.
+  - **Required correction** Define SBDbeta and NBD at first use, and briefly explain what is meant by melted-helix starts in the context of the heat-sensitive helix.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Simulation sampling description
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract states approximately 14,000 distinct eligible geometries were considered but does not explain what criteria defined eligibility or how this number relates to the three recurring arrangements.
+  - **Required correction** Briefly describe the geometric filtering criteria and clarify whether the three arrangements emerged from clustering of these geometries or from a separate selection process.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Hypothesis framing
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The final sentences propose two testable hypotheses but do not explain how these hypotheses would be experimentally addressed or why they are the most important questions arising from the simulations.
+  - **Required correction** Briefly indicate what experimental approaches could test the proposed entropic tension mechanism and the nucleotide-driven lid displacement, and state why these are prioritized over other possible follow-up studies.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The quantitative contact frequency claim, the hydrogen bond comparison between melted and intact helices, and the steered lid motion results all lack sufficient methodological detail and statistical support to be evaluated. These are central to the mechanistic conclusions and must be addressed with full methods and analysis.
+- **Assessment against Nature-style criteria** 
+  - Originality: The combination of AlphaFold3 with molecular dynamics for studying chaperone-client interactions is timely, but the abstract does not demonstrate a conceptually novel approach or unexpected finding that would distinguish it from prior computational studies of Hsp70 systems.
+  - Scientific importance: The question of how DnaK engages locally damaged clients is relevant, but the abstract does not establish that the identified binding arrangements or the proposed mechanisms represent a significant advance over existing models. The lack of experimental validation limits the current importance.
+  - Interdisciplinary readership: The work sits at the interface of computational biophysics and molecular chaperone biology, which could attract readers from both communities. However, the abstract is written primarily for specialists and does not clearly convey the broader implications for protein homeostasis research.
+  - Technical soundness: The abstract provides insufficient detail to assess the technical quality of the simulations. Key parameters, validation steps, and statistical analyses are missing, making it impossible to evaluate the reliability of the reported observations.
+  - Readability for nonspecialists: The abstract is dense with domain-specific terminology and lacks sufficient context for a general scientific audience. The mechanistic narrative is difficult to follow without prior knowledge of DnaK structure and function.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents interesting computational observations, but the lack of methodological detail, statistical support, and biological contextualization prevents evaluation of the central claims. The authors should provide the full manuscript with complete simulation methods, quantitative analyses, and a clearer articulation of the biological significance before the case can be assessed.
+
+## Risk / unsupported claims
+- The claim that Fluc residues 402-417 contacted SBDbeta in at least 97 percent of sampled frames is unsupported without contact definitions and trajectory details.
+- The claim that melted-helix starts formed hydrogen bonds to SBDbeta while the intact helix did not is unsupported without quantitative hydrogen bond analysis across replicates.
+- The claim that steered lid motion displaced the melted segment while the intact helix resisted extraction is unsupported without steering protocol details and replicate statistics.
+- The claim that three recurring arrangements appeared with DnaK and DnaJ is unverifiable without clustering methodology and structural criteria.
+- The statement that one extended trajectory showed H405-411 reforming a two-turn native helix is a single-trajectory observation with unknown statistical significance.
+- The proposed entropic tension mechanism and the nucleotide-driven lid displacement hypothesis are speculative and not directly tested by the reported simulations.

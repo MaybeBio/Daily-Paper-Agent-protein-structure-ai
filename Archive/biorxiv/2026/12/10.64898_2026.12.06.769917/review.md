@@ -1,0 +1,93 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present MiniProt Suite, a set of protein-embedding classifiers (MetaMiniProt and PhageMiniProt) that classify small proteins from amino acid sequence alone. They report large-scale cataloging of microbial and phage small proteins, discovery of candidate antimicrobial peptides and entericidins, experimental validation of toxicity in *E. coli*, and application to the early-life gut virome.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or data availability statements
+- **Missing materials affecting confidence** Full manuscript, methods, validation datasets, model architecture details, experimental protocols, statistical analyses, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially valuable computational resource for small-protein discovery, with an interesting claim of the first phage-trained small-protein classifier and the first viral entericidins. However, the abstract alone provides insufficient detail to evaluate the technical soundness of the classifiers, the rigor of the experimental validation, or the statistical robustness of the large-scale claims. The work is likely of interest to the microbiome and antimicrobial discovery communities, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Microbiome researchers studying small open reading frames (smORFs) and their functional roles; phage biologists interested in phage-encoded antimicrobials; antimicrobial discovery researchers seeking novel peptide candidates; computational biologists developing protein language model applications; and researchers studying the infant gut virome and its developmental dynamics.
+- **Major strengths** The abstract presents a clear gap in the field (small proteins evading conventional annotation) and a plausible solution (sequence-only classifiers). The scale of the analysis is substantial (17.4 million clusters, 2.62 million viral candidates). The inclusion of experimental validation for a subset of predictions strengthens the translational relevance. The claim of the first phage-specific small-protein classifier and first viral entericidins suggests novelty.
+- **Major Concerns**  
+  - **R1-M1**  
+    - **Severity** Major  
+    - **Blocking** Yes  
+    - **Axis** Technical soundness  
+    - **Claim pointer** "MetaMiniProt classifies 17.4 million Global Microbial SmORF Catalog clusters, while PhageMiniProt uncovers 2.62 million viral candidates in IMG/VR 4.0"  
+    - **Evidence pointer** Abstract; location not provided  
+    - **Concern** The abstract reports large-scale classification results but provides no information on classifier performance metrics (e.g., precision, recall, F1, area under the ROC curve), benchmark datasets, or comparison against existing methods. Without these, the reliability of the classifications cannot be assessed.  
+    - **Why it matters** The central contribution is a classifier, and its accuracy determines the validity of all downstream discoveries. Unvalidated or poorly performing classifiers would undermine the catalog claims and the antimicrobial peptide and entericidin findings.  
+    - **Resolution test** Provide benchmark results against established small-protein annotation tools, cross-validation metrics, and independent validation on curated datasets with known labels.  
+  - **R1-M2**  
+    - **Severity** Major  
+    - **Blocking** Yes  
+    - **Axis** Experimental validation  
+    - **Claim pointer** "expression in Escherichia coli confirms strong toxicity for a novel antimicrobial and three of four entericidins"  
+    - **Evidence pointer** Abstract; location not provided  
+    - **Concern** The abstract states that toxicity was confirmed for one antimicrobial and three entericidins but provides no experimental details, such as expression constructs, toxicity assays, dose-response data, or controls. The sample size (four peptides total) is small, and the selection criteria for these candidates are not described.  
+    - **Why it matters** Experimental validation is the key evidence that the predicted peptides have biological activity. Without methodological detail and appropriate controls, the toxicity results cannot be evaluated for rigor or reproducibility.  
+    - **Resolution test** Provide full experimental methods, including strain information, expression systems, assay protocols, quantitative toxicity measurements, and negative controls.  
+  - **R1-M3**  
+    - **Severity** Major  
+    - **Blocking** Yes  
+    - **Axis** Statistical robustness  
+    - **Claim pointer** "it maps 21,325 clusters with age-associated richness and phage antimicrobial matches across 1,013 infant samples"  
+    - **Evidence pointer** Abstract; location not provided  
+    - **Concern** The abstract reports age-associated richness and antimicrobial matches in the infant gut virome but does not describe the statistical model, covariates, multiple-testing corrections, or effect sizes. The biological interpretation of these associations is unclear.  
+    - **Why it matters** Age-associated claims in longitudinal or cross-sectional cohort data require careful statistical handling to avoid confounding and false positives. Without this information, the robustness of the association is unknown.  
+    - **Resolution test** Describe the statistical framework, including covariates, correction for multiple comparisons, and sensitivity analyses.  
+  - **R1-M4**  
+    - **Severity** Major  
+    - **Blocking** No  
+    - **Axis** Novelty substantiation  
+    - **Claim pointer** "the first small-protein classifier trained specifically on phage sequences" and "the first entericidins reported in any virus"  
+    - **Evidence pointer** Abstract; location not provided  
+    - **Concern** The abstract asserts novelty without providing a comparative literature analysis or demonstrating that no prior phage-specific small-protein classifier or viral entericidin has been reported.  
+    - **Why it matters** Novelty claims are central to the paper's significance. If prior work exists, the claims would need to be reframed.  
+    - **Resolution test** Provide a systematic literature search and explicit comparison with prior classifiers and entericidin reports.  
+- **Minor Comments**  
+  - **R1-m1**  
+    - **Severity** Minor  
+    - **Axis** Clarity  
+    - **Affected element** "28.5% predicted secreted or membrane-associated"  
+    - **Evidence pointer** Abstract; location not provided  
+    - **Issue** The basis for the secretion or membrane-association prediction is not described.  
+    - **Required correction** Specify the prediction method or tool used for subcellular localization.  
+  - **R1-m2**  
+    - **Severity** Minor  
+    - **Axis** Reproducibility  
+    - **Affected element** "Our open models, catalogs, and web interface"  
+    - **Evidence pointer** Abstract; location not provided  
+    - **Issue** No URLs, accession numbers, or data availability details are provided.  
+    - **Required correction** Include specific repository links, accession numbers, and web interface addresses.  
+  - **R1-m3**  
+    - **Severity** Minor  
+    - **Axis** Terminology  
+    - **Affected element** "entericidin-family proteins"  
+    - **Evidence pointer** Abstract; location not provided  
+    - **Issue** The definition and functional criteria for entericidin-family membership are not stated.  
+    - **Required correction** Define the entericidin family criteria and how family assignment was determined.  
+  - **R1-m4**  
+    - **Severity** Minor  
+    - **Axis** Scope  
+    - **Affected element** "10,858 lacking identical matches in published AMP catalogs"  
+    - **Evidence pointer** Abstract; location not provided  
+    - **Issue** The threshold for "identical matches" and the specific catalogs used are not specified.  
+    - **Required correction** List the AMP catalogs queried and the sequence identity threshold applied.  
+- **Technical failings that need to be addressed before the case is established** R1-M1 (classifier performance metrics), R1-M2 (experimental validation details), R1-M3 (statistical framework for the gut virome analysis). These are required to establish the technical soundness and validity of the central claims.
+- **Assessment against Nature-style criteria**  
+  - **Originality** The claim of a phage-specific small-protein classifier and first viral entericidins suggests novelty, but this cannot be fully assessed without a comparative literature review.  
+  - **Scientific importance** The potential to uncover previously hidden small proteins with antimicrobial activity is significant for microbiome and drug discovery fields.  
+  - **Interdisciplinary readership** The work bridges computational biology, microbiology, and antimicrobial discovery, which could appeal to a broad audience.  
+  - **Technical soundness** Not assessable from the abstract; classifier metrics, validation, and statistical methods are absent.  
+  - **Readability for nonspecialists** The abstract is concise and accessible, though some terms (e.g., "smORF," "entericidin") may require definition for a general audience.  
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting premise, but the absence of methods, performance metrics, and experimental details prevents a supportive recommendation. The case could be established with the full manuscript and additional validation information.
+
+## Risk / unsupported claims
+- The claim that PhageMiniProt is "the first small-protein classifier trained specifically on phage sequences" is unsupported without a literature comparison.
+- The claim of "the first entericidins reported in any virus" is unsupported without evidence of prior absence in the literature.
+- The classification of 17.4 million clusters and 2.62 million viral candidates is unverifiable without performance metrics.
+- The experimental toxicity results for one antimicrobial and three entericidins are unverifiable without methods and controls.
+- The age-associated gut virome findings are unverifiable without statistical details.
+- The "28.5% predicted secreted or membrane-associated" figure is unverifiable without specifying the prediction method.

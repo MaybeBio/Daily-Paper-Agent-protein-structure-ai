@@ -1,0 +1,74 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and framing presented in the abstract; no full text, figures, or tables were provided for evaluation
+- **Shared manuscript claim summary** The authors argue that NMR dynamics experiments provide underutilized experimental benchmarks for machine learning methods aimed at predicting conformational ensembles of proteins, and they aim to offer an accessible introduction to such experiments and highlight recent applications to biologically relevant systems.
+- **Visible evidence base** Abstract text only; no experimental data, figures, tables, or references were supplied
+- **Missing materials affecting confidence** Full manuscript, including all sections, figures, tables, and reference list; without these, the depth of the introduction, the accuracy of the described NMR methods, and the completeness of the cited applications cannot be independently verified
+
+## Reviewer
+- **Overall assessment** The abstract presents a timely and potentially valuable perspective on integrating NMR dynamics data into machine learning benchmarking for conformational ensemble prediction. The premise is well motivated, and the target audience is clearly identified. However, the abstract alone provides insufficient detail to assess the technical accuracy of the NMR descriptions, the rigor of the literature survey, or the novelty of the proposed framework. The claims are plausible but currently not fully evaluable from the supplied material.
+- **Who would be interested in the results, and why** Researchers in computational structural biology, particularly those developing or applying machine learning methods for protein dynamics and ensemble prediction, would find this perspective useful. Additionally, experimental NMR spectroscopists interested in broadening the impact of their data through benchmarking collaborations would benefit. The accessible tone may also attract newcomers at the interface of these fields.
+- **Major strengths** The abstract identifies a clear and important gap in the machine learning community, namely the misconception that experimental handles on conformational ensembles are lacking. The focus on NMR dynamics experiments as a solution is well chosen, given their unique ability to report on state populations, exchange rates, and chemical shifts under near-physiological conditions. The stated goal of providing an accessible introduction is commendable and likely to facilitate cross-disciplinary use.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract claims that NMR dynamics experiments "measure state populations, exchange rates, and chemical shift fingerprints at room temperature and in solution" and that these data are "rarely used as benchmarks for ensemble prediction methods."  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The abstract does not specify which NMR experiments are covered, how their outputs are quantitatively linked to ensemble properties, or what criteria define a suitable benchmark. Without this detail, the technical accuracy and practical utility of the described methods cannot be assessed.  
+  - **Why it matters** The central premise of the paper rests on the reliability and interpretability of NMR-derived quantities for benchmarking. If the methods are not described with sufficient precision, readers cannot judge whether the proposed benchmarks are valid or reproducible.  
+  - **Resolution test** The full manuscript should include a clear description of each NMR experiment type, the physical quantities measured, the assumptions underlying their interpretation, and explicit examples of how these data have been or could be used to score or train ensemble prediction models.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Scientific importance  
+  - **Claim pointer** The abstract implies that recent applications of NMR dynamics to biologically interesting systems have yielded population and structure models of excited states, but no specific systems or findings are mentioned.  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The abstract lacks any concrete examples of the "recent applications" it promises. Without naming specific systems, experimental approaches, or outcomes, the claim of biological relevance remains unsubstantiated.  
+  - **Why it matters** For a perspective article, the illustrative examples are critical for demonstrating the practical value of the proposed approach. Their absence weakens the argument that NMR dynamics data can meaningfully inform ensemble prediction.  
+  - **Resolution test** The full manuscript should present at least two or three detailed case studies, including the biological question, the NMR experiment used, the resulting ensemble model, and the implications for machine learning benchmarking.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Originality  
+  - **Claim pointer** The abstract frames the paper as providing an "accessible introduction" to NMR dynamics experiments for machine learning benchmarking, implying a novel educational contribution.  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The abstract does not clarify how this introduction differs from existing reviews or tutorials on NMR dynamics, nor does it identify the specific gaps in current educational materials that this paper fills.  
+  - **Why it matters** Without a clear statement of novelty relative to prior reviews, the contribution may be perceived as redundant, reducing its impact on the target audience.  
+  - **Resolution test** The full manuscript should explicitly compare the proposed introduction with existing resources, highlighting unique elements such as a focus on machine learning compatibility, practical benchmarking protocols, or accessible language for non-specialists.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Readability for nonspecialists  
+  - **Affected element** Abstract framing  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Issue** The abstract uses terms like "relaxation" and "chemical shift fingerprints" without defining them, which may hinder the intended audience of machine learning researchers.  
+  - **Required correction** Briefly define these terms in the abstract or ensure the full manuscript provides clear definitions early in the introduction.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Interdisciplinary readership  
+  - **Affected element** Scope statement  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Issue** The abstract does not mention whether the paper will address practical challenges such as data availability, experimental time, or computational cost of integrating NMR data into machine learning pipelines.  
+  - **Required correction** Add a sentence in the abstract or introduction acknowledging these practical considerations, as they are likely to be key concerns for the target audience.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Technical soundness  
+  - **Affected element** Benchmarking criteria  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Issue** The abstract states that NMR data are "rarely used as benchmarks" but does not specify what constitutes a benchmark in this context, such as quantitative metrics or standardized datasets.  
+  - **Required correction** Clarify in the full manuscript what forms of benchmarking are envisioned, including potential metrics and dataset standards.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the abstract does not provide sufficient technical detail or concrete examples to validate the central claims. Without these, the case for the paper's utility and accuracy is not established from the supplied material.
+- **Assessment against Nature-style criteria**  
+  - **Originality** The premise of bridging NMR dynamics and machine learning benchmarking is not entirely new, but the abstract does not demonstrate a distinct angle or novel synthesis. The originality claim is currently weak and not fully assessable.  
+  - **Scientific importance** The topic is important, as conformational ensemble prediction is a recognized challenge. However, the abstract does not provide evidence of impact beyond a general assertion of underuse, so the importance is plausible but not demonstrated.  
+  - **Interdisciplinary readership** The abstract targets a clear interdisciplinary audience, but the lack of defined terms and practical details may limit accessibility. The potential for broad readership is present but not fully realized in the abstract.  
+  - **Technical soundness** The technical soundness cannot be evaluated from the abstract alone. The described NMR methods and their application to benchmarking require full manuscript scrutiny.  
+  - **Readability for nonspecialists** The abstract is generally clear in its motivation but uses jargon without explanation, which may reduce readability for the intended machine learning audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a promising perspective, but the blocking concerns regarding technical detail and concrete examples must be resolved in the full manuscript before the case for its value and accuracy can be supported.
+
+## Risk / unsupported claims
+- The claim that NMR dynamics data are "rarely used as benchmarks" is unsupported without a literature survey or quantitative evidence in the abstract.
+- The assertion that recent applications have yielded "population and structure models of excited states" is unsubstantiated without specific examples.
+- The implicit claim that the paper will provide a sufficiently accessible introduction for machine learning researchers cannot be verified from the abstract alone.

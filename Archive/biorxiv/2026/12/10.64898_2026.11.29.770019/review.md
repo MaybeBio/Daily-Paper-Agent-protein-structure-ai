@@ -1,0 +1,80 @@
+## Review setup
+- **Input scope** Abstract and graphical abstract description
+- **Assessment boundary** Claims as stated in the supplied abstract and figure description; no full manuscript, methods, or supplementary data provided
+- **Shared manuscript claim summary** The authors report that Claude, an AI system, designed de novo protein binders against five scorpion toxins, with 17 designs meeting binding and quality criteria, including a single-digit nanomolar Cn2 binder that competes with a neutralizing antibody fragment; no neutralization or in vivo testing was performed
+- **Visible evidence base** Abstract text, graphical abstract description, references to Figures 3B, 6A, 6D, Tables 1 and S22, Section S4.1, PDB entries 25IH and 4V1D
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, raw binding data, design selection criteria, experimental protocols, statistical analyses, and any supplementary information beyond the cited table and section
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting application of AI-based protein design to neglected tropical diseases, with a clear and honest statement of limitations. However, the provided material is insufficient to evaluate the technical soundness of the claims. Key data, including binding curves, quality criteria definitions, and experimental controls, are not visible. The claim that Claude "can design protein binders with potential therapeutic relevance" is not established from the evidence shown, as no functional or in vivo data are presented, and the binding data are only summarized. The work may be of interest to the protein design and toxinology communities, but the case is currently not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in computational protein design, AI-driven biotechnology, and toxinology would be interested. The former group would assess the utility of large language models in generating functional binders, while the latter would consider therapeutic applications for scorpion envenomation, a neglected tropical disease. The competition data with a known neutralizing antibody fragment may also attract immunologists and structural biologists.
+- **Major strengths** The abstract is clearly written and transparently states that neutralization and in vivo efficacy were not tested. The use of multiple experimental labs (Adaptyv Bio and Twist Bioscience) for characterization adds some credibility. The competition assay against a known neutralizing antibody fragment is a thoughtful experimental design. The graphical abstract provides a useful visual summary of the proposed mechanism.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "17 bound a toxin they were made against and met our quality criteria"
+  - **Evidence pointer** Abstract text; location not provided for quality criteria definitions
+  - **Concern** The quality criteria are not defined in the supplied material. It is unclear what threshold or metrics were used to classify a design as a "binder" or to determine that it "met quality criteria." Without this information, the reader cannot assess whether the criteria were appropriately stringent or whether the 17 successes out of 211 tested designs represent a meaningful hit rate.
+  - **Why it matters** The central claim of the paper rests on the validity of these criteria. If the criteria are too lenient, the 17 binders may not be genuine or specific interactions. This directly affects the interpretation of Claude's design capability.
+  - **Resolution test** Provide the full methods section defining the quality criteria, including binding signal thresholds, replicate requirements, and any negative controls. Show the distribution of binding signals for all tested designs to demonstrate that the 17 are clearly above background.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "The tightest Cn2 binder, Cn2-B1, had single-digit nanomolar affinity or better"
+  - **Evidence pointer** Table 1; location not provided
+  - **Concern** The affinity values are reported as "approximately 3.1 nM at Adaptyv Bio and 1.7 nM at Twist Bioscience, both estimated to be upper limits." The abstract does not explain why these are upper limits, nor does it provide confidence intervals, replicate numbers, or the SPR methodology details. The discrepancy between the two labs (3.1 vs 1.7 nM) is not discussed.
+  - **Why it matters** Affinity is a key quantitative claim. If the measurements are unreliable or the "upper limit" designation indicates potential weaker binding, the claim of "single-digit nanomolar" may be overstated. This affects the perceived quality of the designed binder.
+  - **Resolution test** Provide full SPR sensorgrams, fitting details, replicate statistics, and a clear explanation of why the values are upper limits. Discuss the inter-lab variability and whether it is within expected experimental error.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** "Claude can design protein binders with potential therapeutic relevance for scorpion envenomation"
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract explicitly states that no neutralization or in vivo testing was performed. The only functional evidence is a competition assay showing that Cn2-B1 competes with LR, a neutralizing antibody fragment. However, competition does not demonstrate neutralization, as the binder could bind without blocking the toxin's interaction with the channel. The graphical abstract notes that the expected outcome is "not yet tested by patch-clamp recordings."
+  - **Why it matters** The claim of "therapeutic relevance" is speculative without functional data. The paper's significance for treating scorpion envenomation is not established, and the abstract may overstate the implications of the binding results.
+  - **Resolution test** Either temper the claim to reflect that only binding and competition were demonstrated, or provide functional neutralization data (e.g., patch-clamp or in vivo survival studies) to support the therapeutic relevance claim.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** "Claude chose epitope residues on five sodium-channel toxins"
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract does not describe how Claude's epitope choices were validated. It is unclear whether the chosen epitopes are experimentally confirmed to be on the functional surface of the toxins or whether they are based solely on computational predictions. The graphical abstract shows a predicted complex, but no experimental structure of the Cn2-B1 complex is provided.
+  - **Why it matters** If the epitope choices are incorrect, the designed binders may not target the intended site, which would undermine the mechanistic interpretation of the competition data and the potential for neutralization.
+  - **Resolution test** Provide experimental validation of the epitope, such as mutagenesis studies, hydrogen-deuterium exchange, or a co-crystal structure. Alternatively, clearly state that the epitope is predicted and not experimentally confirmed.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Graphical abstract description
+  - **Evidence pointer** Graphical abstract description, panel J
+  - **Issue** The description of panel J states that Cn2-B1 "covers 16 of the 20 residues of Cn2's channel-binding site," but it is unclear how this coverage was determined, as the complex is a predicted model. The text also notes that the expected outcome is "not yet tested," which is appropriate but could be clarified earlier in the description.
+  - **Required correction** Clarify that the coverage is based on the predicted model and not experimental data. Consider moving the "not yet tested" statement to the beginning of the panel J description for clarity.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Competition assay description
+  - **Evidence pointer** Graphical abstract description, panel I
+  - **Issue** The text states that RU1 reduced LR's signal by 14%, and a loss of 16% is "about what an antibody bound elsewhere on Cn2 costs." This comparison is used to interpret the competition result, but the logic is not fully explained. It is unclear why a 16% loss is considered evidence of competition rather than non-specific steric effects.
+  - **Required correction** Provide a more detailed explanation of the competition assay controls and how the 16% loss is interpreted as specific competition. Include the raw data or a reference to the full methods.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract text, "318,484 designs"
+  - **Issue** The number of designs generated (318,484) is large, but the abstract does not explain the selection process from this pool to the 180 tested designs. This is a significant gap in understanding the design pipeline.
+  - **Required correction** Briefly describe the selection criteria or refer to a methods section that details the filtering process.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (quality criteria undefined), R1-M2 (affinity measurement reliability), R1-M3 (therapeutic relevance claim without functional data), R1-M4 (epitope validation)
+- **Assessment against Nature-style criteria** Originality: The application of a large language model to design binders against scorpion toxins is novel, but the approach is not fundamentally new, as AI-based protein design has been reported. Scientific importance: The potential for treating scorpion envenomation is significant, but the lack of functional data limits the current importance. Interdisciplinary readership: The work bridges AI, structural biology, and toxinology, which could attract a broad audience, but the abstract may be too technical for nonspecialists without more context on the design process. Technical soundness: Cannot be fully assessed from the supplied material; key methods and data are missing. Readability for nonspecialists: The abstract is generally clear, but the graphical abstract description is dense and assumes familiarity with structural biology and binding assays.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents promising preliminary results, but the lack of defined quality criteria, detailed affinity data, epitope validation, and functional testing means the core claims cannot be verified. The authors should provide the full methods and data, and temper the therapeutic relevance claim until neutralization is demonstrated.
+
+## Risk / unsupported claims
+- The claim that Claude "can design protein binders with potential therapeutic relevance" is unsupported, as no neutralization or in vivo data are provided.
+- The claim that 17 designs "met our quality criteria" is unverifiable without the criteria definitions.
+- The affinity values for Cn2-B1 are presented as "upper limits" without explanation, making the "single-digit nanomolar" claim difficult to assess.
+- The epitope coverage of Cn2-B1 (16 of 20 residues) is based on a predicted model and is presented without experimental validation.
+- The competition assay result is interpreted as evidence of specific binding, but the controls and statistical significance are not described in the supplied material.

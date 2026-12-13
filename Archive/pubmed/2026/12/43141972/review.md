@@ -1,0 +1,100 @@
+## Review setup
+- **Input scope** Full manuscript text including abstract, introduction, results and discussion, conclusions, funding, and data availability statements. Supporting Information is referenced but not provided.
+- **Assessment boundary** Scientific content, methodological soundness, internal consistency, and alignment of claims with evidence presented in the main text. Experimental and computational details in the Supporting Information are not directly assessable.
+- **Shared manuscript claim summary** The authors present a residue-resolved analysis of self-assembly for all 20 canonical amino acids using temperature-annealing molecular dynamics simulations, experimental characterization (microscopy, UV-vis, FE-SEM), and machine learning. They report distinct aggregation mechanisms for aromatic, charged, polar, and nonpolar residues, supported by cluster analysis, Rg, SASA, hydrogen bonding, and PMF calculations. A nested ML pipeline with leave-one-out cross-validation identifies physicochemical descriptors that classify aggregating versus non-aggregating amino acids with 85% accuracy.
+- **Visible evidence base** Main text figures (Figures 1-4), tables (Tables 1-2), and referenced Supporting Information figures (Figures S1-S27) and tables (Tables S1-S4). Experimental images and spectra are shown in Figure 3 and Figures S12-S16.
+- **Missing materials affecting confidence** The full Supporting Information document, including methodological details for MD simulations, PMF calculations, ML pipeline implementation, experimental protocols, and all supplementary figures and tables, was not provided. This limits verification of simulation parameters, analysis thresholds, descriptor definitions, and experimental reproducibility.
+
+## Reviewer
+- **Overall assessment** This manuscript addresses a relevant gap in the amino acid self-assembly literature by systematically comparing all 20 canonical residues under a unified simulation protocol. The combination of MD, experiments, and ML is ambitious and potentially valuable. However, several technical concerns limit the strength of the conclusions as currently presented. The single-trajectory basis for 18 of 20 residues, the qualitative nature of the experimental comparison, and the small-sample ML analysis with potential label leakage concerns require careful scrutiny. The authors are appropriately cautious in framing their results as condition-specific rather than universally predictive, which is commendable. The work may be suitable for publication after substantial revision addressing the concerns below.
+- **Who would be interested in the results, and why** Researchers in peptide and protein self-assembly, biomaterials design, and computational biophysics would find this systematic comparison useful. The residue-level aggregation map could inform hypothesis generation for designing peptide-based materials and understanding amyloid formation. The ML descriptor analysis may interest researchers applying data-driven methods to molecular self-assembly problems. The explicit discussion of force field limitations and condition-specificity makes the work relevant to method development in molecular simulation.
+- **Major strengths** The systematic coverage of all 20 canonical amino acids under a unified protocol addresses a clear gap in the field. The integration of multiple analytical approaches (cluster analysis, Rg, SASA, H-bonding, RDF, PMF) provides a multi-faceted view of aggregation behavior. The authors demonstrate appropriate scientific caution by acknowledging the condition-specific nature of their results and the limitations of their ML analysis. The inclusion of force field comparison for representative residues and replica simulations for archetypal cases shows methodological awareness.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The manuscript claims a "residue-resolved analysis of AA self-assembly" and classifies all 20 canonical amino acids into aggregating and non-aggregating categories based on MD simulations.
+  - **Evidence pointer** Results and Discussion, Aggregation Mechanisms section; Figures S2-S3; Table S2
+  - **Concern** The classification of 18 of 20 amino acids is based on a single MD trajectory each. Only Phe and Gly were simulated in triplicate. Given that nucleation and aggregation are stochastic processes, single trajectories may not provide reliable classification, particularly for borderline cases. The authors acknowledge this limitation in the Conclusions but proceed to build a classification scheme and ML model on this potentially unstable foundation.
+  - **Why it matters** If the aggregation classification is not robust to initial conditions, the entire downstream analysis (including the ML descriptor identification) may be built on unreliable labels. This affects the validity of the central claims of the paper.
+  - **Resolution test** Provide replica simulations for all 20 amino acids, or at minimum for those classified as moderately aggregating, and demonstrate that the classification is stable across replicas. Alternatively, provide a quantitative measure of classification confidence based on trajectory variability.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The ML pipeline achieves 85% accuracy in classifying aggregating versus non-aggregating amino acids, with a permutation p-value of 0.012.
+  - **Evidence pointer** Results and Discussion, ML Predictions section; Table 2; Figures S26-S27
+  - **Concern** The ML analysis uses labels derived from the same MD simulations that are being analyzed. This creates a circular dependency where the ML model is trained on MD-derived classifications and then used to identify descriptors "associated with aggregation propensity." The authors acknowledge this is not independent validation, but the framing in the Abstract and Introduction suggests a stronger inference than is warranted. Additionally, with only 20 data points and 1140 three-descriptor combinations evaluated per fold, the risk of overfitting and chance correlations is substantial despite the permutation test.
+  - **Why it matters** The ML component is presented as a key contribution, but its inferential value is limited by the small sample size, circularity of labels, and the exploratory nature of the analysis. Readers may over-interpret the descriptor importance findings.
+  - **Resolution test** Clarify in the Abstract and Introduction that the ML analysis is purely descriptive and hypothesis-generating. Provide additional validation on independent experimental data or clearly state that no predictive claims are made. Consider whether the ML section adds sufficient value to justify its inclusion given these limitations.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The manuscript states that "PMF calculations quantify the intermolecular stabilization of different AA aggregates" and that PMF minima order aligns with OD600 values.
+  - **Evidence pointer** Results and Discussion, Experimental Validation section; Figure 4; Figure S23
+  - **Concern** The PMF calculations are performed for only three residues (Trp, Phe, Met) using a pairwise umbrella sampling approach. The authors correctly note these are pairwise association free energies, not free energies of formation for the many-molecule aggregates. However, the comparison with OD600 values is problematic because OD600 reflects aggregate size distributions, morphologies, and scattering properties, not just pairwise interaction strength. The authors acknowledge this for Cys but the fundamental limitation of comparing a pairwise quantity with a bulk optical property remains for all three residues.
+  - **Why it matters** The PMF-OD600 comparison is presented as a validation of the simulation approach, but the connection between these quantities is indirect and potentially misleading. Over-interpreting this correlation could lead readers to incorrect conclusions about the predictive power of pairwise PMFs.
+  - **Resolution test** Either provide a more rigorous framework for relating pairwise PMFs to bulk aggregation behavior, or explicitly reframe the PMF-OD600 comparison as a qualitative case study with clear caveats about the different physical quantities being compared.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** The manuscript claims that "experiments support the simulation trends" based on qualitative comparison of microscopy and OD600 measurements with MD predictions.
+  - **Evidence pointer** Results and Discussion, Experimental Validation section; Figure 3; Figures S12-S16
+  - **Concern** The experimental validation is limited to a subset of 9 amino acids, and the comparison with simulations is described as "qualitative." The manuscript does not provide quantitative metrics for agreement between experiment and simulation. Additionally, the experiments do not distinguish between molecular association, precipitation, and crystallization, which the authors acknowledge. The statement that "the observed solids are anticipated to result from molecular association followed by nucleation, precipitation, or crystallization" is speculative and not directly supported by the experimental data presented.
+  - **Why it matters** The experimental validation is a key component of the paper's claim to provide a comprehensive comparison. Without quantitative agreement metrics or experiments that can distinguish between different aggregation stages, the validation remains suggestive rather than confirmatory.
+  - **Resolution test** Provide quantitative measures of agreement where possible, such as comparing particle size distributions or turbidity values with simulation-derived aggregate sizes. Alternatively, clearly state the limits of the experimental validation and avoid language suggesting stronger support than is warranted.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Introduction and Results sections
+  - **Evidence pointer** Introduction, Aggregation Mechanisms section
+  - **Issue** The manuscript uses several technical terms and abbreviations without adequate definition for a broad readership. For example, "GROMOS96 53a6" and "CHARMM36" are mentioned without explaining what force fields are or why their differences matter. The concept of "united-atom" representation is introduced but not explained.
+  - **Required correction** Provide brief explanations of key computational concepts when first introduced, or add a glossary for nonspecialist readers.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Results and Discussion, Aggregation Mechanisms section
+  - **Evidence pointer** Figure 2b, Figure 2f
+  - **Issue** The number density profiles are described as showing "a distinct peak at around 3 nm" for Phe and "a uniform distribution" for Gly. However, the interpretation of these profiles is not fully explained. It is unclear how the number density profile relates to the aggregation state and what threshold would distinguish aggregated from non-aggregated systems.
+  - **Required correction** Provide a brief explanation of how number density profiles are interpreted and what features indicate aggregation versus dispersion.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Results and Discussion, pH Effects for Charged Residues section
+  - **Evidence pointer** Figures S10-S11
+  - **Issue** The pH-dependent simulations for His and Lys use "discrete protonation states" but the specific pH values corresponding to these states are not clearly stated in the main text. The relationship between the chosen protonation states and physiologically relevant pH conditions is unclear.
+  - **Required correction** State the approximate pH values corresponding to the protonation states used and discuss the relevance to physiological conditions.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract and Conclusions
+  - **Evidence pointer** Abstract, Conclusions
+  - **Issue** The Abstract states the work provides "a basis for developing testable hypotheses about structure-assembly relationships, rather than as a universally predictive framework." This caveat is appropriate, but the Conclusions section uses stronger language, describing the work as providing "a residue-resolved map of AA aggregation propensity." The inconsistency in framing may confuse readers about the strength of the claims.
+  - **Required correction** Align the language in the Conclusions with the more cautious framing in the Abstract.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Results and Discussion, ML Predictions section
+  - **Evidence pointer** Table 2, Figure S26
+  - **Issue** The permutation test p-value of 0.012 is reported with "finite sample correction," but the details of this correction are not provided in the main text. The choice of 1000 permutations is also not justified.
+  - **Required correction** Provide details of the permutation test procedure and the finite sample correction in the main text or refer readers to the Supporting Information for these details.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (single trajectory basis for classification) and R1-M2 (circularity and small sample size of ML analysis) are the primary technical concerns that must be addressed. The PMF-OD95 comparison (R1-M3) also requires reframing or additional analysis.
+- **Assessment against Nature-style criteria** 
+  - Originality: The systematic comparison of all 20 canonical amino acids under a unified protocol is a novel contribution. Previous work has focused primarily on aromatic residues, and the extension to charged, polar, and nonpolar residues provides new information. However, the originality is somewhat tempered by the qualitative nature of many findings.
+  - Scientific importance: Understanding amino acid self-assembly has implications for protein folding, amyloid formation, and biomaterials design. A reliable residue-level aggregation map would be valuable. However, the current work provides a condition-specific snapshot rather than generalizable principles, limiting its immediate importance.
+  - Interdisciplinary readership: The work bridges computational biophysics, experimental materials science, and machine learning, which could attract readers from multiple disciplines. However, the technical depth in each area may limit accessibility for readers outside these fields.
+  - Technical soundness: The simulation methodology is standard, but the single-trajectory basis for most residues and the circular ML analysis are significant weaknesses. The experimental validation is qualitative and does not fully address the simulation predictions.
+  - Readability for nonspecialists: The manuscript is generally well-written but includes technical details that may be challenging for readers outside computational biophysics. The framing is appropriately cautious in the Abstract but less so in the Conclusions.
+- **Recommendation posture** Supportive if technical concerns are resolved. The manuscript addresses a relevant question and provides a useful framework, but the single-trajectory classification, circular ML analysis, and qualitative experimental validation must be addressed. The authors should either provide additional simulations to establish classification robustness, reframe the ML analysis as purely descriptive, and strengthen the experimental comparison, or substantially temper the claims made throughout the manuscript.
+
+## Risk / unsupported claims
+- The classification of 18 of 20 amino acids as aggregating, moderately aggregating, or non-aggregating based on single MD trajectories is not robustly supported.
+- The ML analysis claiming 85% accuracy in classifying aggregation propensity is not independently validated and may reflect circularity since labels derive from the same simulations.
+- The PMF-OD600 correlation for Trp, Phe, and Met is presented as supportive evidence but the connection between pairwise free energies and bulk turbidity is not rigorously established.
+- The statement that "the observed solids are anticipated to result from molecular association followed by nucleation, precipitation, or crystallization" is speculative and not directly supported by the experimental data.
+- The claim that experiments "support the simulation trends" is based on qualitative comparison and lacks quantitative metrics of agreement.
+- The pH-dependent simulations for His and Lys do not clearly specify the pH values corresponding to the chosen protonation states, making the relevance to experimental conditions unclear.

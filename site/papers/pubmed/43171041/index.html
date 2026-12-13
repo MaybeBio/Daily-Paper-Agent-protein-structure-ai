@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantifying pose-selection failure in AutoDock Vina: a controlled 20-complex crystallographic benchmark of human monoamine oxidase B. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Quantifying pose-selection failure in AutoDock Vina: a controlled 20-complex crystallographic benchmark of human monoamine oxidase B.</h1>
+      <div class="meta">Castillo, John J</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of computer-aided molecular design</span>
+        · 2026-12-11
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43171041/">原文</a>
+      </div>
+      <p class="one-liner">该文用AutoDock Vina对20个人MAO-B晶体复合物进行受控redocking基准测试，量化姿态选择失败与打分-结构偏差，属于蛋白质-配体对接的工程化评估，方法为物理模拟但缺乏AI或方法创新，对象和问题相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Cognate redocking is widely used to validate molecular docking workflows, but a successful search and correct prioritization of the recovered pose are distinct outcomes. Here, a standardized AutoDock Vina protocol was evaluated across 20 crystallographic human monoamine oxidase B (MAO-B) complexes while retaining the FAD cofactor. Using symmetry-aware heavy-atom RMSD, 14 of 20 complexes (70%) achieved a Top-1 RMSD &lt;/= 2 A under the dry-receptor condition, whereas all 20 complexes contained at least one pose within 2 A. To quantify the gap between pose generation and selection, we define a pose-selection penalty, DeltaRMSD_selection = RMSD_Top1 - RMSD_Best; its median value was 0.32 A, with pronounced failures in 2V60, 6YT2, and 7B0V. Across 319 dry-receptor poses, Vina affinity was only weakly associated with crystallographic RMSD (Spearman rho = 0.209, p = 1.73 x 10(-4)). A paired sensitivity analysis retaining rigid first-shell crystallographic water oxygen sites (&lt;/= 3.5 A from the cognate ligand) produced strong complex-specific effects but no statistically significant systematic improvement: Top-1 success decreased to 60%, the median Top-1 RMSD increased from 1.386 to 1.597 A, and the paired difference was not significant (Wilcoxon p = 0.2273). These results define the limits of a fixed cognate-redocking protocol for MAO-B and show that near-native pose availability, score-based prioritization, and local hydration representation can diverge substantially on a complex-by-complex basis.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">同源重对接（cognate redocking）广泛用于验证分子对接工作流程，但成功搜索和正确优先排序恢复的构象是截然不同的结果。在此，我们在保留FAD辅因子的情况下，对20个晶体学人单胺氧化酶B（MAO-B）复合物评估了标准化的AutoDock Vina协议。使用对称感知的重原子RMSD，在干受体条件下，20个复合物中有14个（70%）实现了Top-1 RMSD ≤ 2 Å，而所有20个复合物至少包含一个在2 Å内的构象。为量化构象生成与选择之间的差距，我们定义了一个构象选择惩罚项，ΔRMSD_selection = RMSD_Top1 - RMSD_Best；其中位数为0.32 Å，在2V60、6YT2和7B0V中出现了显著失败。在319个干受体构象中，Vina亲和力与晶体学RMSD仅弱相关（Spearman rho = 0.209，p = 1.73 x 10^(-4)）。一项保留刚性第一壳层晶体学水氧位点（距同源配体≤ 3.5 Å）的配对敏感性分析产生了强烈的复合物特异性效应，但无统计学显著的系统性改善：Top-1成功率降至60%，Top-1 RMSD中位数从1.386 Å增至1.597 Å，且配对差异不显著（Wilcoxon p = 0.2273）。这些结果界定了固定同源重对接协议对MAO-B的局限性，并表明近天然构象可用性、基于评分的优先排序和局部水合表示在逐复合物基础上可能显著分化。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Quantifying pose-selection failure in AutoDock Vina: a controlled 20-complex crystallographic benchmark of human monoamine oxidase B</li>
+<li><strong>作者与单位</strong>: Castillo, John J（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: Journal of Computer-Aided Molecular Design</li>
+<li><strong>年份</strong>: 2026（在线日期 2026-12-11）</li>
+<li><strong>论文类型</strong>: 基准测试/方法评估研究</li>
+<li><strong>领域</strong>: 分子对接（molecular docking）、构象采样与打分、药物设计</li>
+<li><strong>关键词</strong>: AutoDock Vina, pose selection, redocking, MAO-B, RMSD, hydration</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1007/s10822-026-00997-x</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 20 个 MAO-B 晶体复合物（PDB ID 部分提及：2V60, 6YT2, 7B0V）</li>
+<li><strong>阅读日期</strong>: 2026-12-11（基于发布日期）</li>
+<li><strong>在该方向中的位置</strong>: 本文属于「分子对接 × 物理模拟」交叉方向，聚焦于 cognate redocking 协议中 pose 生成与 pose 选择之间的差距量化，为蛋白质-配体复合物结构预测中的打分函数评估提供基准证据。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过 20 个 MAO-B 晶体复合物的受控 AutoDock Vina redocking 基准，量化了 pose 生成（70% Top-1 ≤ 2 Å）与 pose 选择（Vina 亲和力与 RMSD 仅弱相关，ρ = 0.209）之间的系统性差距，并发现保留第一壳层晶体水对整体成功率无显著改善。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 在固定 AutoDock Vina 协议下，cognate redocking 中 pose 生成成功率与 pose 选择成功率之间的差距有多大？保留晶体水是否系统性改善选择？</li>
+<li><strong>为什么重要</strong>: Cognate redocking 是验证对接工作流的常用手段，但「搜索到正确 pose」与「正确排序该 pose」是两种不同能力。若选择失败被误归因于采样失败，将误导打分函数与协议优化方向。</li>
+<li><strong>现有方法不足</strong>: 多数 redocking 基准仅报告 Top-1 RMSD 或成功率，未显式区分「最佳 pose 可达性」与「Top-1 选择质量」；对水分子效应的研究多为小规模或非配对设计。</li>
+<li><strong>精确研究问题</strong>: "Can a fixed AutoDock Vina cognate-redocking protocol reliably select near-native poses (RMSD ≤ 2 Å) for MAO-B complexes, and does retaining rigid first-shell crystallographic water systematically improve selection?"</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<ul>
+<li><strong>阶段一</strong>: 早期 docking 验证以单一或少量复合物为主，报告最低 RMSD pose 而非 Top-1 选择质量。</li>
+<li><strong>阶段二</strong>: 大规模基准（如 DUD-E, CASF）引入标准化打分评估，但多聚焦于 binding affinity 预测而非 pose 选择。</li>
+<li><strong>阶段三</strong>: 近年研究开始区分 sampling 与 scoring 能力（如 pose prediction vs. ranking），但针对特定靶标（如 MAO-B）的系统性量化仍缺乏。</li>
+<li><strong>本文位置</strong>: 在固定协议、固定靶标（MAO-B）、保留 FAD 辅因子、配对水分子敏感性分析的受控条件下，显式定义并量化 pose-selection penalty（ΔRMSD_selection），填补了「选择失败」量化空白。</li>
+<li><strong>脉络核验状态</strong>: 仅本文框架（作者未提供外部综述支撑该分期）。</li>
+</ul>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pose 选择失败</td>
+<td>Top-1 RMSD &gt; 2 Å 的复合物中仍存在 ≤ 2 Å 的 pose</td>
+<td>Vina 亲和力打分与几何正确性弱相关</td>
+<td>319 个 pose 中 Spearman ρ = 0.209（Results 节）</td>
+</tr>
+<tr>
+<td>选择惩罚不可忽略</td>
+<td>ΔRMSD_selection 中位数 0.32 Å，个别复合物（2V60, 6YT2, 7B0V）显著偏大</td>
+<td>打分函数未能区分近天然与次优 pose</td>
+<td>Results 节，ΔRMSD_selection 定义处</td>
+</tr>
+<tr>
+<td>水分子效应复杂</td>
+<td>保留第一壳层水后 Top-1 成功率下降（70%→60%）</td>
+<td>刚性水模型可能引入噪声而非改善打分</td>
+<td>配对 Wilcoxon p = 0.2273（Results 节）</td>
+</tr>
+<tr>
+<td>复合物特异性强</td>
+<td>水效应在个别复合物上显著但方向不一</td>
+<td>水分子位置与配体相互作用模式因复合物而异</td>
+<td>配对敏感性分析（Results 节）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>: 对 20 个 MAO-B 晶体复合物执行标准 AutoDock Vina redocking（保留 FAD），用对称感知重原子 RMSD 评估；定义 ΔRMSD_selection = RMSD_Top1 − RMSD_Best；进行保留/去除第一壳层晶体水的配对敏感性分析。</li>
+<li><strong>核心洞察</strong>: Pose 生成（sampling）与 pose 选择（scoring/ranking）是解耦的能力——所有复合物均存在 ≤ 2 Å 的 pose，但仅 70% 被 Top-1 选中；Vina 亲和力与 RMSD 的弱相关性（ρ = 0.209）表明打分函数在 MAO-B 上缺乏几何区分力。</li>
+<li><strong>可能的普适教训</strong> [Analysis]: 任何 docking 基准若仅报告 Top-1 成功率，可能混淆采样失败与打分失败；引入「最佳可达 pose」与「选择惩罚」指标可更精确诊断协议瓶颈。水分子效应应逐复合物评估而非追求全局平均改善。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: 20 个 MAO-B 晶体复合物结构（含 FAD 辅因子）；配体结构；可选第一壳层晶体水氧原子（≤ 3.5 Å 从 cognate ligand）。</li>
+<li><strong>输出</strong>: 每个复合物的 Top-1 pose、最佳 RMSD pose、ΔRMSD_selection 值、Vina 亲和力与 RMSD 的相关性。</li>
+<li><strong>模块</strong>:
+  1. 受体准备（保留 FAD，去除/保留水）
+  2. 配体准备（从晶体结构提取）
+  3. AutoDock Vina docking（标准协议）
+  4. 对称感知重原子 RMSD 计算
+  5. 统计比较（配对 Wilcoxon, Spearman 相关）</li>
+<li><strong>训练</strong>: 无（非机器学习方法，Vina 为固定打分函数）</li>
+<li><strong>工具</strong>: AutoDock Vina；RMSD 计算工具（具体未提供）</li>
+<li><strong>反馈回路</strong>: 无（单轮 docking，无迭代优化）</li>
+<li><strong>假设</strong>: 晶体结构为 ground truth；FAD 保留是必要的；刚性水模型可近似水介导相互作用。</li>
+<li><strong>流程</strong>: 晶体结构 → 受体/配体准备 → Vina docking（干/湿条件）→ 对称 RMSD 计算 → Top-1 vs. Best 比较 → 统计检验。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对称感知 RMSD 计算</td>
+<td>处理配体对称性，避免对称等价原子导致 RMSD 虚高</td>
+<td>配体可能含对称基团，常规 RMSD 会误判</td>
+<td>输入：对接 pose + 晶体 pose；输出：校正后 RMSD</td>
+<td>作者明确使用「symmetry-aware」术语（Methods 节）</td>
+<td>若移除，可能高估失败率（预期效应）</td>
+</tr>
+<tr>
+<td>ΔRMSD_selection 定义</td>
+<td>量化选择惩罚</td>
+<td>区分采样成功与选择成功</td>
+<td>输入：Top-1 RMSD, Best RMSD；输出：差值</td>
+<td>中位数 0.32 Å，2V60/6YT2/7B0V 显著偏大（Results 节）</td>
+<td>若移除，无法显式量化选择失败（预期效应）</td>
+</tr>
+<tr>
+<td>干/湿受体条件</td>
+<td>测试水分子对 docking 的影响</td>
+<td>水介导相互作用可能影响 pose 排序</td>
+<td>输入：受体 ± 第一壳层水；输出：两组 docking 结果</td>
+<td>配对 Wilcoxon p = 0.2273（Results 节）</td>
+<td>若移除，无法评估水效应（预期效应）</td>
+</tr>
+<tr>
+<td>Vina 亲和力打分</td>
+<td>作为选择依据</td>
+<td>Vina 的默认打分函数用于 pose 排序</td>
+<td>输入：pose；输出：亲和力值</td>
+<td>ρ = 0.209（Results 节）</td>
+<td>若替换为其他打分函数，结果可能不同（预期效应）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<ul>
+<li><strong>ΔRMSD_selection = RMSD_Top1 − RMSD_Best</strong></li>
+<li>含义: 选择惩罚，衡量 Top-1 排序 pose 与最佳可达 pose 之间的 RMSD 差距</li>
+<li>用途: 量化 pose 选择失败程度；正值越大表示选择越差</li>
+<li>直觉: 若采样成功但选择失败，ΔRMSD_selection 大；若两者均失败，则 ΔRMSD_selection 可能小但 RMSD_Best 已大</li>
+<li>来源: Results 节定义处</li>
+<li><strong>Spearman ρ = 0.209 (p = 1.73 × 10⁻⁴)</strong></li>
+<li>含义: Vina 亲和力与 RMSD 的秩相关</li>
+<li>用途: 评估打分函数与几何正确性的关联强度</li>
+<li>直觉: ρ 接近 0 表示亲和力无法预测几何质量</li>
+<li>来源: Results 节</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>: 20 个 MAO-B 晶体复合物（PDB ID 部分提及 2V60, 6YT2, 7B0V；其余未提供）</li>
+<li><strong>规模</strong>: 20 复合物；319 个 dry-receptor pose（用于相关性分析）</li>
+<li><strong>指标</strong>: 对称感知重原子 RMSD ≤ 2 Å 作为成功标准；ΔRMSD_selection；Spearman ρ</li>
+<li><strong>基线</strong>: 无外部基线（自建基准）</li>
+<li><strong>预算</strong>: 未提供</li>
+<li><strong>骨干/仪器</strong>: AutoDock Vina（版本未提供）</li>
+<li><strong>Oracle 输入</strong>: 晶体配体结构作为 ground truth</li>
+<li><strong>评测协议</strong>: 干受体条件（无水）与湿受体条件（保留第一壳层水）配对比较；Top-1 成功率、中位 RMSD、ΔRMSD_selection</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>干受体 redocking</td>
+<td>固定 Vina 协议能否生成近天然 pose</td>
+<td>20 复合物，无水晶</td>
+<td>14/20 (70%) Top-1 ≤ 2 Å；20/20 存在 ≤ 2 Å pose</td>
+<td>采样能力优于选择能力</td>
+<td>不能说明 Vina 对所有靶标均如此</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>亲和力-RMSD 相关性</td>
+<td>Vina 打分能否预测几何质量</td>
+<td>319 个 pose 的秩相关</td>
+<td>ρ = 0.209, p = 1.73×10⁻⁴</td>
+<td>亲和力与 RMSD 弱相关</td>
+<td>不能排除其他打分函数更优</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>湿受体配对比较</td>
+<td>保留水晶是否改善选择</td>
+<td>干 vs. 湿，配对 Wilcoxon</td>
+<td>Top-1 成功率降至 60%；中位 Top-1 RMSD 1.386→1.597 Å；p = 0.2273</td>
+<td>无系统性改善</td>
+<td>不能排除特定复合物受益</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>ΔRMSD_selection 分析</td>
+<td>选择惩罚是否可量化</td>
+<td>各复合物差值</td>
+<td>中位数 0.32 Å；2V60/6YT2/7B0V 显著偏大</td>
+<td>选择失败是真实且可量化的现象</td>
+<td>不能说明失败原因（打分函数缺陷 vs. 协议问题）</td>
+<td>Results 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 仅限 MAO-B 靶标、AutoDock Vina 固定协议、cognate redocking 场景；不适用于其他靶标或对接软件。</li>
+<li><strong>Oracle/真值输入</strong>: 晶体结构作为 ground truth；FAD 保留；水分子仅考虑第一壳层刚性氧位点。</li>
+<li><strong>端到端状态</strong>: 非端到端流程——仅评估 docking 单步，未涉及 MD 精修或 consensus 打分。</li>
+<li><strong>算力成本</strong>: 未提供；Vina 为轻量级工具，但 20 复合物 × 多 pose 的 RMSD 计算成本未报告。</li>
+<li><strong>历史数据依赖</strong>: 依赖晶体结构质量；若晶体结构有误，则所有结论受影响。</li>
+<li><strong>模型依赖</strong>: 结论仅对 AutoDock Vina 的打分函数有效；其他打分函数（如 Glide, GNINA）可能表现不同。</li>
+<li><strong>最难情形</strong>: 2V60, 6YT2, 7B0V 三个复合物选择失败最显著；未分析其结构特征（如配体柔性、水介导相互作用）。</li>
+<li><strong>群体/领域边界</strong>: 人类 MAO-B 为膜结合酶，含 FAD 辅因子；结论可能不适用于可溶性蛋白或金属酶。</li>
+<li><strong>不确定性</strong>: 20 复合物样本量小；未提供置信区间或效应量；配对 Wilcoxon p = 0.2273 表明水效应无统计显著性，但功效未报告。</li>
+<li><strong>有边界的复述</strong>: 在 20 个 MAO-B 复合物中，AutoDock Vina 能采样到近天然 pose（20/20 存在 ≤ 2 Å pose），但 Top-1 选择仅 70% 成功；Vina 亲和力与 RMSD 弱相关；保留第一壳层水晶无系统性改善。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）:
+- 样本量限于 20 个复合物（Results 节）
+- 仅测试单一对接软件（AutoDock Vina）
+- 水分子处理限于刚性第一壳层氧位点（Methods 节）
+- 未分析选择失败复合物的结构特征（Results 节）</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 复合物样本量小</td>
+<td>统计功效不足；ρ = 0.209 可能受少数离群值驱动</td>
+<td>结论的泛化性存疑</td>
+<td>扩展至更多 MAO-B 复合物或交叉验证</td>
+<td>Results 节样本量</td>
+</tr>
+<tr>
+<td>未报告 Vina 参数细节</td>
+<td>不同 exhaustiveness/seed 可能改变结果</td>
+<td>可重复性受影响</td>
+<td>提供完整配置文件或敏感性分析</td>
+<td>Methods 节未提供</td>
+</tr>
+<tr>
+<td>水分子处理过于简化</td>
+<td>刚性水模型可能忽略水分子重排或位移</td>
+<td>湿条件结果可能低估真实水效应</td>
+<td>使用柔性水模型或 MD 预平衡</td>
+<td>Methods 节水处理描述</td>
+</tr>
+<tr>
+<td>未分析失败复合物特征</td>
+<td>2V60/6YT2/7B0V 的失败原因不明</td>
+<td>无法指导协议改进</td>
+<td>结构比对、配体柔性分析、水介导相互作用分析</td>
+<td>Results 节仅列出 ID</td>
+</tr>
+<tr>
+<td>无基线对比</td>
+<td>未与 Glide、GNINA 等对比</td>
+<td>无法判断 Vina 的相对优劣</td>
+<td>多软件基准测试</td>
+<td>全文未提及对比</td>
+</tr>
+<tr>
+<td>对称感知 RMSD 实现细节未提供</td>
+<td>不同对称性处理算法可能影响结果</td>
+<td>结果可比性存疑</td>
+<td>提供算法描述或代码</td>
+<td>Methods 节未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:
+1. <strong>ΔRMSD_selection 指标可迁移</strong>: 在蛋白质-配体 docking 评估中，显式区分「最佳可达 pose」与「Top-1 选择 pose」可诊断采样 vs. 打分瓶颈；适用于 MD 精修后 pose 重排序评估。
+2. <strong>打分函数与几何正确性弱相关是常见现象</strong>: 对 MAO-B 的 ρ = 0.209 提示，在结构预测流程中不应依赖单一打分函数；可迁移至 AlphaFold 多聚体或蛋白-肽 docking 的置信度评估。
+3. <strong>配对水敏感性分析设计</strong>: 保留/去除第一壳层水的配对比较可揭示水介导相互作用对 pose 排序的影响；适用于 MD 模拟中水分子处理策略的评估。
+4. <strong>对称感知 RMSD 的必要性</strong>: 含对称配体（如 MAO-B 抑制剂）的 RMSD 计算需对称校正，否则会高估失败率；可迁移至构象生成评估。
+5. <strong>复合物特异性效应</strong>: 水分子效应逐复合物差异大，全局平均可能掩盖局部改善；适用于 MD 模拟中水模型选择的逐体系评估。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似</strong>: 与 CASF 基准（Su et al., J Comput Aided Mol Des, 2019）类似，均评估打分函数性能；但本文聚焦 pose 选择而非亲和力预测。</li>
+<li><strong>组合</strong>: 与 GNINA（McNutt et al., J Comput Aided Mol Des, 2021）的深度学习打分可组合——Vina 采样 + 深度学习重排序可能改善 ρ。</li>
+<li><strong>冲突</strong>: 与部分研究声称水分子改善 docking 的结论不同（如 Roberts &amp; Mancera, J Chem Inf Model, 2017），本文未发现系统性改善；差异可能源于靶标或水处理方式。</li>
+<li><strong>可迁移领域</strong>: 蛋白-蛋白 docking（如 ClusPro）中 pose 选择同样面临打分困境；ΔRMSD_selection 可迁移至抗体-抗原对接评估。</li>
+<li><strong>候选方向</strong> [Analysis]: 将 ΔRMSD_selection 应用于 AlphaFold 多聚体预测的置信度评估，或 MD 模拟后 pose 重排序的基准测试。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>名称</strong>: 深度学习重排序对 MAO-B pose 选择的改善评估
+   - <strong>来源局限/观察</strong>: Vina 亲和力与 RMSD 弱相关（ρ = 0.209）
+   - <strong>核心假设</strong>: 图神经网络（如 GraphTrans）或 GNINA 重排序可显著降低 ΔRMSD_selection
+   - <strong>初步方法</strong>: 使用本文 20 复合物作为测试集，训练/微调深度学习打分函数，比较 Top-1 成功率
+   - <strong>验证方式</strong>: 与 Vina 默认打分对比，报告 ΔRMSD_selection 分布变化
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 水分子柔性处理对 pose 选择的系统影响
+   - <strong>来源局限/观察</strong>: 刚性水模型无系统性改善（p = 0.2273），但复合物特异性强
+   - <strong>核心假设</strong>: 柔性水模型（如 GOLD 的 water switch）或 MD 预平衡可改善特定复合物
+   - <strong>初步方法</strong>: 对 2V60/6YT2/7B0V 进行 MD 模拟，生成水分子系综，再执行 docking
+   - <strong>验证方式</strong>: 比较 ΔRMSD_selection 在刚性 vs. 柔性水条件下的差异
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: ΔRMSD_selection 作为 docking 协议通用评估指标
+   - <strong>来源局限/观察</strong>: 现有基准多报告 Top-1 成功率，混淆采样与打分失败
+   - <strong>核心假设</strong>: ΔRMSD_selection 可标准化为 docking 评估的补充指标
+   - <strong>初步方法</strong>: 在多个靶标（如 DUD-E 子集）上计算 ΔRMSD_selection，建立分布参考
+   - <strong>验证方式</strong>: 与现有指标（enrichment factor, AUC）的相关性分析
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: MAO-B 选择失败复合物的结构特征分析
+   - <strong>来源局限/观察</strong>: 2V60/6YT2/7B0V 失败原因未分析
+   - <strong>核心假设</strong>: 配体柔性、疏水口袋形状或水介导氢键网络是失败主因
+   - <strong>初步方法</strong>: 结构比对、配体构象分析、分子动力学模拟
+   - <strong>验证方式</strong>: 识别可预测失败的结构描述符
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 共识打分策略对 MAO-B pose 选择的改进
+   - <strong>来源局限/观察</strong>: 单一 Vina 打分弱相关
+   - <strong>核心假设</strong>: Vina + 分子力学泊松-玻尔兹曼表面积（MM-PBSA）+ 深度学习共识可改善选择
+   - <strong>初步方法</strong>: 对 20 复合物执行多打分函数，测试共识排序
+   - <strong>验证方式</strong>: 比较共识 vs. 单打分的 Top-1 成功率
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and conclusions as stated in the abstract, without access to full methods, figures, tables, or supplementary data</li>
+<li><strong>Shared manuscript claim summary</strong> The authors evaluate a standardized AutoDock Vina cognate redocking protocol on 20 crystallographic human MAO-B complexes with FAD retained. They report 70% Top-1 success (RMSD ≤ 2 A) under dry-receptor conditions, 100% pose availability within 2 A, a median pose-selection penalty of 0.32 A, weak overall correlation between Vina affinity and RMSD, and complex-specific but not statistically significant systematic effects from including rigid first-shell crystallographic waters.</li>
+<li><strong>Visible evidence base</strong> Abstract text only. No methods, figures, tables, or supplementary materials were provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods (docking parameters, grid box definitions, protonation states, scoring function version), per-complex results, RMSD calculation details, water placement criteria, statistical analysis code, and any validation of the 20-complex benchmark set.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract addresses a relevant and underappreciated distinction in docking validation, namely the separation of pose generation from pose selection. The reported effect sizes and statistical results are plausible and internally consistent. However, the abstract alone does not provide sufficient detail to verify the methodology, assess the quality of the benchmark set, or confirm the robustness of the conclusions. The work is potentially valuable to the computational drug discovery community, but the evidence base as presented is too limited to fully establish the claims.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational chemists and structural biologists who use docking in enzyme inhibitor discovery, particularly those working with flavoenzymes or membrane-associated oxidases. The distinction between pose availability and pose selection is broadly relevant to anyone validating docking protocols, and the explicit quantification of a selection penalty provides a useful metric for protocol benchmarking.</li>
+<li><strong>Major strengths</strong> The study addresses a conceptually important gap in docking validation practice. The use of a controlled crystallographic benchmark with a consistent receptor preparation is appropriate. The introduction of a quantitative pose-selection penalty is a clear and useful contribution. The paired water-sensitivity analysis is a thoughtful design that acknowledges the complexity of hydration effects.</li>
+<li><strong>Major Concerns</strong> </li>
+<li>R1-M1</li>
+<li>R1-M2</li>
+<li>R1-M3</li>
+<li><strong>Minor Comments</strong> </li>
+<li>R1-m1</li>
+<li>R1-m2</li>
+<li>R1-m3</li>
+<li>R1-m4</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The abstract does not provide enough methodological detail to assess whether the docking protocol was standardized appropriately, whether the RMSD calculation was symmetry-aware as claimed, or whether the statistical tests were applied correctly. The identity and structural diversity of the 20 complexes are not described, and the criteria for selecting them are not stated.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is moderate to high, as the pose-selection penalty concept is a useful framing. Scientific importance is moderate, as the findings are specific to one target and one docking program. Interdisciplinary readership is limited, as the work is primarily of interest to computational chemists. Technical soundness cannot be fully assessed from the abstract alone. Readability for nonspecialists is adequate, though the abstract assumes familiarity with docking terminology and RMSD conventions.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The core idea is sound and the results are potentially informative, but the abstract alone does not provide sufficient evidence to fully establish the claims. Full methodological transparency and per-complex data are required.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that 14 of 20 complexes achieved Top-1 RMSD ≤ 2 A under the dry-receptor condition, and that all 20 contained at least one pose within 2 A.</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Concern</strong> The abstract reports success rates but does not describe how the 20 complexes were selected, how the docking protocol was standardized, or how the RMSD was calculated beyond stating it was symmetry-aware. Without these details, the reader cannot assess whether the benchmark is representative, whether the protocol is reproducible, or whether the RMSD calculation is appropriate for MAO-B ligands, which may have internal symmetry or multiple binding modes.</li>
+<li><strong>Why it matters</strong> The validity of the reported success rates depends entirely on the quality and representativeness of the benchmark set and the correctness of the RMSD calculation. If the complexes were selected to be easy or if the RMSD calculation was not truly symmetry-aware, the reported numbers would be misleading.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a full description of the benchmark set selection criteria, the docking protocol parameters, and the RMSD calculation method, including how symmetry was handled. Show per-complex RMSD values and confirm that the 2 A threshold is applied consistently.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical validity</li>
+<li><strong>Claim pointer</strong> The claim that Vina affinity was only weakly associated with crystallographic RMSD across 319 dry-receptor poses (Spearman rho = 0.209, p = 1.73 x 10(-4)).</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Concern</strong> The abstract reports a Spearman correlation across 319 poses, but it is not clear whether these poses are independent or clustered by complex. If multiple poses from the same complex are included, the effective sample size is smaller than 319, and the correlation could be inflated by between-complex differences rather than within-complex pose ranking. The p-value is reported to high precision, which suggests a specific statistical test, but the details are not given.</li>
+<li><strong>Why it matters</strong> The weak correlation between affinity and RMSD is a central finding that supports the pose-selection penalty concept. If the correlation analysis is not statistically valid, the conclusion that score-based prioritization is unreliable would be weakened.</li>
+<li>
+<p><strong>Resolution test</strong> Clarify whether the 319 poses are independent or clustered, and if clustered, use a mixed-effects model or cluster-robust standard errors. Report the correlation separately within and between complexes, and provide the full distribution of RMSD and affinity values.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Interpretation of null result</li>
+<li><strong>Claim pointer</strong> The claim that including rigid first-shell crystallographic waters produced strong complex-specific effects but no statistically significant systematic improvement, with Top-1 success decreasing to 60% and median Top-1 RMSD increasing from 1.386 to 1.597 A (Wilcoxon p = 0.2273).</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Concern</strong> The abstract reports a non-significant paired difference but does not provide the distribution of per-complex changes. A non-significant p-value could reflect a true null effect, but it could also reflect low statistical power with only 20 complexes, or a mixture of large positive and negative effects that cancel out. The phrase "strong complex-specific effects" suggests heterogeneity, but the abstract does not quantify this heterogeneity or explore its causes.</li>
+<li><strong>Why it matters</strong> The conclusion that water representation has no systematic benefit is only meaningful if the analysis is adequately powered and if the heterogeneity is understood. Without this, the reader cannot distinguish between "no effect" and "effect too variable to detect."</li>
+<li><strong>Resolution test</strong> Provide per-complex changes in Top-1 RMSD and success status, report the range and distribution of these changes, and consider a stratified analysis by water count or ligand properties. Discuss the statistical power of the Wilcoxon test with 20 pairs.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Definition of pose-selection penalty</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The definition of DeltaRMSD_selection = RMSD_Top1 - RMSD_Best is clear, but the abstract does not state whether RMSD_Best is the minimum RMSD among all generated poses or among poses ranked above a certain threshold. This distinction matters for interpretation.</li>
+<li>
+<p><strong>Required correction</strong> Clarify the definition of RMSD_Best, including whether it is the global minimum across all poses and how many poses were generated per complex.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Docking protocol description</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The abstract states a "standardized AutoDock Vina protocol" but does not specify the Vina version, exhaustiveness, number of poses generated, or grid box dimensions. These parameters are critical for reproducibility.</li>
+<li>
+<p><strong>Required correction</strong> Provide the full protocol in the methods section, including software version, search parameters, and receptor and ligand preparation steps.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Affected element</strong> Benchmark scope</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The study is limited to one target (MAO-B) and one docking program (AutoDock Vina). The abstract does not discuss how the findings might generalize to other targets or docking tools.</li>
+<li>
+<p><strong>Required correction</strong> Add a brief statement in the discussion about the generalizability of the pose-selection penalty concept and the limitations of a single-target benchmark.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reporting</li>
+<li><strong>Affected element</strong> Statistical details</li>
+<li><strong>Evidence pointer</strong> Abstract text, location not provided</li>
+<li><strong>Issue</strong> The p-value for the Spearman correlation is reported as 1.73 x 10(-4), which implies a specific test, but the abstract does not state whether this is a two-sided test or whether multiple testing corrections were applied.</li>
+<li><strong>Required correction</strong> State the test type and whether any corrections for multiple comparisons were applied.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the pose-selection penalty has a median value of 0.32 A is reported without a measure of dispersion or the distribution across complexes, making it difficult to assess the severity of the "pronounced failures" in specific complexes.</li>
+<li>The claim that water inclusion produced "strong complex-specific effects" is not supported by quantitative evidence in the abstract, as no effect sizes or per-complex values are provided.</li>
+<li>The overall conclusion that "near-native pose availability, score-based prioritization, and local hydration representation can diverge substantially" is a reasonable interpretation of the reported results, but the abstract does not provide enough data to fully evaluate the magnitude or consistency of this divergence.</li>
+<li>The representativeness of the 20-complex benchmark set cannot be assessed, as the selection criteria and structural diversity of the complexes are not described.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

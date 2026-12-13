@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43158695",
+  "title": "SpeciefAI: Multispecies mRNA-Level Antibody Framework Generation Using Transformers.",
+  "authors": "Grabarczyk, Dominik; Kocikowski, Mikolaj; Parys, Maciej; Cohen, Shay B; Alfaro, Javier Antonio",
+  "journal": "Monoclonal antibodies in immunodiagnosis and immunotherapy",
+  "published_date": "2026-12-09",
+  "window": {
+    "start": "2026-12-06",
+    "end": "2026-12-12"
+  },
+  "score": 6,
+  "one_liner_zh": "该文用Transformer生成多物种抗体mRNA序列的框架区，虽涉及蛋白序列设计，但核心是mRNA层面的序列生成而非蛋白质结构计算，方法可迁移但对象和问题轴偏弱。",
+  "abstract": "Encoding antibodies (Abs) and nanobodies (Nbs) as mRNA enables in vivo production of therapeutic proteins. However, this approach requires meeting two species-dependent requirements: The mRNA encoding must support efficient expression in the host species, and the encoded protein sequence must resemble the natural Ab repertoire of the recipient species to minimize immunogenicity. These requirements motivate species-conditioned generative models for joint mRNA and protein design. We propose SpeciefAI, a transformer-based model for multispecies Ab and Nb sequence harmonization by generating novel framework regions (FRs) tailored to input complementarity-determining regions (CDRs). Our model works directly in the mRNA space and is trained on data from six species, learning the correspondence between FRs and CDRs across them. Four of these species, human, mouse, dog, and alpaca, have held-out validation and test sets, with the majority of the evaluation being performed on the clinically relevant targets of humans and dogs. For those, the model is capable of generating sequences with a highly similar distribution to natural sequences and a mean absolute difference in codon adaptation index of 0.0148 and 0.0191 for humans and dogs, respectively. We show that the generated human sequences are highly human (0.95 T20 score) and canine sequences are highly canine (0.99 cT20 score). We furthermore demonstrate that we can generate diverse candidate sequences using our method.",
+  "abstract_zh": "将抗体（Abs）和纳米抗体（Nbs）编码为mRNA，能够在体内产生治疗性蛋白质。然而，这种方法需要满足两个物种依赖性要求：编码的mRNA必须支持在宿主物种中的高效表达，且编码的蛋白质序列必须与接受物种的天然抗体库相似，以最小化免疫原性。这些要求促使开发物种条件化的生成模型，用于mRNA和蛋白质的联合设计。我们提出SpeciefAI，一种基于transformer的模型，通过生成针对输入互补决定区（CDRs）定制的新框架区（FRs），实现多物种抗体和纳米抗体序列的协调。我们的模型直接在mRNA空间工作，并在来自六个物种的数据上进行训练，学习它们之间FRs和CDRs的对应关系。其中四个物种——人类、小鼠、狗和羊驼——具有留出的验证和测试集，大部分评估在人类和狗的临床相关靶标上进行。对于这些靶标，该模型能够生成与天然序列分布高度相似的序列，人类和狗的密码子适应指数平均绝对差异分别为0.0148和0.0191。我们表明，生成的人类序列高度人类化（T20评分为0.95），犬类序列高度犬类化（cT20评分为0.99）。此外，我们证明使用我们的方法可以生成多样化的候选序列。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43158695/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43158695/",
+  "paper_page_path": "papers/pubmed/43158695/index.html"
+}

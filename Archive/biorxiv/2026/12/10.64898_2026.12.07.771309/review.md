@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the supplied abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present PartialCraft, an extension of the BindCraft protein binder design tool, which uses AlphaFold2 backpropagation for hallucination and supports motif scaffolding, binder redesign, and redesign of known biological interfaces. They report benchmarking against state-of-the-art design tools, analysis of stochastic filters, and development of NudgeMPNN, a modified ProteinMPNN for steering design outcomes.
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark details, or code availability statements are provided
+- **Missing materials affecting confidence** Full manuscript, methods section, benchmark datasets, performance metrics, comparison baselines, code repository, and any figures or tables
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful extension of an established protein design method, with several distinct contributions. However, the absence of quantitative results, benchmark details, and methodological specifics prevents assessment of whether the stated claims are supported. The work may be of interest to the protein design community, but the evidence base provided is insufficient to evaluate technical soundness or significance.
+- **Who would be interested in the results, and why** Computational protein designers, structural biologists, and researchers developing therapeutic or diagnostic protein binders would be interested. The extension of BindCraft and the NudgeMPNN package address practical needs in binder design, particularly in controlling biochemical properties and redesigning known interfaces.
+- **Major strengths** The abstract identifies a clear gap in current design tools and proposes a modular approach that combines multiple design strategies. The development of NudgeMPNN as a standalone tool for steering designs is a practical contribution. The critical analysis of stochastic filters addresses an important and often overlooked issue in design pipelines.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim PartialCraft "performed comparably or better than state of the art design tools" based on benchmarking.
+  - **Evidence pointer** Abstract only; benchmark details and results not provided
+  - **Concern** The abstract states that PartialCraft was benchmarked and performed comparably or better than state-of-the-art tools, but no quantitative data, target descriptions, or comparison metrics are presented. Without these, the claim cannot be evaluated.
+  - **Why it matters** This is the central performance claim of the work. If unsupported, the primary contribution of PartialCraft over existing tools is not established.
+  - **Resolution test** Provide benchmark tables or figures with performance metrics (e.g., binding affinity predictions, success rates, computational cost) for PartialCraft and comparison tools across multiple targets.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical reproducibility
+  - **Claim pointer** The authors claim PartialCraft is an extension of BindCraft and can perform motif scaffolding, binder redesign, and redesign of known biological interfaces.
+  - **Evidence pointer** Abstract only; methods and implementation details not provided
+  - **Concern** The abstract does not describe how PartialCraft extends BindCraft, what modifications were made to the AlphaFold2 backpropagation approach, or how the three design modes are implemented. The NudgeMPNN modification is also described only at a high level.
+  - **Why it matters** Reproducibility is a core requirement for computational tools. Without methodological detail, other researchers cannot implement or validate the approach.
+  - **Resolution test** Provide a methods section describing the algorithm, implementation, and modifications to BindCraft and ProteinMPNN, along with code availability.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Claim precision
+  - **Claim pointer** The authors claim that "non-deterministic filters can erroneously accept or discard binders at random."
+  - **Evidence pointer** Abstract only; analysis details not provided
+  - **Concern** The statement about stochastic filters is presented as a finding, but the abstract does not specify which filters were tested, on what data, or what the magnitude of the effect was. The term "at random" is imprecise and could be misinterpreted.
+  - **Why it matters** This claim has practical implications for users of design pipelines. If the effect is small or context-dependent, the statement may overstate the issue.
+  - **Resolution test** Provide a detailed analysis of the filters tested, the datasets used, and quantitative measures of erroneous acceptance or rejection rates.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, first paragraph
+  - **Issue** The categorization of AI protein design methods into "hallucination, diffusion or protein language models" is an oversimplification and omits other approaches such as energy-based or hybrid methods.
+  - **Required correction** Revise the categorization to acknowledge the broader landscape of design methods or clarify that this categorization applies specifically to the tools discussed.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The abstract mentions the creation of NudgeMPNN but does not state whether it is publicly available or how it integrates with PartialCraft.
+  - **Required correction** Add a statement on code availability and the relationship between NudgeMPNN and PartialCraft.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Precision
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, second paragraph
+  - **Issue** The phrase "state-of-the-art de novo binder design tool" for BindCraft is presented without citation or justification.
+  - **Required correction** Add a citation or soften the claim to "a recently released de novo binder design tool."
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The central performance claim and the reproducibility of the method cannot be assessed from the supplied material.
+- **Assessment against Nature-style criteria** 
+  - Originality: The combination of hallucination, motif scaffolding, and interface redesign in a single tool is a reasonable extension of existing work, but the abstract does not demonstrate conceptual novelty beyond BindCraft.
+  - Scientific importance: Protein binder design is an active and important field, and improvements to design tools are of interest. However, the importance of this specific contribution cannot be assessed without performance data.
+  - Interdisciplinary readership: The work is likely to appeal primarily to computational biologists and protein engineers. The abstract is accessible to these audiences but may be too technical for a broader readership.
+  - Technical soundness: Not assessable from the abstract. The lack of methodological detail and quantitative results prevents evaluation.
+  - Readability for nonspecialists: The abstract is reasonably clear but uses field-specific terminology without sufficient context for nonspecialists.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a plausible and potentially useful tool, but the absence of quantitative results and methodological detail means the central claims cannot be verified. Supportive if the full manuscript provides adequate benchmarking and implementation details.
+
+## Risk / unsupported claims
+- The claim that PartialCraft "performed comparably or better than state of the art design tools" is unsupported without benchmark data.
+- The claim that "non-deterministic filters can erroneously accept or discard binders at random" is unsupported without analysis details.
+- The categorization of AI design methods into three categories is an oversimplification and not fully supported.
+- The description of BindCraft as "state-of-the-art" is not substantiated with a citation.
+- The functionality of PartialCraft for motif scaffolding, binder redesign, and interface redesign is not verifiable from the abstract alone.

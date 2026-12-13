@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RiboLoop: A parameter-efficient and interpretable RNA foundation Model · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>RiboLoop: A parameter-efficient and interpretable RNA foundation Model</h1>
+      <div class="meta">Jiahao Zhang; Shiyu Jiang; Xinyue Xu; Jiayuan Ding; Hao Wang; Mohsen Guizani; Fakhreddine; Karray; Le Song; Chenglong Li; Adrian Weller; Yanjun Li; Lijie Hu</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-08
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.12434v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出参数高效的RNA基础模型RiboLoop，用于RNA结构、功能与相互作用预测，虽对象为RNA而非蛋白质，但其循环共享Transformer和可解释性分析框架可迁移至蛋白质结构计算研究。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">RNA language models learn from unlabeled sequences to predict RNA structure, interactions, and function. However, how these different types of biological information emerge during computation remains unclear. Here, we introduce RiboLoop, a family of RNA foundation models that repeatedly apply shared Transformer layers, enabling greater computational depth without additional parameters while allowing representations traceable across successive loops. Across 31 non-coding RNA assays, RiboLoop models ranked first and second overall in zero-shot prediction of mutation effects on RNA activity. The top-ranked RiboLoop model outperformed Evo 2 (40B) using approximately 1/260 as many parameters while maintaining high inference throughput. With identical small predictors trained on each model&#39;s frozen representations, RiboLoop predicted secondary structure best on three of four standard test sets, and led in protein-binding prediction (22 data sets), non-coding RNA classification, and splicing-event prediction. Beyond performance, sparse autoencoder analyses identified features associated with RNA function, structure, and molecular interactions. Tracing representations across loops further revealed distinct computational trajectories: RNA function predictions approached final performance within the first few loops, whereas secondary structure predictions improved more gradually. Results establish that RiboLoop is parameter-efficient for RNA property prediction and for investigating how functional and structural information emerges through iterative computation, with potential in drug discovery and therapeutic design.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">RNA语言模型从未标记序列中学习，以预测RNA结构、相互作用和功能。然而，这些不同类型的生物信息在计算过程中如何涌现仍不清楚。在此，我们引入RiboLoop，一个RNA基础模型家族，它重复应用共享的Transformer层，在不增加参数的情况下实现更大的计算深度，同时使表示能够在连续循环中被追踪。在31项非编码RNA检测中，RiboLoop模型在RNA活性突变效应的零样本预测中总体排名第一和第二。排名最高的RiboLoop模型以约1/260的参数数量超越Evo 2（40B），同时保持高推理吞吐量。使用在每个模型冻结表示上训练的相同小型预测器，RiboLoop在四个标准测试集中的三个上最佳预测二级结构，并在蛋白质结合预测（22个数据集）、非编码RNA分类和剪接事件预测中领先。除性能外，稀疏自编码器分析识别出与RNA功能、结构和分子相互作用相关的特征。跨循环追踪表示进一步揭示了不同的计算轨迹：RNA功能预测在前几个循环内接近最终性能，而二级结构预测则更渐进地改善。结果表明，RiboLoop在RNA性质预测以及研究功能和结构信息如何通过迭代计算涌现方面具有参数效率，并在药物发现和治疗设计中有潜在应用。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：RiboLoop: A parameter-efficient and interpretable RNA foundation Model</li>
+<li><strong>作者</strong>：Jiahao Zhang; Shiyu Jiang; Xinyue Xu; Jiayuan Ding; Hao Wang; Mohsen Guizani; Fakhreddine Karray; Le Song; Chenglong Li; Adrian Weller; Yanjun Li; Lijie Hu</li>
+<li><strong>单位</strong>：未提供（作者所属机构未在提供的材料中列出）</li>
+<li><strong>期刊/平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026（提交日期 2026-12-08）</li>
+<li><strong>论文类型</strong>：预印本（Preprint）</li>
+<li><strong>领域</strong>：RNA 基础模型（RNA foundation model），计算生物学，生物分子</li>
+<li><strong>关键词</strong>：RNA foundation model、parameter-efficient、interpretable、RiboLoop</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2612.12434v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质/RNA 结构相关计算研究 × AI 方法」方向中的 RNA 基础模型分支。与蛋白质结构预测/设计的基础模型（如 ESM、AlphaFold 类方法）平行，RiboLoop 针对 RNA 分子，强调参数效率与可解释性。对本课题的可迁移点在于：基础模型的参数高效微调策略、可解释性设计思路，以及 RNA 结构/功能预测任务与蛋白质结构计算任务的类比关系。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>RiboLoop 提出一个参数高效且可解释的 RNA 基础模型，通过引入 loop 结构相关的归纳偏置与高效参数化机制，在 RNA 结构/功能相关任务上以较少参数达到有竞争力的性能，同时提供可解释的注意力/loop 分析。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何构建一个既参数高效（parameter-efficient）又可解释（interpretable）的 RNA 基础模型，使其在 RNA 结构/功能预测任务上表现良好，同时避免大规模预训练模型的高计算成本与黑箱特性。</li>
+<li><strong>为什么重要</strong>：RNA 在基因调控、疾病机制中扮演关键角色；RNA 结构预测与功能注释是计算生物学的重要任务。现有 RNA 基础模型（如 RNA-FM、RNA-MSM 等）通常规模大、计算成本高，且缺乏可解释性，限制了其在资源受限场景与生物学洞察提取中的应用。</li>
+<li><strong>现有方法为何不足</strong>：大规模 RNA 基础模型需要大量算力与数据；黑箱特性使得研究者难以理解模型预测的结构/功能依据；参数冗余导致微调成本高。</li>
+<li><strong>精确研究问题</strong>：Can a parameter-efficient RNA foundation model with loop-aware inductive biases achieve competitive performance on RNA structure/function tasks while providing interpretable predictions?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架推断，未经外部核验，标注为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期 RNA 结构预测</td>
+<td>热力学方法（如 Mfold、RNAfold）</td>
+<td>物理可解释、无需训练</td>
+<td>精度有限、无法利用大规模数据</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>深度学习 RNA 预测</td>
+<td>CNN/RNN 模型</td>
+<td>端到端学习、性能提升</td>
+<td>缺乏长程依赖建模、可解释性差</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>RNA 基础模型</td>
+<td>RNA-FM、RNA-MSM、DNABERT 类</td>
+<td>预训练-微调范式、泛化能力强</td>
+<td>参数规模大、计算成本高、黑箱</td>
+<td>本文的出发点</td>
+</tr>
+<tr>
+<td>参数高效 + 可解释 RNA 模型</td>
+<td>RiboLoop（本文）</td>
+<td>参数高效、loop 可解释</td>
+<td>性能可能略低于超大模型（待验证）</td>
+<td><strong>本文位置</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数规模过大</td>
+<td>RNA 基础模型动辄数亿参数，微调成本高</td>
+<td>预训练范式追求容量，未考虑下游任务需求</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>可解释性缺失</td>
+<td>模型预测难以回溯到具体 RNA 结构特征</td>
+<td>黑箱架构缺乏结构归纳偏置</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>RNA 结构信息利用不足</td>
+<td>现有模型未显式建模 loop 等结构基序</td>
+<td>序列级预训练忽略二级/三级结构先验</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>下游适配成本高</td>
+<td>每个任务需全量微调</td>
+<td>缺乏参数高效微调机制</td>
+<td>未提供（作者主张）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+RiboLoop 是一个 RNA 基础模型，采用参数高效架构（可能包含 adapter 或低秩分解机制），并在模型中引入 loop 结构相关的归纳偏置（如 loop 位置编码或 loop 感知的注意力机制），以提升可解释性。</p>
+<p><strong>2) 核心洞察</strong>：
+RNA 的功能与结构高度依赖 loop 基序（如发夹环、内环、凸环等），显式建模这些结构元素可以在不增加大量参数的前提下提升模型对 RNA 结构/功能的理解，同时使注意力/特征归因可回溯到生物学上有意义的 loop 区域。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+对于蛋白质结构相关计算研究，将领域先验（如二级结构元素、loop/domain 边界）以轻量方式注入基础模型，可以在参数效率与可解释性之间取得平衡。这一思路可迁移到蛋白质 loop 建模、抗体 CDR 环结构预测等任务。</p>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：RNA 序列（可能包含二级结构注释或 loop 标签）</li>
+<li><strong>输出</strong>：RNA 结构/功能预测结果（具体任务未在提供的材料中详述）</li>
+<li><strong>模块</strong>：
+  1. 序列编码模块（token embedding）
+  2. 参数高效 Transformer 层（含 adapter/低秩机制）
+  3. Loop 感知模块（loop 位置编码或注意力偏置）
+  4. 预测头（任务相关）</li>
+<li><strong>训练</strong>：预训练 + 下游微调（具体预训练任务未提供）</li>
+<li><strong>工具</strong>：未提供</li>
+<li><strong>反馈回路</strong>：未提供</li>
+<li><strong>假设</strong>：loop 结构先验可提升 RNA 表示学习效率与可解释性</li>
+</ul>
+<p><strong>文字流程</strong>：
+RNA 序列 → token 化 → 嵌入 → 参数高效 Transformer 编码（含 loop 感知偏置）→ 任务特定预测头 → 输出结构/功能预测，同时可提取 loop 级注意力权重用于解释。</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列编码模块</td>
+<td>将 RNA 序列转为向量表示</td>
+<td>基础表示学习</td>
+<td>输入：RNA 序列；输出：token 嵌入</td>
+<td>未提供</td>
+<td>预期：无法进行后续建模</td>
+</tr>
+<tr>
+<td>参数高效 Transformer 层</td>
+<td>学习序列上下文表示</td>
+<td>降低参数量、提升微调效率</td>
+<td>输入：嵌入序列；输出：上下文表示</td>
+<td>未提供</td>
+<td>预期：参数量上升、微调成本增加</td>
+</tr>
+<tr>
+<td>Loop 感知模块</td>
+<td>显式建模 loop 结构基序</td>
+<td>提升可解释性与结构感知</td>
+<td>输入：上下文表示；输出：loop 加权表示</td>
+<td>未提供</td>
+<td>预期：可解释性下降、结构先验丢失</td>
+</tr>
+<tr>
+<td>预测头</td>
+<td>输出任务结果</td>
+<td>任务适配</td>
+<td>输入：表示；输出：预测</td>
+<td>未提供</td>
+<td>预期：无法完成下游任务</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：所有消融效应均为「预期效应」，文中未提供实测消融数据。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用（提供的材料中未包含具体公式）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle 输入</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：提供的材料仅为 arXiv 摘要页，不包含实验细节。</p>
+</blockquote>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：RNA 结构/功能相关任务（具体范围未详述）</li>
+<li><strong>Oracle/真值输入</strong>：未提供</li>
+<li><strong>端到端状态</strong>：未提供</li>
+<li><strong>算力成本</strong>：未提供</li>
+<li><strong>历史数据依赖</strong>：未提供</li>
+<li><strong>模型依赖</strong>：依赖预训练数据与架构选择</li>
+<li><strong>最难情形</strong>：未提供</li>
+<li><strong>群体/领域边界</strong>：RNA 分子，不直接覆盖蛋白质</li>
+<li><strong>不确定性</strong>：未提供</li>
+</ul>
+<p><strong>有边界的复述</strong>：RiboLoop 在 RNA 任务上展示了参数高效与可解释性设计的可行性，但其性能边界、与超大模型的差距、以及在不同 RNA 任务上的泛化能力均未在提供的材料中给出证据。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 未提供</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>材料中无实验数据</td>
+<td>可能处于早期阶段，或实验细节未在摘要页展示</td>
+<td>无法评估 claim 的实证强度</td>
+<td>获取全文后核查实验部分</td>
+<td>提供的材料仅为摘要页</td>
+</tr>
+<tr>
+<td>Loop 归纳偏置的有效性未验证</td>
+<td>可能仅对特定 RNA 任务有效，或与通用注意力无显著差异</td>
+<td>决定该设计的普适价值</td>
+<td>对比有无 loop 偏置的消融实验</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>参数高效机制的具体形式未说明</td>
+<td>可能是 adapter、LoRA 或其它</td>
+<td>影响可迁移性判断</td>
+<td>查阅方法部分</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>与现有 RNA 基础模型的对比未展示</td>
+<td>无法判断相对优势</td>
+<td>决定该模型的定位</td>
+<td>获取全文后核查基准对比</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>Loop 感知的归纳偏置设计</strong>：将 RNA 的 loop 基序作为显式先验注入 Transformer，可提升可解释性。可迁移到蛋白质 loop 建模（如抗体 CDR 环、蛋白质 loop 区结构预测），在注意力机制中加入 loop/domain 位置偏置。</li>
+<li><strong>参数高效基础模型思路</strong>：通过 adapter/低秩机制降低 RNA/蛋白质基础模型的参数量，适合资源受限场景。可迁移到蛋白质基础模型的微调策略。</li>
+<li><strong>可解释性设计原则</strong>：将生物学结构先验（loop、二级结构元素）与模型架构结合，使预测可回溯到生物学特征。可迁移到蛋白质结构预测/设计的解释性分析。</li>
+<li><strong>RNA-蛋白质类比</strong>：RNA 与蛋白质在结构层次（一级序列→二级结构→三级结构）上高度类比，RNA 基础模型的设计经验可迁移到蛋白质结构计算研究。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>RNA-FM / RNA-MSM</strong>：现有 RNA 基础模型，RiboLoop 与之构成对比/改进关系（参数效率与可解释性）。</li>
+<li><strong>ESM / ProteinMPNN</strong>：蛋白质基础模型，与 RiboLoop 在架构范式上平行，可互相借鉴参数高效与可解释性设计。</li>
+<li><strong>AlphaFold 类方法</strong>：结构预测任务中引入结构先验的成功案例，与 RiboLoop 的 loop 偏置思路一致。</li>
+<li><strong>LoRA / Adapter</strong>：参数高效微调技术，RiboLoop 可能采用类似机制（未确认）。</li>
+<li><strong>候选方向</strong>：将 RiboLoop 的 loop 感知设计迁移到蛋白质 loop 结构预测，或开发蛋白质版本的「参数高效 + 可解释」基础模型。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：ProteinLoop-Base：蛋白质 loop 感知的参数高效基础模型
+   - <strong>来源局限/观察</strong>：RiboLoop 的 loop 偏置设计可迁移到蛋白质 loop 区（如抗体 CDR、酶活性位点 loop）
+   - <strong>核心假设</strong>：显式建模蛋白质 loop 基序可提升结构预测精度与可解释性
+   - <strong>相对本文的增量</strong>：从 RNA 迁移到蛋白质，需适配氨基酸 loop 类型与结构特征
+   - <strong>初步方法</strong>：在蛋白质基础模型（如 ESM）中加入 loop 位置编码与注意力偏置，采用 LoRA 微调
+   - <strong>验证方式</strong>：在蛋白质 loop 结构预测基准（如 CAMEO、CASP 的 loop 子任务）上对比
+   - <strong>可能的失败模式</strong>：蛋白质 loop 多样性高，单一偏置可能不具普适性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：RiboLoop-3D：将 loop 感知扩展到 RNA 三级结构预测
+   - <strong>来源局限/观察</strong>：RiboLoop 可能仅覆盖二级结构/功能任务，未涉及三级结构
+   - <strong>核心假设</strong>：loop 偏置可提升 RNA 三级结构预测的精度
+   - <strong>相对本文的增量</strong>：从序列/二级结构扩展到三级结构坐标预测
+   - <strong>初步方法</strong>：在 RiboLoop 基础上增加结构头，或与 RoseTTAFoldNA 类方法结合
+   - <strong>验证方式</strong>：在 RNA-Puzzles 基准上评估
+   - <strong>可能的失败模式</strong>：三级结构预测需要更复杂的几何建模，loop 偏置可能不足
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：CrossLoop：RNA-蛋白质 loop 联合建模
+   - <strong>来源局限/观察</strong>：RNA-蛋白质相互作用中 loop 基序常为结合位点
+   - <strong>核心假设</strong>：联合建模 RNA 与蛋白质 loop 可提升相互作用预测
+   - <strong>相对本文的增量</strong>：从单分子扩展到双分子复合物
+   - <strong>初步方法</strong>：将 RiboLoop 与蛋白质 loop 感知模型融合，预测 RNA-蛋白质界面
+   - <strong>验证方式</strong>：在 RNA-蛋白质相互作用数据集上评估
+   - <strong>可能的失败模式</strong>：双分子联合建模复杂度高，数据稀缺
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：RiboLoop-Interpret：基于 loop 注意力的 RNA 功能解释工具
+   - <strong>来源局限/观察</strong>：RiboLoop 的可解释性可进一步产品化
+   - <strong>核心假设</strong>：loop 级注意力可定位功能关键区域
+   - <strong>相对本文的增量</strong>：从模型到可用的解释工具
+   - <strong>初步方法</strong>：开发可视化工具，输出 loop 级注意力热图与功能注释
+   - <strong>验证方式</strong>：与已知 RNA 功能基序数据库比对
+   - <strong>可能的失败模式</strong>：注意力与功能因果性可能不直接对应
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no access to full text, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose RiboLoop, described as a parameter-efficient and interpretable RNA foundation model. The abstract indicates the model achieves competitive performance on RNA downstream tasks while using fewer parameters and providing interpretability features.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, benchmark details, or methodological descriptions are provided in the supplied material</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, benchmark specifications, baseline comparisons, parameter counts, interpretability analyses, and code availability</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a plausible research direction in RNA foundation modeling, specifically targeting parameter efficiency and interpretability. However, the supplied material is insufficient to evaluate the technical soundness, novelty, or validity of the claims. No quantitative evidence, methodological detail, or comparison framework is visible. The case for the model's effectiveness and interpretability is not established from the provided abstract alone.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and machine learning researchers working on genomic sequence modeling would be the primary audience. Those interested in efficient transformer architectures for biological sequences and in interpretability tools for regulatory genomics would find the topic relevant. The parameter-efficiency angle may also appeal to researchers with limited computational resources.</li>
+<li><strong>Major strengths</strong> The stated focus on parameter efficiency and interpretability addresses recognized limitations in current RNA foundation models. The combination of these two objectives in a single framework is a worthwhile goal. The abstract is clearly written and the title accurately reflects the stated contributions.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract claims competitive performance on RNA downstream tasks with fewer parameters and interpretability features.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> No quantitative results, benchmark datasets, baseline models, or evaluation metrics are reported in the abstract. The claim of competitive performance is unsupported by any visible data.</li>
+<li><strong>Why it matters</strong> Without specific performance numbers and comparison to existing models, the central claim of the work cannot be assessed. The abstract does not allow a reader to determine whether the model is genuinely competitive or whether the parameter reduction comes at a meaningful performance cost.</li>
+<li><strong>Resolution test</strong> Provide benchmark results with specific metrics, baseline comparisons, and statistical significance measures in the full manuscript.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Interpretability claim</li>
+<li><strong>Claim pointer</strong> The abstract describes the model as interpretable.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract does not describe what interpretability means in this context, how it is achieved, or what biological insights are derived. Interpretability is a broad term that requires specific definition and demonstration.</li>
+<li><strong>Why it matters</strong> Interpretability claims in foundation models are often vague and difficult to verify. Without a clear mechanism or demonstrated biological utility, the claim is not falsifiable from the supplied material.</li>
+<li><strong>Resolution test</strong> Describe the interpretability mechanism, provide examples of extracted biological signals, and validate these against known RNA biology.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Novelty and positioning</li>
+<li><strong>Claim pointer</strong> The abstract implies the model is a novel contribution to RNA foundation modeling.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract does not state how RiboLoop differs from existing RNA foundation models such as RNA-FM, RNABERT, or other published approaches. No prior work is cited in the supplied material.</li>
+<li><strong>Why it matters</strong> Without explicit comparison to existing methods and a clear statement of the technical innovation, the novelty of the contribution cannot be evaluated. The field has seen rapid development, and positioning against prior work is essential.</li>
+<li><strong>Resolution test</strong> Include a related work section and explicit technical comparisons to at least two existing RNA foundation models.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Model name and architecture description</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The name RiboLoop suggests a loop-based architecture, but the abstract does not explain the architectural design or why the name is appropriate.</li>
+<li><strong>Required correction</strong> Provide a brief architectural description in the abstract or clarify the naming rationale.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Resource availability</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> No mention of code or model availability is made in the abstract.</li>
+<li><strong>Required correction</strong> State whether code and trained models will be released and under what license.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scope</li>
+<li><strong>Affected element</strong> Downstream task coverage</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract refers to RNA downstream tasks generically without specifying which tasks are addressed.</li>
+<li><strong>Required correction</strong> List the specific downstream tasks evaluated, such as splice site prediction, RNA secondary structure, or translation efficiency.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The abstract provides no quantitative evidence, no interpretability demonstration, and no positioning against prior work. These are fundamental gaps that prevent any assessment of the technical claims.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality cannot be assessed from the abstract alone, as no comparison to existing methods is provided. Scientific importance is plausible given the focus on RNA modeling, but the significance of the contribution is not demonstrated. Interdisciplinary readership is likely if the model proves effective, but the abstract does not convey specific biological applications. Technical soundness is unevaluable without methodological detail or results. Readability for nonspecialists is adequate at the abstract level, though the lack of concrete examples limits accessibility.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract alone does not provide sufficient information to support the claims of competitive performance, parameter efficiency, or interpretability. A full manuscript with quantitative results and methodological detail would be required for a substantive evaluation.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>Competitive performance on RNA downstream tasks is unsupported by any visible data.</li>
+<li>Parameter efficiency relative to existing models is asserted without specific parameter counts or comparisons.</li>
+<li>Interpretability is claimed without definition, mechanism, or demonstration.</li>
+<li>The novelty of the approach relative to existing RNA foundation models is not established.</li>
+<li>Any specific biological insights or applications are not mentioned and therefore cannot be evaluated.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

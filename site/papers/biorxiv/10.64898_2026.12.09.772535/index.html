@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A surface-conditioned drifting model for predicting ordered water in protein structures · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>A surface-conditioned drifting model for predicting ordered water in protein structures</h1>
+      <div class="meta">Shi Z; Jiang X; Zheng X; Li Y; Shi R; Yang Z</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-09
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.09.772535">原文</a>
+      </div>
+      <p class="one-liner">该文提出生成模型MasifWater，基于蛋白分子表面预测有序水分子位置，属于蛋白质结构计算建模（结构水预测），方法上使用生成式深度学习，与蛋白质结构预测和设计课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Ordered water molecules are part of protein structure and of every binding interface, yet they are resolved only in high-resolution crystal structures and are absent from predicted models. Here we present MasifWater, a generative model that predicts ordered water from the molecular surface of a protein and an element-level description of the atoms beneath it, without sequence information. Candidate water positions are generated in a single step by a network trained with a drifting objective, which attracts generated points to crystallographic waters and repels them from one another; a ranker and two site-level models then select, refine and order the predicted sites. When every method is given the same asymmetric unit, MasifWater places ordered water more accurately than existing learned predictors, both on structures outside their training data and on structures released after it, and its advantage holds across levels of sequence identity to the training data. Its confidence recovers the physical determinants of ordered hydration, confinement by the concavity of the surface and anchoring by hydrogen-bond partners, on the energy scale of the crystallographic waters themselves. At protein–protein interfaces, MasifWater identifies the water that is already in place before the partner binds and places most of the bridging waters once the complex is formed. MasifWater thus provides a physically interpretable map of protein hydration for structural analysis and molecular design.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">有序水分子是蛋白质结构及每一个结合界面的组成部分，然而它们仅在高分辨率晶体结构中被解析，且在预测模型中缺失。在此，我们提出MasifWater，一种生成模型，它从蛋白质的分子表面及其下方原子的元素级描述中预测有序水，无需序列信息。候选水位置通过一个以漂移目标训练的神经网络单步生成，该目标吸引生成点至晶体学水分子并使其相互排斥；随后，一个排序器和两个位点级模型对预测位点进行选择、精炼和排序。当所有方法被赋予相同的不对称单元时，MasifWater在训练数据之外的结构以及其后发布的结构上，均比现有学习型预测器更准确地放置有序水，并且其优势在训练数据的不同序列同一性水平上均保持。其置信度在晶体学水分子自身的能量尺度上，恢复了有序水化的物理决定因素，即表面凹度限制和氢键伙伴锚定。在蛋白质-蛋白质界面上，MasifWater识别出在伙伴结合前已存在的水，并在复合物形成后放置大部分桥接水。因此，MasifWater为结构分析和分子设计提供了蛋白质水化的物理可解释图谱。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：A surface-conditioned drifting model for predicting ordered water in protein structures</li>
+<li><strong>作者与单位</strong>：Shi Z; Jiang X; Zheng X; Li Y; Shi R; Yang Z（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：bioRxiv</li>
+<li><strong>年份</strong>：2026-12-09</li>
+<li><strong>论文类型</strong>：预印本（方法学论文）</li>
+<li><strong>领域</strong>：蛋白质结构计算研究 × 深度学习（结构水预测）</li>
+<li><strong>关键词</strong>：ordered water, molecular surface, generative model, drifting objective, protein hydration, protein-protein interface</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.12.09.772535</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（训练/测试数据集未在摘要中说明）</li>
+<li><strong>阅读日期</strong>：2026-12-09</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的结构水（ordered water）预测任务，与结构预测（AlphaFold 类模型不输出水分子）和分子对接（界面水介导相互作用）直接相关。其核心创新在于用生成式网络从分子表面直接预测水分子位置，不依赖序列信息，且置信度可解释水合作用的物理决定因素，对结构预测后处理、对接前处理及基于结构的分子设计均有潜在价值。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 MasifWater，一个以分子表面和元素级原子描述为条件、用 drifting objective 训练的生成式网络，单步生成候选水分子位置，经 ranker 和 site-level 模型筛选精修后，在相同不对称单元条件下比现有学习预测器更准确地放置 ordered water，且其置信度能恢复水合作用的物理决定因素（表面凹度限制和氢键锚定）。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何从蛋白质结构（无需序列信息）准确预测 ordered water 分子的位置？</li>
+<li><strong>为什么重要</strong>：Ordered water 是蛋白质结构的一部分，存在于每个结合界面，但仅在高分辨率晶体结构中被解析，预测模型（如 AlphaFold）不输出水分子。准确预测水分子对结构分析、分子对接和分子设计至关重要。</li>
+<li><strong>现有方法为何不足</strong>：现有学习预测器在训练数据外的结构和发布后的结构上精度不足，且未充分利用分子表面几何信息。</li>
+<li><strong>精确研究问题</strong>：Can a surface-conditioned generative model with a drifting objective predict ordered water positions more accurately than existing learned predictors, and can its confidence recover the physical determinants of ordered hydration?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<ul>
+<li><strong>脉络标注</strong>：仅本文框架（基于摘要推断，未经外部核验）。</li>
+<li><strong>阶段一：实验解析</strong>：高分辨率晶体结构可解析 ordered water，但成本高、覆盖率低。</li>
+<li><strong>阶段二：物理模拟方法</strong>：分子动力学（MD）模拟可预测水分子位置，但计算成本高，且对力场敏感。</li>
+<li><strong>阶段三：学习预测器</strong>：现有深度学习方法直接从结构预测水分子，但精度有限，尤其在训练分布外数据上。</li>
+<li><strong>本文主张的位置</strong>：MasifWater 通过表面条件化生成 + drifting objective，在相同不对称单元条件下超越现有学习预测器，且置信度具有物理可解释性，填补了结构预测模型不输出水分子与实验解析水分子之间的空白。</li>
+</ul>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordered water 缺失于预测模型</td>
+<td>AlphaFold 等预测结构不含水分子</td>
+<td>结构预测任务未将水分子作为输出目标</td>
+<td>摘要："absent from predicted models"</td>
+</tr>
+<tr>
+<td>现有学习预测器精度不足</td>
+<td>在训练数据外和发布后的结构上精度下降</td>
+<td>未充分利用表面几何信息，或泛化能力有限</td>
+<td>摘要："more accurately than existing learned predictors, both on structures outside their training data and on structures released after it"</td>
+</tr>
+<tr>
+<td>水分子位置预测缺乏物理可解释性</td>
+<td>预测结果难以关联到物理决定因素</td>
+<td>模型未显式建模表面凹度和氢键锚定</td>
+<td>摘要："Its confidence recovers the physical determinants of ordered hydration"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：MasifWater 以蛋白质分子表面和表面下原子的元素级描述为输入，用生成式网络单步生成候选水分子位置；网络用 drifting objective 训练（吸引生成点到晶体学水分子、排斥点间距离）；随后用 ranker 和两个 site-level 模型选择、精修和排序预测位点。</li>
+<li><strong>核心洞察</strong>：分子表面的几何（凹度）和化学（氢键伙伴）特征足以决定 ordered water 的位置，无需序列信息；drifting objective 能同时实现吸引到真实水分子和避免点间重叠，从而单步生成高质量候选。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：将物理先验（表面凹度、氢键锚定）编码为生成模型的训练目标或条件，可提升预测的准确性和可解释性；生成 + 精修（generate-then-refine）的级联架构在结构相关预测任务中有效。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质分子表面（几何描述）+ 表面下原子的元素级描述（无序列信息）。</li>
+<li><strong>输出</strong>：有序水分子位置（预测位点），经排序后输出。</li>
+<li><strong>模块</strong>：
+  1. 生成网络：单步生成候选水分子位置，用 drifting objective 训练。
+  2. Ranker：对候选位点进行选择/排序。
+  3. Site-level 模型（两个）：精修和排序预测位点。</li>
+<li><strong>训练</strong>：drifting objective——吸引生成点到晶体学水分子，排斥点间距离。</li>
+<li><strong>工具</strong>：未提供（深度学习框架、分子表面计算工具未说明）。</li>
+<li><strong>反馈回路</strong>：未明确提及（可能通过 ranker 和 site-level 模型迭代精修）。</li>
+<li><strong>假设</strong>：分子表面几何和元素级化学信息足以预测 ordered water 位置；晶体学水分子可作为训练真值。</li>
+<li><strong>文字流程</strong>：输入蛋白质结构 → 计算分子表面和元素级描述 → 生成网络单步生成候选水分子位置 → ranker 筛选 → site-level 模型精修和排序 → 输出预测的 ordered water 位点。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生成网络（drifting objective）</td>
+<td>单步生成候选水分子位置</td>
+<td>核心生成模块，直接决定候选质量</td>
+<td>输入：表面+元素描述；输出：候选水分子坐标</td>
+<td>摘要："Candidate water positions are generated in a single step by a network trained with a drifting objective"</td>
+<td>预期影响：移除后无法生成候选，或需替代生成策略（未提供消融证据）</td>
+</tr>
+<tr>
+<td>Ranker</td>
+<td>选择/排序候选位点</td>
+<td>从大量候选中筛选高质量位点</td>
+<td>输入：候选位点；输出：排序后的位点</td>
+<td>摘要："a ranker and two site-level models then select, refine and order the predicted sites"</td>
+<td>预期影响：移除后可能降低最终精度（未提供消融证据）</td>
+</tr>
+<tr>
+<td>Site-level 模型（两个）</td>
+<td>精修和排序预测位点</td>
+<td>提升位点精度和排序质量</td>
+<td>输入：候选位点；输出：精修后的位点</td>
+<td>同上</td>
+<td>预期影响：移除后可能降低精度（未提供消融证据）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<ul>
+<li><strong>不适用</strong>：摘要中未提供具体公式或符号。drifting objective 的具体数学形式未在摘要中给出。</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：未提供（训练/测试集规模、来源未在摘要中说明）。</li>
+<li><strong>指标</strong>：未提供（精度指标如 RMSD、覆盖率等未说明）。</li>
+<li><strong>基线</strong>：现有学习预测器（具体名称未提供）。</li>
+<li><strong>预算/骨干/仪器</strong>：未提供。</li>
+<li><strong>Oracle 输入</strong>：晶体学水分子位置（作为训练真值和评估基准）。</li>
+<li><strong>评测协议</strong>：相同不对称单元（asymmetric unit）条件下比较；训练数据外结构和发布后结构上的泛化测试；不同序列一致性水平下的表现；蛋白-蛋白界面上的水分子识别。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>泛化测试（训练数据外）</td>
+<td>MasifWater 在未见结构上优于现有预测器</td>
+<td>相同不对称单元，训练数据外结构</td>
+<td>更准确</td>
+<td>泛化能力优于基线</td>
+<td>未提供具体数值，无法判断优势幅度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>时间泛化测试（发布后结构）</td>
+<td>在时间上更新的结构上仍保持优势</td>
+<td>发布后结构</td>
+<td>更准确</td>
+<td>时间泛化能力优于基线</td>
+<td>未提供具体数值</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>序列一致性分层测试</td>
+<td>优势在不同序列一致性水平下保持</td>
+<td>不同序列一致性水平</td>
+<td>优势保持</td>
+<td>优势不依赖于序列相似性</td>
+<td>未提供具体分层结果</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>置信度可解释性分析</td>
+<td>置信度恢复水合作用的物理决定因素</td>
+<td>表面凹度和氢键伙伴</td>
+<td>置信度与物理决定因素一致</td>
+<td>置信度具有物理可解释性</td>
+<td>未提供定量关联指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>蛋白-蛋白界面测试</td>
+<td>识别界面水分子（预结合和桥接水）</td>
+<td>蛋白-蛋白复合物</td>
+<td>识别预结合水和桥接水</td>
+<td>对界面水预测有效</td>
+<td>未提供定量精度</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：预测 ordered water 位置，输入为蛋白质分子表面和元素级原子描述，无序列信息。</li>
+<li><strong>Oracle/真值输入</strong>：晶体学水分子位置作为训练真值和评估基准；评估在相同不对称单元条件下进行。</li>
+<li><strong>端到端状态</strong>：MasifWater 是端到端的生成-精修流程，但依赖预先计算的分子表面和元素级描述。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：训练依赖高分辨率晶体结构中的水分子标注。</li>
+<li><strong>模型依赖</strong>：依赖分子表面计算方法和元素级描述的质量。</li>
+<li><strong>最难情形</strong>：训练数据外结构、发布后结构、低序列一致性结构上的泛化。</li>
+<li><strong>群体/领域边界</strong>：适用于有序水分子预测，不涉及无序水或动态水合；未在膜蛋白、 intrinsically disordered proteins 等特殊体系上验证。</li>
+<li><strong>不确定性</strong>：未提供置信区间或误差分析。</li>
+<li><strong>有边界的复述</strong>：在相同不对称单元条件下，MasifWater 在训练数据外和发布后的结构上比现有学习预测器更准确地放置 ordered water，其置信度与表面凹度和氢键锚定相关，并在蛋白-蛋白界面上能识别预结合水和桥接水；但具体精度数值、数据集规模和计算成本未在摘要中提供。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。
+- <strong>作者提及的相关约束</strong>（非正式局限）：摘要未明确列出局限性，但可推断：模型依赖分子表面和元素级描述，未使用序列信息；评估限于有序水分子，未涉及动态水合；未提供与其他物理模拟方法（如 MD）的对比。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供具体精度数值</td>
+<td>优势幅度可能很小，或仅在特定条件下成立</td>
+<td>无法评估实际增益</td>
+<td>要求作者提供定量指标（如 RMSD、F1 分数）及与基线的差值</td>
+<td>摘要仅定性描述"more accurately"</td>
+</tr>
+<tr>
+<td>未与物理模拟方法（如 MD）对比</td>
+<td>MD 模拟可提供更物理的水分子分布，但计算成本高</td>
+<td>需明确学习方法的优势边界</td>
+<td>在相同测试集上对比 MasifWater 与 MD 预测的水分子位置</td>
+<td>摘要未提及 MD 对比</td>
+</tr>
+<tr>
+<td>训练数据依赖高分辨率晶体结构</td>
+<td>低分辨率结构或冷冻电镜结构中的水分子标注不可靠</td>
+<td>影响模型在非晶体结构上的适用性</td>
+<td>在低分辨率结构或 cryo-EM 结构上测试</td>
+<td>摘要未说明训练数据分辨率范围</td>
+</tr>
+<tr>
+<td>未提供消融实验</td>
+<td>无法确认 drifting objective、ranker、site-level 模型的各自贡献</td>
+<td>影响方法可迁移性判断</td>
+<td>要求作者提供消融实验（如移除 ranker 或 site-level 模型）</td>
+<td>摘要未提及消融</td>
+</tr>
+<tr>
+<td>蛋白-蛋白界面测试仅定性描述</td>
+<td>"identifies the water" 未量化</td>
+<td>无法评估界面水预测的实际精度</td>
+<td>要求提供界面水预测的定量指标（如精确率、召回率）</td>
+<td>摘要仅定性描述</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>表面条件化生成</strong>：以分子表面几何和元素级化学描述为条件，可替代序列信息进行结构相关预测，适用于蛋白质结构预测后处理（如为 AlphaFold 预测结构添加水分子）。
+2. <strong>Drifting objective 设计</strong>：吸引到真值点 + 排斥点间距离的训练目标，可单步生成高质量候选点集，可迁移到其他点集生成任务（如离子位置预测、配体原子生成）。
+3. <strong>生成-精修级联架构</strong>：生成网络 + ranker + site-level 精修模型的级联设计，可提升预测精度和排序质量，适用于分子对接中的水分子介导界面优化。
+4. <strong>置信度物理可解释性</strong>：模型置信度可恢复物理决定因素（表面凹度、氢键锚定），可用于分子设计中对水合位点的优先级排序。
+5. <strong>界面水预测</strong>：在蛋白-蛋白界面上识别预结合水和桥接水，对理解结合机制和设计界面抑制剂有直接价值。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold 系列</strong>（Jumper et al., Nature 2021）：AlphaFold 预测结构不含水分子，MasifWater 可作为后处理工具为预测结构添加水分子，弥补结构预测与水合信息之间的空白。</li>
+<li><strong>MaSIF 系列</strong>（Gainza et al., Nature Methods 2020）：MasifWater 名称暗示其可能基于 MaSIF 的分子表面表示方法，可迁移 MaSIF 的表面指纹技术到水分子预测。</li>
+<li><strong>分子对接中的水分子处理</strong>：水分子介导的相互作用在对接中常被忽略或需显式处理，MasifWater 的界面水预测可改进对接打分函数。</li>
+<li><strong>MD 模拟中的水合研究</strong>：MD 可模拟水分子动态分布，但计算成本高；MasifWater 提供快速替代方案，但需对比验证其与 MD 的一致性。</li>
+<li><strong>候选想法（未验证）</strong>：MasifWater 的表面条件化方法可迁移到其他结构相关预测任务，如离子结合位点预测、辅因子位置预测。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：
+1. <strong>名称</strong>：AlphaFold 预测结构的 water-filling 后处理流水线
+   - <strong>来源局限/观察</strong>：AlphaFold 结构不含水分子，影响下游对接和设计精度。
+   - <strong>核心假设</strong>：MasifWater 的表面条件化方法可有效为 AlphaFold 预测结构添加水分子，提升结构完整性和对接精度。
+   - <strong>相对本文的增量</strong>：将 MasifWater 从实验结构扩展到预测结构，评估其在预测结构上的鲁棒性。
+   - <strong>初步方法</strong>：在 AlphaFold 预测结构上运行 MasifWater，与实验结构上的预测结果对比，评估水分子位置精度和下游对接性能。
+   - <strong>验证方式</strong>：使用 PDB 中高分辨率结构对应的 AlphaFold 预测结构，计算水分子预测 RMSD 和对接成功率。
+   - <strong>创新状态</strong>：unverified。</p>
+<ol start="2">
+<li>
+<p><strong>名称</strong>：Drifting objective 在配体原子生成中的迁移
+   - <strong>来源局限/观察</strong>：drifting objective 能单步生成高质量点集，可能适用于配体原子坐标生成。
+   - <strong>核心假设</strong>：drifting objective 可替代自回归生成，提升配体生成效率和精度。
+   - <strong>相对本文的增量</strong>：将生成目标从水分子扩展到配体原子，需调整条件输入和评估指标。
+   - <strong>初步方法</strong>：在配体生成任务中实现 drifting objective，与自回归生成基线对比。
+   - <strong>验证方式</strong>：使用 CrossDocked2020 或 ZINC 数据集，评估生成配体的有效性、多样性和对接分数。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：界面水介导的蛋白-蛋白结合亲和力预测
+   - <strong>来源局限/观察</strong>：MasifWater 能识别界面桥接水，但未量化其对结合亲和力的贡献。
+   - <strong>核心假设</strong>：界面水分子特征可提升蛋白-蛋白结合亲和力预测精度。
+   - <strong>相对本文的增量</strong>：将 MasifWater 的界面水预测作为特征，融入现有亲和力预测模型。
+   - <strong>初步方法</strong>：在蛋白-蛋白复合物数据集上，提取 MasifWater 预测的界面水特征，训练亲和力预测模型。
+   - <strong>验证方式</strong>：使用 SKEMPI 2.0 数据集，评估加入水特征前后的预测精度变化。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：表面凹度与氢键锚定的可解释水合位点打分函数
+   - <strong>来源局限/观察</strong>：MasifWater 置信度与物理决定因素一致，但未形式化为打分函数。
+   - <strong>核心假设</strong>：基于表面凹度和氢键锚定的打分函数可独立预测水合位点。
+   - <strong>相对本文的增量</strong>：将置信度机制显式化为可解释的打分函数，便于物理模拟方法（如 MD）集成。
+   - <strong>初步方法</strong>：从 MasifWater 中提取表面凹度和氢键特征，构建线性或机器学习打分函数。
+   - <strong>验证方式</strong>：在高分辨率晶体结构上评估打分函数的预测精度，与 MasifWater 和 MD 模拟对比。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present MasifWater, a generative model that predicts ordered water positions in protein structures from molecular surface geometry and element-level atomic descriptions, without sequence information. The model generates candidate water positions in a single step using a drifting objective, followed by a ranker and two site-level models for selection, refinement, and ordering. The authors claim improved accuracy over existing learned predictors on held-out and temporally subsequent structures, across sequence identity levels; that model confidence recovers physical determinants of ordered hydration on the energy scale of crystallographic waters; and that at protein-protein interfaces the model identifies pre-bound waters and places most bridging waters post-complex formation.</li>
+<li><strong>Visible evidence base</strong> Abstract text only. No quantitative results, benchmark definitions, dataset descriptions, architecture details, training procedures, or statistical analyses are provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, benchmark datasets, baseline comparisons, hyperparameter settings, evaluation metrics, and code or data availability statements. The absence of these materials precludes independent verification of any performance claim.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially useful approach to a well-recognized problem in structural biology, namely the prediction of ordered water molecules in protein structures. The conceptual framing, particularly the use of a drifting objective and the claim of physical interpretability of confidence scores, is interesting. However, the abstract provides no quantitative evidence, no methodological detail sufficient for replication, and no clear definition of the evaluation protocol. As presented, the claims are not assessable beyond the level of plausibility. The work may be of interest to the community if the full manuscript substantiates the stated advantages, but the current evidence base is insufficient to establish the case.</li>
+<li><strong>Who would be interested in the results, and why</strong> Structural biologists and computational biophysicists working on protein structure prediction, hydration analysis, and molecular recognition. Researchers developing machine learning methods for biomolecular property prediction would also be interested in the methodological contribution, particularly the drifting objective and the surface-conditioned representation. Those involved in structure-based drug design or protein engineering may find value in a tool that maps ordered hydration for design purposes.</li>
+<li><strong>Major strengths</strong> The problem is well-motivated and practically relevant. The proposed approach is conceptually distinct from sequence-based predictors, using only surface and element-level features. The claim that confidence scores recover physical determinants of hydration on an energy scale is ambitious and, if substantiated, would represent a meaningful advance. The application to protein-protein interfaces addresses a biologically important context.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract claims that MasifWater places ordered water more accurately than existing learned predictors on held-out and temporally subsequent structures, and that this advantage holds across sequence identity levels.</li>
+<li><strong>Evidence pointer</strong> Abstract only; no figures, tables, or quantitative results provided</li>
+<li><strong>Concern</strong> No numerical results, error metrics, benchmark definitions, or statistical significance tests are presented. The claim of superiority over existing predictors cannot be evaluated without knowing which predictors were compared, on which datasets, and with what margin of improvement.</li>
+<li><strong>Why it matters</strong> The central contribution of the work is the claimed performance advantage. Without quantitative evidence, the claim is unsupported and the practical value of the method cannot be assessed.</li>
+<li><strong>Resolution test</strong> Provide a benchmark table with error metrics (e.g., precision, recall, distance-based accuracy) for MasifWater and at least two existing predictors on the same test sets, including temporal splits and sequence identity bins, with confidence intervals or significance tests.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological reproducibility</li>
+<li><strong>Claim pointer</strong> The abstract describes a generative model with a drifting objective, a ranker, and two site-level models, but provides no architectural or training details.</li>
+<li><strong>Evidence pointer</strong> Abstract only; methods section not provided</li>
+<li><strong>Concern</strong> The description of the model is too high-level to allow replication or even a clear understanding of the input representation, loss functions, training data, or inference procedure. Terms such as "drifting objective" and "site-level models" are not defined.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for computational methods. Without sufficient methodological detail, the work cannot be validated, extended, or compared fairly by other groups.</li>
+<li><strong>Resolution test</strong> Provide a complete methods section with network architectures, loss formulations, training data sources and splits, hyperparameters, and inference procedures, ideally with code release.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Claim substantiation</li>
+<li><strong>Claim pointer</strong> The abstract claims that model confidence recovers the physical determinants of ordered hydration, specifically confinement by surface concavity and anchoring by hydrogen-bond partners, on the energy scale of crystallographic waters.</li>
+<li><strong>Evidence pointer</strong> Abstract only; no figures or analyses provided</li>
+<li><strong>Concern</strong> This is a strong and specific claim about the physical interpretability of the model's confidence scores. No evidence is presented to show how confidence correlates with concavity, hydrogen bonding, or crystallographic B-factors or occupancy.</li>
+<li><strong>Why it matters</strong> If true, this would distinguish MasifWater from black-box predictors and support its use in mechanistic interpretation. However, the claim requires direct quantitative analysis linking confidence to structural and energetic features.</li>
+<li><strong>Resolution test</strong> Provide correlation analyses between predicted confidence and surface concavity, hydrogen-bond partner presence, and crystallographic thermal parameters or occupancy, with appropriate statistical measures.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Scope and generalizability</li>
+<li><strong>Claim pointer</strong> The abstract claims that at protein-protein interfaces, MasifWater identifies water already in place before partner binding and places most bridging waters once the complex is formed.</li>
+<li><strong>Evidence pointer</strong> Abstract only; no interface-specific results provided</li>
+<li><strong>Concern</strong> The interface application is presented as a distinct contribution, but no details are given on how interfaces were defined, which complexes were tested, or what fraction of bridging waters were correctly placed.</li>
+<li><strong>Why it matters</strong> Interface waters are functionally important, but the claim of success in this context requires a clear definition of the evaluation setup and quantitative results.</li>
+<li><strong>Resolution test</strong> Provide a dedicated interface benchmark with definitions of pre-bound and bridging waters, the number of complexes tested, and placement accuracy metrics.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Model name and framing</li>
+<li><strong>Evidence pointer</strong> Abstract title and first sentence</li>
+<li><strong>Issue</strong> The name "MasifWater" suggests a connection to the MaSIF suite of surface-based methods, but this relationship is not stated.</li>
+<li><strong>Required correction</strong> Clarify whether MasifWater builds on or is inspired by MaSIF, or whether the name is coincidental.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> "Drifting objective"</li>
+<li><strong>Evidence pointer</strong> Abstract, model description</li>
+<li><strong>Issue</strong> The term "drifting objective" is nonstandard and not defined.</li>
+<li><strong>Required correction</strong> Define the term explicitly or use a more standard description of the loss function.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Benchmark description</li>
+<li><strong>Evidence pointer</strong> Abstract, performance claims</li>
+<li><strong>Issue</strong> The abstract does not state which existing predictors were compared against or how the test sets were constructed.</li>
+<li><strong>Required correction</strong> Name the baseline methods and describe the dataset construction and split criteria in the abstract or methods.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Data and code availability</li>
+<li><strong>Evidence pointer</strong> Abstract; no availability statement provided</li>
+<li><strong>Issue</strong> No statement on data or code availability is included.</li>
+<li><strong>Required correction</strong> Add a data and code availability statement in the full manuscript.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4. The absence of quantitative results, methodological detail, and interface-specific analyses means the central claims are currently unsupported.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The approach appears conceptually novel in its combination of surface conditioning, element-level features, and a drifting objective, but the abstract does not provide enough detail to assess the degree of novelty relative to existing water prediction methods.</li>
+<li>Scientific importance: Ordered water prediction is relevant to structural biology and drug design, and the claim of physical interpretability would enhance importance if substantiated.</li>
+<li>Interdisciplinary readership: The topic is of interest to structural biology and computational chemistry communities, but the abstract is written in a way that assumes familiarity with water prediction benchmarks and may not be accessible to a broader readership.</li>
+<li>Technical soundness: Cannot be assessed from the abstract alone. The lack of quantitative results and methodological detail precludes evaluation of technical rigor.</li>
+<li>Readability for nonspecialists: The abstract is concise and generally clear, but terms such as "drifting objective" and "site-level models" are not explained, which may hinder comprehension for readers outside the immediate field.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a plausible and potentially interesting approach, but the absence of quantitative results, methodological detail, and interface-specific analyses means the claims cannot be evaluated. A supportive assessment would require the full manuscript with benchmarks, architectural details, and statistical analyses.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of superior accuracy over existing learned predictors is unsupported without benchmark data.</li>
+<li>The claim that confidence recovers physical determinants of hydration on the energy scale of crystallographic waters is unsupported without correlation analyses.</li>
+<li>The claim of success at protein-protein interfaces is unsupported without interface-specific results.</li>
+<li>The generalizability of the method across sequence identity levels is stated but not quantified.</li>
+<li>The absence of any negative results or failure cases in the abstract raises the possibility of selection bias, though this cannot be confirmed from the supplied material.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

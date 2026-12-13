@@ -1,0 +1,88 @@
+## Review setup
+
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full methods, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors characterize two previously identified pheromone-binding proteins (AchiPBP1 and AchiPBP2) in *Anoplophora chinensis* using RT-qPCR, structural prediction, molecular docking, fluorescence competitive binding assays, and molecular dynamics simulations. They report distinct tissue/sex expression patterns, partially overlapping ligand-binding profiles, high affinities for beta-Caryophyllene and (Z)-9-Tricosene, and stable protein-ligand conformations, concluding that the two PBPs may contribute differently to peripheral chemical sensing.
+- **Visible evidence base** Abstract text only; no numerical data, statistical values, methodological details, or figures/tables provided
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, statistical analyses, docking scores, binding assay curves, MD simulation parameters, and any supplementary data
+
+## Reviewer
+
+- **Overall assessment** The abstract presents a logically structured study with a clear rationale and potentially useful findings for chemical ecology and pest management. However, the evidence base available for review is limited to the abstract, which precludes verification of the quantitative claims, methodological rigor, and statistical support. The central conclusions regarding distinct expression patterns and partially overlapping ligand-binding profiles are plausible but cannot be fully assessed from the supplied material.
+- **Who would be interested in the results, and why** Researchers in insect chemical ecology, olfactory receptor biology, and pest management would find these results relevant. The identification of candidate protein-ligand associations, particularly for beta-Caryophyllene and (Z)-9-Tricosene, could inform behavioral assays and semiochemical-based management strategies for an invasive pest species. The comparative analysis of two PBPs also contributes to the broader understanding of PBP functional diversification in cerambycid beetles.
+- **Major strengths** The study combines multiple complementary approaches (gene expression analysis, structural prediction, docking, binding assays, and MD simulations), which strengthens the overall case. The inclusion of both host-associated and cuticular compounds provides ecological relevance. The comparative design between two PBPs allows for functional differentiation, and the stated goal of linking molecular characteristics to behaviorally active compounds is practically valuable.
+- **Major Concerns**  
+  - **R1-M1**  
+    - **Severity** Major  
+    - **Blocking** Yes  
+    - **Axis** Evidence sufficiency  
+    - **Claim pointer** The abstract claims that fluorescence competitive binding assays showed high binding affinities for beta-Caryophyllene and (Z)-9-Tricosene for both AchiPBPs.  
+    - **Evidence pointer** Abstract, "Fluorescence competitive binding assays" section; location not provided  
+    - **Concern** The abstract reports qualitative "high binding affinities" without providing any quantitative values such as IC50 or Ki, nor any statistical comparison between the two proteins or across ligands. Without these data, the strength of the binding affinities and the claim of "high" cannot be evaluated.  
+    - **Why it matters** The central functional conclusion depends on the relative and absolute binding affinities. If the affinities are not robustly quantified and compared, the claim of partially overlapping ligand-binding profiles is not established.  
+    - **Resolution test** Provide IC50 or Ki values with confidence intervals and statistical tests comparing the two PBPs for each ligand, along with positive and negative controls for the binding assay.  
+  - **R1-M2**  
+    - **Severity** Major  
+    - **Blocking** Yes  
+    - **Axis** Evidence sufficiency  
+    - **Claim pointer** The abstract claims that molecular docking predicted a broader ligand-binding profile for AchiPBP1 than for AchiPBP2.  
+    - **Evidence pointer** Abstract, "Molecular docking" section; location not provided  
+    - **Concern** The abstract does not report docking scores, the criteria used to define a "binding profile," or the number of compounds predicted to bind each protein. The claim of a broader profile is therefore unverifiable.  
+    - **Why it matters** This claim underpins the conclusion of partially overlapping but distinct ligand-binding profiles. Without quantitative docking results and clear thresholds, the distinction between the two proteins is not supported.  
+    - **Resolution test** Report docking scores or binding energies for all 92 compounds, define the threshold for a positive hit, and provide a statistical or descriptive comparison of the predicted binding profiles.  
+  - **R1-M3**  
+    - **Severity** Major  
+    - **Blocking** Yes  
+    - **Axis** Evidence sufficiency  
+    - **Claim pointer** The abstract claims that AchiPBP2 was predominantly expressed in male antennae during the mating period, while AchiPBP1 transcripts were detected in multiple tissues with variation by sex and reproductive status.  
+    - **Evidence pointer** Abstract, "RT-qPCR" section; location not provided  
+    - **Concern** No expression data, statistical comparisons, or experimental design details (e.g., number of biological replicates, tissue types, time points) are provided. The claim of "predominant" expression and "variation" cannot be assessed without these data.  
+    - **Why it matters** The distinct expression patterns are a key part of the conclusion that the two PBPs may differ in their contributions to chemical sensing. Without statistical support, this conclusion is not established.  
+    - **Resolution test** Provide expression values with error bars, statistical tests for tissue, sex, and reproductive status effects, and details on sample sizes and experimental design.  
+  - **R1-M4**  
+    - **Severity** Major  
+    - **Blocking** No  
+    - **Axis** Technical soundness  
+    - **Claim pointer** The abstract claims that molecular dynamics simulations supported the formation of stable protein-ligand conformations within the binding cavities.  
+    - **Evidence pointer** Abstract, "Molecular dynamics simulations" section; location not provided  
+    - **Concern** The abstract does not report simulation parameters, duration, force field, or stability metrics (e.g., RMSD, RMSF, binding free energy). The claim of stability is therefore not verifiable.  
+    - **Why it matters** MD simulations are used to support the biological relevance of the docking predictions. Without technical details and stability metrics, the contribution of this method to the overall case is unclear.  
+    - **Resolution test** Report simulation length, force field, convergence criteria, and stability metrics, and show representative trajectories or binding free energy calculations.  
+- **Minor Comments**  
+  - **R1-m1**  
+    - **Severity** Minor  
+    - **Axis** Clarity  
+    - **Affected element** Abstract wording  
+    - **Evidence pointer** Abstract, "Collectively" sentence; location not provided  
+    - **Issue** The phrase "partially overlapping ligand-binding profiles" is used without specifying the degree of overlap or the basis for this determination.  
+    - **Required correction** Clarify whether the overlap is based on docking predictions, binding assay results, or both, and provide a quantitative or semi-quantitative description of the overlap.  
+  - **R1-m2**  
+    - **Severity** Minor  
+    - **Axis** Contextual completeness  
+    - **Affected element** Abstract background  
+    - **Evidence pointer** Abstract, first two sentences; location not provided  
+    - **Issue** The abstract does not state why these two specific PBPs were selected for investigation or how they were previously identified.  
+    - **Required correction** Add one sentence specifying the prior identification context and the rationale for selecting these two PBPs.  
+  - **R1-m3**  
+    - **Severity** Minor  
+    - **Axis** Interpretive caution  
+    - **Affected element** Abstract conclusion  
+    - **Evidence pointer** Abstract, final sentence; location not provided  
+    - **Issue** The statement that the findings "provide candidate protein-ligand associations for the future evaluation of behaviorally active compounds" is appropriately cautious, but the abstract does not acknowledge that binding affinity does not necessarily imply behavioral activity.  
+    - **Required correction** Add a brief caveat that binding affinity alone does not confirm behavioral relevance and that electrophysiological or behavioral validation is needed.  
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, and R1-M4 collectively represent the core technical evidence. Without quantitative binding data, docking results, expression statistics, and MD stability metrics, the central claims of distinct expression patterns and partially overlapping ligand-binding profiles are not established from the supplied material.
+- **Assessment against Nature-style criteria**  
+  - **Originality** The study addresses a relevant question in insect chemical ecology, but the abstract does not clearly articulate how this work advances beyond prior PBP characterization studies in cerambycids. The originality is moderate and not fully assessable from the abstract.  
+  - **Scientific importance** The findings could inform semiochemical-based management of an invasive pest, which is of practical importance. However, the abstract does not demonstrate broader conceptual significance beyond the specific species.  
+  - **Interdisciplinary readership** The work bridges molecular biology, structural biology, and chemical ecology, which could appeal to a cross-disciplinary audience. The abstract is written in a way that is accessible to nonspecialists, though some technical terms (e.g., "fluorescence competitive binding assays") are not explained.  
+  - **Technical soundness** The combination of methods is appropriate, but the abstract lacks the quantitative detail needed to assess technical rigor. This is a major limitation for the current evaluation.  
+  - **Readability for nonspecialists** The abstract is generally clear and logically organized. The use of compound names and technical methods is appropriate for a specialized journal but may require some background knowledge for a broader audience.  
+- **Recommendation posture** Currently not established from the provided evidence. The study has a sound conceptual framework and potentially valuable findings, but the abstract alone does not provide sufficient quantitative and methodological detail to support the central claims. A full manuscript review would be required to determine whether the technical concerns are resolved.
+
+## Risk / unsupported claims
+
+- The claim of "high binding affinities" for beta-Caryophyllene and (Z)-9-Tricosene is unsupported without quantitative binding data.
+- The claim of a "broader ligand-binding profile" for AchiPBP1 is unsupported without docking scores and defined criteria.
+- The claim of "predominant" expression of AchiPBP2 in male antennae and "variation" of AchiPBP1 across tissues is unsupported without expression data and statistical tests.
+- The claim of "stable protein-ligand conformations" from MD simulations is unsupported without simulation parameters and stability metrics.
+- The ecological relevance of beta-Caryophyllene and (Z)-9-Tricosene is stated but not directly demonstrated in this study; the abstract relies on prior reports for these compounds' roles.

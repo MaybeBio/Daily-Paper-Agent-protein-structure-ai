@@ -1,0 +1,24 @@
+{
+  "source": "chemrxiv",
+  "id": "10.26434/chemrxiv.15013730/v1",
+  "title": "Ligand-Protein Specificity Predictions Using Physicsbased Ligand Docking Scoring Features in a Graph Neural Network",
+  "authors": "Wenbo Yu; David J. Weber; Alexander D. MacKerell",
+  "journal": "ChemRxiv",
+  "published_date": "2026-12-10",
+  "window": {
+    "start": "2026-12-06",
+    "end": "2026-12-12"
+  },
+  "score": 7,
+  "one_liner_zh": "该文将SILCS物理模拟的配体-蛋白结合自由能特征与图神经网络结合，构建可迁移的结合亲和力预测评分函数，虽测试集泛化有限但展示了配体选择性预测潜力，属于蛋白-配体对接/亲和力预测的AI+物理模拟方法，与蛋白质结构计算课题相关。",
+  "abstract": "The site identification by ligand competitive saturation (SILCS) method combines explicit-solvent molecular dynamics and grand canonical Monte Carlo simulations of a target macromolecule in the presence of chemically diverse solutes to estimate the binding free energies associated with different functional groups. These interactions are represented as three-dimensional grid free energy (GFE) maps, which can subsequently be applied in downstream computer-aided drug design (CADD) workflows such 2 as SILCS-Monte Carlo docking. In such applications, ligand grid free energies (LGFE) are obtained by summing the GFE contributions of ligand functional groups to estimate ligand binding affinity. Although SILCS and LGFE-based scoring have been validated in numerous successful studies, the LGFE formalism implicitly assumes equal weighting of all functional group contributions, an approximation that may not accurately capture target-specific interactions. To overcome this limitation, previous studies have incorporated Bayesian machine learning approaches with LGFE when experimental binding data are available, resulting in improved predictive performance for individual targets. In the current work, we utilized deep learning, specifically graph-structured models, to investigate whether machine learning (ML) can more effectively learn how GFE contributions should be combined to produce a generalized, transferable binding affinity predictor. To this end, we develop a graph convolutional network (GCN) enriched scoring function that operates on molecular graphs based on SILCS functional group types annotated with GFE contributions. The resulting physics-based ML scoring function extends the conventional LGFE formalism by learning target-dependent relationships among functional group contributions. While the resulting GCN model showed improved predictability of relative and absolute binding affinities on the training set, its ability to predict relative binding affinities on the three test protein systems distinct from the training set remained limited. However, the model showed promising, although variable, performance in predicting ligand selectivity across the evaluated protein pairs, indicating its utility for prediction of ligand specificity, highlighting the potential of this model as a more reliable tool for ligand design focusing on protein selectivity optimization.",
+  "abstract_zh": "配体竞争饱和（SILCS）位点识别方法结合了显式溶剂分子动力学和目标大分子在化学多样性溶质存在下的巨正则蒙特卡洛模拟，以估算与不同功能基团相关的结合自由能。这些相互作用以三维网格自由能（GFE）图谱表示，随后可应用于下游计算机辅助药物设计（CADD）工作流程，如SILCS-蒙特卡洛对接。在此类应用中，配体网格自由能（LGFE）通过求和配体功能基团的GFE贡献来估算配体结合亲和力。尽管SILCS和基于LGFE的评分已在众多成功研究中得到验证，但LGFE形式隐含地假设所有功能基团贡献权重相等，这一近似可能无法准确捕捉靶标特异性相互作用。为克服此局限性，先前研究在实验结合数据可用时，将贝叶斯机器学习方法与LGFE结合，从而提高了单个靶标的预测性能。在当前工作中，我们利用深度学习，特别是图结构模型，来探究机器学习（ML）是否能更有效地学习如何组合GFE贡献，以生成通用、可迁移的结合亲和力预测器。为此，我们开发了一种基于SILCS功能基团类型并标注GFE贡献的分子图操作的图卷积网络（GCN）增强评分函数。所得到的基于物理的ML评分函数通过学习功能基团贡献间的靶标依赖性关系，扩展了传统LGFE形式。尽管所得GCN模型在训练集上显示出对相对和绝对结合亲和力预测能力的提升，但其对与训练集不同的三个测试蛋白系统的相对结合亲和力预测能力仍有限。然而，该模型在评估的蛋白对间预测配体选择性方面表现出有前景但可变的性能，表明其可用于预测配体特异性，凸显了该模型作为专注于蛋白选择性优化的配体设计更可靠工具的潜力。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://doi.org/10.26434/chemrxiv.15013730/v1",
+  "source_url": "https://doi.org/10.26434/chemrxiv.15013730/v1",
+  "paper_page_path": "papers/chemrxiv/10.26434_chemrxiv.15013730_v1/index.html"
+}

@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bayesian Active Crystal Hopping: Machine-Learned Potentials and Surrogate-Guided Sampling for Crystal Structure Prediction of pi-Extended Organic Molecules. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Bayesian Active Crystal Hopping: Machine-Learned Potentials and Surrogate-Guided Sampling for Crystal Structure Prediction of pi-Extended Organic Molecules.</h1>
+      <div class="meta">Flores, Raul; Campos Almazan, Mara Ibeth; Sanchez-Bojorge, Nora Aydee; Landeros Martinez, Linda Lucila; Palomares Baez, Juan Pedro; Rodriguez Valdez, Luz Maria</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of chemical theory and computation</span>
+        · 2026-12-09
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43158713/">原文</a>
+      </div>
+      <p class="one-liner">该文用机器学习势和贝叶斯代理引导采样预测有机分子晶体结构，虽对象非蛋白质，但其结构预测与采样算法框架可迁移至蛋白质构象采样，具有方法借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Crystal structure prediction (CSP) of molecular organic solids is a demanding global-optimization problem: the lattice energy is the sum of many weak noncovalent interactions, and their balance leaves numerous candidate packings nearly isoenergetic. In the pi-extended aromatic molecules studied here, that balance is dominated by CH-pi and pi-pi contacts. Stochastic evolutionary searches might be impractical for large and flexible molecules. Here we evaluate machine-learning interatomic potentials as an accurate and efficient energy model for CSP. Using the evolutionary algorithm USPEX, we compared the MACE-OFF machine-learning interatomic potential against the semiempirical density-functional tight-binding method with many-body dispersion corrections (DFTB3-3ob-MBD) for benzene, naphthalene, and phenanthrene. Cell optimizations were performed in LAMMPS and DFTB+, and the structures were reoptimized with the nonlocal rVV10 functional as a common reference. Across the three reference systems, MACE-OFF24 reproduces the rVV10 relative lattice energies more closely and with less systematic bias than the tight-binding approach. For the hole-transporting material N,N,N&#39;,N&#39;-tetrakis(4-methoxyphenyl)anthracene-2,6-diamine (TMPA-An), USPEX fails to locate the experimental structure. To overcome this limitation, we introduce Bayesian Active Crystal Hopping (BACH), a blind search that couples the MACE-OFF23 potential with a Gaussian-process surrogate model that learns in real time which regions of the search space are favorable; BACH predicts the experimental TMPA-An structure, reproducing its molecular packing to within a subangstrom deviation. In 22 blind searches on 21 further molecules, scored with MACE-OFF23 and MACE-OFF24, BACH located the experimental structure in 21 of 22 searches with at least one of the two models (19 with both), and for 9,10-diphenylanthracene and phenazine it located two polymorphs in a single search. These results demonstrate the potential of machine-learning interatomic potentials combined with Bayesian surrogate-guided sampling as an efficient alternative for the crystal structure prediction of large, flexible pi-extended molecular crystals.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">分子有机固体的晶体结构预测（CSP）是一个要求极高的全局优化问题：晶格能是许多弱非共价相互作用之和，而这些相互作用的平衡使得众多候选堆积方式近乎等能。在此处研究的π扩展芳香分子中，这种平衡由CH-π和π-π接触主导。对于大型且柔性的分子，随机进化搜索可能不切实际。在此，我们评估了机器学习原子间势作为CSP的准确且高效的能量模型。利用进化算法USPEX，我们将MACE-OFF机器学习原子间势与含多体色散修正的半经验密度泛函紧束缚方法（DFTB3-3ob-MBD）在苯、萘和菲上进行了比较。晶胞优化在LAMMPS和DFTB+中执行，并以非局域rVV10泛函作为共同参考对结构进行再优化。在三个参考体系中，MACE-OFF24比紧束缚方法更接近地再现了rVV10相对晶格能，且系统偏差更小。对于空穴传输材料N,N,N&#39;,N&#39;-四(4-甲氧基苯基)蒽-2,6-二胺（TMPA-An），USPEX未能定位实验结构。为克服此限制，我们引入了贝叶斯主动晶体跳跃（BACH），这是一种盲搜索方法，将MACE-OFF23势与高斯过程代理模型耦合，该模型实时学习搜索空间的哪些区域是有利的；BACH预测了实验TMPA-An结构，其分子堆积再现偏差在亚埃级以内。在针对另外21个分子的22次盲搜索中，使用MACE-OFF23和MACE-OFF24评分，BACH在22次搜索中的21次中至少使用两种模型之一定位了实验结构（其中19次两种模型均成功），并且对于9,10-二苯基蒽和吩嗪，它在单次搜索中定位了两种多晶型。这些结果表明，机器学习原子间势与贝叶斯代理引导采样相结合，可作为大型、柔性π扩展分子晶体结构预测的高效替代方案。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Bayesian Active Crystal Hopping: Machine-Learned Potentials and Surrogate-Guided Sampling for Crystal Structure Prediction of pi-Extended Organic Molecules</li>
+<li><strong>作者</strong>：Flores, Raul; Campos Almazan, Mara Ibeth; Sanchez-Bojorge, Nora Aydee; Landeros Martinez, Linda Lucila; Palomares Baez, Juan Pedro; Rodriguez Valdez, Luz Maria</li>
+<li><strong>单位</strong>：未提供（基于作者姓名推测为墨西哥机构，具体单位未在摘要中给出）</li>
+<li><strong>期刊/平台</strong>：Journal of Chemical Theory and Computation</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-09）</li>
+<li><strong>论文类型</strong>：方法学 + 应用研究</li>
+<li><strong>领域</strong>：晶体结构预测（CSP）× 机器学习势函数 × 贝叶斯主动学习</li>
+<li><strong>关键词</strong>：Crystal structure prediction, machine-learned potentials, MACE-OFF, USPEX, Gaussian process surrogate, pi-extended organic molecules</li>
+<li><strong>DOI/arXiv</strong>：10.1021/acs.jctc.6c01715</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（涉及苯、萘、菲、TMPA-An 及 21 个额外分子的晶体结构数据）</li>
+<li><strong>阅读日期</strong>：2026-12-10</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI/物理模拟」中的<strong>结构预测</strong>子方向，但对象为有机分子晶体而非蛋白质。其核心方法——机器学习势函数（MACE-OFF）替代半经验量子化学方法作为能量模型，以及贝叶斯高斯过程代理模型引导的主动采样（BACH）——在方法论上可直接迁移至蛋白质构象采样、蛋白质-配体结合构象搜索、以及 AlphaFold 后处理中的构象精修等任务。该文展示了「ML 势 + 代理模型引导搜索」在全局优化问题中的高效性，对蛋白质构象系综生成和柔性对接具有直接借鉴意义。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文用 MACE-OFF 机器学习势函数替代 DFTB3-3ob-MBD 半经验方法作为晶体结构预测的能量模型，并针对 USPEX 进化算法在大而柔性分子上失效的问题，提出贝叶斯主动晶体跳跃（BACH）方法——用高斯过程代理模型实时学习搜索空间有利区域——在 22 次盲搜中 21 次定位到实验晶体结构，对 TMPA-An 的预测偏差在亚埃级。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：对于 pi-扩展有机分子（如空穴传输材料 TMPA-An），如何高效且准确地预测其晶体结构？现有进化算法（USPEX）在大而柔性分子上无法定位实验结构。</li>
+<li><strong>为什么重要</strong>：有机分子晶体的结构决定其光电性质（如空穴迁移率），CSP 是材料设计的关键前置步骤。pi-扩展芳香分子的晶格能由大量弱非共价相互作用（CH-pi、pi-pi）平衡决定，候选堆积近乎等能，全局优化极其困难。</li>
+<li><strong>现有方法为何不足</strong>：DFTB3-3ob-MBD 半经验方法在能量精度上有系统偏差；USPEX 进化算法在分子尺寸增大、柔性增加时搜索效率急剧下降，无法找到实验结构。</li>
+<li><strong>精确研究问题</strong>：Can a machine-learned interatomic potential (MACE-OFF) combined with a Gaussian-process surrogate-guided sampling strategy (BACH) locate the experimental crystal structures of large, flexible pi-extended organic molecules more reliably than evolutionary search with semiempirical tight-binding?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络部分基于本文框架，部分经外部核验，具体见各条标注）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>力场时代</td>
+<td>通用力场（如 CHARMM, OPLS）</td>
+<td>计算快</td>
+<td>精度不足，无法区分近等能堆积</td>
+<td>背景（经外部核验）</td>
+</tr>
+<tr>
+<td>半经验/QM 时代</td>
+<td>DFTB3-3ob-MBD, DFT-D</td>
+<td>精度优于力场</td>
+<td>计算成本高，系统偏差存在</td>
+<td>本文对比基线（经外部核验）</td>
+</tr>
+<tr>
+<td>ML 势时代</td>
+<td>MACE-OFF, NequIP, ANI</td>
+<td>精度接近 DFT，成本接近力场</td>
+<td>训练域外泛化风险</td>
+<td>本文核心能量模型（经外部核验）</td>
+</tr>
+<tr>
+<td>搜索算法</td>
+<td>USPEX（进化算法）</td>
+<td>对小分子有效</td>
+<td>大柔性分子搜索效率低</td>
+<td>本文对比基线（经外部核验）</td>
+</tr>
+<tr>
+<td>代理引导搜索</td>
+<td>Bayesian optimization, active learning</td>
+<td>样本效率高</td>
+<td>需可靠代理模型</td>
+<td>本文 BACH 方法（本文框架）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：将 ML 势（MACE-OFF）与贝叶斯代理引导采样（BACH）结合，在能量精度和搜索效率两个维度同时超越「半经验势 + 进化算法」的组合。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能量模型精度不足</td>
+<td>DFTB3-3ob-MBD 对 rVV10 参考能量有系统偏差</td>
+<td>半经验方法对非共价相互作用的描述有限</td>
+<td>摘要：MACE-OFF24 比 tight-binding 更接近 rVV10 且偏差更小</td>
+</tr>
+<tr>
+<td>搜索算法失效</td>
+<td>USPEX 无法定位 TMPA-An 实验结构</td>
+<td>大而柔性分子的构象空间巨大，进化算子效率低</td>
+<td>摘要：USPEX fails to locate the experimental structure for TMPA-An</td>
+</tr>
+<tr>
+<td>近等能堆积难以区分</td>
+<td>大量候选堆积能量差极小</td>
+<td>晶格能是弱相互作用之和，平衡微妙</td>
+<td>摘要：numerous candidate packings nearly isoenergetic</td>
+</tr>
+<tr>
+<td>计算成本高</td>
+<td>半经验方法在大体系上昂贵</td>
+<td>每步能量评估需量子化学计算</td>
+<td>摘要：Stochastic evolutionary searches might be impractical for large and flexible molecules</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+- 用 MACE-OFF ML 势替代 DFTB3-3ob-MBD 作为 CSP 的能量模型
+- 用高斯过程（GP）代理模型实时学习搜索空间中的有利区域，引导采样（BACH）
+- 在 USPEX 进化算法框架内对比两种能量模型；在 BACH 中完全替换搜索策略</p>
+<p><strong>2) 核心洞察</strong>：
+- ML 势（MACE-OFF）在保持接近 DFT 精度的同时，计算成本降低数个量级，使得大规模搜索可行
+- 进化算法（USPEX）的遗传算子（交叉、变异）在柔性大分子上效率低，而<strong>主动学习代理模型</strong>可以更直接地利用已评估点的信息，实时聚焦于有希望的晶格区域
+- GP 代理模型的不确定性估计天然适合「探索-利用」平衡，避免在无望区域浪费计算</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 在全局优化问题中，<strong>能量模型的成本-精度权衡</strong>与<strong>搜索策略的样本效率</strong>是两个正交的维度，需要同时优化
+- 当进化算法等通用搜索策略在特定问题域失效时，<strong>任务定制的代理引导采样</strong>往往更有效
+- ML 势的「训练域外」风险可以通过与参考方法（如 rVV10）的交叉验证来管理</p>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：分子二维结构（SMILES 或类似表示）、实验晶体结构（用于验证）
+<strong>输出</strong>：预测的晶体结构（晶格参数 + 分子构象 + 堆积方式）</p>
+<p><strong>模块</strong>：
+1. <strong>能量模型</strong>：MACE-OFF23 / MACE-OFF24 ML 势（对比：DFTB3-3ob-MBD）
+2. <strong>搜索引擎</strong>：USPEX（进化算法）或 BACH（GP 代理引导采样）
+3. <strong>结构优化</strong>：LAMMPS（ML 势）和 DFTB+（DFTB3）中的晶胞优化
+4. <strong>参考精修</strong>：非局域 rVV10 泛函对候选结构重优化
+5. <strong>代理模型</strong>：高斯过程回归，实时学习能量面</p>
+<p><strong>训练</strong>：MACE-OFF 为预训练模型（未在本文中重新训练）；GP 代理在搜索过程中在线更新
+<strong>工具</strong>：USPEX, LAMMPS, DFTB+, GP 实现（具体库未提供）
+<strong>假设</strong>：
+- MACE-OFF 在 pi-扩展芳香分子上的泛化能力足够
+- rVV10 是可靠的参考能量
+- GP 代理的核函数能捕捉晶格能量面的相关性结构</p>
+<p><strong>文字流程</strong>：
+1. 对目标分子，用 USPEX 生成初始候选晶体结构种群
+2. 用 MACE-OFF（或 DFTB3-3ob-MBD）在 LAMMPS（或 DFTB+）中优化晶胞
+3. 对优化后的结构，用 rVV10 重优化作为参考能量
+4. 在 BACH 中：GP 代理从已评估结构中学习，预测未探索区域，选择下一个采样点（平衡探索-利用）
+5. 重复直到收敛或达到预算
+6. 对最终候选集，比较相对晶格能与实验结构</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MACE-OFF ML 势</td>
+<td>快速准确评估晶格能</td>
+<td>替代 DFTB3 以降低计算成本并提高精度</td>
+<td>输入：原子坐标+种类；输出：能量/力</td>
+<td>摘要：MACE-OFF24 比 DFTB3 更接近 rVV10</td>
+<td>预期：能量精度下降，搜索可能收敛到错误堆积（未实测）</td>
+</tr>
+<tr>
+<td>USPEX 进化算法</td>
+<td>全局搜索候选结构</td>
+<td>标准 CSP 工具</td>
+<td>输入：分子结构；输出：候选晶体</td>
+<td>摘要：对 TMPA-An 失败</td>
+<td>保留但被 BACH 替代</td>
+</tr>
+<tr>
+<td>GP 代理模型</td>
+<td>实时学习有利区域</td>
+<td>引导采样避免盲目搜索</td>
+<td>输入：已评估结构+能量；输出：未探索点的预测均值/方差</td>
+<td>摘要：BACH 成功预测 TMPA-An</td>
+<td>预期：搜索效率大幅下降，可能无法找到实验结构（未实测）</td>
+</tr>
+<tr>
+<td>rVV10 重优化</td>
+<td>提供参考能量</td>
+<td>统一比较基准</td>
+<td>输入：候选结构；输出：精修后能量</td>
+<td>摘要：作为 common reference</td>
+<td>预期：能量排序可能改变，影响最终选择（未实测）</td>
+</tr>
+<tr>
+<td>LAMMPS/DFTB+</td>
+<td>晶胞优化</td>
+<td>松弛候选结构</td>
+<td>输入：初始结构；输出：局部最小结构</td>
+<td>摘要：cell optimizations performed</td>
+<td>预期：无此模块则候选结构未松弛，能量不可比（未实测）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>消融效应说明</strong>：摘要中未提供系统消融实验数据。BACH 相对 USPEX 的成功是整体对比，未单独消融 GP 或 ML 势的贡献。</p>
+<h2>09 关键公式符号</h2>
+<p>本文为方法学应用论文，摘要中未给出具体公式。基于方法性质，可推断以下关键组件（[Analysis] 标注）：</p>
+<ol>
+<li>
+<p><strong>GP 预测均值与方差</strong>（BACH 核心）：
+   - 均值：μ(x) = k(x, X) [K + σ²I]⁻¹ y
+   - 方差：σ²(x) = k(x,x) - k(x,X) [K + σ²I]⁻¹ k(X,x)
+   - 其中 X 为已评估结构，y 为对应能量，K 为核矩阵，k 为核函数（如 Matern 或 RBF）
+   - 用途：选择下一个采样点（如最大化期望改进 EI 或 UCB）</p>
+</li>
+<li>
+<p><strong>晶格能</strong>（ML 势输出）：
+   - E_lattice = E_crystal - E_isolated_molecule（每个分子的晶格能）
+   - 用途：比较候选结构的相对稳定性</p>
+</li>
+<li>
+<p><strong>RMSD 或类似结构偏差度量</strong>（预测 vs 实验）：
+   - 摘要提到 "subangstrom deviation"，具体度量未给出</p>
+</li>
+</ol>
+<p><em>（注：以上公式为基于方法名称的推断，原文摘要未提供具体数学形式）</em></p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- 参考体系：苯（benzene）、萘（naphthalene）、菲（phenanthrene）
+- 目标体系：TMPA-An（N,N,N',N'-tetramethyl-N,N'-diphenyl-anthracene-2,6-diamine 的变体，具体为四(4-甲氧基苯基)取代）
+- 额外验证：21 个额外分子（具体列表未提供）</p>
+<p><strong>规模</strong>：22 次盲搜（1 次 TMPA-An + 21 个额外分子）
+<strong>指标</strong>：相对晶格能（与 rVV10 参考比较）、预测结构 vs 实验结构的偏差（亚埃级）
+<strong>基线</strong>：DFTB3-3ob-MBD + USPEX
+<strong>预算</strong>：未提供（计算资源、时间未说明）
+<strong>骨干/仪器</strong>：未提供（计算集群信息缺失）
+<strong>Oracle 输入</strong>：rVV10 泛函作为参考能量（非 oracle，但作为精修标准）
+<strong>评测协议</strong>：盲搜（blind search）——即不预先知道实验结构，搜索后与实验对比</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三分子能量精度对比</td>
+<td>MACE-OFF 比 DFTB3 更接近 rVV10</td>
+<td>苯、萘、菲；MACE-OFF24 vs DFTB3-3ob-MBD</td>
+<td>MACE-OFF24 更接近且偏差更小</td>
+<td>ML 势在 pi-扩展芳香分子上能量精度优于半经验方法</td>
+<td>仅三个小体系，不能推广到所有 pi-扩展分子</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>TMPA-An 盲搜</td>
+<td>BACH 能找到实验结构</td>
+<td>BACH vs USPEX</td>
+<td>USPEX 失败，BACH 成功（亚埃级偏差）</td>
+<td>BACH 对柔性大分子有效</td>
+<td>单一分子，不能证明普适性</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>21 分子扩展验证</td>
+<td>BACH 的普适性</td>
+<td>22 次盲搜，21 个额外分子</td>
+<td>21/22 次至少一个模型成功</td>
+<td>BACH 在多数情况下有效</td>
+<td>未说明失败的 1 次是哪个分子、为何失败</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>多晶型发现</td>
+<td>BACH 能发现多个多晶型</td>
+<td>9,10-二苯基蒽、吩嗪</td>
+<td>各发现 2 个多晶型</td>
+<td>BACH 能探索多个能量极小</td>
+<td>未说明多晶型的相对稳定性或实验验证</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文结论仅适用于 pi-扩展有机分子晶体结构预测，不直接适用于蛋白质、无机晶体或共价有机框架。</li>
+<li><strong>Oracle/真值输入</strong>：rVV10 作为参考能量，但 rVV10 本身是近似泛函，不是实验真值。预测结构的验证依赖实验晶体结构。</li>
+<li><strong>端到端状态</strong>：BACH 是端到端的盲搜流程，但依赖预训练的 MACE-OFF 势，未在本文中重新训练。</li>
+<li><strong>算力成本</strong>：未提供具体计算成本数据，无法评估「高效」的定量含义。</li>
+<li><strong>历史数据依赖</strong>：MACE-OFF 的训练数据域可能影响其在特定分子上的表现；21 个额外分子的选择标准未说明。</li>
+<li><strong>最难情形</strong>：未讨论 BACH 失败的 1 次搜索的具体原因；未测试更大分子（如 &gt;50 重原子）或高柔性分子。</li>
+<li><strong>不确定性</strong>：未提供误差棒、多次重复搜索的稳定性分析、或对 GP 超参数的敏感性分析。</li>
+<li><strong>群体边界</strong>：结论限于「pi-扩展芳香分子」，对含杂原子、极性基团或氢键供体/受体的分子可能不适用。</li>
+</ul>
+<p><strong>有边界的复述</strong>：在 22 次盲搜中，BACH 结合 MACE-OFF 势在 21 次中定位到与实验一致的晶体结构（亚埃级偏差），优于 USPEX 结合 DFTB3 的表现；该结论限于所测试的 pi-扩展芳香分子集合，且依赖 rVV10 作为参考能量标准。</p>
+<h2>12 作者自认局限</h2>
+<p>在提供的摘要材料中，作者未明确列出局限性。摘要仅以 "These results demonstrate the potential..." 结尾，未讨论方法缺陷。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 摘要提到 "Stochastic evolutionary searches might be impractical for large and flexible molecules"——这暗示作者认为进化算法在更大体系上可能失效，但未明确说明 BACH 在更大体系上的表现。
+- 摘要仅报告了成功案例（21/22），未讨论失败案例的细节。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅 3 个参考分子用于能量精度对比</td>
+<td>苯、萘、菲是刚性小分子，不能代表柔性大分子的能量面复杂性</td>
+<td>能量精度结论可能过度外推</td>
+<td>在 TMPA-An 及 21 个额外分子上直接比较 MACE-OFF 与 DFTB3 的 rVV10 偏差</td>
+<td>摘要：对比仅在三个 reference systems 上进行</td>
+</tr>
+<tr>
+<td>21/22 成功率未报告失败案例</td>
+<td>失败的 1 次可能揭示方法边界（如特定官能团、特定堆积模式）</td>
+<td>理解失败模式对方法改进至关重要</td>
+<td>要求作者提供失败分子的结构特征分析</td>
+<td>摘要：未说明失败案例</td>
+</tr>
+<tr>
+<td>未报告计算成本对比</td>
+<td>「高效」的 claim 缺乏定量支撑</td>
+<td>若 BACH 计算成本高于 USPEX，则实用性存疑</td>
+<td>对比两种方法达到相同精度所需的 CPU 小时数</td>
+<td>摘要：未提供成本数据</td>
+</tr>
+<tr>
+<td>GP 代理模型与 ML 势的耦合方式未说明</td>
+<td>代理模型是在 ML 势能量上学习还是 rVV10 能量上学习？两者差异可能影响搜索</td>
+<td>影响方法可复现性</td>
+<td>阅读全文 Methods 节</td>
+<td>摘要：未提供细节</td>
+</tr>
+<tr>
+<td>多晶型发现的验证不足</td>
+<td>找到 2 个多晶型但未说明其能量差、动力学稳定性或实验验证</td>
+<td>多晶型预测的可靠性存疑</td>
+<td>检查多晶型的能量排序是否与实验热力学稳定性一致</td>
+<td>摘要：仅提及 "located two polymorphs"</td>
+</tr>
+<tr>
+<td>未与更先进的 CSP 方法对比</td>
+<td>未对比如 AIRSS、随机采样+DFT、或其它 ML 势+进化算法组合</td>
+<td>无法判断 BACH 的相对优势</td>
+<td>在相同分子集上运行多种 CSP 方法对比</td>
+<td>摘要：仅对比 USPEX+DFT B3</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>ML 势 + 代理引导采样是全局优化的强组合</strong>：MACE-OFF 提供快速能量评估，GP 代理提供搜索方向引导。这一组合可迁移至蛋白质构象采样——用 ML 势（如 MACE 或 NequIP 训练的蛋白质势）替代显式溶剂 MD，用 GP 代理引导采样低能构象。</p>
+</li>
+<li>
+<p><strong>进化算法在柔性大分子上的失效是普遍问题</strong>：蛋白质的构象搜索同样面临「维度灾难」，交叉/变异算子在高维柔性体系中效率低。BACH 的「在线学习有利区域」策略可迁移至蛋白质 loop 建模或无序蛋白构象采样。</p>
+</li>
+<li>
+<p><strong>能量模型的系统偏差比随机误差更致命</strong>：DFTB3 的偏差导致 USPEX 收敛到错误结构，而 MACE-OFF 的低偏差使搜索更可靠。对蛋白质而言，选择低系统偏差的能量模型（如 AlphaFold 的 pLDDT 或 ML 势）比追求单点精度更重要。</p>
+</li>
+<li>
+<p><strong>盲搜 + 实验验证是 CSP 的黄金标准</strong>：本文的「盲搜」协议（不预先知道答案）值得蛋白质结构预测借鉴——避免在已知结构上过拟合评估。</p>
+</li>
+<li>
+<p><strong>多晶型发现能力暗示能量面的多极小结构</strong>：BACH 在单次搜索中发现 2 个多晶型，说明 GP 代理能有效探索多个能量盆地。对蛋白质，这提示可用类似方法探索构象系综的多个亚态。</p>
+</li>
+<li>
+<p><strong>参考方法（rVV10）的选择影响结论</strong>：所有能量对比都依赖 rVV10 作为「真相」，但 rVV10 本身有误差。在蛋白质领域，类似地需要明确「参考真相」是什么（实验结构？高精度 QM？）。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>MACE 势族</strong>：MACE-OFF 是 MACE（Message Passing Neural Network with Atomic Cluster Expansion）的有机分子版本。MACE 架构（Batatia et al., 2022, NeurIPS）在分子和材料领域已展示高精度。本文将其应用于 CSP，验证了其在弱相互作用体系上的可靠性。</li>
+<li><strong>GP 主动学习在材料设计中的应用</strong>：贝叶斯优化/主动学习在材料发现中已有广泛应用（如 Snoek et al., 2012; Lookman et al., 2019）。本文的创新在于将 GP 引导直接嵌入 CSP 的搜索循环，而非用于超参数优化。</li>
+<li><strong>USPEX</strong>：Oganov 等人的进化算法（Oganov &amp; Glass, 2006, J. Chem. Phys.）是 CSP 的经典工具。本文指出其在柔性大分子上的局限，与文献中「进化算法适合刚性小分子」的经验一致。</li>
+<li><strong>DFTB3-3ob-MBD</strong>：DFTB3 是半经验 DFT 的常用选择，MBD 色散修正对分子晶体重要。本文将其作为对比基线，与 Grimme 等人的工作（如 DFT-D3/D4）形成对照。</li>
+<li><strong>与蛋白质结构预测的联系</strong>：AlphaFold 2（Jumper et al., 2021, Nature）解决了单链折叠，但多构象、柔性区域和共折叠仍是开放问题。本文的「ML 势 + 代理引导采样」框架可类比为「AlphaFold 后处理 + 构象搜索」的替代方案。</li>
+<li><strong>候选方向</strong>：将 BACH 的 GP 引导策略与 AlphaFold 的 pLDDT 置信度结合，用于多构象蛋白质结构采样；或将 MACE 势用于蛋白质-配体结合构象的快速筛选。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：BACH-Protein：贝叶斯主动构象跳跃用于柔性蛋白质 loop 采样
+   - <strong>来源局限/观察</strong>：本文 BACH 在柔性有机分子上优于进化算法；蛋白质 loop 同样柔性高维，现有 MD 采样耗时
+   - <strong>核心假设</strong>：GP 代理引导的主动采样能比 MD 或进化算法更快找到蛋白质 loop 的低能构象
+   - <strong>初步方法</strong>：用 MACE 蛋白质势（或 AlphaFold 能量）评估构象，GP 代理学习 Ramachandran 空间或主链二面角空间，迭代采样
+   - <strong>验证方式</strong>：在已知 loop 结构的蛋白质集上盲搜，比较与实验结构的 RMSD 和采样效率
+   - <strong>可能的失败模式</strong>：GP 核函数难以捕捉蛋白质能量面的长程相关性；ML 势在 loop 区域的精度不足
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：AlphaFold-Guided Bayesian Hopping for Protein-Ligand Binding Pose Prediction
+   - <strong>来源局限/观察</strong>：本文展示了「ML 势 + 代理引导」在全局优化中的威力；蛋白质-配体对接的构象搜索同样面临高维问题
+   - <strong>核心假设</strong>：用 AlphaFold 的 pLDDT 或 AF2 能量作为代理信号，GP 引导采样配体结合构象，可超越传统对接软件
+   - <strong>初步方法</strong>：将配体放置在蛋白结合口袋，用 AF2 或 ML 势评估，GP 学习配体扭转角和位置空间
+   - <strong>验证方式</strong>：在 PDBbind 数据集上对比 Glide/Vina 的对接成功率
+   - <strong>可能的失败模式</strong>：AF2 对配体结合构象的区分度不足；GP 在高维扭转空间中的样本效率下降
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Multi-Objective Bayesian Crystal Hopping for Polymorph Ranking
+   - <strong>来源局限/观察</strong>：本文 BACH 发现 2 个多晶型但未讨论相对稳定性；多晶型预测需要同时优化能量和动力学稳定性
+   - <strong>核心假设</strong>：多目标 GP（能量 + 晶格动力学指标）能更可靠地排序多晶型
+   - <strong>初步方法</strong>：在 BACH 框架中引入多目标采集函数（如 EHVI），同时优化晶格能和声子稳定性
+   - <strong>验证方式</strong>：在已知多晶型的分子集上测试排序准确率
+   - <strong>可能的失败模式</strong>：动力学稳定性计算成本高，抵消 ML 势的加速收益
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Transferable ML Potentials for pi-Extended Semiconductors: Domain Adaptation from Small Aromatics
+   - <strong>来源局限/观察</strong>：本文 MACE-OFF 在苯、萘、菲上验证，但 TMPA-An 更大；ML 势的跨尺寸泛化是关键
+   - <strong>核心假设</strong>：在小芳香分子上训练的 MACE 势可通过微调迁移至更大 pi-扩展分子
+   - <strong>初步方法</strong>：用本文数据微调 MACE-OFF，测试在更大寡聚物上的晶格能精度
+   - <strong>验证方式</strong>：对比微调前后在 TMPA-An 及更大分子上的 rVV10 偏差
+   - <strong>可能的失败模式</strong>：pi-扩展分子的电子效应（如电荷转移）超出小分子训练域
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Uncertainty-Aware Active Learning for Crystal Structure Prediction under Noisy Energy Oracles
+   - <strong>来源局限/观察</strong>：本文 GP 代理假设能量评估无噪声；实际中 ML 势有预测不确定性
+   - <strong>核心假设</strong>：将 ML 势的不确定性传播到 GP 代理，可提高搜索鲁棒性
+   - <strong>初步方法</strong>：用 MACE 的 ensemble 方差作为噪声项，修改 GP 似然函数
+   - <strong>验证方式</strong>：在含噪声能量评估的模拟基准上对比 BACH 变体
+   - <strong>可能的失败模式</strong>：不确定性估计不可靠时，噪声建模反而降低性能
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose that machine-learned interatomic potentials (MACE-OFF) combined with a Bayesian surrogate-guided sampling method (BACH) provide an efficient and accurate approach for crystal structure prediction (CSP) of pi-extended organic molecules, outperforming a semiempirical tight-binding method in energy accuracy and successfully predicting experimental structures for a set of test molecules.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no numerical data, methodological details, or statistical analyses are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, computational details, benchmark datasets, uncertainty quantification, and code/data availability statements</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially valuable contribution to the field of crystal structure prediction, addressing a real bottleneck for large, flexible pi-conjugated molecules. The proposed combination of a machine-learned potential with an active-learning surrogate is conceptually appealing and the reported success rate (21 of 22 searches) is striking. However, the abstract alone provides insufficient detail to assess the robustness of the methodology, the validity of the comparisons, or the generalizability of the claims. Several key technical aspects, including the treatment of polymorphs, the definition of "success," and the statistical significance of the results, remain unclear. The work is likely of interest to computational chemists and materials scientists, but the evidence base is too thin to establish the case at the level required for a high-impact journal.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational chemists and materials scientists working on organic crystal structure prediction, machine-learned interatomic potentials, and organic electronics. The work is also relevant to researchers developing surrogate-based optimization methods for materials discovery. The potential to predict polymorphs of pi-extended molecules is of direct interest to the organic semiconductor community.</li>
+<li><strong>Major strengths</strong> The problem addressed is important and timely. The proposed BACH method is a novel combination of existing tools (MACE-OFF potentials and Gaussian-process surrogates) applied to a challenging problem. The reported success rate across multiple blind searches is impressive, if reproducible. The comparison against a well-established semiempirical method (DFTB3-3ob-MBD) provides a useful benchmark.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "BACH predicts the experimental TMPA-An structure, reproducing its molecular packing to within a subangstrom deviation" and "BACH located the experimental structure in 21 of 22 searches"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract reports a high success rate but provides no definition of what constitutes a "successful" prediction. It is unclear whether success means finding the experimental structure as the global minimum, finding it within a certain energy window, or finding it at all during the search. The "subangstrom deviation" for TMPA-An is mentioned but no metric (e.g., RMSD over molecular positions, cell parameters, or powder pattern) is specified. Without these definitions, the success rate is not interpretable.</li>
+<li><strong>Why it matters</strong> In CSP, the distinction between finding a structure and finding the thermodynamically most stable structure is critical. If BACH merely locates the experimental structure as one of many candidates, the claim of "prediction" is weakened. The lack of a clear success criterion undermines the central claim of the paper.</li>
+<li><strong>Resolution test</strong> The authors must define the success metric (e.g., RMSD threshold, energy ranking) and report the energy ranking of the experimental structure among all predicted candidates for each of the 22 searches.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological transparency</li>
+<li><strong>Claim pointer</strong> "USPEX fails to locate the experimental structure" for TMPA-An, and BACH is introduced as a "blind search"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract states that USPEX fails for TMPA-An but does not explain why. It is unclear whether the failure is due to the energy model (DFTB3-3ob-MBD), the search algorithm, or the computational budget. The comparison between USPEX and BACH is therefore confounded: BACH uses a different potential (MACE-OFF23) and a different search strategy. The claim that BACH overcomes the limitation of USPEX is not established without a controlled comparison.</li>
+<li><strong>Why it matters</strong> The central methodological claim is that the combination of MACE-OFF and BACH is superior to existing approaches. Without isolating the contribution of the surrogate model from the change in potential, the reader cannot determine which component is responsible for the improved performance.</li>
+<li><strong>Resolution test</strong> The authors should report USPEX results using MACE-OFF23 (or MACE-OFF24) on TMPA-An, and BACH results using DFTB3-3ob-MBD, to isolate the effects of the potential and the search algorithm.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> "In 22 blind searches on 21 further molecules, BACH located the experimental structure in 21 of 22 searches"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract reports results on 21 molecules but does not describe the diversity of this test set. It is unclear whether these molecules are similar in size, flexibility, or functional groups to TMPA-An, or whether they represent a broad range of pi-extended systems. The claim of generalizability is therefore not assessable.</li>
+<li><strong>Why it matters</strong> If the test set is biased toward molecules with similar packing motifs or similar energy landscapes, the reported success rate may not transfer to other systems. The abstract's final claim of "an efficient alternative for the crystal structure prediction of large, flexible pi-extended molecular crystals" requires evidence of diversity in the test set.</li>
+<li><strong>Resolution test</strong> The authors should provide a table of the 21 molecules with key descriptors (molecular weight, number of rotatable bonds, space group of the experimental structure) and discuss the range of packing motifs covered.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Statistical robustness</li>
+<li><strong>Claim pointer</strong> "MACE-OFF24 reproduces the rVV10 relative lattice energies more closely and with less systematic bias than the tight-binding approach"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract reports that MACE-OFF24 outperforms DFTB3-3ob-MBD for three molecules (benzene, naphthalene, phenanthrene) but provides no quantitative metrics (e.g., mean absolute error, maximum error, correlation coefficient) or uncertainty estimates. With only three test systems, the statistical significance of this comparison is questionable.</li>
+<li><strong>Why it matters</strong> The choice of energy model is foundational to the CSP workflow. If the superiority of MACE-OFF24 over DFTB3-3ob-MBD is not robustly established, the subsequent results may be built on a weak foundation.</li>
+<li><strong>Resolution test</strong> The authors should report error metrics for each molecule and for the combined set, along with a discussion of whether the differences are within the expected accuracy of the reference method (rVV10).</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The term "blind search" is used but not defined. It is unclear whether this means the search was conducted without knowledge of the experimental structure, or whether it refers to a specific algorithmic feature.</li>
+<li><strong>Required correction</strong> Define "blind search" in the methods section, clarifying whether the experimental structure was withheld during the search and only used for post-hoc validation.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Software and parameters</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract mentions specific software (USPEX, LAMMPS, DFTB+) and methods (MACE-OFF23, MACE-OFF24, DFTB3-3ob-MBD, rVV10) but provides no version numbers, parameter settings, or convergence criteria.</li>
+<li><strong>Required correction</strong> Provide full computational details in the methods section, including software versions, basis sets, k-point grids, and convergence thresholds.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Polymorph prediction</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract states that for 9,10-diphenylanthracene and phenazine, BACH located two polymorphs in a single search. It is unclear whether these are known polymorphs or new predictions, and whether they are energetically competitive with the experimental structure.</li>
+<li><strong>Required correction</strong> Clarify whether the two polymorphs are previously known, and report their relative energies and structural similarity to the experimental form.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Accessibility</li>
+<li><strong>Affected element</strong> Data availability</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> No statement is made about the availability of the BACH code, the MACE-OFF potentials, or the training data for the surrogate model.</li>
+<li><strong>Required correction</strong> Include a data and code availability statement, as is standard for computational method papers.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (success criteria undefined), R1-M2 (confounded comparison between USPEX and BACH), R1-M3 (test set diversity not described), R1-M4 (insufficient statistical evidence for energy model comparison)</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li><strong>Originality</strong> The combination of a machine-learned potential with an active-learning surrogate for CSP is a novel contribution, though each component is established in its own field. The originality is moderate to high, but the abstract does not clearly articulate how this differs from prior surrogate-guided CSP approaches.</li>
+<li><strong>Scientific importance</strong> The problem of CSP for large, flexible pi-conjugated molecules is of significant importance to organic electronics and pharmaceutical materials. If the method is robust, it could have broad impact. However, the importance is not fully established without evidence of generalizability beyond the reported test set.</li>
+<li><strong>Interdisciplinary readership</strong> The work bridges machine learning, computational chemistry, and materials science. The abstract is written in a way that is accessible to these communities, but the lack of methodological detail limits its utility to readers who are not already experts in CSP.</li>
+<li><strong>Technical soundness</strong> The technical approach is plausible, but the abstract provides insufficient detail to assess soundness. Key issues include the lack of success criteria, the confounded comparison, and the absence of uncertainty quantification.</li>
+<li><strong>Readability for nonspecialists</strong> The abstract is reasonably clear for a specialist audience but uses jargon (e.g., "MACE-OFF," "rVV10," "Gaussian-process surrogate") without explanation. A nonspecialist would struggle to understand the significance of the results.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a promising approach with impressive reported results, but the lack of methodological detail and clear success criteria prevents a supportive recommendation. The authors should be encouraged to resubmit with a revised abstract and full manuscript that addresses the major concerns, particularly the definition of success, the controlled comparison, and the diversity of the test set.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that BACH "predicts" the experimental TMPA-An structure is unsupported without a definition of the success metric and the energy ranking of the predicted structure.</li>
+<li>The claim that BACH located the experimental structure in 21 of 22 searches is unsupported without a description of the test set and the success criteria.</li>
+<li>The claim that MACE-OFF24 is more accurate than DFTB3-3ob-MBD is unsupported without quantitative error metrics and uncertainty estimates.</li>
+<li>The claim that the method is "efficient" is unsupported without any timing or computational cost data.</li>
+<li>The claim that the method is applicable to "large, flexible" molecules is unsupported without evidence that the test set includes such molecules beyond TMPA-An.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

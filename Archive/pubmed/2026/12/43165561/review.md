@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no full text, figures, or supplementary materials provided
+- **Shared manuscript claim summary** The authors propose that alpha-hemolysin (alphaHL) achieves exceptional membrane stability through a previously unrecognized dual-anchor mechanism, in which two regions of the rim domain, in addition to the known transmembrane beta-barrel stem, interact with the lipid bilayer and contribute to nanomechanical stability. This claim is supported by single-molecule force spectroscopy (SMFS), atomic force microscopy (AFM), molecular dynamics (MD) simulations, and protein engineering experiments.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or numerical data provided
+- **Missing materials affecting confidence** Full manuscript, experimental methods, statistical analyses, force spectroscopy data, MD simulation parameters, mutation details, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially significant revision to the current understanding of alphaHL membrane stability, proposing a dual-anchor mechanism that extends beyond the classical stem-centric model. The combination of single-molecule force spectroscopy, MD simulations, and mutagenesis is appropriate and potentially powerful. However, the abstract alone provides insufficient quantitative detail to evaluate the robustness of the claims. The identification of six unfolding intermediates and the attribution of three to rim domain regions are central claims that require direct experimental evidence, which is not visible in the abstract. The mutation and truncation experiments are described qualitatively, and the magnitude of the reported free energy barrier changes is not given. The work is likely to interest the nanopore and protein engineering communities, but the case for the dual-anchor mechanism is not fully established from the provided material.
+- **Who would be interested in the results, and why** Researchers in membrane protein biophysics, pore-forming toxin biology, and single-molecule force spectroscopy. The nanopore biotechnology community would be particularly interested, as the proposed mechanism offers a new design principle for engineering robust nanopores. Structural biologists studying protein-lipid interactions and protein stability would also find the results relevant.
+- **Major strengths** The study addresses a long-standing puzzle in a well-studied protein, namely the origin of alphaHL's exceptional stability. The use of orthogonal methods (SMFS, AFM, MD, and mutagenesis) is methodologically strong. The proposed dual-anchor mechanism is conceptually novel and testable. The potential translational relevance for nanopore engineering adds significance.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "AFM-SMFS reveals six sequential unfolding intermediates, and remarkably, half of them originate not from the beta-barrel but from two membrane-interacting regions of the rim domain."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states that three of six unfolding intermediates originate from rim domain regions, but no experimental data are shown to support this assignment. The identification of unfolding intermediates and their structural origins requires careful correlation between force spectroscopy features and specific protein regions, typically achieved through mutagenesis or truncation controls. The abstract does not describe how this assignment was made or validated.
+  - **Why it matters** This is the central claim of the paper. If the assignment of unfolding intermediates to rim domain regions is incorrect or ambiguous, the dual-anchor mechanism is not supported. The claim must be backed by direct, quantitative evidence.
+  - **Resolution test** Provide representative force-distance curves with annotated unfolding intermediates, and demonstrate through targeted mutations or truncations that the assigned intermediates shift or disappear as predicted. Statistical comparison of unfolding forces and step sizes between wild-type and mutant proteins is required.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Quantitative support
+  - **Claim pointer** "Targeted glycine mutations within these regions lower the unfolding free energy barrier significantly, demonstrating their direct contribution to stability."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports a significant lowering of the unfolding free energy barrier but provides no numerical values, no statistical measures, and no description of the mutation design. The magnitude of the effect and its consistency across replicates are not assessable.
+  - **Why it matters** The claim of direct contribution to stability rests on the quantitative comparison of free energy barriers. Without effect sizes, confidence intervals, and statistical tests, the significance of the reported changes cannot be evaluated.
+  - **Resolution test** Report the unfolding free energy barrier values for wild-type and each mutant, with standard errors and p-values. Describe the mutation design rationale and confirm that mutations do not globally destabilize the protein.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim scope
+  - **Claim pointer** "Even upon extensive truncation of the beta-barrel, the rim anchor maintains membrane attachment, establishing a cooperative interplay between the two domains."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract claims that rim anchor maintains membrane attachment after extensive beta-barrel truncation, but the extent of truncation, the assay used to measure membrane attachment, and the definition of "cooperative interplay" are not specified. The nature of the cooperativity, whether additive, synergistic, or otherwise, is not defined.
+  - **Why it matters** The cooperative interplay between the stem and rim domains is a key conceptual advance. Without a clear definition and quantitative characterization of the cooperativity, the claim remains vague and untestable.
+  - **Resolution test** Provide a quantitative measure of membrane attachment (e.g., binding affinity, residence time, or force) for full-length, truncated, and rim-mutated constructs. Define the expected behavior under additive versus synergistic models and test against the data.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "cryptic dual-anchor mechanism" is introduced without a clear definition of "cryptic" in this context. It is unclear whether this refers to the mechanism being previously unrecognized, structurally hidden, or functionally conditional.
+  - **Required correction** Define "cryptic" explicitly in the abstract or introduction, and clarify how the proposed mechanism differs from a simple additive model of two independent anchors.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions MD simulations confirm considerable contact between rim regions and the lipid bilayer, but no simulation details (force field, timescale, system size) are provided.
+  - **Required correction** Include key simulation parameters in the methods or supplementary information, and state the criteria used to define "considerable contact."
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** Scope of conclusion
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract concludes with a blueprint for engineering robust nanopores, but the generality of the dual-anchor mechanism to other pore-forming toxins or nanopore scaffolds is not discussed.
+  - **Required correction** Add a brief statement on whether the mechanism is expected to be general or specific to alphaHL, and what evidence would be needed to test this.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The central claims of intermediate assignment, free energy barrier changes, and cooperative interplay are not quantitatively supported in the abstract. Without these, the dual-anchor mechanism is not established.
+- **Assessment against Nature-style criteria** Originality is high, as the proposed dual-anchor mechanism challenges the prevailing stem-centric view of alphaHL stability. Scientific importance is substantial, given the broad use of alphaHL in nanopore applications and the potential for new engineering strategies. Interdisciplinary readership is plausible, spanning biophysics, structural biology, and biotechnology. Technical soundness cannot be fully assessed from the abstract, but the methodological combination is appropriate; the lack of quantitative detail is a current limitation. Readability for nonspecialists is adequate, though the abstract assumes familiarity with force spectroscopy and nanopore terminology.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a compelling hypothesis and an appropriate experimental strategy, but the quantitative evidence required to support the central claims is not visible. The manuscript may become publishable if the full data support the claims, but the case is not made from the abstract alone.
+
+## Risk / unsupported claims
+- The assignment of three of six unfolding intermediates to rim domain regions is unsupported in the abstract.
+- The claim that glycine mutations significantly lower the unfolding free energy barrier is unsupported without numerical values and statistics.
+- The claim that the rim anchor maintains membrane attachment after extensive beta-barrel truncation is unsupported without assay details and quantitative results.
+- The nature and magnitude of the cooperative interplay between stem and rim domains are not defined or quantified.
+- The generalizability of the dual-anchor mechanism to other nanopores or pore-forming toxins is not addressed.

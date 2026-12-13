@@ -1,0 +1,86 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract and significance statement provided; main text, figures, and tables not provided)
+- **Assessment boundary** Claims and evidence as presented in the abstract and significance statement only
+- **Shared manuscript claim summary** The authors report that approximately 30% of ~7,000 computationally designed peptide binders are toxic to host bacteria in a pooled growth assay. They develop a classifier based on the protein language model ESM-C that predicts toxicity from amino acid sequence, and show that this classifier, trained on BindCraft-designed sequences, generalizes to sequences from BindCraft, RFdiffusion3, and BoltzGen. They introduce a second metric, natural-sequence similarity, that enriches for less-toxic and more recoverable designs. The combined predictor, ToxSynFilter, integrates both metrics. They identify ProteinMPNN as a major source of toxic designs, particularly at low sampling temperatures, and propose resurfacing at higher temperatures to reduce toxicity.
+- **Visible evidence base** Abstract and significance statement only; no figures, tables, methods, or supplementary materials provided
+- **Missing materials affecting confidence** Main text, all figures, all tables, methods section, supplementary information, dataset descriptions, and statistical details
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a relevant and underexplored problem in de-novo protein design, namely host-cell toxicity of designed constructs. The central claims are plausible and potentially impactful, but the provided material is insufficient to evaluate the technical soundness of the methods, the robustness of the results, or the generalizability claims. The abstract presents a coherent narrative, but several key assertions lack the necessary supporting detail to be assessed. The work could be of interest to the protein design and synthetic biology communities, but the current evidence base is too limited to establish the case.
+- **Who would be interested in the results, and why** Researchers in computational protein design, directed evolution, and synthetic biology would be interested. The work addresses a practical bottleneck in experimental validation of designed proteins, and the proposed filtering strategy could reduce attrition in functional screening. The identification of ProteinMPNN sampling temperature as a source of toxicity is a specific, actionable finding that could influence design protocols. The potential generalizability across design pipelines would also interest developers of generative protein models.
+- **Major strengths** The problem is well-motivated and practically relevant. The observation that toxicity is frequent in designed sequences, and the identification of a specific design tool parameter (ProteinMPNN sampling temperature) as a contributing factor, are concrete and potentially useful findings. The proposed solution, ToxSynFilter, is a practical tool that could be integrated into existing design pipelines. The claim of cross-pipeline generalizability, if substantiated, would be a significant contribution.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that approximately 30% of ~7,000 computationally designed peptide binders are toxic to host bacteria in a pooled growth assay.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The definition of "toxic" is not provided. It is unclear what threshold or metric was used to classify a design as toxic in the pooled growth assay. The assay design, including how toxicity was measured, what controls were used, and how the 30% figure was derived, is not described.
+  - **Why it matters** Without a clear operational definition of toxicity, the central observation cannot be interpreted or reproduced. The 30% figure is a key quantitative claim that underpins the entire manuscript, and its validity depends on the assay methodology.
+  - **Resolution test** Provide a detailed description of the pooled growth assay, including the toxicity threshold, controls, and statistical analysis. Show that the 30% figure is robust to reasonable variations in the threshold.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that a classifier built on top of ESM-C can predict toxicity from amino acid sequence alone, and that a classifier trained exclusively on BindCraft-designed sequences generalizes to sequences from BindCraft, RFdiffusion3, and BoltzGen.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No details are provided on the classifier architecture, training data, validation procedure, or performance metrics. The claim of cross-pipeline generalization is central to the manuscript, but the evidence for it is not described. It is unclear how the training and test sets were constructed, whether there was sequence similarity between training and test sets, and what the classification accuracy, precision, recall, or AUC values were.
+  - **Why it matters** The generalizability claim is the core scientific contribution. Without details on the training and evaluation protocol, the claim cannot be assessed. If the test sequences were highly similar to training sequences, the generalization claim would be weak.
+  - **Resolution test** Provide a full description of the classifier, including architecture, training data, hyperparameters, and evaluation metrics. Show performance on held-out test sets from each design pipeline, and demonstrate that results are not driven by sequence similarity between training and test sets.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that toxic sequences can be resurfaced at higher ProteinMPNN sampling temperatures and subsequently scored for toxicity with ToxSynFilter.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The resurfacing strategy is described only in a single sentence. No data are shown to support the claim that higher sampling temperatures reduce toxicity while maintaining the desired function or binding properties of the designed proteins. It is unclear how many sequences were resurfaced, what the success rate was, and whether the resurfaced sequences retained their intended activity.
+  - **Why it matters** The resurfacing strategy is presented as a practical solution to rescue toxic designs. If the resurfaced sequences lose function, the strategy would be of limited use. The claim needs quantitative support.
+  - **Resolution test** Provide data showing that resurfaced sequences have reduced toxicity, retain binding or function, and that the trade-off between toxicity reduction and function preservation is acceptable.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Reproducibility
+  - **Claim pointer** The authors claim that their predictions identify candidates lost from bacterial and human immune-cell screens.
+  - **Evidence pointer** Significance statement; location not provided
+  - **Concern** The significance statement mentions that predictions identify candidates lost from bacterial and human immune-cell screens, but no details are provided on these screens, the cell types, the assay conditions, or the results. It is unclear whether this claim is based on new experiments or on re-analysis of existing data.
+  - **Why it matters** This claim extends the relevance of the work beyond bacterial hosts to human cells, which would broaden the impact. However, without experimental details, the claim cannot be evaluated.
+  - **Resolution test** Provide a description of the bacterial and human immune-cell screens, including cell types, assay conditions, and results showing that ToxSynFilter identifies candidates that would otherwise be lost.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Definition of "natural-sequence similarity"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "natural-sequence similarity" is introduced but not defined. It is unclear what database of natural sequences was used, how similarity was computed, and what threshold was applied.
+  - **Required correction** Define the metric explicitly, including the reference database, the similarity measure, and the threshold used.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Description of ToxSynFilter
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that ToxSynFilter "integrates host-toxicity prediction with optional natural-sequence-similarity prediction," but it is unclear how the two components are combined. Is it a weighted sum, a sequential filter, or a more complex model?
+  - **Required correction** Describe the integration method clearly, including any weighting or decision rules.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Dataset description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The ~7,000 designed peptide binders are not described. It is unclear what design pipeline generated them, what the target was, and what the sequence diversity was.
+  - **Required correction** Provide a description of the dataset, including the design pipeline, target, and sequence diversity.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The operational definition of toxicity, the classifier training and evaluation details, and the resurfacing data are all essential to establish the central claims. Without these, the manuscript cannot be assessed.
+- **Assessment against Nature-style criteria**  
+  - Originality: The problem of host-cell toxicity in de-novo protein design is underexplored, and the identification of ProteinMPNN sampling temperature as a contributing factor is a novel observation. The approach of using a protein language model for toxicity prediction is a reasonable extension of existing methods.  
+  - Scientific importance: If the claims are substantiated, the work would address a practical bottleneck in protein design and could reduce experimental failure rates. The potential generalizability across design pipelines would increase the impact.  
+  - Interdisciplinary readership: The work would appeal to computational biologists, protein engineers, and synthetic biologists. The practical implications for experimental screening would also interest a broader biotechnology audience.  
+  - Technical soundness: Not assessable from the provided material. The methods are not described in sufficient detail to evaluate the validity of the claims.  
+  - Readability for nonspecialists: The abstract is clearly written and accessible. The significance statement effectively communicates the practical relevance. However, the lack of methodological detail limits the ability of a nonspecialist to understand how the results were obtained.
+- **Recommendation posture** Currently not established from the provided evidence. The central claims are plausible and potentially important, but the abstract and significance statement alone do not provide sufficient detail to assess technical soundness. A full review would require the main text, figures, tables, and methods. If the missing details are provided and the claims are substantiated, the work could be of significant interest.
+
+## Risk / unsupported claims
+- The 30% toxicity rate in the pooled growth assay is unverifiable without assay details.
+- The claim that the classifier generalizes across BindCraft, RFdiffusion3, and BoltzGen is unsupported without training and evaluation details.
+- The claim that ProteinMPNN is a major source of toxic designs is unsupported without comparative data.
+- The claim that resurfacing at higher sampling temperatures reduces toxicity is unsupported without experimental data.
+- The claim that predictions identify candidates lost from bacterial and human immune-cell screens is unsupported without experimental details.
+- The definition and utility of "natural-sequence similarity" as a metric are not assessable.

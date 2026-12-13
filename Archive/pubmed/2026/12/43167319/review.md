@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose TDmol, a text-guided de novo 3D molecule generation method based on a multimodal equivariant diffusion model. The method introduces a two-stage modality alignment contrastive learning pipeline to integrate molecular textual descriptions with 2D/3D structural information, enabling conditional generation. The authors claim that TDmol is the first to achieve text-3D modality alignment for conditional molecule generation and that experimental results show significant performance enhancement in generating valid and reliable 3D molecular structures. A webserver is deployed for academic use.
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark comparisons, dataset descriptions, or methodological details are provided
+- **Missing materials affecting confidence** Full manuscript, methods section, experimental results, figures, tables, supplementary information, and benchmark definitions are not available. The abstract contains no numerical performance metrics, no comparison to existing methods, and no details on the diffusion model architecture or the contrastive learning pipeline.
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting application of multimodal diffusion models to conditional 3D molecule generation. The concept of aligning textual descriptions with 3D molecular structures is timely and could be of value to the drug discovery community. However, the abstract provides no quantitative evidence, no methodological specifics, and no comparison to existing approaches. The central claims of novelty and performance enhancement are therefore not assessable from the supplied material. The work may have merit, but the case is currently not established.
+- **Who would be interested in the results, and why** Computational chemists and medicinal chemists working on de novo drug design, particularly those focused on generative models for molecular structures. Researchers developing multimodal foundation models for scientific applications, and investigators addressing antibiotic resistance or cancer drug discovery through computational approaches, would also find the work relevant if the claims are substantiated.
+- **Major strengths** The problem addressed is important and well motivated. The idea of using textual prompts to condition 3D molecule generation is a natural and potentially powerful extension of existing text-based molecular generation work. The claim of being the first to achieve text-3D modality alignment, if true, would represent a meaningful contribution. The deployment of a user-friendly webserver is a practical asset that could facilitate adoption by the research community.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that "TDmol achieves a significant performance enhancement for generating valid and reliable 3D molecular structures."
+  - **Evidence pointer** Abstract, "Experimental results" section; location not provided
+  - **Concern** The abstract provides no quantitative data, no benchmark comparisons, and no statistical analysis to support the claim of significant performance enhancement. No metrics such as validity rates, uniqueness, novelty, docking scores, or comparison to baseline methods are reported.
+  - **Why it matters** Without quantitative evidence, the central claim of the work cannot be evaluated. The term "significant" implies statistical or practical meaning that is not demonstrated. Readers cannot determine whether TDmol outperforms existing methods or by what margin.
+  - **Resolution test** Provide numerical results from benchmark experiments, including comparison to at least one or more established baselines, with appropriate error bars or statistical tests. Report standard metrics for 3D molecule generation such as validity, uniqueness, novelty, and relevant biophysical or docking-based measures.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Novelty substantiation
+  - **Claim pointer** The authors claim that "TDmol is the first to realize text-3D modality alignment for conditional molecule generation."
+  - **Evidence pointer** Abstract, "To the best of our knowledge" statement; location not provided
+  - **Concern** The abstract does not provide any literature context or comparison to prior work that would substantiate this novelty claim. No existing methods are cited or discussed, and no explanation is given for why prior text-based generation methods do not already achieve text-3D alignment.
+  - **Why it matters** Novelty is a core criterion for publication in a high-impact venue. An unsupported "first to" claim is not verifiable from the abstract alone and may be challenged by prior art. The claim requires a thorough literature review and clear differentiation from existing approaches.
+  - **Resolution test** Provide a comprehensive comparison to prior text-conditioned molecular generation methods, explicitly stating what distinguishes TDmol from each. Cite relevant prior work and demonstrate that none of them achieve text-3D modality alignment as defined by the authors.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The authors describe "a new two-stage modality alignment contrastive deep learning pipeline" and "a multimodal equivariant diffusion model."
+  - **Evidence pointer** Abstract, "In this study" and "TDmol designs" sections; location not provided
+  - **Concern** The abstract provides no details on the architecture, training procedure, loss functions, or how the two-stage alignment works. The term "equivariant" is mentioned but not explained in the context of the diffusion model. No information is given on the data used for training or evaluation.
+  - **Why it matters** Reproducibility is a fundamental expectation for computational methods. Without methodological details, other researchers cannot implement or validate the approach. The lack of information also prevents assessment of whether the design choices are sound and whether the claimed alignment is technically feasible.
+  - **Resolution test** Provide a full methods section with architectural diagrams, training details, hyperparameters, dataset descriptions, and a clear explanation of the two-stage alignment and equivariance properties. Make code and data available where possible.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Title and terminology
+  - **Evidence pointer** Title and abstract; location not provided
+  - **Issue** The term "condition controllable" is redundant. "Conditional" already implies controllability. The phrase "multimodal equivariant diffusion model" is used without defining which modality is equivariant and with respect to what transformation.
+  - **Required correction** Simplify the title to "Conditional generation of 3D molecules using textual prompts with a multimodal equivariant diffusion model." Define equivariance explicitly in the abstract or methods.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Accessibility
+  - **Affected element** Webserver statement
+  - **Evidence pointer** Abstract, final sentence; location not provided
+  - **Issue** The webserver URL is provided, but no information is given on its functionality, input requirements, or whether it is fully operational. The claim of "user-friendly" is not substantiated.
+  - **Required correction** Briefly describe the webserver interface, required inputs, and expected outputs. If possible, include a screenshot or usage example in the main text or supplementary materials.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scope of claims
+  - **Affected element** Generalizability statement
+  - **Evidence pointer** Abstract, "This work highlights" section; location not provided
+  - **Issue** The claim that the framework is "scalable and generalizable... adapted across diverse clinical settings" is broad and not supported by any evidence in the abstract. No clinical application or validation is described.
+  - **Required correction** Either provide evidence of clinical applicability or temper the claim to reflect the current scope of the work, which appears to be computational method development.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of quantitative results, lack of novelty substantiation, and insufficient methodological detail collectively prevent assessment of the technical soundness and significance of the work.
+- **Assessment against Nature-style criteria** 
+  - Originality: The idea of text-conditioned 3D molecule generation is potentially original, but the claim of being first is not substantiated. The two-stage alignment approach is described only at a high level, so its novelty cannot be evaluated.
+  - Scientific importance: The problem is important for drug discovery, particularly for antibiotic resistance and cancer. However, importance of the specific contribution depends on demonstrated performance gains, which are not provided.
+  - Interdisciplinary readership: The work bridges natural language processing, generative modeling, and computational chemistry. This could appeal to a broad audience, but the abstract is too vague to convey the technical novelty to nonspecialists.
+  - Technical soundness: Not assessable from the abstract. No details on the model architecture, training, or evaluation are given.
+  - Readability for nonspecialists: The abstract is generally readable, but terms such as "equivariant diffusion model" and "modality alignment" are used without explanation. The clinical relevance is asserted but not illustrated.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a potentially valuable contribution, but the absence of quantitative results, methodological detail, and novelty substantiation means the claims cannot be verified. A full manuscript with rigorous benchmarking and clear technical exposition would be required to assess whether the work meets the standards for publication.
+
+## Risk / unsupported claims
+- The claim of "significant performance enhancement" is unsupported by any quantitative data.
+- The claim of being "the first to realize text-3D modality alignment" is unverifiable without literature context.
+- The claim that the framework is "scalable and generalizable... adapted across diverse clinical settings" is unsupported by any evidence.
+- The assertion that the method "highlights the potential of multimodal foundation models in digital medicine" is speculative and not tied to any demonstrated clinical outcome.
+- The description of the two-stage alignment pipeline and the equivariant diffusion model is too vague to assess technical feasibility.

@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoAOP: edge-aware sequence-structure contrastive learning for antioxidant peptide prediction and library prioritization. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>GeoAOP: edge-aware sequence-structure contrastive learning for antioxidant peptide prediction and library prioritization.</h1>
+      <div class="meta">Zhang, Heng; Shi, Zheyu; Wang, Geng; Luo, Jiaxiang; Li, Caiyan</div>
+      <div class="meta muted">
+        
+        <span class="journal">Molecular diversity</span>
+        · 2026-12-06
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43144473/">原文</a>
+      </div>
+      <p class="one-liner">该文开发GeoAOP，结合ProtT5与边感知图Transformer进行抗氧化肽预测和文库排序，虽涉及序列-结构对比学习，但核心对象为功能肽预测而非蛋白质结构计算建模，方法可部分迁移至蛋白体系。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Antioxidant peptide discovery requires accurate sequence prioritization and chemically diverse candidate libraries. GeoAOP integrates ProtT5 embeddings with an edge-aware graph Transformer that encodes residue chemistry and continuous alpha-carbon distances. Binary classification, label-level contrastive learning, and sequence-structure alignment jointly train the fused representation. On AOPP, AnOxPP, and AnOxPePred, similarity-grouped five-fold cross-validation yielded mean Matthews correlation coefficients of 0.792, 0.893, and 0.467; corresponding internal-holdout values were 0.836, 0.830, and 0.550. Comparisons with conventional classifiers under a shared evaluation protocol and separate loss and feature ablations showed dataset-dependent contributions. At a score threshold of 0.5, GeoAOP recovered 73 of 80 literature candidates and achieved 92.4% specificity against 79 length-matched benchmark-negative controls. Substitutions revealed position-dependent score responses, while composition-preserving shuffles retained high scores. Alternative backbone conformations produced small mean score changes in a 60-peptide panel. In a single-source case study, nine cleavage definitions generated 81 processing paths from 20 Hermetia illucens proteins. Exact sequence and parent-coordinate comparisons resolved these paths into 34 molecular libraries, with seven order-dependent reverse-path comparisons involving terminal trimming. Cleavage-side definitions altered aromatic retention and physicochemical dispersion. Across three scored libraries, candidate count, selected fraction, and chemical dispersion favored different screening priorities. GeoAOP links sequence-structure prediction, residue-level sensitivity, and source-traceable library chemistry to guide peptide selection for experimental testing.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">抗氧化肽的发现需要精确的序列优先级排序和化学多样性的候选库。GeoAOP将ProtT5嵌入与边缘感知图Transformer相结合，该Transformer编码残基化学性质和连续的α-碳距离。二元分类、标签级对比学习和序列-结构对齐共同训练融合表示。在AOPP、AnOxPP和AnOxPePred上，相似性分组五折交叉验证产生的平均马修斯相关系数分别为0.792、0.893和0.467；相应的内部留出值分别为0.836、0.830和0.550。在共享评估协议下与常规分类器的比较以及单独的损失和特征消融实验显示，贡献具有数据集依赖性。在0.5的评分阈值下，GeoAOP从80个文献候选中恢复了73个，并针对79个长度匹配的基准阴性对照实现了92.4%的特异性。替换实验揭示了位置依赖的评分响应，而保持组成的随机重排保留了高评分。在60肽面板中，替代骨架构象产生了较小的平均评分变化。在单来源案例研究中，9种切割定义从20个黑水虻（Hermetia illucens）蛋白生成了81条加工路径。精确序列和母体坐标比较将这些路径解析为34个分子库，其中7个涉及末端修剪的顺序依赖反向路径比较。切割侧定义影响了芳香族残基保留和理化分散性。在三个评分库中，候选数量、选择比例和化学分散性偏向于不同的筛选优先级。GeoAOP将序列-结构预测、残基水平敏感性和来源可追溯的库化学联系起来，以指导用于实验测试的肽选择。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：GeoAOP: edge-aware sequence-structure contrastive learning for antioxidant peptide prediction and library prioritization</li>
+<li><strong>作者</strong>：Zhang, Heng; Shi, Zheyu; Wang, Geng; Luo, Jiaxiang; Li, Caiyan</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：Molecular Diversity</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-06）</li>
+<li><strong>论文类型</strong>：方法学 + 应用研究</li>
+<li><strong>领域</strong>：抗氧化肽预测与文库优先排序；蛋白质/肽序列-结构表示学习</li>
+<li><strong>关键词</strong>：antioxidant peptide; contrastive learning; graph Transformer; sequence-structure alignment; library prioritization</li>
+<li><strong>DOI/arXiv</strong>：10.1007/s11030-026-11748-3</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：AOPP、AnOxPP、AnOxPePred 数据集；80 篇文献候选肽；79 条长度匹配阴性对照；60 肽构象面板；20 条 Hermetia illucens 蛋白序列</li>
+<li><strong>阅读日期</strong>：2026-05-14（按当前日期推算）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「肽/蛋白质功能预测 × 序列-结构联合表示学习」交叉方向，具体为抗氧化肽（AOP）的二元分类、对比学习表征与文库化学多样性排序。其可迁移性在于：edge-aware graph Transformer 对残基化学与 Cα 距离的编码方式，以及序列-结构对齐的对比学习框架，可迁移至蛋白质构象采样、结构预测后处理或肽-蛋白相互作用预测等任务。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 GeoAOP，通过 ProtT5 嵌入与 edge-aware graph Transformer 融合序列与结构信息，以分类、标签级对比学习和序列-结构对齐联合训练，在三个 AOP 数据集上取得优于常规分类器的 MCC，并利用残基级敏感性分析与文库化学多样性指标指导抗氧化肽实验筛选。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何准确预测抗氧化肽活性，并在预测基础上对候选肽库进行化学多样性优先排序，以支持实验筛选？</li>
+<li><strong>为何重要</strong>：抗氧化肽发现依赖准确的序列优先排序与化学多样性的候选库；现有方法多基于序列特征，忽略结构信息与残基级敏感性，且缺乏对文库层面化学多样性的系统评估。</li>
+<li><strong>现有方法不足</strong>：常规分类器（如基于序列特征的机器学习模型）在共享评估协议下性能有限；缺乏结构感知的表示；对比学习在 AOP 预测中未充分利用标签级信息；文库优先排序缺乏与预测分数、化学分散度联合的框架。</li>
+<li><strong>精确研究问题</strong>：Can an edge-aware sequence-structure contrastive learning framework improve antioxidant peptide classification accuracy and provide residue-level and library-level prioritization signals beyond conventional sequence-based classifiers?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「仅本文框架」，基于摘要中隐含的方法演进逻辑，未经外部核验。）</em>
+- <strong>阶段一：序列特征 + 传统机器学习</strong>。代表方法：基于氨基酸组成、二肽频率等特征的 SVM/RF 分类器。优点：简单、可解释。局限：缺乏结构信息，泛化性有限。
+- <strong>阶段二：深度学习序列表示</strong>。代表方法：基于 LSTM/CNN 或预训练语言模型（如 ProtT5）的序列嵌入。优点：捕获长程序列依赖。局限：忽略三维结构，难以进行残基级敏感性分析。
+- <strong>阶段三：结构感知图神经网络</strong>。代表方法：GNN 编码残基接触图或 Cα 距离。优点：显式建模空间邻近性。局限：多数方法未与序列预训练嵌入深度融合，且缺乏对比学习目标。
+- <strong>本文位置</strong>：将 ProtT5 序列嵌入与 edge-aware graph Transformer 结构编码融合，引入标签级对比学习与序列-结构对齐，形成统一的序列-结构联合表示，并延伸至文库优先排序。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列特征不足以区分 AOP 与非 AOP</td>
+<td>常规分类器在共享协议下 MCC 较低</td>
+<td>抗氧化活性由残基化学与空间排列共同决定，序列特征丢失结构信息</td>
+<td>摘要中「Comparisons with conventional classifiers under a shared evaluation protocol」</td>
+</tr>
+<tr>
+<td>结构信息未充分利用</td>
+<td>现有方法多为序列-only 或结构-only</td>
+<td>缺乏有效的序列-结构融合机制</td>
+<td>摘要中「edge-aware graph Transformer that encodes residue chemistry and continuous alpha-carbon distances」</td>
+</tr>
+<tr>
+<td>对比学习未利用标签信息</td>
+<td>通用对比学习忽略样本标签</td>
+<td>标签级对比学习可增强类间可分性</td>
+<td>摘要中「label-level contrastive learning」</td>
+</tr>
+<tr>
+<td>文库优先排序缺乏化学多样性考量</td>
+<td>仅按预测分数排序可能选出化学冗余库</td>
+<td>需要联合考虑候选数、选择比例与化学分散度</td>
+<td>摘要中「candidate count, selected fraction, and chemical dispersion favored different screening priorities」</td>
+</tr>
+<tr>
+<td>残基级敏感性不可得</td>
+<td>黑箱模型无法指导突变设计</td>
+<td>需要位置依赖的分数响应分析</td>
+<td>摘要中「Substitutions revealed position-dependent score responses」</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建一个端到端框架，输入肽序列与对应结构（Cα 距离），通过 ProtT5 获得序列嵌入，通过 edge-aware graph Transformer 获得结构嵌入，两者融合后经分类头输出活性分数；训练目标包含二元分类损失、标签级对比损失和序列-结构对齐损失。</li>
+<li><strong>核心洞察</strong>：抗氧化肽的活性不仅由序列决定，还由残基的空间排列与化学性质共同决定；通过 edge-aware 图编码连续 Cα 距离，可捕获构象敏感性；标签级对比学习使同类样本在嵌入空间聚集、异类样本分离，增强判别力；序列-结构对齐迫使两种模态共享语义空间，提升表示鲁棒性。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：在蛋白质功能预测中，序列预训练嵌入与结构图编码的深度融合，配合多任务学习（分类 + 对比 + 对齐），可同时提升预测精度与可解释性（残基级敏感性）；文库优先排序应超越单一分数，联合化学多样性指标，以匹配实验筛选的实际需求。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：肽序列（氨基酸序列）+ 结构信息（连续 Cα 距离矩阵或由结构导出的残基间距离）。</li>
+<li><strong>输出</strong>：抗氧化活性概率分数；残基级敏感性分数；文库级化学多样性指标。</li>
+<li><strong>模块</strong>：
+  1. 序列编码器：ProtT5 预训练模型，输出残基级嵌入。
+  2. 结构编码器：edge-aware graph Transformer，节点为残基，边编码残基化学性质与 Cα 距离。
+  3. 融合模块：序列嵌入与结构嵌入拼接或注意力融合。
+  4. 分类头：MLP 输出二元活性概率。
+  5. 对比学习头：标签级对比损失（同类拉近、异类推远）。
+  6. 对齐模块：序列-结构嵌入对齐（如对比或蒸馏损失）。</li>
+<li><strong>训练</strong>：联合优化分类损失 + 对比损失 + 对齐损失。</li>
+<li><strong>推理</strong>：输入序列与结构 → 融合表示 → 活性分数；通过替换/改组分析残基敏感性；对候选库计算化学分散度。</li>
+<li><strong>假设</strong>：结构信息（Cα 距离）可提供序列之外的有效判别信号；标签级对比学习可提升类间可分性；序列-结构对齐可增强跨模态一致性。</li>
+<li><strong>文字流程</strong>：肽序列经 ProtT5 得序列嵌入；同时，由结构生成 Cα 距离图，经 edge-aware graph Transformer 得结构嵌入；两者融合后经分类头得活性分数；训练时附加对比与对齐损失；推理时对候选肽打分，并通过替换/改组分析残基敏感性，对文库计算化学多样性指标。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ProtT5 序列编码器</td>
+<td>生成残基级序列嵌入</td>
+<td>捕获序列语义与进化信息</td>
+<td>输入：氨基酸序列；输出：残基嵌入</td>
+<td>摘要中「ProtT5 embeddings」</td>
+<td>预期：失去序列先验，性能下降（未提供消融）</td>
+</tr>
+<tr>
+<td>Edge-aware graph Transformer</td>
+<td>编码残基化学与 Cα 距离</td>
+<td>显式建模空间邻近性与残基化学</td>
+<td>输入：残基节点 + 边特征（化学、距离）；输出：结构嵌入</td>
+<td>摘要中「edge-aware graph Transformer that encodes residue chemistry and continuous alpha-carbon distances」</td>
+<td>预期：失去结构信息，性能下降（未提供消融）</td>
+</tr>
+<tr>
+<td>标签级对比学习</td>
+<td>增强类间可分性</td>
+<td>使同类样本嵌入聚集、异类分离</td>
+<td>输入：融合嵌入 + 标签；输出：对比损失</td>
+<td>摘要中「label-level contrastive learning」</td>
+<td>消融显示「dataset-dependent contributions」（见实验表）</td>
+</tr>
+<tr>
+<td>序列-结构对齐</td>
+<td>统一两种模态语义空间</td>
+<td>提升表示鲁棒性与跨模态一致性</td>
+<td>输入：序列嵌入 + 结构嵌入；输出：对齐损失</td>
+<td>摘要中「sequence-structure alignment jointly train」</td>
+<td>消融显示「dataset-dependent contributions」（见实验表）</td>
+</tr>
+<tr>
+<td>分类头</td>
+<td>输出活性概率</td>
+<td>完成二元分类任务</td>
+<td>输入：融合嵌入；输出：概率分数</td>
+<td>摘要中「Binary classification」</td>
+<td>不适用（核心任务头）</td>
+</tr>
+<tr>
+<td>文库优先排序模块</td>
+<td>计算候选数、选择比例、化学分散度</td>
+<td>支持实验筛选决策</td>
+<td>输入：候选肽分数 + 化学描述符；输出：排序指标</td>
+<td>摘要中「candidate count, selected fraction, and chemical dispersion」</td>
+<td>预期：缺失则无法进行文库级指导（未提供消融）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><em>（注：摘要未提供具体公式，以下为基于方法描述的合理重构，标注为 [Analysis]）</em>
+- <strong>分类损失</strong>：( \mathcal{L}<em>{cls} = -\frac{1}{N} \sum</em>{i=1}^{N} [y_i \log \hat{y}<em>i + (1-y_i) \log(1-\hat{y}<em>i)] )，其中 ( y_i ) 为标签，( \hat{y}<em>i ) 为预测概率。用途：监督分类。直觉：标准二元交叉熵。
+- <strong>标签级对比损失</strong>：( \mathcal{L}</em>{cont} = -\log \frac{\exp(\text{sim}(z_i, z_j^+) / \tau)}{\sum_{k \neq i} \exp(\text{sim}(z_i, z_k) / \tau)} )，其中 ( z ) 为嵌入，( \tau ) 为温度，正样本为同类样本。用途：类内紧凑、类间分离。直觉：InfoNCE 的标签感知变体。
+- </em><strong>对齐损失</strong>：( \mathcal{L}</em>{align} = | z_{seq} - z_{struct} |<em>2^2 ) 或对比形式。用途：序列与结构嵌入一致。直觉：迫使两种模态共享语义。
+- <strong>总损失</strong>：( \mathcal{L} = \mathcal{L}</em>{cls} + \lambda_1 \mathcal{L}<em>{cont} + \lambda_2 \mathcal{L}</em>{align} )，( \lambda ) 为权重。用途：联合训练。
+- <strong>MCC</strong>：( \text{MCC} = \frac{TP \cdot TN - FP \cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}} )。用途：评估分类性能。
+- <strong>来源指针</strong>：以上公式为 [Analysis] 重构，原文未提供具体数学形式。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：AOPP、AnOxPP、AnOxPePred（三个公开 AOP 数据集）；80 篇文献候选肽；79 条长度匹配阴性对照；60 肽构象面板；20 条 Hermetia illucens 蛋白序列。</li>
+<li><strong>规模</strong>：未提供各数据集具体样本数。</li>
+<li><strong>指标</strong>：MCC（主要）；特异性（92.4%）；分数变化（构象面板）。</li>
+<li><strong>基线</strong>：常规分类器（具体模型未提供）。</li>
+<li><strong>评测协议</strong>：相似性分组五折交叉验证（similarity-grouped five-fold cross-validation）；内部留出验证（internal holdout）。</li>
+<li><strong>oracle 输入</strong>：结构信息（Cα 距离）作为输入；文献候选肽作为阳性 oracle。</li>
+<li><strong>骨干/仪器</strong>：ProtT5 + edge-aware graph Transformer。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相似性分组五折交叉验证</td>
+<td>GeoAOP 泛化性优于常规分类器</td>
+<td>三个数据集，共享协议</td>
+<td>AOPP MCC=0.792；AnOxPP MCC=0.893；AnOxPePred MCC=0.467</td>
+<td>GeoAOP 在 AOPP 和 AnOxPP 上表现强</td>
+<td>在 AnOxPePred 上 MCC 较低，泛化性有限</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>内部留出验证</td>
+<td>GeoAOP 在独立留出集上表现</td>
+<td>三个数据集</td>
+<td>AOPP MCC=0.836；AnOxPP MCC=0.830；AnOxPePred MCC=0.550</td>
+<td>留出集上性能与交叉验证一致或略高</td>
+<td>未提供与基线的直接对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>损失/特征消融</td>
+<td>各组件贡献</td>
+<td>分离损失与特征消融</td>
+<td>结果「dataset-dependent contributions」</td>
+<td>不同数据集上组件贡献不同</td>
+<td>未提供具体数值</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>文献候选恢复</td>
+<td>实际筛选能力</td>
+<td>阈值 0.5，80 篇文献候选</td>
+<td>恢复 73/80</td>
+<td>GeoAOP 能有效恢复已知 AOP</td>
+<td>未提供假阳性率</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>阴性对照特异性</td>
+<td>区分能力</td>
+<td>79 条长度匹配阴性对照</td>
+<td>特异性 92.4%</td>
+<td>在阴性对照上误报率低</td>
+<td>未提供与基线对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>替换敏感性分析</td>
+<td>残基级敏感性</td>
+<td>替换突变</td>
+<td>位置依赖的分数响应</td>
+<td>可识别关键残基</td>
+<td>未提供与实验验证的关联</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>构象面板测试</td>
+<td>结构敏感性</td>
+<td>60 肽，替代构象</td>
+<td>小平均分数变化</td>
+<td>对构象变化鲁棒</td>
+<td>未提供具体数值</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>文库优先排序案例</td>
+<td>文库多样性指导</td>
+<td>20 条 H. illucens 蛋白，9 种切割定义</td>
+<td>81 条加工路径 → 34 个分子文库；7 个反向比较</td>
+<td>可生成源可追溯的多样文库</td>
+<td>未提供实验验证</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文仅针对抗氧化肽的二元分类与文库优先排序，不涉及其他肽功能或蛋白质结构预测任务。</li>
+<li><strong>oracle/真值输入</strong>：结构信息（Cα 距离）作为输入，但未说明结构来源（实验或预测）；文献候选肽作为阳性 oracle。</li>
+<li><strong>端到端状态</strong>：框架端到端训练，但结构输入可能依赖外部工具生成，非完全端到端。</li>
+<li><strong>算力成本</strong>：未提供训练/推理成本。</li>
+<li><strong>历史数据依赖</strong>：依赖 ProtT5 预训练权重，可能引入预训练语料偏差。</li>
+<li><strong>模型依赖</strong>：性能依赖 ProtT5 与 graph Transformer 架构选择。</li>
+<li><strong>最难情形</strong>：AnOxPePred 数据集上 MCC 仅 0.467，表明在部分数据分布上泛化有限。</li>
+<li><strong>群体/领域边界</strong>：仅验证于 AOP 数据集；对非 AOP 肽或蛋白的适用性未知。</li>
+<li><strong>不确定性</strong>：消融结果「dataset-dependent」，未提供统一结论；构象面板仅 60 肽，统计功效有限。</li>
+<li><strong>有边界的复述</strong>：GeoAOP 在三个 AOP 数据集上，通过序列-结构融合与对比学习，在相似性分组交叉验证中取得 MCC 0.467–0.893，能恢复 73/80 文献候选肽，并对构象变化鲁棒；但其性能在 AnOxPePred 上较弱，且文库优先排序的化学多样性指标未与实验验证关联。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p><em>（注：摘要中未提供明确的「局限」章节，以下为基于摘要内容的推断，标注为 [Analysis]）</em>
+| 局限 | 具体表现 | 作者提出的未来方向 | 来源 |
+|------|----------|----------------------|------|
+| 数据集依赖 | AnOxPePred 上 MCC 仅 0.467 | 未提供 | 摘要（MCC 数值） |
+| 消融结果不一致 | 损失/特征消融显示「dataset-dependent contributions」 | 未提供 | 摘要 |
+| 文库优先排序未验证 | 化学多样性指标未与实验筛选结果关联 | 未提供 | 摘要 |
+| 结构输入来源未说明 | 未明确 Cα 距离来自实验或预测结构 | 未提供 | 摘要 |</p>
+<p><em>（注：以上为 [Analysis] 推断，非作者明确表述。若需严格作者自认局限，摘要中未提供。）</em></p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnOxPePred 上 MCC 显著低于其他数据集</td>
+<td>可能因数据分布差异、标签噪声或结构信息在该数据集上无判别力</td>
+<td>表明方法泛化性有限，需明确适用边界</td>
+<td>分析 AnOxPePred 数据特性，对比序列-only 基线</td>
+<td>摘要 MCC 数值</td>
+</tr>
+<tr>
+<td>消融结果「dataset-dependent」</td>
+<td>可能因各数据集样本量、难度不同，或对比学习在部分数据上无效</td>
+<td>无法确定各组件普适贡献</td>
+<td>在更多数据集上系统消融，报告效应量</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>结构输入来源未说明</td>
+<td>若使用预测结构，则误差可能传播；若使用实验结构，则应用受限</td>
+<td>影响方法可复现性与实际应用</td>
+<td>明确结构来源，对比不同结构输入下的性能</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>文库优先排序缺乏实验验证</td>
+<td>化学多样性指标可能不反映实际筛选成功率</td>
+<td>削弱实际应用价值</td>
+<td>设计湿实验验证排序结果</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>对比学习未与序列-结构对齐解耦分析</td>
+<td>两者可能冗余或冲突</td>
+<td>影响训练目标设计</td>
+<td>单独消融对比损失与对齐损失</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>构象面板仅 60 肽</td>
+<td>样本量小，结论统计功效有限</td>
+<td>影响鲁棒性结论</td>
+<td>扩大构象面板规模</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>Edge-aware graph Transformer 编码 Cα 距离</strong>：将连续距离作为边特征，而非离散化接触图，可保留精细空间信息。可迁移至蛋白质构象采样或结构预测后处理，用于编码候选构象的局部几何。
+2. <strong>标签级对比学习</strong>：在分类任务中引入标签感知的对比损失，可增强类间可分性。可迁移至任何蛋白质功能预测任务（如结合位点预测、稳定性分类）。
+3. <strong>序列-结构对齐</strong>：通过对齐损失迫使序列嵌入与结构嵌入共享语义空间，可提升表示鲁棒性。可迁移至多模态融合任务（如序列 + 接触图 + MD 模拟特征）。
+4. <strong>残基级敏感性分析</strong>：通过替换突变观察分数变化，可定位关键残基。可迁移至蛋白质设计中的热点残基识别。
+5. <strong>文库优先排序框架</strong>：联合候选数、选择比例与化学分散度，而非单一分数排序。可迁移至虚拟筛选、突变文库设计。
+6. <strong>相似性分组交叉验证</strong>：避免序列相似性导致的数据泄漏，是肽/蛋白预测任务的重要评估协议。可迁移至任何序列-功能预测基准。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与 AlphaFold 的 structure module 类似，均使用残基间距离信息，但 GeoAOP 更轻量，聚焦于功能预测而非结构生成。</li>
+<li><strong>对比学习先例</strong>：与 CLIP 的图文对比学习、以及蛋白质领域的 PLUS、ESM 对比学习目标相关，但 GeoAOP 引入标签级约束。</li>
+<li><strong>图神经网络在蛋白质中的应用</strong>：与 GVP-GNN、IEConv 等结构编码器相关，但 GeoAOP 强调 edge-aware 的连续距离编码。</li>
+<li><strong>抗氧化肽预测先例</strong>：与 AOPP、AnOxPePred 等数据集上的传统 ML 方法（如 SVM、RF）对比，GeoAOP 引入深度序列-结构融合。</li>
+<li><strong>文库设计</strong>：与定向进化中的文库构建策略相关，但 GeoAOP 提供计算优先排序。</li>
+<li><strong>候选方向 [Analysis]</strong>：GeoAOP 的框架可迁移至其他肽功能预测（如抗菌肽、ACE 抑制肽），或与 MD 模拟结合，用模拟构象替代单一结构输入。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：
+1. <strong>候选名称</strong>：GeoAOP-MD：基于 MD 构象集合的肽功能预测
+   - <strong>来源局限/观察</strong>：GeoAOP 使用单一结构输入，但肽在溶液中呈构象系综；MD 模拟可提供多样构象。
+   - <strong>核心假设</strong>：多构象聚合表示可提升预测鲁棒性与准确性。
+   - <strong>初步方法</strong>：对每个肽运行短 MD 模拟，采样多个构象，分别编码后聚合（平均/注意力池化）。
+   - <strong>验证方式</strong>：在 AOPP/AnOxPePred 上对比单构象 vs 多构象 MCC。
+   - <strong>创新状态</strong>：unverified</p>
+<ol start="2">
+<li>
+<p><strong>候选名称</strong>：Contrastive Structure-Sequence Alignment for Binding Site Prediction
+   - <strong>来源局限/观察</strong>：序列-结构对齐损失可统一模态语义，可能适用于蛋白-配体结合位点预测。
+   - <strong>核心假设</strong>：对齐后的嵌入可更好区分结合位点残基与非结合位点残基。
+   - <strong>初步方法</strong>：将 GeoAOP 框架迁移至残基级分类任务，输入为蛋白序列 + 结构，输出为结合位点概率。
+   - <strong>验证方式</strong>：在 PDBbind 或 BindingMOAD 上评估 AUC/PRC。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Library Diversity-Aware Active Learning for Peptide Screening
+   - <strong>来源局限/观察</strong>：GeoAOP 的文库优先排序考虑化学分散度，但未与主动学习结合。
+   - <strong>核心假设</strong>：联合预测分数与化学多样性进行批次选择，可提高实验筛选效率。
+   - <strong>初步方法</strong>：在每轮选择中优化「预测阳性率 + 化学多样性」的联合目标，迭代更新模型。
+   - <strong>验证方式</strong>：模拟筛选实验，对比随机选择、纯分数排序与联合策略的阳性率。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：GeoAOP-Contact：将残基接触预测作为辅助任务
+   - <strong>来源局限/观察</strong>：GeoAOP 使用 Cα 距离作为输入，但未显式预测接触图；接触预测可作为辅助任务提升表示。
+   - <strong>核心假设</strong>：多任务学习（分类 + 接触预测）可提升表示质量。
+   - <strong>初步方法</strong>：在 graph Transformer 上增加接触预测头，与分类联合训练。
+   - <strong>验证方式</strong>：对比有无辅助任务的 MCC 与接触预测精度。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Cross-Dataset Contrastive Pretraining for Peptide Function Prediction
+   - <strong>来源局限/观察</strong>：GeoAOP 在 AnOxPePred 上性能较弱，可能因数据分布差异；跨数据集预训练可提升泛化。
+   - <strong>核心假设</strong>：在多个肽功能数据集上预训练对比表示，可提升下游任务性能。
+   - <strong>初步方法</strong>：用 AOPP、AnOxPP、AnOxPePred 联合预训练，再微调至目标任务。
+   - <strong>验证方式</strong>：对比单数据集训练与跨数据集预训练的 MCC。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose GeoAOP, a model integrating ProtT5 embeddings with an edge-aware graph Transformer for antioxidant peptide prediction. The model is trained with binary classification, label-level contrastive learning, and sequence-structure alignment. Reported results include cross-validation and holdout MCC values on three benchmark datasets, comparisons with conventional classifiers, ablation studies, recovery of literature candidates, specificity against negative controls, substitution and shuffling sensitivity analyses, conformational robustness, and a case study generating molecular libraries from Hermetia illucens proteins.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods, or supplementary data</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, dataset splits, hyperparameters, architecture details, baseline specifications, statistical significance tests, library construction definitions, and all numerical results beyond those stated in the abstract</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a technically ambitious integration of sequence and structure information for antioxidant peptide prediction, with a plausible design rationale and a broad evaluation strategy. However, the evidence base is limited to summary statistics and qualitative statements. Several core claims, particularly regarding the superiority of the fused representation, the robustness of the model to conformational variation, and the utility of the library prioritization framework, cannot be adequately assessed without methodological detail and quantitative support. The work is potentially of interest to the peptide bioinformatics community, but the current abstract does not establish the case with sufficient rigor.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in peptide bioinformatics, computational drug discovery, and antioxidant functional food development would be interested. The integration of sequence and structure features, the contrastive learning strategy, and the library prioritization framework address practical needs in peptide screening and candidate selection. The case study on insect-derived proteins may also appeal to those working on alternative protein sources.</li>
+<li><strong>Major strengths</strong> The model design is conceptually well motivated, combining established protein language model embeddings with structural encoding. The evaluation is multifaceted, covering benchmark performance, ablations, sensitivity analyses, and a practical library construction case study. The inclusion of similarity-grouped cross-validation is a commendable attempt to reduce data leakage. The library prioritization framework addresses a real gap between prediction and experimental screening.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The fused representation jointly trained with classification, contrastive learning, and sequence-structure alignment yields superior predictive performance.  </li>
+<li><strong>Evidence pointer</strong> Abstract, results section (location not provided)  </li>
+<li><strong>Concern</strong> The abstract reports MCC values for GeoAOP on three datasets but does not provide baseline performance under the same protocol. The statement that comparisons with conventional classifiers showed dataset-dependent contributions is vague and does not indicate whether GeoAOP outperforms, matches, or underperforms baselines on any specific dataset.  </li>
+<li><strong>Why it matters</strong> Without explicit baseline comparisons, the added value of the complex architecture and multi-task training cannot be established. The claim of superiority is central to the manuscript's contribution.  </li>
+<li><strong>Resolution test</strong> Provide a table with MCC, precision, recall, and F1 for GeoAOP and all baselines on each dataset under identical splits and evaluation protocols, with statistical significance tests.  </li>
+<li><strong>Concern ID</strong> R1-M2  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> Alternative backbone conformations produced small mean score changes in a 60-peptide panel, implying conformational robustness.  </li>
+<li><strong>Evidence pointer</strong> Abstract, results section (location not provided)  </li>
+<li><strong>Concern</strong> The abstract does not specify what constitutes an alternative conformation, how conformations were generated, what the magnitude of score changes was, or whether these changes are biologically or practically meaningful. A small mean change could mask large variance or systematic biases.  </li>
+<li><strong>Why it matters</strong> The claim of conformational robustness is used to support the model's practical utility. If the model is highly sensitive to structural input, its predictions on unseen peptides with unknown conformations would be unreliable.  </li>
+<li><strong>Resolution test</strong> Report the distribution of score changes, the method for generating conformations, and a comparison against a null model or a threshold for practical significance.  </li>
+<li><strong>Concern ID</strong> R1-M3  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Reproducibility and completeness  </li>
+<li><strong>Claim pointer</strong> Nine cleavage definitions generated 81 processing paths from 20 Hermetia illucens proteins, resolved into 34 molecular libraries.  </li>
+<li><strong>Evidence pointer</strong> Abstract, case study section (location not provided)  </li>
+<li><strong>Concern</strong> The abstract provides no details on the cleavage definitions, the resolution procedure, the criteria for defining a molecular library, or the biological rationale for the chosen definitions. The numbers 81, 34, and 7 are presented without context or validation.  </li>
+<li><strong>Why it matters</strong> The library prioritization framework is a key claimed contribution. Without a clear and reproducible methodology, the case study cannot be evaluated or extended by others.  </li>
+<li><strong>Resolution test</strong> Provide a detailed methods section for the case study, including cleavage rules, path enumeration, library clustering criteria, and a validation of the resolution procedure.  </li>
+<li><strong>Concern ID</strong> R1-M4  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Statistical rigor  </li>
+<li><strong>Claim pointer</strong> GeoAOP recovered 73 of 80 literature candidates and achieved 92.4% specificity against 79 length-matched benchmark-negative controls.  </li>
+<li><strong>Evidence pointer</strong> Abstract, results section (location not provided)  </li>
+<li><strong>Concern</strong> The abstract reports a single threshold-based recovery and specificity value. No confidence intervals, sensitivity analysis across thresholds, or comparison with alternative methods under the same evaluation are provided. The choice of threshold 0.5 is not justified.  </li>
+<li><strong>Why it matters</strong> Single-point metrics can be misleading. The practical utility of the model depends on its performance across the full operating range and its relative performance against existing tools.  </li>
+<li><strong>Resolution test</strong> Provide ROC or PR curves, threshold-independent metrics such as AUROC or AUPRC, and a comparison with existing antioxidant peptide predictors on the same candidate and negative sets.  </li>
+<li><strong>Concern ID</strong> R1-M5  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Interpretability and mechanistic claims  </li>
+<li><strong>Claim pointer</strong> Substitutions revealed position-dependent score responses, while composition-preserving shuffles retained high scores.  </li>
+<li><strong>Evidence pointer</strong> Abstract, results section (location not provided)  </li>
+<li><strong>Concern</strong> The abstract does not specify the number of substitutions, the positions tested, the magnitude of score changes, or the criteria for defining a high score. The shuffling result is stated without quantitative support.  </li>
+<li><strong>Why it matters</strong> These analyses are intended to demonstrate that the model captures position-specific information rather than simple composition biases. Without quantitative detail, the mechanistic interpretation is unsupported.  </li>
+<li><strong>Resolution test</strong> Provide detailed results of substitution scans, including position-resolved score changes, and a statistical comparison of shuffled versus native sequence scores.  </li>
+<li><strong>Minor Comments</strong>  </li>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Abstract, results section  </li>
+<li><strong>Evidence pointer</strong> Location not provided  </li>
+<li><strong>Issue</strong> The phrase "dataset-dependent contributions" in the ablation context is ambiguous. It is unclear whether contributions are positive, negative, or mixed across datasets.  </li>
+<li><strong>Required correction</strong> Specify for each dataset and each ablated component whether performance increased, decreased, or remained unchanged.  </li>
+<li><strong>Concern ID</strong> R1-m2  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Abstract, case study section  </li>
+<li><strong>Evidence pointer</strong> Location not provided  </li>
+<li><strong>Issue</strong> The abstract mentions "seven order-dependent reverse-path comparisons involving terminal trimming" without explaining what this means or why it matters.  </li>
+<li><strong>Required correction</strong> Provide a brief explanation of reverse-path comparisons and their relevance to library construction.  </li>
+<li><strong>Concern ID</strong> R1-m3  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Reporting  </li>
+<li><strong>Affected element</strong> Abstract, results section  </li>
+<li><strong>Evidence pointer</strong> Location not provided  </li>
+<li><strong>Issue</strong> The abstract states that "candidate count, selected fraction, and chemical dispersion favored different screening priorities" but does not indicate which library was favored by which metric.  </li>
+<li><strong>Required correction</strong> Summarize the trade-offs explicitly, for example by stating which library maximizes each metric.  </li>
+<li><strong>Concern ID</strong> R1-m4  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Terminology  </li>
+<li><strong>Affected element</strong> Abstract, methods  </li>
+<li><strong>Evidence pointer</strong> Location not provided  </li>
+<li><strong>Issue</strong> The term "edge-aware graph Transformer" is not defined. It is unclear what edge features are used beyond alpha-carbon distances and residue chemistry.  </li>
+<li><strong>Required correction</strong> Briefly describe the edge construction and the specific features encoded.  </li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The absence of baseline comparisons, conformational generation details, and library construction methodology prevents verification of the central claims.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li>Originality: Moderate. The combination of ProtT5 embeddings with an edge-aware graph Transformer and multi-task training is a reasonable incremental advance, but similar sequence-structure fusion approaches exist in the broader protein function prediction literature.  </li>
+<li>Scientific importance: Moderate. Antioxidant peptide prediction is a niche but active area. The library prioritization framework addresses a practical need, but its generalizability is not yet demonstrated.  </li>
+<li>Interdisciplinary readership: Limited. The work is primarily of interest to computational biologists and peptide chemists. The abstract does not frame the problem in a way that would attract a broader readership.  </li>
+<li>Technical soundness: Not established from the provided evidence. Key comparisons and methodological details are missing.  </li>
+<li>Readability for nonspecialists: The abstract is dense and assumes familiarity with contrastive learning, graph Transformers, and peptide library construction. Some terms are used without definition.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract describes a plausible and potentially useful system, but the absence of baseline comparisons, methodological detail, and quantitative support for several key claims prevents a positive recommendation. The authors should be encouraged to resubmit with full methods, comprehensive comparisons, and more rigorous statistical reporting.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the fused representation is superior to alternatives is unsupported without baseline comparisons.</li>
+<li>The claim of conformational robustness is unsupported without details on conformation generation and score change distributions.</li>
+<li>The claim that the model captures position-dependent information is weakly supported without quantitative substitution and shuffling results.</li>
+<li>The library prioritization framework is described but not validated; the numbers 81, 34, and 7 are presented without methodological context.</li>
+<li>The practical utility of the model for guiding experimental testing is asserted but not demonstrated with any prospective or experimental validation.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

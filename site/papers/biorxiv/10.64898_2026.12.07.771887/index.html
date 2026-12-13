@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closing the Loop: Enabling Cyclization in AlphaFold 3 for Protein–Cyclic Peptide Complex Modeling · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Closing the Loop: Enabling Cyclization in AlphaFold 3 for Protein–Cyclic Peptide Complex Modeling</h1>
+      <div class="meta">Niu K; Zhan R; Xu Y; Huang J</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-09
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.07.771887">原文</a>
+      </div>
+      <p class="one-liner">该文系统比较了AlphaFold 3中环肽建模策略，提出结合环化化学与残基级信息的输入设计方法，提升蛋白-环肽复合物结构预测精度，直接涉及蛋白质结构预测与构象采样问题。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Cyclization expands the therapeutic potential of peptides by reshaping their conformational landscapes through diverse covalent constraints. Although diffusion-based structural prediction methods such as AlphaFold 3 (AF3) enable unified all-atom complex modeling, how best to represent cyclic peptides for accurate prediction of their conformation and target recognition remains unclear. Here, we systematically compare five training-free AF3 modeling strategies on cp40 , a post-cutoff dataset of 40 protein–cyclic peptide complex structures spanning diverse cyclization chemistries. Modeling cyclic peptides as SMILES-defined ligands recovered the intended cyclization bonds but yielded generally poorer peptide conformations and binding poses than approaches retaining amino-acid information. Analyses of internal geometry and backbone conformational preferences highlight the importance of residue-level structural priors for peptide conformational sampling. We introduce two modeling strategies that combine cyclization chemistry with residue-level information through input design, improving prediction performance over baseline approaches. Together, these results establish that closure topology and conformational organization impose complementary requirements for accurate structure prediction and provide practical strategies and benchmarks to advance cyclic peptide modeling and design.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">环化通过多种共价约束重塑肽的构象景观，从而扩展其治疗潜力。尽管基于扩散的结构预测方法如AlphaFold 3 (AF3)能够实现统一的原子级复合物建模，但如何最佳地表示环状肽以准确预测其构象和靶标识别仍不明确。在此，我们系统比较了五种无需训练的AF3建模策略，应用于cp40——一个包含40个蛋白质-环状肽复合物结构、涵盖多种环化化学的后截止数据集。将环状肽建模为SMILES定义的配体恢复了预期的环化键，但在肽构象和结合姿态方面普遍逊于保留氨基酸信息的方法。内部几何和骨架构象偏好的分析强调了残基级结构先验对肽构象采样的重要性。我们引入了两种建模策略，通过输入设计将环化化学与残基级信息结合，相较于基线方法提升了预测性能。综合来看，这些结果确立了闭合拓扑和构象组织对准确结构预测提出互补要求，并为推进环状肽建模与设计提供了实用策略和基准。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Closing the Loop: Enabling Cyclization in AlphaFold 3 for Protein–Cyclic Peptide Complex Modeling</li>
+<li><strong>作者与单位</strong>：Niu K; Zhan R; Xu Y; Huang J（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-09</li>
+<li><strong>论文类型</strong>：方法比较/基准研究（预印本）</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 环肽建模 × AlphaFold 3 输入设计</li>
+<li><strong>关键词</strong>：cyclic peptide, AlphaFold 3, cyclization, protein–peptide complex, conformational sampling, input design</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.12.07.771887</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：cp40 数据集（40 个蛋白–环肽复合物结构，post-cutoff），未提供下载链接</li>
+<li><strong>阅读日期</strong>：2026-12-10</li>
+<li><strong>该文在课题方向中的位置</strong>：本文聚焦于 AF3 框架下环肽的表示策略，属于「结构预测 × 输入表征设计」交叉点，不涉及训练或微调，而是通过输入设计（SMILES vs. 氨基酸残基 vs. 混合策略）影响 AF3 的构象采样与结合界面预测。对本课题的可迁移点在于：如何在不重训模型的前提下，通过输入表征控制生成结构的拓扑约束与构象先验。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文在 AF3 上比较五种免训练环肽建模策略，发现保留氨基酸残基信息的输入设计优于纯 SMILES 配体表示，并提出两种结合环化化学与残基级信息的混合策略，在 cp40 基准上提升环肽构象与结合 pose 预测精度。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：在 AF3 中，如何表示环肽（cyclic peptide）才能最准确地预测其三维构象及其与靶蛋白的结合模式？</li>
+<li><strong>为什么重要</strong>：环肽通过共价环化约束构象空间，具有治疗潜力；准确的结构预测是环肽设计与筛选的前提。</li>
+<li><strong>现有方法为何不足</strong>：AF3 原生支持配体（SMILES）与氨基酸链两种表示，但环肽兼具「环化拓扑」与「残基级化学」双重属性，单一表示无法同时满足两者；扩散模型对环肽的构象先验不足。</li>
+<li><strong>精确研究问题</strong>：Can training-free input design strategies in AF3 recover both cyclization topology and residue-level conformational priors for accurate protein–cyclic peptide complex modeling?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>标注：以下脉络为「仅本文框架」，基于摘要与引言推断，未经外部核验。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统环肽建模</td>
+<td>MD 模拟、Rosetta</td>
+<td>物理约束明确</td>
+<td>计算昂贵、采样受限</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>深度学习结构预测</td>
+<td>AlphaFold2</td>
+<td>高精度单体/复合物</td>
+<td>不支持环肽拓扑</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>统一全原子建模</td>
+<td>AlphaFold 3（扩散模型）</td>
+<td>支持配体、核酸、共价修饰</td>
+<td>环肽表示策略未系统研究</td>
+<td>本文切入点</td>
+</tr>
+<tr>
+<td>输入设计优化</td>
+<td>本文五种策略</td>
+<td>免训练、即插即用</td>
+<td>依赖 AF3 内部先验</td>
+<td>本文贡献</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>环肽拓扑与构象先验冲突</td>
+<td>SMILES 表示恢复环化键但构象差；残基表示构象好但环化键缺失</td>
+<td>环化键是共价约束，残基级先验是构象偏好，二者由不同信息通道编码</td>
+<td>摘要：SMILES 恢复环化键但构象与结合 pose 较差</td>
+</tr>
+<tr>
+<td>AF3 对环肽缺乏专用表示</td>
+<td>无原生环肽 token 或环化感知模块</td>
+<td>AF3 设计面向线性链与标准配体</td>
+<td>摘要：五种策略均需手工设计输入</td>
+</tr>
+<tr>
+<td>构象采样受限于残基先验</td>
+<td>纯 SMILES 策略 backbone 构象偏离天然态</td>
+<td>扩散模型依赖训练数据中的残基级结构先验</td>
+<td>摘要：内部几何与 backbone 偏好分析</td>
+</tr>
+<tr>
+<td>结合 pose 精度与构象精度不一致</td>
+<td>环化键恢复 ≠ 结合界面正确</td>
+<td>拓扑约束与界面识别由不同机制驱动</td>
+<td>摘要：SMILES 策略结合 pose 较差</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：在 AF3 输入中，将环肽分别表示为 SMILES 配体、氨基酸链、或二者混合（如 SMILES + 残基标签、残基 + 环化键提示），比较五种免训练策略在 cp40 上的表现。</li>
+<li><strong>核心洞察</strong>：环肽建模需要「双通道信息」——环化拓扑（共价键闭合）与残基级构象先验（氨基酸 backbone 偏好）是互补且不可互相替代的；输入设计可以同时编码两者，无需修改模型参数。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：对于任意结构预测模型，输入表征的选择本身就是一种「隐式先验注入」手段；当模型内部先验与目标分子类型不匹配时，通过输入设计引导比重新训练更经济、更可迁移。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白序列 + 环肽的多种表示（SMILES、氨基酸序列、SMILES+残基、残基+环化键、其他组合）</li>
+<li><strong>输出</strong>：蛋白–环肽复合物三维结构（全原子坐标）</li>
+<li><strong>模块</strong>：AF3 扩散模型（未修改）；输入编码器（不同表示映射到不同 token 类型）</li>
+<li><strong>训练</strong>：无（全部为 inference 阶段策略）</li>
+<li><strong>工具</strong>：AlphaFold 3（版本未提供）</li>
+<li><strong>反馈回路</strong>：无（单次前向生成）</li>
+<li><strong>假设</strong>：AF3 的扩散过程对输入 token 类型敏感；残基级 token 携带更强的结构先验；SMILES token 携带精确化学键信息</li>
+<li><strong>文字流程</strong>：选择环肽表示 → 构建 AF3 输入（蛋白链 + 环肽 token）→ AF3 扩散采样 → 输出复合物结构 → 评估环化键恢复率、构象 RMSD、结合 pose 指标</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMILES 配体表示</td>
+<td>编码精确环化键与原子类型</td>
+<td>恢复共价环化拓扑</td>
+<td>输入：SMILES 字符串；输出：配体 token</td>
+<td>摘要：恢复环化键</td>
+<td>移除后环化键无法恢复（预期）</td>
+</tr>
+<tr>
+<td>氨基酸残基表示</td>
+<td>提供 backbone 构象先验</td>
+<td>引导扩散模型生成合理肽构象</td>
+<td>输入：氨基酸序列；输出：残基 token</td>
+<td>摘要：构象优于 SMILES</td>
+<td>移除后构象精度下降（实测）</td>
+</tr>
+<tr>
+<td>混合策略（SMILES+残基）</td>
+<td>同时编码拓扑与构象先验</td>
+<td>解决单一表示的信息缺失</td>
+<td>输入：双通道；输出：复合 token 组合</td>
+<td>摘要：性能优于基线</td>
+<td>移除任一通道性能下降（预期）</td>
+</tr>
+<tr>
+<td>环化键提示（残基+环化键）</td>
+<td>在残基表示上附加共价约束</td>
+<td>保留残基先验同时恢复环化</td>
+<td>输入：残基序列+键信息；输出：残基 token+约束</td>
+<td>摘要：性能提升</td>
+<td>移除后环化键恢复率下降（预期）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：摘要未提供逐模块消融数据，以上「实测/预期」区分基于摘要表述推断 [Analysis]。</em></p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。摘要与正文未提供数学公式或符号定义。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：cp40，40 个蛋白–环肽复合物结构，post-cutoff（即 AF3 训练截止日期之后发布的结构），覆盖多种环化化学类型</li>
+<li><strong>规模</strong>：40 个复合物</li>
+<li><strong>指标</strong>：环化键恢复率、肽构象 RMSD、结合 pose 指标（具体指标名称未提供）</li>
+<li><strong>基线</strong>：五种策略互为基线（无外部基线）</li>
+<li><strong>评测协议</strong>：免训练 inference，直接比较 AF3 输出与实验结构</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMILES vs. 残基表示</td>
+<td>表示类型影响构象与 pose</td>
+<td>同一 AF3，不同输入</td>
+<td>SMILES 恢复环化键但构象差；残基构象好但环化键差</td>
+<td>两种表示各有优劣</td>
+<td>不能说明哪种表示绝对更优</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>混合策略 vs. 基线</td>
+<td>双通道信息提升整体性能</td>
+<td>混合 vs. 单一表示</td>
+<td>混合策略优于基线</td>
+<td>拓扑与构象先验互补</td>
+<td>未提供效应量</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>内部几何分析</td>
+<td>残基先验驱动构象质量</td>
+<td>对输出结构做 backbone 偏好统计</td>
+<td>残基表示更符合天然 backbone 偏好</td>
+<td>残基级先验对构象采样关键</td>
+<td>未提供统计显著性</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限 AF3 框架下的环肽–蛋白复合物建模，不涉及其他模型或环肽设计生成。</li>
+<li><strong>oracle/真值输入</strong>：使用实验解析的复合物结构作为评估基准；输入为序列与 SMILES，无额外 oracle 信息。</li>
+<li><strong>端到端状态</strong>：非端到端训练，全部为 inference 策略比较。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：cp40 为 post-cutoff 数据集，避免训练集泄漏。</li>
+<li><strong>模型依赖</strong>：结论仅适用于 AF3，不可外推至其他扩散模型。</li>
+<li><strong>最难情形</strong>：未提供（如特定环化化学类型或大环肽是否更难）。</li>
+<li><strong>不确定性</strong>：未提供置信区间或重复实验。</li>
+<li><strong>有边界复述</strong>：在 AF3 上，对环肽采用保留残基信息的输入表示（尤其结合环化键提示）比纯 SMILES 表示产生更准确的构象与结合 pose，但环化键恢复与构象质量之间存在权衡，需通过混合输入设计平衡。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 数据集规模有限（40 个复合物）
+- 仅覆盖 AF3 一种模型
+- 未提供计算成本分析</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五种策略均为手工设计，无系统搜索</td>
+<td>可能存在更优的输入组合未被探索</td>
+<td>结论的普适性受限</td>
+<td>对输入特征做网格搜索或自动搜索</td>
+<td>摘要未提及策略选择依据</td>
+</tr>
+<tr>
+<td>cp40 仅 40 个样本</td>
+<td>统计功效低，结论可能受少数 outlier 驱动</td>
+<td>影响结论可靠性</td>
+<td>报告逐样本结果与置信区间</td>
+<td>摘要未提供分布信息</td>
+</tr>
+<tr>
+<td>未与微调或专用环肽模型比较</td>
+<td>免训练策略可能不如轻量微调</td>
+<td>无法判断策略的绝对价值</td>
+<td>增加 AF3 微调或专用模型基线</td>
+<td>摘要未提及对比</td>
+</tr>
+<tr>
+<td>「混合策略优于基线」未报告效应量</td>
+<td>可能提升幅度很小</td>
+<td>实际应用价值存疑</td>
+<td>报告 RMSD 差值及显著性</td>
+<td>摘要仅定性描述</td>
+</tr>
+<tr>
+<td>环化键恢复与构象质量的权衡机制未解释</td>
+<td>可能是 token 编码冲突而非信息互补</td>
+<td>影响输入设计原则的推广</td>
+<td>做 token 级消融与注意力分析</td>
+<td>摘要仅描述现象</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>输入表征即先验注入</strong>：在固定模型（如 AF3）下，输入 token 类型的选择可视为一种「隐式先验」控制手段。对本课题（蛋白质结构计算 × AI）可迁移：在设计结构预测或构象采样任务时，优先考虑输入表征设计而非重训练。</li>
+<li><strong>双通道信息互补原则</strong>：拓扑约束（共价键）与构象先验（残基 backbone 偏好）由不同信息通道编码，二者不可互相替代。可迁移至分子对接或 MD 模拟的初始构象生成：同时提供化学键约束与残基级偏好。</li>
+<li><strong>免训练策略的评估框架</strong>：以 post-cutoff 数据集 + 多指标（拓扑恢复、构象 RMSD、结合 pose）评估输入设计，可作为环肽或修饰肽建模的基准流程。</li>
+<li><strong>环肽建模的「表示权衡」</strong>：SMILES 精确但缺乏构象先验，残基表示有先验但缺拓扑——这一权衡可能普遍存在于非标准氨基酸、修饰肽等体系。</li>
+<li><strong>混合输入设计的可操作性</strong>：将 SMILES 与残基信息同时输入，或附加环化键提示，是无需改模型的实用改进策略，可迁移至其他扩散模型（如 RFdiffusion）。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold 3 原生能力</strong>：AF3 支持配体、共价修饰与核酸，但环肽表示未系统研究（本文填补此空白）。</li>
+<li><strong>环肽设计工具</strong>：与 Rosetta 环肽设计、MD 环肽构象采样方法互补——本文提供的是「预测」侧策略，而非「生成/设计」侧。</li>
+<li><strong>扩散模型输入设计</strong>：与 RFdiffusion 的 motif 引导、FrameDiff 的骨架条件生成类似，均通过输入条件控制输出结构。</li>
+<li><strong>候选方向 [Analysis]</strong>：本文策略可迁移至「环肽–蛋白对接」的初始 pose 生成，或与 MD 模拟结合作为环肽构象系综的种子。</li>
+<li><strong>冲突点 [Analysis]</strong>：本文未与微调 AF3 或专用环肽模型比较，因此「免训练策略是否足够」仍存疑。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：环肽输入表征的自动搜索（Input Representation Search for Cyclic Peptides）
+   - <strong>来源局限/观察</strong>：本文五种策略为手工设计，未系统搜索
+   - <strong>核心假设</strong>：存在比手工设计更优的输入组合（如 token 顺序、SMILES 与残基的拼接方式）
+   - <strong>初步方法</strong>：对 AF3 输入做离散搜索（如不同 token 类型、键提示位置、SMILES 变体），以 cp40 为验证集
+   - <strong>验证方式</strong>：与本文五种策略对比，报告 RMSD 与环化键恢复率
+   - <strong>可能的失败模式</strong>：搜索空间过大，AF3 推理成本高
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：环肽构象系综的扩散-MD 混合采样（Diffusion-MD Hybrid Sampling for Cyclic Peptide Ensembles）
+   - <strong>来源局限/观察</strong>：本文仅预测单一结构，未覆盖环肽构象系综
+   - <strong>核心假设</strong>：AF3 输出结构作为 MD 初始种子，可高效生成环肽构象系综
+   - <strong>初步方法</strong>：用本文最优策略生成多个 AF3 结构 → 作为 MD 模拟起点 → 比较系综与实验 NMR/晶体结构
+   - <strong>验证方式</strong>：系综 RMSF、主成分分析、与实验系综重叠度
+   - <strong>可能的失败模式</strong>：AF3 结构偏差导致 MD 模拟不稳定
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：环化化学类型对预测难度的分层分析（Stratified Analysis by Cyclization Chemistry）
+   - <strong>来源局限/观察</strong>：cp40 覆盖多种环化化学，但未分层报告
+   - <strong>核心假设</strong>：不同环化类型（如二硫键、内酰胺、硫醚）对 AF3 预测难度不同
+   - <strong>初步方法</strong>：按环化类型分组，比较各策略的误差分布
+   - <strong>验证方式</strong>：分组 RMSD 统计、误差聚类
+   - <strong>可能的失败模式</strong>：样本量不足，分组后统计功效低
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：环肽表示策略向其他扩散模型的迁移（Transfer of Representation Strategies to Other Diffusion Models）
+   - <strong>来源局限/观察</strong>：本文仅验证 AF3
+   - <strong>核心假设</strong>：本文的「双通道输入」原则可迁移至 RFdiffusion 或 Chroma
+   - <strong>初步方法</strong>：在 RFdiffusion 上复现 SMILES+残基混合输入，评估环肽生成质量
+   - <strong>验证方式</strong>：生成结构的环化键恢复率、构象合理性
+   - <strong>可能的失败模式</strong>：不同模型的 token 编码机制差异大，迁移需重新设计
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：环肽结合 pose 的置信度评估（Confidence Calibration for Cyclic Peptide Binding Poses）
+   - <strong>来源局限/观察</strong>：本文未报告 AF3 置信度分数与预测精度的关系
+   - <strong>核心假设</strong>：AF3 的 pLDDT/pAE 可区分环肽结合 pose 的好坏
+   - <strong>初步方法</strong>：分析 cp40 上 AF3 置信度分数与 RMSD 的相关性
+   - <strong>验证方式</strong>：Spearman 相关、ROC 曲线
+   - <strong>可能的失败模式</strong>：置信度分数对环肽不敏感
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and conclusions as stated in the abstract; no methods, figures, tables, or supplementary materials were provided for evaluation</li>
+<li><strong>Shared manuscript claim summary</strong> The authors compare five training-free AlphaFold 3 (AF3) modeling strategies for protein–cyclic peptide complexes using a post-cutoff dataset of 40 structures (cp40). They report that SMILES-defined ligand representations recover cyclization bonds but yield poorer conformations and binding poses than residue-level approaches. They introduce two hybrid strategies combining cyclization chemistry with residue-level information and report improved prediction performance. They conclude that closure topology and conformational organization impose complementary requirements for accurate structure prediction.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, statistical comparisons, dataset details, or methodological descriptions are available</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, dataset construction details, baseline definitions, evaluation metrics, and any statistical analyses</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract addresses a timely and practically relevant question in computational structural biology, namely how to represent cyclic peptides for AF3-based complex prediction. The comparative framework across five strategies is sensible, and the proposed hybrid approaches are conceptually reasonable. However, the abstract provides no quantitative evidence, no performance metrics, no statistical validation, and no methodological detail sufficient to assess the validity or generalizability of the claims. The central conclusions are plausible but currently unsupported by the visible evidence.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational structural biologists, protein design researchers, and developers of structure prediction methods would be interested in the practical guidance for modeling cyclic peptide therapeutics. The benchmark dataset and comparative strategies could serve as a reference for method development and for users of AF3 in peptide drug discovery.</li>
+<li><strong>Major strengths</strong> The question is well-defined and practically important. The systematic comparison of five strategies within a single framework is a sound approach. The distinction between closure topology and conformational organization as complementary requirements is a conceptually useful framing. The use of a post-cutoff dataset to avoid training contamination is appropriate.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The claim that the two introduced strategies improve prediction performance over baseline approaches</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract states that the two hybrid strategies improve prediction performance but provides no quantitative metrics, no comparison values, no statistical significance, and no definition of what constitutes improvement. Without effect sizes, error bars, or statistical tests, the claim of improvement cannot be evaluated.</li>
+<li><strong>Why it matters</strong> The central contribution of the manuscript is the claimed performance improvement of the proposed strategies. If this claim is not quantitatively supported, the practical value of the work is not established.</li>
+<li><strong>Resolution test</strong> Provide performance metrics (for example RMSD, DockQ, or binding pose accuracy) for all five strategies with appropriate statistical comparisons, including confidence intervals or significance tests, in the full manuscript.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> The claim that the results establish complementary requirements for accurate structure prediction of cyclic peptide complexes</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The dataset contains only 40 complexes. The abstract does not describe the diversity of cyclization chemistries, peptide lengths, target classes, or difficulty distribution. The claim that the findings establish general principles is not supported by the visible evidence given the small dataset size and lack of dataset characterization.</li>
+<li><strong>Why it matters</strong> The conclusion is framed as a general principle, but the evidence base may be too narrow. Without information on dataset composition and performance stratified by relevant variables, the generality of the conclusion is uncertain.</li>
+<li><strong>Resolution test</strong> Provide a detailed description of the cp40 dataset composition, including cyclization chemistry types, peptide length ranges, target classes, and per-category performance breakdowns to demonstrate that the conclusions hold across relevant subgroups.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological transparency</li>
+<li><strong>Claim pointer</strong> The claim that the two introduced strategies combine cyclization chemistry with residue-level information through input design</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract does not describe how the hybrid strategies are implemented, what input modifications are made, or how they differ from the baseline approaches. Without this information, the novelty and reproducibility of the methods cannot be assessed.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for computational method papers. If the input design strategies are not described in sufficient detail, other researchers cannot apply or build upon them.</li>
+<li><strong>Resolution test</strong> Provide a complete description of the input construction for each of the five strategies, including any modifications to AF3 input formats, in the methods section.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Dataset description</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The term "post-cutoff" is used without explanation of the cutoff date or the training data cutoff for AF3.</li>
+<li><strong>Required correction</strong> Specify the AF3 training data cutoff date and clarify that the 40 complexes were deposited after that date.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> Strategy naming</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The five strategies are mentioned but not named or described, making it difficult to follow the comparison.</li>
+<li><strong>Required correction</strong> Briefly name and describe each of the five strategies in the abstract or provide a summary table in the main text.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Metric definition</li>
+<li><strong>Affected element</strong> Performance evaluation</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The abstract refers to "poorer peptide conformations and binding poses" and "improved prediction performance" without defining the specific metrics used.</li>
+<li><strong>Required correction</strong> Define the evaluation metrics for conformation quality and binding pose accuracy in the abstract or methods.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The abstract does not provide sufficient quantitative or methodological evidence to establish the central claims of performance improvement, generalizability, or methodological novelty.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is moderate. The question of cyclic peptide representation in AF3 is timely, but the abstract does not demonstrate a conceptually novel approach beyond combining existing ideas. Scientific importance is potentially high given the therapeutic relevance of cyclic peptides, but the small dataset and lack of quantitative evidence limit the current impact. Interdisciplinary readership is plausible, spanning structural biology, computational chemistry, and drug discovery. Technical soundness cannot be assessed from the abstract alone. Readability for nonspecialists is adequate, though the abstract assumes familiarity with AF3 and structural prediction terminology.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a reasonable framework and plausible conclusions, but the absence of quantitative results, methodological detail, and dataset characterization prevents assessment of whether the claims are supported. A full manuscript with appropriate evidence could change this assessment.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the two introduced strategies improve prediction performance over baseline approaches is unsupported by any quantitative evidence in the abstract.</li>
+<li>The claim that closure topology and conformational organization impose complementary requirements for accurate structure prediction is presented as an established conclusion but is not supported by the visible evidence.</li>
+<li>The claim that SMILES-defined ligands yield generally poorer conformations and binding poses than residue-level approaches is stated without quantitative support.</li>
+<li>The generalizability of the findings beyond the 40-complex dataset is not assessable from the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

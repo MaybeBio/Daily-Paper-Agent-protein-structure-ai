@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose a computational strategy named SMarT-CEEA that integrates conventional physics-based conformation space sampling with neural network potential-based interaction energy prediction. They claim high efficiency in screening high-activity enzyme mutants, benchmarked on Candida antarctica lipase B (CALB) and twelve known mutants, with superior qualitative predictive accuracy compared to geometry-only catalytic evaluation.
+- **Visible evidence base** Abstract text only; no quantitative results, methodological details, or comparative data are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, detailed methodology, benchmark dataset specifications, statistical analyses, and any validation metrics
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting computational approach for enzyme engineering, combining physics-based sampling with neural network potentials. However, the current abstract provides insufficient technical detail and quantitative evidence to evaluate the validity, novelty, or generalizability of the proposed strategy. The core claims of efficiency and predictive accuracy are stated without supporting data, and the benchmark description is too vague to assess methodological rigor. The work may have merit, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational protein engineers and enzymologists working on rational enzyme design would be the primary audience. Researchers developing machine learning-accelerated screening methods for biocatalysis may also find the approach relevant. The potential for reducing screening scales and improving accuracy in enzyme mutant selection could appeal to industrial biotechnology groups seeking cost-effective enzyme engineering solutions.
+- **Major strengths** The conceptual integration of physics-based conformation sampling with neural network potential-based interaction energy prediction is a sensible direction that may address limitations of purely geometric or purely data-driven approaches. The choice of CALB as a benchmark enzyme is appropriate given its industrial relevance and the availability of known mutant activity data. The explicit comparison against geometry-only evaluation indicates an awareness of the need for baseline comparisons.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The strategy "exhibits high efficiency in screening for high-activity enzyme mutants" and "demonstrated superior qualitative predictive accuracy" compared to geometry-only evaluation.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract provides no quantitative metrics to support the claims of efficiency and predictive accuracy. No screening time, computational cost, number of mutants evaluated, accuracy rates, or statistical significance values are reported. The phrase "qualitative predictive accuracy" is ambiguous and does not clarify whether the method correctly ranked all twelve mutants, only distinguished high from low activity, or achieved some other level of discrimination.
+  - **Why it matters** Without quantitative performance metrics, the central claims of the work cannot be assessed. Efficiency and accuracy are inherently quantitative concepts, and the absence of numbers prevents any meaningful evaluation of whether SMarT-CEEA offers an actual improvement over existing methods. The claim of superiority over geometry-only evaluation requires effect sizes and error estimates to be credible.
+  - **Resolution test** Provide specific metrics such as classification accuracy, ranking correlation (e.g., Spearman rho), computational time per mutant, and comparison statistics with appropriate error bars or confidence intervals. Clarify what "qualitative" means operationally and report the exact number of correctly classified mutants.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility and methodological detail
+  - **Claim pointer** The strategy integrates "conventional physics-based conformation space sampling and neural network potential-based interaction energy prediction."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not specify which physics-based sampling method was used, which neural network potential architecture was employed, how the interaction energy was computed, or how these components were integrated. No parameters, training data, or implementation details are given. The name "SMarT-CEEA" and the reference to TorchANI suggest a specific implementation, but the abstract does not describe it.
+  - **Why it matters** Reproducibility is a fundamental requirement for computational method papers. Without methodological detail, other researchers cannot implement or test the approach. The novelty claim depends on the specific integration strategy, which cannot be evaluated from the abstract alone. The choice of neural network potential and sampling protocol may significantly affect performance and generalizability.
+  - **Resolution test** Describe the specific sampling algorithm, neural network architecture, training procedure, and integration scheme in the full manuscript. Provide code availability and parameter settings. Include a workflow diagram or pseudocode.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability and external validity
+  - **Claim pointer** The strategy "has the potential to enable rapid, cost-effective enzyme activity prediction" and is presented as a general enzyme engineering strategy.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The benchmark is limited to CALB and twelve known mutants. This is a very small and single-enzyme test set. The abstract provides no evidence that the method generalizes to other enzymes, other mutation types, or other activity readouts. The claim of general potential is therefore unsupported.
+  - **Why it matters** Enzyme engineering methods must generalize across diverse enzyme families and reaction types to be broadly useful. A single-enzyme benchmark with twelve mutants cannot establish generalizability. Overfitting to CALB-specific features is a real risk that the abstract does not address.
+  - **Resolution test** Include additional benchmark enzymes with different folds, reaction chemistries, and mutation distributions. Report performance across multiple test sets. Discuss known limitations and failure modes. If additional benchmarks are not available, temper the generalizability claims accordingly.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of terminology
+  - **Affected element** "SMarT-CEEA" acronym definition
+  - **Evidence pointer** Abstract title and text
+  - **Issue** The acronym is defined as "Computational Enzyme Engineering Strategy Marked by TorchANI," but the expansion does not clearly map to the acronym letters. The term "Marked by" is unusual and may confuse readers.
+  - **Required correction** Provide a clearer acronym expansion or explain the naming rationale. Consider defining the acronym in a way that is more transparent to the reader.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Contextual framing
+  - **Affected element** Introduction of the problem statement
+  - **Evidence pointer** Abstract first two sentences
+  - **Issue** The abstract states that enzyme engineering "still depends on traditional strategies such as directed evolution and suffers from large screening scales, long cycles, and limited accuracy." This framing is overly broad and does not acknowledge recent advances in computational enzyme design that have partially addressed these issues.
+  - **Required correction** Provide a more nuanced context that situates the work relative to current state-of-the-art computational methods, not just directed evolution. Cite or reference recent computational enzyme engineering successes to clarify the specific gap being addressed.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Benchmark description
+  - **Affected element** CALB twelve mutants benchmark
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract does not specify the nature of the twelve mutants, the activity range, or the experimental source of the activity labels. It is unclear whether these are all single-point mutants, whether they span a wide activity range, and whether the labels are from a single consistent assay.
+  - **Required correction** Describe the benchmark mutants in terms of mutation type, activity range, and experimental assay consistency. Clarify whether the twelve mutants represent a challenging test set or a relatively easy discrimination task.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (no quantitative performance metrics), R1-M2 (insufficient methodological detail for reproducibility), R1-M3 (no evidence of generalizability beyond a single enzyme with twelve mutants)
+- **Assessment against Nature-style criteria** Originality: The combination of physics-based sampling with neural network potentials for enzyme screening is not entirely novel, as similar hybrid approaches exist in the literature, but the specific integration may offer a new contribution. The abstract does not clearly differentiate the approach from prior work. Scientific importance: Enzyme engineering is an important field, and improved computational screening methods would be valuable. However, the importance of this specific contribution cannot be assessed without quantitative evidence of improvement over existing methods. Interdisciplinary readership: The work sits at the interface of computational chemistry, machine learning, and enzymology, which could attract a broad readership if the results are compelling. Technical soundness: Cannot be evaluated from the abstract. The lack of methodological detail and quantitative results prevents any assessment of technical rigor. Readability for nonspecialists: The abstract is generally readable, but the acronym-heavy naming and lack of context for the technical approach may limit accessibility for readers outside computational enzyme engineering.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract suggests a potentially useful approach, but the absence of quantitative results, methodological detail, and generalizability evidence means the core claims cannot be verified. The authors should provide the full manuscript with detailed methods, performance metrics, and additional benchmarks before the case can be assessed.
+
+## Risk / unsupported claims
+- The claim of "high efficiency in screening for high-activity enzyme mutants" is unsupported without quantitative time or cost metrics.
+- The claim of "superior qualitative predictive accuracy" compared to geometry-only evaluation is unsupported without specific accuracy numbers or statistical comparisons.
+- The claim that SMarT-CEEA "has the potential to enable rapid, cost-effective enzyme activity prediction" is speculative and not supported by the single-enzyme, twelve-mutant benchmark.
+- The general applicability of the strategy to enzyme engineering beyond CALB is not supported by any evidence in the abstract.
+- The novelty of the approach relative to existing hybrid computational methods cannot be assessed from the abstract alone.

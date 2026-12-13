@@ -1,0 +1,61 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions presented in the abstract; no figures, tables, methods, or full-text data were available for evaluation
+- **Shared manuscript claim summary** The abstract claims that sum frequency generation (SFG) vibrational spectroscopy enables in situ, real-time, sub-monolayer-sensitive probing of molecular structures and interactions at buried polymer and protein interfaces, and that recent advances, including combined approaches with molecular dynamics simulations, isotope labeling, and Hamiltonian spectral analysis, demonstrate the power of SFG for elucidating such interfacial properties.
+- **Visible evidence base** Abstract text only; no experimental data, spectral results, methodological details, or comparative analyses are provided
+- **Missing materials affecting confidence** Full manuscript, figures, tables, methods section, quantitative results, and any supporting data or references; the abstract is a high-level summary without specific findings
+
+## Reviewer
+- **Overall assessment** The abstract presents a topical review of SFG spectroscopy applied to buried polymer and protein interfaces. The scope is relevant and timely, and the author is a recognized contributor in this field. However, the abstract is largely descriptive and programmatic, lacking specific scientific findings, quantitative outcomes, or critical comparisons that would allow a reader to assess the strength of the evidence behind the claimed advances. The case for the technique's power is asserted rather than demonstrated within the provided material.
+- **Who would be interested in the results, and why** Researchers in physical chemistry, surface science, polymer science, biophysics, and biomaterials engineering would find this review useful, particularly those working on interfacial phenomena in biomedical devices, antifouling coatings, biosensors, and adhesion. The abstract signals a consolidated overview of SFG applications, which could serve as a reference for method selection and experimental design.
+- **Major strengths** The abstract identifies a technically challenging problem, namely buried interfaces, and positions SFG as a uniquely suited tool. The mention of combined approaches with simulations and isotope labeling indicates methodological breadth. The focus on zwitterionic polymers and protein structures addresses application-relevant questions.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that SFG studies demonstrate the power of SFG for elucidating molecular structures and interactions at buried interfaces.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract asserts that SFG has demonstrated power for buried interface studies, but no specific results, spectral examples, or quantitative comparisons are presented. The claim is a general statement without supporting data or case-specific outcomes.
+  - **Why it matters** For a review article, readers expect at least representative findings that illustrate the technique's capabilities, such as spectral signatures, sensitivity limits, or comparisons with other methods. Without such evidence, the claim remains an assertion rather than a demonstrated conclusion.
+  - **Resolution test** Provide at least one concrete example from the reviewed literature, including a representative SFG spectrum or a quantitative metric, that substantiates the claimed capability.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scope clarity
+  - **Claim pointer** The abstract states that combined approaches integrating SFG, molecular dynamics simulations, isotope labeling, and Hamiltonian spectral analysis are summarized.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract lists these combined approaches but does not indicate what specific scientific questions they address, what new insights they provide, or how they improve upon SFG alone. The integration is mentioned but not explained in terms of outcomes.
+  - **Why it matters** The value of a review lies in synthesizing methodological advances and their impact. Without stating what these combinations revealed, the reader cannot judge whether the integration is genuinely powerful or merely additive.
+  - **Resolution test** Specify at least one key finding or structural determination that was enabled by the combined approach and could not have been achieved by SFG alone.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract structure
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract is a single dense paragraph that moves from general interfacial importance to SFG fundamentals to applications without clear signposting. Nonspecialist readers may struggle to follow the logical flow.
+  - **Required correction** Consider structuring the abstract with clearer thematic transitions, such as separating the technique introduction from application areas and from the combined approaches.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Specificity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The phrase "sub-monolayer sensitivity" is stated without context on how this sensitivity is defined or measured, which may be ambiguous for readers outside the SFG community.
+  - **Required correction** Briefly define what sub-monolayer sensitivity means in this context, such as the minimum surface coverage detectable, or provide a reference.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Scope statement
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract mentions antifouling polymers, adhesion, and protein structures, but does not indicate whether other important buried interface systems, such as polymer/polymer or polymer/metal interfaces in microelectronics, are covered.
+  - **Required correction** Clarify the scope of the review, either by stating that these are selected examples or by listing the full range of systems covered.
+- **Technical failings that need to be addressed before the case is established** The abstract does not provide any quantitative or qualitative evidence that SFG outperforms or complements other surface-sensitive techniques for buried interfaces. The claim of "real time" capability is not supported by any time-resolved example. The combined approaches are named but not demonstrated. These gaps prevent the case for SFG's power from being established from the provided material.
+- **Assessment against Nature-style criteria** Originality: The abstract does not present new findings, which is expected for a review, but it does not clearly articulate what is novel about the recent advances being reviewed. Scientific importance: The topic is important, but the abstract does not convey why these advances matter beyond general application relevance. Interdisciplinary readership: The abstract is accessible to physical chemists but may be less so to biologists or engineers due to unexplained jargon. Technical soundness: Cannot be assessed from the abstract alone; no methods or data are visible. Readability for nonspecialists: The abstract is dense and assumes familiarity with SFG and related techniques.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract alone does not provide sufficient material to assess the scientific claims. A decision would require the full manuscript, including figures, data, and methodological details. If the full text provides representative results and critical comparisons, the review could be supportive.
+
+## Risk / unsupported claims
+- The claim that SFG can probe buried interfaces in situ and in real time with sub-monolayer sensitivity is unsupported by any data in the abstract.
+- The claim that combined approaches demonstrate the power of SFG is unsupported without specific examples or outcomes.
+- The statement that SFG studies of polymer adhesion at buried solid/solid interfaces are presented is unverifiable from the abstract alone.
+- The overall assertion that SFG is a powerful tool for elucidating molecular structures and interactions at buried interfaces is a general conclusion that cannot be evaluated without the full review content.

@@ -1,0 +1,73 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors report an AlphaFold2/ColabFold-based computational workflow for modeling full-length human SRPK1 (UniProt Q96SB4-2, 655 residues), with five independent models generated. They report moderate overall confidence (mean pLDDT 66.6 to 69.6), high local confidence in the region corresponding to the experimental crystal structure PDB 5MXX (mean pLDDT 95.53), and close structural agreement with that structure (rank-1 model Calpha RMSD 0.81 A across resolved residues; all five models 0.79 to 0.82 A). They conclude that the experimentally resolved regions are structurally reliable and that other regions and predicted interaction interfaces should be interpreted cautiously as hypothesis-generating.
+- **Visible evidence base** Abstract text only. No methods details, model coordinates, alignment parameters, PAE plots, pLDDT per-residue data, RMSD calculation details, or interaction interface predictions are visible.
+- **Missing materials affecting confidence** Full methods, all figures and tables, model quality metrics beyond summary statistics, sequence alignment details, ColabFold version and parameter settings, RMSD superposition details, and any interaction interface prediction outputs. Without these, several quantitative claims cannot be independently verified.
+
+## Reviewer
+- **Overall assessment** The abstract describes a straightforward benchmarking exercise that is technically plausible and internally consistent. The central quantitative claim, that AlphaFold2 models closely match the experimentally resolved region of SRPK1, is supported by the reported RMSD and pLDDT values, assuming the underlying calculations are correct. However, the abstract does not establish novelty or broader scientific significance beyond confirming that AlphaFold2 performs well on a well-folded kinase domain, which is already well documented. The treatment of interaction interfaces is appropriately cautious. The main limitations are the absence of methodological detail and the lack of any new biological or methodological insight that would elevate this beyond a confirmatory technical report.
+- **Who would be interested in the results, and why** Structural biologists and computational biologists working on protein kinases, particularly those studying SRPK family members or using AlphaFold2 for structure prediction. Researchers interested in benchmarking AlphaFold2 on specific protein families may find the quantitative comparison useful. The framework for distinguishing high-confidence from low-confidence regions could be of interest to those planning experimental structural or functional studies on SRPK1.
+- **Major strengths** The study uses an established and widely accepted computational tool (AlphaFold2/ColabFold) and benchmarks against an experimental crystal structure, which is an appropriate validation strategy. The authors explicitly acknowledge the limitations of predicted interaction interfaces and low-confidence regions, avoiding overinterpretation. The quantitative metrics reported (pLDDT, RMSD) are standard and appropriate for the stated purpose. The use of five independent models provides some assessment of prediction variability.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** The abstract claims that the five predicted models show "broadly consistent overall structural features" and that RMSD values relative to the experimental structure range from 0.79 to 0.82 A across all five models.
+  - **Evidence pointer** Results section, abstract only; location not provided
+  - **Concern** The abstract reports only summary statistics for model consistency and RMSD. It does not specify how "broadly consistent" was assessed, whether the RMSD values were calculated over the same residue ranges for all five models, or whether the superposition was performed on the experimental region only or on the full-length models. Without these details, the claim of consistency across models and the narrow RMSD range cannot be fully evaluated.
+  - **Why it matters** The central conclusion of structural reliability rests on the accuracy and comparability of these RMSD values. If different superposition protocols or residue ranges were used across models, the reported range could be misleading. The reader cannot assess whether the five models are truly equivalent in quality or whether the reported range reflects a favorable selection of metrics.
+  - **Resolution test** Provide per-model RMSD values with explicit residue ranges and superposition protocols. Report pairwise model RMSDs or a structural variability metric (e.g., per-residue coordinate spread) to substantiate the claim of consistency. Specify whether the RMSD range refers to the experimental region only or to the full-length models.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The abstract implies that the workflow "provides a useful framework for identifying structurally reliable regions and generating testable hypotheses" and that it "may facilitate future investigation of SRPK1 interaction interfaces and ligand-binding regions."
+  - **Evidence pointer** Conclusion section, abstract only; location not provided
+  - **Concern** The abstract does not present any specific interaction interface predictions, ligand-binding regions, or testable hypotheses. The claim that the framework is useful for these purposes is asserted but not demonstrated with any concrete example or preliminary data. The novelty of the framework itself is unclear, as AlphaFold2 benchmarking against experimental structures is a standard practice.
+  - **Why it matters** For a computational study, the value proposition often lies in generating specific, testable predictions. Without any example of a predicted interface or binding region, the reader cannot judge whether the framework offers anything beyond what is already routine. The claim of utility is therefore unsupported by the visible evidence.
+  - **Resolution test** Provide at least one concrete example of a predicted interaction interface or ligand-binding region, with associated confidence metrics, and explain how it could be tested experimentally. Alternatively, temper the claims to reflect that the framework is a standard benchmarking exercise without novel predictive output.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Background section
+  - **Evidence pointer** Abstract, Background; location not provided
+  - **Issue** The background states that SRPK1 "plays a critical role in regulating neuron-specific alternative splicing" but does not explain why structural information on SRPK1 is biologically important or how the predicted structure would advance understanding of its function. The relevance of the study to a broader audience is not immediately clear.
+  - **Required correction** Add one or two sentences explaining the biological or therapeutic relevance of SRPK1 structure, such as its role in disease or its potential as a drug target, to give nonspecialist readers context for why this benchmarking is worth reporting.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Methods section
+  - **Evidence pointer** Abstract, Methods; location not provided
+  - **Issue** The abstract states that "five independent AlphaFold2-pTM models were generated using ColabFold v1.6.1" but does not specify whether these are five separate runs with different random seeds, five models from a single run, or something else. The term "independent" is ambiguous.
+  - **Required correction** Clarify what "independent" means in this context, for example, five separate ColabFold runs with different seeds or five ranked models from a single prediction. This affects the interpretation of model variability.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Results section
+  - **Evidence pointer** Abstract, Results; location not provided
+  - **Issue** The abstract reports that "100% had pLDDT values >/=70 and 93.1% had pLDDT values >/=90" for the experimentally resolved residues. The denominator is not explicitly stated, though it is implied to be the 361 resolved residues. This should be stated explicitly to avoid ambiguity.
+  - **Required correction** State the denominator explicitly, for example, "of the 361 residues resolved in PDB 5MXX, 100% had pLDDT values >/=70 and 93.1% had pLDDT values >/=90."
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Interdisciplinary readership
+  - **Affected element** Methods section
+  - **Evidence pointer** Abstract, Methods; location not provided
+  - **Issue** The abstract mentions "predicted Local Distance Difference Test (pLDDT), Predicted Aligned Error (PAE), and predicted Template Modeling (pTM) scores" but does not explain what these metrics mean or why they are appropriate for assessing model quality. Nonspecialist readers may not be familiar with these terms.
+  - **Required correction** Add a brief explanation of what pLDDT, PAE, and pTM measure and how they relate to structural confidence, or refer readers to a standard reference.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (model consistency and RMSD calculation details) is the primary technical concern. The abstract does not provide sufficient detail to verify the central quantitative claims. R1-m2 and R1-m3 are minor but should be clarified. No fatal technical errors are apparent from the abstract alone, but the lack of methodological detail prevents full assessment.
+- **Assessment against Nature-style criteria** 
+  - Originality: Low. Benchmarking AlphaFold2 against an experimental crystal structure is a routine and well-established practice. The abstract does not present a novel method, a new biological finding, or a unique application.
+  - Scientific importance: Moderate. The study confirms that AlphaFold2 performs well on SRPK1, which is useful but not surprising. The potential for generating testable hypotheses is mentioned but not demonstrated.
+  - Interdisciplinary readership: Limited. The study is primarily of interest to structural and computational biologists. The abstract does not frame the work in a way that would attract a broader readership.
+  - Technical soundness: Not fully assessable from the abstract. The reported metrics are appropriate, but the lack of methodological detail prevents verification of the calculations and the claim of model consistency.
+  - Readability for nonspecialists: Adequate but could be improved. The abstract is clear but assumes familiarity with AlphaFold2 metrics and does not explain the biological significance of SRPK1 structure.
+- **Recommendation posture** Supportive if technical concerns are resolved. The study appears technically sound in its broad approach, and the cautious interpretation of low-confidence regions is commendable. However, the lack of methodological detail and the absence of any demonstrated novel insight mean that the case for significance is not fully established from the abstract alone. The authors should provide full methods, per-model metrics, and ideally a concrete example of a testable prediction to strengthen the contribution.
+
+## Risk / unsupported claims
+- The claim that the five models are "broadly consistent" is unsupported without pairwise model comparisons or per-residue variability data.
+- The claim that the workflow "provides a useful framework for identifying structurally reliable regions and generating testable hypotheses" is asserted but not demonstrated with any specific example.
+- The claim that the framework "may facilitate future investigation of SRPK1 interaction interfaces and ligand-binding regions" is speculative and not supported by any presented data on interfaces or binding sites.
+- The quantitative accuracy of the reported RMSD and pLDDT values cannot be verified without access to the underlying model coordinates, alignment details, and calculation protocols.

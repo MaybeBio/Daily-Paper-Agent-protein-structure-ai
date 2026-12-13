@@ -1,0 +1,77 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Assessment is limited to the claims and content presented in the abstract. Full text, figures, tables, and supplementary materials were not provided.
+- **Shared manuscript claim summary** The authors present a survey of deep learning methods for antibody complementarity-determining region (CDR) modeling and design, targeting computer scientists and machine learning practitioners new to computational biology. The survey covers terminology, biological context, computational resources (datasets, pretrained models, tools, evaluation metrics), and organizes methods published between January 2020 and June 2026 into three task classes: prediction, generation, and optimization. The authors claim to provide actionable guidance on method selection, common pitfalls, and gaps between benchmarks and deployment, and to complement existing surveys by formalizing CDR modeling tasks and covering humanization, multi-objective optimization, evaluation pitfalls, and computational requirements.
+- **Visible evidence base** Abstract text only. No figures, tables, references, or supplementary materials were available for review.
+- **Missing materials affecting confidence** Full manuscript text, all figures and tables, reference list, dataset and tool descriptions, method categorization details, and any quantitative or qualitative evaluations of the surveyed methods. The absence of these materials prevents verification of the survey's comprehensiveness, accuracy, and organizational claims.
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful survey aimed at an important audience, namely machine learning practitioners entering the antibody modeling field. The proposed structure, with a focus on prediction, generation, and optimization tasks, is sensible and could provide a valuable organizing framework. However, the abstract alone provides insufficient evidence to evaluate the quality, depth, or accuracy of the survey content. Several claims, such as the coverage period extending to June 2026 and the specific topics covered, cannot be verified without the full text. The survey's value will depend critically on the rigor of its literature coverage, the accuracy of its method categorization, and the practicality of its guidance, none of which can be assessed from the abstract.
+- **Who would be interested in the results, and why** Machine learning researchers and computational scientists seeking an entry point into antibody design would be the primary audience. The explicit targeting of newcomers and the promise of practical guidance on method selection and pitfalls would appeal to this group. Additionally, computational biologists working on antibody-related problems might find the survey useful for identifying deep learning tools and methods. The survey could also serve as a teaching resource for graduate courses at the intersection of ML and immunology.
+- **Major strengths** The abstract identifies a clear and underserved audience, namely ML practitioners new to computational biology, and proposes a structured pedagogical approach. The organization of methods into prediction, generation, and optimization tasks is a reasonable and potentially clarifying framework. The stated emphasis on practical considerations, including computational requirements and implementation availability, addresses a real gap in many surveys. The explicit mention of humanization, multi-objective optimization, and evaluation pitfalls suggests awareness of important but often under-covered topics.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Claim verification  
+  - **Claim pointer** The survey covers deep learning methods published between January 2020 and June 2026.  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Concern** The stated coverage period extends to June 2026, which is in the future relative to the manuscript date of December 2026 but also relative to the current date. This claim is unusual and raises questions about the actual scope of literature reviewed. It is unclear whether this is a typographical error, a projection, or a statement about the intended coverage window.  
+  - **Why it matters** The credibility of a survey depends on the accuracy and transparency of its literature coverage. An implausible or unclear coverage window undermines confidence in the survey's comprehensiveness and could mislead readers about the currency of the methods discussed.  
+  - **Resolution test** Clarify the exact literature search cutoff date and ensure it is consistent with the actual date of manuscript preparation. If the coverage period is intended to be prospective, this should be stated explicitly and justified.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The survey provides actionable guidance on which methods to use for specific problems, common pitfalls, and the gap between reported benchmarks and practical deployment.  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Concern** The abstract claims to provide practical guidance and to identify gaps between benchmarks and deployment, but no evidence is presented to support the depth or quality of this guidance. Without seeing the actual recommendations, comparisons, or case studies, it is impossible to assess whether this claim is substantiated.  
+  - **Why it matters** The stated value proposition of the survey rests heavily on this practical guidance. If the guidance is superficial or not well grounded in the surveyed literature, the survey would fail to deliver on its primary promise to its target audience.  
+  - **Resolution test** Provide specific examples from the full text that demonstrate the actionable nature of the guidance, such as concrete method recommendations, documented pitfalls, or benchmark-to-deployment comparisons.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Scope verification  
+  - **Claim pointer** The survey complements recent surveys of antibody design by formalizing CDR modeling as explicit prediction, generation, and optimization tasks and covers humanization, multi-objective optimization, evaluation pitfalls, and computational requirements.  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Concern** The claim of complementing existing surveys and covering specific advanced topics cannot be verified without the full text. It is unclear how the proposed task formalization differs from or improves upon existing frameworks, and whether the claimed coverage of humanization, multi-objective optimization, and evaluation pitfalls is substantive or merely superficial.  
+  - **Why it matters** The survey's contribution to the field depends on its ability to differentiate itself from prior work and to provide meaningful depth on the claimed topics. Without evidence, this claim remains unsubstantiated.  
+  - **Resolution test** Provide a comparison with existing surveys in the full text, and demonstrate substantive coverage of the claimed topics with dedicated sections, examples, or case studies.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Reproducibility and transparency  
+  - **Claim pointer** The survey reviews the computational ecosystem, including datasets, pretrained models, tools, and evaluation metrics.  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Concern** The abstract does not indicate whether the survey provides sufficient detail for readers to locate and use the described resources, such as dataset names, model access points, or tool repositories. The practical utility of this section is unclear.  
+  - **Why it matters** For the target audience of newcomers, the availability of concrete resource information is critical. A survey that merely lists resources without providing access details or usage guidance would be of limited practical value.  
+  - **Resolution test** Confirm that the full text includes specific resource identifiers, access information, and usage notes for the described datasets, models, and tools.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Abstract wording  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Issue** The phrase "dense, specialized biological terminology and fragmented literature" is somewhat vague and could be more specific about the nature of the fragmentation or the specific terminology challenges.  
+  - **Required correction** Consider providing a concrete example of the terminology or fragmentation issue to illustrate the challenge more vividly.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Scope clarity  
+  - **Affected element** Method categorization  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Issue** The three task classes (prediction, generation, optimization) are stated, but the boundaries between them are not defined. For example, it is unclear whether structure prediction falls under prediction or generation.  
+  - **Required correction** Provide brief definitions or examples of each task class in the abstract or early in the full text to avoid ambiguity.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Evaluation metrics  
+  - **Evidence pointer** Abstract, location not provided  
+  - **Issue** The abstract mentions evaluation metrics as part of the computational ecosystem but does not indicate which metrics are covered or whether they are specific to CDR modeling.  
+  - **Required correction** List a few representative metrics in the abstract or clarify the scope of the metrics discussion in the full text.
+
+## Risk / unsupported claims
+- The claim of covering methods published between January 2020 and June 2026 is unverifiable and potentially implausible as stated.
+- The claim of providing actionable guidance on method selection and pitfalls is unsubstantiated without full-text evidence.
+- The claim of complementing existing surveys and covering humanization, multi-objective optimization, evaluation pitfalls, and computational requirements is unverifiable from the abstract alone.
+- The comprehensiveness and accuracy of the survey's literature coverage cannot be assessed without the full reference list and method categorization details.
+- The practical utility of the described computational ecosystem resources cannot be evaluated without specific resource identifiers and access information.

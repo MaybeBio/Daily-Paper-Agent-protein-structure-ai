@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors present MasifWater, a generative model that predicts ordered water positions in protein structures from molecular surface geometry and element-level atomic descriptions, without sequence information. The model generates candidate water positions in a single step using a drifting objective, followed by a ranker and two site-level models for selection, refinement, and ordering. The authors claim improved accuracy over existing learned predictors on held-out and temporally subsequent structures, across sequence identity levels; that model confidence recovers physical determinants of ordered hydration on the energy scale of crystallographic waters; and that at protein-protein interfaces the model identifies pre-bound waters and places most bridging waters post-complex formation.
+- **Visible evidence base** Abstract text only. No quantitative results, benchmark definitions, dataset descriptions, architecture details, training procedures, or statistical analyses are provided.
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, benchmark datasets, baseline comparisons, hyperparameter settings, evaluation metrics, and code or data availability statements. The absence of these materials precludes independent verification of any performance claim.
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful approach to a well-recognized problem in structural biology, namely the prediction of ordered water molecules in protein structures. The conceptual framing, particularly the use of a drifting objective and the claim of physical interpretability of confidence scores, is interesting. However, the abstract provides no quantitative evidence, no methodological detail sufficient for replication, and no clear definition of the evaluation protocol. As presented, the claims are not assessable beyond the level of plausibility. The work may be of interest to the community if the full manuscript substantiates the stated advantages, but the current evidence base is insufficient to establish the case.
+- **Who would be interested in the results, and why** Structural biologists and computational biophysicists working on protein structure prediction, hydration analysis, and molecular recognition. Researchers developing machine learning methods for biomolecular property prediction would also be interested in the methodological contribution, particularly the drifting objective and the surface-conditioned representation. Those involved in structure-based drug design or protein engineering may find value in a tool that maps ordered hydration for design purposes.
+- **Major strengths** The problem is well-motivated and practically relevant. The proposed approach is conceptually distinct from sequence-based predictors, using only surface and element-level features. The claim that confidence scores recover physical determinants of hydration on an energy scale is ambitious and, if substantiated, would represent a meaningful advance. The application to protein-protein interfaces addresses a biologically important context.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that MasifWater places ordered water more accurately than existing learned predictors on held-out and temporally subsequent structures, and that this advantage holds across sequence identity levels.
+  - **Evidence pointer** Abstract only; no figures, tables, or quantitative results provided
+  - **Concern** No numerical results, error metrics, benchmark definitions, or statistical significance tests are presented. The claim of superiority over existing predictors cannot be evaluated without knowing which predictors were compared, on which datasets, and with what margin of improvement.
+  - **Why it matters** The central contribution of the work is the claimed performance advantage. Without quantitative evidence, the claim is unsupported and the practical value of the method cannot be assessed.
+  - **Resolution test** Provide a benchmark table with error metrics (e.g., precision, recall, distance-based accuracy) for MasifWater and at least two existing predictors on the same test sets, including temporal splits and sequence identity bins, with confidence intervals or significance tests.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological reproducibility
+  - **Claim pointer** The abstract describes a generative model with a drifting objective, a ranker, and two site-level models, but provides no architectural or training details.
+  - **Evidence pointer** Abstract only; methods section not provided
+  - **Concern** The description of the model is too high-level to allow replication or even a clear understanding of the input representation, loss functions, training data, or inference procedure. Terms such as "drifting objective" and "site-level models" are not defined.
+  - **Why it matters** Reproducibility is a core requirement for computational methods. Without sufficient methodological detail, the work cannot be validated, extended, or compared fairly by other groups.
+  - **Resolution test** Provide a complete methods section with network architectures, loss formulations, training data sources and splits, hyperparameters, and inference procedures, ideally with code release.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim substantiation
+  - **Claim pointer** The abstract claims that model confidence recovers the physical determinants of ordered hydration, specifically confinement by surface concavity and anchoring by hydrogen-bond partners, on the energy scale of crystallographic waters.
+  - **Evidence pointer** Abstract only; no figures or analyses provided
+  - **Concern** This is a strong and specific claim about the physical interpretability of the model's confidence scores. No evidence is presented to show how confidence correlates with concavity, hydrogen bonding, or crystallographic B-factors or occupancy.
+  - **Why it matters** If true, this would distinguish MasifWater from black-box predictors and support its use in mechanistic interpretation. However, the claim requires direct quantitative analysis linking confidence to structural and energetic features.
+  - **Resolution test** Provide correlation analyses between predicted confidence and surface concavity, hydrogen-bond partner presence, and crystallographic thermal parameters or occupancy, with appropriate statistical measures.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scope and generalizability
+  - **Claim pointer** The abstract claims that at protein-protein interfaces, MasifWater identifies water already in place before partner binding and places most bridging waters once the complex is formed.
+  - **Evidence pointer** Abstract only; no interface-specific results provided
+  - **Concern** The interface application is presented as a distinct contribution, but no details are given on how interfaces were defined, which complexes were tested, or what fraction of bridging waters were correctly placed.
+  - **Why it matters** Interface waters are functionally important, but the claim of success in this context requires a clear definition of the evaluation setup and quantitative results.
+  - **Resolution test** Provide a dedicated interface benchmark with definitions of pre-bound and bridging waters, the number of complexes tested, and placement accuracy metrics.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Model name and framing
+  - **Evidence pointer** Abstract title and first sentence
+  - **Issue** The name "MasifWater" suggests a connection to the MaSIF suite of surface-based methods, but this relationship is not stated.
+  - **Required correction** Clarify whether MasifWater builds on or is inspired by MaSIF, or whether the name is coincidental.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "Drifting objective"
+  - **Evidence pointer** Abstract, model description
+  - **Issue** The term "drifting objective" is nonstandard and not defined.
+  - **Required correction** Define the term explicitly or use a more standard description of the loss function.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Benchmark description
+  - **Evidence pointer** Abstract, performance claims
+  - **Issue** The abstract does not state which existing predictors were compared against or how the test sets were constructed.
+  - **Required correction** Name the baseline methods and describe the dataset construction and split criteria in the abstract or methods.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Data and code availability
+  - **Evidence pointer** Abstract; no availability statement provided
+  - **Issue** No statement on data or code availability is included.
+  - **Required correction** Add a data and code availability statement in the full manuscript.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The absence of quantitative results, methodological detail, and interface-specific analyses means the central claims are currently unsupported.
+- **Assessment against Nature-style criteria** 
+  - Originality: The approach appears conceptually novel in its combination of surface conditioning, element-level features, and a drifting objective, but the abstract does not provide enough detail to assess the degree of novelty relative to existing water prediction methods.
+  - Scientific importance: Ordered water prediction is relevant to structural biology and drug design, and the claim of physical interpretability would enhance importance if substantiated.
+  - Interdisciplinary readership: The topic is of interest to structural biology and computational chemistry communities, but the abstract is written in a way that assumes familiarity with water prediction benchmarks and may not be accessible to a broader readership.
+  - Technical soundness: Cannot be assessed from the abstract alone. The lack of quantitative results and methodological detail precludes evaluation of technical rigor.
+  - Readability for nonspecialists: The abstract is concise and generally clear, but terms such as "drifting objective" and "site-level models" are not explained, which may hinder comprehension for readers outside the immediate field.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible and potentially interesting approach, but the absence of quantitative results, methodological detail, and interface-specific analyses means the claims cannot be evaluated. A supportive assessment would require the full manuscript with benchmarks, architectural details, and statistical analyses.
+
+## Risk / unsupported claims
+- The claim of superior accuracy over existing learned predictors is unsupported without benchmark data.
+- The claim that confidence recovers physical determinants of hydration on the energy scale of crystallographic waters is unsupported without correlation analyses.
+- The claim of success at protein-protein interfaces is unsupported without interface-specific results.
+- The generalizability of the method across sequence identity levels is stated but not quantified.
+- The absence of any negative results or failure cases in the abstract raises the possibility of selection bias, though this cannot be confirmed from the supplied material.

@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors report a computational study of HTLV-1 gp46 using long-timescale molecular dynamics (MD), replica-exchange MD (300-400 K), principal component analysis, free energy landscape analysis, and glycosylated models. They claim domain-specific dynamic behavior: the receptor-binding domain (RBD) is stable with localized flexibility, the proline-rich domain (PRD) is conformationally plastic and disordered, and the C-terminal domain (CTD) is ordered with localized flexibility. They further claim that the RBD maintains an ordered fold across a broad temperature range, and that N-linked glycosylation preserves overall structural integrity while modulating local flexibility and solvent accessibility. The authors conclude that these findings provide a structural framework for understanding gp46 function in receptor recognition, membrane fusion, and viral entry.
+- **Visible evidence base** Abstract text only; no simulation parameters, force fields, system setup, convergence criteria, or quantitative results are provided
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, simulation details (force field, water model, salt concentration, simulation length, number of replicas, equilibration protocol), validation of force field parameters for glycans, convergence assessments, and any experimental or comparative benchmarks
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible computational study addressing a genuine gap in knowledge regarding HTLV-1 gp46 structure and dynamics. The domain-wise reductionist approach is reasonable, and the combination of long-timescale MD with replica-exchange and glycosylated models is methodologically appropriate for the stated aims. However, the abstract provides insufficient detail to evaluate the technical soundness of the simulations, the robustness of the conclusions, or the significance of the findings relative to existing literature. The claims are qualitatively stated without quantitative support, and the link between the computational observations and the proposed functional implications (receptor recognition, membrane fusion, viral entry) is speculative. The work may be of interest to virologists and computational biophysicists, but the case is not fully established from the supplied material.
+- **Who would be interested in the results, and why** Researchers studying retroviral entry mechanisms, particularly HTLV-1 and related deltaretroviruses, would be interested in the structural characterization of gp46. Computational biophysicists working on glycoprotein dynamics, intrinsically disordered regions, and glycosylation effects on protein behavior would also find the methodological approach relevant. Structural biologists seeking hypotheses for future experimental studies on gp46 may use these predictions to guide crystallography or cryo-EM efforts.
+- **Major strengths** The study addresses a clear gap, as no full-length experimental structures of gp46 exist. The domain-wise decomposition is a sensible strategy for a protein with predicted disordered regions. The use of multiple complementary computational methods (long-timescale MD, replica-exchange, PCA, free energy landscapes, glycosylated models) is thorough. The temperature range in replica-exchange simulations (300-400 K) is appropriate for probing conformational stability.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that "long-timescale molecular dynamics simulations" and "replica-exchange molecular dynamics simulations (300-400 K)" were performed, and that these revealed distinct domain-specific dynamic behavior.
+  - **Evidence pointer** Methods section not provided; abstract only
+  - **Concern** The abstract provides no simulation details that would allow assessment of technical quality. No force field, water model, salt concentration, simulation length per replica, number of replicas, equilibration protocol, or convergence criteria are stated. For a study whose conclusions rest entirely on simulation quality, this absence is critical.
+  - **Why it matters** Without these details, the reader cannot judge whether the simulations were sufficiently converged, whether the force field is appropriate for glycoproteins, or whether the replica-exchange protocol adequately sampled the conformational space. Poorly converged or under-sampled simulations can produce misleading dynamic profiles, and the domain-specific differences claimed could be artifacts of insufficient sampling.
+  - **Resolution test** Provide full methods including force field parameters (protein and glycan), water model, ion concentration, simulation box size, total simulation time per system, number of replicas and exchange rates for REMD, equilibration protocol, and convergence metrics (e.g., RMSD stabilization, block averaging, or replica exchange acceptance rates).
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence strength
+  - **Claim pointer** The authors claim that "the receptor-binding domain (RBD) retained a structurally stable beta-sheet with localized flexibility," "the proline-rich domain (PRD) exhibited pronounced conformational plasticity," and "the C-terminal domain (CTD) maintained its core structural order with localized flexibility."
+  - **Evidence pointer** Results section not provided; abstract only
+  - **Concern** These claims are qualitative and are not supported by any quantitative metrics in the abstract. No RMSD, RMSF, radius of gyration, secondary structure content over time, or free energy landscape features are reported. The distinction between "localized flexibility" and "pronounced conformational plasticity" is not operationally defined.
+  - **Why it matters** Without quantitative measures, the reader cannot assess the magnitude of the observed differences or whether they are statistically meaningful. The terms used are subjective and could be interpreted differently by different readers. The core scientific contribution of the paper depends on these distinctions being robust and well-quantified.
+  - **Resolution test** Report quantitative metrics for each domain, such as per-residue RMSF values, secondary structure propensity over simulation time, free energy basin depths and widths, and statistical comparisons between domains. Define operational thresholds for "localized flexibility" versus "pronounced plasticity."
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim scope
+  - **Claim pointer** The authors claim that "these findings provide a comprehensive structural framework for understanding the conformational landscape of HTLV-1 gp46 and its potential role in receptor recognition, membrane fusion and the early stage of viral entry."
+  - **Evidence pointer** Discussion section not provided; abstract only
+  - **Concern** The abstract does not describe any functional assays, binding studies, or mutational analysis that would connect the observed dynamics to receptor recognition or membrane fusion. The leap from conformational dynamics to functional mechanism is speculative without such evidence or a clearly reasoned structural rationale.
+  - **Why it matters** The stated significance of the work depends on the functional relevance of the observed dynamics. If the dynamics are not linked to known functional residues, binding interfaces, or experimentally characterized behaviors, the claim of a "structural framework" for viral entry is overstated. Overclaiming functional relevance without evidence weakens the paper's contribution.
+  - **Resolution test** Either temper the functional claims to match the descriptive nature of the computational results, or provide a structural rationale linking specific dynamic features to known functional regions (e.g., receptor binding site, fusion peptide, or membrane interaction surfaces) with supporting references or additional analyses.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The phrase "pivotal role in receptor recognition and viral entry" is generic and does not specify which receptor or which stage of entry is meant.
+  - **Required correction** Specify the known receptor (e.g., GLUT1) and the specific entry stage, or state that these are not yet experimentally defined.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Simulation temperature range
+  - **Evidence pointer** Abstract, methods description
+  - **Issue** The replica-exchange temperature range (300-400 K) is stated, but the number of replicas and the temperature spacing are not given.
+  - **Required correction** Provide the number of replicas and the temperature distribution in the full methods.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Glycosylation model
+  - **Evidence pointer** Abstract, glycosylated models mention
+  - **Issue** The abstract states that glycosylated models were used but does not specify which glycosylation sites were modeled or which glycan structures were attached.
+  - **Required correction** List the glycosylation sites and glycan compositions in the methods or results.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "Long-timescale"
+  - **Evidence pointer** Abstract, methods description
+  - **Issue** The term "long-timescale" is relative and not quantified.
+  - **Required correction** State the total simulation time per system in the abstract or methods.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (simulation details absent), R1-M2 (no quantitative support for domain-specific claims), R1-M3 (functional claims not supported by evidence)
+- **Assessment against Nature-style criteria** Originality: The study addresses an under-characterized protein, and the domain-wise approach is a reasonable strategy, but the abstract does not demonstrate novelty beyond applying established computational methods to a new target. Scientific importance: The potential importance for HTLV-1 biology is clear, but the functional implications are not established from the presented evidence. Interdisciplinary readership: The work could appeal to virologists and computational biologists, but the abstract is written in a way that assumes familiarity with MD terminology without providing sufficient context for a broad audience. Technical soundness: Cannot be assessed from the abstract alone; the absence of simulation parameters and convergence metrics is a critical gap. Readability for nonspecialists: The abstract is generally clear but uses domain-specific terms (e.g., "replica-exchange," "free energy landscape") without brief explanations, which may limit accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a plausible study with appropriate methods, but the absence of quantitative results, simulation details, and a defensible link to functional relevance prevents a supportive recommendation. The authors should provide the full manuscript with detailed methods and quantitative results to allow proper evaluation.

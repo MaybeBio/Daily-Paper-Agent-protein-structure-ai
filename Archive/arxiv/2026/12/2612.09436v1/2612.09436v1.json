@@ -1,0 +1,31 @@
+{
+  "source": "arxiv",
+  "source_id": "2612.09436v1",
+  "title": "NanoFold: Designing Reproducible Protein Structure Benchmarks through Principled Sampling",
+  "doi": "",
+  "abstract": "Protein structure prediction has advanced rapidly, supported by a flourishing ecosystem of open-source AlphaFold (AF)-style systems. Isolating which architectural and training choices drive these gains, however, remains difficult. Production-scale training is computationally prohibitive and not reproducible outside well-resourced labs, and the public training corpora carry structural biases that compound in parameter- and compute-constrained regimes. To address these gaps, we introduce NanoFold, a compact, fixed-data benchmark for AF-style training studies, paired with a training codebase designed for controlled head-to-head comparison. NanoFold defines three tracks with held-out test labels, each targeting a distinct question: a limited track for sample efficiency, a research large track for whether early gains persist under additional optimization, and an unlimited track for best achievable performance under the fixed data budget. The train, validation, and test partition keeps MMseqs2 sequence clusters and PDB entries disjoint across splits to prevent leakage, and stratifies on structural metadata to keep distributions comparable, yielding 10,000 training, 1,000 public-validation, and 1,000 sealed-hidden chains. We verify the construction along multiple axes, including structural feature distributions, sequence-family coverage, and protein foundation model embeddings, alongside a randomization study over 1,000 alternative valid splits. Using NanoFold, we run experiments across training regimes and model scales up to 94M-parameter AF2-style and 368M-parameter AF3-style architectures, and find that the benchmark is learnable but unsaturated, scales predictably with budget, and separates training primitives. NanoFold makes architectural and training research in protein structure prediction more transparent, comparable, and reproducible at a compute-accessible scale.",
+  "authors": [
+    "Chris Hayduk",
+    "Krithik Ramesh"
+  ],
+  "published_date": "2026-12-06T06:15:49Z",
+  "updated_date": "2026-12-06T06:15:49Z",
+  "journal": "",
+  "category": "cs.LG",
+  "landing_url": "https://arxiv.org/abs/2612.09436v1",
+  "pdf_url": "https://arxiv.org/pdf/2612.09436v1",
+  "pdf_path": "",
+  "pdf_downloaded": false,
+  "query": "(all:\"protein structure\" OR all:\"structure prediction\" OR all:\"protein design\" OR all:\"protein folding\" OR all:\"inverse folding\" OR all:\"protein domain\" OR all:\"backbone design\" OR all:\"sequence design\" OR all:\"structure design\" OR all:\"conformational ensemble\" OR all:\"protein conformation\") AND (all:\"deep learning\" OR all:\"machine learning\" OR all:\"neural network\" OR all:\"graph neural network\" OR all:\"language model\" OR all:transformer OR all:\"diffusion model\" OR all:generative OR all:\"foundation model\" OR all:\"flow matching\" OR all:\"molecular dynamics\" OR all:simulation OR all:docking OR all:alphafold OR all:esmfold OR all:rosetta)\n",
+  "version": "1",
+  "keywords": [
+    "cs.LG"
+  ],
+  "extra": {
+    "entry_id": "http://arxiv.org/abs/2612.09436v1",
+    "raw_categories": [
+      "cs.LG"
+    ],
+    "journal_ref": ""
+  }
+}

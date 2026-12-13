@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors report a systematic molecular dynamics study of Abeta42 monomers with 13 metal ions across three valence states, using a unified protocol with three independent 600 ns simulations per system (25.2 microseconds cumulative sampling). They claim monovalent ions cause limited perturbations, multivalent ions induce ion-specific conformational redistribution, divalent transition metals interact via oxygen-mediated contacts without direct His-N coordination (model-dependent), trivalent ions interact via intact hydration shells, and metal ions reorganize intramolecular electrostatic networks involving N-terminal residues.
+- **Visible evidence base** Abstract text only; no quantitative data, simulation details, convergence metrics, or structural analysis outputs are visible
+- **Missing materials affecting confidence** Full manuscript, simulation parameters, force-field details, convergence assessments, free-energy landscape figures, secondary structure propensity plots, salt-bridge analysis, and any comparison with experimental data
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially useful comparative framework for metal-ion effects on Abeta42 conformational ensembles, but the claims are largely qualitative and cannot be evaluated for technical soundness without the full manuscript. The authors appropriately acknowledge force-field dependence for divalent transition metals, which is commendable. However, the abstract lacks quantitative support for key claims, and the biological relevance of the findings remains tentative. The work may interest the amyloid and computational biophysics communities, but its impact is currently limited by the absence of verifiable evidence in the provided material.
+- **Who would be interested in the results, and why** Researchers studying amyloid-beta conformational dynamics, metal-ion toxicity in Alzheimer's disease, and developers of force fields for intrinsically disordered proteins would find this comparative analysis useful. The systematic treatment of 13 metal ions under a unified protocol offers a reference point for future simulation studies, and the explicit acknowledgment of model dependence provides guidance for interpreting similar computational work.
+- **Major strengths** The unified simulation protocol across 13 metal ions is a systematic and commendable design choice. The cumulative sampling of 25.2 microseconds is substantial for monomer simulations. The authors explicitly acknowledge force-field limitations for divalent transition metals, which demonstrates scientific caution. The focus on multiple structural metrics (backbone dynamics, secondary structure, salt bridges, free-energy landscapes) suggests a comprehensive analytical approach.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Our results suggest that monovalent ions produce limited perturbations, whereas multivalent ions induce ion-specific redistribution of Abeta42 conformational populations"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The claim of ion-specific redistribution is presented without any quantitative metric, statistical significance testing, or error analysis. It is unclear how "limited perturbations" versus "ion-specific redistribution" were distinguished, and whether the three independent simulations per system showed sufficient convergence to support these distinctions.
+  - **Why it matters** Without quantitative measures of conformational population shifts and their uncertainties, the central comparative claim cannot be assessed. The distinction between monovalent and multivalent effects may be an artifact of insufficient sampling or force-field artifacts rather than a genuine physical difference.
+  - **Resolution test** Provide quantitative population shifts with standard errors across the three replicates, convergence metrics (e.g., block averaging or time-series analysis), and statistical tests comparing metal-ion systems to the apo control.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "divalent transition metals interact mainly through oxygen-mediated contacts and no direct His-N coordination is observed, in contrast to experiment, so their behavior should be regarded as model-dependent"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states that no direct His-N coordination is observed, which contradicts experimental findings, but it does not specify which force field was used, how metal parameters were derived, or whether alternative coordination geometries were tested. The acknowledgment of model dependence is appropriate, but the claim as stated leaves the reader unable to judge whether this is a known force-field limitation or a simulation setup issue.
+  - **Why it matters** The absence of His-N coordination is a major deviation from experimental expectations. If this is a known limitation of the chosen force field, the authors should state this explicitly and discuss whether the overall conclusions are compromised. If it is a setup issue, the results may be invalid.
+  - **Resolution test** Specify the force field and metal parameter source, provide evidence that the simulation setup does not artificially prevent His-N coordination, and discuss whether the observed oxygen-mediated contacts are consistent with known force-field limitations or represent a novel finding.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** "Three independent 600 ns simulations were conducted for each system, resulting in 25.2 mus cumulative sampling"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The cumulative sampling claim of 25.2 microseconds implies 14 systems (13 metal ions plus presumably an apo control), but the abstract does not state the number of systems explicitly. It is unclear whether the apo control was included, and the total sampling calculation cannot be verified from the abstract alone.
+  - **Why it matters** Reproducibility requires a clear statement of system count, simulation length, and total sampling. The current description is ambiguous and prevents verification of the sampling effort.
+  - **Resolution test** State the exact number of systems simulated, confirm whether an apo control was included, and show the calculation for cumulative sampling in the methods section.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, "four chemical classes"
+  - **Issue** The abstract mentions "four chemical classes" of metal ions but does not define them. This is ambiguous and may confuse readers.
+  - **Required correction** Specify the four chemical classes (e.g., alkali, alkaline earth, transition, and trivalent lanthanide or main-group) in the abstract or methods.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract scope
+  - **Evidence pointer** Abstract, "free-energy landscape characterization"
+  - **Issue** The abstract lists free-energy landscape characterization as an analysis but provides no indication of the collective variables used or the qualitative findings from this analysis.
+  - **Required correction** Briefly state the collective variables used and the main outcome of the free-energy landscape analysis, or remove this item from the abstract if it is not central.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Context
+  - **Affected element** Abstract framing
+  - **Evidence pointer** Abstract, "in contrast to experiment"
+  - **Issue** The abstract mentions a contrast with experiment for His-N coordination but does not cite or describe the experimental evidence. This weakens the context for the model-dependence caveat.
+  - **Required correction** Add a brief reference to the experimental studies showing His-N coordination and clarify the specific experimental conditions being compared.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (quantitative support for population redistribution claims), R1-M2 (force-field and setup details for metal coordination), R1-M3 (system count and sampling verification)
+- **Assessment against Nature-style criteria** Originality: The systematic comparison of 13 metal ions under a unified protocol is a useful contribution, though not conceptually novel. Scientific importance: Moderate; the findings are tentative and model-dependent, limiting their immediate impact on understanding Abeta42 biology. Interdisciplinary readership: The work is primarily of interest to computational biophysicists and amyloid researchers; the abstract does not clearly bridge to broader neuroscience or chemistry audiences. Technical soundness: Cannot be assessed from the abstract alone; the lack of quantitative metrics and convergence analysis is a significant concern. Readability for nonspecialists: The abstract is reasonably clear but uses jargon (e.g., "salt-bridge remodeling") without sufficient explanation for a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible study design and appropriately cautious interpretation, but the absence of quantitative results, convergence metrics, and force-field details prevents evaluation of the central claims. A full manuscript review would be required to determine whether the technical concerns are resolved.
+
+## Risk / unsupported claims
+- The claim that monovalent ions produce "limited perturbations" is unsupported without quantitative comparison to the apo state.
+- The claim that trivalent ions interact "mainly through intact hydration shells" is presented without evidence of hydration-shell analysis or time-resolved coordination data.
+- The claim that metal ions reorganize "intramolecular electrostatic networks, particularly involving N-terminal charged residues" is unsupported without specific salt-bridge analysis results.
+- The cumulative sampling figure of 25.2 microseconds cannot be verified without a clear statement of system count.
+- The overall conclusion that the findings provide a "tentative, force-field-dependent comparative perspective" is appropriately hedged but cannot be evaluated for validity without the full data.

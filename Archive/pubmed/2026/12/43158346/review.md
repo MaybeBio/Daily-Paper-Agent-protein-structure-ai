@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors profile all 64 combinations of six key mutations in a phosphotriesterase across nine substrates spanning three chemical classes, develop a reference-based statistical pipeline with error propagation and significance testing, and report substrate-dependent higher-order epistatic interactions that discriminate structural features and account for functional trade-offs between adaptive and native substrates.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or numerical results provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, statistical pipeline details, simulation methodology, raw activity data, sequence and structural context, and any validation experiments
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable framework for dissecting substrate-dependent epistasis in enzyme evolution, with a commendable emphasis on statistical rigor. However, the claims of substrate-specific higher-order interactions and their causal link to functional trade-offs cannot be evaluated from the abstract alone. The central novelty, the reliability of the statistical pipeline, and the biological significance of the identified networks require full methodological and empirical scrutiny. The abstract is well written and accessible, but the evidence base is insufficient to establish the case as presented.
+- **Who would be interested in the results, and why** Enzymologists and protein engineers studying directed evolution and enzyme promiscuity would find the cross-substrate epistatic profiling approach directly relevant. Evolutionary biologists interested in the molecular mechanisms of adaptation and trade-offs would also be engaged. Additionally, computational biologists developing statistical methods for epistasis detection would value the pipeline, provided its performance is rigorously validated.
+- **Major strengths** The study addresses a genuinely underexplored question, namely how intramolecular wiring differs across multiple substrates rather than a single adaptive target. The use of a complete combinatorial library of six mutations across nine substrates is a substantial experimental effort. The explicit development of a statistically robust pipeline with error propagation and simulation-based validation is a notable strength, as it directly confronts a common weakness in epistasis studies. The identification of specific higher-order networks with substrate-dependent signatures offers a concrete and testable output.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that the pipeline "reliably identifies genuine higher-order epistatic interactions while minimizing false positives" and that specific networks "exhibit substrate-specific epistatic signatures that discriminate between subtle structural features."
+  - **Evidence pointer** Abstract only; simulation details and results not provided
+  - **Concern** The abstract asserts the reliability of the statistical pipeline and the biological validity of the identified interactions without presenting any quantitative results, simulation outcomes, or validation metrics. No false positive rates, power analyses, or comparisons to alternative methods are shown.
+  - **Why it matters** The central contribution of the work depends on the trustworthiness of the epistasis detection method. Without visible evidence of its performance, the substrate-specific interactions could be artifacts of the analytical approach rather than genuine biological phenomena.
+  - **Resolution test** Provide in the full manuscript the simulation parameters, false positive and true positive rates, and a comparison to standard epistasis detection methods. Show that the identified interactions survive these benchmarks.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** The abstract claims that "substrate-dependent rewiring events account for observed functional trade-offs, particularly the strong anti-correlation between the adaptive and native substrates."
+  - **Evidence pointer** Abstract only; no correlation coefficients, statistical tests, or mechanistic data provided
+  - **Concern** The causal link between specific epistatic interactions and functional trade-offs is asserted but not demonstrated. The abstract does not show how the identified networks mechanistically produce the anti-correlation, nor does it provide any quantitative measure of the trade-off.
+  - **Why it matters** The evolutionary significance of the work rests on this causal claim. Without evidence linking genotype-level interactions to phenotype-level trade-offs, the conclusion remains speculative.
+  - **Resolution test** Present in the full manuscript the correlation analysis between epistatic interaction strengths and substrate activity ratios, with appropriate statistical tests. Provide a mechanistic model or additional experiments that directly connect the identified networks to the observed trade-off.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability
+  - **Claim pointer** The abstract claims that the approach "provides a powerful framework for dissecting the molecular basis of enzyme promiscuity and the trade-offs that define adaptive evolution."
+  - **Evidence pointer** Abstract only; single enzyme system
+  - **Concern** The framework is demonstrated on a single phosphotriesterase with a specific set of six mutations. The generalizability to other enzymes, other mutation sets, and other substrate classes is not established.
+  - **Why it matters** The claim of a "powerful framework" implies broader applicability. Without evidence from additional systems or a clear argument for why this system is representative, the scope of the conclusion is overstated.
+  - **Resolution test** Discuss in the full manuscript the limitations of the single-system design and provide a reasoned argument or preliminary data for generalizability to other enzyme families.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Substrate selection rationale
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract states that nine substrates span three chemical classes but does not explain why these specific substrates were chosen or how they relate to the enzyme's natural and adaptive contexts.
+  - **Required correction** Add a sentence in the abstract or introduction clarifying the rationale for substrate selection, including the relevance of 2-naphthyl hexanoate as the adaptive target.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "Intramolecular wiring"
+  - **Evidence pointer** Abstract
+  - **Issue** The term "intramolecular wiring" is evocative but not defined. It is unclear whether it refers to residue contact networks, allosteric pathways, or statistical epistasis patterns.
+  - **Required correction** Define the term explicitly in the introduction or methods, and use consistent terminology throughout.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Significance testing description
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract mentions "significance testing" but does not specify the type of test, the multiple testing correction used, or the significance threshold.
+  - **Required correction** Include in the methods a clear description of the statistical tests, correction procedures, and thresholds.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The statistical pipeline reliability and the causal link to trade-offs are the two pillars of the study, and neither is supported by the abstract-level evidence. Without these, the case for substrate-dependent epistasis as a driver of functional trade-offs is not established.
+- **Assessment against Nature-style criteria** 
+  - Originality: The question of substrate-dependent epistasis is timely and underexplored, and the combinatorial approach across multiple substrates is a distinctive contribution. This criterion is likely met, but the abstract alone cannot confirm novelty relative to prior work.
+  - Scientific importance: If the claims hold, the work would advance understanding of enzyme promiscuity and adaptive trade-offs. However, the importance is contingent on the robustness of the statistical method and the causal evidence, which are not visible.
+  - Interdisciplinary readership: The work bridges enzymology, evolutionary biology, and statistical methodology, which could attract a broad audience. The abstract is written in a way that is accessible to nonspecialists.
+  - Technical soundness: The emphasis on error propagation and simulation is encouraging, but the absence of any quantitative validation in the abstract prevents an assessment of technical soundness.
+  - Readability for nonspecialists: The abstract is clear and well structured, with technical terms introduced in context. This criterion is met.
+- **Recommendation posture** Supportive if technical concerns are resolved. The study has clear potential, but the abstract-level evidence is insufficient to establish the central claims. Full access to the manuscript, particularly the statistical validation and the trade-off analysis, is required before a definitive recommendation can be made.
+
+## Risk / unsupported claims
+- The claim that the pipeline "reliably identifies genuine higher-order epistatic interactions while minimizing false positives" is unsupported in the abstract, as no simulation results or error rates are provided.
+- The claim that "substrate-dependent rewiring events account for observed functional trade-offs" is unsupported, as no quantitative correlation or mechanistic evidence is presented.
+- The claim that the identified networks "discriminate between subtle structural features" is unverifiable without the underlying data.
+- The general claim that the framework is "powerful" for dissecting enzyme promiscuity is overstated given the single-system demonstration.
+- The abstract's statement that the study "reveals" substantial variation in network wiring between substrates is a conclusion that cannot be assessed without the full dataset.

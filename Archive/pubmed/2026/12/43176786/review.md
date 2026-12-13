@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors describe a computational workflow combining bioinformatic tools, AlphaFold2/AlphaFold3 structure predictions, homology modeling, and docking to investigate cancer-related missense mutations in the first Sam domain of Odin (Odin-Sam1) and their potential effects on the Odin-Sam1/EphA2-Sam complex. They report insights into mutations that may affect Sam-Sam complex formation without perturbing the Sam domain fold, and propose structural details relevant to drug discovery.
+- **Visible evidence base** Abstract text only; no quantitative results, structural data, or validation metrics are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methodological details, validation statistics, mutation lists, and any comparative analyses
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible computational strategy for studying cancer-related mutations in a protein-protein interaction interface. The topic is of interest to the structural biology and cancer signaling communities. However, the abstract provides no quantitative results, no validation of the computational predictions, and no specific findings that would allow assessment of the scientific claims. The case for the stated conclusions is not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers studying Sam domain-mediated protein interactions, particularly the EphA2 signaling pathway in cancer; computational biologists developing or applying structure prediction and docking workflows; drug discovery groups targeting protein-protein interactions in oncology.
+- **Major strengths** The study addresses a biologically relevant question regarding the potential link between cancer-associated mutations and a specific protein-protein interaction. The use of multiple complementary computational approaches, including state-of-the-art AlphaFold2/AlphaFold3, is methodologically reasonable. The focus on distinguishing mutations that affect binding from those that perturb fold stability is a sensible and potentially useful framework.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims to provide "useful insights into those mutations that could more likely affect formation of the Sam-Sam complex without consistently perturbing the Sam domain fold."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No specific mutations, structural outcomes, or quantitative metrics are reported. The abstract does not state which mutations were identified as likely to affect complex formation, what criteria were used, or how predictions were validated.
+  - **Why it matters** Without specific results, the central claim cannot be evaluated. The reader cannot determine whether the workflow produced meaningful or reliable predictions.
+  - **Resolution test** The full manuscript must present a clear list of mutations analyzed, the predicted effects on binding and fold stability, and validation metrics such as confidence scores, docking scores, or comparison with experimental data.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical validation
+  - **Claim pointer** The abstract implies that the computational workflow is "optimized" and "refined" over several years, and that AlphaFold2/AlphaFold3 predictions, homology modeling, and docking are used to "deeply investigate" structural and functional outcomes.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No validation of the computational predictions is described. There is no mention of benchmarking against known structures, experimental binding data, or any assessment of prediction reliability.
+  - **Why it matters** Computational predictions of mutation effects on protein-protein interactions are notoriously error-prone. Without validation, the conclusions are unsupported.
+  - **Resolution test** The manuscript must include validation against experimental data, known complexes, or at minimum robust cross-validation and error analysis for each computational step.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Biological relevance
+  - **Claim pointer** The abstract states that "a clear correlation between the EphA2-Sam/Odin-Sam1 complex and cancer onset and progression has not been found yet" and that the study aims to "uncover a possible correlation."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not report any correlation between specific mutations and cancer phenotypes, nor any functional interpretation linking structural changes to disease outcomes.
+  - **Why it matters** The stated motivation is to link mutations to cancer. Without any phenotypic or functional correlation, the study remains purely structural and does not address the stated aim.
+  - **Resolution test** The manuscript must connect predicted structural effects to cancer relevance, for example through mutation frequency in cancer types, known functional data, or pathway analysis.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "optimized in silico strategy that we have been refining in our laboratories for the last few years" is vague and does not convey what is novel or specific about the approach.
+  - **Required correction** Describe the key methodological innovations or specific pipeline components that distinguish this workflow from standard practice.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not specify the versions of AlphaFold2/AlphaFold3, the docking software, or the scoring functions used.
+  - **Required correction** Provide software versions and parameters in the full methods section.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scope
+  - **Affected element** Mutation selection
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions mutations retrieved from COSMIC and cBioPortal but does not state how many mutations were analyzed or the selection criteria.
+  - **Required correction** State the number of mutations, the filtering criteria, and the distribution across cancer types.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The absence of specific results and validation means the central claims are not supported by the provided evidence.
+- **Assessment against Nature-style criteria**  
+  - Originality: The combination of AlphaFold2/AlphaFold3 with docking for this specific system may have some novelty, but this cannot be assessed from the abstract alone.  
+  - Scientific importance: The EphA2-Odin interaction is of interest, but the abstract does not demonstrate that the findings advance understanding beyond what is already known.  
+  - Interdisciplinary readership: The work sits at the interface of structural biology, computational biology, and cancer research, which could appeal to a broad audience if the results are substantive.  
+  - Technical soundness: Not assessable from the abstract; no validation or metrics are provided.  
+  - Readability for nonspecialists: The abstract is reasonably clear but uses jargon without sufficient context for a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a workflow and intentions but provides no results that can be evaluated. A supportive posture would require the full manuscript to present specific, validated findings.
+
+## Risk / unsupported claims
+- The claim that the workflow provides "useful insights" into mutation effects is unsupported because no specific insights are reported.
+- The claim that the study provides "structural details relevant to the drug discovery field" is unsupported without specific structural findings.
+- The implication that the computational strategy is "optimized" and "refined" is not verifiable from the abstract.
+- Any implied correlation between mutations and cancer outcomes is not supported by the abstract.

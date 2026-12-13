@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpeciefAI: Multispecies mRNA-Level Antibody Framework Generation Using Transformers. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>SpeciefAI: Multispecies mRNA-Level Antibody Framework Generation Using Transformers.</h1>
+      <div class="meta">Grabarczyk, Dominik; Kocikowski, Mikolaj; Parys, Maciej; Cohen, Shay B; Alfaro, Javier Antonio</div>
+      <div class="meta muted">
+        
+        <span class="journal">Monoclonal antibodies in immunodiagnosis and immunotherapy</span>
+        · 2026-12-09
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43158695/">原文</a>
+      </div>
+      <p class="one-liner">该文用Transformer生成多物种抗体mRNA序列的框架区，虽涉及蛋白序列设计，但核心是mRNA层面的序列生成而非蛋白质结构计算，方法可迁移但对象和问题轴偏弱。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Encoding antibodies (Abs) and nanobodies (Nbs) as mRNA enables in vivo production of therapeutic proteins. However, this approach requires meeting two species-dependent requirements: The mRNA encoding must support efficient expression in the host species, and the encoded protein sequence must resemble the natural Ab repertoire of the recipient species to minimize immunogenicity. These requirements motivate species-conditioned generative models for joint mRNA and protein design. We propose SpeciefAI, a transformer-based model for multispecies Ab and Nb sequence harmonization by generating novel framework regions (FRs) tailored to input complementarity-determining regions (CDRs). Our model works directly in the mRNA space and is trained on data from six species, learning the correspondence between FRs and CDRs across them. Four of these species, human, mouse, dog, and alpaca, have held-out validation and test sets, with the majority of the evaluation being performed on the clinically relevant targets of humans and dogs. For those, the model is capable of generating sequences with a highly similar distribution to natural sequences and a mean absolute difference in codon adaptation index of 0.0148 and 0.0191 for humans and dogs, respectively. We show that the generated human sequences are highly human (0.95 T20 score) and canine sequences are highly canine (0.99 cT20 score). We furthermore demonstrate that we can generate diverse candidate sequences using our method.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">将抗体（Abs）和纳米抗体（Nbs）编码为mRNA，能够在体内产生治疗性蛋白质。然而，这种方法需要满足两个物种依赖性要求：编码的mRNA必须支持在宿主物种中的高效表达，且编码的蛋白质序列必须与接受物种的天然抗体库相似，以最小化免疫原性。这些要求促使开发物种条件化的生成模型，用于mRNA和蛋白质的联合设计。我们提出SpeciefAI，一种基于transformer的模型，通过生成针对输入互补决定区（CDRs）定制的新框架区（FRs），实现多物种抗体和纳米抗体序列的协调。我们的模型直接在mRNA空间工作，并在来自六个物种的数据上进行训练，学习它们之间FRs和CDRs的对应关系。其中四个物种——人类、小鼠、狗和羊驼——具有留出的验证和测试集，大部分评估在人类和狗的临床相关靶标上进行。对于这些靶标，该模型能够生成与天然序列分布高度相似的序列，人类和狗的密码子适应指数平均绝对差异分别为0.0148和0.0191。我们表明，生成的人类序列高度人类化（T20评分为0.95），犬类序列高度犬类化（cT20评分为0.99）。此外，我们证明使用我们的方法可以生成多样化的候选序列。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：SpeciefAI: Multispecies mRNA-Level Antibody Framework Generation Using Transformers</li>
+<li><strong>作者</strong>：Grabarczyk, Dominik; Kocikowski, Mikolaj; Parys, Maciej; Cohen, Shay B; Alfaro, Javier Antonio</li>
+<li><strong>单位</strong>：未提供（PubMed 记录未列出单位信息）</li>
+<li><strong>期刊/平台</strong>：Monoclonal antibodies in immunodiagnosis and immunotherapy</li>
+<li><strong>年份</strong>：2026-12-09（在线发表日期）</li>
+<li><strong>论文类型</strong>：方法学/应用研究</li>
+<li><strong>领域</strong>：抗体工程 × 生成式 AI × mRNA 序列设计</li>
+<li><strong>关键词</strong>：antibody, nanobody, framework region, CDR, mRNA, transformer, multispecies, codon adaptation</li>
+<li><strong>DOI/arXiv</strong>：10.1177/21679436261502206</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（训练数据来自六物种，具体数据集未公开）</li>
+<li><strong>阅读日期</strong>：2026-12-09</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的序列设计分支，聚焦于抗体/纳米抗体的 framework region（FR）生成，以 mRNA 为工作空间，将物种特异性（codon usage + 序列人源化/犬源化）纳入生成条件。与结构预测（AlphaFold）和 MD 模拟无直接关联，但可迁移其「物种条件化生成」思路至结构导向的序列设计任务。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 SpeciefAI，一个基于 transformer 的多物种抗体/纳米抗体 FR 生成模型，直接在 mRNA 空间工作，以输入 CDR 为条件生成物种匹配的 FR 序列，在人类和犬类上实现与天然序列高度相似的分布（CAI 平均绝对差 0.0148/0.0191，人 T20 0.95，犬 cT20 0.99），并能生成多样候选。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何生成同时满足两个物种依赖性要求的抗体/纳米抗体 mRNA 序列：(1) mRNA 编码在宿主物种中高效表达（codon adaptation）；(2) 编码的蛋白序列与受体物种天然抗体库相似以降低免疫原性。</li>
+<li><strong>为什么重要</strong>：将抗体编码为 mRNA 可实现体内治疗性蛋白生产，但物种间 codon usage 和免疫耐受性差异是主要障碍。现有方法通常分别处理蛋白序列设计和 codon optimization，未联合建模。</li>
+<li><strong>现有方法不足</strong>：传统 codon optimization 工具（如 codon adaptation index 优化）不考虑蛋白序列的物种免疫原性；蛋白序列设计方法（如人源化）不考虑 mRNA 层面的表达效率。二者割裂导致生成序列难以同时满足两个条件。</li>
+<li><strong>精确研究问题</strong>：Can a transformer model trained on multispecies mRNA-level antibody sequences generate FRs that simultaneously match the host species' codon usage and the recipient species' natural antibody repertoire, conditioned on input CDRs?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络为「仅本文框架」，基于摘要推断，未经外部核验）
+- <strong>阶段 1：抗体人源化</strong>（CDR grafting, resurfacing）——代表性方法：CDR grafting、SDR transfer——优点：降低免疫原性——局限：依赖模板、无法生成新序列、不考虑 mRNA 表达。
+- <strong>阶段 2：计算 codon optimization</strong>——代表性方法：CAI 优化、tRNA availability 建模——优点：提高表达——局限：不改变蛋白序列，无法解决免疫原性问题。
+- <strong>阶段 3：生成式抗体设计</strong>——代表性方法：基于 transformer 的抗体序列生成（如 IgLM、AntiBERTa 类）——优点：可生成新序列——局限：多在蛋白空间工作，未联合 mRNA 层和物种条件。
+- <strong>本文位置</strong>：首次将 mRNA 空间、物种条件、FR 生成三者联合，用 transformer 学习六物种的 FR-CDR 对应关系。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mRNA 表达效率与物种相关</td>
+<td>同一蛋白序列在不同物种中表达量差异大</td>
+<td>不同物种 codon usage 偏好不同</td>
+<td>摘要：mRNA 编码需支持宿主物种高效表达</td>
+</tr>
+<tr>
+<td>免疫原性与物种相关</td>
+<td>外源抗体序列在受体中引发免疫反应</td>
+<td>蛋白序列与受体天然抗体库差异大</td>
+<td>摘要：编码蛋白需 resemble 受体物种天然 Ab repertoire</td>
+</tr>
+<tr>
+<td>现有方法割裂处理</td>
+<td>蛋白设计不考虑 mRNA，codon optimization 不改蛋白</td>
+<td>两个需求分属不同优化目标</td>
+<td>摘要：motivate species-conditioned generative models for joint mRNA and protein design</td>
+</tr>
+<tr>
+<td>多物种泛化困难</td>
+<td>单一物种模型无法迁移</td>
+<td>不同物种 FR 和 codon usage 差异大</td>
+<td>摘要：训练数据来自六物种，四物种有 held-out 验证</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：一个 transformer 模型，输入 CDR 序列（蛋白或 mRNA 层面），输出对应 FR 的 mRNA 序列，训练数据来自六物种，模型学习物种条件化的 FR-CDR 对应关系。</li>
+<li><strong>核心洞察</strong>：FR 和 CDR 的对应关系在不同物种间存在可学习的模式；直接在 mRNA 空间建模可同时优化 codon usage 和蛋白序列相似性，避免两阶段割裂。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：对于「多约束序列设计」问题（如结构 + 表达 + 免疫原性），在最终功能空间（mRNA）而非中间表示（蛋白）中建模，可让模型自动权衡多个约束。此思路可迁移至结构导向设计：在序列空间直接以结构条件生成，而非先设计结构再反向翻译。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：CDR 序列（推测为蛋白序列或 mRNA 序列，摘要未明确）</li>
+<li><strong>输出</strong>：FR 的 mRNA 序列（完整抗体/纳米抗体 mRNA）</li>
+<li><strong>模块</strong>：transformer encoder-decoder（推测，摘要仅称 transformer-based）</li>
+<li><strong>训练</strong>：六物种数据，四物种（human, mouse, dog, alpaca）有 held-out 验证/测试集</li>
+<li><strong>工具</strong>：未提供</li>
+<li><strong>反馈回路</strong>：未提供（无强化学习或迭代优化证据）</li>
+<li><strong>假设</strong>：FR-CDR 对应关系在物种间可迁移；mRNA 空间建模可同时满足表达和免疫原性需求</li>
+<li><strong>流程</strong>：输入 CDR → transformer 编码 → 物种条件解码 → 生成 FR mRNA 序列 → 拼接为完整抗体 mRNA → 评估（CAI, T20/cT20, 多样性）</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transformer 主干</td>
+<td>学习 FR-CDR 序列对应关系</td>
+<td>长程依赖和跨物种模式提取</td>
+<td>输入：CDR 序列；输出：FR 序列</td>
+<td>摘要：transformer-based model</td>
+<td>预期：无法捕捉长程依赖，生成质量下降（未实测）</td>
+</tr>
+<tr>
+<td>物种条件编码</td>
+<td>区分六物种的 FR 和 codon 偏好</td>
+<td>不同物种要求不同输出分布</td>
+<td>输入：物种标签；输出：条件化表示</td>
+<td>摘要：trained on six species</td>
+<td>预期：无法生成物种匹配序列（未实测）</td>
+</tr>
+<tr>
+<td>mRNA 空间解码</td>
+<td>直接输出 mRNA 而非蛋白</td>
+<td>同时优化 codon usage 和蛋白序列</td>
+<td>输入：条件化表示；输出：mRNA 序列</td>
+<td>摘要：works directly in mRNA space</td>
+<td>预期：需后处理 codon optimization，可能损失蛋白相似性（未实测）</td>
+</tr>
+<tr>
+<td>评估模块</td>
+<td>CAI, T20/cT20, 多样性</td>
+<td>验证表达、人源化/犬源化、多样性</td>
+<td>输入：生成序列；输出：指标</td>
+<td>摘要：CAI 0.0148/0.0191, T20 0.95, cT20 0.99</td>
+<td>不适用（评估模块非生成必需）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（摘要未提供任何公式或符号定义）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：六物种抗体/纳米抗体序列数据；四物种（human, mouse, dog, alpaca）有 held-out 验证和测试集</li>
+<li><strong>规模</strong>：未提供具体序列数量</li>
+<li><strong>指标</strong>：CAI（codon adaptation index）平均绝对差；T20（人源化评分）；cT20（犬源化评分）；多样性（未提供具体指标定义）</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>oracle 输入</strong>：CDR 序列（来源未说明）</li>
+<li><strong>评测协议</strong>：对生成序列计算 CAI 与天然序列的差异；T20/cT20 评估物种相似性；多样性评估候选差异</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人类序列生成</td>
+<td>生成序列与天然人源序列分布相似</td>
+<td>生成 vs 天然人源序列</td>
+<td>CAI 平均绝对差 0.0148；T20 0.95</td>
+<td>生成序列高度人源化且 codon usage 接近天然</td>
+<td>未证明功能活性或表达量</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>犬类序列生成</td>
+<td>生成序列与天然犬源序列分布相似</td>
+<td>生成 vs 天然犬源序列</td>
+<td>CAI 平均绝对差 0.0191；cT20 0.99</td>
+<td>生成序列高度犬源化</td>
+<td>未证明体内表达或免疫原性降低</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>多样性评估</td>
+<td>方法可生成多样候选</td>
+<td>未提供对比条件</td>
+<td>可生成 diverse candidate sequences</td>
+<td>支持多样性生成</td>
+<td>未量化多样性指标</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖 FR 生成，不涉及 CDR 设计或完整抗体优化。</li>
+<li><strong>oracle/真值输入</strong>：CDR 序列作为条件输入，其来源和验证未说明。</li>
+<li><strong>端到端状态</strong>：非端到端——仅生成序列，未进行体外/体内表达或功能验证。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖六物种天然抗体序列数据，数据质量和覆盖度未知。</li>
+<li><strong>模型依赖</strong>：transformer 架构细节（层数、参数、训练策略）未提供。</li>
+<li><strong>最难情形</strong>：未测试跨物种泛化（如用小鼠 CDR 生成犬 FR）或低资源物种。</li>
+<li><strong>不确定性</strong>：CAI 和 T20/cT20 是计算指标，不代表实际表达量或免疫原性。</li>
+<li><strong>有边界复述</strong>：SpeciefAI 能在计算层面生成与人类/犬类天然序列在 codon usage 和序列相似性上高度接近的 FR mRNA 序列，且支持多样性生成；但未验证功能活性、体内表达或免疫原性，也未与其他方法对比。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。
+- <strong>作者提及的相关约束</strong>（非正式局限）：摘要提到「majority of the evaluation being performed on the clinically relevant targets of humans and dogs」，暗示其他物种（mouse, alpaca）的评估较少；未提及对非模式物种的泛化能力。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>评估仅用计算指标（CAI, T20/cT20）</td>
+<td>高 CAI 和 T20 不代表高表达或低免疫原性</td>
+<td>计算指标与生物学功能相关性有限</td>
+<td>进行体外表达实验和免疫原性测定</td>
+<td>摘要：仅报告计算指标</td>
+</tr>
+<tr>
+<td>未与其他方法对比</td>
+<td>无法判断 SpeciefAI 相对现有 codon optimization 或人源化工具的增量优势</td>
+<td>方法价值需基线对比</td>
+<td>与 CAI 优化、CDR grafting 等方法在相同数据集上对比</td>
+<td>摘要：未提及基线</td>
+</tr>
+<tr>
+<td>多样性评估缺乏量化</td>
+<td>「diverse」未定义指标，可能只是随机变异</td>
+<td>多样性是生成模型关键属性</td>
+<td>报告序列间平均成对距离或聚类数</td>
+<td>摘要：仅定性描述</td>
+</tr>
+<tr>
+<td>六物种训练但仅两物种重点评估</td>
+<td>模型可能过拟合人类/犬类，其他物种表现未知</td>
+<td>多物种泛化是核心 claim</td>
+<td>报告 mouse 和 alpaca 的 held-out 结果</td>
+<td>摘要：四物种有 held-out，但评估集中在 human/dog</td>
+</tr>
+<tr>
+<td>mRNA 空间建模的优势未直接验证</td>
+<td>未对比「蛋白空间生成 + 后处理 codon optimization」的管线</td>
+<td>核心方法选择需消融支持</td>
+<td>对比两种管线的 CAI 和 T20 结果</td>
+<td>摘要：仅声称 mRNA 空间工作</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>物种条件化生成</strong>：将「宿主物种」（codon usage）和「受体物种」（免疫原性）作为独立条件输入生成模型，可同时优化两个约束。可迁移至结构设计：将「目标结构」和「表达宿主」作为双条件。
+2. <strong>mRNA 空间直接建模</strong>：在最终功能分子空间（mRNA）而非中间表示（蛋白）中生成，避免两阶段误差累积。可迁移至结构预测：直接在序列空间以结构条件生成，而非先预测结构再设计序列。
+3. <strong>FR-CDR 对应关系学习</strong>：用 transformer 学习 CDR 到 FR 的映射，说明 CDR 序列包含足够信息预测兼容 FR。可迁移至结构设计：CDR 构象可条件化生成 scaffold。
+4. <strong>多物种 held-out 评估</strong>：即使训练数据多物种，评估应覆盖所有物种，避免只报告最优结果。可迁移至任何多域生成任务。
+5. <strong>计算指标 + 多样性联合评估</strong>：CAI/T20 评估分布相似性，多样性评估候选覆盖度，两者互补。可迁移至结构生成评估：RMSD + 多样性。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：IgLM（抗体序列生成 transformer）、AntiBERTa（抗体语言模型）——均在蛋白空间工作，本文扩展至 mRNA 空间。</li>
+<li><strong>组合方向</strong>：与 AlphaFold 结合——用 SpeciefAI 生成 FR 后，用 AlphaFold 验证结构可行性；或反向用 AlphaFold 结构特征作为条件输入。</li>
+<li><strong>冲突观点</strong>：传统观点认为 codon optimization 是后处理步骤，本文主张联合建模；此冲突可通过消融实验检验。</li>
+<li><strong>可迁移领域</strong>：酶设计（codon usage + 活性）、疫苗设计（抗原序列 + 宿主表达）、纳米抗体工程（CDR 到 scaffold 映射）。</li>
+<li><strong>候选方向</strong> [Analysis]：将 SpeciefAI 的物种条件化思路与结构条件化结合，生成「结构 + 物种」双条件抗体序列，可能同时满足折叠和表达需求。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：Structure-Conditioned Multispecies Antibody Generation
+   - <strong>来源局限/观察</strong>：SpeciefAI 仅以 CDR 为条件，未利用结构信息；结构预测工具（AlphaFold）可提供 CDR 构象先验。
+   - <strong>核心假设</strong>：将 CDR 结构（如 AlphaFold 预测的构象）作为额外条件，可提高 FR 生成的结构兼容性。
+   - <strong>初步方法</strong>：在 SpeciefAI 的 transformer 中注入结构编码（如几何特征或结构 token），训练数据用 AlphaFold 对六物种抗体预测结构。
+   - <strong>验证方式</strong>：对比有/无结构条件的生成序列的 AlphaFold pLDDT 和 RMSD。
+   - <strong>可能的失败模式</strong>：结构预测误差传播；结构特征与序列特征冗余。
+   - <strong>创新状态</strong>：unverified（未在文献中检索到完全相同的结构条件化多物种抗体生成方法）。</p>
+</li>
+<li>
+<p><strong>名称</strong>：Codon-Aware Structure Prediction Fine-Tuning
+   - <strong>来源局限/观察</strong>：AlphaFold 等结构预测工具忽略 codon usage；SpeciefAI 显示 mRNA 层信息影响序列设计。
+   - <strong>核心假设</strong>：在结构预测训练中引入 codon 层面的序列表示，可提高对低表达物种的预测精度。
+   - <strong>初步方法</strong>：将 mRNA 序列的 codon embedding 与蛋白序列 embedding 拼接，微调 ESMFold 或 AlphaFold。
+   - <strong>验证方式</strong>：在低资源物种（如 alpaca）上对比标准 vs codon-aware 微调的预测精度。
+   - <strong>可能的失败模式</strong>：codon 信息与结构相关性弱；训练数据不足。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：FR-CDR Co-Design with MD Validation
+   - <strong>来源局限/观察</strong>：SpeciefAI 生成 FR 但未验证结构稳定性；MD 模拟可评估 FR-CDR 互作。
+   - <strong>核心假设</strong>：MD 模拟可筛选生成序列中结构稳定的候选，提高设计成功率。
+   - <strong>初步方法</strong>：用 SpeciefAI 生成多样 FR，对 top 候选进行 MD 模拟（如 GROMACS），以 RMSD/Rg 筛选。
+   - <strong>验证方式</strong>：对比 MD 筛选前后序列的体外表达或结合活性。
+   - <strong>可能的失败模式</strong>：MD 计算成本高；生成序列与天然序列差异小，MD 区分度低。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：Cross-Species FR Transfer Benchmark
+   - <strong>来源局限/观察</strong>：SpeciefAI 在六物种训练但仅评估两物种；跨物种泛化能力未知。
+   - <strong>核心假设</strong>：模型可从高资源物种（human, mouse）迁移至低资源物种（dog, alpaca）。
+   - <strong>初步方法</strong>：用 human+mouse 训练，在 dog+alpaca 测试；对比全物种训练的基线。
+   - <strong>验证方式</strong>：CAI 和 T20/cT20 在低资源物种上的表现。
+   - <strong>可能的失败模式</strong>：物种间 FR 差异过大，迁移失败。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose SpeciefAI, a transformer-based generative model that operates directly on mRNA sequences to produce antibody and nanobody framework regions (FRs) conditioned on input complementarity-determining regions (CDRs). The model is trained on data from six species and evaluated on held-out sets for four species, with primary focus on human and dog targets. Reported results include high similarity of generated sequences to natural repertoires, low mean absolute difference in codon adaptation index (0.0148 for human, 0.0191 for dog), high humanness scores (0.95 T20) and high canineness scores (0.99 cT20), and demonstration of sequence diversity.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative distributions, model architecture details, training data composition, or evaluation protocols are visible</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, figures, tables, supplementary data, model code, and detailed evaluation metrics are not available. The abstract alone does not permit independent verification of the reported performance or the validity of the evaluation approach.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially useful approach to species-conditioned antibody and nanobody framework generation in mRNA space, addressing a real translational need. However, the evidence provided is insufficient to assess the technical soundness of the model, the rigor of the evaluation, or the generalizability of the claims. Several key claims are either under-supported or not assessable from the supplied material. The work may be of interest to the antibody engineering and mRNA therapeutics communities, but the current evidence base does not establish the case.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers and developers in therapeutic antibody engineering, mRNA-based protein delivery, and computational immunology would be interested. The approach targets a practical bottleneck in species-matched therapeutic design, particularly for veterinary applications and for reducing immunogenicity in human therapies. The use of mRNA-level generation is a distinctive angle that may appeal to those working on in vivo expression systems.</li>
+<li><strong>Major strengths</strong> The problem framing is clinically relevant and clearly articulated. The decision to operate directly in mRNA space is a novel and potentially impactful design choice. The inclusion of multiple species, including non-rodent and non-primate species such as dog and alpaca, broadens the applicability. The reported metrics, if accurate, suggest the model can produce sequences that closely match natural distributions.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The model is capable of generating sequences with a highly similar distribution to natural sequences and a mean absolute difference in codon adaptation index of 0.0148 and 0.0191 for humans and dogs, respectively.  </li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided  </li>
+<li><strong>Concern</strong> The abstract reports a single metric, mean absolute difference in codon adaptation index, as evidence of distributional similarity. No information is provided on how this metric was computed, what baseline it was compared against, or whether the difference is statistically or biologically meaningful. The claim of "highly similar distribution" is not supported by a single aggregate metric without additional distributional comparisons.  </li>
+<li><strong>Why it matters</strong> Codon adaptation index is a limited proxy for expression efficiency and does not capture sequence-level diversity, structural constraints, or immunogenicity. Without a more comprehensive evaluation, the central claim of practical utility for in vivo expression is not established.  </li>
+<li><strong>Resolution test</strong> Provide full distributional comparisons (e.g., sequence identity, k-mer frequency, codon usage profiles) against natural repertoires, with appropriate statistical tests and baselines. Report the variance and range of the codon adaptation index differences across the test set, not just the mean.  </li>
+<li><strong>Concern ID</strong> R1-M2  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evaluation rigor  </li>
+<li><strong>Claim pointer</strong> The generated human sequences are highly human (0.95 T20 score) and canine sequences are highly canine (0.99 cT20 score).  </li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided  </li>
+<li><strong>Concern</strong> The T20 and cT20 scores are presented without definition, without description of the reference datasets used, and without any comparison to baseline or existing methods. It is unclear whether these scores reflect a meaningful threshold for "humanness" or "canineness" in the context of therapeutic use.  </li>
+<li><strong>Why it matters</strong> These scores are the primary evidence for the species-matching claim, which is central to the stated motivation of reducing immunogenicity. If the scoring method is not validated or the thresholds are arbitrary, the claim of species harmonization is not credible.  </li>
+<li><strong>Resolution test</strong> Define the T20 and cT20 metrics precisely, describe the reference sequence sets, and provide comparative scores for natural sequences, random sequences, and sequences generated by a baseline model. Show that the reported scores are significantly different from those of mismatched species.  </li>
+<li><strong>Concern ID</strong> R1-M3  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Generalizability  </li>
+<li><strong>Claim pointer</strong> The model is trained on data from six species, learning the correspondence between FRs and CDRs across them. Four of these species, human, mouse, dog, and alpaca, have held-out validation and test sets, with the majority of the evaluation being performed on the clinically relevant targets of humans and dogs.  </li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided  </li>
+<li><strong>Concern</strong> The abstract does not specify which two species lack held-out sets, nor does it explain how the model performs on those species. The claim of "multispecies" capability is therefore only partially evaluated. Additionally, no information is given on the size, diversity, or source of the training data, which is critical for assessing the risk of overfitting or bias.  </li>
+<li><strong>Why it matters</strong> The stated goal is multispecies harmonization. If the model is only validated on a subset of species, the generalizability claim is overstated. Data composition directly affects the model's ability to generalize to unseen species or to species with limited data.  </li>
+<li><strong>Resolution test</strong> Report performance for all six species, including the two without held-out sets, or explicitly state the limitations. Provide details on training data size, species representation, and sequence diversity.  </li>
+<li><strong>Concern ID</strong> R1-M4  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Claim pointer</strong> We propose SpeciefAI, a transformer-based model for multispecies Ab and Nb sequence harmonization by generating novel framework regions (FRs) tailored to input complementarity-determining regions (CDRs).  </li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided  </li>
+<li><strong>Concern</strong> No architectural details, training procedure, hyperparameters, or inference strategy are provided. The abstract does not describe how the model handles the variable-length nature of CDRs, how FRs are generated in mRNA space, or how the model ensures that the generated mRNA sequences are translatable and stable.  </li>
+<li><strong>Why it matters</strong> Without these details, the work cannot be reproduced or independently evaluated. The novelty claim rests on the specific design choices, which are not visible.  </li>
+<li><strong>Resolution test</strong> Provide a full methods section with model architecture, training data preprocessing, loss functions, and generation strategy. Include code or a detailed pseudocode for reproducibility.  </li>
+<li><strong>Minor Comments</strong>  </li>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Terminology  </li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided  </li>
+<li><strong>Issue</strong> The term "sequence harmonization" is used without definition. It is unclear whether this refers to codon optimization, species-specific amino acid preferences, or both.  </li>
+<li><strong>Required correction</strong> Define "harmonization" explicitly in the context of the model's objective.  </li>
+<li><strong>Concern ID</strong> R1-m2  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Diversity claim  </li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided  </li>
+<li><strong>Issue</strong> The claim that the method can generate diverse candidate sequences is not supported by any quantitative measure of diversity.  </li>
+<li><strong>Required correction</strong> Report a diversity metric (e.g., average pairwise identity, number of unique sequences) and compare it to a relevant baseline.  </li>
+<li><strong>Concern ID</strong> R1-m3  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Context  </li>
+<li><strong>Affected element</strong> Comparison to existing methods  </li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided  </li>
+<li><strong>Issue</strong> No comparison to existing antibody generation or codon optimization tools is provided, so the relative advantage of the proposed method is unclear.  </li>
+<li><strong>Required correction</strong> Include a comparison to at least one existing method for FR generation or codon optimization, using the same evaluation metrics.  </li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4. The core claims of distributional similarity, species matching, multispecies generalizability, and model novelty cannot be verified from the abstract alone. The evaluation metrics are under-defined, and the model architecture is not described.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li>Originality: The idea of generating antibody frameworks directly in mRNA space with species conditioning is novel and potentially original. However, the abstract does not provide enough detail to distinguish it from existing codon optimization or sequence generation approaches.  </li>
+<li>Scientific importance: The problem is important for therapeutic development, particularly for reducing immunogenicity and enabling in vivo expression. The potential impact is high if the claims hold.  </li>
+<li>Interdisciplinary readership: The work bridges computational biology, immunology, and mRNA therapeutics, which could attract a broad readership. However, the abstract is written in a way that assumes familiarity with both antibody engineering and machine learning, which may limit accessibility.  </li>
+<li>Technical soundness: Not assessable from the abstract. The lack of methodological detail and the under-defined evaluation metrics prevent any judgment of technical rigor.  </li>
+<li>Readability for nonspecialists: The abstract is concise but uses field-specific terms (e.g., T20 score, codon adaptation index) without explanation, which would hinder nonspecialist understanding.  </li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a promising direction, but the technical and evaluative details are insufficient to support the claims. A full manuscript with detailed methods, comprehensive evaluation, and comparison to baselines would be required to assess the work properly.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "highly similar distribution to natural sequences" is unsupported by the single reported metric (mean absolute difference in codon adaptation index) without distributional analysis or statistical testing.</li>
+<li>The T20 and cT20 scores are presented without definition or validation, making the humanness and canineness claims unverifiable.</li>
+<li>The claim of "multispecies" capability is only partially supported, as performance on two of the six species is not reported.</li>
+<li>The claim of generating "diverse candidate sequences" is not supported by any quantitative diversity measure.</li>
+<li>The novelty of the model architecture and its advantages over existing methods are not assessable from the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

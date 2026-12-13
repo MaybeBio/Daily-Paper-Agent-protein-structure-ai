@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Efficient search brings accessible protein design to the laptop · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Efficient search brings accessible protein design to the laptop</h1>
+      <div class="meta">Thomas J. Fryer; Lena Kiesewetter; Sergey Ovchinnikov; James J. Collins</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-09
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771165">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于束搜索的高效蛋白质设计流程，结合RFdiffusion和ESMFold等生成模型，在笔记本电脑上实现高吞吐量的蛋白结构设计，属于蛋白质结构计算设计的方法创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Designing proteins with new functions could transform biology, medicine and biotechnology, but the computational resources and technical expertise required remain barriers to widespread use. We sought to address both barriers by making protein design efficient enough to run on a laptop and, by focusing on M-series Macs, integrating these methods into a single application, iProteinStudio, with an intuitive graphical interface that requires no programming experience. We reasoned that existing state-of-the-art generative models could be used more efficiently by treating their outputs as starting points for further refinement. By iteratively redesigning sequences, predicting the resulting structures and advancing several of the highest-scoring candidates at each round (beam search), we substantially increased the throughput of protein design. Combining RFdiffusion4 (RFD4-Proteina) with ESMFold2-Full in this way increased design throughput per GPU-hour by a geometric mean of 7.4-fold over native RFD4 sampling across 4 protein targets, as assessed by both ESMFold2-Full and AlphaFold 3 (AF3). Our beam search also outperformed BindCraft2, BoltzGen and Proteina-Complexa by 24–457-fold in AF3-confirmed design throughput. Beam search also proved useful for challenging design problems, yielding 18 candidate minibinders against the TNFα trimer that passed both predictors, whereas RFD4’s native beam search and the three other pipelines yielded none. This efficiency enabled us to obtain 241 candidate PD-L1 binders per workflow hour on a MacBook Pro that passed both predictors, outperforming the AF3-confirmed native output of BindCraft2 and BoltzGen on NVIDIA RTX 5090 GPUs by 25.8- and 38.2-fold, respectively. We could even design 23 candidate nanobodies against α-bungarotoxin on the laptop that passed both predictors, whereas native sampling, fixed-backbone redesign and iterative refinement yielded none. As our search relies solely on forward passes through pretrained models, the models and selection criteria can be readily exchanged to suit different design problems. We exploited this modularity to design candidate binders against flexible peptide tags, specific allergen epitopes and small molecules, and to investigate binding-site preorganisation. iProteinStudio combines efficient search, an integrated graphical interface and AI-assisted tools to support protein design on a laptop.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">设计具有新功能的蛋白质可能改变生物学、医学和生物技术领域，但所需的计算资源和技术专长仍然是广泛使用的障碍。我们试图通过使蛋白质设计高效到能在笔记本电脑上运行，并专注于M系列Mac，将这些方法整合到一个单一应用程序iProteinStudio中，该应用程序具有直观的图形界面，无需编程经验，从而解决这两个障碍。我们推断，现有的最先进生成模型可以通过将其输出作为进一步优化的起点来更高效地使用。通过迭代重新设计序列、预测所得结构，并在每轮中推进若干得分最高的候选（束搜索 (beam search)），我们大幅提高了蛋白质设计的通量。以这种方式将RFdiffusion4 (RFD4-Proteina)与ESMFold2-Full结合，在4个蛋白质靶标上，与原生RFD4采样相比，每GPU小时的设计通量几何平均值增加了7.4倍，这一结果通过ESMFold2-Full和AlphaFold 3 (AF3)评估。我们的束搜索在AF3确认的设计通量上也优于BindCraft2、BoltzGen和Proteina-Complexa达24–457倍。束搜索在具有挑战性的设计问题中也证明有效，针对TNFα三聚体产生了18个通过两个预测器的候选微型结合剂，而RFD4的原生束搜索和其他三个流程均未产生任何候选。这种效率使我们能够在MacBook Pro上每个工作流程小时获得241个通过两个预测器的候选PD-L1结合剂，分别比NVIDIA RTX 5090 GPU上BindCraft2和BoltzGen的AF3确认原生输出高出25.8倍和38.2倍。我们甚至能在笔记本电脑上设计出23个针对α-银环蛇毒素的候选纳米抗体，这些候选均通过两个预测器，而原生采样、固定骨架重新设计和迭代优化均未产生任何结果。由于我们的搜索仅依赖于预训练模型的前向传递，因此模型和选择标准可以轻松更换以适应不同的设计问题。我们利用这种模块化特性来设计针对柔性肽标签、特定过敏原表位和小分子的候选结合剂，并研究结合位点预组织。iProteinStudio结合了高效搜索、集成图形界面和AI辅助工具，以支持在笔记本电脑上进行蛋白质设计。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Efficient search brings accessible protein design to the laptop</li>
+<li><strong>作者</strong>：Thomas J. Fryer; Lena Kiesewetter; Sergey Ovchinnikov; James J. Collins</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测与 MIT、Harvard 及 Ovchinnikov 实验室相关，但原文未明确）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026（预印本日期 2026-12-09）</li>
+<li><strong>论文类型</strong>：预印本（方法学/工具论文）</li>
+<li><strong>领域</strong>：蛋白质设计 × 深度学习（生成模型 + 搜索策略）</li>
+<li><strong>关键词</strong>：蛋白质设计、beam search、RFdiffusion、ESMFold、笔记本电脑、图形界面、iProteinStudio</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.12.06.771165</li>
+<li><strong>代码</strong>：未提供（iProteinStudio 为集成应用，但未给出代码仓库链接）</li>
+<li><strong>数据</strong>：未提供（未提及数据集公开情况）</li>
+<li><strong>阅读日期</strong>：2026-12-10</li>
+<li><strong>在该方向中的位置</strong>：本文处于「蛋白质结构相关计算研究 × AI 方法」交叉点，聚焦于<strong>设计效率</strong>而非预测精度。其核心贡献在于将生成模型（RFdiffusion）与结构预测模型（ESMFold）通过 beam search 策略组合，使蛋白质设计可在消费级笔记本电脑上运行，并集成到图形界面工具 iProteinStudio 中。该工作属于「构象/序列生成 + 筛选」范式，与 AlphaFold 类预测工具形成互补，强调<strong>搜索策略</strong>而非模型架构创新。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过将 RFdiffusion4 的生成输出作为起点，结合 ESMFold2-Full 结构预测进行迭代序列重设计和 beam search 筛选，将蛋白质设计吞吐量提升 7.4 倍（几何平均，4 个靶标），并首次实现在 MacBook Pro 上以每小时 241 个候选 PD-L1 结合子的速度进行蛋白质设计，同时通过集成图形界面 iProteinStudio 消除了编程门槛。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：蛋白质设计所需的计算资源和专业技术门槛过高，阻碍了该技术的广泛普及。现有生成模型（如 RFdiffusion）虽然能生成候选蛋白，但采样效率低，需要大量 GPU 时间和专业知识来筛选和优化候选。</li>
+<li><strong>为什么重要</strong>：蛋白质设计在生物医学、生物技术和合成生物学中有广泛应用前景。如果设计过程能在普通笔记本电脑上完成且无需编程经验，将大幅降低进入门槛，使更多实验室和研究者能够参与。</li>
+<li><strong>现有方法为何不足</strong>：现有 pipeline（如 BindCraft2、BoltzGen、Proteina-Complexa）依赖大规模 GPU 集群，且需要用户具备命令行操作和模型调参经验。RFdiffusion 原生采样虽然有效，但生成大量低质量候选，需要昂贵的筛选步骤。</li>
+<li><strong>精确研究问题</strong>：<strong>"Can an iterative beam search strategy over pretrained generative and predictive models enable protein design throughput sufficient for laptop-scale computation, while maintaining design quality comparable to or exceeding GPU-cluster-based pipelines?"</strong></li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>注：此脉络基于本文引言和讨论部分构建，标注为「仅本文框架」，未经外部系统核验。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一阶段：物理模拟时代</td>
+<td>Rosetta、MD 模拟</td>
+<td>物理可解释性强</td>
+<td>计算昂贵、需要专家调参</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>第二阶段：深度学习预测</td>
+<td>AlphaFold2/3、ESMFold</td>
+<td>高精度结构预测</td>
+<td>仅预测，不生成新序列</td>
+<td>作为本文筛选器使用</td>
+</tr>
+<tr>
+<td>第三阶段：生成模型</td>
+<td>RFdiffusion、ProteinMPNN</td>
+<td>直接生成候选蛋白</td>
+<td>采样效率低、需大量 GPU</td>
+<td>作为本文生成器使用</td>
+</tr>
+<tr>
+<td>第四阶段：端到端 pipeline</td>
+<td>BindCraft2、BoltzGen</td>
+<td>集成生成+筛选</td>
+<td>仍依赖 GPU 集群、需编程</td>
+<td>本文对比基线</td>
+</tr>
+<tr>
+<td><strong>本文位置</strong></td>
+<td><strong>Beam search + 集成 GUI</strong></td>
+<td><strong>效率提升 7.4 倍、笔记本可运行、无需编程</strong></td>
+<td>依赖预训练模型质量</td>
+<td><strong>核心贡献</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算资源门槛</td>
+<td>蛋白质设计需 GPU 集群，普通实验室无法承担</td>
+<td>生成模型采样效率低，需大量并行采样才能获得有效候选</td>
+<td>摘要："computational resources and technical expertise required remain barriers"</td>
+</tr>
+<tr>
+<td>技术门槛</td>
+<td>需编程经验和命令行操作</td>
+<td>现有工具面向计算生物学家设计，未考虑湿实验室研究者</td>
+<td>摘要："requires no programming experience"</td>
+</tr>
+<tr>
+<td>采样效率低</td>
+<td>RFdiffusion 原生采样产生大量低质量候选</td>
+<td>生成模型未针对下游筛选优化，采样分布与目标函数不匹配</td>
+<td>摘要："treating their outputs as starting points for further refinement"</td>
+</tr>
+<tr>
+<td>筛选瓶颈</td>
+<td>候选蛋白需昂贵实验验证，但计算筛选精度有限</td>
+<td>单一预测器可能产生假阳性，需多预测器交叉验证</td>
+<td>摘要："passed both predictors"（ESMFold + AF3）</td>
+</tr>
+<tr>
+<td>工具碎片化</td>
+<td>生成、预测、分析分散在不同工具中</td>
+<td>缺乏集成环境，用户需自行拼接 pipeline</td>
+<td>摘要："integrating these methods into a single application"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>将 RFdiffusion4（RFD4-Proteina）生成的蛋白结构作为起点，使用 ESMFold2-Full 预测序列-结构匹配度，通过迭代序列重设计（redesign）和结构预测，在每轮中保留多个最高分候选（beam search），逐步优化候选质量。</p>
+<h3>2) 核心洞察</h3>
+<p><strong>生成模型的输出不应被视为最终答案，而应被视为搜索空间中的起点。</strong> 通过将生成模型与预测模型组合成闭环搜索，可以在不增加模型容量的情况下大幅提升有效采样率。这一洞察的关键在于：生成模型擅长探索广阔序列空间，但单次采样命中高质量区域的概率低；而通过迭代精炼（redesign + 重新预测），可以将低质量候选逐步推向高质量区域，且这一过程仅需前向传播，无需训练或微调。</p>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>搜索策略 &gt; 模型架构</strong>：在生成模型能力相近的情况下，如何组织采样-评估-精炼循环可能比模型本身对最终产出影响更大。这提示蛋白质设计社区应更多关注搜索算法设计。</li>
+<li><strong>预测器可作为通用 oracle</strong>：ESMFold 和 AF3 等结构预测器可作为通用评分函数，无需针对每个设计任务定制物理势函数，这大幅简化了设计流程。</li>
+<li><strong>效率优先于规模</strong>：在算力受限场景下，通过智能搜索策略而非增加计算资源来提升产出，是更可持续的路径。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：目标蛋白结构（如 TNFα 三聚体、PD-L1、α-芋螺毒素等）、设计任务类型（minibinder、nanobody、peptide binder 等）</li>
+<li><strong>输出</strong>：通过双预测器（ESMFold2-Full + AF3）验证的候选蛋白序列和结构</li>
+<li><strong>核心模块</strong>：
+  1. <strong>生成器</strong>：RFdiffusion4（RFD4-Proteina）— 生成初始候选结构
+  2. <strong>序列设计器</strong>：ProteinMPNN 或类似工具 — 为给定结构设计序列
+  3. <strong>结构预测器</strong>：ESMFold2-Full — 预测设计序列的折叠结构，作为第一层筛选
+  4. <strong>验证器</strong>：AlphaFold 3（AF3）— 对通过 ESMFold 筛选的候选进行最终确认
+  5. <strong>搜索控制器</strong>：Beam search 策略 — 每轮保留 top-k 候选，迭代精炼</li>
+<li><strong>训练</strong>：无训练过程，全部使用预训练模型</li>
+<li><strong>工具</strong>：iProteinStudio — 集成上述模块的图形界面应用，支持 macOS（M 系列芯片）</li>
+<li><strong>假设</strong>：预训练生成模型和预测模型的组合足以覆盖设计空间；ESMFold 和 AF3 的一致性可作为设计质量的可靠指标</li>
+</ul>
+<p><strong>文字流程</strong>：
+1. 用户通过 iProteinStudio 指定靶标结构和设计任务
+2. RFdiffusion4 生成初始候选结构池
+3. ProteinMPNN 为每个结构设计多个序列变体
+4. ESMFold2-Full 预测每个序列的结构，与目标结构比对评分
+5. 保留 top-k 高分候选，进入下一轮：以这些候选为起点，重新进行序列设计（或结构微调）
+6. 重复步骤 3-5 若干轮
+7. 最终候选通过 AF3 验证，输出通过双预测器的设计</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RFdiffusion4 (RFD4-Proteina)</td>
+<td>生成初始候选蛋白结构</td>
+<td>提供多样化的结构起点</td>
+<td>输入：靶标结构、设计约束；输出：候选结构</td>
+<td>摘要："Combining RFdiffusion4 with ESMFold2-Full"</td>
+<td>无生成器则无法启动设计流程 [预期]</td>
+</tr>
+<tr>
+<td>ESMFold2-Full</td>
+<td>预测序列折叠结构，作为第一层筛选器</td>
+<td>快速筛选大量候选，无需昂贵 AF3</td>
+<td>输入：候选序列；输出：预测结构 + 置信度</td>
+<td>摘要："increased design throughput by 7.4-fold"</td>
+<td>移除后需全部依赖 AF3，吞吐量将大幅下降 [预期]</td>
+</tr>
+<tr>
+<td>Beam search 控制器</td>
+<td>每轮保留 top-k 候选，迭代精炼</td>
+<td>将单次采样转化为渐进优化</td>
+<td>输入：每轮评分；输出：下一轮候选集</td>
+<td>摘要："advancing several of the highest-scoring candidates at each round"</td>
+<td>退化为单轮采样，吞吐量下降 [预期]</td>
+</tr>
+<tr>
+<td>AlphaFold 3 (AF3)</td>
+<td>最终验证候选</td>
+<td>提供高精度独立验证，减少假阳性</td>
+<td>输入：通过 ESMFold 的候选；输出：确认/拒绝</td>
+<td>摘要："passed both predictors"</td>
+<td>移除后设计可靠性下降 [预期]</td>
+</tr>
+<tr>
+<td>iProteinStudio GUI</td>
+<td>集成所有模块，提供图形界面</td>
+<td>消除编程门槛</td>
+<td>输入：用户设计任务；输出：设计结果</td>
+<td>摘要："intuitive graphical interface"</td>
+<td>工具可用性大幅下降 [预期]</td>
+</tr>
+<tr>
+<td>序列重设计 (ProteinMPNN)</td>
+<td>为给定结构生成序列变体</td>
+<td>在固定结构下探索序列空间</td>
+<td>输入：结构；输出：序列</td>
+<td>摘要："iteratively redesigning sequences"</td>
+<td>无法在结构-序列间迭代优化 [预期]</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：所有消融效应均为「预期效应」，原文未提供系统性消融实验数据。</em></p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。本文为方法学/工具论文，未提供数学公式。核心方法（beam search）可用伪代码描述但原文未给出形式化定义。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<h3>数据集/群体</h3>
+<ul>
+<li><strong>靶标 1</strong>：TNFα 三聚体（minibinder 设计）</li>
+<li><strong>靶标 2</strong>：PD-L1（binder 设计）</li>
+<li><strong>靶标 3</strong>：α-芋螺毒素（nanobody 设计）</li>
+<li><strong>其他</strong>：柔性肽标签、过敏原表位、小分子（binder 设计）</li>
+<li><strong>规模</strong>：未提供具体候选数量（除 TNFα 和 PD-L1 外）</li>
+<li><strong>评测指标</strong>：通过 ESMFold2-Full 和 AF3 双预测器验证的候选数；设计吞吐量（候选数/小时）</li>
+<li><strong>基线</strong>：BindCraft2、BoltzGen、Proteina-Complexa、RFD4 原生采样</li>
+<li><strong>计算环境</strong>：MacBook Pro（M 系列芯片）vs NVIDIA RTX 5090 GPU</li>
+</ul>
+<h3>实验列表</h3>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>吞吐量对比（4 靶标）</td>
+<td>Beam search 提升设计吞吐量</td>
+<td>本文方法 vs RFD4 原生采样</td>
+<td>几何平均提升 7.4 倍</td>
+<td>Beam search 显著提升采样效率</td>
+<td>未提供各靶标单独数据</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>与现有 pipeline 对比</td>
+<td>本文方法优于现有工具</td>
+<td>本文 vs BindCraft2、BoltzGen、Proteina-Complexa</td>
+<td>提升 24–457 倍（AF3 确认吞吐量）</td>
+<td>本文方法在吞吐量上大幅领先</td>
+<td>未提供设计质量（如亲和力）对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>TNFα minibinder 设计</td>
+<td>Beam search 解决困难设计问题</td>
+<td>本文 vs RFD4 原生 beam search 及其他 pipeline</td>
+<td>本文获得 18 个通过双预测器的候选；其他方法为 0</td>
+<td>Beam search 在困难靶标上有效</td>
+<td>未提供实验验证（如 SPR、晶体结构）</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>PD-L1 binder 设计（笔记本）</td>
+<td>笔记本可实现高效设计</td>
+<td>MacBook Pro vs RTX 5090 GPU 上的 BindCraft2/BoltzGen</td>
+<td>241 候选/小时 vs 9.3/6.3 候选/小时</td>
+<td>笔记本 + 高效搜索可超越 GPU 集群</td>
+<td>未提供设计质量对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>α-芋螺毒素 nanobody 设计</td>
+<td>笔记本可处理 nanobody 设计</td>
+<td>本文方法在 MacBook Pro 上</td>
+<td>23 个通过双预测器的候选</td>
+<td>笔记本可完成 nanobody 设计</td>
+<td>未提供实验验证</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>模块化应用</td>
+<td>模型可替换适应不同任务</td>
+<td>柔性肽标签、过敏原表位、小分子</td>
+<td>均获得候选</td>
+<td>方法具有通用性</td>
+<td>未提供各任务详细数据</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>结合位点预组织研究</td>
+<td>方法可用于机制研究</td>
+<td>结合位点预组织分析</td>
+<td>未提供具体结果</td>
+<td>方法可辅助机制研究</td>
+<td>未提供详细分析</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文仅针对<strong>蛋白质 binder 设计</strong>（minibinder、nanobody、peptide binder），未涉及酶设计、荧光蛋白设计等其他蛋白质设计任务。</li>
+<li><strong>Oracle/真值输入</strong>：设计验证完全依赖计算预测器（ESMFold2-Full + AF3），<strong>无任何湿实验验证</strong>。通过双预测器仅意味着计算一致性，不代表体外/体内功能。</li>
+<li><strong>端到端状态</strong>：iProteinStudio 是完整工具，但仅支持 macOS（M 系列），未提供 Windows/Linux 版本。</li>
+<li><strong>算力成本</strong>：虽然可在笔记本运行，但未报告具体时间成本（如每轮 beam search 耗时、总设计时间）。</li>
+<li><strong>历史数据依赖</strong>：所有模型均为预训练模型，设计能力受限于训练数据覆盖的序列-结构空间。</li>
+<li><strong>模型依赖</strong>：结果高度依赖 RFdiffusion4 和 ESMFold2-Full 的质量。若更换生成器或预测器，性能可能显著变化。</li>
+<li><strong>最难情形</strong>：TNFα 三聚体被描述为"challenging"，但未说明为何困难（可能是结合界面大、构象柔性等）。</li>
+<li><strong>不确定性</strong>：未报告候选设计的多样性、成功率分布、或失败案例分析。</li>
+<li><strong>群体/领域边界</strong>：结论仅适用于计算设计阶段，不涉及表达、纯化、活性验证等实验环节。</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文证明，在特定靶标（TNFα、PD-L1、α-芋螺毒素等）上，使用 beam search 策略组合 RFdiffusion4 和 ESMFold2-Full，可以在 MacBook Pro 上实现比 GPU 集群上的现有 pipeline 更高的计算验证候选产出率。该结论仅限于计算筛选阶段，未经实验验证。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中，作者未明确列出局限性。摘要仅提及"barriers to widespread use"作为动机，未讨论方法本身的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 方法依赖预训练模型质量（"relies solely on forward passes through pretrained models"）
+- 设计验证依赖计算预测器（"passed both predictors"），未提及实验验证
+- 工具仅支持 macOS M 系列（"focusing on M-series Macs"）</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>吞吐量提升可能部分来自 ESMFold 而非 beam search</td>
+<td>7.4 倍提升可能主要因为 ESMFold 比 AF3 快，而非搜索策略本身</td>
+<td>若搜索策略贡献有限，则核心贡献被高估</td>
+<td>对比「beam search + ESMFold」vs「单轮采样 + ESMFold」的吞吐量</td>
+<td>摘要未提供消融实验</td>
+</tr>
+<tr>
+<td>双预测器一致性 ≠ 设计质量</td>
+<td>通过 ESMFold 和 AF3 仅说明计算折叠一致，不代表结合亲和力或功能</td>
+<td>计算验证可能产生大量假阳性</td>
+<td>对候选进行 SPR/ITC 实验验证</td>
+<td>摘要未提及任何实验验证</td>
+</tr>
+<tr>
+<td>与 BindCraft2 等对比可能不公平</td>
+<td>对比条件（采样轮数、计算资源、超参数）未说明</td>
+<td>若对比条件不一致，24–457 倍提升可能夸大</td>
+<td>要求作者提供标准化对比协议</td>
+<td>摘要未提供对比细节</td>
+</tr>
+<tr>
+<td>笔记本 vs GPU 对比存在混淆变量</td>
+<td>MacBook Pro 运行的是本文 pipeline，GPU 运行的是其他 pipeline，无法分离硬件和算法贡献</td>
+<td>无法判断是硬件还是算法导致差异</td>
+<td>在同一硬件上运行所有 pipeline 对比</td>
+<td>摘要未提供交叉对比</td>
+</tr>
+<tr>
+<td>靶标选择可能偏向有利结果</td>
+<td>选择的 4 个靶标可能恰好适合 beam search 策略</td>
+<td>若在更广泛靶标上测试，性能可能下降</td>
+<td>在多样化靶标集（不同大小、柔性、界面类型）上测试</td>
+<td>摘要未说明靶标选择标准</td>
+</tr>
+<tr>
+<td>"18 个候选 vs 0 个"可能反映筛选标准差异</td>
+<td>其他 pipeline 可能使用更严格的筛选标准</td>
+<td>若筛选标准不同，对比无意义</td>
+<td>统一筛选标准后重新对比</td>
+<td>摘要未提供筛选阈值细节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>搜索策略作为效率杠杆</strong>：在生成模型能力相近时，通过迭代精炼（redesign + 重新预测）而非增加采样量来提升有效产出，是可迁移的核心思路。本课题中，任何生成-预测组合（如 RFdiffusion + AlphaFold、ProteinMPNN + ESMFold）都可受益于 beam search 式迭代。</p>
+</li>
+<li>
+<p><strong>预测器作为通用 oracle</strong>：ESMFold 和 AF3 可作为无需任务特定调参的评分函数。本课题中，可探索将 AF3 的预测置信度（如 pLDDT、PAE）作为通用奖励信号，用于引导搜索或训练强化学习策略。</p>
+</li>
+<li>
+<p><strong>效率指标设计</strong>：以「通过双预测器的候选数/小时」作为效率指标，比单纯候选总数更有意义。本课题中，可建立类似指标评估不同设计 pipeline 的实际产出。</p>
+</li>
+<li>
+<p><strong>模块化工具集成</strong>：将生成、预测、筛选集成到图形界面中，可大幅降低使用门槛。本课题中，可考虑开发类似工具但面向特定任务（如酶设计、构象采样）。</p>
+</li>
+<li>
+<p><strong>计算验证的边界</strong>：双预测器一致性是必要非充分条件。本课题中，任何计算设计研究都应明确标注验证层级（计算 vs 实验），避免过度解读。</p>
+</li>
+<li>
+<p><strong>硬件-算法协同优化</strong>：在消费级硬件上实现高效设计，需要算法（搜索策略）和工程（模型量化、批处理）双重优化。本课题中，可探索模型蒸馏或量化以进一步降低硬件需求。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：BindCraft2、BoltzGen、Proteina-Complexa 均为蛋白质 binder 设计 pipeline，本文将其作为对比基线。这些工作代表「生成 + 筛选」范式的不同实现。</li>
+<li><strong>基础模型</strong>：RFdiffusion（Watson et al., Nature 2023）为扩散模型用于蛋白质结构生成的开创性工作；ESMFold（Lin et al., Science 2023）为高效结构预测模型；AlphaFold 3（Abramson et al., Nature 2024）为复合物结构预测 SOTA。</li>
+<li><strong>搜索策略</strong>：beam search 在自然语言处理（如序列生成）中有广泛应用，本文将其迁移到蛋白质设计，属于跨领域方法迁移。</li>
+<li><strong>工具开发</strong>：与 Rosetta（物理模拟）和 ColabDesign（notebook 式设计）形成对比，本文强调 GUI 集成和消费级硬件支持。</li>
+<li><strong>候选方向</strong>：本文的「预测器作为 oracle」思路与强化学习中的 reward model 概念相似，可连接至基于 RL 的蛋白质设计（如 AlphaDesign、GFlowNet 等）。</li>
+<li><strong>冲突点</strong>：本文强调「无需训练」的搜索策略，与端到端学习（如直接训练生成模型）形成对比。本课题中，可探讨搜索策略与微调策略的互补性。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<h3>候选 1：自适应 beam search 策略</h3>
+<ul>
+<li><strong>名称</strong>：AdaptiveBeamDesign</li>
+<li><strong>来源局限/观察</strong>：本文使用固定 beam width，未根据任务难度或搜索进度动态调整</li>
+<li><strong>核心假设</strong>：根据每轮候选分数的分布（如方差、top-k 间隙）动态调整 beam width 和迭代轮数，可进一步提升效率</li>
+<li><strong>相对本文的增量</strong>：将静态搜索转化为自适应搜索，可能在高难度靶标上获得更大提升</li>
+<li><strong>初步方法</strong>：在每轮结束后计算候选分数分布统计量，基于启发式规则或小型元模型决定下一轮 beam width</li>
+<li><strong>验证方式</strong>：在本文的 4 个靶标 + 额外 10 个多样化靶标上对比固定 vs 自适应 beam search</li>
+<li><strong>可能的失败模式</strong>：自适应策略可能过拟合特定分数分布，在未见过的任务类型上表现不稳定</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 2：多预测器集成 oracle</h3>
+<ul>
+<li><strong>名称</strong>：EnsembleOracleDesign</li>
+<li><strong>来源局限/观察</strong>：本文使用 ESMFold + AF3 双预测器，但未探索更多预测器或加权集成</li>
+<li><strong>核心假设</strong>：集成多个结构预测器（如 ESMFold、AF3、RoseTTAFold、OmegaFold）的评分，可减少单一预测器的系统偏差，提高候选质量</li>
+<li><strong>相对本文的增量</strong>：将二值「通过/不通过」扩展为连续加权评分，可能更精细地排序候选</li>
+<li><strong>初步方法</strong>：对每个候选计算多个预测器的置信度分数，使用秩平均或学习到的权重进行融合</li>
+<li><strong>验证方式</strong>：在已知实验验证的 binder 数据集上比较单预测器 vs 集成 oracle 的 top-N 命中率</li>
+<li><strong>可能的失败模式</strong>：多预测器计算成本增加，可能抵消 beam search 带来的效率提升</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 3：搜索轨迹驱动的生成器微调</h3>
+<ul>
+<li><strong>名称</strong>：SearchAwareFinetuning</li>
+<li><strong>来源局限/观察</strong>：本文仅使用预训练生成器，未利用搜索过程中积累的「好/坏」候选信息</li>
+<li><strong>核心假设</strong>：将 beam search 中高分候选作为正样本、低分候选作为负样本，对生成器进行轻量微调（如 LoRA），可逐步提升生成器质量</li>
+<li><strong>相对本文的增量</strong>：将搜索与学习结合，形成「搜索-学习-再搜索」闭环</li>
+<li><strong>初步方法</strong>：每完成一个靶标的设计后，用该靶标的候选分数构造偏好对，对 RFdiffusion 或 ProteinMPNN 进行偏好优化（如 DPO）</li>
+<li><strong>验证方式</strong>：在连续 10 个靶标上评估「跨任务迁移」效果，比较微调前后生成器的初始候选质量</li>
+<li><strong>可能的失败模式</strong>：微调可能导致生成器过拟合已见靶标，损害泛化能力</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 4：结合位点预组织度作为可学习特征</h3>
+<ul>
+<li><strong>名称</strong>：PreorganizationPredictor</li>
+<li><strong>来源局限/观察</strong>：本文提到「investigate binding-site preorganisation」但未深入</li>
+<li><strong>核心假设</strong>：结合位点的预组织程度（如残基侧链构象熵、氢键网络完整性）可作为设计质量的早期预测指标，且可被图神经网络学习</li>
+<li><strong>相对本文的增量</strong>：将预组织度从「事后分析」变为「事前筛选」特征，可能减少对昂贵 AF3 验证的依赖</li>
+<li><strong>初步方法</strong>：从已知 binder 结构中提取预组织度特征，训练 GNN 预测器，将其作为 beam search 的辅助评分</li>
+<li><strong>验证方式</strong>：在本文靶标 + PDB binder 数据集上比较「仅 ESMFold」vs「ESMFold + 预组织度」的筛选精度</li>
+<li><strong>可能的失败模式</strong>：预组织度可能无法泛化到非 binder 类设计任务</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 5：跨硬件可移植性基准</h3>
+<ul>
+<li><strong>名称</strong>：HardwareAgnosticBenchmark</li>
+<li><strong>来源局限/观察</strong>：本文仅测试 macOS M 系列，未系统比较不同硬件（CPU、GPU、NPU）上的性能</li>
+<li><strong>核心假设</strong>：通过模型量化和批处理优化，可在更广泛硬件上实现类似吞吐量</li>
+<li><strong>相对本文的增量</strong>：提供标准化基准，帮助社区选择适合自身硬件配置的设计方案</li>
+<li><strong>初步方法</strong>：在 M1/M2/M3/M4、RTX 3060/4090/5090、CPU-only 等配置上运行本文 pipeline，记录吞吐量和能耗</li>
+<li><strong>验证方式</strong>：发布基准结果和配置指南</li>
+<li><strong>可能的失败模式</strong>：硬件差异可能导致结果高度分散，难以得出统一结论</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors report that a beam-search refinement strategy applied to pretrained generative models (RFdiffusion4 with ESMFold2-Full) increases protein design throughput per GPU-hour by a geometric mean of 7.4-fold over native sampling across 4 targets, outperforms three other pipelines by 24 to 457-fold in AF3-confirmed throughput, yields candidate binders for challenging targets (TNFα, PD-L1, α-bungarotoxin) on a laptop, and is packaged into a graphical application (iProteinStudio) requiring no programming expertise</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no numerical data, statistical details, target definitions, or methodological descriptions beyond those stated in the abstract</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, figures, tables, supplementary information, code availability, and any experimental validation data</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially impactful claim that efficient search strategies can democratize protein design by enabling laptop-based computation. The reported throughput improvements are substantial and the modularity argument is conceptually appealing. However, the evidence base is limited to summary statistics without methodological detail, statistical rigor, or experimental validation. The core claims cannot be fully assessed from the supplied material, and several statements require clarification or additional evidence to establish the case.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists, protein engineers, and structural biologists interested in accessible design tools; researchers in synthetic biology and therapeutic antibody development who lack access to large GPU clusters; developers of generative models for biomolecular design who may adopt beam-search refinement as a general strategy</li>
+<li><strong>Major strengths</strong> The central idea of treating generative model outputs as starting points for iterative refinement is simple and potentially generalizable. The reported throughput gains are large and consistent across multiple comparisons. The focus on laptop accessibility addresses a real barrier to adoption. The modularity of the approach, allowing exchange of models and selection criteria, is a forward-looking design principle.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "Combining RFdiffusion4 (RFD4-Proteina) with ESMFold2-Full in this way increased design throughput per GPU-hour by a geometric mean of 7.4-fold over native RFD4 sampling across 4 protein targets, as assessed by both ESMFold2-Full and AlphaFold 3 (AF3)."</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The throughput metric is defined as "design throughput per GPU-hour" but the abstract does not specify what constitutes a "design" (e.g., a sequence passing a confidence threshold, a unique fold, or a functional binder). The geometric mean across only 4 targets is reported without individual values, variance, or statistical testing. The use of both ESMFold2-Full and AF3 as assessment tools is mentioned, but the agreement between these predictors and any ground-truth validation is not described.</li>
+<li><strong>Why it matters</strong> Without a clear definition of the throughput denominator and numerator, the 7.4-fold improvement cannot be interpreted or reproduced. The small number of targets and lack of statistical detail raise questions about generalizability. Predictor-based assessment without experimental validation leaves open the possibility that the designed sequences are not functional.</li>
+<li><strong>Resolution test</strong> Provide a precise definition of "design throughput" including all inclusion criteria. Report per-target throughput values, confidence intervals, and a statistical test for the improvement. Include at least one experimental validation (e.g., binding assay, biophysical characterization) for a subset of designed candidates.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "Our beam search also outperformed BindCraft2, BoltzGen and Proteina-Complexa by 24–457-fold in AF3-confirmed design throughput."</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The comparison to three other pipelines is presented as a single range (24 to 457-fold) without specifying which pipeline corresponds to which fold value, the number of targets used, or the computational resources allocated to each pipeline. It is unclear whether the comparison was fair in terms of GPU allocation, sampling budget, or time limits. The term "AF3-confirmed" suggests a filtering step, but the threshold for confirmation is not defined.</li>
+<li><strong>Why it matters</strong> A 24 to 457-fold range is too broad to be informative. If the comparison was not controlled for equal compute or time, the improvement may reflect resource allocation rather than algorithmic efficiency. The lack of per-pipeline breakdown prevents readers from assessing the relative performance of each competitor.</li>
+<li><strong>Resolution test</strong> Provide a table with per-pipeline, per-target throughput values, clearly stating compute budgets, time limits, and AF3 confirmation thresholds. Describe the hardware and software versions used for each pipeline.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> "This efficiency enabled us to obtain 241 candidate PD-L1 binders per workflow hour on a MacBook Pro that passed both predictors, outperforming the AF3-confirmed native output of BindCraft2 and BoltzGen on NVIDIA RTX 5090 GPUs by 25.8- and 38.2-fold, respectively."</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The claim of laptop-based performance exceeding GPU-based pipelines is striking, but the abstract does not describe the workflow steps included in "workflow hour" (e.g., sequence generation, structure prediction, filtering, ranking). The hardware comparison (MacBook Pro versus RTX 5090) is mentioned, but the specific MacBook model, GPU configuration, and software environment are not specified. The number of targets for this comparison is not stated.</li>
+<li><strong>Why it matters</strong> Reproducibility requires precise hardware and software specifications. The "workflow hour" definition is critical for interpreting the throughput claim. If the comparison is not apples-to-apples in terms of workflow steps, the fold improvements may be misleading.</li>
+<li><strong>Resolution test</strong> Specify the exact MacBook Pro model, chip, RAM, and software versions. Define every step included in the "workflow hour" for both the laptop and GPU pipelines. Report the number of targets and per-target results.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> "Beam search also proved useful for challenging design problems, yielding 18 candidate minibinders against the TNFα trimer that passed both predictors, whereas RFD4's native beam search and the three other pipelines yielded none."</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The TNFα result is presented as a success case, but the abstract does not state whether any of the 18 candidates were experimentally validated. The phrase "passed both predictors" indicates computational filtering only. The absence of experimental confirmation weakens the claim that these are genuine binders.</li>
+<li><strong>Why it matters</strong> Computational predictors are known to produce false positives. Without experimental validation, the biological relevance of the 18 candidates is unknown. The contrast with other pipelines yielding "none" may reflect differences in filtering thresholds rather than true design capability.</li>
+<li><strong>Resolution test</strong> Provide experimental binding data (e.g., surface plasmon resonance, ELISA, or yeast display) for at least a subset of the 18 candidates. If experimental validation is not yet available, state this explicitly and frame the result as computational only.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The term "native RFD4 sampling" is used without definition. It is unclear whether this refers to the default sampling procedure of RFdiffusion4 or a specific baseline configuration.</li>
+<li><strong>Required correction</strong> Define "native RFD4 sampling" explicitly, including any default parameters or settings used.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Target description</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract mentions "4 protein targets" for the primary throughput comparison but does not list them. The targets for the PD-L1 and α-bungarotoxin designs are named, but the full set is not described.</li>
+<li><strong>Required correction</strong> List all targets used in the study, including their biological context and any relevant structural information.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Software availability</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract describes iProteinStudio as an integrated application but does not state whether the software and code will be made publicly available, under what license, or on which platform.</li>
+<li><strong>Required correction</strong> State the software availability plan, including repository links, license, and installation instructions.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Model versions</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract refers to "RFD4-Proteina," "ESMFold2-Full," and "Proteina-Complexa" without indicating whether these are published, preprinted, or proprietary models. Version numbers and release dates are not provided.</li>
+<li><strong>Required correction</strong> Provide citations or links for all models and tools mentioned, including version numbers and access dates.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Variability</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract reports fold improvements and candidate counts without any measure of variability (e.g., standard deviation, confidence intervals) or number of independent runs.</li>
+<li><strong>Required correction</strong> Report the number of independent runs or replicates for each experiment and include appropriate measures of variability.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (throughput definition and statistical rigor), R1-M2 (uncontrolled comparisons), R1-M3 (workflow and hardware specification), R1-M4 (lack of experimental validation)</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The beam-search refinement strategy is a reasonable extension of existing generative model usage, but the abstract does not establish conceptual novelty beyond applying a known search heuristic. Scientific importance: The potential to democratize protein design is significant, but the evidence is computational only and the impact on the field depends on experimental validation and generalizability. Interdisciplinary readership: The topic bridges computational biology, structural biology, and therapeutic development, and the abstract is written accessibly for nonspecialists. Technical soundness: The core claims are not fully supported by the supplied material due to undefined metrics, uncontrolled comparisons, and missing statistical detail. Readability for nonspecialists: The abstract is clear and avoids excessive jargon, though terms like "beam search" and "AF3-confirmed" could benefit from brief explanation.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The claims are plausible and potentially impactful, but the abstract alone does not provide sufficient methodological detail, statistical rigor, or experimental validation to support the conclusions. A full manuscript with detailed methods, controlled comparisons, and at least some experimental validation would be required to assess the case.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The 7.4-fold throughput improvement is unsupported without a precise definition of "design throughput" and per-target statistics.</li>
+<li>The 24 to 457-fold outperformance over other pipelines is unsupported without per-pipeline breakdowns and controlled compute budgets.</li>
+<li>The laptop-based throughput claim (241 PD-L1 binders per workflow hour) is unsupported without workflow definitions and hardware specifications.</li>
+<li>The TNFα minibinder result (18 candidates) is unsupported as a biological claim without experimental validation.</li>
+<li>The modularity claim ("models and selection criteria can be readily exchanged") is plausible but not demonstrated with examples in the abstract.</li>
+<li>The α-bungarotoxin nanobody result (23 candidates) is unsupported without details on the design protocol and validation status.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

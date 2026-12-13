@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43168461",
+  "title": "RPcontact: improving RNA-protein contact prediction using language models.",
+  "authors": "Jiang, Jiuhong; Zhang, Xing; Zhan, Jian; Miao, Zhichao; Zhou, Yaoqi",
+  "journal": "Bioinformatics (Oxford, England)",
+  "published_date": "2026-12-11",
+  "window": {
+    "start": "2026-12-06",
+    "end": "2026-12-12"
+  },
+  "score": 6,
+  "one_liner_zh": "该文提出基于语言模型的RNA-蛋白接触预测框架RPcontact，虽对象为RNA-蛋白复合物而非纯蛋白，但其序列驱动的接触预测方法可迁移至蛋白质结构计算，故给予中档评分。",
+  "abstract": "MOTIVATION: Experimentally resolved RNA-protein complex structures remain scarce, limiting contact-level interpretation of RNA-protein recognition. Existing biomolecular language models have been incorporated into RNA-protein contact and complex modeling. These models often rely on predicted monomer structures or other structural inputs. Given uncertain accuracy associated with RNA structure and complex-structure prediction, it is highly desirable to improve the accuracy of nucleotide-amino acid contact prediction based on sequence only. RESULTS: We present RPcontact, a language-model-based sequence framework for predicting nucleotide-amino acid contacts between RNA and protein molecules. RPcontact combines ERNIE-RNA and ESM-2 representations with attention-based contact inference, without using multiple sequence alignments (MSA), structural templates, or predicted monomer/complex structures. Trained on ribosome-associated complexes, RPcontact generalizes to non-ribosomal dimeric complexes and multimeric RNA-protein interfaces. On TS_hard, a primary benchmark filtered by sequence similarity and complex-level structural redundancy (USalign TM-score < 0.45), RPcontact achieved a Global auROC of 0.78 and a Global auPR of 0.0098, outperforming MSA- and template-assisted AlphaFold 3 and RoseTTAFoldNA for global contact ranking. Other RNA and protein language models were also examined for replacement of ERNIE-RNA or ESM-2. Combining the best replacements (RESM-650M and ESMC-6B, respectively) showed a slight further improvement over the ERNIE-RNA and ESM-2 combination. However, overall precision remained low across all methods, highlighting the challenge of the protein-RNA contact prediction. AVAILABILITY AND IMPLEMENTATION: Code (v1.1) is available at https://github.com/JulseJiang/RPcontact and archived with test data at https://doi.org/10.5281/zenodo.24282893. SUPPLEMENTARY INFORMATION: Supplementary data are available online.",
+  "abstract_zh": "动机：实验解析的RNA-蛋白质复合物结构仍然稀缺，限制了RNA-蛋白质识别的接触级解释。现有的生物分子语言模型已被整合到RNA-蛋白质接触和复合物建模中。这些模型通常依赖预测的单体结构或其他结构输入。鉴于RNA结构和复合物结构预测的准确性存在不确定性，仅基于序列提高核苷酸-氨基酸接触预测的准确性是非常可取的。结果：我们提出了RPcontact，一种基于语言模型的序列框架，用于预测RNA和蛋白质分子之间的核苷酸-氨基酸接触。RPcontact结合了ERNIE-RNA和ESM-2表示与基于注意力的接触推断，不使用多序列比对（MSA）、结构模板或预测的单体/复合物结构。在核糖体相关复合物上训练后，RPcontact泛化到非核糖体二聚体复合物和多聚体RNA-蛋白质界面。在TS_hard（一个通过序列相似性和复合物级结构冗余过滤的主要基准，USalign TM-score < 0.45）上，RPcontact实现了全局auROC为0.78和全局auPR为0.0098，在全局接触排名上优于依赖MSA和模板的AlphaFold 3和RoseTTAFoldNA。还检查了其他RNA和蛋白质语言模型以替代ERNIE-RNA或ESM-2。结合最佳替代品（分别为RESM-650M和ESMC-6B）显示出比ERNIE-RNA和ESM-2组合略有进一步改进。然而，所有方法的整体精确度仍然较低，突显了蛋白质-RNA接触预测的挑战。可用性和实现：代码（v1.1）可在https://github.com/JulseJiang/RPcontact获取，并附带测试数据存档于https://doi.org/10.5281/zenodo.24282893。补充信息：补充数据可在线获取。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43168461/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43168461/",
+  "paper_page_path": "papers/pubmed/43168461/index.html"
+}

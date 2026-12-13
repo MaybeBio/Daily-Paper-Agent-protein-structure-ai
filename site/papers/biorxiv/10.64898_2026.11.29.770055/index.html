@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autonomous &lt;i&gt;de novo&lt;/i&gt; protein binder design with Claude · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Autonomous &lt;i&gt;de novo&lt;/i&gt; protein binder design with Claude</h1>
+      <div class="meta">Amir Shanehsazzadeh</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-08
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.11.29.770055">原文</a>
+      </div>
+      <p class="one-liner">该文利用Claude AI智能体自主执行蛋白质结合物设计全流程，整合开源结构预测与设计模型，在16个靶标上实现27%的体外结合命中率，是AI驱动蛋白质结构计算设计的重大方法创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Deep-learning methods for protein structure generation, sequence design, and structure prediction now enable de novo binder design against many targets using only tens of designs. A design campaign nonetheless demands expertise that spans target biology, structural modeling, and a fast-moving set of computational tools, as well as days of orchestrating software and compute. We asked how much of this expertise and labor an AI agent could supply. We wrote the working knowledge of a binder design campaign into a single protocol prompt that specifies no epitope, scaffold, or sequence for any target. Working from it, and without human input into any design decision except as described in Methods, Claude Opus 4.8 and Mythos Preview ran 24– to 48-hour campaigns against 16 targets. They researched each target, chose epitopes, installed and ran open-source protein design and structure-prediction models, optimized their candidates in silico , and delivered 30 ranked designs per target. Two independent contract research organizations synthesized every ordered design exactly as delivered and measured its binding, with 15 of the 16 targets giving interpretable measurements. Claude designed binders against 14 of them, and 354 of 1,320 designs bound, a hit rate of 27%; among the designs ranked first for each target in each campaign that covered 13 or more targets, 49% bound. Designing against 14 targets at once in a single 48-hour session, Mythos Preview and Opus 4.8 achieved hit rates of 26.7% and 22.6%; designing against one target at a time in 24-hour sessions, Mythos Preview’s hit rate was 35.1%. On the E3 ligase subunit RBX1, recently the subject of an open design competition in which 9 of 245 de novo designs bound, 28 of Claude’s 90 designs bound. The tightest of them bound with a K D of 3.9 nM, against 45 nM for the competition’s winning entry re-synthesized and measured on the same plate. Although cross-species reactivity was only a secondary objective of the prompt, 130 of the 233 binders with an evaluable titration against the mouse ortholog of their target also bound it. Every model Claude used is open-source, which places campaigns of this kind within reach of any laboratory. 1 We release the prompts, computational models of all 1,440 designs, and the binding data for the 1,320 designs with reliable measurements as a reproducible protocol for autonomous binder design and a benchmark dataset for the field. 2</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">基于深度学习的蛋白质结构生成、序列设计及结构预测方法，现已能够仅凭数十个设计即可针对众多靶标实现从头粘合剂设计。然而，一次设计活动仍要求专业知识，涵盖靶标生物学、结构建模以及快速演变的计算工具集，并需数日时间协调软件与计算资源。我们探究了AI代理能在多大程度上替代这些专业知识与劳动。我们将粘合剂设计活动的操作知识编写为单一协议提示，该提示未针对任何靶标指定表位、支架或序列。基于此提示，且在除方法部分所述外无任何人类介入设计决策的情况下，Claude Opus 4.8和Mythos Preview针对16个靶标开展了24至48小时的活动。它们研究了每个靶标，选择表位，安装并运行开源蛋白质设计与结构预测模型，在计算机内优化候选物，并为每个靶标交付30个排序设计。两家独立合同研究组织按交付原样合成了所有订购设计并测量其结合能力，其中16个靶标中有15个获得了可解释的测量结果。Claude针对其中14个靶标设计了粘合剂，1,320个设计中有354个结合，命中率为27%；在覆盖13个或更多靶标的每次活动中，每个靶标排名第一的设计中，49%结合。在单次48小时会话中同时针对14个靶标设计时，Mythos Preview和Opus 4.8的命中率分别为26.7%和22.6%；在24小时会话中逐一针对单个靶标设计时，Mythos Preview的命中率为35.1%。针对E3连接酶亚基RBX1（近期一项开放设计竞赛的主题，其中245个从头设计中有9个结合），Claude的90个设计中有28个结合。其中结合最紧密的K D 为3.9 nM，而竞赛获奖作品在同一板上重新合成并测量的K D 为45 nM。尽管跨物种反应性仅是提示的次要目标，但在可评估针对靶标小鼠同源物滴定的233个粘合剂中，有130个也结合了该同源物。Claude使用的每个模型均为开源，这使得此类活动对任何实验室都触手可及。1 我们发布提示、所有1,440个设计的计算模型，以及1,320个具有可靠测量设计物的结合数据，作为自主粘合剂设计的可复现协议和该领域的基准数据集。2</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Autonomous <em>de novo</em> protein binder design with Claude</li>
+<li><strong>作者</strong>：Amir Shanehsazzadeh（及合作者，单位未在摘要中提供）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法 + 实证研究）</li>
+<li><strong>领域</strong>：蛋白质结构相关计算研究 × AI 方法（LLM 智能体驱动的自主蛋白质设计）</li>
+<li><strong>关键词</strong>：de novo binder design, LLM agent, autonomous design, protein structure prediction, sequence design, hit rate</li>
+<li><strong>DOI/ID</strong>：10.64898/2026.11.29.770055</li>
+<li><strong>代码</strong>：未提供（但声明释放 prompts 与计算模型）</li>
+<li><strong>数据</strong>：释放 1,440 个设计的计算模型、1,320 个设计的结合数据（见正文）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「AI 智能体（LLM）自主编排蛋白质设计流程」的前沿探索，将结构预测（如 AlphaFold 类模型）、序列设计、结构生成等工具封装进单一协议提示词，实现端到端自主 binder 设计。其核心贡献不在新模型，而在「流程自动化 + 智能体决策」层面，对蛋白质结构计算研究中的工作流设计具有直接借鉴意义。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文用 Claude Opus 4.8 和 Mythos Preview 两个 LLM 智能体，仅凭一个不含任何靶标特异性信息的协议提示词，自主完成 16 个靶标的 binder 设计全流程（靶标调研、表位选择、模型安装运行、候选优化、排序输出），在 1,320 个可测量设计中取得 27% 总结合率，并在 RBX1 靶标上以 3.9 nM 的 K_D 超过公开竞赛冠军条目。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：一个 AI 智能体能否仅凭通用协议提示词，自主完成从靶标调研到 binder 设计交付的全流程，且达到与人类专家相当的命中率？</li>
+<li><strong>为什么重要</strong>：当前 de novo binder 设计虽已实现「仅需数十个设计即可成功」，但流程仍依赖人类专家在靶标生物学、结构建模、计算工具选择与编排上的大量劳动，耗时数天。若智能体能自主完成，将大幅降低该技术的使用门槛，使任何实验室都能开展此类设计。</li>
+<li><strong>现有方法为何不足</strong>：现有深度学习方法（结构生成、序列设计、结构预测）各自解决单一环节，但缺乏端到端自动化；人类专家仍是流程编排的核心，且工具更新快、学习成本高。</li>
+<li><strong>精确研究问题</strong>：Can a single protocol prompt enable an LLM agent to autonomously run a complete de novo binder design campaign, achieving hit rates comparable to human-led efforts across diverse targets?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络为「仅本文框架」+ 部分「经外部核验」的常识性背景）
+1. <strong>阶段一：物理模拟时代</strong>（MD、对接）—— 代表方法：Rosetta、AutoDock；优点：物理可解释；局限：计算成本高、对构象空间采样有限、设计成功率低。
+2. <strong>阶段二：深度学习结构预测</strong>（AlphaFold2 等）—— 优点：高精度结构预测；局限：本身不直接生成 binder，需与设计方法耦合。
+3. <strong>阶段三：深度生成模型</strong>（RFdiffusion、ProteinMPNN 等）—— 优点：直接从噪声生成结构或序列，设计成功率显著提升（数十个设计即可命中）；局限：仍需人类专家选择靶标、表位、运行流程、评估结果。
+4. <strong>阶段四（本文位置）：LLM 智能体自主编排</strong> —— 将上述工具封装为「可调用的模型」，由 LLM 根据协议提示词自主决策（靶标调研、表位选择、模型选择、参数调整、结果评估），实现 24–48 小时无人干预的完整设计流程。本文主张：智能体可达到与人类专家可比的命中率，且流程可复现、可释放。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设计流程依赖人类专家</td>
+<td>靶标生物学、结构建模、工具编排需专业知识，耗时数天</td>
+<td>工具链复杂、更新快，跨领域知识要求高</td>
+<td>摘要：「a design campaign nonetheless demands expertise that spans target biology, structural modeling, and a fast-moving set of computational tools」</td>
+</tr>
+<tr>
+<td>工具编排劳动密集</td>
+<td>安装、运行、参数调整、结果评估需人工操作</td>
+<td>各模型独立，缺乏统一接口</td>
+<td>摘要：「days of orchestrating software and compute」</td>
+</tr>
+<tr>
+<td>设计成功率仍有限</td>
+<td>传统方法需大量设计才能获得 binder</td>
+<td>物理/深度方法各自局限（见背景）</td>
+<td>摘要：「now enable de novo binder design against many targets using only tens of designs」暗示已有改进，但流程仍复杂</td>
+</tr>
+<tr>
+<td>可复现性不足</td>
+<td>设计流程依赖专家隐性知识，难以标准化</td>
+<td>提示词、参数、决策过程未系统化</td>
+<td>本文通过释放 prompts 与数据直接回应此痛点</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：将 binder 设计全流程的「工作知识」写入单一协议提示词（不含任何靶标特异性信息），由 LLM 智能体（Claude Opus 4.8、Mythos Preview）自主执行：调研靶标 → 选择表位 → 安装/运行开源模型 → 优化候选 → 输出排序设计。</li>
+<li><strong>核心洞察</strong>：LLM 智能体不仅能「调用」工具，还能「编排」工具——即把设计流程中的决策点（表位选择、模型选择、参数调整、结果评估）全部内化为提示词驱动的自主行为，从而将「专家劳动」转化为「可复现的协议」。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：在蛋白质结构计算研究中，许多「隐性专家知识」（如如何选择表位、如何判断模型输出质量）可以被显式编码为提示词，由 LLM 自主执行。这意味着未来的方法学突破可能不仅来自新模型，还来自「流程自动化」——将已有工具封装为智能体可调用的模块，可显著降低使用门槛并提高可复现性。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：靶标蛋白序列/结构（16 个靶标）；协议提示词（不含靶标特异性信息）。</li>
+<li><strong>输出</strong>：每个靶标 30 个排序后的 binder 设计（共 1,440 个计算设计；1,320 个有可靠测量）。</li>
+<li><strong>模块</strong>：
+  1. 靶标调研（LLM 自主检索/推理）
+  2. 表位选择（LLM 决策）
+  3. 结构生成（开源模型，如 RFdiffusion 类）
+  4. 序列设计（如 ProteinMPNN 类）
+  5. 结构预测验证（如 AlphaFold 类）
+  6. 候选优化与排序（LLM 自主迭代）</li>
+<li><strong>训练</strong>：未涉及新模型训练；使用现成开源模型。</li>
+<li><strong>工具</strong>：开源蛋白质设计/结构预测模型（具体名称未在摘要中列出）。</li>
+<li><strong>反馈回路</strong>：LLM 根据结构预测结果迭代优化候选设计。</li>
+<li><strong>假设</strong>：LLM 能仅凭协议提示词，自主做出与人类专家相当的决策（表位选择、模型选择、参数调整）。</li>
+<li><strong>流程</strong>：协议提示词 → LLM 自主执行 24–48 小时 → 输出 30 个排序设计/靶标 → 外部 CRO 合成并测量结合。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>协议提示词</td>
+<td>编码设计流程的显性知识</td>
+<td>将专家知识转化为 LLM 可执行的指令</td>
+<td>输入：靶标无关的通用指令；输出：LLM 行为约束</td>
+<td>摘要：「We wrote the working knowledge of a binder design campaign into a single protocol prompt」</td>
+<td>预期：移除后 LLM 无决策依据，流程无法自主执行 [预期效应]</td>
+</tr>
+<tr>
+<td>靶标调研模块</td>
+<td>让 LLM 自主了解靶标生物学</td>
+<td>表位选择需靶标知识</td>
+<td>输入：靶标序列/结构；输出：靶标特征总结</td>
+<td>摘要：「They researched each target」</td>
+<td>预期：移除后表位选择盲目，命中率下降 [预期效应]</td>
+</tr>
+<tr>
+<td>表位选择模块</td>
+<td>决定设计靶向的蛋白表面区域</td>
+<td>表位决定 binder 功能</td>
+<td>输入：靶标结构+调研结果；输出：表位坐标/残基</td>
+<td>摘要：「chose epitopes」</td>
+<td>预期：移除后设计可能靶向无效区域 [预期效应]</td>
+</tr>
+<tr>
+<td>模型安装与运行模块</td>
+<td>调用开源结构生成/序列设计/预测模型</td>
+<td>核心计算引擎</td>
+<td>输入：表位+靶标；输出：候选 binder 结构/序列</td>
+<td>摘要：「installed and ran open-source protein design and structure-prediction models」</td>
+<td>预期：移除后无设计生成能力 [预期效应]</td>
+</tr>
+<tr>
+<td>候选优化模块</td>
+<td>根据结构预测结果迭代改进</td>
+<td>提高设计质量</td>
+<td>输入：初筛候选+预测结构；输出：优化后候选</td>
+<td>摘要：「optimized their candidates in silico」</td>
+<td>预期：移除后命中率可能下降 [预期效应]</td>
+</tr>
+<tr>
+<td>排序输出模块</td>
+<td>对设计排序，交付最优候选</td>
+<td>用户需要优先测试的候选</td>
+<td>输入：所有候选；输出：30 个排序设计</td>
+<td>摘要：「delivered 30 ranked designs per target」</td>
+<td>预期：移除后用户无法聚焦最优设计 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（本文为流程自动化研究，未涉及新公式或数学模型；核心指标为结合率、K_D 等实验测量值）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：16 个靶标蛋白（具体身份未在摘要中列出，除 RBX1 外）。</li>
+<li><strong>规模</strong>：1,440 个计算设计（16 靶标 × 30 设计 × 2 模型？或 1 模型 × 2 次？未明确）；1,320 个有可靠测量。</li>
+<li><strong>指标</strong>：结合率（hit rate）、K_D（解离常数）、交叉物种反应性（对小鼠直系同源物的结合）。</li>
+<li><strong>基线</strong>：RBX1 公开竞赛（245 个设计中 9 个结合）；竞赛冠军条目（K_D = 45 nM）。</li>
+<li><strong>预算</strong>：24–48 小时/靶标（计算时间）。</li>
+<li><strong>骨干/仪器</strong>：Claude Opus 4.8、Mythos Preview（LLM 智能体）；开源蛋白质设计/结构预测模型（未具名）。</li>
+<li><strong>oracle 输入</strong>：无（设计完全由 LLM 自主决策，无人类干预）。</li>
+<li><strong>评测协议</strong>：两个独立 CRO 合成所有订购设计，测量与靶标的结合；对可滴定样本测量 K_D；对小鼠直系同源物测试交叉反应性。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 靶标自主设计</td>
+<td>LLM 能自主完成全流程设计</td>
+<td>无人类干预，24–48 小时/靶标</td>
+<td>15/16 靶标可测量；14/16 靶标有 binder 命中</td>
+<td>智能体可自主设计 binder</td>
+<td>未证明对所有靶标类型均有效</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>总结合率</td>
+<td>智能体设计质量</td>
+<td>1,320 个可测量设计</td>
+<td>354 个结合（27%）</td>
+<td>命中率与人类专家可比</td>
+<td>未与人类专家直接对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>排名首位设计命中率</td>
+<td>排序有效性</td>
+<td>每个靶标排名第一的设计</td>
+<td>49% 结合（覆盖 ≥13 个靶标的 campaign）</td>
+<td>排序策略有效</td>
+<td>未说明排名第一的定义细节</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>批量设计（14 靶标同时）</td>
+<td>多任务并行能力</td>
+<td>单次 48 小时 session</td>
+<td>命中率 26.7%（Mythos）、22.6%（Opus）</td>
+<td>可并行处理多靶标</td>
+<td>未与单靶标模式直接对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>单靶标设计（24 小时）</td>
+<td>单任务效率</td>
+<td>单次 24 小时 session</td>
+<td>命中率 35.1%（Mythos）</td>
+<td>单靶标模式命中率更高</td>
+<td>样本量小，未说明靶标数</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>RBX1 靶标</td>
+<td>与公开竞赛对比</td>
+<td>90 个设计 vs 竞赛 245 个设计</td>
+<td>28/90 结合；最强 K_D = 3.9 nM vs 竞赛冠军 45 nM</td>
+<td>智能体设计优于竞赛冠军</td>
+<td>竞赛条件与本文不完全一致</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>交叉物种反应性</td>
+<td>设计泛化性</td>
+<td>对小鼠直系同源物滴定</td>
+<td>233 个可滴定 binder 中 130 个也结合小鼠同源物</td>
+<td>部分 binder 具交叉反应性</td>
+<td>交叉反应性非主要优化目标</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文仅针对「de novo binder 设计」这一特定任务，不涉及酶设计、蛋白稳定性工程等其他蛋白质设计任务。</li>
+<li><strong>oracle/真值输入</strong>：无 oracle；设计完全由 LLM 自主决策，但「成功」由实验结合测量定义。</li>
+<li><strong>端到端状态</strong>：从靶标输入到排序设计输出为全自动，但「合成与测量」由外部 CRO 完成，非智能体自主。</li>
+<li><strong>算力成本</strong>：24–48 小时/靶标（含模型运行与 LLM 推理），未报告具体 GPU 时数。</li>
+<li><strong>历史数据依赖</strong>：LLM 的预训练知识可能包含对某些靶标/蛋白家族的先验，但协议提示词不含靶标特异性信息。</li>
+<li><strong>模型依赖</strong>：结果依赖 Claude Opus 4.8 和 Mythos Preview 两个特定模型；其他 LLM 可能表现不同。</li>
+<li><strong>最难情形</strong>：未报告失败靶标的具体特征；无法判断哪些靶标类型对智能体最具挑战性。</li>
+<li><strong>不确定性</strong>：命中率（27%）基于实验测量，但未报告测量误差、假阳性率、binder 亲和力分布等。</li>
+<li><strong>群体/领域边界</strong>：16 个靶标的选择标准未说明，可能不代表所有蛋白靶标类型。</li>
+<li><strong>有边界的复述</strong>：在 16 个测试靶标中，两个 LLM 智能体仅凭通用协议提示词，在 24–48 小时内自主完成设计流程，实现了 27% 的总结合率，并在 RBX1 上达到 3.9 nM 的 K_D；该结果优于 RBX1 公开竞赛的冠军条目，但结论限于所测试的靶标集合、LLM 模型和实验条件。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的摘要材料中，作者未明确列出局限性。但可提取以下「作者提及的相关约束」（非正式局限）：
+- 交叉物种反应性仅为「次要目标」（secondary objective），非主要优化方向。
+- 部分靶标（1/16）未给出可解释的测量结果。
+- 所有使用的模型均为开源模型，但未说明具体模型版本或配置。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未与人类专家直接对比</td>
+<td>27% 命中率可能低于或高于人类专家，但无直接对照</td>
+<td>无法判断智能体是否「达到专家水平」</td>
+<td>设计人类专家执行相同靶标的对照实验</td>
+<td>摘要仅报告绝对命中率，无人类基线</td>
+</tr>
+<tr>
+<td>靶标选择标准未说明</td>
+<td>16 个靶标可能偏向「易设计」类型</td>
+<td>影响结论的泛化性</td>
+<td>检查靶标多样性（序列长度、结构类型、功能类别）</td>
+<td>摘要未提供靶标列表</td>
+</tr>
+<tr>
+<td>LLM 预训练知识可能泄露靶标信息</td>
+<td>即使提示词不含靶标信息，LLM 可能「记住」了某些蛋白的已知 binder</td>
+<td>削弱「自主设计」的纯粹性</td>
+<td>用全新设计的合成靶标（无已知 binder）测试</td>
+<td>摘要未讨论此问题</td>
+</tr>
+<tr>
+<td>排名首位 49% 命中率的定义模糊</td>
+<td>「排名第一」可能指每个靶标的最佳设计，而非跨靶标统一标准</td>
+<td>影响对排序策略的评价</td>
+<td>明确排名标准与统计方法</td>
+<td>摘要未提供细节</td>
+</tr>
+<tr>
+<td>未报告阴性结果</td>
+<td>未结合的 966 个设计（73%）的特征未分析</td>
+<td>无法理解失败模式，限制方法改进</td>
+<td>分析未结合设计的序列/结构特征</td>
+<td>摘要仅报告阳性结果</td>
+</tr>
+<tr>
+<td>交叉反应性测试范围有限</td>
+<td>仅测试小鼠直系同源物，未测试其他物种或旁系同源物</td>
+<td>交叉反应性结论过于狭窄</td>
+<td>扩展物种/同源物测试范围</td>
+<td>摘要仅提及小鼠同源物</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>流程自动化范式</strong>：将蛋白质设计流程的「专家知识」编码为提示词，由 LLM 自主编排工具，可显著降低使用门槛。可迁移到本课题：将 MD 模拟、对接、AlphaFold 预测等步骤封装为 LLM 可调用的模块，实现「自然语言驱动的计算实验」。
+2. <strong>表位选择的自动化</strong>：LLM 能基于靶标结构自主选择表位，这提示我们：表位选择规则（如表面暴露度、保守性、功能位点距离）可被显式编码，用于指导深度生成模型。
+3. <strong>多靶标并行策略</strong>：单次 session 处理 14 个靶标仍保持 ~23–27% 命中率，说明智能体具备「批量处理」能力。可迁移到本课题：大规模虚拟筛选或蛋白设计任务中，用 LLM 智能体并行管理多个计算流程。
+4. <strong>开源工具封装</strong>：所有模型均为开源，说明「工具链标准化」是智能体自动化的前提。可迁移：建立本课题的标准化工具接口（如 MD 模拟、对接的统一调用协议）。
+5. <strong>实验验证闭环</strong>：设计 → 合成 → 测量 → 数据释放的完整闭环，为计算研究提供了高质量 benchmark。可迁移：在本课题中建立类似的设计-验证-数据释放流程，推动方法迭代。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与「LLM 驱动的科学发现」（如 ChemCrow、Coscientist 等）类似，但本文聚焦蛋白质 binder 设计这一特定任务，且实现了全流程自主。</li>
+<li><strong>组合方向</strong>：与 RFdiffusion、ProteinMPNN 等深度生成模型直接组合——本文的智能体正是调用此类模型；可进一步与 MD 模拟结合，在智能体流程中加入「MD 验证」环节。</li>
+<li><strong>冲突/张力</strong>：本文的「自主设计」与「人类专家设计」之间的张力，提示我们思考：哪些设计决策适合自动化，哪些仍需人类判断（如靶标生物学背景的深度理解）。</li>
+<li><strong>可迁移领域</strong>：酶设计、蛋白-蛋白相互作用预测、抗体设计等，均可借鉴「协议提示词 + LLM 编排」的范式。</li>
+<li><strong>候选方向</strong> [Analysis]：将本文的智能体框架扩展到「构象采样」任务——LLM 可自主决定采样策略（如增强采样方法选择、反应坐标定义），并调用 MD 引擎执行，实现「智能采样」。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：LLM 自主编排的 MD 增强采样协议
+   - <strong>来源局限/观察</strong>：本文智能体未使用 MD 模拟；MD 增强采样（如 metadynamics、replica exchange）仍依赖专家选择方法/参数。
+   - <strong>核心假设</strong>：LLM 能根据体系特征（如蛋白大小、构象变化类型）自主选择增强采样方法并调整参数，达到与专家相当的采样效率。
+   - <strong>初步方法</strong>：将增强采样方法库（metadynamics、umbrella sampling、GaMD 等）封装为 LLM 可调用工具；提示词编码「方法选择规则」；用 LLM 自主运行 MD 流程并评估采样收敛性。
+   - <strong>验证方式</strong>：在已知构象变化体系（如激酶活化、通道开闭）上对比 LLM 自主采样与专家采样。
+   - <strong>可能的失败模式</strong>：LLM 对 MD 参数（如力场、集成器）的隐性知识不足，导致采样失败或效率低下。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：协议提示词驱动的 AlphaFold 结果自动评估与迭代
+   - <strong>来源局限/观察</strong>：本文智能体调用结构预测模型但未详述评估策略；AlphaFold 输出质量（pLDDT、PAE）的解读通常需专家。
+   - <strong>核心假设</strong>：LLM 能基于 pLDDT/PAE 等指标自主判断预测可靠性，并决定是否重新设计或调整输入。
+   - <strong>初步方法</strong>：将 AlphaFold 封装为工具；提示词编码「质量评估规则」（如 pLDDT 阈值、PAE 异常模式）；LLM 自主迭代设计-预测-评估循环。
+   - <strong>验证方式</strong>：在已知 binder 数据集上对比 LLM 自动评估与专家评估的一致性。
+   - <strong>可能的失败模式</strong>：LLM 对结构生物学指标的解读过于表面化，忽略关键结构特征。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：多智能体协作的蛋白-蛋白对接与 binder 设计联合流程
+   - <strong>来源局限/观察</strong>：本文为单智能体流程；对接与设计通常分离，且需专家协调。
+   - <strong>核心假设</strong>：多个 LLM 智能体（分别负责对接、设计、评估）协作，可提高 binder 设计的成功率。
+   - <strong>初步方法</strong>：设计「对接智能体」（调用 HDOCK/ClusPro 等）、「设计智能体」（调用 RFdiffusion/ProteinMPNN）、「评估智能体」（调用 AlphaFold + 实验数据）；智能体间通过共享消息池协作。
+   - <strong>验证方式</strong>：在本文的 16 靶标数据集上对比单智能体与多智能体流程的命中率。
+   - <strong>可能的失败模式</strong>：智能体间通信开销大，协作效率低于单智能体。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：LLM 自主设计蛋白构象采样反应坐标
+   - <strong>来源局限/观察</strong>：本文智能体未涉及构象采样；反应坐标定义（如 RMSD、距离、角度）通常需专家。
+   - <strong>核心假设</strong>：LLM 能基于蛋白结构和功能信息，自主定义有效的反应坐标用于增强采样。
+   - <strong>初步方法</strong>：提示词编码「反应坐标选择规则」；LLM 输出反应坐标定义，MD 引擎执行采样；LLM 根据采样结果调整坐标。
+   - <strong>验证方式</strong>：在已知构象变化体系上对比 LLM 定义坐标与专家定义坐标的采样效率。
+   - <strong>可能的失败模式</strong>：LLM 定义的反应坐标过于简单或与真实构象变化无关。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：跨物种交叉反应性 binder 的自主设计优化
+   - <strong>来源局限/观察</strong>：本文交叉反应性为次要目标，但 130/233 的 binder 具交叉反应性，提示该特征可被优化。
+   - <strong>核心假设</strong>：LLM 能通过提示词引导设计流程，优先选择保守表位，提高交叉反应性 binder 的比例。
+   - <strong>初步方法</strong>：在协议提示词中加入「保守表位优先」规则；LLM 在表位选择时考虑序列保守性；对比优化前后交叉反应性比例。
+   - <strong>验证方式</strong>：在本文数据集上对比标准流程与优化流程的交叉反应性命中率。
+   - <strong>可能的失败模式</strong>：保守表位可能降低 binder 亲和力，需权衡。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, or supplementary materials were provided for verification</li>
+<li><strong>Shared manuscript claim summary</strong> The authors report that an AI agent (Claude Opus 4.8 and Mythos Preview) operating from a single protocol prompt, with no human design input, autonomously executed de novo protein binder design campaigns against 16 targets, achieving a 27% overall hit rate (354/1,320 designs) and a 49% hit rate among top-ranked designs, with performance exceeding a recent open competition on the RBX1 target (28/90 vs. 9/245, best KD 3.9 nM vs. 45 nM), and cross-species reactivity in 130/233 evaluable binders.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no methods, figures, tables, or supplementary data provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, protocol prompt text, target list, design details, binding assay protocols, raw data, statistical analyses, computational model specifications, and comparison datasets</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially significant advance in autonomous protein design, with striking reported hit rates and a compelling benchmark comparison. However, the absence of methodological detail, raw data, and statistical context prevents independent evaluation of the core claims. The work is of high interest to the protein engineering and AI-for-science communities, but the evidence base as presented is insufficient to establish the case.</li>
+<li><strong>Who would be interested in the results, and why</strong> Protein engineers and computational biologists interested in autonomous design pipelines; AI researchers focused on agentic systems for scientific discovery; pharmaceutical and biotechnology researchers seeking accessible binder design methods; and the broader structural biology community interested in benchmark datasets for de novo design.</li>
+<li><strong>Major strengths</strong> The reported hit rates (27% overall, 49% top-ranked) substantially exceed typical de novo binder design success rates, suggesting a meaningful advance. The head-to-head comparison against an open competition on RBX1 provides a concrete, externally anchored benchmark. The emphasis on open-source tools and release of prompts and data aligns with reproducibility values. The demonstration of cross-species reactivity adds practical value.</li>
+<li><strong>Major Concerns</strong> </li>
+<li>R1-M1</li>
+<li>R1-M2</li>
+<li>R1-M3</li>
+<li>R1-M4</li>
+<li><strong>Minor Comments</strong> </li>
+<li>R1-m1</li>
+<li>R1-m2</li>
+<li>R1-m3</li>
+<li>R1-m4</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (assay validation), R1-M2 (statistical rigor), R1-M3 (autonomy verification), R1-M4 (comparison fairness)</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is high, as autonomous agent-driven design with no human input represents a novel contribution. Scientific importance is potentially substantial, given the reported success rates and accessibility implications. Interdisciplinary readership is broad, spanning AI, protein engineering, and drug discovery. Technical soundness cannot be assessed from the abstract alone, with critical gaps in assay validation and statistical reporting. Readability for nonspecialists is adequate, though technical terms (e.g., KD, ortholog) are used without definition.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence; supportive if technical concerns are resolved with full methods and data.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "354 of 1,320 designs bound, a hit rate of 27%" and "The tightest of them bound with a K D of 3.9 nM"</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract reports binding measurements from two contract research organizations but provides no details on the assay format (e.g., ELISA, SPR, MST), the threshold for defining a "binder," the number of replicates, or the statistical significance of the KD values. Without this information, the hit rates and affinity measurements cannot be independently interpreted.</li>
+<li><strong>Why it matters</strong> Binding assay artifacts (e.g., false positives from aggregation, non-specific binding, or assay-specific noise) are common in protein design studies. The reported 27% hit rate is unusually high, and the 3.9 nM KD claim requires rigorous validation to rule out experimental artifacts.</li>
+<li>
+<p><strong>Resolution test</strong> Provide full assay protocols, define the binding threshold with justification, report replicate numbers and error bars, and include negative controls (e.g., non-binder designs or known non-binders) to demonstrate assay specificity.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "49% bound" among top-ranked designs and "hit rates of 26.7% and 22.6%" for multi-target campaigns</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract reports hit rates without confidence intervals, statistical tests, or correction for multiple comparisons. The comparison between campaign modes (14 targets at once vs. 1 target at a time) and between models (Mythos Preview vs. Opus 4.8) lacks any statistical analysis, making it unclear whether observed differences are meaningful.</li>
+<li><strong>Why it matters</strong> Without statistical rigor, the reported differences could be due to random variation, target selection bias, or other confounders. The claim of superiority over the RBX1 competition (28/90 vs. 9/245) requires a formal statistical test to establish significance.</li>
+<li>
+<p><strong>Resolution test</strong> Provide per-target hit rates, confidence intervals, and appropriate statistical tests (e.g., Fisher's exact test for proportions, permutation tests for campaign comparisons). Report the number of independent campaigns per target and model.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> "without human input into any design decision except as described in Methods"</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract claims full autonomy but references Methods for exceptions. The nature and extent of human input are not specified, and the protocol prompt is not shown. It is unclear whether the agent had access to prior knowledge of the targets, whether it could query external databases, or whether any post-hoc selection occurred.</li>
+<li><strong>Why it matters</strong> The central claim of autonomy is the manuscript's key novelty. If human intervention occurred at any stage (e.g., target selection, epitope choice, or design ranking), the claim of "autonomous" design is weakened, and the results may not be reproducible by others.</li>
+<li>
+<p><strong>Resolution test</strong> Provide the full protocol prompt, a detailed log of agent actions, and a transparent description of all human interventions. Demonstrate that the same prompt and agent can reproduce similar results on new targets without additional human input.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> "28 of Claude's 90 designs bound" on RBX1 vs. "9 of 245" in the competition, and "K D of 3.9 nM" vs. "45 nM"</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The comparison to the RBX1 competition is presented as a benchmark, but the abstract does not specify whether the competition's designs were re-synthesized and measured under identical conditions, except for the winning entry. The competition's hit rate (9/245) may reflect different assay conditions, design criteria, or target definitions.</li>
+<li><strong>Why it matters</strong> An unfair comparison would inflate the apparent advantage of the agent. The claim of superiority must be based on matched experimental conditions and comparable design criteria.</li>
+<li><strong>Resolution test</strong> Provide details of the competition's assay conditions and confirm that all designs (agent and competition) were measured in the same assay with the same threshold. Report the full distribution of affinities for both sets, not just the best KD.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> "15 of the 16 targets giving interpretable measurements"</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The abstract does not explain why one target lacked interpretable measurements, which could indicate a technical failure or a target-specific issue.</li>
+<li>
+<p><strong>Required correction</strong> Specify the reason for the excluded target and whether this exclusion affects the overall hit rate calculation.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> "Every model Claude used is open-source"</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The abstract does not list the specific open-source models used, making it difficult to assess the pipeline's accessibility.</li>
+<li>
+<p><strong>Required correction</strong> Enumerate the models and versions used in the Methods section.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> "130 of the 233 binders with an evaluable titration against the mouse ortholog"</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The abstract does not define the threshold for "evaluable titration" or the criteria for cross-species binding.</li>
+<li>
+<p><strong>Required correction</strong> Define the titration criteria and the binding threshold for cross-reactivity.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability</li>
+<li><strong>Affected element</strong> "K D of 3.9 nM"</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The dissociation constant is reported without error bars or replicate information, which is insufficient for a quantitative claim.</li>
+<li><strong>Required correction</strong> Report the KD with standard deviation and the number of replicates.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The overall hit rate of 27% and top-ranked hit rate of 49% are unsupported without assay validation and statistical context.</li>
+<li>The claim of full autonomy is unverifiable without the protocol prompt and a detailed log of human interventions.</li>
+<li>The superiority over the RBX1 competition is not established without matched experimental conditions and statistical testing.</li>
+<li>The cross-species reactivity claim (130/233) is unsupported without defined criteria for "evaluable titration" and binding.</li>
+<li>The KD of 3.9 nM is unsupported without replicate measurements and error analysis.</li>
+<li>The claim that "campaigns of this kind are within reach of any laboratory" is an extrapolation not directly supported by the abstract's evidence.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

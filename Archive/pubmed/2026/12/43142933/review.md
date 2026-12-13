@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report a large-scale evolutionary and structural analysis of over 14,000 plant and algal chitinases from 419 species, describing gene copy number expansion, domain fusions with immune-related modules, catalytic variants, and structure-based classification using ESMFold predictions.
+- **Visible evidence base** Abstract text only; no quantitative data, statistical tests, phylogenetic trees, structural alignments, or validation metrics are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods description, sequence accession details, structural model quality metrics, and any validation of functional claims
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable large-scale survey of plant chitinase evolution and structure, with an applied angle toward disease resistance. However, the claims as stated are broad and largely unsupported by the visible evidence. Key issues include the absence of methodological detail, lack of quantitative support for structural clustering claims, and the speculative leap from sequence and structure analysis to "candidate fusion resistance genes" without functional validation. The work may be of interest to plant pathologists and evolutionary biologists, but the current abstract does not establish the central conclusions.
+- **Who would be interested in the results, and why** Plant pathologists studying innate immunity and resistance gene discovery; evolutionary biologists interested in gene family expansion and domain fusion patterns; structural biologists working on glycoside hydrolases; and breeders seeking candidate genes for fungal disease resistance.
+- **Major strengths** The scale of the analysis (14,000+ sequences, 419 species) is substantial and could provide a useful resource. The focus on domain fusions between chitinases and immune-related modules is a timely and potentially novel angle. The distinction between structural diversity in GH18 and conservation in GH19 is an interesting observation that could inform functional hypotheses.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "GH18 chitinases display high structural diversity, clustering into four major groups, whereas GH19 chitinases exhibit extreme structural conservation, with 99.9% of structures forming a single cluster."
+  - **Evidence pointer** Abstract only; no figure or table reference provided
+  - **Concern** The structural clustering claim is presented as a definitive result, but no details are given on how clusters were defined, what similarity metric was used, how many structures were compared, or how the 99.9% figure was calculated. ESMFold predictions are mentioned, but no quality metrics (e.g., pLDDT scores) or filtering criteria are described.
+  - **Why it matters** Without a clear and reproducible clustering methodology, the central structural classification claim cannot be evaluated. The 99.9% figure is particularly striking and requires explicit statistical support.
+  - **Resolution test** Provide a methods section describing structural alignment, clustering algorithm, threshold selection, and quality filtering. Report the number of structures per cluster and the distribution of model confidence scores.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** "GH18 chitinases frequently fuse with protein kinase domains in angiosperms, while approximately half of GH19 chitinases contain carbohydrate-binding modules (CBMs)."
+  - **Evidence pointer** Abstract only; no quantitative breakdown by lineage or domain type provided
+  - **Concern** The frequencies of domain fusions are stated without any numerical support. "Frequently" and "approximately half" are vague, and no comparison across lineages or species groups is shown. The claim that these fusions generate "candidate chitinase fusion resistance genes" is speculative without functional or expression evidence.
+  - **Why it matters** The fusion frequency data are a core descriptive result of the study. Without precise numbers, confidence intervals, or lineage-specific breakdowns, the reader cannot assess the robustness or generality of the pattern.
+  - **Resolution test** Provide a table or figure showing fusion frequencies by domain type and lineage, with exact counts and percentages. Clarify the criteria for calling a fusion "candidate resistance gene" and distinguish descriptive observation from functional inference.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "We also identified widespread KE-type (lysine-glutamate) catalytic variants (previously reported as low-efficiency) in GH19 chitinases, with KE accounting for 13.7% of all sequences."
+  - **Evidence pointer** Abstract only; no alignment or variant detection method described
+  - **Concern** The identification of KE variants is presented as a single percentage, but no details are given on how the variants were called, what reference sequences were used, whether the KE motif was confirmed in structural context, or how the 13.7% figure was derived across species.
+  - **Why it matters** The functional significance of KE variants is implied by referencing "low-efficiency" reports, but the abstract does not connect the sequence variant to any functional assay or structural consequence. The claim risks overinterpretation without supporting data.
+  - **Resolution test** Describe the variant calling pipeline, provide a multiple sequence alignment example, and show the distribution of KE variants across lineages. If functional claims are made, include experimental validation or cite specific prior work with clear relevance.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract structure
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract moves rapidly from descriptive evolutionary patterns to structural classification to applied resistance claims, but the logical connection between these sections is not explicit.
+  - **Required correction** Add a sentence linking the structural classification to the fusion gene hypothesis, clarifying how structure informs the resistance gene candidacy.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "candidate fusion resistance genes"
+  - **Evidence pointer** Abstract text
+  - **Issue** The term "resistance genes" implies a functional role that is not demonstrated in the abstract. The word "candidate" mitigates this, but the phrasing could still mislead readers.
+  - **Required correction** Consider rephrasing to "candidate fusion genes with potential relevance to disease resistance" or explicitly state that functional validation is pending.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Species sampling
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract states 419 species were analyzed but does not describe the taxonomic breadth or sampling strategy, which is important for interpreting evolutionary trends.
+  - **Required correction** Briefly describe the species distribution (e.g., number of algal, bryophyte, gymnosperm, angiosperm species) in the abstract or methods.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (structural clustering methodology), R1-M2 (fusion frequency quantification and functional inference), R1-M3 (KE variant detection and functional interpretation)
+- **Assessment against Nature-style criteria** Originality: The large-scale comparative approach and focus on domain fusions are moderately original, though chitinase evolution has been studied before. Scientific importance: Potentially high for plant pathology and resistance breeding, but the abstract does not yet demonstrate functional significance. Interdisciplinary readership: The work could appeal to evolutionary biologists, structural biologists, and plant scientists, but the abstract is too specialized and lacks context for nonspecialists. Technical soundness: Not assessable from the abstract alone; the lack of methodological detail is a major limitation. Readability for nonspecialists: The abstract is dense and assumes familiarity with chitinase biology and domain nomenclature, which limits accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting survey, but the central claims require substantial methodological and quantitative support. I would be supportive if the technical concerns are resolved with full data and methods.
+
+## Risk / unsupported claims
+- The structural clustering into "four major groups" for GH18 and "single cluster" for 99.9% of GH19 structures is unsupported without clustering methodology and quality metrics.
+- The claim that domain fusions generate "candidate fusion resistance genes" is speculative and not supported by functional or expression data in the abstract.
+- The KE variant frequency of 13.7% is presented without variant calling details or lineage distribution.
+- The statement that chitinase gene copy numbers "gradually increase from algae to angiosperms" is a trend claim without statistical support or visualization.
+- The overall applied claim that the study "may serve as a resource for plant disease resistance" is reasonable as a suggestion but is not a demonstrated outcome.

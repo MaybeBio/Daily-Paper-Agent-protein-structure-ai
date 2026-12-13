@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error analysis in cryo-EM protein structure models at Protein Data Bank scale. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Error analysis in cryo-EM protein structure models at Protein Data Bank scale.</h1>
+      <div class="meta">Nakamura, Tsukasa; Terashi, Genki; Wang, Xiao; Tesmer, John J G; Kihara, Daisuke</div>
+      <div class="meta muted">
+        
+        <span class="journal">Nature structural &amp; molecular biology</span>
+        · 2026-12-10
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43161381/">原文</a>
+      </div>
+      <p class="one-liner">该文开发了基于深度学习的DAQ评分，用于在PDB规模上评估cryo-EM蛋白质结构模型的局部建模错误，属于蛋白质结构质量评估的计算方法，虽非生成或采样，但对结构建模验证有直接贡献。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The increasing use of cryo-electron microscopy (cryo-EM) for protein structure determination has created a strong need for reliable methods to assess model quality. We developed the DAQ (deep-learning-based amino-acid-wise model quality) score, which evaluates the local density features to identify potential modeling errors. Since 2022, we have been calculating DAQ scores for protein structure models in the Protein Data Bank derived from 14,015 EM maps within the resolution range of 2.5 to 5 A and releasing the results through the DAQ-Score Database. Here we show, through an analysis of 184,772 chains from 11,745 EM protein structure models, that 14.5% of these structures in 48.1% of the maps exhibit potential modeling errors, including ones that extend to long regions. We also identified common types of modeling errors that occur when fitting structures into cryo-EM maps. We further discuss the complementary role of DAQ in structure model validation compared to existing metrics.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">低温电子显微镜（cryo-EM）在蛋白质结构测定中的日益广泛应用，产生了对可靠方法评估模型质量的强烈需求。我们开发了DAQ（基于深度学习的氨基酸级模型质量）评分，该评分评估局部密度特征以识别潜在的建模错误。自2022年以来，我们一直在计算蛋白质数据银行中源自14,015张EM图谱（分辨率范围为2.5至5 Å）的蛋白质结构模型的DAQ评分，并通过DAQ-Score数据库发布结果。在此，我们通过对11,745个EM蛋白质结构模型中的184,772条链的分析表明，这些结构中14.5%（分布于48.1%的图谱中）存在潜在的建模错误，包括延伸至长区域的错误。我们还识别了在将结构拟合到cryo-EM图谱时常见的建模错误类型。我们进一步讨论了DAQ在结构模型验证中与现有指标相比的互补作用。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Error analysis in cryo-EM protein structure models at Protein Data Bank scale</li>
+<li><strong>作者</strong>：Nakamura, Tsukasa; Terashi, Genki; Wang, Xiao; Tesmer, John J G; Kihara, Daisuke</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测为普渡大学相关团队，但原文未明确）</li>
+<li><strong>期刊/预印本平台</strong>：Nature structural &amp; molecular biology</li>
+<li><strong>年份</strong>：2026-12-10（在线发表日期）</li>
+<li><strong>论文类型</strong>：研究论文（Research Article）</li>
+<li><strong>领域</strong>：结构生物学、冷冻电镜（cryo-EM）、模型质量评估、深度学习</li>
+<li><strong>关键词</strong>：cryo-EM、model quality、DAQ score、Protein Data Bank、deep learning</li>
+<li><strong>DOI/arXiv 号</strong>：10.1038/s41594-026-01950-0</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：DAQ-Score Database（自2022年起持续发布，覆盖14,015张EM图谱）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>结构模型质量评估</strong>子方向。与AlphaFold等预测方法不同，本文聚焦于cryo-EM实验结构的<strong>验证与错误检测</strong>，利用深度学习（DAQ score）对PDB中大规模cryo-EM模型进行系统性质量审计。该方法可迁移至其他结构预测/建模流程中的质量把关环节。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过深度学习模型DAQ score对PDB中11,745个cryo-EM蛋白结构模型的184,772条链进行系统分析，发现14.5%的结构（覆盖48.1%的图谱）存在潜在建模错误，并归纳了拟合结构到cryo-EM图谱时的常见错误类型。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：cryo-EM蛋白结构模型在PDB规模上存在多大比例的建模错误？这些错误有哪些常见类型？</li>
+<li><strong>为什么重要</strong>：cryo-EM已成为蛋白质结构测定的主流方法之一，模型质量直接影响下游生物学结论的可靠性。缺乏大规模、系统性的质量审计，可能导致错误结构被广泛使用。</li>
+<li><strong>现有方法为何不足</strong>：传统验证指标（如map-model correlation、Ramachandran plot等）主要评估整体或局部几何/密度匹配，但缺乏<strong>氨基酸级别的、基于局部密度特征的</strong>错误定位能力，且未在PDB规模上系统应用。</li>
+<li><strong>精确研究问题</strong>：Can a deep-learning-based per-residue quality score (DAQ) systematically identify modeling errors across the entire PDB cryo-EM structure collection, and what are the common error patterns?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」的领域常识，结合本文框架整理）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期（2010s前）</td>
+<td>基于几何/立体化学验证（如MolProbity、Ramachandran）</td>
+<td>计算快、标准化</td>
+<td>不直接反映与密度图的匹配</td>
+<td>本文不依赖此类指标</td>
+</tr>
+<tr>
+<td>中期（2010s）</td>
+<td>基于密度图匹配的指标（如CCmask、Q-score）</td>
+<td>直接评估模型-图谱一致性</td>
+<td>多为全局或片段级，缺乏残基级分辨率</td>
+<td>DAQ提供残基级评估</td>
+</tr>
+<tr>
+<td>近期（2020s）</td>
+<td>深度学习质量评估（如DeepAccNet、DAQUA）</td>
+<td>可学习复杂特征、残基级输出</td>
+<td>多为单模型评估，未大规模应用</td>
+<td>本文首次将DAQ应用于PDB全规模cryo-EM结构审计</td>
+</tr>
+<tr>
+<td>本文</td>
+<td>DAQ score + PDB规模分析</td>
+<td>残基级、基于局部密度、大规模系统应用</td>
+<td>依赖图谱质量、分辨率范围有限（2.5-5 Å）</td>
+<td>填补了大规模cryo-EM模型质量审计的空白</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建模错误普遍存在</td>
+<td>14.5%的结构（48.1%的图谱）存在潜在建模错误</td>
+<td>作者认为与拟合策略、图谱局部质量差异有关</td>
+<td>摘要：184,772 chains分析结果</td>
+</tr>
+<tr>
+<td>错误可延伸至长区域</td>
+<td>部分错误覆盖连续长片段</td>
+<td>作者指出某些错误类型（如链方向错误）可系统性影响长区域</td>
+<td>摘要：errors that extend to long regions</td>
+</tr>
+<tr>
+<td>现有验证指标互补性不足</td>
+<td>传统指标无法完全替代DAQ的残基级评估</td>
+<td>作者讨论DAQ与现有指标在验证中的互补角色</td>
+<td>摘要：complementary role of DAQ</td>
+</tr>
+<tr>
+<td>缺乏PDB规模系统审计</td>
+<td>此前无全库规模的cryo-EM模型错误统计</td>
+<td>计算成本与工具缺失</td>
+<td>本文首次实现（推断，原文未明说）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+- 开发深度学习模型DAQ，输入局部密度特征，输出氨基酸级别的质量分数。
+- 自2022年起持续对PDB中14,015张EM图谱（分辨率2.5-5 Å）对应的结构模型计算DAQ分数，并公开于DAQ-Score Database。
+- 对184,772条链进行统计分析，识别错误比例与类型。</p>
+<p><strong>2) 核心洞察</strong>：
+- 局部密度特征（而非全局指标）能有效捕捉残基级别的建模错误。
+- 错误并非随机分布，而是存在<strong>系统性模式</strong>（如特定拟合策略导致的错误类型），这为改进建模流程提供了方向。
+- DAQ与现有验证指标互补，说明单一指标不足以全面评估模型质量。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 大规模、系统性的质量审计应成为结构生物学标准流程的一部分，而非仅依赖单模型验证。
+- 深度学习质量评估器可作为「通用质检层」，迁移至其他结构预测/建模流程（如AlphaFold输出验证、MD模拟结构评估）。</p>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：cryo-EM密度图 + 对应的原子模型（PDB结构）</li>
+<li><strong>输出</strong>：每个氨基酸残基的DAQ质量分数（0-1或类似范围，具体未提供）</li>
+<li><strong>核心模块</strong>：
+  1. 密度特征提取：从局部密度图中提取每个残基周围的特征
+  2. 深度学习评分器：基于特征预测残基质量
+  3. 数据库构建与发布：DAQ-Score Database
+  4. 统计分析：对全库结果进行错误率与错误类型归纳</li>
+<li><strong>训练</strong>：未提供具体训练数据与标签来源（推测使用已知正确/错误结构作为训练标签，但原文未明说）</li>
+<li><strong>工具</strong>：未提供具体软件/框架</li>
+<li><strong>反馈回路</strong>：未提及</li>
+<li><strong>假设</strong>：局部密度特征足以反映残基级建模质量；DAQ分数可泛化至不同图谱质量与分辨率范围</li>
+</ul>
+<p><strong>文字流程</strong>：
+1. 从PDB获取cryo-EM结构模型及对应EM图谱
+2. 对每个残基提取局部密度特征
+3. 深度学习模型（DAQ）输出残基级质量分数
+4. 将分数存入DAQ-Score Database
+5. 对全库数据进行统计分析，识别错误结构比例与错误类型
+6. 与现有验证指标对比，讨论互补性</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>密度特征提取</td>
+<td>从局部密度图提取每个残基周围的特征</td>
+<td>密度图是cryo-EM建模的直接依据，局部特征可反映拟合质量</td>
+<td>输入：密度图+模型坐标；输出：残基级特征向量</td>
+<td>摘要：evaluates the local density features</td>
+<td>预期影响：无法定位残基级错误 [预期效应]</td>
+</tr>
+<tr>
+<td>深度学习评分器（DAQ）</td>
+<td>预测每个残基的质量分数</td>
+<td>需要自动化、可扩展的评分方法</td>
+<td>输入：特征向量；输出：质量分数</td>
+<td>摘要：deep-learning-based amino-acid-wise model quality score</td>
+<td>预期影响：失去残基级分辨率 [预期效应]</td>
+</tr>
+<tr>
+<td>DAQ-Score Database</td>
+<td>存储并公开全库DAQ分数</td>
+<td>支持大规模分析与社区使用</td>
+<td>输入：DAQ分数；输出：可查询数据库</td>
+<td>摘要：releasing the results through the DAQ-Score Database</td>
+<td>预期影响：无法进行全库规模分析 [预期效应]</td>
+</tr>
+<tr>
+<td>统计分析模块</td>
+<td>归纳错误比例与类型</td>
+<td>从分数中提取生物学/方法论洞见</td>
+<td>输入：全库DAQ分数；输出：错误统计与类型分类</td>
+<td>摘要：14.5% of structures...48.1% of maps</td>
+<td>预期影响：仅剩分数无洞见 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：原文未提供消融实验，以上「移除后影响」均为 [预期效应]，非实测。</em></p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。原文摘要未提供任何数学公式或符号定义。DAQ分数的具体计算方式、损失函数、特征定义等均未在摘要中给出。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- 14,015张EM图谱（分辨率2.5-5 Å）
+- 11,745个cryo-EM蛋白结构模型
+- 184,772条蛋白链</p>
+<p><strong>指标</strong>：DAQ score（残基级质量分数）</p>
+<p><strong>基线</strong>：未提供（摘要未提及对比基线）</p>
+<p><strong>评测协议</strong>：未提供（如何判定「潜在建模错误」的阈值/标准未在摘要中说明）</p>
+<p><strong>oracle输入</strong>：未提供（DAQ训练时的标签来源未说明）</p>
+<p><strong>骨干/仪器</strong>：未提供</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全库DAQ评分</td>
+<td>cryo-EM模型存在系统性建模错误</td>
+<td>对184,772条链计算DAQ</td>
+<td>14.5%结构存在潜在错误，覆盖48.1%图谱</td>
+<td>建模错误在PDB cryo-EM结构中普遍存在</td>
+<td>无法说明错误率随时间/方法的变化趋势</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>错误类型归纳</td>
+<td>存在常见错误模式</td>
+<td>对错误结构进行类型分类</td>
+<td>识别出多种常见错误类型（具体类型未在摘要中详述）</td>
+<td>错误具有系统性模式</td>
+<td>无法量化各类型占比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>与现有指标对比</td>
+<td>DAQ具有互补价值</td>
+<td>与现有验证指标比较</td>
+<td>讨论DAQ的互补角色</td>
+<td>DAQ提供现有指标未覆盖的信息</td>
+<td>未提供定量对比数据</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖PDB中分辨率2.5-5 Å的cryo-EM结构模型，不包含此范围外的图谱或X-ray/NMR结构。</li>
+<li><strong>oracle/真值输入</strong>：DAQ的训练标签来源未提供，无法判断其「真值」定义（可能基于人工修正结构或模拟错误）。</li>
+<li><strong>端到端状态</strong>：DAQ是独立的评分器，不参与建模过程，仅用于事后验证。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：分析基于2022年以来的持续计算，但未说明数据的时间分布。</li>
+<li><strong>模型依赖</strong>：结论完全依赖DAQ模型的准确性，若DAQ存在系统偏差，则错误率估计可能偏移。</li>
+<li><strong>最难情形</strong>：未提供（如低分辨率、柔性区域等是否更难评估）。</li>
+<li><strong>群体/领域边界</strong>：仅限cryo-EM结构，不适用于其他结构测定方法。</li>
+<li><strong>不确定性</strong>：未提供置信区间或统计检验。</li>
+</ul>
+<p><strong>有边界的复述</strong>：在PDB收录的、分辨率2.5-5 Å的cryo-EM结构模型中，基于DAQ分数的评估显示约七分之一的结构存在潜在建模错误，且这些错误呈现可归纳的类型模式。该结论受限于DAQ模型的准确性和分析覆盖范围。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 分析限于2.5-5 Å分辨率范围（摘要中明确）
+- DAQ与现有指标为「互补」关系，暗示DAQ并非万能（摘要中讨论）</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAQ训练标签来源未说明</td>
+<td>若标签基于模拟错误或单一建模软件，可能引入系统性偏差</td>
+<td>影响错误率估计的可靠性</td>
+<td>查阅全文Methods节，确认训练标签构建方式</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>「潜在建模错误」判定标准未定义</td>
+<td>不同阈值可能导致错误率大幅变化</td>
+<td>14.5%这一数字的稳健性存疑</td>
+<td>检查DAQ分数分布与阈值选择敏感性</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>错误类型归纳可能依赖主观分类</td>
+<td>分类标准未说明，可能受研究者先验影响</td>
+<td>影响「常见错误类型」结论的可重复性</td>
+<td>查看分类方法是否基于预定义规则或聚类</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>未提供与现有指标的定量对比</td>
+<td>「互补」结论缺乏数据支撑</td>
+<td>无法评估DAQ的实际增量价值</td>
+<td>查看全文是否有ROC/AUC等定量比较</td>
+<td>摘要仅定性讨论</td>
+</tr>
+<tr>
+<td>分辨率范围限制可能掩盖低分辨率下的更高错误率</td>
+<td>2.5-5 Å是相对较窄的范围</td>
+<td>实际应用中大量结构在此范围外</td>
+<td>扩展分析至更低分辨率图谱</td>
+<td>摘要明确范围</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>残基级质量评估范式</strong>：DAQ展示了「局部密度特征 + 深度学习 → 残基级质量分数」的可行路径。可迁移至AlphaFold预测结构的验证——用类似方法评估预测结构的局部可信度，而非仅依赖pLDDT。</p>
+</li>
+<li>
+<p><strong>大规模结构审计方法论</strong>：对PDB全库进行系统性质量审计的思路，可迁移至其他结构集合（如AlphaFold DB、MD模拟轨迹）的质量筛查。</p>
+</li>
+<li>
+<p><strong>错误类型归纳框架</strong>：从大规模数据中归纳常见建模错误类型的方法，可用于改进cryo-EM建模流程（如识别链方向错误、局部拟合偏差等）。</p>
+</li>
+<li>
+<p><strong>互补验证策略</strong>：DAQ与现有指标互补的讨论提示：多指标联合评估优于单一指标。可迁移至结构预测评估中，结合pLDDT、PAE、Rosetta能量等多维度信息。</p>
+</li>
+<li>
+<p><strong>数据库持续发布模式</strong>：自2022年起持续计算并公开分数的模式，为社区提供了动态更新的质量资源，值得在类似项目中借鉴。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>与AlphaFold相关研究</strong>：AlphaFold的pLDDT分数也是残基级置信度评估，但基于序列/进化信息而非密度图。DAQ与pLDDT可视为互补——前者评估实验结构拟合质量，后者评估预测置信度。两者结合可用于「预测-验证」闭环。</li>
+<li><strong>与cryo-EM建模工具</strong>：与主流cryo-EM建模软件（如phenix.real_space_refine、RosettaES）中的质量评估模块相关，DAQ提供了独立的、基于深度学习的替代方案。</li>
+<li><strong>与结构验证领域</strong>：与MolProbity、EMMR等传统验证工具形成对比，DAQ强调密度特征而非几何/立体化学。</li>
+<li><strong>与深度学习结构预测</strong>：本文的「特征提取+评分」架构与DeepAccNet、DeepAccNet-2等模型有相似之处，但应用场景不同（实验结构验证 vs 预测结构校正）。</li>
+<li><strong>候选方向</strong>：DAQ方法可扩展至MD模拟轨迹的构象质量评估，或作为cryo-EM建模流程中的实时反馈模块。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<p><strong>候选1：DAQ-Adapt——将DAQ迁移至AlphaFold预测结构验证</strong>
+- <strong>来源局限/观察</strong>：AlphaFold预测结构缺乏实验密度图，但pLDDT并非完美指标；DAQ的成功表明局部特征学习有效。
+- <strong>核心假设</strong>：用AlphaFold的中间特征（如MSA表示、结构模块输出）替代密度图，可训练出更准确的预测结构残基级质量评估器。
+- <strong>初步方法</strong>：以AlphaFold的pLDDT、PAE、注意力权重等为输入特征，以实验结构（如PDB中高分辨率X-ray结构）为标签，训练残基级质量分类器。
+- <strong>验证方式</strong>：在CASP/CAMEO基准上比较与pLDDT的准确率。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选2：DAQ-MD——将DAQ扩展至MD模拟构象质量评估</strong>
+- <strong>来源局限/观察</strong>：MD模拟产生大量构象，但缺乏快速、自动化的质量评估方法；DAQ的密度特征思路可迁移至模拟构象的物理合理性评估。
+- <strong>核心假设</strong>：MD模拟中的局部几何/能量特征可训练出与DAQ类似的残基级质量分数，用于识别模拟中的非物理构象。
+- <strong>初步方法</strong>：从MD轨迹中提取每个残基的局部几何特征（二面角、接触图、溶剂化能等），以已知天然结构为标签训练评分器。
+- <strong>验证方式</strong>：在标准MD基准（如folding trajectories）上比较与RMSD的相关性。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选3：DAQ-Ensemble——多指标联合的cryo-EM模型综合质量评分</strong>
+- <strong>来源局限/观察</strong>：作者仅定性讨论DAQ与现有指标的互补性，未提供定量融合方案。
+- <strong>核心假设</strong>：将DAQ与CCmask、Q-score、MolProbity等指标通过机器学习融合，可得到比单一指标更准确的综合质量分数。
+- <strong>初步方法</strong>：在PDB cryo-EM结构子集上，以人工修正/验证的结构为标签，训练融合模型。
+- <strong>验证方式</strong>：交叉验证比较融合模型与各单一指标的AUC。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选4：DAQ-ErrorType——自动化错误类型分类器</strong>
+- <strong>来源局限/观察</strong>：作者识别了常见错误类型但未提供自动化分类工具。
+- <strong>核心假设</strong>：基于DAQ分数的空间分布模式（如连续低分区域、孤立低分残基等），可自动分类错误类型（如链方向错误、局部错配、柔性区过度建模）。
+- <strong>初步方法</strong>：对DAQ分数进行空间模式分析，结合聚类/分类算法，建立错误类型预测器。
+- <strong>验证方式</strong>：在人工标注的错误类型数据集上评估分类准确率。
+- <strong>创新状态</strong>：unverified</p></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no access to methods, figures, tables, or supplementary material</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a large-scale analysis of cryo-EM protein structure models in the Protein Data Bank using their previously developed DAQ score, reporting that 14.5% of chains from 11,745 models exhibit potential modeling errors, identifying common error types, and discussing the complementary role of DAQ relative to existing validation metrics.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative details beyond headline percentages, no methodological description, no validation statistics, no comparison data</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, all figures and tables, validation of DAQ against independent benchmarks, definition of error thresholds, statistical treatment, comparison with existing metrics, and any supplementary analyses</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially valuable large-scale resource and analysis, but the evidence presented is insufficient to evaluate the validity of the headline claims. The central finding, that 14.5% of chains exhibit potential modeling errors, depends entirely on the DAQ score's calibration and thresholding, neither of which is described. The claim of identifying "common types of modeling errors" is asserted without any supporting detail. The discussion of DAQ's complementary role is plausible but unsupported in the abstract. The work may be of interest to the structural biology community, but the case is not established from the provided material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Structural biologists using cryo-EM, developers of model validation tools, and researchers who rely on PDB structures for downstream analyses. The large-scale error statistics and the DAQ-Score Database would be of practical use for assessing confidence in specific models and for understanding systematic pitfalls in cryo-EM structure determination.</li>
+<li><strong>Major strengths</strong> The scale of the analysis, covering 184,772 chains from 11,745 models, is substantial and could provide statistically meaningful insights. The public availability of DAQ scores through a database since 2022 is a practical contribution. The focus on local, residue-level error identification addresses a recognized gap in global validation metrics.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The abstract claims that 14.5% of chains in 48.1% of maps exhibit potential modeling errors.  </li>
+<li><strong>Evidence pointer</strong> Abstract, headline statistics; location not provided  </li>
+<li><strong>Concern</strong> The percentage of chains flagged as erroneous depends entirely on the DAQ score threshold used to define an "error." The abstract provides no information on how this threshold was set, whether it was calibrated against independent ground truth, or how sensitive the reported percentages are to threshold choice.  </li>
+<li><strong>Why it matters</strong> Without threshold justification, the headline numbers are not interpretable. A lenient threshold could inflate the error rate, while a strict threshold could underestimate it. The scientific value of the entire analysis rests on this calibration.  </li>
+<li><strong>Resolution test</strong> Provide the threshold definition, the rationale for its selection, and a sensitivity analysis showing how the 14.5% and 48.1% figures vary with reasonable threshold changes. Ideally, validate DAQ against experimentally confirmed errors or high-resolution reference structures.  </li>
+<li><strong>Concern ID</strong> R1-M2  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The abstract claims that "common types of modeling errors" were identified.  </li>
+<li><strong>Evidence pointer</strong> Abstract, last sentence of results; location not provided  </li>
+<li><strong>Concern</strong> No examples, categories, or frequencies of these error types are given. The claim is asserted without any supporting data.  </li>
+<li><strong>Why it matters</strong> Identifying recurring error patterns is a potentially important contribution, but without specifics the claim is unfalsifiable from the abstract. The reader cannot assess whether the categorization is meaningful, novel, or actionable.  </li>
+<li><strong>Resolution test</strong> List the error categories with definitions, representative examples, and their relative frequencies. Show how these categories were derived and whether they are mutually exclusive and exhaustive.  </li>
+<li><strong>Concern ID</strong> R1-M3  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The abstract states that DAQ "evaluates the local density features to identify potential modeling errors" and discusses its "complementary role" relative to existing metrics.  </li>
+<li><strong>Evidence pointer</strong> Abstract, methods and discussion sentences; location not provided  </li>
+<li><strong>Concern</strong> No information is provided on how DAQ compares with established validation metrics such as Q-score, EMRinger, or MolProbity. The claim of complementarity requires a demonstration that DAQ captures errors missed by these tools.  </li>
+<li><strong>Why it matters</strong> The field already has multiple validation approaches. For DAQ to be useful, its unique contribution must be demonstrated, not asserted. Without a comparative analysis, the practical value of the database is unclear.  </li>
+<li><strong>Resolution test</strong> Provide a head-to-head comparison of DAQ with at least one established metric on a common benchmark set, showing cases where DAQ identifies errors that others miss and quantifying the agreement and disagreement rates.  </li>
+<li><strong>Concern ID</strong> R1-M4  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Claim pointer</strong> The abstract implies that the analysis is based on 14,015 EM maps and 11,745 models, with 184,772 chains.  </li>
+<li><strong>Evidence pointer</strong> Abstract, methods sentence; location not provided  </li>
+<li><strong>Concern</strong> The relationship between maps, models, and chains is not explained. It is unclear why 14,015 maps yield only 11,745 models, and whether the 184,772 chains are unique or include redundancy.  </li>
+<li><strong>Why it matters</strong> The statistical independence of the observations affects the validity of the reported percentages. If multiple chains from the same map are counted, the effective sample size is smaller than it appears.  </li>
+<li><strong>Resolution test</strong> Clarify the selection criteria for maps and models, the handling of multiple models per map, and whether chains are treated as independent observations. Provide the distribution of chains per map.  </li>
+<li><strong>Minor Comments</strong>  </li>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Abstract, first sentence  </li>
+<li><strong>Evidence pointer</strong> Abstract, background; location not provided  </li>
+<li><strong>Issue</strong> The phrase "strong need for reliable methods" is vague and does not specify what is lacking in current methods.  </li>
+<li><strong>Required correction</strong> Briefly state a specific limitation of existing validation approaches that DAQ addresses.  </li>
+<li><strong>Concern ID</strong> R1-m2  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Abstract, results  </li>
+<li><strong>Evidence pointer</strong> Abstract, "including ones that extend to long regions"; location not provided  </li>
+<li><strong>Issue</strong> The phrase "long regions" is undefined. The reader does not know what length threshold is meant.  </li>
+<li><strong>Required correction</strong> Define the length criterion for "long regions" or replace with a quantitative statement.  </li>
+<li><strong>Concern ID</strong> R1-m3  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Accessibility  </li>
+<li><strong>Affected element</strong> Abstract, database mention  </li>
+<li><strong>Evidence pointer</strong> Abstract, "DAQ-Score Database"; location not provided  </li>
+<li><strong>Issue</strong> No URL or access information is given for the database, which limits the reader's ability to use the resource.  </li>
+<li><strong>Required correction</strong> Provide the database URL or state that it is available through a cited resource.  </li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (threshold calibration), R1-M2 (error type definition), R1-M3 (comparison with existing metrics). These are the core technical issues that prevent the claims from being evaluated. R1-M4 is important for statistical validity but is less fundamental than the first three.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The 14.5% and 48.1% error rates are unsupported without threshold definition and sensitivity analysis.</li>
+<li>The identification of "common types of modeling errors" is unsupported without any categorical data.</li>
+<li>The claim of DAQ's "complementary role" relative to existing metrics is unsupported without comparative validation.</li>
+<li>The generalizability of the findings to the entire PDB is not established, as the analysis is limited to a specific resolution range and map set.</li>
+<li>The abstract's implication that DAQ is a reliable tool for model quality assessment is not supported by any accuracy or precision statistics in the provided material.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

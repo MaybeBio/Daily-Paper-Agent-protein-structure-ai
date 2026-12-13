@@ -1,0 +1,68 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as stated in the abstract, without access to methods, figures, tables, or supplementary information
+- **Shared manuscript claim summary** The authors report enhanced-sampling atomistic simulations of the 516-residue full-length staphylococcal protein A (SpA) sequence, including the N-terminal signal peptide and C-terminal LPXTG region, plus simulations of each of the five IgG-binding domains in isolation. Isolated domains fold into stable three-helix bundles with melting temperatures broadly matching experiment, while the full-length sequence populates a compact, predominantly unfolded ensemble with residual helicity and no stable domain folding. The authors propose that sequence context, via interdomain and terminal-region contacts, shifts the balance from local folding toward global intrachain association.
+- **Visible evidence base** Abstract text only. No methods, simulation parameters, force field details, convergence criteria, free-energy surfaces, or experimental comparison data are provided.
+- **Missing materials affecting confidence** Full manuscript, methods section, force field and sampling protocol details, convergence and error analysis, free-energy surface figures, domain-resolved analysis, experimental denaturation-surface fitting details, and any supplementary information. Without these, quantitative claims and the molecular hypothesis cannot be independently evaluated.
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting contrast between isolated-domain stability and full-length chain compaction, with implications for how sequence context modulates folding in multidomain proteins. However, the evidence base is limited to the abstract, and several quantitative claims, particularly regarding melting temperatures and free energies, cannot be verified without access to the underlying methods and data. The central conclusion, that the full-length sequence favors a compact unfolded ensemble over stable domain folding, is plausible but rests on simulation conditions and sampling quality that are not described. The molecular hypothesis is reasonable but speculative, and its generality is not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in protein folding, multidomain protein biophysics, and molecular simulation methodology would be interested. The work addresses a long-standing question about whether isolated-domain behavior extrapolates to full-length constructs, and the proposed competition between native intradomain contacts and alternative intrachain contacts is relevant to understanding protein aggregation, misfolding, and the role of disordered linkers and terminal regions. The use of enhanced-sampling atomistic simulations on a 516-residue system is also of methodological interest.
+- **Major strengths** The study addresses a biologically and biophysically relevant question, namely the behavior of a full-length multidomain protein versus its isolated domains. The comparison between isolated-domain simulations and full-length simulations is a clear and useful design. The abstract reports a specific, testable hypothesis about the competition between local structure and global intrachain association, which could guide future experimental and computational work. The inclusion of terminal regions, often omitted in domain-focused studies, is a notable strength.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The abstract claims that four of five predicted melting temperatures are within approximately 10 degrees C of experimental values, and that calculated unfolding free energies reproduce the separation between less stable E and D domains and more stable A, B, and C domains.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The abstract provides no information on the simulation methodology, including the enhanced-sampling technique used, force field, water model, system size, simulation length, or convergence criteria. Melting temperature and free-energy calculations are highly sensitive to these choices, and without this information, the quantitative agreement with experiment cannot be assessed. The claim of agreement within 10 degrees C for four of five domains is presented without error bars or statistical uncertainty, and the outlier domain A is not discussed in terms of possible systematic bias.
+  - **Why it matters** The quantitative claims are central to establishing that the simulation approach is reliable for isolated domains, which in turn underpins the credibility of the full-length simulation results. If the isolated-domain calculations are not demonstrably accurate, the contrast with the full-length behavior is weakened.
+  - **Resolution test** Provide full methods, including force field, water model, enhanced-sampling protocol, simulation length, convergence metrics, and uncertainty estimates for melting temperatures and free energies. Show a direct comparison of simulated and experimental values with error bars, and discuss possible sources of systematic error for domain A.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The abstract claims that the full-length sequence populates a compact, predominantly unfolded ensemble with residual helical structure, and that canonical three-helix-bundle conformations are not stable minima for any IgG-binding domain within the full-length chain.
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The abstract does not describe how the full-length simulation was performed, including whether the enhanced-sampling method was the same as for isolated domains, how the initial conformation was generated, how long the simulation was, and how convergence was assessed. The claim that the full-length ensemble is "predominantly unfolded" and "compact" requires demonstration that the simulation has adequately sampled the conformational space, particularly given the large size of the system and the potential for slow dynamics. Without convergence evidence, the observed unfolded ensemble could be an artifact of insufficient sampling or a biased starting structure.
+  - **Why it matters** The central conclusion of the paper, that full-length SpA favors a compact unfolded ensemble, depends entirely on the reliability of the full-length simulation. If sampling is inadequate, the conclusion is not established.
+  - **Resolution test** Provide details on the full-length simulation setup, including starting structure, enhanced-sampling method, simulation length, and convergence metrics such as free-energy surface overlap or block-error analysis. Show that the compact unfolded ensemble is robust to initial conditions and sampling length.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The abstract proposes that "alternative contacts involving neighboring domains, linkers, and terminal regions can compete with native intradomain contacts and turn formation, shifting the balance from stable local folding toward global intrachain association."
+  - **Evidence pointer** Abstract text, location not provided
+  - **Concern** The molecular hypothesis is presented as a general mechanism, but the abstract provides no analysis of which specific contacts are formed, how they compete with native contacts, or whether this behavior is specific to SpA or generalizable to other multidomain proteins. The claim that this is a "molecular hypothesis" is appropriate, but the abstract does not indicate whether the simulations provide direct evidence for the proposed competition or whether it is inferred from the observed ensemble.
+  - **Why it matters** The hypothesis is the main conceptual contribution of the work. If it is not directly supported by contact analysis or perturbation studies, its significance is reduced to speculation.
+  - **Resolution test** Provide a detailed analysis of interdomain and terminal-region contacts in the full-length ensemble, including contact maps, residence times, and comparison with native contact formation. If possible, include a perturbation or mutation analysis to test the causal role of these contacts in destabilizing domain folding.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract clarity
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The abstract uses terms such as "enhanced-sampling atomistic simulations," "denaturation-surface fits," and "domain-resolved free-energy surfaces" without brief explanation. A nonspecialist reader may struggle to understand the methods and the nature of the evidence.
+  - **Required correction** Add brief parenthetical explanations for these terms, or rephrase to make the methods and analysis accessible to a broader biophysics audience.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Experimental comparison
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The abstract states that isolated-domain simulations "reproduce the broad experimental stability trend" and that four of five melting temperatures are within 10 degrees C of experiment, but it does not specify which experimental data were used or how the comparison was made.
+  - **Required correction** Specify the experimental source and the fitting procedure, and clarify whether the comparison is based on melting temperature, free energy, or both.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Generalizability
+  - **Evidence pointer** Abstract text, location not provided
+  - **Issue** The abstract does not discuss whether the observed behavior is likely to be specific to SpA or whether it might apply to other multidomain proteins with similar architectures.
+  - **Required correction** Add a sentence in the discussion or conclusion addressing the potential generality of the findings, or explicitly state the limitations of generalizing from this single system.
+
+## Risk / unsupported claims
+- The quantitative agreement between simulated and experimental melting temperatures and free energies for isolated domains is not assessable without methods and error analysis.
+- The claim that the full-length sequence populates a compact, predominantly unfolded ensemble is not assessable without convergence and sampling details.
+- The claim that canonical three-helix-bundle conformations are not stable minima within the full-length chain is not assessable without free-energy surface figures and analysis.
+- The molecular hypothesis about competition between native and alternative contacts is plausible but not directly supported by the abstract-level evidence.
+- The statement that the full-length ensemble is "specific to the full-length sequence" is not supported by any comparison with other sequences or constructs beyond the isolated domains.

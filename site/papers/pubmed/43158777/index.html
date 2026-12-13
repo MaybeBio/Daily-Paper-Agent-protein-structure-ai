@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NucleoScan: Language-Model Prefix Scanning for Residue-Level Prioritization of Hydrogen/Deuterium-Exchange Protection. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>NucleoScan: Language-Model Prefix Scanning for Residue-Level Prioritization of Hydrogen/Deuterium-Exchange Protection.</h1>
+      <div class="meta">Ahiri, Adil</div>
+      <div class="meta muted">
+        
+        <span class="journal">The protein journal</span>
+        · 2026-12-09
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43158777/">原文</a>
+      </div>
+      <p class="one-liner">该文提出NucleoScan框架，利用ESMFold预测蛋白片段并计算片段涌现分数，用于残基级HDX保护排序，属于蛋白质结构预测在实验数据上的应用，方法有创新但贡献主要依赖天然拓扑而非AI预测。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">NucleoScan is an auditable framework that converts independently predicted amino-terminal protein fragments into residue-level rankings of hydrogen/deuterium-exchange (HDX) protection. Each prefix is predicted separately with ESMFold, and a fragment-emergence score (FES) combines a prefix-scan axis (native-contact recovery, backbone agreement, compactness and prediction confidence) with a native-topology axis (contact degree, secondary structure and betweenness). FES was benchmarked against six Start2Fold HDX protection classes in 57 proteins (184 protein-by-class evaluations) after sequence alignment of labels and native references, using per-protein area under the receiver-operating-characteristic curve (AUC-ROC) and precision at K (P@K), four baselines and five ablations. Median AUC-ROC was 0.746 (95% bootstrap confidence interval 0.721-0.803; n = 39) for early kinetic protection and 0.800 (0.780-0.816; n = 54) for strong equilibrium protection. For early protection, FES raised median P@K over a confidence-only baseline from 0.290 to 0.400 (paired difference 0.087, 95% confidence interval 0.026-0.200; Holm-adjusted P = 0.002). However, the native-topology axis alone, which uses no prediction, was not distinguishable from FES for early protection (AUC-ROC 0.772, paired difference - 0.005, 95% confidence interval - 0.018 to 0.007; P@K 0.414) and scored higher for strong protection, whereas the prefix-scan axis alone was weaker (0.626). The advantage over confidence therefore derives mainly from native topology, and an added contribution of prefix scanning was not demonstrated. Performance declined with chain length (Spearman rho = - 0.48), as it did for native contact degree. FES is a transparent, structure-informed prioritization score for small proteins with a known native structure.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">NucleoScan是一个可审计的框架，将独立预测的氨基末端蛋白片段转化为氢/氘交换（HDX）保护的残基级别排名。每个前缀分别使用ESMFold进行预测，片段出现分数（FES）结合了前缀扫描轴（天然接触恢复、骨架一致性、紧凑性和预测置信度）与天然拓扑轴（接触度、二级结构和介数）。FES在57种蛋白质（184项蛋白质-类别评估）中，针对六个Start2Fold HDX保护类别进行了基准测试，通过序列比对标签和天然参考，使用每蛋白质的受试者工作特征曲线下面积（AUC-ROC）和K处精确度（P@K），以及四个基线和五个消融。早期动力学保护的中位AUC-ROC为0.746（95%自助置信区间0.721-0.803；n = 39），强平衡保护为0.800（0.780-0.816；n = 54）。对于早期保护，FES将仅基于置信度的基线的中位P@K从0.290提高到0.400（配对差异0.087，95%置信区间0.026-0.200；Holm调整P = 0.002）。然而，仅使用天然拓扑轴（不使用预测）在早期保护中与FES无法区分（AUC-ROC 0.772，配对差异-0.005，95%置信区间-0.018至0.007；P@K 0.414），并且在强保护中得分更高，而仅使用前缀扫描轴则较弱（0.626）。因此，相对于置信度的优势主要来源于天然拓扑，而前缀扫描的额外贡献未被证明。性能随链长下降（Spearman rho = -0.48），与天然接触度的情况相同。FES是一种透明、结构信息化的优先排序分数，适用于具有已知天然结构的小蛋白质。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：NucleoScan: Language-Model Prefix Scanning for Residue-Level Prioritization of Hydrogen/Deuterium-Exchange Protection</li>
+<li><strong>作者与单位</strong>：Ahiri, Adil（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：The Protein Journal</li>
+<li><strong>年份</strong>：2026-12-09</li>
+<li><strong>论文类型</strong>：方法学/基准测试研究</li>
+<li><strong>领域</strong>：蛋白质结构计算 × 语言模型（ESMFold） × HDX 质谱数据整合</li>
+<li><strong>关键词</strong>：HDX protection；ESMFold；prefix scanning；residue-level prioritization；AUC-ROC；Start2Fold</li>
+<li><strong>DOI/arXiv 号</strong>：10.1007/s10930-026-10373-1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：57 个蛋白质，来自 Start2Fold 数据库（184 个 protein-by-class 评估）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的结构预测下游应用，具体为利用 ESMFold 对 N 端片段（prefix）的独立预测来生成残基级 HDX 保护排名。其核心贡献不在新预测器，而在将已有结构预测模型（ESMFold）的输出转化为可审计的、与实验 HDX 数据对齐的优先级分数，并系统评估了各特征轴的独立贡献。该文对「结构预测结果如何用于实验数据解释」这一交叉问题提供了可迁移的评估框架。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 NucleoScan 框架，将 ESMFold 对蛋白质 N 端片段（prefix）的独立预测转化为残基级 HDX 保护排名分数（FES），在 57 个蛋白质上达到中等 AUC-ROC（早期动力学保护 0.746，强平衡保护 0.800），但消融实验表明其优势主要来自不依赖预测的 native-topology 轴，而非 prefix 扫描本身。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：能否利用语言模型（ESMFold）对蛋白质 N 端片段的独立预测，生成残基级的 HDX 保护优先级排名，且该排名优于简单的预测置信度基线？</li>
+<li><strong>为什么重要</strong>：HDX 质谱实验能提供残基级溶剂可及性和保护信息，但解释成本高；若能利用结构预测模型自动生成保护排名，可加速实验数据解读，并可能为无实验结构的情况提供先验。</li>
+<li><strong>现有方法为何不足</strong>：现有 HDX 保护预测多依赖完整结构或序列特征，缺乏对「片段涌现」（fragment emergence）这一动力学过程的显式建模；且多数方法不提供可审计的、逐残基的优先级分数，难以与实验标签直接对齐评估。</li>
+<li><strong>精确研究问题</strong>：Can a prefix-scanning score based on ESMFold fragment predictions outperform a confidence-only baseline in ranking residues by HDX protection, and does the prefix-scan axis contribute beyond native-topology features alone?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络为「仅本文框架」——基于本文引言与方法的推断，未做外部文献核验）
+- <strong>阶段 1：HDX 数据分析的传统方法</strong>——基于质谱峰强度变化计算保护因子，依赖实验对照和手动注释。优点：直接反映实验；局限：通量低、需专家解读。
+- <strong>阶段 2：结构预测驱动的保护推断</strong>——利用 AlphaFold/ESMFold 的 pLDDT 或溶剂可及性预测保护区域。优点：自动化；局限：静态结构信息，忽略折叠动力学。
+- <strong>阶段 3：片段/中间态建模</strong>——通过预测 N 端片段（prefix）的结构涌现来模拟共翻译折叠或早期折叠事件。本文属于此阶段，但作者主张其贡献在于「可审计的分数组合」而非新的结构预测方法。
+- <strong>本文主张的位置</strong>：在阶段 2 与阶段 3 之间——利用 ESMFold 的片段预测，但强调分数可解释性和与实验标签的严格对齐评估。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预测置信度与 HDX 保护相关性弱</td>
+<td>置信度基线 P@K 仅 0.290（早期保护）</td>
+<td>置信度反映模型对自身预测的把握，而非残基的物理保护属性</td>
+<td>Results 节，P@K 对比</td>
+</tr>
+<tr>
+<td>片段预测的增量贡献不明确</td>
+<td>prefix-scan 轴单独 AUC-ROC 仅 0.626，低于 native-topology 轴</td>
+<td>作者未给出明确解释，但 [Analysis] 可能因 ESMFold 对短片段预测的置信度区分度不足</td>
+<td>Results 节，消融实验</td>
+</tr>
+<tr>
+<td>链长依赖</td>
+<td>Spearman rho = -0.48（性能随链长下降）</td>
+<td>作者未解释；[Analysis] 可能因长链蛋白的 HDX 标签对齐更困难，或 ESMFold 片段预测误差累积</td>
+<td>Results 节，链长分析</td>
+</tr>
+<tr>
+<td>标签对齐的复杂性</td>
+<td>需序列对齐 HDX 标签与 native reference</td>
+<td>不同数据库的残基编号体系不一致</td>
+<td>Methods 节，序列对齐步骤</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：将蛋白质序列切成 N 端前缀（prefix），每个前缀独立用 ESMFold 预测结构，提取四个 prefix-scan 特征（native-contact recovery、backbone agreement、compactness、prediction confidence），再与三个 native-topology 特征（contact degree、secondary structure、betweenness）组合成 FES 分数，用于残基级 HDX 保护排名。</li>
+<li><strong>核心洞察</strong>：HDX 保护不仅由最终折叠状态决定，还可能与折叠早期片段的涌现顺序相关；但作者通过消融发现，在现有特征组合下，native-topology 轴（即已知结构的拓扑属性）已能解释大部分预测能力，prefix 扫描的增量贡献未被证实。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：在将结构预测模型（如 ESMFold/AlphaFold）的输出用于下游实验数据解释时，必须做严格的消融分析，区分「预测模型本身的贡献」与「输入特征中已有信息的贡献」。本文的教训是：即使一个方法在整体指标上有效，其新颖组件可能并非有效性的来源——这对本课题（结构预测 × 实验数据整合）是一个重要的方法论提醒。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质序列（N 端片段集合）、native 结构参考（已知或预测）、HDX 保护标签（来自 Start2Fold，用于评估）。</li>
+<li><strong>输出</strong>：每个残基的 FES 分数，用于 HDX 保护优先级排名。</li>
+<li><strong>模块</strong>：
+  1. Prefix 生成：从 N 端开始，逐步延伸片段（长度未提供）。
+  2. ESMFold 独立预测：每个 prefix 单独预测结构。
+  3. 特征提取：prefix-scan 轴（4 特征）+ native-topology 轴（3 特征）。
+  4. 分数组合：FES 将两轴特征加权组合（权重确定方式未提供）。
+  5. 评估：与 Start2Fold 六类 HDX 保护标签对齐，计算 per-protein AUC-ROC 和 P@K。</li>
+<li><strong>训练</strong>：无监督/无训练——FES 是启发式组合，无参数学习（作者未明确说明，但 [Analysis] 从「auditable framework」推断）。</li>
+<li><strong>工具</strong>：ESMFold（结构预测）、Start2Fold（HDX 标签）、序列对齐工具（具体未提供）。</li>
+<li><strong>假设</strong>：① N 端片段的独立折叠预测能反映早期折叠事件；② native 结构已知且可作为拓扑特征来源；③ HDX 保护标签与残基级结构属性可对齐。</li>
+<li><strong>流程</strong>：序列 → 生成 prefixes → 每个 prefix 用 ESMFold 预测 → 提取 7 维特征 → 组合为 FES → 与 HDX 标签对齐 → 计算 AUC-ROC/P@K。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefix 生成与 ESMFold 预测</td>
+<td>对每个 N 端片段独立预测结构</td>
+<td>模拟片段涌现过程，捕捉早期折叠信息</td>
+<td>输入：序列片段；输出：预测结构 + 置信度</td>
+<td>作者主张这是框架核心</td>
+<td>[预期] 移除后 prefix-scan 轴无数据来源</td>
+</tr>
+<tr>
+<td>Prefix-scan 特征提取</td>
+<td>计算 native-contact recovery、backbone agreement、compactness、confidence</td>
+<td>量化片段预测与 native 结构的吻合度</td>
+<td>输入：预测结构 + native 参考；输出：4 维特征</td>
+<td>消融显示该轴单独 AUC-ROC 0.626</td>
+<td>[实测] 单独使用性能弱，但组合中可能提供补充信息</td>
+</tr>
+<tr>
+<td>Native-topology 特征提取</td>
+<td>计算 contact degree、secondary structure、betweenness</td>
+<td>编码残基在 native 结构中的拓扑重要性</td>
+<td>输入：native 结构；输出：3 维特征</td>
+<td>消融显示该轴单独 AUC-ROC 0.772，与 FES 无显著差异</td>
+<td>[实测] 移除后 FES 性能显著下降（推断，因该轴贡献主导）</td>
+</tr>
+<tr>
+<td>FES 分数组合</td>
+<td>加权组合两轴特征</td>
+<td>生成单一残基级优先级分数</td>
+<td>输入：7 维特征；输出：FES 分数</td>
+<td>整体 AUC-ROC 0.746/0.800</td>
+<td>[预期] 权重选择影响性能，但未提供敏感性分析</td>
+</tr>
+<tr>
+<td>评估协议</td>
+<td>与 Start2Fold 标签对齐，计算 AUC-ROC/P@K</td>
+<td>量化排名质量</td>
+<td>输入：FES + 标签；输出：指标</td>
+<td>全文核心结果</td>
+<td>[预期] 标签对齐方式影响结果，但未提供替代对齐的鲁棒性检验</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<ul>
+<li><strong>FES（Fragment Emergence Score）</strong>：FES = f(prefix-scan features, native-topology features)。具体加权形式未在摘要中提供，作者未给出显式公式。</li>
+<li><strong>AUC-ROC</strong>：per-protein 计算，用于评估残基级排名与二值 HDX 保护标签的一致性。标准定义，无需展开。</li>
+<li><strong>P@K</strong>：前 K 个最高分残基中正确识别为保护残基的比例。K 值未提供。</li>
+<li><strong>Spearman rho</strong>：用于评估性能与链长的相关性，rho = -0.48。</li>
+<li>注：由于摘要未提供 FES 的显式数学形式，以上为可推断的符号；具体公式需查阅全文 Methods 节。</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：57 个蛋白质，来自 Start2Fold 数据库；184 个 protein-by-class 评估（每个蛋白质可能对应多个 HDX 保护类别）。</li>
+<li><strong>HDX 保护类别</strong>：六类（Start2Fold 定义，具体类别名称未提供）。</li>
+<li><strong>指标</strong>：per-protein AUC-ROC、P@K。</li>
+<li><strong>基线</strong>：四个基线（具体未提供，但至少包含 confidence-only 基线）。</li>
+<li><strong>消融</strong>：五个消融（包括单独 prefix-scan 轴、单独 native-topology 轴等）。</li>
+<li><strong>评测协议</strong>：序列对齐 HDX 标签与 native reference 后，按蛋白质计算指标，再汇总中位数/均值（具体汇总方式未提供）。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整体 FES 性能</td>
+<td>FES 能有效排名 HDX 保护</td>
+<td>57 蛋白，六类保护标签</td>
+<td>早期保护中位 AUC-ROC 0.746；强平衡保护 0.800</td>
+<td>FES 在两类保护上达到中等以上判别力</td>
+<td>未与其他先进 HDX 预测器对比</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>FES vs confidence-only 基线</td>
+<td>FES 优于简单置信度</td>
+<td>早期保护，P@K 对比</td>
+<td>P@K 从 0.290 提升至 0.400（差值 0.087，p=0.002）</td>
+<td>FES 显著优于置信度基线</td>
+<td>提升幅度中等，且可能来自 native-topology 轴</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>Native-topology 轴单独 vs FES</td>
+<td>native-topology 轴是否足够</td>
+<td>早期保护，AUC-ROC 对比</td>
+<td>native-topology 轴 AUC-ROC 0.772，与 FES 差值 -0.005（CI 包含 0）</td>
+<td>native-topology 轴单独即可达到 FES 水平</td>
+<td>prefix-scan 轴无增量贡献</td>
+<td>Results 节，消融</td>
+</tr>
+<tr>
+<td>Prefix-scan 轴单独</td>
+<td>prefix-scan 轴是否有效</td>
+<td>早期保护，AUC-ROC</td>
+<td>0.626</td>
+<td>prefix-scan 轴单独性能弱</td>
+<td>不能单独作为排名依据</td>
+<td>Results 节，消融</td>
+</tr>
+<tr>
+<td>链长依赖性</td>
+<td>性能是否受链长影响</td>
+<td>57 蛋白，Spearman 相关</td>
+<td>rho = -0.48</td>
+<td>长链蛋白性能下降</td>
+<td>未提供链长分层分析</td>
+<td>Results 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限小蛋白（链长相关性能下降暗示），且要求已知 native 结构。</li>
+<li><strong>Oracle/真值输入</strong>：HDX 保护标签来自 Start2Fold，属于实验数据库，但标签本身可能有噪声；native 结构作为特征来源，若为预测结构则性能可能变化（未测试）。</li>
+<li><strong>端到端状态</strong>：NucleoScan 不是端到端预测器——它依赖 ESMFold 的中间输出和 native 结构，且无训练过程。</li>
+<li><strong>算力成本</strong>：需对每个 prefix 独立运行 ESMFold，计算成本随链长线性增长（未提供具体数据）。</li>
+<li><strong>历史数据依赖</strong>：依赖 Start2Fold 的标签定义，不同数据库的 HDX 分类体系可能影响结果。</li>
+<li><strong>模型依赖</strong>：仅测试 ESMFold，未测试 AlphaFold 或其他结构预测器。</li>
+<li><strong>最难情形</strong>：长链蛋白、无 native 结构、弱保护信号（早期保护 AUC 低于强保护）。</li>
+<li><strong>不确定性</strong>：95% CI 较宽（如 0.721-0.803），且 P@K 的 K 值未定义，影响可复现性。</li>
+<li><strong>有边界的复述</strong>：NucleoScan 在 57 个小蛋白上，对已知 native 结构的残基级 HDX 保护排名达到中等判别力（AUC 0.75-0.80），其性能主要来自 native 拓扑特征而非 prefix 扫描；该结论仅适用于与 Start2Fold 标签体系一致的数据，且未与其他 HDX 预测方法对比。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的摘要中，作者明确承认的局限有限。以下为可辨识的：
+| 局限 | 具体表现 | 作者提出的未来方向 | 来源 |
+|------|----------|---------------------|------|
+| 链长依赖性 | 性能随链长下降（rho = -0.48） | 未提供 | Results 节 |
+| prefix-scan 增量贡献未证实 | 与 native-topology 轴无显著差异 | 未提供 | Results 节，消融 |</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：作者强调 FES 是「transparent, structure-informed prioritization score for small proteins with a known native structure」，暗示其适用范围限于小蛋白和已知结构场景。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prefix-scan 轴性能弱可能源于 ESMFold 对短片段预测的置信度区分度不足</td>
+<td>短片段（&lt;50 aa）结构预测本身不确定性高，特征噪声大</td>
+<td>若真，则 prefix-scan 思路在更长片段或更强预测器下可能有效</td>
+<td>用 AlphaFold3 或增加片段长度重复消融</td>
+<td>摘要中 prefix-scan 轴 AUC 0.626</td>
+</tr>
+<tr>
+<td>native-topology 轴占主导可能因 HDX 保护本身由最终结构决定</td>
+<td>早期动力学保护可能被 Start2Fold 标签定义方式稀释</td>
+<td>影响对「片段涌现」假说的支持度</td>
+<td>按保护动力学类别分层分析</td>
+<td>早期 vs 强保护 AUC 差异</td>
+</tr>
+<tr>
+<td>未与其他 HDX 预测器对比</td>
+<td>无法判断 FES 是否优于现有方法</td>
+<td>方法学贡献需相对基线评估</td>
+<td>与 HDXpred、Dynamine 等对比</td>
+<td>摘要未提及对比方法</td>
+</tr>
+<tr>
+<td>链长负相关可能因标签对齐误差而非生物学</td>
+<td>长链蛋白的 HDX 数据质量或对齐更差</td>
+<td>若为技术误差，则方法本身可能无链长限制</td>
+<td>用模拟数据或高质量长链子集重测</td>
+<td>rho = -0.48 但无分层分析</td>
+</tr>
+<tr>
+<td>FES 权重确定方式未披露</td>
+<td>可能过拟合 57 个蛋白</td>
+<td>影响泛化性评估</td>
+<td>交叉验证权重或报告权重敏感性</td>
+<td>摘要未提供权重细节</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>消融设计模板</strong>：本文展示了如何将「新颖组件」（prefix-scan）与「已有信息」（native-topology）分离评估——本课题中任何 AI 方法（如 AlphaFold 下游任务）都应做类似消融，以区分模型贡献与输入特征贡献。
+2. <strong>片段级预测的可迁移思路</strong>：将序列切成 N 端片段独立预测，可用于模拟共翻译折叠或早期折叠事件；本课题可迁移到「共翻译折叠的 MD 模拟初始构象生成」或「结构预测的中间态采样」。
+3. <strong>与实验标签对齐的评估协议</strong>：本文的序列对齐 + per-protein AUC-ROC/P@K 协议，可迁移到任何「残基级预测 vs 实验标签」的评估场景（如突变效应预测、PTM 位点预测）。
+4. <strong>特征组合的透明性</strong>：FES 的「可审计」设计提醒我们，在结构预测 × 实验数据整合中，分数可解释性与预测性能同等重要。
+5. <strong>链长依赖的警示</strong>：任何残基级预测方法都应报告链长分层性能，避免因技术误差掩盖生物学信号。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：AlphaFold 的 pLDDT 已被用于预测无序区域和溶剂可及性（如 Piovesan et al. 2022），本文的 native-topology 轴与此类似，但增加了图论特征（betweenness）。</li>
+<li><strong>组合方法</strong>：HDX 保护预测与结构预测的结合已有先例（如 Markwick et al. 2009 用 MD 模拟解释 HDX），本文的贡献在于用语言模型片段预测替代 MD 采样，计算成本更低。</li>
+<li><strong>可迁移领域</strong>：本文的「片段涌现」概念可迁移到「蛋白质折叠路径的粗粒化模拟」或「共翻译折叠的 ribosome 停留位点预测」。</li>
+<li><strong>冲突点</strong>：本文发现 prefix-scan 增量贡献不显著，与「片段涌现反映折叠动力学」的直觉相悖——这提示本课题中类似假设需谨慎验证。</li>
+<li><strong>候选方向</strong>：将 FES 的 native-topology 轴替换为 AlphaFold 的 pLDDT 或 MD 模拟的 RMSF，可能提升性能——但需验证。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：MD-Enhanced Fragment Emergence Score（MD-FES）
+   - <strong>来源局限/观察</strong>：NucleoScan 的 prefix-scan 轴性能弱，可能因 ESMFold 静态预测无法捕捉折叠动力学。
+   - <strong>核心假设</strong>：用短 MD 模拟（如 100 ns）替代 ESMFold 对每个 prefix 采样构象，提取折叠自由能面特征，可提升 HDX 保护排名性能。
+   - <strong>相对本文的增量</strong>：将静态结构预测替换为动力学采样，直接建模片段涌现过程。
+   - <strong>初步方法</strong>：对 57 个蛋白的每个 prefix 运行粗粒化 MD，提取 contact 形成时间、折叠中间态 population 等特征，与 native-topology 轴组合。
+   - <strong>验证方式</strong>：与 NucleoScan 的 FES 在相同 Start2Fold 标签上对比 AUC-ROC/P@K。
+   - <strong>可能的失败模式</strong>：MD 采样成本过高，且短片段折叠可能不遵循两态模型。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Cross-Model Transfer of HDX Prioritization
+   - <strong>来源局限/观察</strong>：NucleoScan 仅测试 ESMFold，未测试 AlphaFold 或其他预测器。
+   - <strong>核心假设</strong>：不同结构预测器（AlphaFold2/3、RoseTTAFold）的片段预测特征对 HDX 排名的贡献不同，组合多模型特征可提升鲁棒性。
+   - <strong>相对本文的增量</strong>：多模型集成 + 特征重要性分析。
+   - <strong>初步方法</strong>：对同一 prefix 用多个预测器生成结构，提取统一特征集，训练轻量级排序模型（如 XGBoost）。
+   - <strong>验证方式</strong>：在 Start2Fold 上交叉验证，并报告各模型特征的 Shapley 值。
+   - <strong>可能的失败模式</strong>：多模型特征高度相关，集成增益有限。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Chain-Length-Aware Calibration for Residue-Level Prioritization
+   - <strong>来源局限/观察</strong>：NucleoScan 性能随链长下降（rho = -0.48），但未提供解决方案。
+   - <strong>核心假设</strong>：链长负相关源于标签对齐误差或特征尺度差异，可通过链长分层校准或特征归一化缓解。
+   - <strong>相对本文的增量</strong>：提出链长自适应权重或分位数归一化策略。
+   - <strong>初步方法</strong>：将 FES 特征按链长分桶，学习桶内最优权重；或对长链蛋白使用滑动窗口对齐。
+   - <strong>验证方式</strong>：在链长 &gt;200 aa 的蛋白子集上重测，对比未校准版本。
+   - <strong>可能的失败模式</strong>：长链蛋白样本量不足，校准过拟合。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：HDX-Guided Conformational Sampling Initialization
+   - <strong>来源局限/观察</strong>：NucleoScan 的 HDX 保护排名可视为残基级实验约束，但未用于结构采样。
+   - <strong>核心假设</strong>：将 HDX 保护排名作为 soft restraint 输入 MD 或结构预测，可改善构象采样效率。
+   - <strong>相对本文的增量</strong>：从「预测保护」转向「用保护指导采样」。
+   - <strong>初步方法</strong>：在 MD 模拟中加入残基级 harmonic restraint（保护强的残基限制其溶剂可及性），比较构象系综与实验 HDX 数据的一致性。
+   - <strong>验证方式</strong>：用已知 HDX 数据的蛋白，比较有/无 restraint 的系综重现实验保护谱的能力。
+   - <strong>可能的失败模式</strong>：HDX 保护与构象系综的映射关系非线性，restraint 可能过度约束。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose NucleoScan, a framework that converts independently predicted amino-terminal protein fragments into residue-level rankings of hydrogen/deuterium-exchange (HDX) protection. A fragment-emergence score (FES) combines a prefix-scan axis and a native-topology axis. The framework is benchmarked against Start2Fold HDX protection classes across 57 proteins, reporting median AUC-ROC values and precision-at-K improvements over a confidence-only baseline. The authors conclude that FES is a transparent, structure-informed prioritization score for small proteins with known native structure.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods details, or supplementary data were provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, all numerical results beyond those cited in the abstract, definition of FES components, details of baselines and ablations, bootstrap and Holm adjustment procedures, protein selection criteria, and any validation of the Start2Fold label alignment</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially useful scoring framework for HDX protection prioritization, but the central claim of added value from prefix scanning is not supported by the reported results. The authors themselves report that the native-topology axis alone performs comparably to or better than the full FES for the key protection classes, and that the prefix-scan axis alone is substantially weaker. The reported advantage over a confidence-only baseline is attributed mainly to native topology, not to the novel prefix-scanning component. The abstract is honest about this limitation, which is commendable, but the framing as a "language-model prefix scanning" contribution is not justified by the evidence shown. The performance decline with chain length further limits the scope of applicability. The work may be of interest to the HDX community, but the case for the specific methodological novelty is not established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in protein biophysics and structural biology who use HDX to probe protein dynamics and folding, particularly those working with small proteins of known structure. The framework could be of interest to computational biologists seeking structure-informed prioritization tools that do not require experimental HDX data. The transparent and auditable nature of the score may appeal to method developers.</li>
+<li><strong>Major strengths</strong> The abstract is unusually candid about the limitations of the proposed method, including the lack of demonstrated added value from the prefix-scan axis and the performance decline with chain length. The benchmarking design, including multiple baselines, ablations, and per-protein AUC-ROC with bootstrap confidence intervals, suggests a rigorous evaluation approach. The use of paired statistical tests with Holm adjustment for multiple comparisons is appropriate.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li>R1-M1  </li>
+<li>R1-M2  </li>
+<li>R1-M3  </li>
+<li>R1-M4</li>
+<li><strong>Minor Comments</strong>  </li>
+<li>R1-m1  </li>
+<li>R1-m2  </li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (central claim not supported), R1-M2 (native-topology axis outperforms full FES), R1-M3 (chain-length dependence limits scope)</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li>Originality: The combination of fragment-level prediction with native-topology features is not clearly novel, and the abstract does not demonstrate that the prefix-scanning component adds value beyond existing structure-based approaches. The originality claim is therefore weak.  </li>
+<li>Scientific importance: HDX protection prediction is a relevant problem, but the demonstrated performance is modest and limited to small proteins, reducing the likely impact.  </li>
+<li>Interdisciplinary readership: The work sits at the interface of computational biology and biophysics, but the abstract does not make a compelling case for broad interdisciplinary interest.  </li>
+<li>Technical soundness: The statistical approach appears sound, but the absence of methods details prevents full assessment. The reported results are internally consistent and honestly presented.  </li>
+<li>Readability for nonspecialists: The abstract is dense and assumes familiarity with HDX, ESMFold, and AUC-ROC terminology. It is not accessible to a broad scientific audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract itself acknowledges that the prefix-scanning component does not add demonstrable value, and the native-topology axis alone performs comparably or better. The case for the proposed framework as a novel contribution would require additional evidence, likely from a full manuscript with detailed methods and additional analyses.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Claim validity  </li>
+<li><strong>Claim pointer</strong> The abstract claims that FES is a "transparent, structure-informed prioritization score" and implies that the prefix-scanning component contributes to its performance.  </li>
+<li><strong>Evidence pointer</strong> Abstract, results section  </li>
+<li><strong>Concern</strong> The central claim of the framework is that independently predicted amino-terminal fragments are converted into residue-level HDX protection rankings. However, the reported results show that the native-topology axis alone, which uses no prediction, is not distinguishable from FES for early protection (AUC-ROC 0.772 vs. 0.746, paired difference -0.005) and scores higher for strong protection. The prefix-scan axis alone is substantially weaker (0.626). The authors state that "the advantage over confidence therefore derives mainly from native topology, and an added contribution of prefix scanning was not demonstrated."  </li>
+<li><strong>Why it matters</strong> The proposed methodological novelty is the prefix-scanning approach. If the prefix-scanning component does not add value beyond native topology, the framework reduces to a structure-based scoring method that does not require language-model predictions. The title and framing emphasize "Language-Model Prefix Scanning," which is not supported by the evidence.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide an analysis that isolates the contribution of the prefix-scan axis, such as a comparison of FES against the native-topology axis alone across all protection classes and metrics, with statistical testing. If the prefix-scan axis adds no significant value, the claim should be revised to reflect that the framework is primarily a native-topology-based method.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Comparative performance  </li>
+<li><strong>Claim pointer</strong> The abstract reports that FES "raised median P@K over a confidence-only baseline from 0.290 to 0.400" for early protection, implying a meaningful improvement.  </li>
+<li><strong>Evidence pointer</strong> Abstract, results section  </li>
+<li><strong>Concern</strong> The improvement over the confidence-only baseline is attributed mainly to native topology, not to the prefix-scanning component. The native-topology axis alone achieved a P@K of 0.414 for early protection, which is higher than the full FES P@K of 0.400. This suggests that the prefix-scanning component may actually reduce performance relative to native topology alone.  </li>
+<li><strong>Why it matters</strong> The reported improvement over baseline is not attributable to the proposed method's novel component. This undermines the case for the framework as presented and raises questions about whether the prefix-scanning component is beneficial or detrimental.  </li>
+<li>
+<p><strong>Resolution test</strong> Report the P@K and AUC-ROC for the native-topology axis alone and the prefix-scan axis alone for all protection classes, with confidence intervals and paired tests against FES. If the native-topology axis alone outperforms FES, the framework should be simplified or the prefix-scanning component should be redesigned.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Generalizability  </li>
+<li><strong>Claim pointer</strong> The abstract states that "performance declined with chain length (Spearman rho = -0.48), as it did for native contact degree."  </li>
+<li><strong>Evidence pointer</strong> Abstract, results section  </li>
+<li><strong>Concern</strong> The framework is presented as a general prioritization score, but the performance decline with chain length is substantial (rho = -0.48). The authors conclude that FES is suitable for "small proteins with a known native structure," which is a narrow scope. The abstract does not report the range of protein sizes in the benchmark or the threshold at which performance becomes unacceptable.  </li>
+<li><strong>Why it matters</strong> If the method only works for small proteins, its utility is limited. The abstract does not provide sufficient information to assess whether the chain-length dependence is a fundamental limitation or an artifact of the benchmark set.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide a stratified analysis of performance by protein size, including the distribution of chain lengths in the benchmark, and identify the size range where FES remains reliable. If the method fails for larger proteins, this should be stated as a clear limitation with implications for applicability.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Claim pointer</strong> The abstract describes a benchmark against "six Start2Fold HDX protection classes in 57 proteins (184 protein-by-class evaluations) after sequence alignment of labels and native references."  </li>
+<li><strong>Evidence pointer</strong> Abstract, methods description (location not provided)  </li>
+<li><strong>Concern</strong> The abstract does not provide details on how the sequence alignment of labels and native references was performed, how the six protection classes are defined, or how the 57 proteins were selected. The definition of the fragment-emergence score components (native-contact recovery, backbone agreement, compactness, prediction confidence, contact degree, secondary structure, betweenness) is not given.  </li>
+<li><strong>Why it matters</strong> Without these details, the results cannot be reproduced or independently verified. The abstract-level description is insufficient for a rigorous assessment of the methodology.  </li>
+<li><strong>Resolution test</strong> Provide a full methods section with precise definitions of all score components, the alignment procedure, the protection class definitions, and the protein selection criteria. The methods should be detailed enough for an independent group to replicate the benchmark.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Abstract title and framing  </li>
+<li><strong>Evidence pointer</strong> Title  </li>
+<li><strong>Issue</strong> The title emphasizes "Language-Model Prefix Scanning," but the results show that the prefix-scanning component does not add demonstrable value. The title may overstate the contribution of the language-model component.  </li>
+<li>
+<p><strong>Required correction</strong> Consider revising the title to reflect that the framework is primarily a native-topology-based method, or provide evidence that the prefix-scanning component contributes meaningfully.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Statistical reporting  </li>
+<li><strong>Affected element</strong> Confidence intervals  </li>
+<li><strong>Evidence pointer</strong> Abstract, results section  </li>
+<li><strong>Issue</strong> The abstract reports 95% bootstrap confidence intervals for median AUC-ROC but does not report confidence intervals for the P@K values or the paired differences. The paired difference for P@K (0.087) is reported with a confidence interval, but the P@K values themselves lack intervals.  </li>
+<li>
+<p><strong>Required correction</strong> Report confidence intervals for all key metrics, including P@K and the native-topology-axis and prefix-scan-axis results, to allow a full assessment of uncertainty.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Scope statement  </li>
+<li><strong>Affected element</strong> Conclusion  </li>
+<li><strong>Evidence pointer</strong> Abstract, conclusion  </li>
+<li><strong>Issue</strong> The conclusion states that FES is suitable for "small proteins with a known native structure," but the abstract does not define "small" or provide a quantitative threshold.  </li>
+<li><strong>Required correction</strong> Provide a quantitative definition of the size range for which FES is reliable, based on the chain-length analysis.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that FES provides a "residue-level prioritization" of HDX protection is not fully supported because the abstract does not report per-residue performance metrics beyond AUC-ROC and P@K, which are aggregate measures.</li>
+<li>The claim that the framework is "auditable" is not defined or demonstrated in the abstract.</li>
+<li>The claim that the prefix-scanning component contributes to performance is explicitly contradicted by the reported results and is therefore unsupported.</li>
+<li>The generalizability of the framework beyond the 57 benchmark proteins is not established, particularly given the chain-length dependence.</li>
+<li>The performance of FES relative to other existing HDX prediction methods beyond the four baselines mentioned is not reported, so the comparative advantage is unclear.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

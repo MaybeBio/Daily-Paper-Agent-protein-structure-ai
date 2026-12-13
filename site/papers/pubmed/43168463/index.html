@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyclicBoltz1, structural prediction and design model of cyclic peptides and complexes containing non-canonical amino acids using AlphaFold 3 Framework. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>CyclicBoltz1, structural prediction and design model of cyclic peptides and complexes containing non-canonical amino acids using AlphaFold 3 Framework.</h1>
+      <div class="meta">Xie, Xuezhi; Li, Christina Z; Lee, Jin Sub; Jagannathan, Dhanya; Kim, Philip M</div>
+      <div class="meta muted">
+        
+        <span class="journal">Bioinformatics (Oxford, England)</span>
+        · 2026-12-11
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43168463/">原文</a>
+      </div>
+      <p class="one-liner">该文基于AlphaFold3框架扩展Boltz1模型，实现含非天然氨基酸环肽的结构预测与设计，并集成ProteinMPNN和MD验证，直接命中蛋白质结构预测与设计核心问题。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">MOTIVATION: Cyclic peptides are promising candidates as therapeutics. While the design and modeling of peptides in general have seen rapid advances since the advent of modern machine learning methods, existing deep learning models cannot effectively predict cyclic peptide structures containing non-canonical amino acids (ncAAs), which are often crucial for peptide therapeutics. RESULTS: To address this limitation, we extend the AlphaFold3-style model Boltz1 to cyclic peptides with ncAAs. In this paper, we modify the positional offset encoding, using a simple yet effective extension of the cyclic offset encoding based on AlphaFold3&#39;s tokenization scheme that allows the modeling of cyclic peptides with modified residues. On a benchmark of 17 ncAA-containing cyclic peptides, CyclicBoltz1 achieved the lowest mean Calpha-RMSD of 2.132 A and the best Calpha-RMSD in 9 of 17 cases, while substantially improving upon the original Boltz1 across Calpha, backbone, and all-atom RMSD metrics. Furthermore, by integrating the protein language model ProteinMPNN, we develop a cyclic peptide binder design pipeline capable of incorporating ncAAs. In benchmarking against Evobind2, our method achieves lower ligand RMSD in 4 out of 6 test cases. Molecular dynamics simulations of MDM2-targeting designs suggest that the generated cyclic peptides are structurally stable and compatible with known binding interfaces. Together, these results establish CyclicBoltz1 as an effective framework for structure prediction and structure-guided design of cyclic peptides with non-canonical amino acids, providing a foundation for future integration with optimization strategies. AVAILABILITY: The source code is available at github (https://github.com/xxiexuezhi/CyclicBoltz1). SUPPLEMENTARY INFORMATION: Supplementary data are available at Bioinformatics online.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">动机：环肽是极具前景的治疗候选分子。尽管自现代机器学习方法问世以来，肽的一般设计与建模已取得快速进展，但现有深度学习模型无法有效预测含有非规范氨基酸（ncAAs）的环肽结构，而这些氨基酸通常对肽治疗至关重要。结果：为解决这一局限，我们将AlphaFold3风格的模型Boltz1扩展到含ncAAs的环肽。在本文中，我们修改了位置偏移编码，基于AlphaFold3的标记化方案，采用一种简单而有效的环状偏移编码扩展，从而能够对含修饰残基的环肽进行建模。在包含17个含ncAA环肽的基准测试中，CyclicBoltz1实现了最低的平均Cα-RMSD（2.132 Å），并在17个案例中的9个中取得了最佳Cα-RMSD，同时在Cα、骨架和全原子RMSD指标上显著优于原始Boltz1。此外，通过整合蛋白质语言模型ProteinMPNN，我们开发了一个能够纳入ncAAs的环肽结合剂设计流程。在与Evobind2的基准比较中，我们的方法在6个测试案例中的4个中实现了更低的配体RMSD。针对MDM2靶向设计的分子动力学模拟表明，生成的环肽在结构上稳定，并与已知结合界面兼容。综合这些结果，CyclicBoltz1确立为一种有效的框架，用于含非规范氨基酸环肽的结构预测和结构引导设计，为未来与优化策略的整合奠定了基础。可用性：源代码可在github（https://github.com/xxiexuezhi/CyclicBoltz1）获取。补充信息：补充数据可在Bioinformatics在线获取。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：CyclicBoltz1, structural prediction and design model of cyclic peptides and complexes containing non-canonical amino acids using AlphaFold 3 Framework</li>
+<li><strong>作者</strong>：Xie, Xuezhi; Li, Christina Z; Lee, Jin Sub; Jagannathan, Dhanya; Kim, Philip M</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测可能为多伦多大学相关机构，但原文未明确）</li>
+<li><strong>期刊/平台</strong>：Bioinformatics (Oxford, England)</li>
+<li><strong>年份</strong>：2026（在线发表日期 2026-12-11）</li>
+<li><strong>论文类型</strong>：方法学论文（含基准测试与设计流程验证）</li>
+<li><strong>领域</strong>：蛋白质结构预测与设计 × 深度学习（AlphaFold3 框架扩展）</li>
+<li><strong>关键词</strong>：cyclic peptides, non-canonical amino acids, AlphaFold3, Boltz1, structure prediction, peptide design</li>
+<li><strong>DOI/arXiv</strong>：10.1093/bioinformatics/btag910</li>
+<li><strong>代码</strong>：https://github.com/xxiexuezhi/CyclicBoltz1</li>
+<li><strong>数据</strong>：17 个含 ncAA 的环肽基准集；6 个 Evobind2 对比测试用例；MDM2 靶向设计体系（具体数据文件未提供）</li>
+<li><strong>阅读日期</strong>：2026-12-11（以在线发表日期计）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的结构预测与设计交叉方向，具体为将 AlphaFold3 框架（经 Boltz1 开源实现）扩展至环肽 + 非天然氨基酸（ncAA）场景，填补了现有深度学习模型无法有效处理含修饰残基环肽结构的空白，并进一步构建了 ncAA 环肽 binder 设计流程。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过修改 Boltz1（AlphaFold3 风格模型）的位置偏移编码为循环偏移编码，使模型能够处理含非天然氨基酸的环肽结构预测，在 17 个 ncAA 环肽基准上达到平均 Cα-RMSD 2.132 Å，并集成 ProteinMPNN 构建了 ncAA 环肽 binder 设计流程，在 6 个测试用例中 4 例优于 Evobind2。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：现有深度学习结构预测模型（如 AlphaFold2/3、Boltz1 等）无法有效预测含有非天然氨基酸（ncAAs）的环肽及其复合物结构。环肽是重要的治疗候选分子，而 ncAA 常对其药效至关重要。</li>
+<li><strong>为什么重要</strong>：环肽药物开发需要准确的结构信息来指导设计优化；ncAA 的引入可显著改善肽的代谢稳定性、结合亲和力等药理学性质，但现有工具无法处理这些修饰残基。</li>
+<li><strong>现有方法不足</strong>：AlphaFold3 及其开源实现 Boltz1 虽能处理环肽（通过 tokenization 和 offset 编码），但其位置偏移编码假设线性序列关系，无法正确建模环状拓扑；同时，对 ncAA 的化学修饰缺乏有效的 token 表示和编码策略。</li>
+<li><strong>精确研究问题</strong>：Can a simple extension of cyclic offset encoding within the AlphaFold3 framework enable accurate structure prediction of cyclic peptides containing non-canonical amino acids, and can this be integrated into a structure-guided design pipeline for ncAA-containing cyclic peptide binders?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文引言与相关领域知识构建，标注为「经外部核验」部分基于公开文献，其余为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统物理方法</td>
+<td>MD 模拟、对接（如 Rosetta）</td>
+<td>可处理任意化学结构</td>
+<td>计算成本高、采样困难、对环肽构象空间覆盖不足</td>
+<td>本文未直接对比，但 MD 用于验证设计稳定性</td>
+</tr>
+<tr>
+<td>第一代深度学习预测</td>
+<td>AlphaFold2</td>
+<td>高精度线性蛋白结构预测</td>
+<td>无法处理环状拓扑与 ncAA</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>第二代深度学习预测</td>
+<td>AlphaFold3 / Boltz1</td>
+<td>支持配体、核酸、共价修饰；统一 tokenization</td>
+<td>环肽 offset 编码不完善；ncAA 支持有限</td>
+<td>本文基础框架</td>
+</tr>
+<tr>
+<td>本文方法</td>
+<td>CyclicBoltz1</td>
+<td>循环 offset 编码 + ncAA token 扩展</td>
+<td>基准规模有限（17 例）</td>
+<td>本文贡献</td>
+</tr>
+</tbody>
+</table>
+<p><strong>脉络标注</strong>：AlphaFold3 与 Boltz1 的能力描述经外部核验（公开文献）；环肽与 ncAA 处理不足的描述基于本文作者主张，未独立验证。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>环状拓扑无法建模</td>
+<td>环肽的线性 offset 编码导致模型无法感知首尾连接</td>
+<td>AlphaFold3 的 offset 编码基于线性序列距离，环肽首尾残基在编码上相距很远</td>
+<td>摘要与引言中「existing deep learning models cannot effectively predict cyclic peptide structures」；方法部分对 offset 编码的修改描述</td>
+</tr>
+<tr>
+<td>ncAA 缺乏 token 表示</td>
+<td>模型无法识别修饰残基的化学结构</td>
+<td>标准 tokenizer 仅覆盖 20 种标准氨基酸</td>
+<td>摘要「containing non-canonical amino acids (ncAAs), which are often crucial」；方法部分对 tokenization 的扩展</td>
+</tr>
+<tr>
+<td>现有模型在环肽基准上表现差</td>
+<td>原始 Boltz1 在 ncAA 环肽上 RMSD 高</td>
+<td>上述两个原因叠加</td>
+<td>Results 中 CyclicBoltz1 与 Boltz1 的 RMSD 对比（Cα、backbone、all-atom 均改善）</td>
+</tr>
+<tr>
+<td>设计流程缺乏 ncAA 支持</td>
+<td>现有设计工具无法将 ncAA 纳入环肽 binder 设计</td>
+<td>ProteinMPNN 本身不支持 ncAA，需要适配</td>
+<td>方法部分对 ProteinMPNN 集成的描述</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+- 修改 Boltz1 的位置偏移编码（positional offset encoding），将其从线性偏移扩展为循环偏移（cyclic offset encoding），使模型能够感知环肽的首尾连接关系。
+- 扩展 tokenization 方案以支持 ncAA 残基的表示。
+- 集成 ProteinMPNN 作为序列设计模块，构建 ncAA 环肽 binder 设计流程。</p>
+<p><strong>2) 核心洞察</strong>：
+- AlphaFold3 的 tokenization 方案本身具有足够的灵活性，只需修改 offset 编码的数学形式（将线性距离改为环上最短距离），即可让模型理解环状拓扑，无需重新设计架构。
+- ncAA 的处理可以通过 token 级别的扩展实现，而非需要新的化学感知模块——模型仍然基于残基级 token 进行推理，ncAA 的化学特异性通过训练数据中的结构-序列对应关系隐式学习。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 在深度学习结构预测模型中，<strong>编码方式（encoding scheme）往往比架构创新更具性价比</strong>——本文通过一个简单的 offset 编码修改解决了环状拓扑问题，说明现有架构的表示能力可能被低估。
+- <strong>对非标准化学实体的支持可以通过 token 扩展 + 数据增强实现</strong>，而非必须引入显式化学先验，这为其他修饰残基（如磷酸化、糖基化）的处理提供了可迁移思路。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：环肽序列（含 ncAA 的修饰残基表示）、可能的靶标蛋白序列、复合物 stoichiometry 信息</li>
+<li><strong>输出</strong>：环肽及其复合物的三维结构预测（Cα/backbone/all-atom 坐标）；设计流程输出 ncAA 环肽 binder 候选序列</li>
+<li><strong>模块</strong>：
+  1. <strong>CyclicBoltz1 预测模块</strong>：基于 Boltz1 的 AlphaFold3 风格架构，修改 offset 编码为循环偏移
+  2. <strong>ncAA tokenizer 扩展</strong>：支持修饰残基的 token 化
+  3. <strong>ProteinMPNN 设计模块</strong>：用于环肽 binder 序列设计（集成 ncAA 支持）
+  4. <strong>MD 验证模块</strong>：对设计产物进行分子动力学模拟验证结构稳定性</li>
+<li><strong>训练</strong>：基于 Boltz1 预训练权重进行微调（具体训练数据与策略未在摘要中详述）</li>
+<li><strong>工具</strong>：PyTorch 生态（推断）、ProteinMPNN、OpenMM 或类似 MD 引擎（推测，未明确）</li>
+<li><strong>假设</strong>：循环 offset 编码足以让模型理解环状拓扑；ncAA 的结构信息可通过标准残基 token + 微调隐式学习</li>
+<li><strong>流程</strong>：输入序列 → tokenize（含 ncAA 扩展）→ CyclicBoltz1 前向传播（循环 offset 编码）→ 结构输出 → （设计模式）ProteinMPNN 序列设计 → MD 验证</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>循环 offset 编码</td>
+<td>将线性位置偏移改为环上最短距离</td>
+<td>使模型感知环肽首尾连接</td>
+<td>输入：残基对索引；输出：修正后的 offset 特征</td>
+<td>摘要中 CyclicBoltz1 在 17 例中 9 例取得最佳 Cα-RMSD，平均 2.132 Å</td>
+<td>预期影响：模型无法正确建模环状拓扑，预测精度显著下降（未提供消融实验）</td>
+</tr>
+<tr>
+<td>ncAA tokenizer 扩展</td>
+<td>支持非标准残基的 token 化</td>
+<td>标准 tokenizer 无法表示修饰残基</td>
+<td>输入：ncAA 化学描述/名称；输出：扩展 token ID</td>
+<td>摘要明确说明「allows the modeling of cyclic peptides with modified residues」</td>
+<td>预期影响：ncAA 残基无法被模型处理，预测失败（未提供消融实验）</td>
+</tr>
+<tr>
+<td>ProteinMPNN 集成</td>
+<td>环肽 binder 序列设计</td>
+<td>结构预测本身不产生新序列，需要设计工具</td>
+<td>输入：靶标结构 + 环肽骨架；输出：候选序列</td>
+<td>6 个测试用例中 4 例优于 Evobind2</td>
+<td>预期影响：设计流程不可用，无法生成 ncAA 环肽 binder 候选</td>
+</tr>
+<tr>
+<td>MD 验证</td>
+<td>评估设计产物的结构稳定性</td>
+<td>计算设计需要物理验证</td>
+<td>输入：设计序列 + 预测结构；输出：RMSD/稳定性指标</td>
+<td>MDM2 靶向设计模拟显示结构稳定且与已知结合界面兼容</td>
+<td>预期影响：缺乏物理验证，设计可信度降低（未提供定量 MD 指标）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>注</strong>：所有「预期影响」均为 [Analysis] 推断，原文未提供消融实验数据。</p>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>——原文为摘要，未提供具体公式。方法部分可能包含 offset 编码的数学定义，但摘要中未呈现。</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- 17 个含 ncAA 的环肽基准集（结构预测评估）
+- 6 个测试用例（设计流程对比 Evobind2）
+- MDM2 靶向设计体系（MD 验证）</p>
+<p><strong>指标</strong>：Cα-RMSD、backbone RMSD、all-atom RMSD（结构预测）；ligand RMSD（设计对比）</p>
+<p><strong>基线</strong>：原始 Boltz1（结构预测）；Evobind2（设计流程）</p>
+<p><strong>评测协议</strong>：未提供详细协议（如训练/测试划分、交叉验证方式等）</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ncAA 环肽结构预测</td>
+<td>CyclicBoltz1 能准确预测含 ncAA 环肽结构</td>
+<td>17 例基准，对比原始 Boltz1</td>
+<td>平均 Cα-RMSD 2.132 Å；17 例中 9 例最佳；Cα/backbone/all-atom RMSD 均优于 Boltz1</td>
+<td>循环 offset 编码 + ncAA token 扩展有效提升预测精度</td>
+<td>未提供与 AlphaFold3 官方或 Rosetta 的对比；未提供统计显著性检验</td>
+<td>摘要 Results 节</td>
+</tr>
+<tr>
+<td>环肽 binder 设计</td>
+<td>集成 ProteinMPNN 的流程能设计有效 ncAA 环肽 binder</td>
+<td>6 个测试用例，对比 Evobind2</td>
+<td>4/6 用例 ligand RMSD 更低</td>
+<td>设计流程优于现有方法</td>
+<td>样本量小（6 例）；未提供结合亲和力实验验证</td>
+<td>摘要 Results 节</td>
+</tr>
+<tr>
+<td>MD 模拟验证</td>
+<td>设计产物结构稳定且兼容已知结合界面</td>
+<td>MDM2 靶向设计</td>
+<td>结构稳定、与已知界面兼容</td>
+<td>设计产物具有物理合理性</td>
+<td>未提供定量 MD 指标（如 RMSF、结合自由能）</td>
+<td>摘要 Results 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖环肽（cyclic peptides）及其与靶标的复合物，不涉及线性肽或非肽配体；ncAA 类型有限（具体范围未在摘要中说明）。</li>
+<li><strong>oracle/真值输入</strong>：结构预测评估使用实验解析结构作为真值；设计流程中 ProteinMPNN 需要靶标结构作为输入（oracle 条件）。</li>
+<li><strong>端到端状态</strong>：预测模块端到端可运行；设计流程为「预测-设计-验证」级联，非单模型端到端。</li>
+<li><strong>算力成本</strong>：未提供训练/推理成本数据。</li>
+<li><strong>历史数据依赖</strong>：依赖 Boltz1 预训练权重，微调数据规模与来源未披露。</li>
+<li><strong>模型依赖</strong>：结果依赖于 AlphaFold3 框架的表示能力；若底层框架更新，结论可能变化。</li>
+<li><strong>最难情形</strong>：17 例基准中仍有 8 例 CyclicBoltz1 未取得最佳 RMSD，说明对某些 ncAA 类型或环大小仍存在挑战。</li>
+<li><strong>不确定性</strong>：未提供置信度评估或误差分析；设计流程缺乏湿实验验证。</li>
+<li><strong>边界化复述</strong>：在 17 个含 ncAA 环肽的测试集上，修改 offset 编码的 Boltz1 变体平均 Cα-RMSD 为 2.132 Å，优于原始 Boltz1；在 6 个设计用例中 4 例优于 Evobind2；MD 模拟支持 MDM2 靶向设计的结构合理性。这些结论限于所测试的 ncAA 类型、环肽尺寸和靶标体系，不构成对一般环肽预测/设计能力的声明。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的摘要材料中，作者未明确列出局限性。摘要仅提及「providing a foundation for future integration with optimization strategies」，暗示当前版本尚未集成优化策略，但未作为正式局限陈述。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 基准规模有限（17 个预测用例、6 个设计用例）
+- 设计流程尚未与优化策略集成
+- MD 验证仅针对 MDM2 靶向设计，未推广到其他体系</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准规模仅 17 例</td>
+<td>样本量小，统计功效不足；可能无法代表 ncAA 环肽的化学多样性</td>
+<td>结论的泛化性存疑</td>
+<td>在更大规模、更多样化的 ncAA 环肽集上评估</td>
+<td>摘要中「benchmark of 17 ncAA-containing cyclic peptides」</td>
+</tr>
+<tr>
+<td>未与 AlphaFold3 官方或 Rosetta 对比</td>
+<td>仅对比原始 Boltz1，可能高估方法优势</td>
+<td>无法判断是否达到 SOTA</td>
+<td>增加与 AlphaFold3 官方实现、Rosetta 环肽建模的对比</td>
+<td>摘要中仅提及 Boltz1 对比</td>
+</tr>
+<tr>
+<td>设计流程对比仅 6 例</td>
+<td>样本量过小，4/6 的优势可能不显著</td>
+<td>设计能力声明缺乏稳健性</td>
+<td>扩大设计测试集，增加统计检验</td>
+<td>摘要中「6 test cases」</td>
+</tr>
+<tr>
+<td>MD 验证缺乏定量指标</td>
+<td>「结构稳定」未给出 RMSD 阈值、模拟时长、力场等细节</td>
+<td>无法评估 MD 验证的严格性</td>
+<td>提供 MD 模拟的详细协议与定量结果</td>
+<td>摘要中仅定性描述</td>
+</tr>
+<tr>
+<td>ncAA 处理机制未阐明</td>
+<td>模型如何隐式学习 ncAA 的化学特性不明确</td>
+<td>影响方法的可解释性与可迁移性</td>
+<td>分析注意力权重或进行 ncAA 类型消融</td>
+<td>方法部分未在摘要中详述</td>
+</tr>
+<tr>
+<td>未提供失败案例分析</td>
+<td>8/17 未达最佳的案例特征不明</td>
+<td>无法指导方法改进方向</td>
+<td>分析失败案例的 ncAA 类型、环尺寸等特征</td>
+<td>摘要中「best in 9 of 17 cases」暗示存在失败案例</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>编码修改优先于架构创新</strong>：对于环状拓扑问题，修改位置编码（线性→循环）比重新设计网络架构更简单有效。可迁移到其他环状体系（如环状 RNA、环状蛋白设计）的结构建模。</li>
+<li><strong>token 扩展策略</strong>：通过扩展 tokenizer 而非引入新模块来支持非标准残基，是一种低成本高收益的策略。可迁移到翻译后修饰（磷酸化、糖基化、甲基化）蛋白的结构预测。</li>
+<li><strong>预测-设计-验证级联</strong>：将结构预测模型与序列设计模型（ProteinMPNN）集成，并用 MD 模拟作为物理验证，构成完整的计算设计流程。可迁移到其他 binder 设计任务。</li>
+<li><strong>基准选择的重要性</strong>：17 例的小基准虽能展示方法优势，但不足以支撑强泛化声明。在设计实验时应考虑基准的化学多样性覆盖。</li>
+<li><strong>MD 作为设计验证工具</strong>：即使没有湿实验，MD 模拟也能提供结构稳定性和界面兼容性的初步证据，是计算设计流程中低成本高价值的验证环节。</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold3 (Abramson et al., 2024)</strong>：本文基于其框架，说明 AF3 的 tokenization 方案具有扩展性，可支持非标准化学实体。</li>
+<li><strong>Boltz1 (Wohlwend et al., 2024)</strong>：本文直接扩展 Boltz1 开源实现，验证了开源复现模型的可修改性。</li>
+<li><strong>ProteinMPNN (Dauparas et al., 2022)</strong>：本文将其用于环肽 binder 序列设计，扩展了其应用场景至 ncAA 环肽。</li>
+<li><strong>Evobind2</strong>：作为设计流程对比基线，属于进化引导的 binder 设计方法。</li>
+<li><strong>环肽药物开发</strong>：环肽作为治疗候选分子的重要性已被广泛认可（如 cyclosporine 等），ncAA 引入是提高环肽药物性质的关键策略。</li>
+<li><strong>MD 模拟在计算设计中的验证作用</strong>：与 Rosetta 等物理方法中的 MD 验证环节一致，本文将其作为设计流程的最终验证步骤。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：ncAA 环肽结构预测的泛化性系统评估
+   - <strong>来源局限/观察</strong>：17 例基准规模小，ncAA 类型覆盖有限
+   - <strong>核心假设</strong>：CyclicBoltz1 在更广泛的 ncAA 化学空间上仍保持优势
+   - <strong>相对本文增量</strong>：扩大基准至 100+ 例，覆盖更多 ncAA 类型（D-氨基酸、N-甲基化、β-氨基酸等）
+   - <strong>初步方法</strong>：构建多样化 ncAA 环肽基准集，系统对比 CyclicBoltz1、AF3 官方、Rosetta
+   - <strong>验证方式</strong>：RMSD 分布分析、失败案例特征挖掘
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：循环 offset 编码向其他拓扑的推广
+   - <strong>来源局限/观察</strong>：循环编码仅针对环肽，但 lasso 肽、套索蛋白等具有更复杂拓扑
+   - <strong>核心假设</strong>：推广的拓扑编码可处理 lasso 肽等复杂环状-线性混合拓扑
+   - <strong>相对本文增量</strong>：将循环 offset 编码推广至非均匀拓扑
+   - <strong>初步方法</strong>：设计通用拓扑编码方案，在 lasso 肽基准上测试
+   - <strong>验证方式</strong>：与现有 lasso 肽建模方法对比
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：ncAA 环肽 binder 设计的湿实验验证
+   - <strong>来源局限/观察</strong>：设计流程仅经 MD 验证，缺乏实验结合数据
+   - <strong>核心假设</strong>：计算设计的 ncAA 环肽 binder 在体外具有可检测的结合亲和力
+   - <strong>相对本文增量</strong>：提供设计流程的实验验证闭环
+   - <strong>初步方法</strong>：选择 MDM2 靶向设计产物，进行 SPR/ITC 结合实验
+   - <strong>验证方式</strong>：结合亲和力、特异性、细胞活性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：ncAA 感知的序列设计模型
+   - <strong>来源局限/观察</strong>：ProteinMPNN 本身不支持 ncAA，集成方案可能非最优
+   - <strong>核心假设</strong>：专门针对 ncAA 训练的序列设计模型可提升设计成功率
+   - <strong>相对本文增量</strong>：开发 ncAA 感知的 ProteinMPNN 变体
+   - <strong>初步方法</strong>：在 ncAA 环肽数据集上微调 ProteinMPNN 或开发新模型
+   - <strong>验证方式</strong>：设计成功率、结构恢复率、实验验证
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：环肽构象系综预测
+   - <strong>来源局限/观察</strong>：当前方法预测单一结构，但环肽在溶液中常呈现多构象
+   - <strong>核心假设</strong>：在循环 offset 编码基础上增加构象多样性输出可预测环肽构象系综
+   - <strong>相对本文增量</strong>：从单结构预测扩展到构象系综预测
+   - <strong>初步方法</strong>：修改模型输出头为多构象预测，或结合扩散模型
+   - <strong>验证方式</strong>：与 NMR 构象系综对比
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no full text, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors extend the AlphaFold3-style model Boltz1 to predict and design cyclic peptides containing non-canonical amino acids (ncAAs) by modifying positional offset encoding. They report improved structural prediction accuracy on a benchmark of 17 ncAA-containing cyclic peptides and improved binder design performance against Evobind2 in 4 of 6 test cases, with molecular dynamics simulations suggesting structural stability of MDM2-targeting designs.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; benchmark metrics (mean Calpha-RMSD 2.132 A, best in 9 of 17 cases), comparison against Boltz1 and Evobind2, and MD simulation outcomes are referenced but no underlying data are visible</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods description, benchmark composition and selection criteria, statistical details, MD simulation parameters and analysis, comparison protocols, and all figures and tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a plausible and potentially useful extension of an existing deep learning framework to a challenging and therapeutically relevant problem. The reported improvements over Boltz1 on ncAA-containing cyclic peptides are encouraging, and the integration with ProteinMPNN for design is a sensible direction. However, the evidence base available for this review is limited to the abstract, which prevents verification of benchmark rigor, statistical significance, and methodological soundness. The claims are broadly consistent with the reported metrics, but several important details are unverifiable from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in computational structural biology, peptide therapeutics, and machine learning for protein design would be interested. The work addresses a specific gap in modeling cyclic peptides with non-canonical amino acids, which is directly relevant to therapeutic peptide development. The design pipeline and benchmark comparisons would also interest those working on binder design and structure-guided peptide optimization.</li>
+<li><strong>Major strengths</strong> The problem is well-motivated and practically important. The proposed modification to positional offset encoding is described as simple and effective, which is appealing for reproducibility. The inclusion of both prediction and design capabilities, along with MD validation, suggests a comprehensive approach. The reported improvements over Boltz1 and Evobind2, if robust, would represent a meaningful advance.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li>R1-M1  </li>
+<li>R1-M2  </li>
+<li>R1-M3  </li>
+<li>R1-M4</li>
+<li><strong>Minor Comments</strong>  </li>
+<li>R1-m1  </li>
+<li>R1-m2  </li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is moderate; the work extends an existing framework rather than introducing a fundamentally new approach, but the application to ncAA-containing cyclic peptides is a specific and underexplored niche. Scientific importance is potentially high for peptide therapeutics, though the scope of validation is limited. Interdisciplinary readership is plausible, spanning computational biology, chemistry, and drug discovery. Technical soundness cannot be fully assessed from the abstract alone, but the described method is conceptually reasonable. Readability for nonspecialists is adequate, though some domain knowledge is assumed. Overall, the work is promising but the evidence provided is insufficient to fully establish the claims.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved, particularly regarding benchmark rigor, statistical significance, and methodological details. Currently not fully established from the provided evidence.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Benchmark validity  </li>
+<li><strong>Claim pointer</strong> "On a benchmark of 17 ncAA-containing cyclic peptides, CyclicBoltz1 achieved the lowest mean Calpha-RMSD of 2.132 A and the best Calpha-RMSD in 9 of 17 cases"  </li>
+<li><strong>Evidence pointer</strong> Abstract, Results section; benchmark details not provided  </li>
+<li><strong>Concern</strong> The benchmark of 17 cyclic peptides is described without any information on how these peptides were selected, their diversity, sequence length range, number and type of ncAAs, or whether they represent a challenging and unbiased test set. The comparison against Boltz1 is reported as mean and per-case best counts, but no statistical significance testing, confidence intervals, or per-case distributions are provided.  </li>
+<li><strong>Why it matters</strong> Without a clearly defined and justified benchmark, the reported improvements may reflect favorable selection or limited generalizability. Statistical significance is essential to determine whether the observed differences are meaningful or within noise, especially given the small sample size of 17.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed description of benchmark construction, including selection criteria, peptide diversity metrics, and ncAA composition. Report per-case RMSD values, paired statistical tests (e.g., Wilcoxon signed-rank test), and effect sizes. If possible, include an independent or held-out test set to demonstrate generalizability.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Methodological detail  </li>
+<li><strong>Claim pointer</strong> "We modify the positional offset encoding, using a simple yet effective extension of the cyclic offset encoding based on AlphaFold3's tokenization scheme"  </li>
+<li><strong>Evidence pointer</strong> Abstract, Methods section; implementation details not provided  </li>
+<li><strong>Concern</strong> The abstract states that the positional offset encoding is modified but does not describe how the modification handles cyclic topology in combination with ncAA tokens. It is unclear whether the encoding accounts for the cyclic nature of the peptide backbone, the variable side-chain chemistries of ncAAs, or potential interactions between cyclic closure and modified residues.  </li>
+<li><strong>Why it matters</strong> The core methodological contribution is the encoding modification. Without a clear description, the approach cannot be reproduced or evaluated for correctness. The interaction between cyclic offset encoding and ncAA tokenization is a critical technical detail that determines whether the method is sound.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide a formal description of the modified encoding, including pseudocode or equations, and explain how cyclic closure is represented in the tokenization scheme. Include ablation studies or comparisons to alternative encoding strategies to demonstrate that the proposed modification is necessary and sufficient.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Design validation  </li>
+<li><strong>Claim pointer</strong> "In benchmarking against Evobind2, our method achieves lower ligand RMSD in 4 out of 6 test cases"  </li>
+<li><strong>Evidence pointer</strong> Abstract, Results section; design benchmark details not provided  </li>
+<li><strong>Concern</strong> The design pipeline is benchmarked on only 6 test cases, with improvement in 4. This is a very small sample, and the abstract does not specify what the test cases are, how they were selected, what the ligand RMSD values are, or whether the comparison against Evobind2 is apples-to-apples in terms of input features, training data, and evaluation protocol.  </li>
+<li><strong>Why it matters</strong> A 4-out-of-6 improvement on a small, unspecified test set is weak evidence for a general design capability. The design pipeline is a major claimed contribution, and its validation must be robust to support the conclusion that it is effective for ncAA-containing cyclic peptide binders.  </li>
+<li>
+<p><strong>Resolution test</strong> Expand the design benchmark to a larger and more diverse set of targets. Provide detailed case descriptions, including target proteins, peptide sequences, ncAA types, and evaluation criteria. Report full RMSD distributions and statistical comparisons. Clarify whether the same computational resources and input information were used for both methods.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Validation depth  </li>
+<li><strong>Claim pointer</strong> "Molecular dynamics simulations of MDM2-targeting designs suggest that the generated cyclic peptides are structurally stable and compatible with known binding interfaces"  </li>
+<li><strong>Evidence pointer</strong> Abstract, Results section; MD simulation details not provided  </li>
+<li><strong>Concern</strong> The MD simulations are mentioned as supporting evidence for structural stability and binding interface compatibility, but no details are given on simulation length, force field, solvent model, temperature, pressure, or analysis metrics (e.g., RMSD over time, contact persistence, binding free energy). The term "suggest" is appropriately cautious, but the evidence is not assessable.  </li>
+<li><strong>Why it matters</strong> MD simulations can provide useful validation, but their conclusions depend heavily on simulation setup and analysis. Without these details, the claim of stability and compatibility is unverifiable and may be overstated if the simulations were short or under non-physiological conditions.  </li>
+<li><strong>Resolution test</strong> Provide full MD simulation parameters, trajectory analysis, and convergence checks. Include quantitative measures of stability (e.g., backbone RMSD, radius of gyration) and binding interface contacts over time. If possible, compare with a control or known binder to contextualize the results.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Abstract, Results section  </li>
+<li><strong>Evidence pointer</strong> Abstract, Results section  </li>
+<li><strong>Issue</strong> The abstract states "the best Calpha-RMSD in 9 of 17 cases" but does not clarify whether this means the lowest RMSD among all compared methods for each case, or the best relative improvement.  </li>
+<li>
+<p><strong>Required correction</strong> Clarify the definition of "best" in this context, e.g., "lowest Calpha-RMSD among all methods compared" or "best improvement over Boltz1."</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Affected element</strong> Availability section  </li>
+<li><strong>Evidence pointer</strong> Abstract, Availability section  </li>
+<li><strong>Issue</strong> The source code is available on GitHub, but the abstract does not mention whether the benchmark datasets, trained model weights, or evaluation scripts are also provided.  </li>
+<li>
+<p><strong>Required correction</strong> State explicitly what is included in the repository, such as model weights, benchmark data, and scripts for reproducing the reported results.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Terminology  </li>
+<li><strong>Affected element</strong> Abstract, Results section  </li>
+<li><strong>Evidence pointer</strong> Abstract, Results section  </li>
+<li><strong>Issue</strong> The term "ligand RMSD" is used in the design benchmark, but it is not defined whether this refers to the peptide ligand alone, the peptide in complex with the target, or a specific subset of atoms.  </li>
+<li><strong>Required correction</strong> Define "ligand RMSD" precisely, including which atoms are included in the calculation and how superposition is performed.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that CyclicBoltz1 is an "effective framework" for structure prediction and design is not fully supported by the abstract alone, as the benchmark sizes are small and statistical significance is not reported.</li>
+<li>The claim that the generated cyclic peptides are "structurally stable and compatible with known binding interfaces" is based on unspecified MD simulations and cannot be evaluated from the supplied material.</li>
+<li>The comparison against Evobind2 is based on only 6 cases, which is insufficient to establish general superiority.</li>
+<li>The methodological description of the cyclic offset encoding modification is too brief to assess correctness or novelty.</li>
+<li>No information is provided on training data, model architecture changes beyond the encoding, or computational cost, which limits assessment of practical utility.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

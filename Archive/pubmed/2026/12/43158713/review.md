@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose that machine-learned interatomic potentials (MACE-OFF) combined with a Bayesian surrogate-guided sampling method (BACH) provide an efficient and accurate approach for crystal structure prediction (CSP) of pi-extended organic molecules, outperforming a semiempirical tight-binding method in energy accuracy and successfully predicting experimental structures for a set of test molecules.
+- **Visible evidence base** Abstract text only; no numerical data, methodological details, or statistical analyses are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, computational details, benchmark datasets, uncertainty quantification, and code/data availability statements
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable contribution to the field of crystal structure prediction, addressing a real bottleneck for large, flexible pi-conjugated molecules. The proposed combination of a machine-learned potential with an active-learning surrogate is conceptually appealing and the reported success rate (21 of 22 searches) is striking. However, the abstract alone provides insufficient detail to assess the robustness of the methodology, the validity of the comparisons, or the generalizability of the claims. Several key technical aspects, including the treatment of polymorphs, the definition of "success," and the statistical significance of the results, remain unclear. The work is likely of interest to computational chemists and materials scientists, but the evidence base is too thin to establish the case at the level required for a high-impact journal.
+- **Who would be interested in the results, and why** Computational chemists and materials scientists working on organic crystal structure prediction, machine-learned interatomic potentials, and organic electronics. The work is also relevant to researchers developing surrogate-based optimization methods for materials discovery. The potential to predict polymorphs of pi-extended molecules is of direct interest to the organic semiconductor community.
+- **Major strengths** The problem addressed is important and timely. The proposed BACH method is a novel combination of existing tools (MACE-OFF potentials and Gaussian-process surrogates) applied to a challenging problem. The reported success rate across multiple blind searches is impressive, if reproducible. The comparison against a well-established semiempirical method (DFTB3-3ob-MBD) provides a useful benchmark.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "BACH predicts the experimental TMPA-An structure, reproducing its molecular packing to within a subangstrom deviation" and "BACH located the experimental structure in 21 of 22 searches"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports a high success rate but provides no definition of what constitutes a "successful" prediction. It is unclear whether success means finding the experimental structure as the global minimum, finding it within a certain energy window, or finding it at all during the search. The "subangstrom deviation" for TMPA-An is mentioned but no metric (e.g., RMSD over molecular positions, cell parameters, or powder pattern) is specified. Without these definitions, the success rate is not interpretable.
+  - **Why it matters** In CSP, the distinction between finding a structure and finding the thermodynamically most stable structure is critical. If BACH merely locates the experimental structure as one of many candidates, the claim of "prediction" is weakened. The lack of a clear success criterion undermines the central claim of the paper.
+  - **Resolution test** The authors must define the success metric (e.g., RMSD threshold, energy ranking) and report the energy ranking of the experimental structure among all predicted candidates for each of the 22 searches.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** "USPEX fails to locate the experimental structure" for TMPA-An, and BACH is introduced as a "blind search"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states that USPEX fails for TMPA-An but does not explain why. It is unclear whether the failure is due to the energy model (DFTB3-3ob-MBD), the search algorithm, or the computational budget. The comparison between USPEX and BACH is therefore confounded: BACH uses a different potential (MACE-OFF23) and a different search strategy. The claim that BACH overcomes the limitation of USPEX is not established without a controlled comparison.
+  - **Why it matters** The central methodological claim is that the combination of MACE-OFF and BACH is superior to existing approaches. Without isolating the contribution of the surrogate model from the change in potential, the reader cannot determine which component is responsible for the improved performance.
+  - **Resolution test** The authors should report USPEX results using MACE-OFF23 (or MACE-OFF24) on TMPA-An, and BACH results using DFTB3-3ob-MBD, to isolate the effects of the potential and the search algorithm.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability
+  - **Claim pointer** "In 22 blind searches on 21 further molecules, BACH located the experimental structure in 21 of 22 searches"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports results on 21 molecules but does not describe the diversity of this test set. It is unclear whether these molecules are similar in size, flexibility, or functional groups to TMPA-An, or whether they represent a broad range of pi-extended systems. The claim of generalizability is therefore not assessable.
+  - **Why it matters** If the test set is biased toward molecules with similar packing motifs or similar energy landscapes, the reported success rate may not transfer to other systems. The abstract's final claim of "an efficient alternative for the crystal structure prediction of large, flexible pi-extended molecular crystals" requires evidence of diversity in the test set.
+  - **Resolution test** The authors should provide a table of the 21 molecules with key descriptors (molecular weight, number of rotatable bonds, space group of the experimental structure) and discuss the range of packing motifs covered.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Statistical robustness
+  - **Claim pointer** "MACE-OFF24 reproduces the rVV10 relative lattice energies more closely and with less systematic bias than the tight-binding approach"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports that MACE-OFF24 outperforms DFTB3-3ob-MBD for three molecules (benzene, naphthalene, phenanthrene) but provides no quantitative metrics (e.g., mean absolute error, maximum error, correlation coefficient) or uncertainty estimates. With only three test systems, the statistical significance of this comparison is questionable.
+  - **Why it matters** The choice of energy model is foundational to the CSP workflow. If the superiority of MACE-OFF24 over DFTB3-3ob-MBD is not robustly established, the subsequent results may be built on a weak foundation.
+  - **Resolution test** The authors should report error metrics for each molecule and for the combined set, along with a discussion of whether the differences are within the expected accuracy of the reference method (rVV10).
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "blind search" is used but not defined. It is unclear whether this means the search was conducted without knowledge of the experimental structure, or whether it refers to a specific algorithmic feature.
+  - **Required correction** Define "blind search" in the methods section, clarifying whether the experimental structure was withheld during the search and only used for post-hoc validation.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Software and parameters
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions specific software (USPEX, LAMMPS, DFTB+) and methods (MACE-OFF23, MACE-OFF24, DFTB3-3ob-MBD, rVV10) but provides no version numbers, parameter settings, or convergence criteria.
+  - **Required correction** Provide full computational details in the methods section, including software versions, basis sets, k-point grids, and convergence thresholds.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Polymorph prediction
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that for 9,10-diphenylanthracene and phenazine, BACH located two polymorphs in a single search. It is unclear whether these are known polymorphs or new predictions, and whether they are energetically competitive with the experimental structure.
+  - **Required correction** Clarify whether the two polymorphs are previously known, and report their relative energies and structural similarity to the experimental form.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Accessibility
+  - **Affected element** Data availability
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** No statement is made about the availability of the BACH code, the MACE-OFF potentials, or the training data for the surrogate model.
+  - **Required correction** Include a data and code availability statement, as is standard for computational method papers.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (success criteria undefined), R1-M2 (confounded comparison between USPEX and BACH), R1-M3 (test set diversity not described), R1-M4 (insufficient statistical evidence for energy model comparison)
+- **Assessment against Nature-style criteria** 
+  - **Originality** The combination of a machine-learned potential with an active-learning surrogate for CSP is a novel contribution, though each component is established in its own field. The originality is moderate to high, but the abstract does not clearly articulate how this differs from prior surrogate-guided CSP approaches.
+  - **Scientific importance** The problem of CSP for large, flexible pi-conjugated molecules is of significant importance to organic electronics and pharmaceutical materials. If the method is robust, it could have broad impact. However, the importance is not fully established without evidence of generalizability beyond the reported test set.
+  - **Interdisciplinary readership** The work bridges machine learning, computational chemistry, and materials science. The abstract is written in a way that is accessible to these communities, but the lack of methodological detail limits its utility to readers who are not already experts in CSP.
+  - **Technical soundness** The technical approach is plausible, but the abstract provides insufficient detail to assess soundness. Key issues include the lack of success criteria, the confounded comparison, and the absence of uncertainty quantification.
+  - **Readability for nonspecialists** The abstract is reasonably clear for a specialist audience but uses jargon (e.g., "MACE-OFF," "rVV10," "Gaussian-process surrogate") without explanation. A nonspecialist would struggle to understand the significance of the results.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a promising approach with impressive reported results, but the lack of methodological detail and clear success criteria prevents a supportive recommendation. The authors should be encouraged to resubmit with a revised abstract and full manuscript that addresses the major concerns, particularly the definition of success, the controlled comparison, and the diversity of the test set.
+
+## Risk / unsupported claims
+- The claim that BACH "predicts" the experimental TMPA-An structure is unsupported without a definition of the success metric and the energy ranking of the predicted structure.
+- The claim that BACH located the experimental structure in 21 of 22 searches is unsupported without a description of the test set and the success criteria.
+- The claim that MACE-OFF24 is more accurate than DFTB3-3ob-MBD is unsupported without quantitative error metrics and uncertainty estimates.
+- The claim that the method is "efficient" is unsupported without any timing or computational cost data.
+- The claim that the method is applicable to "large, flexible" molecules is unsupported without evidence that the test set includes such molecules beyond TMPA-An.

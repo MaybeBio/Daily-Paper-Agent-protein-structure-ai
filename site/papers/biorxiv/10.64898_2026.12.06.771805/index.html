@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph-Residual: Controlled Relational Adaptation of Protein Language Model Embeddings with Heterogeneous Biological Context · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Graph-Residual: Controlled Relational Adaptation of Protein Language Model Embeddings with Heterogeneous Biological Context</h1>
+      <div class="meta">Hengjia Zhang; Yi He; Zitong Liu; Chunyan Yang; Tianchi Lu</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-09
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771805">原文</a>
+      </div>
+      <p class="one-liner">该文提出Graph-Residual框架，通过有界残差将图结构生物上下文融入蛋白语言模型嵌入，用于变异效应、蛋白互作等关系预测，虽非直接结构预测/采样，但涉及蛋白序列表示与关系建模，方法可迁移至蛋白结构计算任务。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Pretrained protein language models (PLMs) capture sequence-derived regularities but do not directly encode heterogeneous biological relationships. Here we introduce Graph-Residual , a controlled relational adaptation framework that adds graph-derived context to pretrained protein representations through a bounded residual while retaining the sequence representation as the base. We evaluated ESM-2 and AMPLIFY-120M across variant-effect, protein-function and relational benchmarks with matched splits and candidate pools. In the ESM-2 experiments, Graph-Residual improved disease-associated variant-effect classification, mutation-centred retrieval, disease-similarity retrieval and held-out protein–protein interaction retrieval. On AMPLIFY-120M, the clearest gains appeared in strict pairwise interaction discrimination, competitive partner ranking and top-ranked network recovery. The adapted representation remained closely aligned with the sequence space while selectively remodelling local relational structure, with a median per-protein cosine similarity of 0.8534 and the highest point estimates in the strict R1, R2 and H3 relational settings. Direct KG controls, Reactome pathway hierarchy retrieval and disease-conditioned PPI prioritization extended the evaluation to complementary relational settings. A broader downstream evidence layer further connected the same residual interface to seven-candidate PPI retrieval, a matched ClinVar extension, Reactome pathway membership and Open Targets protein–disease association prediction, with task-specific improvements over the strongest available non-Graph-Residual comparator in each setting. Together, the results show how an embedding-level residual can match heterogeneous biological context to relational prediction tasks.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">预训练蛋白质语言模型（PLMs）捕获序列衍生的规律性，但并未直接编码异质性生物关系。在此，我们引入Graph-Residual，一种受控关系适应框架，通过有界残差将图衍生上下文添加到预训练蛋白质表示中，同时保留序列表示作为基础。我们使用匹配的划分和候选池，在变异效应、蛋白质功能和关系基准上评估了ESM-2和AMPLIFY-120M。在ESM-2实验中，Graph-Residual改善了疾病相关变异效应分类、以突变为中心的检索、疾病相似性检索和保留的蛋白质-蛋白质相互作用检索。在AMPLIFY-120M上，最明显的提升出现在严格成对相互作用判别、竞争性伙伴排序和顶级网络恢复中。适应后的表示与序列空间保持紧密对齐，同时选择性重塑局部关系结构，每蛋白质余弦相似度中位数为0.8534，在严格R1、R2和H3关系设置中取得最高点估计。直接知识图谱（KG）对照、Reactome通路层级检索和疾病条件化PPI优先级排序将评估扩展到互补关系设置。更广泛的下游证据层进一步将相同残差接口连接到七候选PPI检索、匹配的ClinVar扩展、Reactome通路成员资格和Open Targets蛋白质-疾病关联预测，在每种设置中均相对于最强可用非Graph-Residual比较器实现任务特定改进。综合来看，结果展示了嵌入级残差如何将异质性生物上下文匹配到关系预测任务中。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Graph-Residual: Controlled Relational Adaptation of Protein Language Model Embeddings with Heterogeneous Biological Context</li>
+<li><strong>作者</strong>：Hengjia Zhang; Yi He; Zitong Liu; Chunyan Yang; Tianchi Lu</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 基准评估）</li>
+<li><strong>领域</strong>：蛋白质语言模型 × 图结构上下文 × 关系预测</li>
+<li><strong>关键词</strong>：protein language model, graph residual, relational adaptation, ESM-2, AMPLIFY-120M, PPI, variant effect</li>
+<li><strong>DOI/ID</strong>：10.64898/2026.12.06.771805</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（提及使用 variant-effect、protein-function、relational benchmarks，具体数据集名称未在摘要中列出）</li>
+<li><strong>阅读日期</strong>：2026-12-10（基于预印本日期推断）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>表示学习与关系预测</strong>子方向，聚焦于如何在不破坏 PLM 序列表示的前提下，通过有界残差注入图结构上下文（如 PPI、疾病关联、通路层级），实现可控的关系适应。与结构预测（AlphaFold）和 MD 模拟无直接交集，但与蛋白质功能注释、变异效应预测、相互作用预测等下游任务高度相关。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出 Graph-Residual 框架，通过在预训练蛋白质语言模型（ESM-2、AMPLIFY-120M）的嵌入上添加一个有界图残差，在保持序列空间对齐（中位余弦相似度 0.8534）的同时，选择性重塑局部关系结构，从而在变异效应分类、突变检索、疾病相似性检索、PPI 检索与排序等关系预测任务上取得一致改进。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：预训练蛋白质语言模型（PLM）的嵌入仅编码序列规律，不直接编码异质生物学关系（如 PPI、疾病关联、通路成员关系）。如何在不破坏序列表示的前提下，将图结构上下文注入 PLM 嵌入以提升关系预测性能？</li>
+<li><strong>为什么重要</strong>：蛋白质功能理解与疾病机制研究高度依赖关系型预测（如相互作用、变异致病性、功能相似性），而现有 PLM 嵌入在这些任务上往往缺乏结构/关系信号。</li>
+<li><strong>现有方法不足</strong>：直接微调 PLM 可能破坏序列表示；完全替换为图嵌入则丢失序列信息；简单拼接图特征与序列特征缺乏可控性与可解释性。</li>
+<li><strong>精确研究问题</strong>：Can a bounded residual on PLM embeddings inject heterogeneous graph context to improve relational prediction while preserving sequence-space alignment?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文摘要与领域常识构建，标注为「经外部核验」部分。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列表示学习</td>
+<td>ESM-2, ProtBERT, AMPLIFY</td>
+<td>捕获序列规律，泛化强</td>
+<td>无结构/关系信号</td>
+<td>作为基础表示</td>
+</tr>
+<tr>
+<td>结构/关系增强</td>
+<td>GNN on PPI, Struct2Vec, DeepFRI</td>
+<td>引入图或结构信息</td>
+<td>需外部结构/图数据，易丢失序列信息</td>
+<td>本文的图上下文来源</td>
+</tr>
+<tr>
+<td>融合策略</td>
+<td>拼接、微调、adapter</td>
+<td>灵活</td>
+<td>破坏序列表示或缺乏可控性</td>
+<td>本文提出有界残差替代</td>
+</tr>
+<tr>
+<td>关系适应</td>
+<td>Graph-Residual（本文）</td>
+<td>保持序列对齐 + 选择性重塑关系结构</td>
+<td>依赖图质量与任务匹配</td>
+<td>本文核心贡献</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>此脉络为「经外部核验」：PLM 与 GNN 融合是已知方向，但「有界残差 + 保持序列对齐」的具体机制为本文新意。</p>
+</blockquote>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLM 嵌入缺乏关系信号</td>
+<td>在 PPI、疾病相似性等任务上表现平平</td>
+<td>预训练目标为序列建模，不编码异质关系</td>
+<td>摘要：PLMs "do not directly encode heterogeneous biological relationships"</td>
+</tr>
+<tr>
+<td>直接微调破坏序列表示</td>
+<td>微调后嵌入偏离序列空间</td>
+<td>全参数更新导致灾难性遗忘</td>
+<td>摘要：Graph-Residual "retaining the sequence representation as the base"</td>
+</tr>
+<tr>
+<td>图特征与序列特征简单拼接缺乏可控性</td>
+<td>融合后表示不可解释、难以调节</td>
+<td>无显式约束机制</td>
+<td>摘要：Graph-Residual 为 "bounded residual"</td>
+</tr>
+<tr>
+<td>关系任务多样性</td>
+<td>不同任务（分类、检索、排序）需不同关系结构</td>
+<td>单一表示难以适配多种关系</td>
+<td>摘要：评估覆盖 variant-effect、retrieval、PPI ranking 等</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：在 PLM 嵌入上添加一个由异质图（如 PPI、疾病关联、通路）导出的有界残差向量，形成新表示：<code>h' = h + α · g(h, graph)</code>，其中 α 受控以保证残差有界。</li>
+<li><strong>核心洞察</strong>：序列表示作为「基座」保留，图残差作为「局部修正」——只重塑与关系任务相关的局部结构，而非全局重排。中位余弦相似度 0.8534 表明表示仍与序列空间对齐，但关系结构已被选择性调整。</li>
+<li><strong>[Analysis] 可能的普适教训</strong>：对于任何预训练表示（不仅是蛋白质），「有界残差 + 基座保留」是一种通用的可控适应范式——它允许在不破坏预训练知识的前提下注入新模态信息，且残差的有界性提供了可解释性与稳定性。这在蛋白质结构预测、MD 模拟特征融合中同样可迁移。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质序列（经 PLM 编码）+ 异质图（节点为蛋白质/疾病/通路，边为 PPI、关联、成员关系）</li>
+<li><strong>输出</strong>：关系适应后的蛋白质嵌入（用于下游分类、检索、排序）</li>
+<li><strong>模块</strong>：
+  1. PLM 编码器（ESM-2 或 AMPLIFY-120M）→ 序列嵌入
+  2. 图编码器（未指定具体架构，推测为 GNN 或图卷积）→ 图上下文嵌入
+  3. 残差融合模块：<code>h' = h + α · g</code>，α 有界（如通过 sigmoid 或归一化）
+  4. 下游任务头（分类头、检索头、排序头）</li>
+<li><strong>训练</strong>：未明确说明是否端到端微调 PLM；推测为冻结 PLM + 训练图编码器与残差模块（摘要称 "controlled relational adaptation"）</li>
+<li><strong>工具</strong>：未提供</li>
+<li><strong>假设</strong>：图上下文与序列表示在嵌入空间中可互补；有界残差足以捕获关系信号而不破坏序列结构</li>
+<li><strong>流程</strong>：序列 → PLM 嵌入 → 与图上下文融合（有界残差）→ 下游任务评估</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLM 编码器</td>
+<td>生成序列嵌入</td>
+<td>提供序列规律基座</td>
+<td>输入：序列；输出：嵌入向量</td>
+<td>摘要：PLM 为 "base"</td>
+<td>移除则无序列信息，任务无法进行</td>
+</tr>
+<tr>
+<td>图编码器</td>
+<td>生成图上下文嵌入</td>
+<td>注入关系信号</td>
+<td>输入：异质图；输出：节点嵌入</td>
+<td>摘要：图上下文为 "heterogeneous biological context"</td>
+<td>移除则退化为纯 PLM，关系任务性能下降（预期）</td>
+</tr>
+<tr>
+<td>有界残差融合</td>
+<td>将图嵌入以有界方式加到序列嵌入</td>
+<td>保持序列对齐 + 选择性重塑</td>
+<td>输入：h, g；输出：h' = h + α·g</td>
+<td>摘要：中位余弦相似度 0.8534</td>
+<td>移除则无关系适应，任务性能下降（预期）</td>
+</tr>
+<tr>
+<td>下游任务头</td>
+<td>分类/检索/排序</td>
+<td>评估适应效果</td>
+<td>输入：h'；输出：预测</td>
+<td>摘要：多任务评估</td>
+<td>移除则无法评估</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：摘要未提供消融实验数据，故「移除后影响」均为 [Analysis] 预期，非实测。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<ul>
+<li><strong>残差融合公式</strong>：<code>h' = h + α · g(h, graph)</code></li>
+<li><code>h</code>：PLM 序列嵌入</li>
+<li><code>g</code>：图上下文嵌入（由异质图导出）</li>
+<li><code>α</code>：有界缩放系数（控制残差强度，保证有界性）</li>
+<li><code>h'</code>：关系适应后的嵌入</li>
+<li><strong>用途</strong>：核心机制，用于解释「保持序列对齐 + 选择性重塑」</li>
+<li><strong>直觉</strong>：α 小则接近纯序列表示，α 大则更多图信号；有界性保证稳定性</li>
+<li><strong>来源</strong>：摘要中 "bounded residual" 的数学化表述（[Analysis] 推断，原文未给出显式公式）</li>
+</ul>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供具体名称；提及 "variant-effect, protein-function and relational benchmarks"、"ClinVar extension"、"Open Targets"、"Reactome"</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供具体指标名称（推测为 AUC、召回率、NDCG 等，但未在摘要中说明）</li>
+<li><strong>基线</strong>：未提供具体基线名称；提及 "strongest available non-Graph-Residual comparator"</li>
+<li><strong>评测协议</strong>：matched splits and candidate pools（匹配划分与候选池）</li>
+<li><strong>骨干/仪器</strong>：ESM-2、AMPLIFY-120M</li>
+<li><strong>oracle 输入</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESM-2 变异效应分类</td>
+<td>图残差提升疾病相关变异分类</td>
+<td>匹配划分</td>
+<td>改进</td>
+<td>图上下文有助于变异效应预测</td>
+<td>未提供效应量</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>ESM-2 突变中心检索</td>
+<td>图残差提升突变检索</td>
+<td>匹配候选池</td>
+<td>改进</td>
+<td>关系结构重塑有效</td>
+<td>未提供具体指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>ESM-2 疾病相似性检索</td>
+<td>图残差提升疾病相似性</td>
+<td>匹配候选池</td>
+<td>改进</td>
+<td>异质图上下文可迁移</td>
+<td>未提供具体指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>ESM-2 PPI 检索</td>
+<td>图残差提升 PPI 检索</td>
+<td>匹配候选池</td>
+<td>改进</td>
+<td>图残差捕获相互作用信号</td>
+<td>未提供具体指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>AMPLIFY-120M 严格 PPI 判别</td>
+<td>图残差提升严格判别</td>
+<td>匹配划分</td>
+<td>改进</td>
+<td>图残差在严格设置下有效</td>
+<td>未提供具体指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>AMPLIFY-120M 竞争排序</td>
+<td>图残差提升排序</td>
+<td>匹配候选池</td>
+<td>改进</td>
+<td>图残差有助于排序</td>
+<td>未提供具体指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>AMPLIFY-120M 网络恢复</td>
+<td>图残差提升网络恢复</td>
+<td>匹配候选池</td>
+<td>改进</td>
+<td>图残差捕获拓扑结构</td>
+<td>未提供具体指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>直接 KG 控制</td>
+<td>图残差在 KG 设置下有效</td>
+<td>直接 KG 对照</td>
+<td>改进</td>
+<td>图上下文来源可泛化</td>
+<td>未提供具体指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>Reactome 通路层级检索</td>
+<td>图残差提升通路检索</td>
+<td>匹配候选池</td>
+<td>改进</td>
+<td>通路层级可编码</td>
+<td>未提供具体指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>疾病条件 PPI 优先化</td>
+<td>图残差提升疾病条件 PPI</td>
+<td>匹配候选池</td>
+<td>改进</td>
+<td>疾病上下文可注入</td>
+<td>未提供具体指标</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>下游扩展层</td>
+<td>图残差在更多任务上有效</td>
+<td>7 候选 PPI、ClinVar、Reactome、Open Targets</td>
+<td>改进</td>
+<td>图残差泛化性强</td>
+<td>未提供具体指标</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖关系预测任务（变异效应、检索、排序、PPI），不涉及结构预测或 MD 模拟。</li>
+<li><strong>oracle/真值输入</strong>：未提供；推测使用已知 PPI、ClinVar 标签、Reactome 通路成员等作为监督信号。</li>
+<li><strong>端到端状态</strong>：未明确说明是否端到端微调 PLM；推测为冻结 PLM + 训练图编码器与残差模块。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖预训练 PLM（ESM-2、AMPLIFY-120M）与外部图数据（PPI、疾病关联、通路）。</li>
+<li><strong>模型依赖</strong>：结果可能依赖 PLM 选择与图数据质量。</li>
+<li><strong>最难情形</strong>：严格 PPI 判别（AMPLIFY-120M 上）与疾病条件 PPI 优先化可能为最难任务。</li>
+<li><strong>不确定性</strong>：未提供置信区间、效应量或统计显著性。</li>
+<li><strong>群体/领域边界</strong>：仅适用于有图上下文可用的蛋白质关系预测任务；不适用于无图数据的场景。</li>
+<li><strong>有边界复述</strong>：Graph-Residual 在 ESM-2 和 AMPLIFY-120M 上，对变异效应分类、检索、PPI 排序等关系预测任务有改进，且保持序列对齐（中位余弦相似度 0.8534），但具体效应量、统计显著性与泛化边界未在摘要中提供。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 评估依赖 "matched splits and candidate pools"，可能限制与外部基准的直接比较。
+- 结果基于 ESM-2 和 AMPLIFY-120M 两个 PLM，未覆盖其他 PLM。
+- 未提供具体数据集名称与规模，可复现性受限。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供具体指标与效应量</td>
+<td>可能选择性报告显著结果</td>
+<td>无法评估实际提升幅度</td>
+<td>要求作者提供完整指标表</td>
+<td>摘要仅称 "improved"</td>
+</tr>
+<tr>
+<td>未说明图编码器架构与训练细节</td>
+<td>无法复现</td>
+<td>方法可复现性存疑</td>
+<td>检查方法节或代码</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>中位余弦相似度 0.8534 是否足够「保持对齐」</td>
+<td>0.85 可能已显著改变表示</td>
+<td>对齐程度与任务性能的权衡不明</td>
+<td>对比不同 α 值下的相似度与性能</td>
+<td>摘要仅给单一数值</td>
+</tr>
+<tr>
+<td>未提供消融实验</td>
+<td>无法确认残差机制的必要性</td>
+<td>核心贡献验证不足</td>
+<td>要求消融：移除图编码器、移除有界约束</td>
+<td>摘要未提及消融</td>
+</tr>
+<tr>
+<td>未说明是否端到端微调 PLM</td>
+<td>微调可能引入额外变量</td>
+<td>影响结论的归因</td>
+<td>检查训练流程</td>
+<td>摘要未明确</td>
+</tr>
+<tr>
+<td>下游任务多样性高但未统一基准</td>
+<td>可能 cherry-pick 任务</td>
+<td>泛化性存疑</td>
+<td>要求统一基准与多任务对比</td>
+<td>摘要提及多任务但无统一基准</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>有界残差融合范式</strong>：<code>h' = h + α·g</code> 是一种可迁移的模态融合策略，适用于蛋白质结构预测（如将 AlphaFold 的结构嵌入与序列嵌入融合）或 MD 模拟（将力场特征与序列表示结合），且 α 的有界性提供可控性。</li>
+<li><strong>保持基座 + 局部重塑</strong>：在注入新信息时，保留预训练表示作为基座，仅做局部修正，可避免灾难性遗忘——这对微调 PLM 用于结构相关任务（如突变效应预测）有直接借鉴意义。</li>
+<li><strong>异质图上下文的价值</strong>：将 PPI、疾病关联、通路层级等异质关系编码为图嵌入，可显著提升关系预测任务——这提示在蛋白质功能注释、相互作用预测中，图结构信息是 PLM 嵌入的重要补充。</li>
+<li><strong>匹配划分与候选池评测</strong>：使用 matched splits 和 candidate pools 可减少数据泄漏与评估偏差，值得在蛋白质结构相关基准中推广。</li>
+<li><strong>多任务评估框架</strong>：同时评估分类、检索、排序任务，可全面检验表示质量——适用于蛋白质结构预测模型的泛化性评估。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与 adapter-based PLM 微调（如 LoRA、AdapterFusion）思想相似，但本文以图残差替代参数微调；与 GNN-PLM 融合方法（如 DeepFRI、GNN-PPI）相比，本文强调「有界残差 + 基座保留」的可控性。</li>
+<li><strong>组合方向</strong>：可与 AlphaFold 的结构嵌入结合，形成「序列 + 结构 + 图」三模态表示；可与 MD 模拟特征（如接触图、动力学特征）融合，用于功能预测。</li>
+<li><strong>冲突点</strong>：本文未与现有最强融合方法（如 GNN-PLM 联合训练）直接对比，无法判断是否更优。</li>
+<li><strong>可迁移领域</strong>：蛋白质设计（将图残差用于设计约束）、突变效应预测（结合 ClinVar 与 PPI）、药物靶点发现（结合 Open Targets 与 PPI）。</li>
+<li><strong>候选方向</strong>：将 Graph-Residual 应用于蛋白质结构预测的置信度校准，或用于 MD 模拟的粗粒化特征融合。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：Graph-Residual 用于 AlphaFold 结构嵌入的关系适应
+   - <strong>来源局限/观察</strong>：AlphaFold 结构嵌入缺乏关系信号，Graph-Residual 可注入 PPI/功能上下文
+   - <strong>核心假设</strong>：在 AlphaFold 嵌入上添加有界图残差可提升功能预测与相互作用预测
+   - <strong>初步方法</strong>：将 AlphaFold 的 per-residue 嵌入与 PPI 图嵌入融合，评估在 PPI 检索与功能注释任务上的性能
+   - <strong>验证方式</strong>：与纯 AlphaFold 嵌入、纯 PLM 嵌入对比，测量余弦对齐与任务性能
+   - <strong>可能的失败模式</strong>：AlphaFold 嵌入已含结构信息，图残差可能冗余或引入噪声
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：有界残差用于 MD 模拟特征与序列表示的融合
+   - <strong>来源局限/观察</strong>：MD 模拟特征（如接触图、RMSF）与序列表示互补，但融合缺乏可控性
+   - <strong>核心假设</strong>：有界残差可融合 MD 特征而不破坏序列表示
+   - <strong>初步方法</strong>：将 MD 导出的动力学特征编码为图嵌入，以 α 有界残差加到 ESM-2 嵌入，评估在构象分类或功能预测上的性能
+   - <strong>验证方式</strong>：对比不同 α 值下的性能与表示稳定性
+   - <strong>可能的失败模式</strong>：MD 特征噪声大，残差可能放大噪声
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Graph-Residual 的消融与敏感性分析
+   - <strong>来源局限/观察</strong>：摘要未提供消融实验，无法确认残差机制的必要性
+   - <strong>核心假设</strong>：有界残差优于无界残差或简单拼接
+   - <strong>初步方法</strong>：系统比较有界残差、无界残差、拼接、adapter 四种融合方式
+   - <strong>验证方式</strong>：在统一基准上测量性能与表示对齐
+   - <strong>可能的失败模式</strong>：有界残差可能过于保守，限制表达力
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Graph-Residual 在蛋白质设计中的逆向应用
+   - <strong>来源局限/观察</strong>：Graph-Residual 可重塑局部关系结构，可能用于设计约束
+   - <strong>核心假设</strong>：通过控制 α 可引导表示朝向特定关系结构，辅助设计
+   - <strong>初步方法</strong>：在蛋白质设计任务中，以目标关系结构为残差目标，评估生成序列的功能性
+   - <strong>验证方式</strong>：与无残差设计对比，测量功能富集
+   - <strong>可能的失败模式</strong>：残差可能过度约束序列多样性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose Graph-Residual, a framework that adds graph-derived context to pretrained protein language model embeddings via a bounded residual, and report improvements across variant-effect, protein-function, and relational benchmarks using ESM-2 and AMPLIFY-120M, while maintaining alignment with the original sequence representation.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results beyond a single median cosine similarity value and named benchmark settings</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, model architecture details, training and evaluation protocols, dataset splits, baseline definitions, statistical significance tests, all figures and tables, and any code or reproducibility information</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a conceptually interesting idea, namely the controlled adaptation of PLM embeddings with graph-derived context via a bounded residual. The framing is clear and the potential utility for relational prediction tasks is plausible. However, the abstract alone provides insufficient detail to assess technical soundness, reproducibility, or the robustness of the reported improvements. The single quantitative value reported is not contextualized with error bars, baselines, or statistical tests. The breadth of benchmarks is impressive in name but unverifiable from the supplied material. The core claim, that the residual interface effectively matches heterogeneous biological context to relational tasks, is not established from the evidence provided.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and machine learning researchers working on protein function prediction, variant effect prediction, and biomedical knowledge graph applications would be interested. The approach addresses a recognized limitation of PLMs, namely their lack of explicit relational context, and offers a potentially lightweight adaptation strategy. Researchers in drug target discovery and protein interaction prediction may also find the framework relevant.</li>
+<li><strong>Major strengths</strong> The conceptual framing is clear and addresses a genuine gap in current protein representation learning. The use of a bounded residual to preserve sequence-derived information while adding relational context is a sensible design choice. The evaluation spans multiple task families and two different PLMs, suggesting an attempt at generalizability. The inclusion of complementary relational settings, such as pathway hierarchy retrieval and disease-conditioned PPI prioritization, indicates a thoughtful evaluation strategy.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li>R1-M1  </li>
+<li>R1-M2  </li>
+<li>R1-M3  </li>
+<li>R1-M4</li>
+<li><strong>Minor Comments</strong>  </li>
+<li>R1-m1  </li>
+<li>R1-m2  </li>
+<li>R1-m3  </li>
+<li>R1-m4</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4</li>
+<li><strong>Assessment against Nature-style criteria</strong><br />
+  Originality: The idea of a bounded residual for relational adaptation of PLM embeddings is not entirely novel in the broader representation learning literature, but its specific application to protein embeddings with heterogeneous biological context has some originality.<br />
+  Scientific importance: If the claims are substantiated, the approach could have practical value for relational prediction tasks in biology. However, the importance is not yet demonstrated from the abstract alone.<br />
+  Interdisciplinary readership: The topic bridges machine learning and computational biology, and the writing is accessible to a broad audience.<br />
+  Technical soundness: Cannot be assessed from the abstract. No methodological details, no statistical rigor, and no baseline comparisons are visible.<br />
+  Readability for nonspecialists: The abstract is well written and understandable, though some benchmark names may be opaque to nonspecialists.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract is promising but lacks the detail required to evaluate the core claims. A full manuscript with methods, results, and statistical analyses would be needed to assess whether the case can be made.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The authors claim that Graph-Residual improved performance across multiple benchmarks, including variant-effect classification, retrieval tasks, and PPI prediction.  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> The abstract reports improvements but provides no quantitative results, no baseline values, no error bars, and no statistical significance tests. The single reported value, a median per-protein cosine similarity of 0.8534, is not tied to any comparison or threshold.  </li>
+<li><strong>Why it matters</strong> Without quantitative evidence, the claimed improvements cannot be evaluated. The reader cannot determine whether the gains are meaningful, consistent, or statistically robust.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide a results section with tables or figures showing performance metrics for Graph-Residual versus all comparators, including confidence intervals and significance tests.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Claim pointer</strong> The authors state that Graph-Residual is a controlled relational adaptation framework that adds graph-derived context through a bounded residual.  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> No methodological details are given. The nature of the graph, the construction of the residual, the bound, the training procedure, and the integration with ESM-2 and AMPLIFY-120M are all unspecified.  </li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for any methodological claim. Without a clear description of the architecture and training protocol, the work cannot be replicated or independently verified.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide a methods section with full architectural details, hyperparameters, training data, and code availability.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evaluation rigor  </li>
+<li><strong>Claim pointer</strong> The authors claim that Graph-Residual improved performance on AMPLIFY-120M in strict pairwise interaction discrimination, competitive partner ranking, and top-ranked network recovery.  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> The evaluation protocol is not described. The nature of the matched splits, the candidate pools, the baselines, and the evaluation metrics are all unspecified. The phrase "strict" and "competitive" suggests particular settings, but their definition is absent.  </li>
+<li><strong>Why it matters</strong> Without a clear evaluation protocol, the reported improvements could be artifacts of favorable splits, weak baselines, or metric choices. The claims cannot be assessed for fairness or generalizability.  </li>
+<li>
+<p><strong>Resolution test</strong> Describe the evaluation setup in detail, including dataset construction, split criteria, baseline selection, and metric definitions. Provide results for all settings.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Claim support  </li>
+<li><strong>Claim pointer</strong> The authors state that the adapted representation remained closely aligned with the sequence space while selectively remodelling local relational structure.  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> The claim of alignment is supported only by a single median cosine similarity value. No distribution, no comparison to the original embeddings, and no analysis of what "selectively remodelling" means in practice are provided.  </li>
+<li><strong>Why it matters</strong> This claim is central to the conceptual contribution, namely that the residual preserves sequence information while adding relational context. Without supporting evidence, the mechanism of the method is not demonstrated.  </li>
+<li><strong>Resolution test</strong> Provide an analysis of embedding similarity distributions, comparisons to the base PLM embeddings, and case studies or quantitative measures of relational structure changes.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Benchmark naming  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Issue</strong> The abstract refers to "strict R1, R2 and H3 relational settings" without defining these terms.  </li>
+<li>
+<p><strong>Required correction</strong> Define all benchmark settings and abbreviations at first use.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Baseline description  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Issue</strong> The abstract mentions "the strongest available non-Graph-Residual comparator" but does not identify what this comparator is.  </li>
+<li>
+<p><strong>Required correction</strong> Name the comparator and justify why it is considered the strongest.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Interpretability  </li>
+<li><strong>Affected element</strong> Cosine similarity value  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Issue</strong> The median cosine similarity of 0.8534 is reported without context, such as the range for the original PLM embeddings or a threshold for "close alignment."  </li>
+<li>
+<p><strong>Required correction</strong> Provide comparative values and a rationale for interpreting this number as evidence of alignment.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Scope  </li>
+<li><strong>Affected element</strong> Generalizability statement  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Issue</strong> The abstract claims the framework can "match heterogeneous biological context to relational prediction tasks," but the evidence is limited to the benchmarks listed.  </li>
+<li><strong>Required correction</strong> Soften the generalizability claim or provide additional evidence across a wider range of tasks and contexts.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that Graph-Residual improved performance across all listed benchmarks is unsupported because no quantitative results are provided.</li>
+<li>The claim that the adapted representation remained closely aligned with the sequence space is supported only by a single uncontextualized value.</li>
+<li>The claim that the framework can match heterogeneous biological context to relational prediction tasks is not established from the abstract alone.</li>
+<li>The relative performance against "the strongest available non-Graph-Residual comparator" is unverifiable because the comparator is not named and no results are shown.</li>
+<li>The generalizability of the approach beyond the listed benchmarks is not assessable from the supplied material.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

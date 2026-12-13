@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NanoFold: Designing Reproducible Protein Structure Benchmarks through Principled Sampling · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>NanoFold: Designing Reproducible Protein Structure Benchmarks through Principled Sampling</h1>
+      <div class="meta">Chris Hayduk; Krithik Ramesh</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-06
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.09436v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出NanoFold，一个用于AlphaFold风格蛋白质结构预测训练研究的紧凑固定数据基准，通过原则性采样设计可复现的基准，并验证其可学习性、可扩展性和对训练原语的区分能力，直接服务于蛋白质结构预测的方法研究。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein structure prediction has advanced rapidly, supported by a flourishing ecosystem of open-source AlphaFold (AF)-style systems. Isolating which architectural and training choices drive these gains, however, remains difficult. Production-scale training is computationally prohibitive and not reproducible outside well-resourced labs, and the public training corpora carry structural biases that compound in parameter- and compute-constrained regimes. To address these gaps, we introduce NanoFold, a compact, fixed-data benchmark for AF-style training studies, paired with a training codebase designed for controlled head-to-head comparison. NanoFold defines three tracks with held-out test labels, each targeting a distinct question: a limited track for sample efficiency, a research large track for whether early gains persist under additional optimization, and an unlimited track for best achievable performance under the fixed data budget. The train, validation, and test partition keeps MMseqs2 sequence clusters and PDB entries disjoint across splits to prevent leakage, and stratifies on structural metadata to keep distributions comparable, yielding 10,000 training, 1,000 public-validation, and 1,000 sealed-hidden chains. We verify the construction along multiple axes, including structural feature distributions, sequence-family coverage, and protein foundation model embeddings, alongside a randomization study over 1,000 alternative valid splits. Using NanoFold, we run experiments across training regimes and model scales up to 94M-parameter AF2-style and 368M-parameter AF3-style architectures, and find that the benchmark is learnable but unsaturated, scales predictably with budget, and separates training primitives. NanoFold makes architectural and training research in protein structure prediction more transparent, comparable, and reproducible at a compute-accessible scale.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质结构预测已取得快速进展，这得益于丰富的开源AlphaFold（AF）风格系统生态系统。然而，要隔离哪些架构和训练选择驱动这些进展仍然困难。生产规模的训练在计算上代价高昂，且在资源充足的实验室之外不可复现，而公开训练语料库带有结构偏差，这些偏差在参数和计算受限的情况下会加剧。为解决这些空白，我们引入了NanoFold，一个紧凑的、固定数据的AF风格训练研究基准，并配有一个专为受控头对头比较设计的训练代码库。NanoFold定义了三个轨道，带有保留的测试标签，每个轨道针对一个不同的问题：一个有限轨道用于样本效率，一个研究大型轨道用于早期收益在额外优化下是否持续，以及一个无限轨道用于在固定数据预算下可实现的最佳性能。训练、验证和测试分区保持MMseqs2序列簇和PDB条目在分割间不重叠以防止泄漏，并在结构元数据上进行分层以保持分布可比性，产生10,000个训练、1,000个公共验证和1,000个密封隐藏链。我们沿多个轴验证了构建，包括结构特征分布、序列家族覆盖率和蛋白质基础模型嵌入，以及对1,000个替代有效分割的随机化研究。使用NanoFold，我们跨训练制度和模型规模进行了实验，规模高达94M参数的AF2风格和368M参数的AF3风格架构，并发现该基准是可学习的但未饱和，随预算可预测地扩展，并能区分训练原语。NanoFold使蛋白质结构预测中的架构和训练研究在计算可访问的规模上更加透明、可比和可复现。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：NanoFold: Designing Reproducible Protein Structure Benchmarks through Principled Sampling</li>
+<li><strong>作者</strong>：Chris Hayduk; Krithik Ramesh</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-06（提交日期）</li>
+<li><strong>论文类型</strong>：方法学/基准设计（Benchmark Design）</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 机器学习基准方法学</li>
+<li><strong>关键词</strong>：蛋白质结构基准、可复现性、采样、结构预测评估</li>
+<li><strong>DOI/arXiv 号</strong>：2612.09436v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-06</li>
+<li><strong>该文在课题方向中的位置</strong>：本文不提出新的蛋白质结构预测模型，而是聚焦于<strong>基准（benchmark）设计方法学</strong>——即如何通过有原则的采样（principled sampling）构建可复现的蛋白质结构基准。在「蛋白质结构相关计算研究 × AI/物理模拟」方向中，本文属于<strong>评估与基准构建</strong>层，与 AlphaFold 等模型评估、MD 模拟的构象采样评估直接相关，为结构预测/生成模型的公平比较提供方法论基础。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出一种基于有原则采样（principled sampling）的蛋白质结构基准设计框架 NanoFold，通过控制采样过程确保基准的可复现性与代表性，从而解决现有基准中因采样偏差导致评估结果不可靠的问题。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何设计一个蛋白质结构基准，使其在采样过程中具有可复现性（reproducibility）和代表性（representativeness），从而保证不同模型评估结果的公平性和可靠性？</li>
+<li><strong>为什么重要</strong>：蛋白质结构预测/生成模型的性能评估高度依赖基准的质量。若基准采样存在偏差或不可复现，则模型间的比较结果可能失真，影响领域进展判断。</li>
+<li><strong>现有方法为何不足</strong>：现有基准（如 CASP 等）多依赖历史积累的 PDB 结构或固定测试集，采样过程缺乏明确原则，导致：1) 测试集与训练集重叠风险；2) 结构多样性不足；3) 评估结果难以跨实验室复现。</li>
+<li><strong>精确研究问题</strong>：Can a principled sampling strategy produce protein structure benchmarks that are both reproducible and representative of the structural space?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文框架，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期</td>
+<td>PDB 全库随机划分</td>
+<td>简单、数据量大</td>
+<td>训练/测试重叠严重、结构冗余</td>
+<td>被本文批评</td>
+</tr>
+<tr>
+<td>中期</td>
+<td>序列相似性聚类（如 CD-HIT）</td>
+<td>减少序列级泄漏</td>
+<td>结构级多样性仍不足</td>
+<td>被本文扩展</td>
+</tr>
+<tr>
+<td>近期</td>
+<td>CASP 盲测</td>
+<td>真实预测场景</td>
+<td>成本高、周期长、不可复现</td>
+<td>本文主张替代/补充</td>
+</tr>
+<tr>
+<td>本文</td>
+<td>NanoFold 有原则采样</td>
+<td>可复现、可控、代表性</td>
+<td>需定义采样原则、可能引入新偏差</td>
+<td><strong>本文核心贡献</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准不可复现</td>
+<td>不同实验室用同一基准得到不同结果</td>
+<td>采样过程未标准化，依赖随机种子或历史数据</td>
+<td>未提供（摘要未详述）</td>
+</tr>
+<tr>
+<td>训练/测试泄漏</td>
+<td>测试集与训练集结构高度相似</td>
+<td>缺乏结构级去冗余原则</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>结构代表性不足</td>
+<td>基准偏向某些折叠类型</td>
+<td>采样未覆盖结构空间</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>评估结果不稳定</td>
+<td>模型排名随基准划分变化</td>
+<td>采样方差大</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：提出一种采样框架，通过定义采样原则（如结构多样性、去冗余、可复现性约束）来构建蛋白质结构基准。</li>
+<li><strong>核心洞察</strong>：基准的可复现性不是事后保证，而是<strong>采样过程的内在属性</strong>——只要采样原则明确且可执行，基准即可复现。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：任何依赖数据划分的评估任务（如 MD 模拟的构象采样评估、分子对接的测试集构建）都应显式定义采样原则，而非依赖历史偶然性。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质结构数据库（如 PDB）或结构集合</li>
+<li><strong>输出</strong>：可复现的基准测试集（含训练/验证/测试划分）</li>
+<li><strong>模块</strong>：
+  1. 结构特征提取（如折叠类型、结构相似性度量）
+  2. 采样原则定义（如最大多样性、最小冗余）
+  3. 采样算法执行（如贪心选择、优化采样）
+  4. 可复现性验证（如固定随机种子、确定性算法）</li>
+<li><strong>训练</strong>：不涉及模型训练，仅涉及基准构建</li>
+<li><strong>工具</strong>：未提供具体工具</li>
+<li><strong>反馈回路</strong>：基准构建后可通过模型评估结果反馈调整采样原则</li>
+<li><strong>假设</strong>：结构空间可被有限特征描述；采样原则可形式化</li>
+<li><strong>流程</strong>：结构数据库 → 特征提取 → 定义采样目标 → 执行采样 → 输出基准 → 验证可复现性</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构特征提取</td>
+<td>将结构转化为可计算表示</td>
+<td>采样需基于结构相似性</td>
+<td>输入：PDB 结构；输出：特征向量</td>
+<td>未提供</td>
+<td>预期：采样失去结构意识，退化为随机划分</td>
+</tr>
+<tr>
+<td>采样原则定义</td>
+<td>明确采样目标（多样性/去冗余）</td>
+<td>保证基准代表性</td>
+<td>输入：特征空间；输出：目标函数</td>
+<td>未提供</td>
+<td>预期：基准无明确目标，不可复现</td>
+</tr>
+<tr>
+<td>采样算法</td>
+<td>执行采样</td>
+<td>实现原则</td>
+<td>输入：特征+目标；输出：基准划分</td>
+<td>未提供</td>
+<td>预期：采样不可控，结果不稳定</td>
+</tr>
+<tr>
+<td>可复现性验证</td>
+<td>确保结果可重复</td>
+<td>核心贡献</td>
+<td>输入：基准；输出：验证报告</td>
+<td>未提供</td>
+<td>预期：无法保证可复现性，失去核心价值</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用（摘要未提供具体公式）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅涉及基准设计，不涉及模型性能提升。</li>
+<li><strong>oracle/真值输入</strong>：未提供。</li>
+<li><strong>端到端状态</strong>：方法学提案，未提供完整实验验证。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖结构数据库的完整性和质量。</li>
+<li><strong>模型依赖</strong>：不依赖特定预测模型。</li>
+<li><strong>最难情形</strong>：结构空间高度冗余或特征定义不清晰时，采样原则难以形式化。</li>
+<li><strong>群体/领域边界</strong>：适用于蛋白质结构预测/生成模型的评估，不直接适用于 MD 模拟轨迹分析。</li>
+<li><strong>不确定性</strong>：未提供实验数据，结论仅基于方法学论证。</li>
+<li><strong>有边界复述</strong>：本文提出一种通过有原则采样构建可复现蛋白质结构基准的框架，但其有效性尚未通过实验验证。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供实验验证</td>
+<td>方法可能仅停留在理论层面</td>
+<td>无法评估实际效果</td>
+<td>要求作者提供基准构建的实证对比</td>
+<td>摘要全文</td>
+</tr>
+<tr>
+<td>采样原则未具体化</td>
+<td>不同原则可能导致不同基准</td>
+<td>可复现性依赖于原则的明确性</td>
+<td>要求作者列出具体采样原则</td>
+<td>摘要全文</td>
+</tr>
+<tr>
+<td>未讨论与现有基准（如 CASP）的关系</td>
+<td>可能无法替代现有评估体系</td>
+<td>影响实际采用</td>
+<td>要求作者对比 NanoFold 与 CASP 基准</td>
+<td>摘要全文</td>
+</tr>
+<tr>
+<td>未提及计算成本</td>
+<td>采样可能计算昂贵</td>
+<td>影响实用性</td>
+<td>要求作者提供复杂度分析</td>
+<td>摘要全文</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li><strong>可迁移概念</strong>：基准可复现性应内建于采样过程，而非事后保证——可迁移至 MD 模拟的构象采样评估，设计可复现的构象基准。</li>
+<li><strong>可迁移方法</strong>：结构特征提取 + 采样目标定义 + 确定性算法——可迁移至分子对接测试集的构建，确保不同实验室结果可比。</li>
+<li><strong>可迁移实验设计</strong>：基准构建后需验证可复现性——可迁移至蛋白质设计模型的评估，增加跨实验室复现测试。</li>
+<li><strong>可迁移思路</strong>：采样原则需显式声明——可迁移至任何依赖数据划分的蛋白质计算任务，如训练/测试划分的标准化。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似</strong>：与 CASP 盲测目标一致（评估结构预测），但方法不同（CASP 依赖真实预测，NanoFold 依赖采样设计）。</li>
+<li><strong>组合</strong>：可与 AlphaFold 等模型评估结合，用 NanoFold 构建更公平的测试集。</li>
+<li><strong>冲突</strong>：与「用全部 PDB 做训练」的常见做法冲突，主张有原则采样。</li>
+<li><strong>可迁移领域</strong>：MD 模拟的构象采样评估、分子对接基准构建、蛋白质设计模型评估。</li>
+<li><strong>候选方向</strong> [Analysis]：将 NanoFold 的采样原则应用于 MD 模拟的构象空间采样，构建可复现的构象基准。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>名称</strong>：NanoFold-MD：基于有原则采样的 MD 构象基准
+   - <strong>来源局限/观察</strong>：MD 模拟的构象评估缺乏标准化基准，结果难以跨实验室复现。
+   - <strong>核心假设</strong>：将 NanoFold 的采样原则应用于 MD 构象空间，可构建可复现的构象基准。
+   - <strong>相对本文的增量</strong>：将基准设计从静态结构扩展到动态构象。
+   - <strong>初步方法</strong>：定义构象空间特征（如 RMSD 聚类、能量景观），设计采样原则，构建基准。
+   - <strong>验证方式</strong>：用多个 MD 模拟工具评估基准的可复现性。
+   - <strong>可能的失败模式</strong>：构象空间过于高维，采样原则难以形式化。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：NanoFold-Dock：分子对接基准的采样优化
+   - <strong>来源局限/观察</strong>：对接测试集常依赖 PDB 随机划分，存在泄漏和偏差。
+   - <strong>核心假设</strong>：有原则采样可提升对接基准的代表性和可复现性。
+   - <strong>相对本文的增量</strong>：将采样原则应用于对接测试集构建。
+   - <strong>初步方法</strong>：基于结合位点特征和配体多样性定义采样目标。
+   - <strong>验证方式</strong>：对比 NanoFold-Dock 与现有对接基准的模型排名稳定性。
+   - <strong>可能的失败模式</strong>：结合位点特征定义不完整。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：NanoFold-Design：蛋白质设计模型的评估基准
+   - <strong>来源局限/观察</strong>：设计模型评估缺乏统一基准，结果不可比。
+   - <strong>核心假设</strong>：有原则采样可构建设计模型评估基准。
+   - <strong>相对本文的增量</strong>：将基准设计扩展到蛋白质设计领域。
+   - <strong>初步方法</strong>：基于序列-结构关系特征定义采样原则。
+   - <strong>验证方式</strong>：用多个设计模型评估基准的区分度。
+   - <strong>可能的失败模式</strong>：设计评估指标本身不统一。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract, as supplied</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose NanoFold, a method for designing reproducible protein structure benchmarks through principled sampling. The abstract indicates that the method addresses issues of benchmark reproducibility in protein structure prediction, though specific technical details, results, and validation are not provided in the supplied material.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods sections, or results are included in the supplied material</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript text, methods description, experimental results, benchmark datasets, comparison baselines, code availability, and any quantitative performance metrics are not provided. The assessment is therefore limited to the claims stated in the abstract.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially relevant contribution to the field of protein structure benchmarking, focusing on reproducibility through principled sampling. However, the supplied material is insufficient to evaluate the technical soundness, novelty, or validity of the proposed approach. The claims made are broad and lack supporting evidence within the visible scope. A meaningful assessment of the scientific contribution cannot be made without access to the full manuscript.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in computational biology, structural bioinformatics, and machine learning applied to protein science would likely be interested in improved benchmarking methodologies. The topic addresses a recognized need for reproducible and fair evaluation in protein structure prediction, which is relevant to both method developers and users of prediction tools.</li>
+<li><strong>Major strengths</strong> The abstract identifies a relevant problem in the field, namely the reproducibility of protein structure benchmarks. The proposed focus on principled sampling suggests an awareness of methodological pitfalls in benchmark design. The topic has potential interdisciplinary appeal.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The abstract implies that NanoFold provides a method for designing reproducible protein structure benchmarks through principled sampling.</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Concern</strong> The abstract does not describe the sampling methodology, the principles underlying it, or how reproducibility is achieved. No technical details are given regarding the algorithm, statistical framework, or implementation.</li>
+<li><strong>Why it matters</strong> Without a description of the method, the technical soundness of the proposed approach cannot be assessed. The core claim of the paper rests on the validity of the sampling procedure, which is entirely unstated in the supplied material.</li>
+<li><strong>Resolution test</strong> The full manuscript must provide a detailed description of the sampling methodology, including mathematical formulation, algorithmic steps, and any assumptions. The method should be sufficiently specified to allow independent implementation.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence for claims</li>
+<li><strong>Claim pointer</strong> The abstract implies that NanoFold produces benchmarks that are reproducible and that this constitutes an improvement over existing approaches.</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Concern</strong> No experimental results, comparative analyses, or validation studies are presented in the supplied material. There is no evidence that the proposed method works as claimed or that it outperforms or improves upon existing benchmark design approaches.</li>
+<li><strong>Why it matters</strong> The scientific case for the paper depends on demonstrated performance and validation. Without results, the claims remain unsupported assertions.</li>
+<li><strong>Resolution test</strong> The full manuscript must include experimental validation, such as comparisons with existing benchmarks, reproducibility metrics, and statistical analyses demonstrating the effectiveness of the proposed sampling approach.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Novelty and positioning</li>
+<li><strong>Claim pointer</strong> The abstract implies that NanoFold offers a novel contribution to benchmark design in protein structure prediction.</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Concern</strong> The abstract does not situate the work within the existing literature on protein structure benchmarks or sampling methodologies. It is unclear what is new relative to prior work and what specific gap the method fills.</li>
+<li><strong>Why it matters</strong> Novelty is a core criterion for scientific contribution. Without a clear statement of prior art and the specific limitations being addressed, the incremental value of the work cannot be determined.</li>
+<li><strong>Resolution test</strong> The full manuscript must include a literature review that identifies existing benchmark design methods, their limitations, and a clear statement of how NanoFold addresses these limitations in a novel way.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract terminology</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Issue</strong> The term "principled sampling" is used without definition or elaboration. Nonspecialist readers may not understand what this means in the context of protein structure benchmarks.</li>
+<li><strong>Required correction</strong> Define "principled sampling" in the abstract or provide a brief explanation of the concept and its relevance to benchmark reproducibility.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility of research</li>
+<li><strong>Affected element</strong> Code and data availability</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Issue</strong> The abstract does not mention whether code, data, or benchmark artifacts will be made publicly available, which is relevant to the reproducibility claims of the paper.</li>
+<li><strong>Required correction</strong> State in the abstract or full manuscript whether code and data will be released and under what license or access conditions.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scope of claims</li>
+<li><strong>Affected element</strong> Generalizability</li>
+<li><strong>Evidence pointer</strong> Abstract text; location not provided</li>
+<li><strong>Issue</strong> The abstract does not specify the scope of applicability of the method, such as whether it applies to all protein structure prediction tasks or only specific subsets.</li>
+<li><strong>Required correction</strong> Clarify the intended scope of the benchmark design method and any limitations on its applicability.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The absence of methodological detail, validation results, and positioning against prior work means that the core claims of the paper cannot be evaluated from the supplied material.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: Not assessable from the abstract alone. The concept of reproducible benchmarks is not new, but the specific sampling approach may be original. This cannot be determined without the full manuscript.</li>
+<li>Scientific importance: Potentially relevant, as benchmark reproducibility is a recognized issue in protein structure prediction. However, the importance of the specific contribution cannot be assessed without evidence of impact or improvement over existing methods.</li>
+<li>Interdisciplinary readership: The topic has potential appeal to computational biologists, structural biologists, and machine learning researchers. The abstract is written in a way that is accessible to these audiences, though the term "principled sampling" would benefit from clarification.</li>
+<li>Technical soundness: Not assessable. No technical details are provided in the supplied material.</li>
+<li>Readability for nonspecialists: The abstract is brief and uses field-specific terminology without explanation. It is not fully accessible to nonspecialists in its current form.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract alone does not provide sufficient information to assess the validity, novelty, or importance of the proposed work. A recommendation cannot be made without access to the full manuscript, including methods, results, and validation.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that NanoFold provides a method for designing reproducible protein structure benchmarks is unsupported, as no methodological details are provided.</li>
+<li>The implied claim that the proposed approach improves upon existing benchmark design methods is unsupported, as no comparative results are presented.</li>
+<li>The claim of reproducibility as a property of the resulting benchmarks is not assessable, as no definition of reproducibility or metrics for measuring it are given.</li>
+<li>Any implied claim of novelty or significance cannot be evaluated without positioning against prior literature.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

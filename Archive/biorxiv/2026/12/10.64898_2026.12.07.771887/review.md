@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as stated in the abstract; no methods, figures, tables, or supplementary materials were provided for evaluation
+- **Shared manuscript claim summary** The authors compare five training-free AlphaFold 3 (AF3) modeling strategies for protein–cyclic peptide complexes using a post-cutoff dataset of 40 structures (cp40). They report that SMILES-defined ligand representations recover cyclization bonds but yield poorer conformations and binding poses than residue-level approaches. They introduce two hybrid strategies combining cyclization chemistry with residue-level information and report improved prediction performance. They conclude that closure topology and conformational organization impose complementary requirements for accurate structure prediction.
+- **Visible evidence base** Abstract text only; no quantitative results, statistical comparisons, dataset details, or methodological descriptions are available
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, dataset construction details, baseline definitions, evaluation metrics, and any statistical analyses
+
+## Reviewer
+- **Overall assessment** The abstract addresses a timely and practically relevant question in computational structural biology, namely how to represent cyclic peptides for AF3-based complex prediction. The comparative framework across five strategies is sensible, and the proposed hybrid approaches are conceptually reasonable. However, the abstract provides no quantitative evidence, no performance metrics, no statistical validation, and no methodological detail sufficient to assess the validity or generalizability of the claims. The central conclusions are plausible but currently unsupported by the visible evidence.
+- **Who would be interested in the results, and why** Computational structural biologists, protein design researchers, and developers of structure prediction methods would be interested in the practical guidance for modeling cyclic peptide therapeutics. The benchmark dataset and comparative strategies could serve as a reference for method development and for users of AF3 in peptide drug discovery.
+- **Major strengths** The question is well-defined and practically important. The systematic comparison of five strategies within a single framework is a sound approach. The distinction between closure topology and conformational organization as complementary requirements is a conceptually useful framing. The use of a post-cutoff dataset to avoid training contamination is appropriate.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The claim that the two introduced strategies improve prediction performance over baseline approaches
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states that the two hybrid strategies improve prediction performance but provides no quantitative metrics, no comparison values, no statistical significance, and no definition of what constitutes improvement. Without effect sizes, error bars, or statistical tests, the claim of improvement cannot be evaluated.
+  - **Why it matters** The central contribution of the manuscript is the claimed performance improvement of the proposed strategies. If this claim is not quantitatively supported, the practical value of the work is not established.
+  - **Resolution test** Provide performance metrics (for example RMSD, DockQ, or binding pose accuracy) for all five strategies with appropriate statistical comparisons, including confidence intervals or significance tests, in the full manuscript.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability
+  - **Claim pointer** The claim that the results establish complementary requirements for accurate structure prediction of cyclic peptide complexes
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The dataset contains only 40 complexes. The abstract does not describe the diversity of cyclization chemistries, peptide lengths, target classes, or difficulty distribution. The claim that the findings establish general principles is not supported by the visible evidence given the small dataset size and lack of dataset characterization.
+  - **Why it matters** The conclusion is framed as a general principle, but the evidence base may be too narrow. Without information on dataset composition and performance stratified by relevant variables, the generality of the conclusion is uncertain.
+  - **Resolution test** Provide a detailed description of the cp40 dataset composition, including cyclization chemistry types, peptide length ranges, target classes, and per-category performance breakdowns to demonstrate that the conclusions hold across relevant subgroups.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The claim that the two introduced strategies combine cyclization chemistry with residue-level information through input design
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not describe how the hybrid strategies are implemented, what input modifications are made, or how they differ from the baseline approaches. Without this information, the novelty and reproducibility of the methods cannot be assessed.
+  - **Why it matters** Reproducibility is a core requirement for computational method papers. If the input design strategies are not described in sufficient detail, other researchers cannot apply or build upon them.
+  - **Resolution test** Provide a complete description of the input construction for each of the five strategies, including any modifications to AF3 input formats, in the methods section.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Dataset description
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The term "post-cutoff" is used without explanation of the cutoff date or the training data cutoff for AF3.
+  - **Required correction** Specify the AF3 training data cutoff date and clarify that the 40 complexes were deposited after that date.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Strategy naming
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The five strategies are mentioned but not named or described, making it difficult to follow the comparison.
+  - **Required correction** Briefly name and describe each of the five strategies in the abstract or provide a summary table in the main text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Metric definition
+  - **Affected element** Performance evaluation
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The abstract refers to "poorer peptide conformations and binding poses" and "improved prediction performance" without defining the specific metrics used.
+  - **Required correction** Define the evaluation metrics for conformation quality and binding pose accuracy in the abstract or methods.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract does not provide sufficient quantitative or methodological evidence to establish the central claims of performance improvement, generalizability, or methodological novelty.
+- **Assessment against Nature-style criteria** Originality is moderate. The question of cyclic peptide representation in AF3 is timely, but the abstract does not demonstrate a conceptually novel approach beyond combining existing ideas. Scientific importance is potentially high given the therapeutic relevance of cyclic peptides, but the small dataset and lack of quantitative evidence limit the current impact. Interdisciplinary readership is plausible, spanning structural biology, computational chemistry, and drug discovery. Technical soundness cannot be assessed from the abstract alone. Readability for nonspecialists is adequate, though the abstract assumes familiarity with AF3 and structural prediction terminology.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a reasonable framework and plausible conclusions, but the absence of quantitative results, methodological detail, and dataset characterization prevents assessment of whether the claims are supported. A full manuscript with appropriate evidence could change this assessment.
+
+## Risk / unsupported claims
+- The claim that the two introduced strategies improve prediction performance over baseline approaches is unsupported by any quantitative evidence in the abstract.
+- The claim that closure topology and conformational organization impose complementary requirements for accurate structure prediction is presented as an established conclusion but is not supported by the visible evidence.
+- The claim that SMILES-defined ligands yield generally poorer conformations and binding poses than residue-level approaches is stated without quantitative support.
+- The generalizability of the findings beyond the 40-complex dataset is not assessable from the abstract.

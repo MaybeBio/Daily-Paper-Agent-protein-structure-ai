@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, or supplementary data were provided for evaluation
+- **Shared manuscript claim summary** The authors propose a new approach for designing covalent protein binders by first identifying a reactive sidechain on the receptor surface, then computationally designing a binder around a virtual covalent bond formed with a proximity-induced probe (fluorosulfate-L-tyrosine). They illustrate this with HER2, targeting Tyr112, and report sub-micromolar reversible binding and selective labeling of HER2-overexpressing cancer cells.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary materials were supplied
+- **Missing materials affecting confidence** Full methods, computational design details, experimental validation data, MD simulation parameters and results, binding affinity measurements, cell labeling data, and any control experiments
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting and potentially valuable approach to covalent binder design, shifting the design logic from post-hoc modification of noncovalent binders to a site-first strategy. However, the evidence base is limited to the abstract, and several key claims cannot be evaluated without access to the underlying data. The central novelty is plausible but not fully established from the supplied material.
+- **Who would be interested in the results, and why** Researchers in protein design, chemical biology, and targeted therapeutics would be interested. The approach could offer a general strategy for creating covalent binders against challenging targets, which is relevant for drug discovery and molecular tool development.
+- **Major strengths** The conceptual shift from binder-first to site-first design is a clear and potentially generalizable advance. The use of a proximity-induced probe (fluorosulfate-L-tyrosine) is chemically sensible. The demonstration on HER2, a clinically relevant target, adds practical significance.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that the designed proteins bind reversibly to HER2 with sub-micromolar affinity and selectively label HER2-overexpressing cancer cells.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract reports binding affinity and cell labeling results but provides no quantitative details, no comparison to controls, and no indication of the number of designs tested or the success rate. Without these data, the robustness of the experimental validation cannot be assessed.
+  - **Why it matters** The core claim of the paper is that the design approach works, which depends on reproducible and well-controlled experimental evidence. The absence of such evidence in the abstract prevents verification of the central conclusion.
+  - **Resolution test** Provide full experimental methods and results, including binding curves, affinity values with errors, cell labeling images with appropriate controls, and statistics on design success rates.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that molecular dynamics simulations assure the structural stability of the complex and the proximity of the reactive groups.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states that MD simulations are used to assure stability and proximity, but no simulation details, time scales, force fields, or convergence criteria are provided. The term "assure" is strong and may overstate what simulations can demonstrate.
+  - **Why it matters** The design logic depends on the reactive groups being positioned correctly for covalent bond formation. If the MD evidence is insufficient or not properly validated, the structural rationale for the design is weakened.
+  - **Resolution test** Provide simulation protocols, analysis of reactive group distances over time, and evidence of complex stability (e.g., RMSD, contact maps) in the full manuscript.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Originality
+  - **Claim pointer** The claim that the approach is distinct from established methods that first develop a noncovalent binder and then modify it.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not discuss prior work on site-first or covalent-binder design strategies. Without a comparison to existing literature, the novelty claim cannot be fully evaluated.
+  - **Why it matters** Originality is a key criterion for a high-impact publication. If similar strategies have been reported, the contribution may be incremental rather than transformative.
+  - **Resolution test** Include a thorough literature review in the full manuscript, explicitly contrasting the proposed method with prior covalent binder design approaches.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "proximity-induced probe" is used without definition or context, which may confuse readers unfamiliar with covalent binder chemistry.
+  - **Required correction** Define the term or provide a brief explanatory phrase, such as "a probe that reacts only when held in close proximity to the target sidechain."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not state why targeting Tyr112 on HER2 is biologically or therapeutically relevant, beyond noting HER2 overexpression in cancer.
+  - **Required correction** Add a sentence on the functional significance of Tyr112 or the potential advantages of covalent HER2 binders in therapeutic contexts.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract reports "sub-micromolar affinity" but does not specify the range or the method of measurement.
+  - **Required correction** Provide the exact affinity value and the assay used (e.g., SPR, ITC) in the abstract or full manuscript.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the central claims of experimental validation and structural assurance cannot be verified from the abstract alone. R1-M3 is non-blocking but requires a literature comparison to establish novelty.
+- **Assessment against Nature-style criteria** 
+  - Originality: The site-first design concept is potentially original, but the abstract does not provide sufficient comparison to prior work to confirm this.
+  - Scientific importance: The approach could be broadly applicable to covalent binder design, which is of high importance for drug discovery, but the abstract does not demonstrate generalizability beyond HER2.
+  - Interdisciplinary readership: The work spans computational design, chemistry, and cell biology, which would appeal to a broad audience, but the abstract is too brief to convey the full interdisciplinary scope.
+  - Technical soundness: Not assessable from the abstract; the lack of experimental and simulation details prevents evaluation.
+  - Readability for nonspecialists: The abstract is generally clear but uses specialized terms without explanation, which may limit accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual advance is promising, but the abstract alone does not provide sufficient data to support the central claims. A full manuscript with detailed methods and results would be required to assess whether the case is made.
+
+## Risk / unsupported claims
+- The claim that the designed proteins "selectively label HER2-overexpressing cancer cells" is unsupported without imaging data, controls, and quantification.
+- The claim that MD simulations "assure" structural stability and reactive group proximity is unsupported without simulation details and analysis.
+- The claim of sub-micromolar affinity is unverifiable without specific values and measurement methods.
+- The generalizability of the approach beyond HER2 is not supported by the abstract.

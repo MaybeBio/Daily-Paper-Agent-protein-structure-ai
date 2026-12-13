@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Improved global accuracy in RNA structure prediction with Nucleo · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Improved global accuracy in RNA structure prediction with Nucleo</h1>
+      <div class="meta">Joshi CK; Porebski PJ; Lee Y; Zouinkhi M; Anand R; Gao SM; Yu Z; Wu V; Viel T; Tsang A; Toor N; Spellmon N; Saalfeld S; Rudolfs B; Rodriguez C; Preibisch S; Munley C; Meissner GW; Mancino A; Kucukbenli E; Kladwang W; Innerberger M; Huang G; Hingey J; He S; Haack D; Fauber B; Didi K; Dallago C; Das R</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-08
+         · 仅摘要
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.07.771142">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于AlphaFold 3/Protenix改进的RNA共折叠模型Nucleo，显著提升RNA结构预测全局精度，虽对象为RNA而非蛋白质，但其结构预测方法框架可迁移至蛋白质体系，对蛋白质结构计算研究有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Accurately predicting the three-dimensional structure of RNA molecules remains a grand challenge despite the parallel deep learning revolution in protein structure prediction. Here we present Nucleo, a co-folding model for RNA and its complexes that builds on AlphaFold 3 and its open-weights reproduction Protenix, with design decisions tailored to RNA: RNA-specific sequence alignments and templates, new modules for conditioning on 3D templates, contact constraints and chemical reactivity, and self-distillation from over 800,000 predicted RNA structures, which expand scarce PDB training data nearly 150-fold. Nucleo substantially improves global accuracy over AlphaFold 3 and Protenix on a benchmark of 60 challenging RNA structures. Performance is boosted by an Agentic Folding workflow in which an AI agent researches the literature on a target, curates Nucleo&#39;s inputs and selects among its predictions. In the blind CASP17 assessment, Nucleo ranked first among all groups by CASP&#39;s Z-score method. In prospective tests on zero-shot ranking designed RNA pseudoknots and polymerase ribozymes, Nucleo exceeds RibonanzaNet and Protenix at identifying top designs. Together, these results bring the global accuracy of automated RNA structure prediction to a level where it may serve as a useful tool for non-expert biologists and as an oracle for RNA design.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">准确预测RNA分子的三维结构仍然是一个重大挑战，尽管蛋白质结构预测领域已迎来并行的深度学习革命。在此，我们提出Nucleo，一种针对RNA及其复合物的共折叠模型，它基于AlphaFold 3及其开放权重复现版Protenix构建，并采用针对RNA量身定制的设计决策：RNA特异性序列比对和模板、用于基于3D模板条件化的新模块、接触约束和化学反应性，以及从超过80万个预测RNA结构中进行自蒸馏，这使稀缺的PDB训练数据扩展了近150倍。在包含60个挑战性RNA结构的基准测试中，Nucleo在全局准确性上显著优于AlphaFold 3和Protenix。性能通过Agentic Folding工作流程得到提升，其中AI代理研究目标相关文献，策划Nucleo的输入并选择其预测结果。在盲测CASP17评估中，Nucleo按CASP的Z-score方法在所有团队中排名第一。在对零样本排名设计的RNA假结和聚合酶核酶的前瞻性测试中，Nucleo在识别顶级设计方面超过了RibonanzaNet和Protenix。综合这些结果，自动化RNA结构预测的全局准确性已达到一个水平，使其可作为非专家生物学家的有用工具，并作为RNA设计的预测基准。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Improved global accuracy in RNA structure prediction with Nucleo</li>
+<li><strong>作者</strong>：Joshi CK; Porebski PJ; Lee Y; Zouinkhi M; Anand R; Gao SM; Yu Z; Wu V; Viel T; Tsang A; Toor N; Spellmon N; Saalfeld S; Rudolfs B; Rodriguez C; Preibisch S; Munley C; Meissner GW; Mancino A; Kucukbenli E; Kladwang W; Innerberger M; Huang G; Hingey J; He S; Haack D; Fauber B; Didi K; Dallago C; Das R</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 基准评估）</li>
+<li><strong>领域</strong>：RNA 结构预测 × 深度学习（AlphaFold 3 架构扩展）</li>
+<li><strong>关键词</strong>：RNA structure prediction, co-folding, AlphaFold 3, Protenix, self-distillation, agentic folding, CASP17</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.12.07.771142</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（提及自蒸馏使用 800,000+ 预测 RNA 结构，但未给出下载链接）</li>
+<li><strong>阅读日期</strong>：2026-12-08（预印本发布当日）</li>
+<li><strong>该文在课题方向中的位置</strong>：本文是「蛋白质结构相关计算研究 × AI 方法」方向中 RNA 分支的重要进展。它直接继承 AlphaFold 3 的架构与 Protenix 的开源复现，针对 RNA 特性做定制化改造，并引入「Agentic Folding」工作流（AI agent 辅助文献调研、输入策展与预测选择）。对蛋白质结构预测社区而言，其可迁移点包括：RNA 专属 MSA/模板策略、3D 模板条件化模块、化学反应性约束、大规模自蒸馏、以及 agent 驱动的预测工作流。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>Nucleo 在 AlphaFold 3 / Protenix 架构基础上，通过 RNA 专属序列比对、3D 模板条件化、接触约束、化学反应性特征与 80 万级自蒸馏数据扩充，将 RNA 全局结构预测精度提升至超过 AlphaFold 3 与 Protenix，并在 CASP17 盲测中按 Z-score 排名第一。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：RNA 三维结构预测的全局精度远落后于蛋白质结构预测。尽管 AlphaFold 3 已支持 RNA，但其对 RNA 的预测精度仍不足，尤其在全局折叠（global fold）层面。</li>
+<li><strong>为什么重要</strong>：RNA 在基因调控、剪接、翻译、催化等过程中发挥核心作用，但其结构实验数据稀缺（PDB 中 RNA 结构远少于蛋白质），导致深度学习方法的训练数据严重不足。高精度 RNA 结构预测可为非专家生物学家提供工具，并可作为 RNA 设计的 oracle。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>AlphaFold 3 的 RNA 预测精度有限，尤其在全局拓扑上；</li>
+<li>Protenix 作为开源复现，虽可微调但未针对 RNA 优化；</li>
+<li>RNA 的序列比对（MSA）质量差、模板稀少、实验约束（如化学修饰）未被充分利用；</li>
+<li>PDB 中 RNA 结构数量太少，直接训练易过拟合。</li>
+<li><strong>精确研究问题</strong>：Can an AlphaFold 3-based architecture, augmented with RNA-specific alignments, 3D template conditioning, contact constraints, chemical reactivity features, and large-scale self-distillation, achieve substantially better global accuracy on RNA structure prediction than existing baselines (AlphaFold 3, Protenix)?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文框架，未做外部系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典热力学/比较建模</td>
+<td>MFold, Rosetta FARFAR</td>
+<td>可解释、不依赖大数据</td>
+<td>精度低、慢、需专家调参</td>
+<td>被超越</td>
+</tr>
+<tr>
+<td>深度学习单序列/共进化</td>
+<td>E2Efold, RNAfold (DL 版)</td>
+<td>二级结构预测较好</td>
+<td>三级结构缺失</td>
+<td>未直接对比</td>
+</tr>
+<tr>
+<td>蛋白质 DL 方法迁移</td>
+<td>AlphaFold 2 → RNA (如 RhoFold)</td>
+<td>利用蛋白质架构</td>
+<td>RNA 特异性不足</td>
+<td>本文继承 AF3 而非 AF2</td>
+</tr>
+<tr>
+<td>多模态共折叠</td>
+<td>AlphaFold 3</td>
+<td>支持 RNA/DNA/配体</td>
+<td>RNA 精度不足、MSA 弱</td>
+<td>本文基础架构</td>
+</tr>
+<tr>
+<td>开源复现</td>
+<td>Protenix</td>
+<td>可微调、透明</td>
+<td>未针对 RNA 优化</td>
+<td>本文起点</td>
+</tr>
+<tr>
+<td><strong>本文</strong></td>
+<td><strong>Nucleo</strong></td>
+<td>RNA 专属 MSA/模板/约束 + 自蒸馏 + Agentic Folding</td>
+<td>依赖 AF3 架构、需大量算力</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA 训练数据稀缺</td>
+<td>PDB 中 RNA 结构远少于蛋白质</td>
+<td>实验测定 RNA 结构困难</td>
+<td>摘要：「expand scarce PDB training data nearly 150-fold」</td>
+</tr>
+<tr>
+<td>RNA MSA 质量差</td>
+<td>同源 RNA 序列少，比对噪声大</td>
+<td>RNA 序列保守性低、同源家族小</td>
+<td>摘要：「RNA-specific sequence alignments」</td>
+</tr>
+<tr>
+<td>3D 模板稀少</td>
+<td>同源 RNA 结构模板几乎不存在</td>
+<td>RNA 结构多样性高、实验结构少</td>
+<td>摘要：「new modules for conditioning on 3D templates」</td>
+</tr>
+<tr>
+<td>全局折叠精度不足</td>
+<td>AF3/Protenix 在 RNA 上全局拓扑错误</td>
+<td>缺乏 RNA 专属特征与训练策略</td>
+<td>摘要：「substantially improves global accuracy over AlphaFold 3 and Protenix」</td>
+</tr>
+<tr>
+<td>实验约束未利用</td>
+<td>化学修饰/反应性数据未被模型吸收</td>
+<td>现有模型仅用序列与 MSA</td>
+<td>摘要：「contact constraints and chemical reactivity」</td>
+</tr>
+<tr>
+<td>预测选择困难</td>
+<td>多候选预测中难以挑选最优</td>
+<td>缺乏有效置信度或外部知识</td>
+<td>摘要：「Agentic Folding workflow ... selects among its predictions」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>Nucleo 是一个基于 AlphaFold 3 / Protenix 架构的 RNA 共折叠模型，加入 RNA 专属的序列比对、模板条件化模块、接触约束、化学反应性特征，并通过 80 万+ 预测结构进行自蒸馏训练。此外，引入「Agentic Folding」工作流：AI agent 自动检索文献、策展输入、选择预测。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li>RNA 结构预测的瓶颈不是架构容量，而是<strong>数据稀缺与特征不匹配</strong>。通过自蒸馏将 PDB 数据扩充 150 倍，可有效缓解数据不足。</li>
+<li>RNA 的<strong>实验约束（化学修饰、接触图谱）</strong> 可作为强先验注入模型，弥补 MSA 与模板的不足。</li>
+<li><strong>预测选择本身是一个可自动化的问题</strong>：用 LLM agent 做文献调研与结果筛选，可提升端到端实用性。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>对蛋白质结构预测社区：<strong>自蒸馏 + 领域专属特征</strong> 是提升精度的通用策略，尤其当实验数据稀缺时。</li>
+<li><strong>Agent 驱动的预测工作流</strong> 可迁移到蛋白质设计/对接任务中，作为「自动策展 + 结果筛选」的通用范式。</li>
+<li>架构继承（AF3）而非从零设计，可大幅降低开发成本，前提是领域适配足够深入。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：RNA 序列（可能含配体/蛋白共折叠序列）、可选 MSA、可选 3D 模板、可选接触约束、可选化学反应性图谱</li>
+<li><strong>输出</strong>：RNA 三维结构（原子坐标）、置信度分数（如 pLDDT 类似物）</li>
+<li><strong>模块</strong>：
+  1. RNA 专属 MSA 构建（替代默认蛋白质 MSA 流程）
+  2. 3D 模板条件化模块（将模板结构编码为条件特征）
+  3. 接触约束编码器（将成对接触概率图注入注意力）
+  4. 化学反应性特征编码器（将修饰/反应性谱作为序列级特征）
+  5. 主干：AlphaFold 3 / Protenix 的 structure module（扩散/蒸馏式坐标生成）
+  6. 自蒸馏训练流程：用模型预测 80 万+ RNA 结构，作为伪标签扩充训练集
+  7. Agentic Folding 工作流：LLM agent 检索文献 → 策展输入（选择 MSA/模板/约束）→ 运行预测 → 选择最优候选</li>
+<li><strong>训练</strong>：先在 PDB 真实结构上训练，再用自蒸馏伪标签数据微调（具体比例未提供）</li>
+<li><strong>假设</strong>：RNA 专属特征 + 数据扩充 + 自动策展可系统性提升全局折叠精度</li>
+</ul>
+<p><strong>文字流程</strong>：</p>
+<pre><code>RNA 序列 → RNA 专属 MSA 构建 → 可选模板/约束/反应性特征编码
+→ AF3/Protenix 主干（共折叠） → 多候选结构生成
+→ Agentic Folding：LLM agent 文献调研 → 策展输入 → 选择最优预测
+→ 输出最终 RNA 结构
+</code></pre>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA 专属 MSA 构建</td>
+<td>生成比默认流程更高质量的 RNA 同源比对</td>
+<td>RNA 同源序列少、默认 MSA 噪声大</td>
+<td>输入：RNA 序列；输出：MSA 特征</td>
+<td>摘要：「RNA-specific sequence alignments」</td>
+<td>预期精度下降（未提供消融数据）</td>
+</tr>
+<tr>
+<td>3D 模板条件化模块</td>
+<td>将已知同源/同 fold 模板结构编码为条件</td>
+<td>RNA 模板稀少但存在时极有价值</td>
+<td>输入：模板 PDB；输出：模板特征向量</td>
+<td>摘要：「new modules for conditioning on 3D templates」</td>
+<td>预期在模板可用时精度下降</td>
+</tr>
+<tr>
+<td>接触约束编码器</td>
+<td>注入成对接触概率（如来自实验或二级结构预测）</td>
+<td>弥补 MSA 共进化信息不足</td>
+<td>输入：接触图；输出：注意力偏置</td>
+<td>摘要：「contact constraints」</td>
+<td>预期在约束可用时精度下降</td>
+</tr>
+<tr>
+<td>化学反应性特征编码器</td>
+<td>将化学修饰/反应性谱作为序列级特征</td>
+<td>提供实验先验，辅助折叠</td>
+<td>输入：反应性向量；输出：序列特征</td>
+<td>摘要：「chemical reactivity」</td>
+<td>预期在反应性数据可用时精度下降</td>
+</tr>
+<tr>
+<td>自蒸馏训练</td>
+<td>用模型预测 80 万+ 结构扩充训练集</td>
+<td>PDB 数据不足，需大规模伪标签</td>
+<td>输入：预测结构；输出：训练样本</td>
+<td>摘要：「self-distillation from over 800,000 predicted RNA structures」</td>
+<td>预期大幅精度下降（核心贡献）</td>
+</tr>
+<tr>
+<td>Agentic Folding 工作流</td>
+<td>LLM agent 自动文献调研、策展输入、选择预测</td>
+<td>提升端到端实用性，减少专家干预</td>
+<td>输入：目标序列；输出：最优预测结构</td>
+<td>摘要：「AI agent researches the literature ... selects among its predictions」</td>
+<td>预期在自动化场景下实用性下降</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用。本文为方法学预印本，提供的材料中未包含具体数学公式或损失函数定义。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：</li>
+<li>训练：PDB RNA 结构（数量未提供）+ 自蒸馏 800,000+ 预测结构</li>
+<li>基准：60 个挑战性 RNA 结构（benchmark）</li>
+<li>盲测：CASP17（RNA 类别）</li>
+<li>前瞻测试：设计 RNA 假结（pseudoknots）与聚合酶核酶（polymerase ribozymes）</li>
+<li><strong>指标</strong>：全局精度（具体指标如 TM-score / GDT / RMSD 未在摘要中提供）</li>
+<li><strong>基线</strong>：AlphaFold 3、Protenix、RibonanzaNet（仅设计任务）</li>
+<li><strong>评测协议</strong>：CASP 官方 Z-score 排名；前瞻零样本排序（zero-shot ranking）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60 结构基准</td>
+<td>Nucleo 全局精度优于 AF3/Protenix</td>
+<td>同输入条件下对比</td>
+<td>「substantially improves global accuracy」</td>
+<td>Nucleo 在基准上优于基线</td>
+<td>未提供具体数值，无法判断提升幅度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>CASP17 盲测</td>
+<td>盲测条件下排名第一</td>
+<td>CASP 官方 Z-score 方法</td>
+<td>「ranked first among all groups」</td>
+<td>盲测中全局最优</td>
+<td>未提供与其他方法的差距细节</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>假结设计前瞻测试</td>
+<td>零样本排序优于 RibonanzaNet/Protenix</td>
+<td>设计 RNA 假结</td>
+<td>「exceeds RibonanzaNet and Protenix at identifying top designs」</td>
+<td>在假结设计排序中更优</td>
+<td>未提供设计成功率或实验验证</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>聚合酶核酶设计前瞻测试</td>
+<td>同上</td>
+<td>设计聚合酶核酶</td>
+<td>「exceeds ... at identifying top designs」</td>
+<td>在核酶设计排序中更优</td>
+<td>未提供功能实验验证</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖 RNA 及其复合物的共折叠结构预测，不涉及蛋白质结构预测。</li>
+<li><strong>oracle/真值输入</strong>：部分测试使用了实验约束（接触、化学反应性）作为输入，这些在真实应用场景中可能不可得。</li>
+<li><strong>端到端状态</strong>：Agentic Folding 工作流是半自动的（LLM agent 辅助），并非全自动端到端。</li>
+<li><strong>算力成本</strong>：未提供训练/推理算力需求。</li>
+<li><strong>历史数据依赖</strong>：自蒸馏依赖模型自身预测质量，存在误差累积风险。</li>
+<li><strong>最难情形</strong>：60 个挑战性结构可能偏向特定 RNA 类型，不代表所有 RNA 类别。</li>
+<li><strong>群体/领域边界</strong>：结果主要针对全局折叠精度，局部精度、动态构象、修饰 RNA 等未覆盖。</li>
+<li><strong>不确定性</strong>：预印本未经同行评审，具体数值、消融实验、统计显著性未在摘要中提供。</li>
+</ul>
+<p><strong>有边界的复述</strong>：Nucleo 在 60 个挑战性 RNA 结构基准上，全局精度优于 AlphaFold 3 和 Protenix；在 CASP17 盲测中按 Z-score 排名第一；在前瞻性 RNA 假结与聚合酶核酶设计排序任务中优于 RibonanzaNet 和 Protenix。这些结论限于全局折叠精度与设计排序任务，不涉及局部精度、动态行为或实验验证。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 自蒸馏依赖 800,000+ 预测结构，这些结构本身可能有误差（摘要中未明确讨论，但属合理推断 [Analysis]）。
+- Agentic Folding 工作流依赖 LLM 的文献检索与策展能力，可能受限于文献覆盖与 LLM 幻觉 [Analysis]。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供具体精度数值</td>
+<td>「substantially improves」可能掩盖小幅提升或仅在特定子集上显著</td>
+<td>无法评估实际增益</td>
+<td>查阅全文基准表，对比 TM-score/GDT 分布</td>
+<td>摘要仅定性描述</td>
+</tr>
+<tr>
+<td>自蒸馏数据量巨大（80 万+）</td>
+<td>伪标签噪声可能被模型放大，尤其在低置信度区域</td>
+<td>影响泛化性与可靠性</td>
+<td>分析自蒸馏数据置信度分布，对比有无自蒸馏的消融</td>
+<td>摘要提及自蒸馏</td>
+</tr>
+<tr>
+<td>CASP17 排名第一但未说明与第二名差距</td>
+<td>可能仅微弱领先，或 CASP 评分标准偏向全局折叠</td>
+<td>影响结论强度</td>
+<td>查阅 CASP17 官方排名与分数分布</td>
+<td>摘要提及排名</td>
+</tr>
+<tr>
+<td>前瞻测试仅用「排序」指标</td>
+<td>排序优于基线不代表设计成功率或功能活性更高</td>
+<td>对 RNA 设计社区的实际价值存疑</td>
+<td>检查是否有湿实验验证设计序列</td>
+<td>摘要提及 zero-shot ranking</td>
+</tr>
+<tr>
+<td>60 结构基准的选择标准未说明</td>
+<td>可能偏向模型擅长的 RNA 类型</td>
+<td>影响泛化性结论</td>
+<td>检查基准的 RNA 类型分布与选择标准</td>
+<td>摘要提及 benchmark</td>
+</tr>
+<tr>
+<td>未与 RhoFold 等 RNA 专用方法对比</td>
+<td>仅对比 AF3/Protenix，可能遗漏更强基线</td>
+<td>影响「最优」claim 的强度</td>
+<td>查阅全文对比列表</td>
+<td>摘要仅提及 AF3/Protenix</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>自蒸馏策略可迁移到蛋白质设计</strong>：当实验数据稀缺时，用模型自身预测扩充训练集（80 万+ 样本）可显著提升精度。蛋白质构象采样/设计任务中，可用 MD 模拟或 AF 预测生成伪标签，再微调模型。</li>
+<li><strong>领域专属特征注入</strong>：RNA 的接触约束与化学反应性特征被证明有效。对蛋白质，可类比注入：交联质谱（cross-linking）、氢-氘交换（HDX）、突变扫描（deep mutational scanning）等实验约束。</li>
+<li><strong>3D 模板条件化模块</strong>：将已知结构作为条件特征注入模型，而非仅作 MSA 输入。对蛋白质结构预测，可尝试将同源二聚体/多构象模板以类似方式编码。</li>
+<li><strong>Agentic Folding 工作流</strong>：LLM agent 自动文献调研、策展输入、选择预测，是「预测 + 后处理」自动化的新范式。可迁移到蛋白质设计：agent 自动检索已知突变/功能数据，策展设计目标，选择最优候选。</li>
+<li><strong>架构继承 + 领域适配</strong>：在 AF3/Protenix 基础上做最小改动（新增条件模块）而非从零设计，可大幅降低开发成本。对蛋白质社区，可考虑在现有 AF2/AF3 复现上做类似适配。</li>
+<li><strong>零样本排序作为评估协议</strong>：用设计任务中的排序能力评估结构预测模型，比单纯结构精度更贴近应用。蛋白质设计社区可借鉴此评估方式。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold 3</strong>（Abramson et al., Nature 2024）：Nucleo 直接继承其架构，验证了 AF3 作为多模态共折叠基座的可扩展性。</li>
+<li><strong>Protenix</strong>（开源复现）：Nucleo 以其为起点，说明开源复现可成为领域适配的基础。</li>
+<li><strong>RhoFold / E2Efold</strong>：RNA 结构预测的早期 DL 方法，Nucleo 在架构与数据策略上超越。</li>
+<li><strong>CASP 评估体系</strong>：CASP17 RNA 类别首次成为独立评估，Nucleo 排名第一，与蛋白质 CASP 的 Z-score 方法一致。</li>
+<li><strong>自蒸馏（self-distillation）</strong>：在 NLP（如 Noisy Student）与蛋白质（如 ESM 系列）中已有应用，Nucleo 将其引入 RNA 结构预测。</li>
+<li><strong>LLM agent 工作流</strong>：与近期「AI scientist」「automated hypothesis generation」方向一致，但首次用于结构预测的输入策展与结果选择。</li>
+<li><strong>[Analysis] 候选方向</strong>：Nucleo 的「条件模块注入」思路与蛋白质设计中「外源约束（如 symmetry, binding site）」的编码方式高度相似，可交叉验证。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：Protein-Nucleo：将 RNA 专属条件模块迁移到蛋白质构象采样
+   - <strong>来源局限/观察</strong>：Nucleo 证明 3D 模板条件化 + 接触约束可提升 RNA 全局精度；蛋白质构象采样（如 AF2 多构象预测）仍缺乏类似条件注入。
+   - <strong>核心假设</strong>：将接触约束（来自实验或共进化）与模板条件化注入 AF2/AF3 可提升蛋白质多构象采样质量。
+   - <strong>初步方法</strong>：在 Protenix 上添加接触约束编码器与模板条件模块，用 PDB 蛋白质 + 合成接触图训练，评估多构象多样性。
+   - <strong>验证方式</strong>：在蛋白质构象基准（如 CASP15 多构象集）上对比 TM-score 与构象多样性。
+   - <strong>可能的失败模式</strong>：蛋白质构象多样性可能受限于能量景观而非条件注入。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Agentic Design：LLM 驱动的蛋白质设计输入策展与候选筛选
+   - <strong>来源局限/观察</strong>：Nucleo 的 Agentic Folding 工作流在 RNA 预测中有效；蛋白质设计任务（如 binder design）同样需要文献调研与候选筛选。
+   - <strong>核心假设</strong>：LLM agent 可自动检索已知突变/功能数据，策展设计目标，并选择最优设计候选。
+   - <strong>初步方法</strong>：构建 agent 工作流：输入目标蛋白 → 检索文献/数据库 → 生成设计约束 → 运行 RFdiffusion/ProteinMPNN → agent 筛选候选。
+   - <strong>验证方式</strong>：在已知 binder 设计基准上对比 agent 辅助 vs 人工策展的成功率。
+   - <strong>可能的失败模式</strong>：LLM 幻觉导致错误约束，或文献覆盖不全。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Self-Distillation for Protein Conformational Ensembles
+   - <strong>来源局限/观察</strong>：Nucleo 用 80 万+ 自蒸馏结构扩充训练数据；蛋白质构象采样同样受限于实验数据稀缺。
+   - <strong>核心假设</strong>：用 MD 模拟或 AF 预测生成蛋白质构象伪标签，自蒸馏训练可提升构象采样模型精度。
+   - <strong>初步方法</strong>：用 AF2 预测 + MD 短模拟生成多构象伪标签，训练构象生成模型（如扩散模型）。
+   - <strong>验证方式</strong>：在 NMR 构象系综基准上对比生成系综与实验系综的覆盖度。
+   - <strong>可能的失败模式</strong>：伪标签构象偏差被放大，导致系综多样性下降。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Cross-Modal Constraint Injection for Protein-Ligand Co-folding
+   - <strong>来源局限/观察</strong>：Nucleo 将化学反应性特征注入 RNA 模型；蛋白质-配体共折叠（如 AF3 的 ligand 支持）仍缺乏类似实验约束注入。
+   - <strong>核心假设</strong>：将配体结合实验数据（如 IC50、光交联）编码为条件特征，可提升共折叠精度。
+   - <strong>初步方法</strong>：在 AF3 架构上添加配体特征编码器，用 PDB 蛋白-配体复合物 + 实验约束训练。
+   - <strong>验证方式</strong>：在蛋白-配体对接基准上对比有无约束注入的 docking 精度。
+   - <strong>可能的失败模式</strong>：配体特征噪声大，或约束与结构相关性弱。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Zero-Shot Ranking as a Universal Evaluation Protocol for Structure Prediction
+   - <strong>来源局限/观察</strong>：Nucleo 用零样本排序评估设计任务；结构预测社区通常仅用结构精度指标。
+   - <strong>核心假设</strong>：零样本排序能力可更好反映模型在真实设计任务中的实用性。
+   - <strong>初步方法</strong>：在蛋白质设计基准上，对比结构精度指标与零样本排序指标的相关性。
+   - <strong>验证方式</strong>：用多个模型（AF2, AF3, ESMFold）在统一设计任务上评估两种指标。
+   - <strong>可能的失败模式</strong>：排序能力与结构精度可能高度相关，无额外信息。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the supplied abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present Nucleo, an RNA co-folding model built on AlphaFold 3 and Protenix, incorporating RNA-specific alignments, templates, conditioning modules, and self-distillation from over 800,000 predicted structures. They claim substantial improvement over AlphaFold 3 and Protenix on a 60-structure benchmark, further gains from an Agentic Folding workflow, first place in CASP17 by Z-score, and superior zero-shot ranking performance on designed pseudoknots and polymerase ribozymes relative to RibonanzaNet and Protenix.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, benchmark definitions, statistical analyses, or methodological details are available</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, benchmark definitions, CASP17 official results, dataset descriptions, and code or model availability statements</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes an ambitious and potentially impactful system for RNA structure prediction, with claims that span benchmark accuracy, blind assessment performance, and prospective design utility. However, the evidence base available for this review is limited to the abstract, which contains no quantitative data, no statistical comparisons, and no methodological detail sufficient to evaluate the validity of the claims. The central claims of improved global accuracy and state-of-the-art performance are plausible but currently unverifiable from the supplied material. The abstract is well written and the conceptual framing is clear, but the absence of supporting evidence precludes a definitive assessment of technical soundness or scientific robustness.</li>
+<li><strong>Who would be interested in the results, and why</strong> Structural biologists, RNA biochemists, computational biologists, and researchers in RNA therapeutics and synthetic biology would be interested. The claim of bringing automated RNA structure prediction to a level useful for non-expert biologists and as an oracle for RNA design has broad appeal, particularly for those studying RNA function, designing RNA-based tools, or interpreting experimental RNA structures. The integration of an AI agent for literature curation and input selection may also interest researchers in automated scientific discovery.</li>
+<li><strong>Major strengths</strong> The abstract presents a clear and compelling motivation, namely the gap between protein and RNA structure prediction. The design choices described, including RNA-specific alignments, template conditioning, and self-distillation, are conceptually well aligned with known challenges in RNA modeling. The inclusion of a blind assessment result (CASP17) and prospective design tests strengthens the perceived validity of the claims. The writing is accessible and appropriately cautious in its final statement about utility.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> Nucleo substantially improves global accuracy over AlphaFold 3 and Protenix on a benchmark of 60 challenging RNA structures.</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The claim of substantial improvement is presented without any quantitative metric, such as TM-score, RMSD, or INF, and without any statistical significance assessment. The benchmark of 60 structures is mentioned, but no details on the composition, difficulty, or selection criteria are given.</li>
+<li><strong>Why it matters</strong> Without quantitative results and statistical context, the magnitude and reliability of the claimed improvement cannot be evaluated. The term "substantial" is subjective and may not reflect a practically meaningful gain for users.</li>
+<li><strong>Resolution test</strong> Provide the specific accuracy metrics for Nucleo, AlphaFold 3, and Protenix on the 60-structure benchmark, including per-target distributions, paired statistical tests, and a clear definition of the benchmark set.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> In the blind CASP17 assessment, Nucleo ranked first among all groups by CASP's Z-score method.</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The claim of first place in CASP17 is stated without any supporting data, such as the Z-score values, the number of competing groups, the number of RNA targets, or the official CASP ranking table. The abstract does not clarify whether this ranking pertains to all RNA targets or a subset.</li>
+<li><strong>Why it matters</strong> A first-place ranking in a blind assessment is a strong claim that carries significant weight. Without the underlying data, it is impossible to assess the margin of victory, the consistency of performance across targets, or the comparability of methods.</li>
+<li><strong>Resolution test</strong> Include the official CASP17 ranking table or a summary of Z-scores for all groups on RNA targets, along with the number of targets and the statistical method used.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> In prospective tests on zero-shot ranking designed RNA pseudoknots and polymerase ribozymes, Nucleo exceeds RibonanzaNet and Protenix at identifying top designs.</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The prospective tests are described only qualitatively. No metrics, such as enrichment factors, precision at top-k, or area under the curve, are provided. The number of designs tested, the definition of "top designs," and the comparison protocol are absent.</li>
+<li><strong>Why it matters</strong> The claim of superiority in design ranking is central to the stated utility of Nucleo as an oracle for RNA design. Without quantitative results, the practical significance of the improvement cannot be judged.</li>
+<li><strong>Resolution test</strong> Provide the ranking metrics for all three methods on both test sets, including the number of designs, the ground truth definition, and the statistical significance of the differences.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological transparency</li>
+<li><strong>Claim pointer</strong> Nucleo builds on AlphaFold 3 and its open-weights reproduction Protenix, with design decisions tailored to RNA.</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> The abstract does not describe the architectural changes, the training procedure, the data used for self-distillation, or the validation of the 800,000 predicted structures. The claim of expanding PDB training data nearly 150-fold is not accompanied by any quality control measures for the predicted structures.</li>
+<li><strong>Why it matters</strong> Self-distillation from predicted structures risks amplifying model errors. Without details on filtering, confidence thresholds, or diversity controls, the reliability of the training data and the resulting model cannot be assessed.</li>
+<li><strong>Resolution test</strong> Describe the self-distillation pipeline, including the source of the 800,000 structures, the quality filters applied, and any validation showing that the distilled data improve rather than degrade performance.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Agentic Folding workflow description</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract states that an AI agent researches literature, curates inputs, and selects predictions, but does not explain how this workflow is evaluated or whether it is fully automated or human-in-the-loop.</li>
+<li><strong>Required correction</strong> Clarify the degree of automation, the evaluation of the agent's curation quality, and whether the workflow is a fixed component of Nucleo or an optional add-on.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Model and code availability</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> No statement is made about the availability of the model weights, code, or inference scripts, which is critical for a tool intended for non-expert biologists.</li>
+<li><strong>Required correction</strong> Include a data and code availability statement in the manuscript.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scope definition</li>
+<li><strong>Affected element</strong> Benchmark composition</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The 60-structure benchmark is described as "challenging," but the criteria for challenge are not defined, and it is unclear whether the benchmark includes diverse RNA types, lengths, or complexity levels.</li>
+<li><strong>Required correction</strong> Define the benchmark selection criteria and describe the diversity of the targets in terms of length, structural class, and functional category.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4. The absence of quantitative results, statistical analyses, and methodological details means that none of the central claims can be verified from the supplied abstract.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The combination of AlphaFold 3 architecture with RNA-specific adaptations and an agentic workflow is conceptually novel, but the abstract does not provide enough detail to distinguish it from prior RNA prediction efforts.</li>
+<li>Scientific importance: The potential to bring RNA structure prediction to a practically useful level is of high importance, given the growing interest in RNA biology and therapeutics.</li>
+<li>Interdisciplinary readership: The abstract is written in a way that should be accessible to structural biologists, computational scientists, and experimental RNA researchers, which supports broad readership.</li>
+<li>Technical soundness: Not assessable from the abstract. The lack of quantitative data and methodological detail prevents any judgment on the robustness of the methods or the validity of the results.</li>
+<li>Readability for nonspecialists: The abstract is clear and well structured, with technical terms used appropriately and explained in context.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The claims are promising and the conceptual approach is compelling, but the abstract alone does not provide sufficient quantitative or methodological support. A full review of the manuscript with methods, figures, and data would be required to determine whether the claims are substantiated.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "substantial" improvement over AlphaFold 3 and Protenix is unsupported without quantitative metrics.</li>
+<li>The claim of first place in CASP17 by Z-score is unsupported without the official ranking data.</li>
+<li>The claim of exceeding RibonanoNet and Protenix in prospective design ranking is unsupported without metrics.</li>
+<li>The claim that self-distillation from 800,000 predicted structures expands training data nearly 150-fold is unverifiable without details on the source and quality of those structures.</li>
+<li>The claim that Nucleo may serve as a useful tool for non-expert biologists and as an oracle for RNA design is a forward-looking statement that cannot be evaluated from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

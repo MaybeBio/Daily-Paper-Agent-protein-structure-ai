@@ -1,0 +1,78 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to methods, figures, tables, or supplementary material
+- **Shared manuscript claim summary** The authors present a large-scale analysis of cryo-EM protein structure models in the Protein Data Bank using their previously developed DAQ score, reporting that 14.5% of chains from 11,745 models exhibit potential modeling errors, identifying common error types, and discussing the complementary role of DAQ relative to existing validation metrics.
+- **Visible evidence base** Abstract text only; no quantitative details beyond headline percentages, no methodological description, no validation statistics, no comparison data
+- **Missing materials affecting confidence** Full methods, all figures and tables, validation of DAQ against independent benchmarks, definition of error thresholds, statistical treatment, comparison with existing metrics, and any supplementary analyses
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially valuable large-scale resource and analysis, but the evidence presented is insufficient to evaluate the validity of the headline claims. The central finding, that 14.5% of chains exhibit potential modeling errors, depends entirely on the DAQ score's calibration and thresholding, neither of which is described. The claim of identifying "common types of modeling errors" is asserted without any supporting detail. The discussion of DAQ's complementary role is plausible but unsupported in the abstract. The work may be of interest to the structural biology community, but the case is not established from the provided material.
+- **Who would be interested in the results, and why** Structural biologists using cryo-EM, developers of model validation tools, and researchers who rely on PDB structures for downstream analyses. The large-scale error statistics and the DAQ-Score Database would be of practical use for assessing confidence in specific models and for understanding systematic pitfalls in cryo-EM structure determination.
+- **Major strengths** The scale of the analysis, covering 184,772 chains from 11,745 models, is substantial and could provide statistically meaningful insights. The public availability of DAQ scores through a database since 2022 is a practical contribution. The focus on local, residue-level error identification addresses a recognized gap in global validation metrics.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract claims that 14.5% of chains in 48.1% of maps exhibit potential modeling errors.  
+  - **Evidence pointer** Abstract, headline statistics; location not provided  
+  - **Concern** The percentage of chains flagged as erroneous depends entirely on the DAQ score threshold used to define an "error." The abstract provides no information on how this threshold was set, whether it was calibrated against independent ground truth, or how sensitive the reported percentages are to threshold choice.  
+  - **Why it matters** Without threshold justification, the headline numbers are not interpretable. A lenient threshold could inflate the error rate, while a strict threshold could underestimate it. The scientific value of the entire analysis rests on this calibration.  
+  - **Resolution test** Provide the threshold definition, the rationale for its selection, and a sensitivity analysis showing how the 14.5% and 48.1% figures vary with reasonable threshold changes. Ideally, validate DAQ against experimentally confirmed errors or high-resolution reference structures.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract claims that "common types of modeling errors" were identified.  
+  - **Evidence pointer** Abstract, last sentence of results; location not provided  
+  - **Concern** No examples, categories, or frequencies of these error types are given. The claim is asserted without any supporting data.  
+  - **Why it matters** Identifying recurring error patterns is a potentially important contribution, but without specifics the claim is unfalsifiable from the abstract. The reader cannot assess whether the categorization is meaningful, novel, or actionable.  
+  - **Resolution test** List the error categories with definitions, representative examples, and their relative frequencies. Show how these categories were derived and whether they are mutually exclusive and exhaustive.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract states that DAQ "evaluates the local density features to identify potential modeling errors" and discusses its "complementary role" relative to existing metrics.  
+  - **Evidence pointer** Abstract, methods and discussion sentences; location not provided  
+  - **Concern** No information is provided on how DAQ compares with established validation metrics such as Q-score, EMRinger, or MolProbity. The claim of complementarity requires a demonstration that DAQ captures errors missed by these tools.  
+  - **Why it matters** The field already has multiple validation approaches. For DAQ to be useful, its unique contribution must be demonstrated, not asserted. Without a comparative analysis, the practical value of the database is unclear.  
+  - **Resolution test** Provide a head-to-head comparison of DAQ with at least one established metric on a common benchmark set, showing cases where DAQ identifies errors that others miss and quantifying the agreement and disagreement rates.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Reproducibility  
+  - **Claim pointer** The abstract implies that the analysis is based on 14,015 EM maps and 11,745 models, with 184,772 chains.  
+  - **Evidence pointer** Abstract, methods sentence; location not provided  
+  - **Concern** The relationship between maps, models, and chains is not explained. It is unclear why 14,015 maps yield only 11,745 models, and whether the 184,772 chains are unique or include redundancy.  
+  - **Why it matters** The statistical independence of the observations affects the validity of the reported percentages. If multiple chains from the same map are counted, the effective sample size is smaller than it appears.  
+  - **Resolution test** Clarify the selection criteria for maps and models, the handling of multiple models per map, and whether chains are treated as independent observations. Provide the distribution of chains per map.  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Abstract, first sentence  
+  - **Evidence pointer** Abstract, background; location not provided  
+  - **Issue** The phrase "strong need for reliable methods" is vague and does not specify what is lacking in current methods.  
+  - **Required correction** Briefly state a specific limitation of existing validation approaches that DAQ addresses.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Abstract, results  
+  - **Evidence pointer** Abstract, "including ones that extend to long regions"; location not provided  
+  - **Issue** The phrase "long regions" is undefined. The reader does not know what length threshold is meant.  
+  - **Required correction** Define the length criterion for "long regions" or replace with a quantitative statement.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Accessibility  
+  - **Affected element** Abstract, database mention  
+  - **Evidence pointer** Abstract, "DAQ-Score Database"; location not provided  
+  - **Issue** No URL or access information is given for the database, which limits the reader's ability to use the resource.  
+  - **Required correction** Provide the database URL or state that it is available through a cited resource.  
+- **Technical failings that need to be addressed before the case is established** R1-M1 (threshold calibration), R1-M2 (error type definition), R1-M3 (comparison with existing metrics). These are the core technical issues that prevent the claims from being evaluated. R1-M4 is important for statistical validity but is less fundamental than the first three.
+
+## Risk / unsupported claims
+- The 14.5% and 48.1% error rates are unsupported without threshold definition and sensitivity analysis.
+- The identification of "common types of modeling errors" is unsupported without any categorical data.
+- The claim of DAQ's "complementary role" relative to existing metrics is unsupported without comparative validation.
+- The generalizability of the findings to the entire PDB is not established, as the analysis is limited to a specific resolution range and map set.
+- The abstract's implication that DAQ is a reliable tool for model quality assessment is not supported by any accuracy or precision statistics in the provided material.

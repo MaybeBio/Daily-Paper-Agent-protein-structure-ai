@@ -1,0 +1,24 @@
+{
+  "source": "biorxiv",
+  "id": "10.64898/2026.12.07.772074",
+  "title": "Multitask sequence-to-omics models learn spurious off-target effects of predictive motifs across cell contexts",
+  "authors": "Obbad K; Nair S; Min A; Daniels K; Noble WS; Schreiber J; Kundaje A",
+  "journal": "bioRxiv",
+  "published_date": "2026-12-08",
+  "window": {
+    "start": "2026-12-06",
+    "end": "2026-12-12"
+  },
+  "score": 4,
+  "one_liner_zh": "该文研究多任务序列到组学模型在跨细胞环境中对序列基序产生虚假效应，虽涉及序列建模和深度学习，但核心对象是调控序列而非蛋白质结构，且不涉及结构预测、构象采样或对接等蛋白质结构计算问题。",
+  "abstract": "Supervised deep learning sequence-to-omics models are used to decipher regulatory sequence logic, predict variant effects, and design synthetic sequences. These applications implicitly assume that a model’s predicted response to changing a sequence feature reflects that feature’s causal biological effect in the target cell context. Testing contemporary single-task and multitask chromatin accessibility models with complementary sequence attribution and counterfactual perturbation methods, we find that all evaluated multitask models assign biologically implausible effects to well-understood sequence motifs in off-target cell contexts. Selecting training loci that exhibit differential signal across cell contexts and are enriched for distinct sequence motifs is sufficient to induce these spurious associations; multitask training amplifies them, and they persist after fine-tuning on single-task data due to overlapping, entangled representations. Standard model evaluations miss these artifacts, which substantially distort counterfactual predictions of motif effects and can be exploited during model-guided sequence design. By contrast, single-task models trained with compositionally matched backgrounds are unaffected, and we demonstrate that these models can guide counterfactual fine-tuning of multitask models to suppress spurious motif responses without degrading predictive performance.",
+  "abstract_zh": "监督式深度学习序列到组学模型被用于解读调控序列逻辑、预测变异效应以及设计合成序列。这些应用隐含地假设模型对序列特征变化的预测响应反映了该特征在目标细胞环境中的因果生物学效应。通过使用互补的序列归因和反事实扰动方法测试当代单任务和多任务染色质可及性模型，我们发现所有评估的多任务模型在非目标细胞环境中对已知序列基序赋予了生物学上不合理的效应。选择在细胞环境间表现出差异信号且富含独特序列基序的训练位点足以诱导这些虚假关联；多任务训练会放大这些关联，且由于重叠、纠缠的表示，它们在单任务数据微调后仍然存在。标准模型评估未能捕捉这些伪影，这些伪影显著扭曲了基序效应的反事实预测，并可能在模型引导的序列设计中被利用。相比之下，使用组成匹配背景训练的单任务模型不受影响，我们证明这些模型可以指导多任务模型的反事实微调，以抑制虚假基序响应而不降低预测性能。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "",
+  "review_path": "",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.12.07.772074",
+  "source_url": "https://www.biorxiv.org/content/10.64898/2026.12.07.772074",
+  "paper_page_path": "papers/biorxiv/10.64898_2026.12.07.772074/index.html"
+}

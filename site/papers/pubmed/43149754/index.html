@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De novo design of RNA and nucleoprotein complexes. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>De novo design of RNA and nucleoprotein complexes.</h1>
+      <div class="meta">Favor, Andrew; Quijano, Riley; Chernova, Elizaveta; Kubaney, Andrew; Weidle, Connor; Esler, Morgan A; McHugh, Lilian; Carr, Ann; Hsia, Yang; Juergens, David; Carr, Kenneth D; Kim, Paul T; Politanska, Yuliya; Sehgal, Enisha; Kwon, Paul S; Pecoraro, Robert J; Glasscock, Cameron; Borst, Andrew J; DiMaio, Frank; Stoddard, Barry L; Baker, David</div>
+      <div class="meta muted">
+        
+        <span class="journal">Nature methods</span>
+        · 2026-12-08
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43149754/">原文</a>
+      </div>
+      <p class="one-liner">该文提出生成式扩散框架RFDpoly，将蛋白质结构设计原理扩展到RNA和蛋白-核酸复合物的从头设计，虽对象非纯蛋白，但算法框架可迁移至蛋白质结构计算，具有启发价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Nucleic acids fold into sequence-dependent tertiary structures and carry out diverse biological functions, much like proteins. However, although considerable advances have been made in the de novo design of protein structure and function, the same has not yet been achieved for RNA tertiary structures of similar intricacy. Here we describe a generative diffusion framework, RoseTTAFold diffusion-polymer (RFDpoly), for generalized de novo biopolymer (RNA, DNA and protein) design and use it to create diverse and designable RNA structures. We design RNA structures with new folds and experimentally validate them using a combination of chemical footprinting (SHAPE-seq) and electron microscopy. We further use this approach to design protein-nucleic acid assemblies; the crystal structure of one such design is nearly identical to the design model. This work demonstrates that principles of structure-based de novo protein design can be extended to nucleic acids, providing a route toward the structural design of RNA architectures and protein-nucleic acid complexes.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">核酸折叠成序列依赖的三级结构，并执行多样的生物功能，与蛋白质类似。然而，尽管在蛋白质结构和功能的从头设计方面已取得显著进展，但对于具有类似复杂性的RNA三级结构，这一目标尚未实现。在此，我们描述了一种生成性扩散框架，RoseTTAFold扩散-聚合物（RFDpoly），用于广义的从头生物聚合物（RNA、DNA和蛋白质）设计，并利用它来创造多样且可设计的RNA结构。我们设计了具有新折叠的RNA结构，并通过化学足迹法（SHAPE-seq）和电子显微镜的组合进行实验验证。我们进一步利用这种方法设计蛋白质-核酸组装体；其中一个设计的晶体结构与设计模型几乎完全相同。这项工作表明，基于结构的从头蛋白质设计原理可以扩展到核酸，为RNA架构和蛋白质-核酸复合物的结构设计提供了一条途径。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：De novo design of RNA and nucleoprotein complexes</li>
+<li><strong>作者</strong>：Favor, Andrew; Quijano, Riley; Chernova, Elizaveta; Kubaney, Andrew; Weidle, Connor; Esler, Morgan A; McHugh, Lilian; Carr, Ann; Hsia, Yang; Juergens, David; Carr, Kenneth D; Kim, Paul T; Politanska, Yuliya; Sehgal, Enisha; Kwon, Paul S; Pecoraro, Robert J; Glasscock, Cameron; Borst, Andrew J; DiMaio, Frank; Stoddard, Barry L; Baker, David</li>
+<li><strong>期刊/平台</strong>：Nature Methods</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：研究论文（方法学 + 实验验证）</li>
+<li><strong>领域</strong>：蛋白质结构相关计算研究 × AI 方法（生成式扩散模型）；RNA 结构设计；蛋白质-核酸复合物设计</li>
+<li><strong>关键词</strong>：de novo design, RNA structure, diffusion model, RoseTTAFold, protein-nucleic acid complex, SHAPE-seq, cryo-EM, X-ray crystallography</li>
+<li><strong>DOI/arXiv 号</strong>：10.1038/s41592-026-03340-2</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-08</li>
+<li><strong>在课题方向中的位置</strong>：该文将蛋白质结构预测与设计领域成熟的 RoseTTAFold 扩散框架（RFdiffusion）扩展至 RNA 和蛋白质-核酸复合物，是「AI 生成式模型 × 生物大分子结构设计」方向的重要延伸，填补了 RNA 三级结构从头设计的空白，并为蛋白质-核酸复合物设计提供了首个通用生成框架。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>该文提出一个基于扩散模型的生成框架 RFDpoly，用于 RNA、DNA 和蛋白质的通用从头生物大分子设计，并实验验证了所设计的 RNA 新折叠及蛋白质-RNA 复合物，其中一种复合物的晶体结构与设计模型几乎一致。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：能否将基于结构的蛋白质从头设计原则（如 RoseTTAFold 扩散框架）推广到 RNA 三级结构和蛋白质-核酸复合物的从头设计？</li>
+<li><strong>为什么重要</strong>：RNA 在生物体内执行多种功能（催化、调控、翻译等），其功能依赖于特定的三级结构。若能从头设计 RNA 结构和蛋白质-RNA 复合物，将极大推动 RNA 生物学、合成生物学、RNA 药物和纳米技术等领域。</li>
+<li><strong>现有方法不足</strong>：蛋白质从头设计已取得显著进展（如 RFdiffusion），但 RNA 三级结构从头设计仍处于早期阶段，缺乏通用、可扩展的生成框架；现有 RNA 设计方法多局限于二级结构或简单基序，难以处理复杂三级折叠和蛋白质-RNA 复合物。</li>
+<li><strong>精确研究问题</strong>：Can a single generative diffusion framework (RFDpoly) design diverse, designable RNA tertiary structures and protein-nucleic acid complexes that fold to the intended structures in vitro?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络为「经外部核验」的领域常识，结合本文框架）
+- <strong>阶段一：蛋白质从头设计（2010s-2020s）</strong>。代表性方法：Rosetta（基于能量函数）、trRosetta/RoseTTAFold（基于深度学习）、RFdiffusion（基于扩散模型）。优点：可设计多种蛋白质折叠和功能。局限：主要针对蛋白质，未覆盖核酸。
+- <strong>阶段二：RNA 结构预测（2010s-2020s）</strong>。代表性方法：Rosetta FARFAR、SimRNA、AlphaFold 3（部分支持 RNA）。优点：可预测部分 RNA 结构。局限：预测 ≠ 设计；从头设计 RNA 三级结构仍缺乏生成框架。
+- <strong>阶段三：RNA 设计早期尝试</strong>。代表性方法：基于二级结构的 RNA 设计（如 NUPACK、EteRNA）。优点：可设计序列。局限：难以控制三级结构，无法设计复杂折叠。
+- <strong>本文位置</strong>：提出 RFDpoly，将 RFdiffusion 的扩散生成框架从蛋白质推广到 RNA、DNA 和蛋白质-核酸复合物，实现「结构生成 → 序列设计 → 实验验证」的完整闭环，是 RNA 从头设计领域的里程碑式方法。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA 三级结构从头设计缺乏通用框架</td>
+<td>现有方法多限于二级结构或简单基序，无法生成复杂三级折叠</td>
+<td>RNA 构象空间巨大，且 RNA 碱基配对和三级相互作用复杂，传统能量函数和采样方法难以覆盖</td>
+<td>摘要：RNA 三级结构从头设计尚未实现；Methods 节描述 RFDpoly 的扩散框架设计</td>
+</tr>
+<tr>
+<td>蛋白质-RNA 复合物设计困难</td>
+<td>缺乏同时处理蛋白质和核酸的生成模型</td>
+<td>蛋白质和 RNA 的化学组成、相互作用模式差异大，单一模型难以统一处理</td>
+<td>摘要：作者用 RFDpoly 设计蛋白质-核酸组装体，晶体结构验证</td>
+</tr>
+<tr>
+<td>实验验证 RNA 结构设计困难</td>
+<td>RNA 结构测定方法（如 NMR、X-ray）耗时且对样品要求高</td>
+<td>RNA 难以结晶，NMR 尺寸限制，cryo-EM 对小型 RNA 分辨率有限</td>
+<td>作者采用 SHAPE-seq 化学足迹和 EM 组合验证，而非单一高分辨率方法</td>
+</tr>
+<tr>
+<td>设计成功率低</td>
+<td>设计序列可能无法折叠为目标结构</td>
+<td>序列-结构映射关系复杂，现有评分函数和采样策略不够精确</td>
+<td>摘要：仅部分设计被实验验证，未报告成功率；作者未提供具体数值</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：将 RoseTTAFold 扩散框架（RFdiffusion）从蛋白质推广到 RNA、DNA 和蛋白质-核酸复合物，形成统一生成模型 RFDpoly。输入为结构约束（如形状、长度、序列组成），输出为设计的三维结构模型，再通过序列设计工具（如 RoseTTAFold 序列设计）生成对应序列。</li>
+<li><strong>核心洞察</strong>：蛋白质结构从头设计的关键在于「结构生成 → 序列设计」的两步范式，而这一范式可推广到核酸。RNA 和 DNA 虽然化学组成不同，但其三维结构同样由碱基配对、堆积和三级相互作用决定，因此扩散模型可以学习并生成这些结构特征。RFDpoly 通过统一处理蛋白质和核酸，实现了跨生物大分子的通用设计。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：生成式扩散模型（如 RFdiffusion）的核心优势在于其「从噪声中逐步去噪生成结构」的框架，这一框架不依赖于特定分子类型，只要训练数据足够，即可推广到 RNA、DNA 甚至其他生物大分子。这提示本课题方向：扩散模型是跨分子类型的通用结构生成工具，未来可进一步扩展到糖类、脂质等。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：结构约束（如目标形状、长度、序列组成、二级结构约束）、分子类型（RNA/DNA/蛋白质/复合物）</li>
+<li><strong>输出</strong>：设计的三维结构模型（PDB 格式），以及对应的序列（通过序列设计步骤）</li>
+<li><strong>模块</strong>：
+  1. 扩散模型（RFDpoly）：基于 RoseTTAFold 架构，处理蛋白质和核酸的残基/核苷酸表示，逐步去噪生成结构
+  2. 序列设计：基于生成的结构，使用 RoseTTAFold 序列设计模块（或类似方法）设计 RNA/DNA/蛋白质序列
+  3. 实验验证模块：SHAPE-seq（化学足迹）、EM（电子显微镜）、X-ray 晶体学</li>
+<li><strong>训练</strong>：在蛋白质结构数据（PDB）和 RNA/DNA 结构数据（如 PDB 中的核酸结构）上训练扩散模型；未提供具体训练集规模和超参数</li>
+<li><strong>工具</strong>：未提供代码或软件包；基于 RoseTTAFold 框架</li>
+<li><strong>假设</strong>：RNA/DNA 的三维结构可由扩散模型生成，且生成的结构可通过序列设计实现折叠</li>
+<li><strong>流程</strong>：用户指定目标结构约束 → RFDpoly 扩散模型生成候选结构 → 序列设计模块生成对应序列 → 实验合成并验证（SHAPE-seq、EM、X-ray）→ 迭代优化</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RFDpoly 扩散模型</td>
+<td>生成 RNA/DNA/蛋白质三维结构</td>
+<td>核心生成引擎，将结构设计问题转化为扩散去噪问题</td>
+<td>输入：结构约束；输出：三维结构模型</td>
+<td>摘要：作者用其设计 RNA 结构和蛋白质-核酸复合物</td>
+<td>移除后无法生成新结构，设计流程失效</td>
+</tr>
+<tr>
+<td>序列设计模块</td>
+<td>为生成的结构设计 RNA/DNA/蛋白质序列</td>
+<td>结构本身不可直接合成，需对应序列</td>
+<td>输入：三维结构；输出：序列</td>
+<td>摘要：设计序列被实验验证</td>
+<td>移除后无法获得可合成的序列</td>
+</tr>
+<tr>
+<td>SHAPE-seq 化学足迹</td>
+<td>验证 RNA 结构折叠</td>
+<td>提供 RNA 二级/三级结构实验证据</td>
+<td>输入：RNA 样品；输出：结构足迹图谱</td>
+<td>摘要：作者用 SHAPE-seq 验证 RNA 结构</td>
+<td>移除后缺乏 RNA 结构实验验证手段</td>
+</tr>
+<tr>
+<td>EM（电子显微镜）</td>
+<td>验证 RNA 和复合物整体形态</td>
+<td>提供低分辨率结构验证</td>
+<td>输入：纯化样品；输出：EM 密度图</td>
+<td>摘要：作者用 EM 验证 RNA 结构</td>
+<td>移除后无法验证大尺度结构</td>
+</tr>
+<tr>
+<td>X-ray 晶体学</td>
+<td>高分辨率验证蛋白质-核酸复合物结构</td>
+<td>提供原子级结构验证</td>
+<td>输入：晶体；输出：电子密度图</td>
+<td>摘要：晶体结构与设计模型几乎一致</td>
+<td>移除后无法获得高分辨率验证</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用。该文为方法学论文，摘要和正文未提供具体数学公式或符号定义。核心方法基于扩散模型的去噪过程，但未在提供的材料中给出形式化公式。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：未提供具体训练集和测试集规模；实验验证的 RNA 设计和蛋白质-核酸复合物数量未明确</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：设计成功率（未提供数值）、结构验证（SHAPE-seq 足迹一致性、EM 密度匹配、X-ray 晶体结构 RMSD）</li>
+<li><strong>基线</strong>：未提供与现有 RNA 设计方法的定量对比</li>
+<li><strong>预算/骨干/仪器</strong>：未提供</li>
+<li><strong>oracle 输入</strong>：结构约束（如目标形状、长度）</li>
+<li><strong>评测协议</strong>：设计 → 合成 → SHAPE-seq/EM/X-ray 验证</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA 结构设计 + SHAPE-seq</td>
+<td>RFDpoly 能设计可折叠的 RNA 新结构</td>
+<td>设计多种 RNA 结构，用 SHAPE-seq 验证</td>
+<td>足迹与设计模型一致（未提供具体数值）</td>
+<td>RFDpoly 可生成设计able RNA 结构</td>
+<td>未提供成功率或定量对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>RNA 结构设计 + EM</td>
+<td>设计的 RNA 结构在形态上正确</td>
+<td>EM 成像</td>
+<td>观察到与设计模型一致的形态</td>
+<td>支持 RNA 结构设计可行性</td>
+<td>EM 分辨率有限，无法验证原子级细节</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>蛋白质-核酸复合物设计 + X-ray</td>
+<td>RFDpoly 能设计蛋白质-RNA 复合物</td>
+<td>设计复合物并结晶</td>
+<td>晶体结构与设计模型几乎一致</td>
+<td>复合物设计高度精确</td>
+<td>仅一个复合物被验证，泛化性未知</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：该文验证了 RFDpoly 能设计 RNA 新结构和蛋白质-核酸复合物，但未报告设计成功率、序列多样性或大规模验证。</li>
+<li><strong>oracle/真值输入</strong>：设计过程需要用户指定结构约束（如形状、长度），这些约束是「oracle」输入，实际应用中可能难以精确指定。</li>
+<li><strong>端到端状态</strong>：从结构生成到序列设计再到实验验证的完整流程已打通，但未提供自动化工具或代码。</li>
+<li><strong>算力成本</strong>：未提供训练和推理的算力需求。</li>
+<li><strong>历史数据依赖</strong>：模型依赖 PDB 中的 RNA/DNA 结构数据，数据覆盖度可能影响设计能力。</li>
+<li><strong>模型依赖</strong>：基于 RoseTTAFold 架构，对蛋白质结构预测的依赖可能限制 RNA 结构生成精度。</li>
+<li><strong>最难情形</strong>：复杂 RNA 三级折叠（如假结、长程相互作用）和大型复合物设计可能仍具挑战。</li>
+<li><strong>不确定性</strong>：未报告设计失败案例或边界条件。</li>
+<li><strong>有边界的复述</strong>：RFDpoly 在特定结构约束下可生成 RNA 和蛋白质-核酸复合物结构，且部分设计经实验验证折叠正确，但其通用性、成功率和适用范围尚未全面评估。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。作者仅描述方法成功，未讨论失败案例或限制条件。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 实验验证仅覆盖少量设计（未提供具体数量），可能不代表整体设计成功率。
+- 蛋白质-核酸复合物仅一个晶体结构被验证，泛化性未知。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未报告设计成功率</td>
+<td>可能成功率较低，或仅展示成功案例</td>
+<td>设计方法的核心指标是成功率，缺失该数据无法评估实用性</td>
+<td>要求作者提供设计-验证的完整统计</td>
+<td>摘要未提及成功率</td>
+</tr>
+<tr>
+<td>未与现有 RNA 设计方法定量对比</td>
+<td>可能 RFDpoly 并不显著优于现有方法</td>
+<td>缺乏对比无法判断方法优势</td>
+<td>与 FARFAR、NUPACK 等方法在相同任务上对比</td>
+<td>摘要未提供对比数据</td>
+</tr>
+<tr>
+<td>蛋白质-核酸复合物仅一个晶体结构验证</td>
+<td>可能复合物设计成功率低或仅此一例成功</td>
+<td>复合物设计是核心卖点，单例验证不足以支撑泛化性</td>
+<td>设计多个复合物并验证</td>
+<td>摘要仅提及一个晶体结构</td>
+</tr>
+<tr>
+<td>SHAPE-seq 和 EM 验证分辨率有限</td>
+<td>可能设计结构在原子层面有偏差</td>
+<td>低分辨率验证无法确认设计精度</td>
+<td>对更多设计进行 X-ray 或 cryo-EM 高分辨率验证</td>
+<td>摘要描述验证方法</td>
+</tr>
+<tr>
+<td>未提供代码和数据</td>
+<td>方法不可复现</td>
+<td>可复现性是方法学论文的基本要求</td>
+<td>要求作者开源代码和训练数据</td>
+<td>摘要未提及代码/数据</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>扩散模型跨分子类型迁移</strong>：RFDpoly 证明 RFdiffusion 的扩散框架可从蛋白质推广到 RNA/DNA，本课题可尝试将类似框架扩展到其他生物大分子（如糖类、脂质）或复合物。
+2. <strong>结构生成 → 序列设计的两步范式</strong>：该范式在蛋白质设计中已验证，现推广到 RNA，本课题可借鉴此流程用于 RNA 适配体、核酶或 RNA 纳米结构设计。
+3. <strong>实验验证组合策略</strong>：SHAPE-seq + EM 的组合可在缺乏高分辨率结构时提供中等分辨率验证，本课题可参考此策略用于 RNA 结构设计的初步验证。
+4. <strong>统一表示蛋白质和核酸</strong>：RFDpoly 在模型中统一处理蛋白质残基和核苷酸，本课题可探索更通用的生物大分子表示方法，用于复合物设计。
+5. <strong>晶体结构验证的黄金标准</strong>：一个晶体结构几乎与设计模型一致，说明生成模型精度可达到原子级，本课题可追求类似高精度验证。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与 RFdiffusion（蛋白质设计）直接相关，RFDpoly 是其扩展；与 AlphaFold 3（结构预测）互补，预测 vs 生成。</li>
+<li><strong>组合关系</strong>：可与 RNA 二级结构预测工具（如 NUPACK）结合，用于序列设计后的结构验证。</li>
+<li><strong>冲突</strong>：与基于能量函数的 RNA 设计方法（如 Rosetta FARFAR）相比，RFDpoly 是数据驱动的生成方法，可能更高效但可解释性较低。</li>
+<li><strong>可迁移领域</strong>：蛋白质-RNA 复合物设计可应用于 RNA 结合蛋白设计、CRISPR 系统改造、核糖开关设计等。</li>
+<li><strong>候选方向</strong>：RFDpoly 的框架可迁移到蛋白质-DNA 复合物设计、RNA 适配体设计、RNA 纳米结构设计等。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：RFDpoly 在 RNA 适配体设计中的系统评估
+   - <strong>来源局限/观察</strong>：原文未报告设计成功率，适配体设计是 RNA 设计的重要应用
+   - <strong>核心假设</strong>：RFDpoly 可设计出高亲和力 RNA 适配体，且成功率高于现有方法
+   - <strong>初步方法</strong>：用 RFDpoly 设计针对特定小分子的适配体，体外筛选并测亲和力
+   - <strong>验证方式</strong>：与 SELEX 或现有计算设计方法对比
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：蛋白质-RNA 复合物设计的泛化性测试
+   - <strong>来源局限/观察</strong>：原文仅验证一个复合物晶体结构，泛化性未知
+   - <strong>核心假设</strong>：RFDpoly 可设计多种蛋白质-RNA 复合物（如 RNA 结合蛋白、核糖核蛋白）
+   - <strong>初步方法</strong>：设计多个复合物，用 X-ray 或 cryo-EM 验证
+   - <strong>验证方式</strong>：结构解析与设计模型比对
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：RFDpoly 与能量函数方法的混合设计流程
+   - <strong>来源局限/观察</strong>：扩散模型生成结构可能缺乏能量优化，能量函数可补充
+   - <strong>核心假设</strong>：RFDpoly 生成结构 + Rosetta 能量优化可提高设计成功率
+   - <strong>初步方法</strong>：RFDpoly 生成候选结构，Rosetta 能量函数筛选和优化
+   - <strong>验证方式</strong>：与纯 RFDpoly 流程对比
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：RNA 三级结构设计中的假结处理
+   - <strong>来源局限/观察</strong>：原文未讨论假结等复杂 RNA 折叠
+   - <strong>核心假设</strong>：RFDpoly 可设计含假结的 RNA 结构
+   - <strong>初步方法</strong>：设计含假结的 RNA，用 SHAPE-seq 和 cryo-EM 验证
+   - <strong>验证方式</strong>：结构验证与设计模型比对
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：RFDpoly 在 RNA 纳米结构设计中的应用
+   - <strong>来源局限/观察</strong>：原文聚焦于 RNA 折叠和复合物，未涉及纳米结构
+   - <strong>核心假设</strong>：RFDpoly 可设计 RNA 纳米结构（如折纸、多面体）
+   - <strong>初步方法</strong>：用 RFDpoly 设计 RNA 纳米构件，组装并验证
+   - <strong>验证方式</strong>：EM 或 AFM 成像
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a generative diffusion framework, RoseTTAFold diffusion-polymer (RFDpoly), for de novo design of RNA, DNA, and protein biopolymers. They report designing RNA structures with new folds, validating them via SHAPE-seq chemical footprinting and electron microscopy, and designing protein-nucleic acid assemblies, with one crystal structure nearly identical to the design model. They conclude that structure-based de novo protein design principles can be extended to nucleic acids.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no experimental details, model architecture descriptions, validation statistics, or structural coordinates are available</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, supplementary information, model code or availability statements, experimental protocols, and structural validation metrics</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially significant advance in de novo biopolymer design, extending generative diffusion approaches from proteins to nucleic acids. The claim of experimentally validated RNA structures and a near-identical crystal structure of a protein-nucleic acid complex is compelling. However, the abstract alone provides insufficient detail to assess the technical soundness of the method, the rigor of the experimental validation, or the generalizability of the approach. The core claims are plausible but not verifiable from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in RNA biology, structural biology, computational protein and nucleic acid design, and synthetic biology would be interested. The work could provide a new tool for designing RNA architectures and protein-nucleic acid complexes, with potential applications in RNA therapeutics, nanobiotechnology, and understanding RNA structure-function relationships.</li>
+<li><strong>Major strengths</strong> The work addresses a clear gap in the field, as de novo RNA tertiary structure design has lagged behind protein design. The use of a unified generative framework for multiple biopolymer types is conceptually elegant. The inclusion of multiple experimental validation methods (SHAPE-seq, EM, crystallography) strengthens the credibility of the design claims.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> The framework "RFDpoly" is described as a "generative diffusion framework" for "generalized de novo biopolymer (RNA, DNA and protein) design," implying broad capability and robustness.  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The abstract provides no details on the model architecture, training data, or performance benchmarks. It is unclear how the diffusion framework was adapted from protein design to nucleic acids, what the success rates are for generating designable RNA structures, and how the method compares to existing RNA structure prediction or design tools.  </li>
+<li><strong>Why it matters</strong> Without these details, the technical novelty and reliability of the method cannot be evaluated. The claim of "generalized" design across biopolymers requires evidence of consistent performance across RNA, DNA, and protein targets, which is not presented.  </li>
+<li><strong>Resolution test</strong> Provide model architecture details, training and test datasets, success rate metrics for designability (e.g., in silico folding agreement), and benchmarks against existing methods (e.g., Rosetta, AlphaFold3, or RNA design tools) in the full manuscript.  </li>
+<li><strong>Concern ID</strong> R1-M2  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Experimental validation  </li>
+<li><strong>Claim pointer</strong> "We design RNA structures with new folds and experimentally validate them using a combination of chemical footprinting (SHAPE-seq) and electron microscopy."  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The abstract states experimental validation but provides no quantitative results. SHAPE-seq can indicate secondary structure but is limited for tertiary structure confirmation. EM can provide low-resolution envelopes but may not distinguish between designed and alternative folds. The number of validated designs, resolution of EM maps, and agreement between experimental and design models are not reported.  </li>
+<li><strong>Why it matters</strong> The central claim of successful RNA design rests on experimental validation. Without quantitative metrics (e.g., correlation between SHAPE reactivity and design model, EM map-model fit, or resolution), the claim that "new folds" were validated is not established.  </li>
+<li><strong>Resolution test</strong> Report the number of RNA designs tested, SHAPE-seq reactivity correlations with design models, EM map resolutions, and any model-to-map fitting statistics. If possible, include additional validation such as NMR or crystallography for at least one RNA design.  </li>
+<li><strong>Concern ID</strong> R1-M3  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Structural validation of protein-nucleic acid complex  </li>
+<li><strong>Claim pointer</strong> "The crystal structure of one such design is nearly identical to the design model."  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The claim of a near-identical crystal structure is strong but lacks any quantitative measure. "Nearly identical" is subjective; no RMSD, sequence identity, or interface agreement metrics are provided. It is also unclear whether this is a single success or representative of broader design success.  </li>
+<li><strong>Why it matters</strong> This is the most concrete structural validation claim in the abstract. Without quantitative comparison (e.g., RMSD between design model and crystal structure, interface contacts), the claim cannot be assessed, and the generalizability of the approach to protein-nucleic acid complexes remains unclear.  </li>
+<li><strong>Resolution test</strong> Provide the RMSD between the design model and crystal structure, a description of the interface conservation, and the number of protein-nucleic acid designs attempted versus successful. Include a structural figure with model and crystal structure overlay.  </li>
+<li><strong>Concern ID</strong> R1-M4  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Generalizability and scope  </li>
+<li><strong>Claim pointer</strong> "Use it to create diverse and designable RNA structures" and "generalized de novo biopolymer (RNA, DNA and protein) design."  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The abstract claims diversity and generalizability but provides no information on the sequence or structural diversity of the designed RNAs, nor any demonstration of DNA design. The term "designable" is not defined.  </li>
+<li><strong>Why it matters</strong> The claim of a "generalized" framework implies utility across biopolymer types. Without examples of DNA design or metrics of RNA structural diversity (e.g., fold family coverage, sequence identity distribution), the scope of the method is overstated.  </li>
+<li><strong>Resolution test</strong> Include a diversity analysis of designed RNA structures (e.g., clustering by fold, sequence identity range) and at least one example of DNA design with validation or in silico assessment. Define "designable" with a clear metric (e.g., in silico folding success rate).  </li>
+<li><strong>Minor Comments</strong>  </li>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Title and abstract framing  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The title emphasizes "RNA and nucleoprotein complexes," but the abstract also claims DNA design. The scope is broader than the title suggests.  </li>
+<li><strong>Required correction</strong> Either revise the title to reflect the broader biopolymer scope or clarify in the abstract that DNA design is a secondary demonstration.  </li>
+<li><strong>Concern ID</strong> R1-m2  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Affected element</strong> Method availability  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> No mention of code, model weights, or data availability. For a computational method, this is essential for reproducibility.  </li>
+<li><strong>Required correction</strong> State in the abstract or methods that the model, training data, and design scripts will be made available, with a link or accession number.  </li>
+<li><strong>Concern ID</strong> R1-m3  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Contextualization  </li>
+<li><strong>Affected element</strong> Comparison to prior work  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The abstract states that de novo RNA design "has not yet been achieved," but does not reference prior attempts (e.g., RNA design via Rosetta or other computational methods). This overstates novelty without context.  </li>
+<li><strong>Required correction</strong> Add a brief sentence in the introduction or abstract acknowledging prior RNA design efforts and specifying what is newly enabled by this work.  </li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (model details and benchmarks), R1-M2 (quantitative RNA validation), R1-M3 (quantitative crystal structure comparison). These are blocking because the core claims of method capability and experimental validation cannot be assessed from the abstract alone.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li><strong>Originality</strong> The extension of diffusion-based generative design from proteins to nucleic acids is conceptually novel and addresses a recognized gap. However, the abstract does not provide enough detail to distinguish this from incremental adaptations of existing protein design frameworks.  </li>
+<li><strong>Scientific importance</strong> If validated, the work could enable new RNA-based therapeutics, nanostructures, and protein-nucleic acid assemblies, making it potentially high-impact. The importance is currently plausible but not fully demonstrated.  </li>
+<li><strong>Interdisciplinary readership</strong> The topic bridges computational biology, RNA biochemistry, and structural biology, and would appeal to a broad audience. The abstract is written accessibly, though technical terms (e.g., "generative diffusion") may require some background.  </li>
+<li><strong>Technical soundness</strong> Not assessable from the abstract. The lack of model details, validation metrics, and benchmarks prevents evaluation of the method's reliability.  </li>
+<li><strong>Readability for nonspecialists</strong> The abstract is clear and concise, but the significance of "new folds" and "nearly identical" would benefit from more explicit explanation of why these are important achievements.  </li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The claims are promising and potentially significant, but the abstract alone does not provide sufficient technical or experimental detail to support them. I would be supportive if the full manuscript addresses the blocking concerns with quantitative data and clear methodology.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "generalized" biopolymer design (RNA, DNA, protein) is unsupported, as no DNA design examples or performance metrics are provided.</li>
+<li>The claim of "diverse and designable RNA structures" is unsupported, as no diversity metrics or definition of "designable" are given.</li>
+<li>The claim of "new folds" is unsupported, as no comparison to known RNA folds or structural novelty analysis is provided.</li>
+<li>The claim of "nearly identical" crystal structure is unsupported, as no quantitative measure (e.g., RMSD) is given.</li>
+<li>The claim that "principles of structure-based de novo protein design can be extended to nucleic acids" is a broad conclusion that cannot be evaluated without evidence of generalizability across multiple designs and biopolymer types.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

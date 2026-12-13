@@ -1,0 +1,95 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors report that a beam-search refinement strategy applied to pretrained generative models (RFdiffusion4 with ESMFold2-Full) increases protein design throughput per GPU-hour by a geometric mean of 7.4-fold over native sampling across 4 targets, outperforms three other pipelines by 24 to 457-fold in AF3-confirmed throughput, yields candidate binders for challenging targets (TNFα, PD-L1, α-bungarotoxin) on a laptop, and is packaged into a graphical application (iProteinStudio) requiring no programming expertise
+- **Visible evidence base** Abstract text only; no numerical data, statistical details, target definitions, or methodological descriptions beyond those stated in the abstract
+- **Missing materials affecting confidence** Full manuscript, methods section, figures, tables, supplementary information, code availability, and any experimental validation data
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially impactful claim that efficient search strategies can democratize protein design by enabling laptop-based computation. The reported throughput improvements are substantial and the modularity argument is conceptually appealing. However, the evidence base is limited to summary statistics without methodological detail, statistical rigor, or experimental validation. The core claims cannot be fully assessed from the supplied material, and several statements require clarification or additional evidence to establish the case.
+- **Who would be interested in the results, and why** Computational biologists, protein engineers, and structural biologists interested in accessible design tools; researchers in synthetic biology and therapeutic antibody development who lack access to large GPU clusters; developers of generative models for biomolecular design who may adopt beam-search refinement as a general strategy
+- **Major strengths** The central idea of treating generative model outputs as starting points for iterative refinement is simple and potentially generalizable. The reported throughput gains are large and consistent across multiple comparisons. The focus on laptop accessibility addresses a real barrier to adoption. The modularity of the approach, allowing exchange of models and selection criteria, is a forward-looking design principle.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Combining RFdiffusion4 (RFD4-Proteina) with ESMFold2-Full in this way increased design throughput per GPU-hour by a geometric mean of 7.4-fold over native RFD4 sampling across 4 protein targets, as assessed by both ESMFold2-Full and AlphaFold 3 (AF3)."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The throughput metric is defined as "design throughput per GPU-hour" but the abstract does not specify what constitutes a "design" (e.g., a sequence passing a confidence threshold, a unique fold, or a functional binder). The geometric mean across only 4 targets is reported without individual values, variance, or statistical testing. The use of both ESMFold2-Full and AF3 as assessment tools is mentioned, but the agreement between these predictors and any ground-truth validation is not described.
+  - **Why it matters** Without a clear definition of the throughput denominator and numerator, the 7.4-fold improvement cannot be interpreted or reproduced. The small number of targets and lack of statistical detail raise questions about generalizability. Predictor-based assessment without experimental validation leaves open the possibility that the designed sequences are not functional.
+  - **Resolution test** Provide a precise definition of "design throughput" including all inclusion criteria. Report per-target throughput values, confidence intervals, and a statistical test for the improvement. Include at least one experimental validation (e.g., binding assay, biophysical characterization) for a subset of designed candidates.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Our beam search also outperformed BindCraft2, BoltzGen and Proteina-Complexa by 24–457-fold in AF3-confirmed design throughput."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The comparison to three other pipelines is presented as a single range (24 to 457-fold) without specifying which pipeline corresponds to which fold value, the number of targets used, or the computational resources allocated to each pipeline. It is unclear whether the comparison was fair in terms of GPU allocation, sampling budget, or time limits. The term "AF3-confirmed" suggests a filtering step, but the threshold for confirmation is not defined.
+  - **Why it matters** A 24 to 457-fold range is too broad to be informative. If the comparison was not controlled for equal compute or time, the improvement may reflect resource allocation rather than algorithmic efficiency. The lack of per-pipeline breakdown prevents readers from assessing the relative performance of each competitor.
+  - **Resolution test** Provide a table with per-pipeline, per-target throughput values, clearly stating compute budgets, time limits, and AF3 confirmation thresholds. Describe the hardware and software versions used for each pipeline.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** "This efficiency enabled us to obtain 241 candidate PD-L1 binders per workflow hour on a MacBook Pro that passed both predictors, outperforming the AF3-confirmed native output of BindCraft2 and BoltzGen on NVIDIA RTX 5090 GPUs by 25.8- and 38.2-fold, respectively."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The claim of laptop-based performance exceeding GPU-based pipelines is striking, but the abstract does not describe the workflow steps included in "workflow hour" (e.g., sequence generation, structure prediction, filtering, ranking). The hardware comparison (MacBook Pro versus RTX 5090) is mentioned, but the specific MacBook model, GPU configuration, and software environment are not specified. The number of targets for this comparison is not stated.
+  - **Why it matters** Reproducibility requires precise hardware and software specifications. The "workflow hour" definition is critical for interpreting the throughput claim. If the comparison is not apples-to-apples in terms of workflow steps, the fold improvements may be misleading.
+  - **Resolution test** Specify the exact MacBook Pro model, chip, RAM, and software versions. Define every step included in the "workflow hour" for both the laptop and GPU pipelines. Report the number of targets and per-target results.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** "Beam search also proved useful for challenging design problems, yielding 18 candidate minibinders against the TNFα trimer that passed both predictors, whereas RFD4's native beam search and the three other pipelines yielded none."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The TNFα result is presented as a success case, but the abstract does not state whether any of the 18 candidates were experimentally validated. The phrase "passed both predictors" indicates computational filtering only. The absence of experimental confirmation weakens the claim that these are genuine binders.
+  - **Why it matters** Computational predictors are known to produce false positives. Without experimental validation, the biological relevance of the 18 candidates is unknown. The contrast with other pipelines yielding "none" may reflect differences in filtering thresholds rather than true design capability.
+  - **Resolution test** Provide experimental binding data (e.g., surface plasmon resonance, ELISA, or yeast display) for at least a subset of the 18 candidates. If experimental validation is not yet available, state this explicitly and frame the result as computational only.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "native RFD4 sampling" is used without definition. It is unclear whether this refers to the default sampling procedure of RFdiffusion4 or a specific baseline configuration.
+  - **Required correction** Define "native RFD4 sampling" explicitly, including any default parameters or settings used.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Target description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions "4 protein targets" for the primary throughput comparison but does not list them. The targets for the PD-L1 and α-bungarotoxin designs are named, but the full set is not described.
+  - **Required correction** List all targets used in the study, including their biological context and any relevant structural information.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Software availability
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract describes iProteinStudio as an integrated application but does not state whether the software and code will be made publicly available, under what license, or on which platform.
+  - **Required correction** State the software availability plan, including repository links, license, and installation instructions.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Model versions
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract refers to "RFD4-Proteina," "ESMFold2-Full," and "Proteina-Complexa" without indicating whether these are published, preprinted, or proprietary models. Version numbers and release dates are not provided.
+  - **Required correction** Provide citations or links for all models and tools mentioned, including version numbers and access dates.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Variability
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract reports fold improvements and candidate counts without any measure of variability (e.g., standard deviation, confidence intervals) or number of independent runs.
+  - **Required correction** Report the number of independent runs or replicates for each experiment and include appropriate measures of variability.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (throughput definition and statistical rigor), R1-M2 (uncontrolled comparisons), R1-M3 (workflow and hardware specification), R1-M4 (lack of experimental validation)
+- **Assessment against Nature-style criteria** Originality: The beam-search refinement strategy is a reasonable extension of existing generative model usage, but the abstract does not establish conceptual novelty beyond applying a known search heuristic. Scientific importance: The potential to democratize protein design is significant, but the evidence is computational only and the impact on the field depends on experimental validation and generalizability. Interdisciplinary readership: The topic bridges computational biology, structural biology, and therapeutic development, and the abstract is written accessibly for nonspecialists. Technical soundness: The core claims are not fully supported by the supplied material due to undefined metrics, uncontrolled comparisons, and missing statistical detail. Readability for nonspecialists: The abstract is clear and avoids excessive jargon, though terms like "beam search" and "AF3-confirmed" could benefit from brief explanation.
+- **Recommendation posture** Currently not established from the provided evidence. The claims are plausible and potentially impactful, but the abstract alone does not provide sufficient methodological detail, statistical rigor, or experimental validation to support the conclusions. A full manuscript with detailed methods, controlled comparisons, and at least some experimental validation would be required to assess the case.
+
+## Risk / unsupported claims
+- The 7.4-fold throughput improvement is unsupported without a precise definition of "design throughput" and per-target statistics.
+- The 24 to 457-fold outperformance over other pipelines is unsupported without per-pipeline breakdowns and controlled compute budgets.
+- The laptop-based throughput claim (241 PD-L1 binders per workflow hour) is unsupported without workflow definitions and hardware specifications.
+- The TNFα minibinder result (18 candidates) is unsupported as a biological claim without experimental validation.
+- The modularity claim ("models and selection criteria can be readily exchanged") is plausible but not demonstrated with examples in the abstract.
+- The α-bungarotoxin nanobody result (23 candidates) is unsupported without details on the design protocol and validation status.

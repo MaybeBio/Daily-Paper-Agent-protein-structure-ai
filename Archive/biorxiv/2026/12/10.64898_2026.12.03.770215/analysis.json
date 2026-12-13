@@ -1,0 +1,24 @@
+{
+  "source": "biorxiv",
+  "id": "10.64898/2026.12.03.770215",
+  "title": "From Property Control to Family-Targeted Domain Recovery in Language-Model Protein Generation",
+  "authors": "Sepehr Bayat; Pouriya Bayat; Fazel Bateni; Armin Geraili; Mina Nouredanesh; Keith Pardee; Christopher Anand",
+  "journal": "bioRxiv",
+  "published_date": "2026-12-07",
+  "window": {
+    "start": "2026-12-06",
+    "end": "2026-12-12"
+  },
+  "score": 8,
+  "one_liner_zh": "该文提出基于语言模型微调与偏好优化的蛋白质生成方法Aria，实现对多种理化、结构及功能属性的可控生成，并提升目标结构域恢复与预测结构相似性，核心聚焦蛋白质序列生成的结构相关计算问题，方法上结合蛋白语言模型与结构预测评估，与课题高度相关。",
+  "abstract": "Protein language models can generate plausible sequences, but reliable control over multiple user-specified properties remains limited. We present Aria, which tunes Llama-3.1-8B-Instruct on 350k Swiss-Prot proteins described by a random subset of thirteen physicochemical, developability, structural, and functional descriptors written into the prompt, and evaluates adherence using the same functions that defined the six directly computable properties, supplemented by predictors of topology and domain identity. On cluster-separated evaluation proteins, Aria improves adherence across directly measurable properties, including length, hydrophobicity, cysteine count, transmembrane topology, and signal peptides. Prompt-mismatch controls show that these gains depend on the requested specification. Exact Pfam-domain recovery remains difficult and increases with family exposure. We next test whether natural-sequence-anchored direct preference optimization can improve weaker structural and functional axes. One optimization stage raises mean ESMFold pLDDT by 8.2 points in PF00416, ribosomal protein uS13. Across three additional optimized families, requested-domain recovery increases by 28.7-43.6 percentage points after three rounds, averaged across two training seeds, with corresponding increases in predicted structural similarity. Step-matched continued supervised training on the same preferred natural sequences produces comparable improvements, although differences in specification adherence vary across families. Applying the resulting family-specific adapters to six families not used for post-training does not consistently improve target-domain recovery over the supervised model. These results show that a general instruction-tuned model can acquire broad protein-property control without protein-specific pretraining, while family-targeted post-training provides substantial, but largely family-local, gains in domain recovery and predicted structural similarity.",
+  "abstract_zh": "蛋白质语言模型能够生成看似合理的序列，但对多个用户指定属性的可靠控制仍然有限。我们提出了Aria，它在350k个Swiss-Prot蛋白质上对Llama-3.1-8B-Instruct进行微调，这些蛋白质由提示中写入的十三个物理化学、可开发性、结构和功能描述符的随机子集描述，并使用定义六个可直接计算属性的相同函数来评估遵循度，辅以拓扑和结构域身份的预测器。在基于簇分离的评估蛋白质上，Aria在可直接测量属性上的遵循度有所提高，包括长度、疏水性、半胱氨酸计数、跨膜拓扑和信号肽。提示不匹配对照显示，这些增益依赖于所请求的规格。精确的Pfam结构域恢复仍然困难，并随着家族暴露的增加而提高。接下来，我们测试了自然序列锚定的直接偏好优化是否能改善较弱的结构和功能轴。一个优化阶段在PF00416（核糖体蛋白uS13）中将平均ESMFold pLDDT提高了8.2分。在另外三个优化家族中，经过三轮优化后，请求结构域的恢复率平均提高了28.7-43.6个百分点（基于两个训练种子的平均值），同时预测结构相似性也相应增加。在相同优选自然序列上进行步数匹配的持续监督训练产生了类似的改进，尽管不同家族在规格遵循度上的差异有所不同。将所得的家族特异性适配器应用于六个未用于后训练的家族，并未在目标结构域恢复上持续优于监督模型。这些结果表明，一个通用的指令微调模型可以在没有蛋白质特异性预训练的情况下获得广泛的蛋白质属性控制能力，而家族靶向的后训练在结构域恢复和预测结构相似性方面提供了显著但主要局限于家族内部的增益。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.12.03.770215",
+  "source_url": "https://www.biorxiv.org/content/10.64898/2026.12.03.770215",
+  "paper_page_path": "papers/biorxiv/10.64898_2026.12.03.770215/index.html"
+}

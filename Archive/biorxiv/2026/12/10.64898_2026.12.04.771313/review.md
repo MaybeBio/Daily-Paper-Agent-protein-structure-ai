@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose that augmenting natural sequence databases with artificially designed sequences on known protein backbones can improve single-sequence structure prediction by protein language models. They report two fine-tuned models, ESMPrime and ESMFold2-Prime, which rescue fold prediction for a subset of proteins poorly predicted by the base models, particularly those with few natural homologs.
+- **Visible evidence base** Abstract text only; no quantitative details beyond counts of rescued targets (85 of 640 for ESMPrime; 186 for ESMFold2-Prime), no methodological specifics, no statistical analyses, no figures or tables
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, supplementary data, definitions of "rescue" criteria, details of sequence design protocol, training and evaluation splits, baseline comparisons, and any statistical significance testing
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting and potentially impactful idea, namely using designed sequences to expand the sequence space available to protein language models for structure prediction. The reported results, if robust, would be of interest to the computational biology community. However, the abstract alone provides insufficient detail to evaluate the validity, generalizability, or significance of the claims. Key methodological aspects, such as the design algorithm, the fine-tuning protocol, the definition of "rescue," and the statistical robustness of the results, are not described. The claim that designed sequences improve coverage specifically for rescued proteins is suggestive but not quantitatively supported in the abstract. The work is at a preliminary stage of assessment from the provided material.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein structure prediction, protein language models, and sequence design. The work could also interest researchers studying the relationship between sequence diversity and fold recognition, as well as those developing methods for proteins with few known homologs, such as orphan proteins or newly sequenced genomes.
+- **Major strengths** The core hypothesis is clear and well-motivated, addressing a recognized limitation of current language model based predictors. The use of known structures to generate training sequences is a logical and potentially powerful strategy. The reported improvement in fold recovery for a subset of poorly predicted proteins, including some with recent structures, suggests practical utility. The comparison between ESM-2 and ESMFold2, with the latter showing more rescues, hints at scalability of the approach.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract claims that designed sequences "substantially expanded their sequence coverage" for rescued proteins, and that "the designs added little coverage for targets that did not improve."  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The abstract provides no quantitative definition of "sequence coverage" or "rescue." Without a clear metric, such as sequence identity thresholds, alignment coverage, or effective number of homologous sequences, the claim that coverage expansion drives improvement cannot be evaluated. The correlation between coverage increase and rescue is stated qualitatively but not supported by any numbers or statistical test.  
+  - **Why it matters** The central mechanistic claim of the paper is that designed sequences improve prediction by expanding sequence coverage. If this relationship is not rigorously demonstrated, the causal interpretation is weakened, and alternative explanations, such as overfitting to CATH folds or artifacts of the design process, remain plausible.  
+  - **Resolution test** Provide a quantitative definition of sequence coverage and rescue, and show a statistical comparison of coverage changes between rescued and non-rescued targets, including effect sizes and confidence intervals.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract reports that ESMPrime "recovered the fold for 85 of 640 proteins" and ESMFold2-Prime "rescued 186 targets."  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The criteria for "recovered" or "rescued" are not defined. It is unclear whether this refers to a threshold on TM-score, a comparison to the base model's prediction, or a manual assessment. Without a precise and reproducible definition, the reported counts are not interpretable. Furthermore, the abstract does not state whether these improvements are statistically significant relative to a null model or a control fine-tuning procedure using only natural sequences.  
+  - **Why it matters** The primary quantitative results of the paper depend entirely on the rescue definition. If the threshold is lenient or the comparison is not controlled, the reported improvements may be overstated or artifactual.  
+  - **Resolution test** Define the rescue criterion explicitly, including the metric, threshold, and comparison baseline. Provide a control experiment where the model is fine-tuned on an equivalent number of natural sequences, and show that the designed sequences confer a significant advantage.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Reproducibility  
+  - **Claim pointer** The abstract states that sequences were "designed on representative CATH domain backbones" and mixed with natural sequences to fine-tune ESM-2.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** No details are given on the sequence design method, the number of designed sequences, the ratio of designed to natural sequences, or the fine-tuning protocol. These details are essential for reproducibility and for assessing potential biases, such as whether the designed sequences are too similar to the training set or whether the fine-tuning procedure is standard.  
+  - **Why it matters** Without methodological transparency, the results cannot be reproduced or independently verified, which is a fundamental requirement for a scientific claim.  
+  - **Resolution test** Provide a full methods section describing the design algorithm, sequence generation parameters, dataset composition, and training details, including hyperparameters and computational resources.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Generalizability  
+  - **Claim pointer** The abstract claims that the approach helps "language models recognize folds even where natural sequence data are sparse."  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The evaluation appears limited to CATH domain backbones and a set of 640 proteins. It is unclear how the method performs on proteins outside this distribution, such as multi-domain proteins, proteins with novel folds, or those with very low sequence identity to any known structure. The abstract does not report performance on a diverse benchmark or a held-out test set that is independent of the design process.  
+  - **Why it matters** The claim of general utility for sparse sequence regions requires evidence that the method works beyond the specific training and evaluation set used. Without such evidence, the approach may be overfitted to CATH-like domains.  
+  - **Resolution test** Evaluate the method on an independent benchmark, such as CAMEO or a set of recently solved structures with few homologs, and report performance metrics across different protein classes and sequence diversity levels.  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Abstract wording  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Issue** The phrase "recovered the fold" is ambiguous, as it could imply a specific structural match or a general fold classification.  
+  - **Required correction** Clarify whether "fold" refers to a CATH topology classification or a structural similarity threshold, and define the exact criterion used.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Baseline comparison  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Issue** The abstract does not state the baseline performance of ESM-2 and ESMFold2 on the 640 proteins, so the absolute improvement cannot be assessed.  
+  - **Required correction** Report the number of proteins correctly predicted by the base models before fine-tuning, to contextualize the number of rescues.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Statistical reporting  
+  - **Affected element** Results summary  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Issue** The abstract reports counts but no measures of variability or significance, such as confidence intervals or p-values.  
+  - **Required correction** Include statistical tests comparing rescue rates between conditions, and report effect sizes.  
+  - **Concern ID** R1-m4  
+  - **Severity** Minor  
+  - **Axis** Timeliness  
+  - **Affected element** Evaluation set  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Issue** The abstract mentions "33 structures released after the CATH cutoff," but it is unclear how many of these were used in the design process or whether they represent a truly independent test.  
+  - **Required correction** Clarify whether these post-cutoff structures were excluded from all training and design steps, and describe how they were selected.  
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The lack of a defined rescue metric, the absence of a control fine-tuning condition, and the missing methodological details prevent the core claims from being evaluated. R1-M4 is also important but is secondary to the immediate technical issues.
+- **Assessment against Nature-style criteria**  
+  - Originality: The idea of using designed sequences to augment language model training is novel and not widely explored, which is a positive aspect.  
+  - Scientific importance: If validated, the approach could improve structure prediction for a challenging class of proteins, which is of high importance. However, the current evidence is preliminary.  
+  - Interdisciplinary readership: The work bridges machine learning and structural biology, which could attract a broad audience, but the abstract is too technical for nonspecialists without more context.  
+  - Technical soundness: Not assessable from the abstract alone; the missing definitions and controls are a major concern.  
+  - Readability for nonspecialists: The abstract is reasonably clear in its narrative but lacks sufficient detail for a reader to understand the methods or the significance of the results.  
+- **Recommendation posture** Currently not established from the provided evidence. The idea is promising, and the results are suggestive, but the abstract does not provide enough information to assess the validity of the claims. A full manuscript with detailed methods, controls, and statistical analyses is required before the case can be considered.
+
+## Risk / unsupported claims
+- The claim that designed sequences "substantially expanded" sequence coverage for rescued proteins is unsupported without quantitative coverage metrics.
+- The claim that the approach helps recognize folds "where natural sequence data are sparse" is not supported by evidence on a diverse or independent test set.
+- The reported rescue counts (85 of 640; 186) are not interpretable without a defined rescue criterion.
+- The comparison between ESMPrime and ESMFold2-Prime, and the statement that 55 targets met the rescue criterion "only after designed sequence adaptation," cannot be evaluated without methodological details.
+- Any implication of generalizability beyond CATH-based domains is unsupported.

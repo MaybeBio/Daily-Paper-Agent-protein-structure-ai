@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the supplied abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present Nucleo, an RNA co-folding model built on AlphaFold 3 and Protenix, incorporating RNA-specific alignments, templates, conditioning modules, and self-distillation from over 800,000 predicted structures. They claim substantial improvement over AlphaFold 3 and Protenix on a 60-structure benchmark, further gains from an Agentic Folding workflow, first place in CASP17 by Z-score, and superior zero-shot ranking performance on designed pseudoknots and polymerase ribozymes relative to RibonanzaNet and Protenix.
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark definitions, statistical analyses, or methodological details are available
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, benchmark definitions, CASP17 official results, dataset descriptions, and code or model availability statements
+
+## Reviewer
+- **Overall assessment** The abstract describes an ambitious and potentially impactful system for RNA structure prediction, with claims that span benchmark accuracy, blind assessment performance, and prospective design utility. However, the evidence base available for this review is limited to the abstract, which contains no quantitative data, no statistical comparisons, and no methodological detail sufficient to evaluate the validity of the claims. The central claims of improved global accuracy and state-of-the-art performance are plausible but currently unverifiable from the supplied material. The abstract is well written and the conceptual framing is clear, but the absence of supporting evidence precludes a definitive assessment of technical soundness or scientific robustness.
+- **Who would be interested in the results, and why** Structural biologists, RNA biochemists, computational biologists, and researchers in RNA therapeutics and synthetic biology would be interested. The claim of bringing automated RNA structure prediction to a level useful for non-expert biologists and as an oracle for RNA design has broad appeal, particularly for those studying RNA function, designing RNA-based tools, or interpreting experimental RNA structures. The integration of an AI agent for literature curation and input selection may also interest researchers in automated scientific discovery.
+- **Major strengths** The abstract presents a clear and compelling motivation, namely the gap between protein and RNA structure prediction. The design choices described, including RNA-specific alignments, template conditioning, and self-distillation, are conceptually well aligned with known challenges in RNA modeling. The inclusion of a blind assessment result (CASP17) and prospective design tests strengthens the perceived validity of the claims. The writing is accessible and appropriately cautious in its final statement about utility.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** Nucleo substantially improves global accuracy over AlphaFold 3 and Protenix on a benchmark of 60 challenging RNA structures.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The claim of substantial improvement is presented without any quantitative metric, such as TM-score, RMSD, or INF, and without any statistical significance assessment. The benchmark of 60 structures is mentioned, but no details on the composition, difficulty, or selection criteria are given.
+  - **Why it matters** Without quantitative results and statistical context, the magnitude and reliability of the claimed improvement cannot be evaluated. The term "substantial" is subjective and may not reflect a practically meaningful gain for users.
+  - **Resolution test** Provide the specific accuracy metrics for Nucleo, AlphaFold 3, and Protenix on the 60-structure benchmark, including per-target distributions, paired statistical tests, and a clear definition of the benchmark set.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** In the blind CASP17 assessment, Nucleo ranked first among all groups by CASP's Z-score method.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The claim of first place in CASP17 is stated without any supporting data, such as the Z-score values, the number of competing groups, the number of RNA targets, or the official CASP ranking table. The abstract does not clarify whether this ranking pertains to all RNA targets or a subset.
+  - **Why it matters** A first-place ranking in a blind assessment is a strong claim that carries significant weight. Without the underlying data, it is impossible to assess the margin of victory, the consistency of performance across targets, or the comparability of methods.
+  - **Resolution test** Include the official CASP17 ranking table or a summary of Z-scores for all groups on RNA targets, along with the number of targets and the statistical method used.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** In prospective tests on zero-shot ranking designed RNA pseudoknots and polymerase ribozymes, Nucleo exceeds RibonanzaNet and Protenix at identifying top designs.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The prospective tests are described only qualitatively. No metrics, such as enrichment factors, precision at top-k, or area under the curve, are provided. The number of designs tested, the definition of "top designs," and the comparison protocol are absent.
+  - **Why it matters** The claim of superiority in design ranking is central to the stated utility of Nucleo as an oracle for RNA design. Without quantitative results, the practical significance of the improvement cannot be judged.
+  - **Resolution test** Provide the ranking metrics for all three methods on both test sets, including the number of designs, the ground truth definition, and the statistical significance of the differences.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** Nucleo builds on AlphaFold 3 and its open-weights reproduction Protenix, with design decisions tailored to RNA.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not describe the architectural changes, the training procedure, the data used for self-distillation, or the validation of the 800,000 predicted structures. The claim of expanding PDB training data nearly 150-fold is not accompanied by any quality control measures for the predicted structures.
+  - **Why it matters** Self-distillation from predicted structures risks amplifying model errors. Without details on filtering, confidence thresholds, or diversity controls, the reliability of the training data and the resulting model cannot be assessed.
+  - **Resolution test** Describe the self-distillation pipeline, including the source of the 800,000 structures, the quality filters applied, and any validation showing that the distilled data improve rather than degrade performance.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Agentic Folding workflow description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that an AI agent researches literature, curates inputs, and selects predictions, but does not explain how this workflow is evaluated or whether it is fully automated or human-in-the-loop.
+  - **Required correction** Clarify the degree of automation, the evaluation of the agent's curation quality, and whether the workflow is a fixed component of Nucleo or an optional add-on.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Model and code availability
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** No statement is made about the availability of the model weights, code, or inference scripts, which is critical for a tool intended for non-expert biologists.
+  - **Required correction** Include a data and code availability statement in the manuscript.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scope definition
+  - **Affected element** Benchmark composition
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The 60-structure benchmark is described as "challenging," but the criteria for challenge are not defined, and it is unclear whether the benchmark includes diverse RNA types, lengths, or complexity levels.
+  - **Required correction** Define the benchmark selection criteria and describe the diversity of the targets in terms of length, structural class, and functional category.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The absence of quantitative results, statistical analyses, and methodological details means that none of the central claims can be verified from the supplied abstract.
+- **Assessment against Nature-style criteria** 
+  - Originality: The combination of AlphaFold 3 architecture with RNA-specific adaptations and an agentic workflow is conceptually novel, but the abstract does not provide enough detail to distinguish it from prior RNA prediction efforts.
+  - Scientific importance: The potential to bring RNA structure prediction to a practically useful level is of high importance, given the growing interest in RNA biology and therapeutics.
+  - Interdisciplinary readership: The abstract is written in a way that should be accessible to structural biologists, computational scientists, and experimental RNA researchers, which supports broad readership.
+  - Technical soundness: Not assessable from the abstract. The lack of quantitative data and methodological detail prevents any judgment on the robustness of the methods or the validity of the results.
+  - Readability for nonspecialists: The abstract is clear and well structured, with technical terms used appropriately and explained in context.
+- **Recommendation posture** Currently not established from the provided evidence. The claims are promising and the conceptual approach is compelling, but the abstract alone does not provide sufficient quantitative or methodological support. A full review of the manuscript with methods, figures, and data would be required to determine whether the claims are substantiated.
+
+## Risk / unsupported claims
+- The claim of "substantial" improvement over AlphaFold 3 and Protenix is unsupported without quantitative metrics.
+- The claim of first place in CASP17 by Z-score is unsupported without the official ranking data.
+- The claim of exceeding RibonanoNet and Protenix in prospective design ranking is unsupported without metrics.
+- The claim that self-distillation from 800,000 predicted structures expands training data nearly 150-fold is unverifiable without details on the source and quality of those structures.
+- The claim that Nucleo may serve as a useful tool for non-expert biologists and as an oracle for RNA design is a forward-looking statement that cannot be evaluated from the abstract alone.

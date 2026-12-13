@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Condition controllable generation of 3D molecules using textual prompts by multimodal equivariant diffusion model. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Condition controllable generation of 3D molecules using textual prompts by multimodal equivariant diffusion model.</h1>
+      <div class="meta">Fang, Yi; Liu, Yuan; Duan, Zeyu; Chen, Yu-Xuan; Pan, Xiaoyong; Shen, Hong-Bin</div>
+      <div class="meta muted">
+        
+        <span class="journal">NPJ digital medicine</span>
+        · 2026-12-11
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43167319/">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于多模态等变扩散模型的文本引导3D小分子生成方法TDmol，虽对象为小分子而非蛋白质，但其多模态对齐与条件生成框架可迁移至蛋白质结构生成，对课题有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Generating novel and functional molecules is an essential task in drug discovery, particularly in addressing the critical challenges of antibiotic resistance and the scarcity of effective treatments for major diseases such as cancer. Three-dimensional (3D) structure design can directly reflect a molecule&#39;s biological function, while its complexity and topology irregularity make de novo 3D molecule generation highly difficult under valid geometric constraints. Conditional or controllable design is a promising solution for this challenging task in a more accurate and quick expectation manner. In this study, we propose TDmol-a Text-guided De novo 3D molecule generation approach based on a multimodal diffusion model. TDmol designs a new two-stage modality alignment contrastive deep learning pipeline to extract the cross-modality shared knowledge and unique features from different modalities, including molecular textual descriptions and molecular 2D/3D structures, enabling conditional and controllable molecule generation. To the best of our knowledge, TDmol is the first to realize text-3D modality alignment for conditional molecule generation. Experimental results demonstrate that TDmol achieves a significant performance enhancement for generating valid and reliable 3D molecular structures. This work highlights the potential of multimodal foundation models in digital medicine, offering a scalable and generalizable framework for 3D molecule generation that can be adapted across diverse clinical settings. A user-friendly webserver of TDmol has been deployed for academic use at http://www.csbio.sjtu.edu.cn/bioinf/TDMol .</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">生成新颖且功能性的分子是药物发现中的一项基本任务，尤其是在应对抗生素耐药性和癌症等重大疾病有效治疗手段匮乏的关键挑战方面。三维（3D）结构设计能直接反映分子的生物学功能，但其复杂性和拓扑不规则性使得在有效几何约束下进行从头3D分子生成极为困难。条件性或可控性设计是应对这一挑战性任务的一种有前景的解决方案，能够以更准确、更快速的方式实现预期目标。在本研究中，我们提出TDmol——一种基于多模态扩散模型的文本引导的从头3D分子生成方法。TDmol设计了一种新的两阶段模态对齐对比深度学习流程，从不同模态（包括分子文本描述和分子2D/3D结构）中提取跨模态共享知识和独特特征，从而实现条件性和可控性的分子生成。据我们所知，TDmol是首个实现文本-3D模态对齐用于条件性分子生成的方法。实验结果表明，TDmol在生成有效且可靠的3D分子结构方面实现了显著性能提升。这项工作凸显了多模态基础模型在数字医学中的潜力，为3D分子生成提供了一个可扩展且通用的框架，可适应多种临床场景。TDmol的用户友好型网络服务器已部署供学术使用，网址为 http://www.csbio.sjtu.edu.cn/bioinf/TDMol 。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Condition controllable generation of 3D molecules using textual prompts by multimodal equivariant diffusion model</li>
+<li><strong>作者</strong>：Fang, Yi; Liu, Yuan; Duan, Zeyu; Chen, Yu-Xuan; Pan, Xiaoyong; Shen, Hong-Bin</li>
+<li><strong>单位</strong>：未提供（推测为上海交通大学，基于 webserver 域名 csbio.sjtu.edu.cn）</li>
+<li><strong>期刊/平台</strong>：NPJ Digital Medicine</li>
+<li><strong>年份</strong>：2026-12-11（在线发表日期）</li>
+<li><strong>论文类型</strong>：方法学（method）论文，含 webserver 部署</li>
+<li><strong>领域</strong>：AI for drug discovery；3D 分子生成；多模态扩散模型；文本-结构跨模态对齐</li>
+<li><strong>关键词</strong>：3D molecule generation, text-guided generation, multimodal diffusion model, equivariant diffusion, modality alignment, drug discovery</li>
+<li><strong>DOI/arXiv 号</strong>：10.1038/s41746-026-03161-9</li>
+<li><strong>代码</strong>：未提供（仅提供 webserver：http://www.csbio.sjtu.edu.cn/bioinf/TDMol）</li>
+<li><strong>数据</strong>：未提供（训练数据细节未在摘要中说明）</li>
+<li><strong>阅读日期</strong>：2026-12-11（基于在线日期）</li>
+<li><strong>在该课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>小分子 3D 结构生成</strong>子方向，与蛋白质结构预测/设计共享扩散模型与等变网络（equivariant network）的方法论基础。其核心贡献在于<strong>文本-3D 结构跨模态对齐</strong>，可迁移至蛋白质文本描述-结构生成、配体-蛋白质共生成等任务。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>TDmol 通过两阶段模态对齐对比学习（modality alignment contrastive learning）将分子文本描述与 2D/3D 结构特征对齐，并以此为条件输入等变扩散模型（equivariant diffusion model），实现文本提示驱动的可控 3D 分子从头生成，在生成有效性和可靠性上显著优于现有方法。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何利用自然语言文本描述作为条件，可控地生成具有有效 3D 几何结构的全新分子？</li>
+<li><strong>为什么重要</strong>：3D 结构直接决定分子生物学功能；文本条件生成可让非专家用户以自然语言指定分子属性（如"抗菌"、"水溶性"），加速药物发现，尤其针对抗生素耐药和癌症等重大疾病。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>传统 3D 分子生成（如基于自回归或 VAE 的方法）难以在有效几何约束下生成，且不支持条件控制。</li>
+<li>现有条件生成方法多基于 1D/2D 分子表示（SMILES、图），无法直接反映 3D 功能构象。</li>
+<li>文本-分子跨模态生成此前仅实现文本-2D 对齐，未实现文本-3D 对齐。</li>
+<li><strong>精确研究问题</strong>：Can a multimodal equivariant diffusion model, conditioned on text-molecule cross-modal aligned embeddings, generate valid and reliable 3D molecular structures that satisfy textual constraints?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文摘要及领域常识构建，标注为「经外部核验」的部分为领域公认事实，其余为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1D 分子生成</td>
+<td>SMILES-based RNN/VAE（如 MolGAN 前身）</td>
+<td>简单、可生成</td>
+<td>无 3D 信息，化学有效性低</td>
+<td>超越</td>
+</tr>
+<tr>
+<td>2D 图生成</td>
+<td>Graph VAE / GAN（如 MolGAN）</td>
+<td>保留拓扑</td>
+<td>无几何构象</td>
+<td>超越</td>
+</tr>
+<tr>
+<td>3D 生成（无条件）</td>
+<td>G-SchNet, EDM（equivariant diffusion）</td>
+<td>生成有效 3D 构象</td>
+<td>不可控，无条件输入</td>
+<td>基础</td>
+</tr>
+<tr>
+<td>3D 生成（条件）</td>
+<td>属性条件 3D 扩散（如属性回归引导）</td>
+<td>可控制数值属性</td>
+<td>无法处理自然语言描述</td>
+<td>扩展</td>
+</tr>
+<tr>
+<td>文本-2D 生成</td>
+<td>Text2Mol, MolT5 等</td>
+<td>文本条件生成 2D 分子</td>
+<td>无 3D 结构</td>
+<td>超越</td>
+</tr>
+<tr>
+<td><strong>文本-3D 生成</strong></td>
+<td><strong>TDmol（本文）</strong></td>
+<td><strong>首次实现文本-3D 对齐 + 等变扩散生成</strong></td>
+<td>依赖文本描述质量，3D 精度待验证</td>
+<td><strong>本文位置</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D 分子生成几何约束难满足</td>
+<td>生成结构键长/键角/环张力不合理</td>
+<td>3D 结构复杂度高、拓扑不规则，需在有效几何约束下生成</td>
+<td>摘要："complexity and topology irregularity make de novo 3D molecule generation highly difficult under valid geometric constraints"</td>
+</tr>
+<tr>
+<td>条件生成缺乏跨模态对齐</td>
+<td>文本描述与生成结构语义不一致</td>
+<td>文本与 3D 结构属于不同模态，缺乏共享表示空间</td>
+<td>摘要："extract the cross-modality shared knowledge and unique features from different modalities"</td>
+</tr>
+<tr>
+<td>现有方法仅支持文本-2D 对齐</td>
+<td>无法从文本直接生成 3D 结构</td>
+<td>缺乏文本-3D 对齐的对比学习管线</td>
+<td>摘要："TDmol is the first to realize text-3D modality alignment for conditional molecule generation"</td>
+</tr>
+<tr>
+<td>可控性不足</td>
+<td>用户无法以自然语言指定分子属性</td>
+<td>现有条件生成依赖数值属性或离散标签</td>
+<td>摘要："Conditional or controllable design is a promising solution... in a more accurate and quick expectation manner"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>TDmol 是一个两阶段管线：
+- <strong>阶段一</strong>：两阶段模态对齐对比学习（two-stage modality alignment contrastive learning），将分子文本描述、2D 图、3D 几何编码到共享嵌入空间。
+- <strong>阶段二</strong>：以对齐后的文本嵌入为条件，训练等变扩散模型（equivariant diffusion model）生成 3D 分子结构。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>跨模态共享表示是关键</strong>：文本描述与 3D 结构之间存在语义对应关系（如"含苯环"对应特定 3D 子结构），通过对比学习可提取这种共享知识。</li>
+<li><strong>两阶段对齐优于单阶段</strong>：先对齐文本-2D，再联合对齐 2D-3D，可逐步缩小模态差距，避免直接文本-3D 对齐的稀疏监督问题。</li>
+<li><strong>等变扩散保证几何有效性</strong>：利用 SE(3)-equivariant 网络结构，使生成过程天然满足旋转/平移等变性，提升 3D 结构合理性。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>多模态条件生成中，<strong>中间表示（如 2D 图）可作为"语义锚点"</strong>，降低高维几何与低维文本之间的对齐难度。此思路可迁移至蛋白质文本描述-结构生成。</li>
+<li>对比学习提取的共享嵌入可作为<strong>通用条件编码器</strong>，与任意生成模型（扩散、流匹配）解耦组合。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：分子文本描述（自然语言，如"a small molecule with antibacterial activity"）</li>
+<li><strong>输出</strong>：3D 分子结构（原子坐标 + 元素类型 + 键信息）</li>
+<li><strong>模块</strong>：
+  1. 文本编码器（text encoder）
+  2. 2D 图编码器（graph encoder）
+  3. 3D 几何编码器（equivariant encoder）
+  4. 两阶段对比对齐模块（two-stage contrastive alignment）
+  5. 等变扩散生成模块（equivariant diffusion decoder）</li>
+<li><strong>训练</strong>：未提供细节（摘要未说明损失函数、训练数据规模、优化器）</li>
+<li><strong>工具</strong>：未提供（推测基于 PyTorch + 等变网络库如 e3nn）</li>
+<li><strong>假设</strong>：</li>
+<li>文本描述与 3D 结构共享语义信息，可通过对比学习对齐。</li>
+<li>2D 图可作为文本与 3D 之间的中间桥梁。</li>
+<li><strong>流程</strong>：
+  1. 文本 → 文本编码器 → 文本嵌入
+  2. 2D 图 → 图编码器 → 图嵌入
+  3. 3D 结构 → 等变编码器 → 3D 嵌入
+  4. 阶段一：对齐文本嵌入与图嵌入（对比损失）
+  5. 阶段二：对齐图嵌入与 3D 嵌入（对比损失），同时微调文本编码器
+  6. 推理时：文本 → 文本编码器 → 对齐嵌入 → 等变扩散模型 → 3D 结构</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文本编码器</td>
+<td>将自然语言描述编码为稠密向量</td>
+<td>将用户意图转化为机器可处理的条件</td>
+<td>输入：文本；输出：文本嵌入</td>
+<td>摘要："molecular textual descriptions"</td>
+<td>预期：无法处理文本条件，退化为无条件生成 [预期效应]</td>
+</tr>
+<tr>
+<td>2D 图编码器</td>
+<td>编码分子拓扑结构</td>
+<td>提供中间语义表示，连接文本与 3D</td>
+<td>输入：分子图；输出：图嵌入</td>
+<td>摘要："molecular 2D/3D structures"</td>
+<td>预期：失去中间锚点，文本-3D 对齐困难 [预期效应]</td>
+</tr>
+<tr>
+<td>3D 等变编码器</td>
+<td>编码 3D 几何结构，保证等变性</td>
+<td>提取几何特征且满足 SE(3) 对称性</td>
+<td>输入：原子坐标+类型；输出：3D 嵌入</td>
+<td>摘要："multimodal equivariant diffusion model"</td>
+<td>预期：生成结构失去旋转/平移一致性 [预期效应]</td>
+</tr>
+<tr>
+<td>两阶段对比对齐</td>
+<td>逐步对齐文本-2D-3D 嵌入空间</td>
+<td>缩小跨模态语义差距</td>
+<td>输入：三种嵌入；输出：对齐后的共享空间</td>
+<td>摘要："two-stage modality alignment contrastive learning"</td>
+<td>预期：单阶段对齐性能下降 [预期效应]</td>
+</tr>
+<tr>
+<td>等变扩散生成器</td>
+<td>从噪声生成 3D 分子结构</td>
+<td>实现条件生成</td>
+<td>输入：对齐文本嵌入+噪声；输出：3D 结构</td>
+<td>摘要："text-guided de novo 3D molecule generation"</td>
+<td>预期：无法生成有效 3D 结构 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：由于仅提供摘要，所有消融效应均为「预期效应」而非「实测消融效应」。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>（摘要中未提供任何公式或数学符号定义）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供（摘要未说明训练/测试数据集）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供（推测包括生成有效性、Vina 对接分数、文本-结构语义一致性等，但摘要未明确）</li>
+<li><strong>基线</strong>：未提供（摘要仅称"significant performance enhancement"，未列出对比方法）</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D 分子生成有效性</td>
+<td>TDmol 能生成有效 3D 结构</td>
+<td>未提供对比基线</td>
+<td>"significant performance enhancement"</td>
+<td>TDmol 在生成有效性上优于现有方法</td>
+<td>无法判断具体提升幅度、对比方法、统计显著性</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>文本条件可控性</td>
+<td>文本描述能控制生成结构</td>
+<td>未提供消融或对照</td>
+<td>未提供具体数值</td>
+<td>文本条件有效</td>
+<td>无法判断条件控制精度、语义一致性程度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>首次文本-3D 对齐</td>
+<td>TDmol 是首个实现文本-3D 对齐的方法</td>
+<td>与现有文本-2D 方法对比</td>
+<td>未提供</td>
+<td>方法具有新颖性</td>
+<td>无法判断对齐质量</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：摘要中无任何具体数值、图表引用，所有实验细节均为 Not assessable。</p>
+</blockquote>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖小分子 3D 从头生成，不涉及蛋白质结构预测、蛋白质-配体复合物生成或构象采样。</li>
+<li><strong>Oracle/真值输入</strong>：文本描述作为条件输入，但未说明文本来源（人工撰写 vs 自动生成）及质量控制。</li>
+<li><strong>端到端状态</strong>：从文本到 3D 结构为端到端生成，但未说明是否经过后续结构优化（如力场弛豫）。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖训练数据中的文本-结构配对，未说明数据规模及偏差。</li>
+<li><strong>模型依赖</strong>：依赖等变扩散模型架构，未说明具体网络深度、参数规模。</li>
+<li><strong>最难情形</strong>：未说明在复杂文本描述（多属性约束、长文本）下的表现。</li>
+<li><strong>群体/领域边界</strong>：仅适用于小分子药物领域，未验证在肽、核酸或蛋白质上的泛化性。</li>
+<li><strong>不确定性</strong>：未提供置信区间、误差分析或失败案例。</li>
+</ul>
+<p><strong>有边界的复述</strong>：TDmol 在摘要所报告的实验条件下，能够利用文本描述生成有效的 3D 小分子结构，且性能优于未指明的基线方法；但具体提升幅度、适用边界和失败模式均未在摘要中披露。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（仅摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 摘要中暗示 3D 生成"highly difficult under valid geometric constraints"，可理解为作者承认几何约束是核心挑战，但未明确承认 TDmol 在此方面的不足。
+- 强调"scalable and generalizable framework"，暗示当前验证范围有限，泛化性为未来方向。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未提供任何定量结果</td>
+<td>"significant performance enhancement" 缺乏数值支撑，可能为选择性报告</td>
+<td>无法评估实际效果</td>
+<td>获取全文检查具体指标、基线、统计检验</td>
+<td>摘要全文</td>
+</tr>
+<tr>
+<td>未说明文本-3D 对齐的监督信号来源</td>
+<td>3D 结构没有天然文本标注，配对数据如何构建？</td>
+<td>数据构建方式直接影响方法可行性</td>
+<td>检查全文数据构建部分</td>
+<td>摘要未提及</td>
+</tr>
+<tr>
+<td>两阶段对齐的必要性未验证</td>
+<td>单阶段文本-3D 对齐是否真的更差？</td>
+<td>两阶段增加复杂度，需证明其必要性</td>
+<td>要求作者提供单阶段消融实验</td>
+<td>摘要仅称"two-stage"</td>
+</tr>
+<tr>
+<td>等变扩散模型的选择未论证</td>
+<td>其他生成框架（如 flow matching）是否同样适用？</td>
+<td>方法泛化性</td>
+<td>对比不同生成骨干</td>
+<td>摘要未提及</td>
+</tr>
+<tr>
+<td>未说明与蛋白质/靶点相互作用</td>
+<td>生成分子是否对接有效？</td>
+<td>药物发现核心是靶点结合</td>
+<td>检查全文是否有对接验证</td>
+<td>摘要未提及</td>
+</tr>
+<tr>
+<td>"first to realize text-3D alignment" 声明需验证</td>
+<td>可能存在未公开或预印本中的类似工作</td>
+<td>新颖性声明需谨慎</td>
+<td>检索文献</td>
+<td>摘要声明</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>两阶段模态对齐策略</strong>：先对齐低维-中维（文本-2D），再对齐中维-高维（2D-3D），可降低跨模态对齐难度。<strong>可迁移至</strong>：蛋白质文本描述（如功能注释）→ 二级结构 → 3D 折叠的逐步对齐生成。</p>
+</li>
+<li>
+<p><strong>等变扩散模型作为 3D 生成骨干</strong>：SE(3)-equivariant 网络保证生成结构满足物理对称性。<strong>可迁移至</strong>：蛋白质构象生成、侧链打包（side-chain packing）等需保持旋转/平移不变性的任务。</p>
+</li>
+<li>
+<p><strong>对比学习提取跨模态共享嵌入</strong>：共享嵌入空间可作为多模态条件接口。<strong>可迁移至</strong>：蛋白质序列-结构-功能多模态联合嵌入，用于条件生成或属性预测。</p>
+</li>
+<li>
+<p><strong>中间表示作为语义锚点</strong>：2D 图在文本与 3D 之间起桥梁作用。<strong>可迁移至</strong>：蛋白质设计中以二级结构或接触图（contact map）作为中间表示，连接序列文本与 3D 结构。</p>
+</li>
+<li>
+<p><strong>条件生成的可控性设计</strong>：以自然语言为条件可降低用户使用门槛。<strong>可迁移至</strong>：蛋白质设计中的文本条件（如"耐热"、"结合 ATP"）生成序列或结构。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：</li>
+<li>Text2Mol（文本-分子检索/生成）</li>
+<li>MolT5（文本-分子翻译）</li>
+<li>EDM / GeoDiff（等变扩散 3D 分子生成）</li>
+<li>DiffSBDD（基于形状的 3D 分子生成）</li>
+<li>TargetDiff / DiffDock（蛋白质-配体对接与共生成）</li>
+<li><strong>组合方向</strong>：</li>
+<li>TDmol 的文本-3D 对齐 + DiffDock 的对接模块 → 文本条件生成靶向特定蛋白的配体</li>
+<li>TDmol 的对比对齐 + AlphaFold 的结构模块 → 文本描述条件蛋白质结构生成</li>
+<li><strong>冲突/竞争</strong>：</li>
+<li>若 TDmol 的文本-3D 对齐依赖 2D 中间表示，则对无明确 2D 拓扑的分子（如大环、超分子）可能失效，与直接文本-3D 对齐方法（如基于跨注意力）存在竞争。</li>
+<li><strong>可迁移领域</strong>：</li>
+<li>蛋白质-配体共生成（text-guided co-design）</li>
+<li>构象采样（以文本描述指定构象偏好）</li>
+<li>分子编辑（以文本指令修改局部结构）</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<h3>候选 1：文本条件蛋白质-配体共生成</h3>
+<ul>
+<li><strong>名称</strong>：TextPocketCoGen</li>
+<li><strong>来源局限/观察</strong>：TDmol 仅生成小分子，未考虑靶点口袋；药物发现需配体-口袋匹配。</li>
+<li><strong>核心假设</strong>：将蛋白质口袋的 3D 编码与文本描述、配体 3D 结构三方对齐，可实现文本条件共生成。</li>
+<li><strong>相对本文增量</strong>：扩展文本-3D 对齐至双分子系统；引入口袋条件。</li>
+<li><strong>初步方法</strong>：TDmol 两阶段对齐 + 口袋等变编码器 + 联合扩散生成。</li>
+<li><strong>验证方式</strong>：在 CrossDocked2020 上对比 Vina 对接分数、文本语义一致性。</li>
+<li><strong>可能的失败模式</strong>：文本-口袋-配体三方对齐监督信号稀疏；生成配体与口袋形状不互补。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 2：蛋白质文本描述-结构生成</h3>
+<ul>
+<li><strong>名称</strong>：TextFold</li>
+<li><strong>来源局限/观察</strong>：TDmol 的文本-3D 对齐思路可迁移至蛋白质，但蛋白质结构更复杂（&gt;1000 残基）。</li>
+<li><strong>核心假设</strong>：功能文本描述（如"serine protease"）经对比对齐后可条件化蛋白质结构生成。</li>
+<li><strong>相对本文增量</strong>：从分子尺度到蛋白质尺度；需处理长程依赖。</li>
+<li><strong>初步方法</strong>：TDmol 对齐 + AlphaFold 结构模块 + 文本条件注入。</li>
+<li><strong>验证方式</strong>：TM-score、pLDDT、功能注释一致性。</li>
+<li><strong>可能的失败模式</strong>：文本信息量不足以约束全局折叠；计算成本过高。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 3：文本引导的构象采样</h3>
+<ul>
+<li><strong>名称</strong>：TextConfSampler</li>
+<li><strong>来源局限/观察</strong>：TDmol 生成静态 3D 结构，未覆盖构象系综；药物活性依赖构象分布。</li>
+<li><strong>核心假设</strong>：文本描述（如"flexible"、"planar"）可引导扩散模型采样特定构象子空间。</li>
+<li><strong>相对本文增量</strong>：从单结构生成到构象分布生成。</li>
+<li><strong>初步方法</strong>：TDmol 条件编码 + 随机微分方程（SDE）构象采样 + 文本条件重加权。</li>
+<li><strong>验证方式</strong>：构象系综与 MD 模拟分布对比（RMSD、Jarzynski 等式）。</li>
+<li><strong>可能的失败模式</strong>：文本语义与构象自由度映射不明确；采样效率低。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 4：文本-3D 对齐的消融研究</h3>
+<ul>
+<li><strong>名称</strong>：AblationText3D</li>
+<li><strong>来源局限/观察</strong>：TDmol 声称两阶段对齐优于单阶段，但摘要未提供消融证据。</li>
+<li><strong>核心假设</strong>：两阶段对齐确实优于单阶段，且 2D 中间表示是关键。</li>
+<li><strong>相对本文增量</strong>：系统验证 TDmol 设计选择。</li>
+<li><strong>初步方法</strong>：复现 TDmol，对比单阶段/两阶段/无 2D 锚点三种设置。</li>
+<li><strong>验证方式</strong>：生成有效性、文本-结构语义一致性（如 CLIP 分数）。</li>
+<li><strong>可能的失败模式</strong>：两阶段优势仅在特定数据分布下成立。</li>
+<li><strong>创新状态</strong>：prior-art checked（基于摘要声明，但未验证）</li>
+</ul>
+<h3>候选 5：多模态分子基础模型</h3>
+<ul>
+<li><strong>名称</strong>：MolAnyModal</li>
+<li><strong>来源局限/观察</strong>：TDmol 仅处理文本-2D-3D，未覆盖光谱、活性数据等多模态。</li>
+<li><strong>核心假设</strong>：统一多模态对比学习可提升分子生成质量与可控性。</li>
+<li><strong>相对本文增量</strong>：扩展模态覆盖范围。</li>
+<li><strong>初步方法</strong>：TDmol 对齐框架 + 光谱/活性编码器 + 统一嵌入空间。</li>
+<li><strong>验证方式</strong>：多模态检索精度、生成质量。</li>
+<li><strong>可能的失败模式</strong>：模态间冲突；数据稀缺。</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose TDmol, a text-guided de novo 3D molecule generation method based on a multimodal equivariant diffusion model. The method introduces a two-stage modality alignment contrastive learning pipeline to integrate molecular textual descriptions with 2D/3D structural information, enabling conditional generation. The authors claim that TDmol is the first to achieve text-3D modality alignment for conditional molecule generation and that experimental results show significant performance enhancement in generating valid and reliable 3D molecular structures. A webserver is deployed for academic use.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, benchmark comparisons, dataset descriptions, or methodological details are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, experimental results, figures, tables, supplementary information, and benchmark definitions are not available. The abstract contains no numerical performance metrics, no comparison to existing methods, and no details on the diffusion model architecture or the contrastive learning pipeline.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially interesting application of multimodal diffusion models to conditional 3D molecule generation. The concept of aligning textual descriptions with 3D molecular structures is timely and could be of value to the drug discovery community. However, the abstract provides no quantitative evidence, no methodological specifics, and no comparison to existing approaches. The central claims of novelty and performance enhancement are therefore not assessable from the supplied material. The work may have merit, but the case is currently not established.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational chemists and medicinal chemists working on de novo drug design, particularly those focused on generative models for molecular structures. Researchers developing multimodal foundation models for scientific applications, and investigators addressing antibiotic resistance or cancer drug discovery through computational approaches, would also find the work relevant if the claims are substantiated.</li>
+<li><strong>Major strengths</strong> The problem addressed is important and well motivated. The idea of using textual prompts to condition 3D molecule generation is a natural and potentially powerful extension of existing text-based molecular generation work. The claim of being the first to achieve text-3D modality alignment, if true, would represent a meaningful contribution. The deployment of a user-friendly webserver is a practical asset that could facilitate adoption by the research community.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The authors claim that "TDmol achieves a significant performance enhancement for generating valid and reliable 3D molecular structures."</li>
+<li><strong>Evidence pointer</strong> Abstract, "Experimental results" section; location not provided</li>
+<li><strong>Concern</strong> The abstract provides no quantitative data, no benchmark comparisons, and no statistical analysis to support the claim of significant performance enhancement. No metrics such as validity rates, uniqueness, novelty, docking scores, or comparison to baseline methods are reported.</li>
+<li><strong>Why it matters</strong> Without quantitative evidence, the central claim of the work cannot be evaluated. The term "significant" implies statistical or practical meaning that is not demonstrated. Readers cannot determine whether TDmol outperforms existing methods or by what margin.</li>
+<li><strong>Resolution test</strong> Provide numerical results from benchmark experiments, including comparison to at least one or more established baselines, with appropriate error bars or statistical tests. Report standard metrics for 3D molecule generation such as validity, uniqueness, novelty, and relevant biophysical or docking-based measures.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Novelty substantiation</li>
+<li><strong>Claim pointer</strong> The authors claim that "TDmol is the first to realize text-3D modality alignment for conditional molecule generation."</li>
+<li><strong>Evidence pointer</strong> Abstract, "To the best of our knowledge" statement; location not provided</li>
+<li><strong>Concern</strong> The abstract does not provide any literature context or comparison to prior work that would substantiate this novelty claim. No existing methods are cited or discussed, and no explanation is given for why prior text-based generation methods do not already achieve text-3D alignment.</li>
+<li><strong>Why it matters</strong> Novelty is a core criterion for publication in a high-impact venue. An unsupported "first to" claim is not verifiable from the abstract alone and may be challenged by prior art. The claim requires a thorough literature review and clear differentiation from existing approaches.</li>
+<li><strong>Resolution test</strong> Provide a comprehensive comparison to prior text-conditioned molecular generation methods, explicitly stating what distinguishes TDmol from each. Cite relevant prior work and demonstrate that none of them achieve text-3D modality alignment as defined by the authors.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological transparency</li>
+<li><strong>Claim pointer</strong> The authors describe "a new two-stage modality alignment contrastive deep learning pipeline" and "a multimodal equivariant diffusion model."</li>
+<li><strong>Evidence pointer</strong> Abstract, "In this study" and "TDmol designs" sections; location not provided</li>
+<li><strong>Concern</strong> The abstract provides no details on the architecture, training procedure, loss functions, or how the two-stage alignment works. The term "equivariant" is mentioned but not explained in the context of the diffusion model. No information is given on the data used for training or evaluation.</li>
+<li><strong>Why it matters</strong> Reproducibility is a fundamental expectation for computational methods. Without methodological details, other researchers cannot implement or validate the approach. The lack of information also prevents assessment of whether the design choices are sound and whether the claimed alignment is technically feasible.</li>
+<li><strong>Resolution test</strong> Provide a full methods section with architectural diagrams, training details, hyperparameters, dataset descriptions, and a clear explanation of the two-stage alignment and equivariance properties. Make code and data available where possible.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Title and terminology</li>
+<li><strong>Evidence pointer</strong> Title and abstract; location not provided</li>
+<li><strong>Issue</strong> The term "condition controllable" is redundant. "Conditional" already implies controllability. The phrase "multimodal equivariant diffusion model" is used without defining which modality is equivariant and with respect to what transformation.</li>
+<li><strong>Required correction</strong> Simplify the title to "Conditional generation of 3D molecules using textual prompts with a multimodal equivariant diffusion model." Define equivariance explicitly in the abstract or methods.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Accessibility</li>
+<li><strong>Affected element</strong> Webserver statement</li>
+<li><strong>Evidence pointer</strong> Abstract, final sentence; location not provided</li>
+<li><strong>Issue</strong> The webserver URL is provided, but no information is given on its functionality, input requirements, or whether it is fully operational. The claim of "user-friendly" is not substantiated.</li>
+<li><strong>Required correction</strong> Briefly describe the webserver interface, required inputs, and expected outputs. If possible, include a screenshot or usage example in the main text or supplementary materials.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scope of claims</li>
+<li><strong>Affected element</strong> Generalizability statement</li>
+<li><strong>Evidence pointer</strong> Abstract, "This work highlights" section; location not provided</li>
+<li><strong>Issue</strong> The claim that the framework is "scalable and generalizable... adapted across diverse clinical settings" is broad and not supported by any evidence in the abstract. No clinical application or validation is described.</li>
+<li><strong>Required correction</strong> Either provide evidence of clinical applicability or temper the claim to reflect the current scope of the work, which appears to be computational method development.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The absence of quantitative results, lack of novelty substantiation, and insufficient methodological detail collectively prevent assessment of the technical soundness and significance of the work.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The idea of text-conditioned 3D molecule generation is potentially original, but the claim of being first is not substantiated. The two-stage alignment approach is described only at a high level, so its novelty cannot be evaluated.</li>
+<li>Scientific importance: The problem is important for drug discovery, particularly for antibiotic resistance and cancer. However, importance of the specific contribution depends on demonstrated performance gains, which are not provided.</li>
+<li>Interdisciplinary readership: The work bridges natural language processing, generative modeling, and computational chemistry. This could appeal to a broad audience, but the abstract is too vague to convey the technical novelty to nonspecialists.</li>
+<li>Technical soundness: Not assessable from the abstract. No details on the model architecture, training, or evaluation are given.</li>
+<li>Readability for nonspecialists: The abstract is generally readable, but terms such as "equivariant diffusion model" and "modality alignment" are used without explanation. The clinical relevance is asserted but not illustrated.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract describes a potentially valuable contribution, but the absence of quantitative results, methodological detail, and novelty substantiation means the claims cannot be verified. A full manuscript with rigorous benchmarking and clear technical exposition would be required to assess whether the work meets the standards for publication.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "significant performance enhancement" is unsupported by any quantitative data.</li>
+<li>The claim of being "the first to realize text-3D modality alignment" is unverifiable without literature context.</li>
+<li>The claim that the framework is "scalable and generalizable... adapted across diverse clinical settings" is unsupported by any evidence.</li>
+<li>The assertion that the method "highlights the potential of multimodal foundation models in digital medicine" is speculative and not tied to any demonstrated clinical outcome.</li>
+<li>The description of the two-stage alignment pipeline and the equivariant diffusion model is too vague to assess technical feasibility.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

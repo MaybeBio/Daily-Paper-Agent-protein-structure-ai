@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.09436v1",
+  "title": "NanoFold: Designing Reproducible Protein Structure Benchmarks through Principled Sampling",
+  "authors": "Chris Hayduk; Krithik Ramesh",
+  "journal": "",
+  "published_date": "2026-12-06",
+  "window": {
+    "start": "2026-12-06",
+    "end": "2026-12-12"
+  },
+  "score": 9,
+  "one_liner_zh": "该文提出NanoFold，一个用于AlphaFold风格蛋白质结构预测训练研究的紧凑固定数据基准，通过原则性采样设计可复现的基准，并验证其可学习性、可扩展性和对训练原语的区分能力，直接服务于蛋白质结构预测的方法研究。",
+  "abstract": "Protein structure prediction has advanced rapidly, supported by a flourishing ecosystem of open-source AlphaFold (AF)-style systems. Isolating which architectural and training choices drive these gains, however, remains difficult. Production-scale training is computationally prohibitive and not reproducible outside well-resourced labs, and the public training corpora carry structural biases that compound in parameter- and compute-constrained regimes. To address these gaps, we introduce NanoFold, a compact, fixed-data benchmark for AF-style training studies, paired with a training codebase designed for controlled head-to-head comparison. NanoFold defines three tracks with held-out test labels, each targeting a distinct question: a limited track for sample efficiency, a research large track for whether early gains persist under additional optimization, and an unlimited track for best achievable performance under the fixed data budget. The train, validation, and test partition keeps MMseqs2 sequence clusters and PDB entries disjoint across splits to prevent leakage, and stratifies on structural metadata to keep distributions comparable, yielding 10,000 training, 1,000 public-validation, and 1,000 sealed-hidden chains. We verify the construction along multiple axes, including structural feature distributions, sequence-family coverage, and protein foundation model embeddings, alongside a randomization study over 1,000 alternative valid splits. Using NanoFold, we run experiments across training regimes and model scales up to 94M-parameter AF2-style and 368M-parameter AF3-style architectures, and find that the benchmark is learnable but unsaturated, scales predictably with budget, and separates training primitives. NanoFold makes architectural and training research in protein structure prediction more transparent, comparable, and reproducible at a compute-accessible scale.",
+  "abstract_zh": "蛋白质结构预测已取得快速进展，这得益于丰富的开源AlphaFold（AF）风格系统生态系统。然而，要隔离哪些架构和训练选择驱动这些进展仍然困难。生产规模的训练在计算上代价高昂，且在资源充足的实验室之外不可复现，而公开训练语料库带有结构偏差，这些偏差在参数和计算受限的情况下会加剧。为解决这些空白，我们引入了NanoFold，一个紧凑的、固定数据的AF风格训练研究基准，并配有一个专为受控头对头比较设计的训练代码库。NanoFold定义了三个轨道，带有保留的测试标签，每个轨道针对一个不同的问题：一个有限轨道用于样本效率，一个研究大型轨道用于早期收益在额外优化下是否持续，以及一个无限轨道用于在固定数据预算下可实现的最佳性能。训练、验证和测试分区保持MMseqs2序列簇和PDB条目在分割间不重叠以防止泄漏，并在结构元数据上进行分层以保持分布可比性，产生10,000个训练、1,000个公共验证和1,000个密封隐藏链。我们沿多个轴验证了构建，包括结构特征分布、序列家族覆盖率和蛋白质基础模型嵌入，以及对1,000个替代有效分割的随机化研究。使用NanoFold，我们跨训练制度和模型规模进行了实验，规模高达94M参数的AF2风格和368M参数的AF3风格架构，并发现该基准是可学习的但未饱和，随预算可预测地扩展，并能区分训练原语。NanoFold使蛋白质结构预测中的架构和训练研究在计算可访问的规模上更加透明、可比和可复现。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2612.09436v1",
+  "source_url": "https://arxiv.org/abs/2612.09436v1",
+  "paper_page_path": "papers/arxiv/2612.09436v1/index.html"
+}

@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors present a narrative review of reverse vaccinology, spanning genome mining, antibody-guided discovery, structure-based epitope prediction, AI-driven immunogenicity models, generative protein design, evolutionary assessment, and immune simulation across pathogen classes. They propose an evidence-stage framework to separate computational nomination, biochemical/structural characterization, functional immune responses, preclinical evaluation, and human clinical outcomes. They conclude that genome-informed and structure-guided vaccines show translational value, while generative designs and virtual immune models remain investigational, and that predicted antigenicity or immunogenicity cannot substitute for demonstrated protective efficacy.
+- **Visible evidence base** Abstract text only; no figures, tables, references, or methodological details provided
+- **Missing materials affecting confidence** Full manuscript text, reference list, framework diagram or table, case study details, search methodology for the narrative review, and any comparative analysis of vaccine development examples
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful narrative review that organizes the reverse vaccinology field into an evidence-stage framework. The topic is timely and the stated conclusion is appropriately cautious. However, the abstract alone provides insufficient detail to evaluate the rigor of the review methodology, the completeness of the literature coverage, or the novelty of the proposed framework relative to existing reviews. The central claim of a "distinctive contribution" cannot be verified from the supplied material.
+- **Who would be interested in the results, and why** Vaccine researchers, immunoinformaticians, computational biologists, and translational scientists working on antigen discovery and immunogen design would find this review useful as a structured overview of current methods and their maturity levels. Public health researchers and funding agencies interested in vaccine development pipelines may also value the evidence-stage framework for prioritizing investments.
+- **Major strengths** The abstract clearly articulates a staged evidence framework that separates computational prediction from experimental validation, which is a useful conceptual contribution. The conclusion that predicted antigenicity or immunogenicity cannot substitute for demonstrated protective efficacy is appropriately conservative and aligns with current best practice. The scope across bacterial, viral, fungal, and parasitic pathogens suggests broad relevance.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The abstract claims a "distinctive contribution" through an evidence-stage framework separating computational nomination, biochemical and structural characterization, functional immune responses, preclinical evaluation, and human clinical outcomes.  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The abstract does not provide any detail on how this framework differs from existing staging or maturity models in vaccine development, nor does it show how the framework was derived or applied to the reviewed literature. Without this information, the claimed distinctiveness cannot be assessed.  
+  - **Why it matters** The primary intellectual contribution of a narrative review is its organizing framework or synthesis. If the framework is not novel or is not systematically applied, the review's value is substantially diminished.  
+  - **Resolution test** The full manuscript must include a clear description of the framework's derivation, a comparison with prior frameworks in the literature, and evidence of systematic application to the reviewed studies (e.g., a table mapping representative vaccines to each stage).  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Methodology transparency  
+  - **Claim pointer** The abstract describes this as a "narrative review" that "critically evaluates" multiple method categories across pathogen classes.  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** No search strategy, inclusion criteria, or literature selection process is described. For a review that claims critical evaluation, the absence of methodological transparency prevents assessment of potential selection bias or coverage gaps.  
+  - **Why it matters** Narrative reviews are vulnerable to selective citation. Without a stated methodology, readers cannot judge whether the conclusions reflect the field or the authors' selection.  
+  - **Resolution test** The full manuscript must include a methods section describing literature search databases, search terms, inclusion and exclusion criteria, and the number of studies screened and included.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Claim support  
+  - **Claim pointer** The abstract states that "genome-informed and structure-guided vaccines demonstrate the value of this integration, whereas most generative designs and virtual immune models remain investigational."  
+  - **Evidence pointer** Abstract only; location not provided  
+  - **Concern** The abstract provides no specific examples, data, or citations to support the differential maturity assessment between structure-guided vaccines and generative designs. The basis for this conclusion is not visible.  
+  - **Why it matters** This is a central comparative claim that shapes the review's conclusions. Without supporting evidence, it reads as assertion rather than critical evaluation.  
+  - **Resolution test** The full manuscript must provide specific vaccine examples with citations for each category, including clinical trial status or regulatory approval where applicable, to substantiate the maturity differential.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Terminology  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The term "generative design" is used without definition or scope specification. It is unclear whether this refers to protein language models, diffusion-based methods, or other generative approaches.  
+  - **Required correction** Define "generative design" in the abstract or full text with specific method categories and examples.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Framework stages  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The evidence-stage framework lists five stages but does not mention regulatory review or post-licensure surveillance as part of the translational pathway.  
+  - **Required correction** Consider adding regulatory approval and post-marketing surveillance as explicit stages or justify their exclusion.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Precision  
+  - **Affected element** Claim about limitations  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The abstract lists "benchmark leakage" and "uncertain evolutionary forecasts" as limitations but does not explain what these refer to in the context of reverse vaccinology.  
+  - **Required correction** Provide brief definitions or examples in the full text to make these limitations accessible to nonspecialist readers.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the claimed distinctive framework and the critical evaluation cannot be verified without methodological detail and comparative analysis. R1-M3 is non-blocking but requires supporting examples.
+- **Assessment against Nature-style criteria**  
+  - **Originality** Not assessable from the abstract. The proposed framework may be original, but no comparison with existing frameworks is provided.  
+  - **Scientific importance** Potentially high, given the relevance of reverse vaccinology to emerging infectious disease preparedness and vaccine development. However, importance depends on the quality of synthesis, which cannot be evaluated.  
+  - **Interdisciplinary readership** The topic bridges microbiology, immunology, computational biology, and clinical development, suggesting broad appeal. The abstract is written in accessible language.  
+  - **Technical soundness** Not assessable from the abstract. No methods, data, or detailed analysis are visible.  
+  - **Readability for nonspecialists** The abstract is generally readable, though terms such as "benchmark leakage" and "evolutionary forecasts" may require clarification for a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a potentially valuable review, but the absence of methodological detail and comparative analysis prevents verification of the central claims. A decision would require access to the full manuscript.
+
+## Risk / unsupported claims
+- The claim of a "distinctive contribution" through the evidence-stage framework is unsupported in the abstract and cannot be evaluated without comparison to prior frameworks.
+- The differential maturity claim that "genome-informed and structure-guided vaccines demonstrate the value of this integration, whereas most generative designs and virtual immune models remain investigational" is unsupported by specific examples or citations in the abstract.
+- The statement that "predicted antigenicity or immunogenicity cannot substitute for demonstrated protective efficacy" is a reasonable general principle but is presented without supporting evidence or discussion of counterexamples.
+- All claims regarding the content, coverage, and critical evaluation of the reviewed literature are unverifiable from the abstract alone.

@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full methods, figures, tables, or supplementary data
+- **Shared manuscript claim summary** The authors report all-atom molecular dynamics simulations of HIV-1 integrase (IN) in complex with three chromane-functionalised allosteric inhibitors (INH1, INH2, INH3) and compare their behaviour with the unbound protein and the strand transfer inhibitor raltegravir (RAL). They claim that the inhibitors induce structural changes, that inhibitor-bound systems show insignificant differences in flexibility and motion relative to the unbound protein, and that INH1 and INH3 exhibit high-energy interactions at the allosteric site comparable to RAL, whereas INH2 is weaker. They propose a model for the structural behaviour and mechanism of INLAI binding to support clinical development.
+- **Visible evidence base** Mean RMSF values (five numbers), mean RMSD values (five numbers), binding interaction energies for INH1, INH2, INH3, and RAL (four values). No methodological details, no error estimates, no structural figures, no trajectory analyses, no statistical tests.
+- **Missing materials affecting confidence** Full methods (force field, simulation length, system setup, equilibration protocol), error bars or standard deviations for all reported means, per-residue flexibility data, binding site definitions, interaction energy decomposition, convergence assessments, replicate simulations, and any validation against experimental data.
+
+## Reviewer
+- **Overall assessment** The abstract addresses a relevant problem in HIV-1 drug discovery, namely the development of allosteric integrase inhibitors with improved resistance profiles. The computational approach is appropriate in principle, and the target interface is of genuine therapeutic interest. However, the evidence presented is insufficient to support the central claims. The reported mean values lack error estimates and statistical context, the comparison with RAL is based on a single energy value per compound, and the claim of "insignificant differences" is not supported by any statistical testing. The mechanistic interpretation is speculative given the limited data shown. The work has potential, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational chemists and structural biologists working on HIV-1 integrase inhibitors, medicinal chemists developing allosteric antivirals, and researchers studying protein-ligand binding mechanisms by molecular dynamics. The topic is of interest to the drug discovery community focused on overcoming resistance to current integrase strand transfer inhibitors.
+- **Major strengths** The research question is clinically relevant and timely. The choice of recently developed chromane-functionalised compounds as a focus is sensible. The use of all-atom molecular dynamics to probe conformational and dynamical behaviour is an appropriate methodology for this type of question. The comparison with a clinically used inhibitor (RAL) provides a useful reference point.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical support
+  - **Claim pointer** The authors claim that inhibitor-bound systems showed "insignificant differences" in structural flexibility and atomistic motion compared to the unbound protein.
+  - **Evidence pointer** Mean RMSF and RMSD values reported in the abstract; location not provided
+  - **Concern** The claim of insignificance is made without any statistical test, confidence interval, or error estimate. The five mean values for RMSF (1.50, 1.50, 1.60, 1.30, 1.40) and RMSD (2.57, 2.28, 2.23, 2.33, 2.56) are presented as single numbers with no indication of variance across time or replicates. Without standard deviations, standard errors, or a formal comparison test, the assertion of "insignificant differences" is unsupported.
+  - **Why it matters** The central conclusion that the inhibitors do not perturb global protein dynamics depends entirely on this comparison. If the differences are in fact significant, the interpretation of the mechanism would change. The absence of statistical support undermines the reliability of the main finding.
+  - **Resolution test** Provide per-system standard deviations or confidence intervals for RMSF and RMSD, and perform an appropriate statistical comparison (e.g., bootstrapping or replicate-based testing) between each inhibitor-bound system and the unbound protein. Report the test statistic and p-value or equivalent measure.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that INH1 and INH3 "exhibited mechanistic transitions within the interface, as evident in their high-energy interactions at the allosteric binding site" and that these are comparable to RAL.
+  - **Evidence pointer** Binding interaction energies reported in the abstract; location not provided
+  - **Concern** The interaction energies are reported as single values (-25.27, -25.26, -13.19, -27.50 kcal/mol) with no indication of the method used to compute them, no error estimates, and no decomposition into contributing terms. The claim of "mechanistic transitions" is not substantiated by any trajectory-level analysis described in the abstract. The comparison with RAL is based on a single energy value per compound, which is insufficient to establish comparability.
+  - **Why it matters** The central mechanistic claim of the paper rests on these energy values. Without error bars, convergence assessment, or a description of how the energies were calculated, the reader cannot evaluate whether the differences between compounds are meaningful or within noise. The term "mechanistic transitions" implies a dynamical process that is not demonstrated by a single energy number.
+  - **Resolution test** Report the method used to compute interaction energies, provide standard deviations or confidence intervals, show convergence of the energy values over simulation time, and present a decomposition of the interaction energy into components (e.g., electrostatic, van der Waals). If "mechanistic transitions" are claimed, show representative trajectory snapshots or time series that illustrate the proposed transition.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The authors state that they used "an integrated all-atom molecular dynamics simulation" to investigate conformational changes and dynamical events.
+  - **Evidence pointer** Methods section not provided; location not provided
+  - **Concern** No methodological details are given. The force field, water model, simulation length, temperature and pressure coupling, equilibration protocol, number of replicates, and analysis tools are all absent. Without this information, the simulations cannot be reproduced or evaluated for technical quality.
+  - **Why it matters** Reproducibility is a fundamental requirement for computational studies. The absence of methodological detail prevents assessment of whether the simulations were adequately converged, whether the system was properly equilibrated, and whether the results are robust to simulation parameters.
+  - **Resolution test** Provide a complete description of the simulation protocol in the full manuscript, including software, force field, system construction, equilibration and production lengths, ensemble, and any replica or repeat simulations. State the convergence criteria used.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, first paragraph
+  - **Issue** The phrase "the current strand transfer inhibitors (INSTIs), such as raltegravir (RAL), face drawbacks, including a low genetic barrier to resistance" is imprecise. RAL is known to have a low genetic barrier, but this is not universally true of all INSTIs. The wording could be read as applying to the entire class.
+  - **Required correction** Rephrase to specify that certain INSTIs, including RAL, face these drawbacks, or cite the specific evidence for the class-level claim.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Precision
+  - **Affected element** Energy units and comparison
+  - **Evidence pointer** Abstract, results section
+  - **Issue** The interaction energies are reported in kcal/mol without stating whether these are binding free energies, interaction enthalpies, or some other quantity. The comparison with RAL implies a free energy comparison, but the method of calculation is not stated.
+  - **Required correction** Specify the type of energy being reported and the method used to compute it. If these are not free energies, avoid implying a direct comparison with RAL's binding affinity.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Conclusion
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The claim that the findings "present a model that describes the structural behaviour and the mechanism by which INLAI inhibitors can interact with IN to enhance their development during clinical trials" overreaches. A model based on simulation data without experimental validation cannot be said to enhance clinical development.
+  - **Required correction** Soften the claim to state that the findings provide a structural and dynamical basis that may inform future experimental studies and drug development efforts.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (lack of statistical support for the insignificance claim), R1-M2 (insufficient evidence for the mechanistic and energetic claims), R1-M3 (absence of methodological detail preventing reproducibility assessment).
+- **Assessment against Nature-style criteria** Originality: The specific compounds and the focus on the allosteric interface are of interest, but the general approach of MD simulation of inhibitor binding is well established. The originality is moderate and not clearly distinguished from prior computational studies of INLAIs. Scientific importance: The problem of HIV-1 drug resistance is important, and understanding allosteric inhibitor mechanisms has potential value. However, the importance of this specific contribution is not established from the abstract alone. Interdisciplinary readership: The work could appeal to computational chemists, structural biologists, and medicinal chemists, but the abstract is written in a way that assumes familiarity with MD simulation terminology. Technical soundness: Cannot be assessed from the abstract due to missing methodological detail and statistical support. Readability for nonspecialists: The abstract is reasonably readable but uses field-specific terms (RMSF, RMSD, allosteric interface) without definition, which limits accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The research direction is promising and the topic is relevant, but the abstract does not provide sufficient statistical support, methodological detail, or mechanistic evidence to support the central claims. The authors should be encouraged to resubmit with a full manuscript that addresses the identified concerns.
+
+## Risk / unsupported claims
+- The claim of "insignificant differences" in flexibility and motion is unsupported without statistical testing or error estimates.
+- The claim that INH1 and INH3 are "comparable to RAL" based on single interaction energy values is unsupported without error bars or a defined comparison method.
+- The claim of "mechanistic transitions" is unsupported by any trajectory-level evidence presented in the abstract.
+- The statement that the findings "enhance their development during clinical trials" is unsupported and overreaches the scope of computational simulation data.
+- The generalisation about INSTIs having a "low genetic barrier to resistance" is imprecise and not substantiated in the abstract.

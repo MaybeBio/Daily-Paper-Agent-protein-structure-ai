@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; full text, figures, tables, and supplementary materials not available
+- **Shared manuscript claim summary** The authors argue that AI-driven structure prediction, protein-protein interaction modelling, and computational protein design are transforming plant immunity research by enabling receptor-effector pair discovery, activation mechanism inference, and rational bioengineering of immune receptors, and they outline emerging strategies and community standards for reproducibility
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or results sections provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods descriptions, validation data, case studies, and any quantitative performance metrics
+
+## Reviewer
+- **Overall assessment** This is a timely and conceptually well-framed Tansley review that addresses a rapidly evolving intersection of computational biology and plant immunity. The abstract presents a coherent narrative linking AI-based structure prediction to practical bioengineering outcomes. However, the abstract alone provides no empirical evidence, case-study depth, or methodological detail, making it impossible to assess the technical soundness of the claims or the completeness of the literature synthesis. The scope is ambitious and the proposed structure is logical, but the review's value will depend entirely on the quality and critical depth of the full text.
+- **Who would be interested in the results, and why** Plant pathologists, molecular plant-microbe interaction researchers, structural biologists, and computational biologists working on protein design would find this review valuable. It also targets plant biotechnologists and crop improvement researchers interested in engineering durable disease resistance. The integration of AI tools with plant immunity is a growing field, and a synthesis of this kind would serve as an entry point for nonspecialists seeking to apply these methods.
+- **Major strengths** The abstract identifies a clear and important gap in the field, namely the limited receptor repertoire and incomplete understanding of activation mechanisms that constrain current resistance engineering. The proposed three-part structure, covering structure prediction, interaction modelling, and computational design, is logical and comprehensive. The mention of emerging strategies such as de novo synthetic binders, molecular decoys, and PROTAC-inspired degradation indicates forward-looking coverage. The explicit commitment to community reporting standards and open-source tools is commendable and aligns with reproducibility expectations.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+    - **Severity** Major  
+    - **Blocking** Yes  
+    - **Axis** Evidence sufficiency  
+    - **Claim pointer** The abstract claims that AI tools "enable rapid in silico modelling of immune receptors, effectors and their complexes, generating structural hypotheses that guide rational protein design" and that these approaches "enable discovery of cognate receptor-effector pairs, inference of activation mechanisms and rational bioengineering of receptors and their targets"  
+    - **Evidence pointer** Abstract only; location not provided  
+    - **Concern** The abstract asserts substantial capabilities and outcomes for AI-driven methods in plant immunity without presenting any specific examples, validation data, or comparative benchmarks. No case studies are cited, no success rates are given, and no limitations of current AI tools are acknowledged within the abstract.  
+    - **Why it matters** For a review to be credible, it must critically evaluate the evidence base rather than assert capabilities. Without concrete examples or a discussion of failure modes, the claims risk overstating the maturity of these computational approaches, which could mislead nonspecialist readers.  
+    - **Resolution test** The full text must provide specific case studies with quantitative outcomes, discuss limitations and failure cases of AI-based predictions, and critically compare computational predictions with experimentally validated structures and interactions.  
+  - **Concern ID** R1-M2  
+    - **Severity** Major  
+    - **Blocking** Yes  
+    - **Axis** Reproducibility and standards  
+    - **Claim pointer** The abstract states that the review will "outline community reporting standards and open-source tools to ensure reproducibility"  
+    - **Evidence pointer** Abstract only; location not provided  
+    - **Concern** The abstract promises community reporting standards and open-source tools but provides no indication of what these standards are, who is involved in their development, or how they differ from existing guidelines. The term "community reporting standards" is vague and could refer to anything from minimal data deposition requirements to full benchmarking protocols.  
+    - **Why it matters** Reproducibility is a core concern in computational biology, and a review that promises standards must be specific about their content and provenance. Vague promises without concrete proposals weaken the practical utility of the review.  
+    - **Resolution test** The full text must specify the proposed standards in detail, reference any existing community efforts, and provide a clear list of recommended tools with usage guidelines and limitations.  
+  - **Concern ID** R1-M3  
+    - **Severity** Major  
+    - **Blocking** No  
+    - **Axis** Scope coherence  
+    - **Claim pointer** The abstract states that the review "synthesises progress in three interconnected areas: AI-driven structure prediction, protein-protein interaction modelling and computational protein design for plant immunity"  
+    - **Evidence pointer** Abstract only; location not provided  
+    - **Concern** The three areas are presented as interconnected, but the abstract does not explain how they are connected beyond a general statement. The logical flow from structure prediction to interaction modelling to design is plausible, but the abstract does not indicate whether the review will address methodological dependencies, data flow between these areas, or potential bottlenecks.  
+    - **Why it matters** A review that claims interconnection must demonstrate it through explicit discussion of how advances in one area enable or constrain progress in another. Without this, the review risks becoming three separate mini-reviews rather than a synthesis.  
+    - **Resolution test** The full text should include explicit cross-referencing between the three areas, discussing how structural predictions inform interaction models and how both feed into design strategies, including any feedback loops or iterative workflows.  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+    - **Severity** Minor  
+    - **Axis** Terminology precision  
+    - **Affected element** "PROTAC-inspired effector degradation"  
+    - **Evidence pointer** Abstract only; location not provided  
+    - **Issue** The term "PROTAC-inspired" is used without explanation. PROTACs are a specific class of heterobifunctional molecules that recruit E3 ubiquitin ligases to degrade target proteins. The abstract does not clarify whether the review will discuss plant-expressible PROTAC-like constructs, endogenous degradation pathways, or purely conceptual inspiration.  
+    - **Required correction** Define the term at first use and specify the scope of PROTAC-inspired approaches in plant immunity, including any known technical challenges for plant systems.  
+  - **Concern ID** R1-m2  
+    - **Severity** Minor  
+    - **Axis** Readership accessibility  
+    - **Affected element** "nucleotide-binding leucine-rich repeat receptors (NLRs)"  
+    - **Evidence pointer** Abstract only; location not provided  
+    - **Issue** The abstract uses standard abbreviations without defining them in the abstract itself. While this is common in field-specific journals, the review targets a broad readership including computational biologists who may not be familiar with plant immunity terminology.  
+    - **Required correction** Define all abbreviations at first use in the abstract, or consider a brief glossary in the full text for computational readers.  
+  - **Concern ID** R1-m3  
+    - **Severity** Minor  
+    - **Axis** Claim calibration  
+    - **Affected element** "transforming how we understand and manipulate plant immunity"  
+    - **Evidence pointer** Abstract only; location not provided  
+    - **Issue** The word "transforming" is strong and implies a paradigm shift. While AI tools have certainly accelerated research, the abstract does not provide evidence that the field has been fundamentally transformed rather than incrementally improved.  
+    - **Required correction** Soften the language to reflect the current state of adoption, such as "are increasingly enabling" or "are beginning to transform," unless the full text provides compelling evidence of a paradigm shift.  
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the abstract alone does not provide sufficient evidence to evaluate the central claims of capability and the promised standards. The full text must supply case studies, validation data, and specific standards to establish the review's credibility. R1-M3 is non-blocking but requires explicit cross-area synthesis in the full text.
+- **Assessment against Nature-style criteria**  
+  - Originality: The abstract suggests a novel synthesis of AI tools with plant immunity bioengineering, but the individual topics are not new. The originality will depend on the depth of integration and any new conceptual frameworks proposed in the full text. Currently, the abstract does not demonstrate a unique angle beyond combining existing topics.  
+  - Scientific importance: The topic is important, as durable disease resistance in crops is a pressing global challenge. The potential to accelerate receptor engineering through computational methods is scientifically significant.  
+  - Interdisciplinary readership: The abstract bridges structural biology, computational biology, and plant pathology, which could attract a broad readership. However, the abstract assumes familiarity with plant immunity terminology, which may limit accessibility for computational readers.  
+  - Technical soundness: Cannot be assessed from the abstract alone. No methods, data, or validation are presented. The full text must demonstrate critical evaluation of AI tool limitations and provide evidence for claimed capabilities.  
+  - Readability for nonspecialists: The abstract is reasonably clear but uses field-specific jargon without definition. The full text will need careful scaffolding to guide readers from different disciplines.  
+- **Recommendation posture** Supportive if technical concerns are resolved. The topic is timely and the proposed structure is sound, but the abstract alone does not establish the review's credibility. The full text must provide concrete case studies, critical evaluation of AI tool limitations, and specific reproducibility standards to justify the claims made in the abstract.
+
+## Risk / unsupported claims
+- The claim that AI tools "enable rapid in silico modelling" and "guide rational protein design" is unsupported in the abstract, as no examples or validation data are provided.
+- The claim that these approaches "enable discovery of cognate receptor-effector pairs, inference of activation mechanisms and rational bioengineering" is asserted without evidence.
+- The promise of "community reporting standards and open-source tools" is unverifiable from the abstract, as no specifics are given.
+- The term "PROTAC-inspired effector degradation" is introduced without definition or context, making its feasibility and relevance unassessable.
+- The overall assertion that AI is "transforming" plant immunity research is a strong claim that requires substantiation in the full text.

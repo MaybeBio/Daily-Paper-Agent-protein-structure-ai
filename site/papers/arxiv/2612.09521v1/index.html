@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKIP-BO: Structural knowledge-informed priors with a kernel ensemble for constrained Bayesian optimization · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-low">2</span>
+    <div>
+      <h1>SKIP-BO: Structural knowledge-informed priors with a kernel ensemble for constrained Bayesian optimization</h1>
+      <div class="meta">Jongwon Park; Inhyo Lee; Junseo Park; Sukheon Kang; Seunghwa Ryu</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-06
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.09521v1">原文</a>
+      </div>
+      <p class="one-liner">该文将LLM先验与贝叶斯优化用于结构力学设计（桁架和管件），不涉及蛋白质结构计算，对象和方法均与课题无关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Bayesian optimization (BO) is attractive for costly structural design, where only tens of analyses are affordable and the first iterations largely determine the practical cost. However, at this data-scarce stage, a suitable Gaussian process (GP) kernel is difficult to select in advance, and maximum likelihood length-scale estimates are unstable. Generic length-scale priors carry no structural information, whereas manual prior elicitation demands time and statistical expertise. This study aims to improve early search efficiency using structural knowledge available before analysis. We propose SKIP-BO, a constrained BO framework combining an ensemble (TRIO) averaging acquisition functions of three Matérn kernels with maximum a posteriori estimation using design-variable-specific length-scale priors elicited by a large language model (LLM) from structural-mechanics knowledge and frozen before optimization. SKIP-BO was evaluated on a 25-bar space truss and auxetic slit tubes. With priors on the objective GP only, the lower-risk setting, the five-iteration mean gap to the reference design decreased from 9.23% to 7.70% for the truss and from 33.68% to 14.81% for the tubes relative to TRIO without priors. It was also lower than that of the post hoc best single kernel and comparable at the final iteration, which TRIO alone did not consistently achieve. Magnitude-matched and axis-permuted priors, and fully Bayesian marginalization (truss only), did not reproduce the full early gain, suggesting that the priors provide both an appropriate length-scale magnitude and the relative ordering of design variables. These findings indicate that mechanics knowledge, elicited once by an LLM, can reduce costly analyses in structural design.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">贝叶斯优化（Bayesian optimization, BO）在成本高昂的结构设计中具有吸引力，因为在此类设计中仅能负担数十次分析，且前几次迭代在很大程度上决定了实际成本。然而，在这一数据稀缺阶段，预先选择合适的高斯过程（Gaussian process, GP）核函数较为困难，且最大似然长度尺度估计不稳定。通用长度尺度先验不携带结构信息，而手动先验引导则需耗费时间和统计专业知识。本研究旨在利用分析前可获取的结构知识，提高早期搜索效率。我们提出SKIP-BO，一种受约束的BO框架，结合了集成（TRIO）平均三个Matérn核函数的采集函数，并使用由大语言模型（large language model, LLM）从结构力学知识中引导、且在优化前冻结的、针对设计变量的长度尺度先验进行最大后验估计。SKIP-BO在25杆空间桁架和拉胀狭缝管上进行了评估。在仅对目标GP施加先验的低风险设置下，相对于无先验的TRIO，五次迭代的平均差距（与参考设计相比）从9.23%降至7.70%（桁架），从33.68%降至14.81%（管件）。该差距也低于事后最佳单一核函数的结果，并在最终迭代时与之相当，而TRIO单独未能始终实现这一点。幅度匹配和轴置换先验，以及完全贝叶斯边际化（仅桁架），未能重现完整的早期增益，这表明先验既提供了适当的长度尺度幅度，也提供了设计变量的相对排序。这些发现表明，由LLM一次性引导的力学知识可以减少结构设计中的昂贵分析。</div>
+  </section>
+  
+  
+  
+</article>
+</main>
+</body>
+</html>

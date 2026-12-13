@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose RiboLoop, described as a parameter-efficient and interpretable RNA foundation model. The abstract indicates the model achieves competitive performance on RNA downstream tasks while using fewer parameters and providing interpretability features.
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark details, or methodological descriptions are provided in the supplied material
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, benchmark specifications, baseline comparisons, parameter counts, interpretability analyses, and code availability
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible research direction in RNA foundation modeling, specifically targeting parameter efficiency and interpretability. However, the supplied material is insufficient to evaluate the technical soundness, novelty, or validity of the claims. No quantitative evidence, methodological detail, or comparison framework is visible. The case for the model's effectiveness and interpretability is not established from the provided abstract alone.
+- **Who would be interested in the results, and why** Computational biologists and machine learning researchers working on genomic sequence modeling would be the primary audience. Those interested in efficient transformer architectures for biological sequences and in interpretability tools for regulatory genomics would find the topic relevant. The parameter-efficiency angle may also appeal to researchers with limited computational resources.
+- **Major strengths** The stated focus on parameter efficiency and interpretability addresses recognized limitations in current RNA foundation models. The combination of these two objectives in a single framework is a worthwhile goal. The abstract is clearly written and the title accurately reflects the stated contributions.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims competitive performance on RNA downstream tasks with fewer parameters and interpretability features.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No quantitative results, benchmark datasets, baseline models, or evaluation metrics are reported in the abstract. The claim of competitive performance is unsupported by any visible data.
+  - **Why it matters** Without specific performance numbers and comparison to existing models, the central claim of the work cannot be assessed. The abstract does not allow a reader to determine whether the model is genuinely competitive or whether the parameter reduction comes at a meaningful performance cost.
+  - **Resolution test** Provide benchmark results with specific metrics, baseline comparisons, and statistical significance measures in the full manuscript.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Interpretability claim
+  - **Claim pointer** The abstract describes the model as interpretable.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not describe what interpretability means in this context, how it is achieved, or what biological insights are derived. Interpretability is a broad term that requires specific definition and demonstration.
+  - **Why it matters** Interpretability claims in foundation models are often vague and difficult to verify. Without a clear mechanism or demonstrated biological utility, the claim is not falsifiable from the supplied material.
+  - **Resolution test** Describe the interpretability mechanism, provide examples of extracted biological signals, and validate these against known RNA biology.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Novelty and positioning
+  - **Claim pointer** The abstract implies the model is a novel contribution to RNA foundation modeling.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not state how RiboLoop differs from existing RNA foundation models such as RNA-FM, RNABERT, or other published approaches. No prior work is cited in the supplied material.
+  - **Why it matters** Without explicit comparison to existing methods and a clear statement of the technical innovation, the novelty of the contribution cannot be evaluated. The field has seen rapid development, and positioning against prior work is essential.
+  - **Resolution test** Include a related work section and explicit technical comparisons to at least two existing RNA foundation models.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Model name and architecture description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The name RiboLoop suggests a loop-based architecture, but the abstract does not explain the architectural design or why the name is appropriate.
+  - **Required correction** Provide a brief architectural description in the abstract or clarify the naming rationale.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Resource availability
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** No mention of code or model availability is made in the abstract.
+  - **Required correction** State whether code and trained models will be released and under what license.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scope
+  - **Affected element** Downstream task coverage
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract refers to RNA downstream tasks generically without specifying which tasks are addressed.
+  - **Required correction** List the specific downstream tasks evaluated, such as splice site prediction, RNA secondary structure, or translation efficiency.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract provides no quantitative evidence, no interpretability demonstration, and no positioning against prior work. These are fundamental gaps that prevent any assessment of the technical claims.
+- **Assessment against Nature-style criteria** Originality cannot be assessed from the abstract alone, as no comparison to existing methods is provided. Scientific importance is plausible given the focus on RNA modeling, but the significance of the contribution is not demonstrated. Interdisciplinary readership is likely if the model proves effective, but the abstract does not convey specific biological applications. Technical soundness is unevaluable without methodological detail or results. Readability for nonspecialists is adequate at the abstract level, though the lack of concrete examples limits accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract alone does not provide sufficient information to support the claims of competitive performance, parameter efficiency, or interpretability. A full manuscript with quantitative results and methodological detail would be required for a substantive evaluation.
+
+## Risk / unsupported claims
+- Competitive performance on RNA downstream tasks is unsupported by any visible data.
+- Parameter efficiency relative to existing models is asserted without specific parameter counts or comparisons.
+- Interpretability is claimed without definition, mechanism, or demonstration.
+- The novelty of the approach relative to existing RNA foundation models is not established.
+- Any specific biological insights or applications are not mentioned and therefore cannot be evaluated.

@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.14467v1",
+  "title": "Training on sampled conformations brings learned Poisson-Boltzmann solvation to molecular dynamics",
+  "authors": "Yongxian Wu; Junhao Liu",
+  "journal": "",
+  "published_date": "2026-12-09",
+  "window": {
+    "start": "2026-12-06",
+    "end": "2026-12-12"
+  },
+  "score": 7,
+  "one_liner_zh": "该文提出DynaPB，用GB采样构象训练学习型PB溶剂化模型，以加速隐式溶剂分子动力学模拟，虽非直接蛋白结构预测/设计，但面向蛋白构象能量与力计算，方法可迁移至蛋白结构计算领域。",
+  "abstract": "Solving the Poisson-Boltzmann (PB) equation at every step of molecular dynamics is too costly, so implicit-solvent simulations typically use generalized Born (GB) approximations. Learned models predict PB energies of single structures, but dynamics depends on energy differences between conformations and on forces. Agreement on single structures is not enough: models trained on them were not closer to PB than GB in conformational energy differences on any of 14 test peptides and proteins. DynaPB instead anchors a learned correction on GB and trains it on PB solutions for protein structures and GB-sampled conformations. On the same systems, none seen in training, it was closer to PB than each of 11 GB variants in conformational energy differences and forces, conserved energy in short simulations and, on a GPU, was a median of 417 times faster per evaluation than serial PB on one CPU core.",
+  "abstract_zh": "在分子动力学每一步求解泊松-玻尔兹曼（Poisson-Boltzmann, PB）方程成本过高，因此隐式溶剂模拟通常采用广义玻恩（generalized Born, GB）近似。学习模型能预测单一结构的PB能量，但动力学依赖于构象间的能量差异及力。对单一结构的预测准确性并不足够：在14个测试肽和蛋白质上，基于这些结构训练的模型在构象能量差异方面并未比GB更接近PB。相比之下，DynaPB将学习校正锚定在GB上，并针对蛋白质结构和GB采样构象的PB解进行训练。在相同系统上（训练中未见），它在构象能量差异和力方面比11种GB变体更接近PB，在短时模拟中保持能量守恒，并且在GPU上，每次评估的中位速度比单CPU核心上的串行PB快417倍。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2612.14467v1",
+  "source_url": "https://arxiv.org/abs/2612.14467v1",
+  "paper_page_path": "papers/arxiv/2612.14467v1/index.html"
+}

@@ -1,0 +1,64 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors present a graph convolutional network (GCN) scoring function that augments SILCS-based grid free energy (GFE) maps with ligand functional group annotations to predict ligand binding affinities and selectivity. The model improves predictions on training data but shows limited transferability for relative binding affinities on three test protein systems, while demonstrating variable but promising performance for ligand selectivity across protein pairs.
+- **Visible evidence base** Abstract text only; no quantitative results, model architecture details, dataset descriptions, or validation metrics are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, model hyperparameters, training and test dataset compositions, baseline comparisons, statistical significance tests, and code or data availability statements
+
+## Reviewer
+- **Overall assessment** The abstract describes a conceptually interesting integration of physics-based SILCS GFE maps with graph neural networks for ligand binding affinity prediction. The motivation is clear and the approach is timely. However, the abstract reveals a critical limitation in generalization performance for the primary task of binding affinity prediction, and the reported selectivity results are described only qualitatively as "variable." The evidence base is insufficient to evaluate the technical soundness or the strength of the claims. The work may be of interest to computational drug design researchers, but the current abstract does not establish a compelling case for broad impact.
+- **Who would be interested in the results, and why** Computational chemists and drug designers working on structure-based virtual screening and ligand selectivity prediction would be interested. The integration of physics-based free energy maps with deep learning is a growing area, and the focus on selectivity across protein targets addresses a practical need in drug discovery. Researchers developing machine learning scoring functions would also find the approach relevant.
+- **Major strengths** The use of SILCS GFE maps as physics-based features within a graph neural network is a novel combination that leverages both molecular dynamics simulation data and deep learning. The explicit acknowledgment of the limitations in generalization is honest and scientifically appropriate. The focus on ligand selectivity, rather than only affinity, addresses an important and underexplored problem in computational drug design.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The model "showed improved predictability of relative and absolute binding affinities on the training set" and "showed promising, although variable, performance in predicting ligand selectivity across the evaluated protein pairs"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract reports improved training set performance but limited generalization for relative binding affinities on test systems. The selectivity results are described only as "promising, although variable" without any quantitative metrics, such as correlation coefficients, ranking accuracy, or enrichment factors. No comparison to baseline methods, such as standard LGFE scoring or previously published Bayesian approaches, is provided.
+  - **Why it matters** Without quantitative performance metrics and baseline comparisons, the reader cannot assess whether the GCN approach offers any practical advantage over existing methods. The limited generalization for the primary task of affinity prediction raises questions about the model's utility, and the selectivity claims are currently unsupported.
+  - **Resolution test** Provide quantitative results for training and test sets, including metrics such as Pearson or Spearman correlation, RMSE, and ranking accuracy. Include comparisons to standard LGFE scoring and at least one established machine learning baseline. Report selectivity performance with specific metrics, such as the fraction of correctly ranked ligand pairs across protein targets, with confidence intervals or statistical tests.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility and completeness
+  - **Claim pointer** The development of a "graph convolutional network (GCN) enriched scoring function" and its evaluation on "three test protein systems"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract provides no details on the GCN architecture, the number of parameters, the training procedure, the composition of the training and test datasets, or the criteria for selecting the three test protein systems. No information is given on how the SILCS GFE maps were converted into graph features, how functional group types were defined, or how the model was optimized.
+  - **Why it matters** Reproducibility is a core requirement for computational studies. Without these details, the work cannot be independently validated or built upon. The choice of test systems is critical for interpreting the generalization results, and the lack of this information prevents assessment of whether the test sets are appropriately challenging or representative.
+  - **Resolution test** Include a full methods section describing the GCN architecture, feature construction from SILCS GFE maps, training and validation splits, hyperparameter selection, and a clear description of the three test protein systems, including their relationship to the training set in terms of sequence and structural similarity.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The model is presented as "a more reliable tool for ligand design focusing on protein selectivity optimization"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The claim of utility for ligand selectivity optimization is based on "variable" performance, which is not quantified. The abstract does not state how many protein pairs were evaluated, what the range of performance was, or whether the selectivity predictions were statistically significant. The term "variable" could indicate inconsistent performance across targets, which would undermine the stated utility.
+  - **Why it matters** Selectivity is a key challenge in drug discovery, and a tool that is only sometimes accurate may not be practically useful. The claim of being "more reliable" requires evidence of consistency and robustness across diverse targets, which is not provided.
+  - **Resolution test** Report selectivity performance for each protein pair individually, with error bars or confidence intervals. Discuss the variability and identify factors that correlate with better or worse performance. Provide a clear statement on the practical conditions under which the model can be expected to be reliable.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, sentence on "physics-based ML scoring function"
+  - **Issue** The phrase "physics-based ML scoring function" is ambiguous. The model uses physics-based features (SILCS GFE maps) but the scoring function itself is learned by the GCN. Clarify whether the physics enters only through the input features or also through constraints or loss functions.
+  - **Required correction** Rephrase to specify that the model is a machine learning scoring function that uses physics-based SILCS GFE features as inputs, and state whether any physics-based constraints are applied during training.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract, no mention of data or code availability
+  - **Issue** No statement is provided regarding availability of the model, training data, or code. For a computational methods paper, this is increasingly expected.
+  - **Required correction** Add a data and code availability statement in the full manuscript, and mention it in the abstract if space permits.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Abstract, "SILCS-Monte Carlo docking"
+  - **Evidence pointer** Abstract, first paragraph
+  - **Issue** The term "SILCS-Monte Carlo docking" is used without definition. Readers unfamiliar with SILCS may not understand what this entails.
+  - **Required correction** Provide a brief definition or reference for SILCS-Monte Carlo docking in the full manuscript, and consider a parenthetical explanation in the abstract.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The lack of quantitative results and methodological detail prevents evaluation of the core claims. The limited generalization for affinity prediction must be addressed with a clear analysis of why the model fails to transfer and whether modifications can improve this. The selectivity results must be quantified and contextualized.
+- **Assessment against Nature-style criteria** Originality: The combination of SILCS GFE maps with graph neural networks is a novel contribution, though the general idea of using physics-based features in deep learning scoring functions is not entirely new. Scientific importance: The focus on selectivity is important, but the current results do not demonstrate a clear advance over existing methods. Interdisciplinary readership: The work bridges molecular simulation and machine learning, which could appeal to a broad audience, but the abstract is too technical and lacks context for nonspecialists. Technical soundness: Cannot be assessed from the abstract alone; the reported generalization limitations are concerning. Readability for nonspecialists: The abstract assumes familiarity with SILCS, GFE maps, and graph neural networks, and does not provide sufficient background or clear take-home messages for a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a reasonable research direction but does not provide sufficient quantitative evidence or methodological detail to support the claims. The authors should be encouraged to resubmit with full results, baseline comparisons, and a clearer discussion of the generalization limitations and the conditions under which the model is reliable.

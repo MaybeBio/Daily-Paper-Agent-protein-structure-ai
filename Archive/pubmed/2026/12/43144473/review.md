@@ -1,0 +1,101 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose GeoAOP, a model integrating ProtT5 embeddings with an edge-aware graph Transformer for antioxidant peptide prediction. The model is trained with binary classification, label-level contrastive learning, and sequence-structure alignment. Reported results include cross-validation and holdout MCC values on three benchmark datasets, comparisons with conventional classifiers, ablation studies, recovery of literature candidates, specificity against negative controls, substitution and shuffling sensitivity analyses, conformational robustness, and a case study generating molecular libraries from Hermetia illucens proteins.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary data
+- **Missing materials affecting confidence** Full methods, dataset splits, hyperparameters, architecture details, baseline specifications, statistical significance tests, library construction definitions, and all numerical results beyond those stated in the abstract
+
+## Reviewer
+- **Overall assessment** The abstract presents a technically ambitious integration of sequence and structure information for antioxidant peptide prediction, with a plausible design rationale and a broad evaluation strategy. However, the evidence base is limited to summary statistics and qualitative statements. Several core claims, particularly regarding the superiority of the fused representation, the robustness of the model to conformational variation, and the utility of the library prioritization framework, cannot be adequately assessed without methodological detail and quantitative support. The work is potentially of interest to the peptide bioinformatics community, but the current abstract does not establish the case with sufficient rigor.
+- **Who would be interested in the results, and why** Researchers in peptide bioinformatics, computational drug discovery, and antioxidant functional food development would be interested. The integration of sequence and structure features, the contrastive learning strategy, and the library prioritization framework address practical needs in peptide screening and candidate selection. The case study on insect-derived proteins may also appeal to those working on alternative protein sources.
+- **Major strengths** The model design is conceptually well motivated, combining established protein language model embeddings with structural encoding. The evaluation is multifaceted, covering benchmark performance, ablations, sensitivity analyses, and a practical library construction case study. The inclusion of similarity-grouped cross-validation is a commendable attempt to reduce data leakage. The library prioritization framework addresses a real gap between prediction and experimental screening.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The fused representation jointly trained with classification, contrastive learning, and sequence-structure alignment yields superior predictive performance.  
+  - **Evidence pointer** Abstract, results section (location not provided)  
+  - **Concern** The abstract reports MCC values for GeoAOP on three datasets but does not provide baseline performance under the same protocol. The statement that comparisons with conventional classifiers showed dataset-dependent contributions is vague and does not indicate whether GeoAOP outperforms, matches, or underperforms baselines on any specific dataset.  
+  - **Why it matters** Without explicit baseline comparisons, the added value of the complex architecture and multi-task training cannot be established. The claim of superiority is central to the manuscript's contribution.  
+  - **Resolution test** Provide a table with MCC, precision, recall, and F1 for GeoAOP and all baselines on each dataset under identical splits and evaluation protocols, with statistical significance tests.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** Alternative backbone conformations produced small mean score changes in a 60-peptide panel, implying conformational robustness.  
+  - **Evidence pointer** Abstract, results section (location not provided)  
+  - **Concern** The abstract does not specify what constitutes an alternative conformation, how conformations were generated, what the magnitude of score changes was, or whether these changes are biologically or practically meaningful. A small mean change could mask large variance or systematic biases.  
+  - **Why it matters** The claim of conformational robustness is used to support the model's practical utility. If the model is highly sensitive to structural input, its predictions on unseen peptides with unknown conformations would be unreliable.  
+  - **Resolution test** Report the distribution of score changes, the method for generating conformations, and a comparison against a null model or a threshold for practical significance.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Reproducibility and completeness  
+  - **Claim pointer** Nine cleavage definitions generated 81 processing paths from 20 Hermetia illucens proteins, resolved into 34 molecular libraries.  
+  - **Evidence pointer** Abstract, case study section (location not provided)  
+  - **Concern** The abstract provides no details on the cleavage definitions, the resolution procedure, the criteria for defining a molecular library, or the biological rationale for the chosen definitions. The numbers 81, 34, and 7 are presented without context or validation.  
+  - **Why it matters** The library prioritization framework is a key claimed contribution. Without a clear and reproducible methodology, the case study cannot be evaluated or extended by others.  
+  - **Resolution test** Provide a detailed methods section for the case study, including cleavage rules, path enumeration, library clustering criteria, and a validation of the resolution procedure.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Statistical rigor  
+  - **Claim pointer** GeoAOP recovered 73 of 80 literature candidates and achieved 92.4% specificity against 79 length-matched benchmark-negative controls.  
+  - **Evidence pointer** Abstract, results section (location not provided)  
+  - **Concern** The abstract reports a single threshold-based recovery and specificity value. No confidence intervals, sensitivity analysis across thresholds, or comparison with alternative methods under the same evaluation are provided. The choice of threshold 0.5 is not justified.  
+  - **Why it matters** Single-point metrics can be misleading. The practical utility of the model depends on its performance across the full operating range and its relative performance against existing tools.  
+  - **Resolution test** Provide ROC or PR curves, threshold-independent metrics such as AUROC or AUPRC, and a comparison with existing antioxidant peptide predictors on the same candidate and negative sets.  
+  - **Concern ID** R1-M5  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Interpretability and mechanistic claims  
+  - **Claim pointer** Substitutions revealed position-dependent score responses, while composition-preserving shuffles retained high scores.  
+  - **Evidence pointer** Abstract, results section (location not provided)  
+  - **Concern** The abstract does not specify the number of substitutions, the positions tested, the magnitude of score changes, or the criteria for defining a high score. The shuffling result is stated without quantitative support.  
+  - **Why it matters** These analyses are intended to demonstrate that the model captures position-specific information rather than simple composition biases. Without quantitative detail, the mechanistic interpretation is unsupported.  
+  - **Resolution test** Provide detailed results of substitution scans, including position-resolved score changes, and a statistical comparison of shuffled versus native sequence scores.  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Abstract, results section  
+  - **Evidence pointer** Location not provided  
+  - **Issue** The phrase "dataset-dependent contributions" in the ablation context is ambiguous. It is unclear whether contributions are positive, negative, or mixed across datasets.  
+  - **Required correction** Specify for each dataset and each ablated component whether performance increased, decreased, or remained unchanged.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Abstract, case study section  
+  - **Evidence pointer** Location not provided  
+  - **Issue** The abstract mentions "seven order-dependent reverse-path comparisons involving terminal trimming" without explaining what this means or why it matters.  
+  - **Required correction** Provide a brief explanation of reverse-path comparisons and their relevance to library construction.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Reporting  
+  - **Affected element** Abstract, results section  
+  - **Evidence pointer** Location not provided  
+  - **Issue** The abstract states that "candidate count, selected fraction, and chemical dispersion favored different screening priorities" but does not indicate which library was favored by which metric.  
+  - **Required correction** Summarize the trade-offs explicitly, for example by stating which library maximizes each metric.  
+  - **Concern ID** R1-m4  
+  - **Severity** Minor  
+  - **Axis** Terminology  
+  - **Affected element** Abstract, methods  
+  - **Evidence pointer** Location not provided  
+  - **Issue** The term "edge-aware graph Transformer" is not defined. It is unclear what edge features are used beyond alpha-carbon distances and residue chemistry.  
+  - **Required correction** Briefly describe the edge construction and the specific features encoded.  
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of baseline comparisons, conformational generation details, and library construction methodology prevents verification of the central claims.
+- **Assessment against Nature-style criteria**  
+  - Originality: Moderate. The combination of ProtT5 embeddings with an edge-aware graph Transformer and multi-task training is a reasonable incremental advance, but similar sequence-structure fusion approaches exist in the broader protein function prediction literature.  
+  - Scientific importance: Moderate. Antioxidant peptide prediction is a niche but active area. The library prioritization framework addresses a practical need, but its generalizability is not yet demonstrated.  
+  - Interdisciplinary readership: Limited. The work is primarily of interest to computational biologists and peptide chemists. The abstract does not frame the problem in a way that would attract a broader readership.  
+  - Technical soundness: Not established from the provided evidence. Key comparisons and methodological details are missing.  
+  - Readability for nonspecialists: The abstract is dense and assumes familiarity with contrastive learning, graph Transformers, and peptide library construction. Some terms are used without definition.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a plausible and potentially useful system, but the absence of baseline comparisons, methodological detail, and quantitative support for several key claims prevents a positive recommendation. The authors should be encouraged to resubmit with full methods, comprehensive comparisons, and more rigorous statistical reporting.
+
+## Risk / unsupported claims
+- The claim that the fused representation is superior to alternatives is unsupported without baseline comparisons.
+- The claim of conformational robustness is unsupported without details on conformation generation and score change distributions.
+- The claim that the model captures position-dependent information is weakly supported without quantitative substitution and shuffling results.
+- The library prioritization framework is described but not validated; the numbers 81, 34, and 7 are presented without methodological context.
+- The practical utility of the model for guiding experimental testing is asserted but not demonstrated with any prospective or experimental validation.

@@ -1,0 +1,24 @@
+{
+  "source": "biorxiv",
+  "id": "10.64898/2026.12.06.771165",
+  "title": "Efficient search brings accessible protein design to the laptop",
+  "authors": "Thomas J. Fryer; Lena Kiesewetter; Sergey Ovchinnikov; James J. Collins",
+  "journal": "bioRxiv",
+  "published_date": "2026-12-09",
+  "window": {
+    "start": "2026-12-06",
+    "end": "2026-12-12"
+  },
+  "score": 8,
+  "one_liner_zh": "该文提出基于束搜索的高效蛋白质设计流程，结合RFdiffusion和ESMFold等生成模型，在笔记本电脑上实现高吞吐量的蛋白结构设计，属于蛋白质结构计算设计的方法创新。",
+  "abstract": "Designing proteins with new functions could transform biology, medicine and biotechnology, but the computational resources and technical expertise required remain barriers to widespread use. We sought to address both barriers by making protein design efficient enough to run on a laptop and, by focusing on M-series Macs, integrating these methods into a single application, iProteinStudio, with an intuitive graphical interface that requires no programming experience. We reasoned that existing state-of-the-art generative models could be used more efficiently by treating their outputs as starting points for further refinement. By iteratively redesigning sequences, predicting the resulting structures and advancing several of the highest-scoring candidates at each round (beam search), we substantially increased the throughput of protein design. Combining RFdiffusion4 (RFD4-Proteina) with ESMFold2-Full in this way increased design throughput per GPU-hour by a geometric mean of 7.4-fold over native RFD4 sampling across 4 protein targets, as assessed by both ESMFold2-Full and AlphaFold 3 (AF3). Our beam search also outperformed BindCraft2, BoltzGen and Proteina-Complexa by 24–457-fold in AF3-confirmed design throughput. Beam search also proved useful for challenging design problems, yielding 18 candidate minibinders against the TNFα trimer that passed both predictors, whereas RFD4’s native beam search and the three other pipelines yielded none. This efficiency enabled us to obtain 241 candidate PD-L1 binders per workflow hour on a MacBook Pro that passed both predictors, outperforming the AF3-confirmed native output of BindCraft2 and BoltzGen on NVIDIA RTX 5090 GPUs by 25.8- and 38.2-fold, respectively. We could even design 23 candidate nanobodies against α-bungarotoxin on the laptop that passed both predictors, whereas native sampling, fixed-backbone redesign and iterative refinement yielded none. As our search relies solely on forward passes through pretrained models, the models and selection criteria can be readily exchanged to suit different design problems. We exploited this modularity to design candidate binders against flexible peptide tags, specific allergen epitopes and small molecules, and to investigate binding-site preorganisation. iProteinStudio combines efficient search, an integrated graphical interface and AI-assisted tools to support protein design on a laptop.",
+  "abstract_zh": "设计具有新功能的蛋白质可能改变生物学、医学和生物技术领域，但所需的计算资源和技术专长仍然是广泛使用的障碍。我们试图通过使蛋白质设计高效到能在笔记本电脑上运行，并专注于M系列Mac，将这些方法整合到一个单一应用程序iProteinStudio中，该应用程序具有直观的图形界面，无需编程经验，从而解决这两个障碍。我们推断，现有的最先进生成模型可以通过将其输出作为进一步优化的起点来更高效地使用。通过迭代重新设计序列、预测所得结构，并在每轮中推进若干得分最高的候选（束搜索 (beam search)），我们大幅提高了蛋白质设计的通量。以这种方式将RFdiffusion4 (RFD4-Proteina)与ESMFold2-Full结合，在4个蛋白质靶标上，与原生RFD4采样相比，每GPU小时的设计通量几何平均值增加了7.4倍，这一结果通过ESMFold2-Full和AlphaFold 3 (AF3)评估。我们的束搜索在AF3确认的设计通量上也优于BindCraft2、BoltzGen和Proteina-Complexa达24–457倍。束搜索在具有挑战性的设计问题中也证明有效，针对TNFα三聚体产生了18个通过两个预测器的候选微型结合剂，而RFD4的原生束搜索和其他三个流程均未产生任何候选。这种效率使我们能够在MacBook Pro上每个工作流程小时获得241个通过两个预测器的候选PD-L1结合剂，分别比NVIDIA RTX 5090 GPU上BindCraft2和BoltzGen的AF3确认原生输出高出25.8倍和38.2倍。我们甚至能在笔记本电脑上设计出23个针对α-银环蛇毒素的候选纳米抗体，这些候选均通过两个预测器，而原生采样、固定骨架重新设计和迭代优化均未产生任何结果。由于我们的搜索仅依赖于预训练模型的前向传递，因此模型和选择标准可以轻松更换以适应不同的设计问题。我们利用这种模块化特性来设计针对柔性肽标签、特定过敏原表位和小分子的候选结合剂，并研究结合位点预组织。iProteinStudio结合了高效搜索、集成图形界面和AI辅助工具，以支持在笔记本电脑上进行蛋白质设计。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://www.biorxiv.org/content/10.64898/2026.12.06.771165",
+  "source_url": "https://www.biorxiv.org/content/10.64898/2026.12.06.771165",
+  "paper_page_path": "papers/biorxiv/10.64898_2026.12.06.771165/index.html"
+}

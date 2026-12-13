@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the supplied abstract
+- **Shared manuscript claim summary** The abstract argues that coumarins can modulate protein-protein interactions (PPIs) through orthosteric or allosteric binding, that integrated computational workflows combining docking, molecular dynamics, network analysis, and machine learning provide a unified approach for predicting and interpreting such modulation, and that selected coumarin-based modulators of the BubR1-CENP-E and LXRalpha-NCOR1/SMRT complexes have computational predictions supported by biophysical and cellular validation.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or reference list provided
+- **Missing materials affecting confidence** Full manuscript text, figures, tables, supplementary data, computational methods details, validation datasets, and reference list are not available. The abstract does not specify the number of studies surveyed, inclusion criteria, or quantitative results.
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and timely thesis that coumarins may act as PPI modulators and that integrated computational workflows can advance this field. However, the evidence base visible in the abstract is largely descriptive and lacks quantitative support. The claim of strongest evidence for two specific complexes is notable but cannot be verified without the underlying data. The abstract reads more as a programmatic statement than a synthesis of established findings, and the absence of methodological detail limits the ability to assess rigor.
+- **Who would be interested in the results, and why** Computational chemists and structural biologists working on small-molecule modulation of protein complexes would find the proposed workflow relevant. Medicinal chemists interested in coumarin scaffolds as therapeutic leads, particularly in oncology or metabolic disease contexts given the mention of MAPK, JAK/STAT, and LXR pathways, would also be interested. Systems biologists studying PPI networks and allosteric regulation may value the integrative perspective.
+- **Major strengths** The abstract clearly articulates a gap in the literature regarding coumarin effects on PPIs. The proposed integration of multiple computational techniques into a single workflow is a constructive framing that goes beyond typical technique-by-technique reviews. The mention of specific complexes with experimental validation suggests the authors are aware of the need for cross-validation, which is a positive sign of scientific rigor.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that "the strongest evidence derives from selected coumarin-based modulators of the BubR1-CENP-E and LXRalpha-NCOR1/SMRT complexes, for which computational predictions are supported by biophysical and cellular validation."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract asserts that computational predictions for these two complexes are supported by biophysical and cellular validation, but no data, experimental details, or quantitative outcomes are presented. It is unclear what type of biophysical assays were used, what cellular readouts were measured, or how strong the concordance between prediction and experiment was.
+  - **Why it matters** This claim is the central pillar of the review's credibility. Without visible evidence, the reader cannot judge whether the validation is robust or anecdotal. If the validation is weak, the entire premise that coumarins are promising PPI modulators is undermined.
+  - **Resolution test** Provide in the full manuscript a dedicated section or table summarizing the experimental methods, key quantitative results, and the degree of agreement between computational predictions and experimental observations for these two complexes.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The abstract states that "published computational pipelines were surveyed" and that the review integrates docking, molecular dynamics, network analysis, and machine learning into a unified workflow.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract does not specify the scope of the literature survey, such as the number of studies, databases searched, inclusion and exclusion criteria, or the time frame. It also does not describe how the four computational techniques were actually integrated, for example whether they were applied sequentially, in parallel, or in a feedback loop.
+  - **Why it matters** A review claiming to offer a unified workflow must be reproducible and transparent about its methodology. Without this information, the proposed workflow cannot be evaluated or adopted by other researchers.
+  - **Resolution test** Include a methods section in the full manuscript that details the literature search strategy, study selection criteria, and a step-by-step description of how the computational techniques are combined, ideally with a workflow diagram.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Quantitative support
+  - **Claim pointer** The abstract claims that "simulations predicted ligand-dependent changes involving signaling hubs such as MAPK and JAK/STAT, whereas network-based studies proposed broader changes in interaction landscapes."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** These statements are qualitative and lack any quantitative metrics, such as binding free energies, interaction scores, or network centrality changes. The reader cannot assess the magnitude or significance of the predicted effects.
+  - **Why it matters** Without numbers, the claims remain anecdotal. Quantitative data would allow readers to compare the predicted effects across different coumarins and targets and to gauge biological relevance.
+  - **Resolution test** In the full manuscript, provide representative quantitative results from the surveyed studies, such as binding affinity ranges, MD simulation stability metrics, or network perturbation scores, with appropriate references.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The term "structural coupling" is used without definition. It is unclear whether this refers to conformational coupling between protein domains, allosteric communication pathways, or something else.
+  - **Required correction** Define "structural coupling" at first use in the full manuscript, or replace with a more specific term such as "conformational coupling" or "allosteric communication."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scope clarity
+  - **Affected element** Review scope
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract mentions "translational perspectives" in the title but the body does not elaborate on what these perspectives are, such as specific therapeutic areas, clinical candidates, or regulatory considerations.
+  - **Required correction** Add a section or paragraph in the full manuscript that explicitly discusses translational implications, including potential therapeutic indications, challenges in drug development, and any existing coumarin-based drugs or candidates targeting PPIs.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Language precision
+  - **Affected element** Phrasing
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The phrase "transforming coumarins into next-generation chemical probes or therapeutic candidates" is vague. It is unclear what distinguishes "next-generation" from current coumarin-based probes or drugs.
+  - **Required correction** Clarify what specific properties or advantages would make these coumarin-based PPI modulators "next-generation," such as improved selectivity, bioavailability, or novel mechanisms of action.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The lack of visible experimental validation data for the two highlighted complexes and the absence of methodological transparency for the literature survey and workflow integration prevent the case from being established from the supplied material.
+- **Assessment against Nature-style criteria** Originality: The idea of applying integrated computational workflows to coumarin-PPI modulation is moderately original, but the abstract does not demonstrate how this goes beyond existing reviews on computational PPI modulators. Scientific importance: The topic is relevant, but the abstract does not provide evidence of broad biological or therapeutic impact beyond generic pathway mentions. Interdisciplinary readership: The abstract could appeal to computational chemists, structural biologists, and medicinal chemists, but the lack of quantitative detail may limit engagement from experimental biologists. Technical soundness: Cannot be assessed from the abstract alone; the absence of methodological detail is a major limitation. Readability for nonspecialists: The abstract is generally readable, but terms like "orthosteric" and "allosteric" are used without explanation, which may hinder nonspecialist understanding.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a reasonable thesis, but the blocking concerns regarding experimental validation and methodological transparency must be resolved in the full manuscript before the claims can be considered supported.
+
+## Risk / unsupported claims
+- The claim that computational predictions for BubR1-CENP-E and LXRalpha-NCOR1/SMRT complexes are supported by biophysical and cellular validation is unsupported in the abstract, as no experimental data are shown.
+- The claim that integrated computational workflows "facilitate systematic target prioritization, mechanistic interpretation, and rational optimization" is asserted without evidence of successful application or comparative advantage over existing methods.
+- The statement that coumarins "may engage protein interfaces or PPI-associated regulatory sites" is speculative and not backed by specific examples or quantitative data in the abstract.
+- The predicted effects on MAPK and JAK/STAT signaling are mentioned without any numerical or statistical support, making them unverifiable from the supplied material.

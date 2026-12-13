@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RPcontact: improving RNA-protein contact prediction using language models. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>RPcontact: improving RNA-protein contact prediction using language models.</h1>
+      <div class="meta">Jiang, Jiuhong; Zhang, Xing; Zhan, Jian; Miao, Zhichao; Zhou, Yaoqi</div>
+      <div class="meta muted">
+        
+        <span class="journal">Bioinformatics (Oxford, England)</span>
+        · 2026-12-11
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43168461/">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于语言模型的RNA-蛋白接触预测框架RPcontact，虽对象为RNA-蛋白复合物而非纯蛋白，但其序列驱动的接触预测方法可迁移至蛋白质结构计算，故给予中档评分。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">MOTIVATION: Experimentally resolved RNA-protein complex structures remain scarce, limiting contact-level interpretation of RNA-protein recognition. Existing biomolecular language models have been incorporated into RNA-protein contact and complex modeling. These models often rely on predicted monomer structures or other structural inputs. Given uncertain accuracy associated with RNA structure and complex-structure prediction, it is highly desirable to improve the accuracy of nucleotide-amino acid contact prediction based on sequence only. RESULTS: We present RPcontact, a language-model-based sequence framework for predicting nucleotide-amino acid contacts between RNA and protein molecules. RPcontact combines ERNIE-RNA and ESM-2 representations with attention-based contact inference, without using multiple sequence alignments (MSA), structural templates, or predicted monomer/complex structures. Trained on ribosome-associated complexes, RPcontact generalizes to non-ribosomal dimeric complexes and multimeric RNA-protein interfaces. On TS_hard, a primary benchmark filtered by sequence similarity and complex-level structural redundancy (USalign TM-score &lt; 0.45), RPcontact achieved a Global auROC of 0.78 and a Global auPR of 0.0098, outperforming MSA- and template-assisted AlphaFold 3 and RoseTTAFoldNA for global contact ranking. Other RNA and protein language models were also examined for replacement of ERNIE-RNA or ESM-2. Combining the best replacements (RESM-650M and ESMC-6B, respectively) showed a slight further improvement over the ERNIE-RNA and ESM-2 combination. However, overall precision remained low across all methods, highlighting the challenge of the protein-RNA contact prediction. AVAILABILITY AND IMPLEMENTATION: Code (v1.1) is available at https://github.com/JulseJiang/RPcontact and archived with test data at https://doi.org/10.5281/zenodo.24282893. SUPPLEMENTARY INFORMATION: Supplementary data are available online.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">动机：实验解析的RNA-蛋白质复合物结构仍然稀缺，限制了RNA-蛋白质识别的接触级解释。现有的生物分子语言模型已被整合到RNA-蛋白质接触和复合物建模中。这些模型通常依赖预测的单体结构或其他结构输入。鉴于RNA结构和复合物结构预测的准确性存在不确定性，仅基于序列提高核苷酸-氨基酸接触预测的准确性是非常可取的。结果：我们提出了RPcontact，一种基于语言模型的序列框架，用于预测RNA和蛋白质分子之间的核苷酸-氨基酸接触。RPcontact结合了ERNIE-RNA和ESM-2表示与基于注意力的接触推断，不使用多序列比对（MSA）、结构模板或预测的单体/复合物结构。在核糖体相关复合物上训练后，RPcontact泛化到非核糖体二聚体复合物和多聚体RNA-蛋白质界面。在TS_hard（一个通过序列相似性和复合物级结构冗余过滤的主要基准，USalign TM-score &lt; 0.45）上，RPcontact实现了全局auROC为0.78和全局auPR为0.0098，在全局接触排名上优于依赖MSA和模板的AlphaFold 3和RoseTTAFoldNA。还检查了其他RNA和蛋白质语言模型以替代ERNIE-RNA或ESM-2。结合最佳替代品（分别为RESM-650M和ESMC-6B）显示出比ERNIE-RNA和ESM-2组合略有进一步改进。然而，所有方法的整体精确度仍然较低，突显了蛋白质-RNA接触预测的挑战。可用性和实现：代码（v1.1）可在https://github.com/JulseJiang/RPcontact获取，并附带测试数据存档于https://doi.org/10.5281/zenodo.24282893。补充信息：补充数据可在线获取。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：RPcontact: improving RNA-protein contact prediction using language models</li>
+<li><strong>作者与单位</strong>：Jiang, Jiuhong; Zhang, Xing; Zhan, Jian; Miao, Zhichao; Zhou, Yaoqi（单位未提供，推测为国内高校/研究所，具体未在摘要中给出）</li>
+<li><strong>期刊/预印本平台</strong>：Bioinformatics (Oxford, England)</li>
+<li><strong>年份</strong>：2026-12-11（在线发表日期；正式卷期未提供）</li>
+<li><strong>论文类型</strong>：方法学论文（含基准评测）</li>
+<li><strong>领域</strong>：RNA-蛋白质相互作用预测 × 蛋白质/RNA 语言模型 × 接触图预测</li>
+<li><strong>关键词</strong>：RNA-protein contact prediction, language models, ERNIE-RNA, ESM-2, attention-based inference, sequence-only</li>
+<li><strong>DOI/arXiv 号</strong>：10.1093/bioinformatics/btag935</li>
+<li><strong>代码</strong>：https://github.com/JulseJiang/RPcontact（v1.1）</li>
+<li><strong>数据</strong>：https://doi.org/10.5281/zenodo.24282893（含测试数据归档）</li>
+<li><strong>阅读日期</strong>：2026-12-11（基于摘要获取日期）</li>
+<li><strong>该文在课题方向中的位置</strong>：属于「RNA-蛋白质接触预测 × 序列语言模型」交叉方向，与蛋白质结构预测（AlphaFold 3、RoseTTAFoldNA）形成对比，强调纯序列输入、无 MSA/模板/结构依赖的轻量级方案。对蛋白质结构计算研究课题的可迁移点在于：语言模型表征融合 + 注意力机制用于接触推断的范式，以及「序列-only 替代结构输入」的建模思路。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>RPcontact 用 ERNIE-RNA 和 ESM-2 两种语言模型表征拼接后经注意力机制推断核苷酸-氨基酸接触，仅依赖序列输入，在核糖体复合物上训练后泛化到非核糖体二聚/多聚界面，在 TS_hard 基准上 Global auROC 0.78、Global auPR 0.0098，优于依赖 MSA/模板的 AlphaFold 3 和 RoseTTAFoldNA 的全局接触排序，但整体精度仍低。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何仅从 RNA 和蛋白质序列预测核苷酸-氨基酸（nucleotide-amino acid）接触，避免对 RNA 结构预测、复合物结构预测或 MSA 的依赖？</li>
+<li><strong>为什么重要</strong>：实验解析的 RNA-蛋白质复合物结构稀少，接触级注释对理解 RNA-蛋白质识别机制至关重要；现有方法依赖结构输入或 MSA，而 RNA 结构预测精度不确定，导致误差传播。</li>
+<li><strong>现有方法为何不足</strong>：已有生物分子语言模型被用于 RNA-蛋白接触/复合物建模，但多依赖预测的单体结构或其他结构输入；RNA 结构预测和复合物结构预测精度有限，成为瓶颈。</li>
+<li><strong>精确研究问题</strong>：Can a sequence-only, language-model-based framework achieve competitive global contact ranking for RNA-protein interfaces without MSA, templates, or predicted structures?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络基于本文摘要及引言框架，未做外部文献核验，属「仅本文框架」）</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期接触预测</td>
+<td>基于序列特征/共进化（MSA）</td>
+<td>可解释、无需结构</td>
+<td>依赖 MSA 深度，RNA 同源序列少</td>
+<td>被超越</td>
+</tr>
+<tr>
+<td>结构辅助方法</td>
+<td>AlphaFold 3、RoseTTAFoldNA</td>
+<td>利用结构模板/预测结构，精度较高</td>
+<td>依赖 MSA/模板/结构预测，RNA 结构精度不确定</td>
+<td>被对比</td>
+</tr>
+<tr>
+<td>语言模型方法</td>
+<td>已有生物分子 LM 用于 RNA-蛋白接触</td>
+<td>无需 MSA，利用预训练表征</td>
+<td>多仍依赖预测单体/复合物结构</td>
+<td>本文改进</td>
+</tr>
+<tr>
+<td>纯序列 LM 框架</td>
+<td><strong>RPcontact</strong></td>
+<td>仅序列输入，无 MSA/模板/结构依赖，泛化性好</td>
+<td>全局精度仍低（auPR 0.0098）</td>
+<td>本文</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA-蛋白复合物结构稀缺</td>
+<td>实验解析结构少，接触级注释不足</td>
+<td>实验成本高、难度大</td>
+<td>MOTIVATION 段</td>
+</tr>
+<tr>
+<td>现有方法依赖结构输入</td>
+<td>需预测单体/复合物结构或模板</td>
+<td>结构预测精度不确定，误差传播</td>
+<td>MOTIVATION 段</td>
+</tr>
+<tr>
+<td>RNA 结构预测精度不确定</td>
+<td>影响下游接触预测</td>
+<td>RNA 折叠预测本身困难</td>
+<td>MOTIVATION 段</td>
+</tr>
+<tr>
+<td>全局接触预测精度低</td>
+<td>所有方法 auPR 均低（RPcontact 0.0098）</td>
+<td>正负样本极不平衡，接触稀疏</td>
+<td>RESULTS 段「overall precision remained low」</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：将 ERNIE-RNA 和 ESM-2 两种语言模型的序列表征拼接，输入注意力机制网络进行接触推断；训练数据为核糖体相关复合物；推理时仅需 RNA 和蛋白质序列。</li>
+<li><strong>核心洞察</strong>：语言模型表征可隐式编码序列共进化/结构约束，无需显式 MSA 或结构模板；注意力机制能捕捉跨分子（RNA-蛋白）的长程交互，替代结构输入提供接触信号。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：在结构数据稀缺的分子交互预测任务中，预训练语言模型 + 注意力推断可作为「结构替代」的轻量级基线；但精度上限受限于正样本稀疏性和语言模型对三维几何的隐式编码能力。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：RNA 序列 + 蛋白质序列（仅序列，无 MSA、无模板、无预测结构）</li>
+<li><strong>输出</strong>：核苷酸-氨基酸接触概率矩阵（全局排序）</li>
+<li><strong>模块</strong>：
+  1. RNA 编码器：ERNIE-RNA（RNA 语言模型）
+  2. 蛋白编码器：ESM-2（蛋白质语言模型）
+  3. 表征拼接：将两种表征拼接为联合特征
+  4. 注意力接触推断：基于注意力的网络输出接触概率</li>
+<li><strong>训练</strong>：核糖体相关复合物（ribosome-associated complexes）</li>
+<li><strong>工具</strong>：未提供具体框架（如 PyTorch 等未在摘要中说明）</li>
+<li><strong>假设</strong>：语言模型表征足以编码接触所需序列约束；注意力机制可跨分子建模交互</li>
+<li><strong>流程</strong>：RNA 序列 → ERNIE-RNA 表征；蛋白序列 → ESM-2 表征 → 拼接 → 注意力网络 → 接触概率 → 全局排序</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERNIE-RNA 编码器</td>
+<td>提取 RNA 序列表征</td>
+<td>编码 RNA 序列约束</td>
+<td>输入：RNA 序列；输出：表征向量</td>
+<td>作者选择该模型，未提供消融</td>
+<td>[预期] 移除后 RNA 侧信息缺失，接触预测显著下降</td>
+</tr>
+<tr>
+<td>ESM-2 编码器</td>
+<td>提取蛋白序列表征</td>
+<td>编码蛋白序列约束</td>
+<td>输入：蛋白序列；输出：表征向量</td>
+<td>作者选择该模型，未提供消融</td>
+<td>[预期] 移除后蛋白侧信息缺失，接触预测显著下降</td>
+</tr>
+<tr>
+<td>表征拼接</td>
+<td>融合 RNA/蛋白特征</td>
+<td>联合建模跨分子交互</td>
+<td>输入：两种表征；输出：拼接向量</td>
+<td>方法描述</td>
+<td>[预期] 拼接方式影响特征对齐，但未测试</td>
+</tr>
+<tr>
+<td>注意力接触推断</td>
+<td>输出接触概率</td>
+<td>捕捉跨分子长程依赖</td>
+<td>输入：拼接向量；输出：接触概率</td>
+<td>方法描述</td>
+<td>[预期] 替换为 MLP 可能降低长程接触捕捉能力</td>
+</tr>
+<tr>
+<td>替换模型（RESM-650M/ESMC-6B）</td>
+<td>替代 ERNIE-RNA/ESM-2</td>
+<td>测试表征可替换性</td>
+<td>输入：序列；输出：表征</td>
+<td>替换后略有提升</td>
+<td>[实测] 替换后 slight further improvement</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（摘要中未提供具体公式或符号定义）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：</li>
+<li>训练集：核糖体相关复合物（ribosome-associated complexes）</li>
+<li>测试集：TS_hard（主基准，按序列相似性和复合物结构冗余过滤，USalign TM-score &lt; 0.45）</li>
+<li>其他：非核糖体二聚复合物、多聚 RNA-蛋白界面（泛化测试）</li>
+<li><strong>规模</strong>：未提供具体复合物数量</li>
+<li><strong>指标</strong>：Global auROC、Global auPR</li>
+<li><strong>基线</strong>：AlphaFold 3（MSA+模板辅助）、RoseTTAFoldNA（MSA+模板辅助）</li>
+<li><strong>评测协议</strong>：全局接触排序（global contact ranking），非阈值化精确匹配</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TS_hard 全局排序</td>
+<td>序列-only 可超越结构辅助方法</td>
+<td>RPcontact vs AF3 vs RFNA</td>
+<td>auROC 0.78, auPR 0.0098</td>
+<td>全局排序优于 AF3/RFNA</td>
+<td>不证明局部高精度接触预测</td>
+<td>RESULTS 段</td>
+</tr>
+<tr>
+<td>非核糖体泛化</td>
+<td>训练集外泛化</td>
+<td>非核糖体二聚/多聚界面</td>
+<td>泛化成功（未给数值）</td>
+<td>可迁移到非核糖体体系</td>
+<td>未提供定量指标</td>
+<td>RESULTS 段</td>
+</tr>
+<tr>
+<td>表征替换</td>
+<td>语言模型可替换性</td>
+<td>RESM-650M+ESMC-6B vs ERNIE-RNA+ESM-2</td>
+<td>略有提升</td>
+<td>表征选择非唯一最优</td>
+<td>提升幅度未量化</td>
+<td>RESULTS 段</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖 RNA-蛋白接触的全局排序，非精确接触坐标预测；不涉及复合物结构生成。</li>
+<li><strong>oracle/真值输入</strong>：无 oracle 结构输入，纯序列；训练标签来自实验结构（核糖体复合物）。</li>
+<li><strong>端到端状态</strong>：端到端序列到接触概率，无中间结构预测。</li>
+<li><strong>算力成本</strong>：未提供；语言模型推理成本低于结构预测，但未量化。</li>
+<li><strong>历史数据依赖</strong>：依赖核糖体复合物训练集，可能引入核糖体界面偏好。</li>
+<li><strong>模型依赖</strong>：依赖 ERNIE-RNA/ESM-2 预训练表征质量。</li>
+<li><strong>最难情形</strong>：低 auPR 表明正样本极稀疏，精确接触识别仍困难。</li>
+<li><strong>群体/领域边界</strong>：仅验证 RNA-蛋白接触；不适用于 DNA-蛋白、蛋白-蛋白或其他分子交互。</li>
+<li><strong>不确定性</strong>：auPR 0.0098 极低，全局排序优势不转化为高精度局部预测。</li>
+<li><strong>有边界复述</strong>：RPcontact 在序列-only 条件下，对 RNA-蛋白接触的全局排序优于依赖 MSA/模板的 AF3/RFNA，但绝对精度仍低，且仅适用于 RNA-蛋白体系。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 「overall precision remained low across all methods」——作者承认所有方法精度均低，但未将其归为 RPcontact 特有局限。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练集仅核糖体复合物</td>
+<td>核糖体 RNA-蛋白界面具有特殊几何/序列特征，可能引入偏置</td>
+<td>影响泛化性声明</td>
+<td>用非核糖体训练集重训并对比</td>
+<td>RESULTS 段「Trained on ribosome-associated complexes」</td>
+</tr>
+<tr>
+<td>auPR 0.0098 极低</td>
+<td>全局排序优势可能由大量易分类负样本驱动</td>
+<td>实际应用价值存疑</td>
+<td>报告 top-k 精度或阈值化 F1</td>
+<td>RESULTS 段数值</td>
+</tr>
+<tr>
+<td>与 AF3/RFNA 对比条件未明确</td>
+<td>AF3/RFNA 可能未针对接触排序调优，比较不公平</td>
+<td>影响「优于」结论强度</td>
+<td>检查 AF3/RFNA 是否用相同评测协议</td>
+<td>RESULTS 段「for global contact ranking」</td>
+</tr>
+<tr>
+<td>语言模型替换仅测两种组合</td>
+<td>未系统搜索最优表征组合</td>
+<td>可能遗漏更优配置</td>
+<td>对更多 LM 组合做网格搜索</td>
+<td>RESULTS 段「slight further improvement」</td>
+</tr>
+<tr>
+<td>未提供运行时间/资源对比</td>
+<td>序列-only 优势可能被推理成本抵消</td>
+<td>影响实用性判断</td>
+<td>对比推理时间和显存</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>序列-only 接触预测范式</strong>：在结构数据稀缺的分子交互任务中，语言模型表征 + 注意力推断可作为结构预测的替代方案，避免误差传播。可迁移到蛋白质-蛋白质接触预测或蛋白-配体交互。</li>
+<li><strong>双语言模型拼接策略</strong>：ERNIE-RNA（RNA 侧）+ ESM-2（蛋白侧）的拼接方式，可推广到其他双分子体系（如 DNA-蛋白用 DNA LM + ESM-2）。</li>
+<li><strong>全局排序 vs 局部精度</strong>：auROC/auPR 的全局排序指标可能高估实用性；在接触预测中应同时报告 top-k 精度或阈值化指标。</li>
+<li><strong>训练集偏置风险</strong>：单一复合物类型（核糖体）训练可能限制泛化，需在多样体系上验证。</li>
+<li><strong>语言模型可替换性</strong>：不同 LM 组合可微调性能，提示在类似任务中应做表征组合的消融搜索。</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：AlphaFold 3（Jumper et al., 2024, Nature）和 RoseTTAFoldNA（Baek et al., 2024, Science）均处理 RNA-蛋白复合物，但依赖 MSA/模板/结构；RPcontact 是纯序列替代方案。</li>
+<li><strong>语言模型基础</strong>：ESM-2（Lin et al., 2023, Science）为蛋白质 LM 代表；ERNIE-RNA 为 RNA LM（具体文献未提供，可查 ERNIE 系列）。</li>
+<li><strong>接触预测任务</strong>：与蛋白质接触图预测（如 AlphaFold 的 contact map 输出）类似，但跨分子且正样本更稀疏。</li>
+<li><strong>可迁移领域</strong>：蛋白-配体、蛋白-DNA 接触预测；MD 模拟的粗粒化接触定义可参考其接触阈值定义（未提供具体阈值）。</li>
+<li><strong>候选方向</strong>：将 RPcontact 的序列-only 思路与 MD 模拟结合，用预测接触作为 MD 初始约束或验证。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：RPcontact-MD：预测接触引导的 RNA-蛋白复合物 MD 模拟初始化
+   - <strong>来源局限/观察</strong>：RPcontact 全局排序优但局部精度低；MD 模拟需要初始构象。
+   - <strong>核心假设</strong>：预测接触可作为距离约束，引导 MD 从随机/粗粒度构象采样到合理结合模式。
+   - <strong>增量</strong>：将序列-only 接触预测与物理模拟结合，弥补各自不足。
+   - <strong>初步方法</strong>：用 RPcontact 输出接触概率作为偏置势（如 harmonic restraint），在 MD 中逐步收紧。
+   - <strong>验证方式</strong>：在 TS_hard 子集上比较 MD 采样构象与实验结构的 RMSD/接触恢复率。
+   - <strong>失败模式</strong>：接触预测误差过大导致 MD 陷入错误构象；需设计自适应约束强度。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：多语言模型表征融合的蛋白-蛋白接触预测
+   - <strong>来源局限/观察</strong>：RPcontact 仅针对 RNA-蛋白；蛋白-蛋白接触预测已有方法但多依赖 MSA。
+   - <strong>核心假设</strong>：ESM-2 + 蛋白侧结构 LM（如 ESM-IF）拼接可提升无 MSA 的蛋白-蛋白接触预测。
+   - <strong>增量</strong>：将双 LM 拼接策略迁移到同分子体系。
+   - <strong>初步方法</strong>：复用 RPcontact 的注意力框架，替换输入为两条蛋白序列。
+   - <strong>验证方式</strong>：在 Docking Benchmark 5.5 上对比 auPR 和 top-L 精度。
+   - <strong>失败模式</strong>：同源蛋白表征冗余，拼接无增益；需引入链间注意力偏置。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：接触预测不确定性引导的主动学习采样
+   - <strong>来源局限/观察</strong>：RPcontact 未提供不确定性估计；低 auPR 表明高假阳性。
+   - <strong>核心假设</strong>：模型不确定性高的接触对对应实验结构稀缺区域，可引导实验或模拟采样。
+   - <strong>增量</strong>：为接触预测添加不确定性头，用于 MD 或实验设计。
+   - <strong>初步方法</strong>：在 RPcontact 注意力层后加 MC-dropout 或 ensemble 不确定性。
+   - <strong>验证方式</strong>：比较不确定性高的接触对是否富集在构象变化区域。
+   - <strong>失败模式</strong>：不确定性校准差，无法区分噪声与真实信号。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：RNA 语言模型在 RNA 结构预测中的迁移评估
+   - <strong>来源局限/观察</strong>：ERNIE-RNA 在接触预测中有效，但 RNA 结构预测仍依赖传统方法。
+   - <strong>核心假设</strong>：ERNIE-RNA 表征可提升 RNA 二级/三级结构预测的序列-only 基线。
+   - <strong>增量</strong>：将 ERNIE-RNA 嵌入现有 RNA 折叠管线（如 LinearFold 或 Rosetta）。
+   - <strong>初步方法</strong>：用 ERNIE-RNA 表征替换 one-hot 编码，训练接触图预测器。
+   - <strong>验证方式</strong>：在 RNA-Puzzles 基准上对比 F1 和 RMSD。
+   - <strong>失败模式</strong>：RNA LM 预训练数据有限，表征信息不足。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no full-text, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present RPcontact, a sequence-only language-model-based framework for RNA-protein contact prediction, combining ERNIE-RNA and ESM-2 representations with attention-based inference. They report generalization from ribosome-associated training data to non-ribosomal complexes, and superior global contact ranking performance on a hard benchmark (TS_hard) compared to AlphaFold 3 and RoseTTAFoldNA, with modest gains from alternative language model combinations, while acknowledging overall low precision.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; benchmark name (TS_hard), metrics (Global auROC 0.78, Global auPR 0.0098), model names, and repository/DOI links</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, benchmark construction details, all numerical results beyond the two headline metrics, supplementary data, code verification, and any statistical significance testing</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a plausible and potentially useful contribution to RNA-protein contact prediction, addressing a real gap in sequence-only methods. The core idea of combining two language models with attention is reasonable, and the reported benchmark comparison against structure-based methods is interesting. However, the evidence base is too thin to evaluate technical soundness, statistical robustness, or the practical utility of the method. The extremely low auPR value raises questions about real-world applicability, and the lack of methodological detail prevents verification of the central claims.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists working on RNA-protein interactions, developers of deep learning methods for biomolecular structure prediction, and researchers in RNA biology who need contact-level predictions without structural inputs. The sequence-only approach could appeal to those studying systems where RNA or complex structures are unavailable.</li>
+<li><strong>Major strengths</strong> The problem is well-motivated and practically relevant. The method avoids MSA, templates, and predicted structures, which is a meaningful simplification. The benchmark design (TS_hard with sequence and structural redundancy filtering) appears thoughtful. The comparison against AlphaFold 3 and RoseTTAFoldNA is ambitious and relevant. The code and data are publicly archived.</li>
+<li><strong>Major Concerns</strong> The auPR of 0.0098 is extremely low, suggesting that the vast majority of predicted contacts are false positives, which undermines practical utility. The abstract does not report how this metric compares to a random baseline or to simpler sequence-based methods. The claim of "generalization" is based on unspecified test sets, and the statistical significance of the performance differences is not stated. The "slight further improvement" from alternative language models is not quantified. The abstract does not clarify whether the auROC/auPR are computed per-complex or pooled across complexes, which materially affects interpretation.</li>
+<li><strong>Minor Comments</strong> The abstract would benefit from reporting precision at a fixed recall level, which is more interpretable than auPR for sparse contact prediction. The choice of ERNIE-RNA and ESM-2 is not justified relative to other available models. The abstract does not state the number of training complexes or the diversity of the training set. The phrase "global contact ranking" should be defined more precisely. The GitHub and Zenodo links are provided but their contents cannot be verified from the abstract.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The extremely low auPR without a baseline comparison; the absence of statistical significance testing for the reported improvements; the lack of methodological detail needed to reproduce the benchmark; the unquantified "slight further improvement" claim.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: moderate, as combining existing language models is incremental but the sequence-only focus is a useful niche. Scientific importance: potentially relevant to RNA biology and structure prediction, but the low precision limits impact. Interdisciplinary readership: the abstract is accessible to computational biologists but may be too technical for experimental RNA biologists. Technical soundness: cannot be assessed from the abstract alone; the low auPR raises concerns. Readability for nonspecialists: the abstract is clear but assumes familiarity with auROC/auPR and language model terminology.</li>
+</ul>
+<h2>Major Concerns</h2>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "RPcontact achieved a Global auROC of 0.78 and a Global auPR of 0.0098, outperforming MSA- and template-assisted AlphaFold 3 and RoseTTAFoldNA for global contact ranking"</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section (location not provided)</li>
+<li><strong>Concern</strong> The reported auPR of 0.0098 is exceptionally low. Without a comparison to a random baseline, a trivial predictor, or a simpler sequence-based method, it is impossible to determine whether this value represents any meaningful predictive signal. The claim of "outperforming" AlphaFold 3 and RoseTTAFoldNA is presented without the corresponding metrics for those methods, and without any statistical significance testing.</li>
+<li><strong>Why it matters</strong> An auPR near 0.01 could indicate that the method is barely better than random guessing for a sparse contact prediction problem. If the comparison methods achieve similar or only slightly lower auPR values, the practical advantage of RPcontact is negligible. The core claim of the paper depends on demonstrating that the method provides useful contact information, which the current evidence does not establish.</li>
+<li>
+<p><strong>Resolution test</strong> Provide auPR and auROC for a random predictor, for a simple sequence-composition baseline, and for AlphaFold 3 and RoseTTAFoldNA on the same benchmark. Report confidence intervals or significance tests for the differences. Additionally, report precision at recall levels of 0.1, 0.2, and 0.5 to give a more interpretable picture of practical utility.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> "Trained on ribosome-associated complexes, RPcontact generalizes to non-ribosomal dimeric complexes and multimeric RNA-protein interfaces"</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section (location not provided)</li>
+<li><strong>Concern</strong> The abstract does not specify the composition of the training set, the number of complexes, the sequence identity thresholds used for splitting, or the exact definition of the test sets. The claim of generalization is made without describing how the test complexes differ from the training distribution, and without reporting performance on each test category separately.</li>
+<li><strong>Why it matters</strong> Generalization claims are only meaningful if the train/test separation is clearly defined and if performance is reported per test category. Without this information, the reader cannot assess whether the method truly generalizes or whether the test sets are inadvertently similar to the training data. This is a fundamental reproducibility issue.</li>
+<li>
+<p><strong>Resolution test</strong> Describe the training set composition, the redundancy filtering criteria, and the exact construction of the test sets. Report performance separately for non-ribosomal dimeric complexes and multimeric interfaces, with the number of complexes and contacts in each set.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Metric interpretation</li>
+<li><strong>Claim pointer</strong> "Combining the best replacements (RESM-650M and ESMC-6B, respectively) showed a slight further improvement over the ERNIE-RNA and ESM-2 combination"</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section (location not provided)</li>
+<li><strong>Concern</strong> The "slight further improvement" is not quantified, and it is unclear whether this improvement is consistent across all test sets or driven by a subset. The abstract does not state whether this improvement is statistically significant or practically meaningful given the overall low precision.</li>
+<li><strong>Why it matters</strong> The choice of language model combination is a key design decision. If the improvement is negligible or not robust, the simpler ERNIE-RNA and ESM-2 combination may be preferable for computational efficiency. The current claim is too vague to inform model selection.</li>
+<li><strong>Resolution test</strong> Report the exact auROC and auPR values for both model combinations on all test sets, with significance testing. State whether the improvement is consistent across individual complexes or only apparent in pooled metrics.</li>
+</ul>
+<h2>Minor Comments</h2>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Benchmark description</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section (location not provided)</li>
+<li><strong>Issue</strong> The term "TS_hard" is introduced without explaining what "TS" stands for or how the benchmark was constructed beyond the stated filtering criteria.</li>
+<li>
+<p><strong>Required correction</strong> Define "TS" and provide a brief description of the benchmark construction, including the source of the complexes and the number of test cases.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interpretability</li>
+<li><strong>Affected element</strong> Metric reporting</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section (location not provided)</li>
+<li><strong>Issue</strong> The abstract reports only auROC and auPR, which are aggregate metrics. For a contact prediction problem, precision at fixed recall levels is more actionable for users.</li>
+<li>
+<p><strong>Required correction</strong> Add precision at recall 0.1, 0.2, and 0.5, or state that these values are available in the full manuscript.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Context</li>
+<li><strong>Affected element</strong> Baseline comparison</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section (location not provided)</li>
+<li><strong>Issue</strong> The abstract does not mention any comparison to simpler sequence-based methods, such as coevolution-based approaches or basic neural network baselines, which would help contextualize the benefit of using language models.</li>
+<li>
+<p><strong>Required correction</strong> Include at least one non-structure-based baseline in the comparison, or state in the abstract that such comparisons are provided in the full manuscript.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Accessibility</li>
+<li><strong>Affected element</strong> Code availability</li>
+<li><strong>Evidence pointer</strong> Abstract, Availability section</li>
+<li><strong>Issue</strong> The abstract states that code is available but does not specify the license, the programming language, or the hardware requirements for running the model.</li>
+<li><strong>Required correction</strong> Add a sentence in the availability section or the full manuscript specifying the license and basic usage requirements.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of outperforming AlphaFold 3 and RoseTettaFoldNA is unsupported because the comparison metrics for those methods are not provided in the abstract.</li>
+<li>The claim of generalization to non-ribosomal complexes is unsupported because the test set composition and per-category performance are not described.</li>
+<li>The "slight further improvement" from alternative language models is unquantified and therefore not assessable.</li>
+<li>The practical utility of the method is questionable given the auPR of 0.0098, but this cannot be fully evaluated without baseline comparisons.</li>
+<li>The overall performance claims cannot be independently verified from the abstract alone; full numerical results and methodology are required.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

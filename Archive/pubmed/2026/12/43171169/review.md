@@ -1,0 +1,72 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no full-text methods, figures, tables, or supplementary materials were available for evaluation
+- **Shared manuscript claim summary** The authors review and repurpose six pocket detection tools (geometry-based, energy-based, and machine/deep learning) and apply them to MD-derived conformational ensembles of GLUT1 and aldose reductase. They combine inter-tool concordance, HDBSCAN clustering, volumetric IoU analysis, and temporal persistence scoring, and assess robustness via sensitivity analyses. They report that algorithmic classes capture complementary aspects of pocket dynamics, concordance does not follow algorithmic family, output-retention rules drive apparent disagreement, and consensus regions are stable under moderate parameter variation. They propose the workflow as a decision-support step for prioritizing candidate pockets.
+- **Visible evidence base** Abstract text only; no quantitative results, figures, tables, or methodological details are provided
+- **Missing materials affecting confidence** Full methods, parameter settings, tool versions, MD simulation details, quantitative concordance metrics, clustering results, sensitivity analysis outcomes, and any validation against known binding sites
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially useful methodological contribution to the field of dynamic pocket detection, addressing a real gap in how existing tools are applied to conformational ensembles. The choice of two structurally distinct systems, including a cryptic-pocket reference case, is sensible. However, the abstract provides no quantitative evidence to support the central claims, and several statements are either underspecified or not verifiable from the supplied material. The work may be of interest to computational structural biologists and drug discovery researchers, but the case is not established from the abstract alone.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein dynamics and binding site prediction; drug discovery scientists interested in cryptic and transient pockets for target prioritization; developers of pocket detection tools who may benefit from guidance on ensemble-based application. The proposed consensus workflow could serve as a practical decision-support layer for those using MD ensembles in structure-based drug design.
+- **Major strengths** The problem addressed is timely and relevant, as most pocket detection tools are designed for static structures while MD ensembles are increasingly used. The inclusion of tools from three algorithmic families provides breadth. The use of two systems with distinct characteristics, including a known cryptic-pocket case, is a reasonable test design. The proposed combination of multiple analytical techniques (concordance, clustering, IoU, temporal persistence) is methodologically ambitious and could offer a more robust approach than single-tool analysis.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that "different algorithmic classes capture complementary aspects of pocket dynamics" and that "concordance between tools does not follow algorithmic family."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No quantitative data are presented to support these claims. The abstract does not report any concordance metrics, clustering results, or comparative statistics. Without specific numbers, effect sizes, or statistical tests, it is impossible to assess whether the observed patterns are meaningful or could arise from noise or arbitrary parameter choices.
+  - **Why it matters** These claims are central to the paper's contribution. If the relationship between algorithmic family and concordance is not rigorously demonstrated, the proposed workflow loses its rationale. The claim of complementarity is particularly important because it justifies the multi-tool approach.
+  - **Resolution test** Provide quantitative concordance measures (e.g., pairwise IoU distributions, clustering stability indices) with appropriate statistical comparisons across tool families, and show that the observed patterns are robust to parameter variation and not attributable to chance.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The authors state that "output-retention rules are a first-order determinant of apparent disagreement."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not define what "output-retention rules" means in this context, nor does it explain how this conclusion was reached. This appears to be a key finding, but the reader cannot evaluate its validity without knowing which rules were tested, how they were varied, and what the magnitude of their effect was.
+  - **Why it matters** If output-retention rules dominate apparent disagreement, this has practical implications for how users should configure tools before applying them to ensembles. However, without specifics, the claim is not actionable and cannot be verified.
+  - **Resolution test** Clearly define the output-retention rules tested, describe the experimental design for varying them, and report the quantitative impact on inter-tool concordance with appropriate controls.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validation adequacy
+  - **Claim pointer** The authors propose the workflow as "a decision-support step for prioritizing recurrent and transient candidate pockets."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No validation against known binding sites or functional annotations is reported. For GLUT1, the abstract mentions an imposed conformational transition but does not state whether known substrate or inhibitor binding sites were recovered. For aldose reductase, the cryptic pocket is mentioned as a reference case, but no results are shown indicating whether the workflow successfully identified it.
+  - **Why it matters** A decision-support tool must demonstrate that it can identify biologically relevant pockets, not just produce internally consistent clusters. Without validation against ground truth, the practical utility of the workflow is unsubstantiated.
+  - **Resolution test** Report whether the consensus regions overlap with experimentally characterized binding sites for both systems, including the known cryptic pocket in aldose reductase, and provide quantitative overlap metrics (e.g., centroid distance, volume overlap).
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Workflow description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states the workflow is proposed "upstream of dedicated pocket-dynamics tools," but the relationship between this workflow and existing pocket-dynamics tools is not explained.
+  - **Required correction** Clarify what distinguishes this consensus step from existing tools and how it would be integrated into a typical analysis pipeline.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Parameter sensitivity
+  - **Affected element** Sensitivity analysis description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions "sensitivity analyses of empirically defined parameters" and states that "coarser clustering settings merge neighboring sites," but does not specify which parameters were varied or the range of values tested.
+  - **Required correction** List the key parameters and the range of values explored, and state the criteria used to judge stability.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** System selection
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** Only two systems are analyzed, and GLUT1 is studied under an imposed conformational transition rather than unbiased MD. This limits the generalizability of the conclusions.
+  - **Required correction** Acknowledge this limitation explicitly and discuss how the workflow might perform on other systems or under different simulation protocols.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (no quantitative evidence for central claims), R1-M2 (undefined key concept), R1-M3 (no validation against known binding sites)
+- **Assessment against Nature-style criteria** Originality: The idea of applying multiple pocket detection tools to MD ensembles and combining their outputs via a consensus workflow is not entirely novel, but the specific combination of techniques and the focus on tool concordance across algorithmic families may offer a fresh perspective. Scientific importance: The problem of dynamic and cryptic pocket detection is of growing importance in drug discovery, and a robust consensus approach could be valuable. However, the importance is not demonstrated without validation. Interdisciplinary readership: The work sits at the intersection of structural biology, bioinformatics, and drug discovery, and could appeal to a broad audience if the methods are clearly presented. Technical soundness: Cannot be assessed from the abstract; the lack of quantitative results and methodological detail prevents evaluation. Readability for nonspecialists: The abstract is reasonably clear in its high-level narrative, but terms like "HDBSCAN-based spatial clustering" and "volumetric IoU analysis" are used without explanation, which may hinder nonspecialist comprehension.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a potentially useful workflow, but the central claims are unsupported by quantitative data, key concepts are undefined, and no validation against known binding sites is reported. The authors should provide full methodological details, quantitative results, and validation before the case can be made.
+
+## Risk / unsupported claims
+- The claim that "different algorithmic classes capture complementary aspects of pocket dynamics" is unsupported by any reported data.
+- The claim that "concordance between tools does not follow algorithmic family" is unsupported.
+- The claim that "output-retention rules are a first-order determinant of apparent disagreement" is unsupported and the concept is undefined.
+- The claim that "the principal consensus regions are stable under moderate variation of the analysis parameters" is unsupported without sensitivity analysis results.
+- The claim that the workflow can serve as a "decision-support step for prioritizing recurrent and transient candidate pockets" is unvalidated, as no comparison to known binding sites is reported.
+- The generalizability of the findings to other protein systems is not assessable from the abstract.

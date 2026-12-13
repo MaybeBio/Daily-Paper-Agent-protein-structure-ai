@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract, without access to methods, figures, or simulation details
+- **Shared manuscript claim summary** The authors use coarse-grained molecular dynamics simulations of serum amyloid A (SAA) to argue that the monomer conformational ensemble (MCE) contains sparsely populated fibril-like excited states, that in vitro fibril-like conformations are more populated than ex vivo ones, that this asymmetry rationalizes Ostwald's rule of stages, and that a high kinetic barrier during templated assembly preserves fibril morphology memory during seeding and self-propagation.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or simulation parameters provided
+- **Missing materials affecting confidence** Simulation methodology, force field parameters, sampling strategy, convergence criteria, free energy calculations, kinetic rate estimates, definitions of fibril-like structural metrics, and any comparison to experimental seeding data
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting hypothesis linking monomer conformational ensembles to fibril polymorphism and memory effects in SAA. However, the evidence base is limited to a summary of findings with no methodological detail or quantitative results. The central claims, particularly the kinetic barrier argument and the application of Ostwald's rule, are plausible but cannot be evaluated for technical soundness from the supplied material. The work may appeal to a specialized biophysics audience, but the current abstract does not establish the case with sufficient rigor.
+- **Who would be interested in the results, and why** Researchers studying amyloid formation, intrinsically disordered proteins, and protein misfolding diseases would be interested because the work addresses the molecular basis of fibril polymorphism and strain memory, which are relevant to understanding disease heterogeneity and the design of seeding experiments. Computational biophysicists interested in coarse-grained simulations of IDPs may also find the approach relevant.
+- **Major strengths** The hypothesis that monomeric excited states encode environmental memory is original and testable. The connection to Ostwald's rule of stages provides a physically motivated framework. The focus on SAA, a clinically relevant protein with known polymorphic fibrils, adds translational relevance.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that the propensity to adopt in vitro fibril-like excited N(*) conformations is higher than that for ex vivo structures, and that this supports Ostwald's rule of stages.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract provides no quantitative data, such as population fractions, free energy differences, or statistical uncertainties, to support the claim that in vitro fibril-like conformations are more populated than ex vivo ones. Without these numbers, the relative propensities cannot be assessed.
+  - **Why it matters** The entire argument for Ostwald's rule and the predicted transition from ex vivo to in vitro fibrils rests on this population asymmetry. If the difference is within statistical error or depends on arbitrary structural definitions, the conclusion would be unsupported.
+  - **Resolution test** Provide population fractions with error bars for in vitro and ex vivo fibril-like excited states, along with the structural metrics used to classify them, and demonstrate that the difference is statistically significant and robust to metric choice.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that a high kinetic barrier during templated assembly inhibits the transition to the more stable in vitro fibril, thus preserving morphology memory.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The kinetic barrier is invoked but no free energy profile, transition state analysis, or rate constant estimate is presented. The claim that interconversion is slow is qualitative and not supported by any quantitative kinetic data in the abstract.
+  - **Why it matters** The memory preservation argument depends critically on the magnitude of the barrier relative to thermal energy and experimental timescales. Without quantitative kinetic evidence, the claim is speculative.
+  - **Resolution test** Present a free energy profile along a reaction coordinate connecting ex vivo and in vitro fibril states, with barrier heights and estimated transition times, and compare these to experimental seeding timescales.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The authors employ coarse-grained molecular dynamics simulations to derive their conclusions.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No information is provided on the coarse-grained model, force field, simulation length, sampling method, or system setup. Without these details, the simulations cannot be reproduced or evaluated for adequacy.
+  - **Why it matters** Coarse-grained simulations of IDPs are highly sensitive to model parameters and sampling convergence. The validity of the MCE and excited state populations depends on these choices.
+  - **Resolution test** Provide full methodological details in the manuscript, including model parameters, simulation protocols, convergence checks, and validation against experimental data where available.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Definition of N(*) conformations
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The notation N(*) is introduced without definition. It is unclear whether this refers to a specific structural ensemble or a generic excited state.
+  - **Required correction** Define N(*) explicitly in the abstract or refer to a figure or section where it is defined.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Comparison to experimental data
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The abstract mentions resolved polymorphic structures and differences between in vitro and ex vivo fibrils but does not state how the simulation results compare quantitatively to these experimental structures.
+  - **Required correction** Include a brief statement on how the simulated fibril-like conformations match or deviate from the experimental structures, or indicate where this comparison is presented.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Generalizability
+  - **Affected element** Claim about other fibril-forming IDPs
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The final sentence extends the conclusions to "other fibril-forming IDPs" without presenting evidence that the mechanism is general.
+  - **Required correction** Soften the claim to indicate that the findings suggest a possible general mechanism, or provide supporting evidence from additional systems.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3
+- **Assessment against Nature-style criteria** Originality is moderate to high, as the link between monomeric excited states and fibril memory is not commonly explored. Scientific importance is relevant for the amyloid field but the clinical or broad biological impact is not clearly articulated. Interdisciplinary readership is limited, as the abstract is written for a biophysics audience and lacks context for general readers. Technical soundness cannot be assessed from the abstract alone, and the lack of quantitative evidence is a major gap. Readability for nonspecialists is moderate, but the abstract assumes familiarity with IDP and fibril concepts.
+- **Recommendation posture** Currently not established from the provided evidence. The hypothesis is interesting and potentially publishable, but the abstract alone does not provide sufficient quantitative or methodological support. A full manuscript with detailed methods, results, and validation would be required to assess the claims.
+
+## Risk / unsupported claims
+- The claim that in vitro fibril-like excited states are more populated than ex vivo ones is unsupported without quantitative population data.
+- The claim that a high kinetic barrier inhibits transition to the more stable in vitro fibril is unsupported without free energy or kinetic data.
+- The claim that morphology memory is preserved during seeding experiments is extrapolated from simulation arguments without direct experimental comparison.
+- The generalization to other fibril-forming IDPs is unsupported from the supplied material.

@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as stated in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose a sequence-clustered multiarmed bandit framework to accelerate AlphaFold-based mapping of peptide-binding epitopes. They report that in a retrospective evaluation of 142,338 unique 25-residue fragments from 318 BRD3-associated proteins, three active learning policies (Thompson sampling, UCB, epsilon-greedy) recovered half of 3,393 predicted binders with approximately four times fewer queries than uniform random sampling, and identified previously characterized ET-binding epitopes earlier. They further claim transfer to predicted solubility and to two public epitope datasets, concluding that sequence-clustered active learning enables adaptive peptide screening at proteome scale.
+- **Visible evidence base** Abstract text only. No methods, figures, tables, code, or dataset descriptions were provided.
+- **Missing materials affecting confidence** Full methods, algorithmic details, hyperparameter choices, cluster construction procedure, AlphaFold confidence thresholds, baseline definitions, statistical significance tests, dataset descriptions for the two public epitope datasets, and all quantitative results beyond those summarized in the abstract.
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually appealing approach that combines active learning with structure prediction for peptide epitope mapping. The core idea of using sequence clustering to define bandit arms is reasonable and potentially useful. However, the evidence provided in the abstract is insufficient to evaluate the technical soundness of the method, the validity of the performance claims, or the generalizability of the results. Several key details are missing, including how clusters were formed, how rewards were defined, how the "four times fewer queries" figure was computed, and whether the reported improvements are statistically robust. The claim of transfer to solubility and public datasets is stated without quantitative support. The abstract is readable and the motivation is clear, but the case for the central claims is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein-protein interaction prediction, peptide screening, and active learning applications in biology. Researchers developing AlphaFold-based pipelines for epitope mapping or high-throughput interaction screening would find the approach relevant. Methodologists interested in multiarmed bandit formulations for biological sequence exploration may also be interested.
+- **Major strengths** The problem addressed is timely and practically important. The formulation of epitope mapping as a sequence-clustered multiarmed bandit problem is novel and conceptually clean. The use of AlphaFold predictions as rewards is a sensible integration of structure prediction with adaptive querying. The retrospective evaluation on a large library (142,338 fragments) is a substantial scale. The demonstration of transfer to a different property (solubility) and to external datasets, if properly validated, would strengthen generalizability.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "all three policies recovered half of the 3393 predicted binders with about four times fewer queries than uniform random sampling"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not specify how the "four times fewer queries" metric was computed, what the variance across replicates was, or whether the comparison to uniform random sampling was statistically tested. Without details on the number of independent runs, the stochastic nature of the policies, and the confidence intervals, the reported improvement cannot be assessed for robustness.
+  - **Why it matters** The central quantitative claim of the paper rests on this comparison. If the improvement is not statistically reliable or depends heavily on specific hyperparameters or cluster definitions, the practical utility of the method is questionable.
+  - **Resolution test** Provide the full experimental protocol, including the number of independent runs, standard deviations or confidence intervals for the query counts, and a statistical test (e.g., permutation test or bootstrap) comparing each policy to uniform random sampling. Report the sensitivity of the results to cluster number and clustering algorithm.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** "Peptide clusters define the bandit arms, and binary classifications from AlphaFold provide the rewards"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not describe how peptide clusters were constructed, how many clusters were used, what similarity metric or clustering algorithm was applied, or how the binary classification from AlphaFold was thresholded. These details are essential for reproducing the method and for understanding whether the results are sensitive to these choices.
+  - **Why it matters** Without a precise description of the cluster construction and reward definition, the method cannot be replicated or compared to alternative approaches. The choice of clustering parameters likely has a strong influence on the bandit performance.
+  - **Resolution test** Provide a complete methods section describing the clustering procedure, the similarity measure, the number of clusters, the AlphaFold confidence threshold used for binary classification, and any preprocessing steps. Include a sensitivity analysis for these parameters.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability
+  - **Claim pointer** "The approach carried over to another property of the same library (predicted solubility) and to two public epitope data sets"
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states that the method transferred to solubility prediction and to two public epitope datasets, but provides no quantitative results, no description of these datasets, and no details on how the method was adapted. It is unclear whether the same policies and parameters were used, whether the performance improvement was of similar magnitude, and whether the public datasets are comparable in scale and difficulty.
+  - **Why it matters** The claim of generalizability is a key part of the paper's significance. Without supporting numbers and dataset descriptions, this claim is unverifiable and may overstate the method's applicability.
+  - **Resolution test** Provide quantitative results for the solubility transfer and for both public datasets, including the number of queries needed to reach the same recall level as random sampling, dataset sizes, and a description of how the method was applied. Clarify whether any retuning was performed.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "recovered half of the 3393 predicted binders" is ambiguous. It is unclear whether "recovered" means identified at any point during the active learning process or identified within a fixed query budget, and whether the 3,393 binders are the ground truth or the set of all AlphaFold-positive fragments.
+  - **Required correction** Clarify the definition of "recovered" and specify whether the 3,393 binders are the full set of predicted binders in the library or a subset used as a reference.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not mention the computational cost of the clustering step or the overhead of the active learning loop relative to the savings in AlphaFold predictions. This information is relevant for assessing the practical benefit.
+  - **Required correction** Add a sentence in the abstract or methods summarizing the computational overhead of the active learning procedure.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract reports a single number ("about four times fewer queries") without any measure of variability. Given the stochastic nature of the policies, this is insufficient.
+  - **Required correction** Report the mean and standard deviation or confidence interval for the query counts across independent runs.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The lack of methodological detail and statistical validation means the central claims cannot be evaluated from the supplied material.
+- **Assessment against Nature-style criteria** Originality: The formulation of epitope mapping as a sequence-clustered multiarmed bandit problem appears novel and is a creative contribution. Scientific importance: The problem of efficient epitope mapping is relevant, and a method that reduces computational cost could be impactful, but the importance depends on the robustness and generalizability of the results, which are not yet established. Interdisciplinary readership: The work bridges machine learning and structural biology, which could attract readers from both communities, but the abstract is written in a way that is accessible to computational biologists. Technical soundness: Not assessable from the abstract alone; the missing methodological details and lack of statistical reporting prevent evaluation. Readability for nonspecialists: The abstract is clear and well-structured, with the motivation and approach explained in accessible terms.
+- **Recommendation posture** Currently not established from the provided evidence. The approach is promising and the abstract is well-written, but the absence of methodological detail and statistical validation means the central claims cannot be verified. A revised manuscript with full methods, sensitivity analyses, and robust statistical reporting would be needed to assess the case.
+
+## Risk / unsupported claims
+- The claim that all three policies recovered half of the predicted binders with "about four times fewer queries" is unsupported without statistical details and a clear definition of the comparison.
+- The claim that the method "carried over" to solubility and two public datasets is unsupported without quantitative results.
+- The claim that the approach "provides a route toward adaptive peptide screening at a proteome scale" is speculative and not supported by the evidence presented.
+- The generalizability of the method beyond the BRD3-associated protein library is not established.

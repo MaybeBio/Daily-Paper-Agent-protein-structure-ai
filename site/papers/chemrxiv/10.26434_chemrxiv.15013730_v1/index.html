@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ligand-Protein Specificity Predictions Using Physicsbased Ligand Docking Scoring Features in a Graph Neural Network · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Ligand-Protein Specificity Predictions Using Physicsbased Ligand Docking Scoring Features in a Graph Neural Network</h1>
+      <div class="meta">Wenbo Yu; David J. Weber; Alexander D. MacKerell</div>
+      <div class="meta muted">
+        
+        <span class="journal">ChemRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-10
+         · 仅摘要
+         · <a href="https://doi.org/10.26434/chemrxiv.15013730/v1">原文</a>
+      </div>
+      <p class="one-liner">该文将SILCS物理模拟的配体-蛋白结合自由能特征与图神经网络结合，构建可迁移的结合亲和力预测评分函数，虽测试集泛化有限但展示了配体选择性预测潜力，属于蛋白-配体对接/亲和力预测的AI+物理模拟方法，与蛋白质结构计算课题相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The site identification by ligand competitive saturation (SILCS) method combines explicit-solvent molecular dynamics and grand canonical Monte Carlo simulations of a target macromolecule in the presence of chemically diverse solutes to estimate the binding free energies associated with different functional groups. These interactions are represented as three-dimensional grid free energy (GFE) maps, which can subsequently be applied in downstream computer-aided drug design (CADD) workflows such 2 as SILCS-Monte Carlo docking. In such applications, ligand grid free energies (LGFE) are obtained by summing the GFE contributions of ligand functional groups to estimate ligand binding affinity. Although SILCS and LGFE-based scoring have been validated in numerous successful studies, the LGFE formalism implicitly assumes equal weighting of all functional group contributions, an approximation that may not accurately capture target-specific interactions. To overcome this limitation, previous studies have incorporated Bayesian machine learning approaches with LGFE when experimental binding data are available, resulting in improved predictive performance for individual targets. In the current work, we utilized deep learning, specifically graph-structured models, to investigate whether machine learning (ML) can more effectively learn how GFE contributions should be combined to produce a generalized, transferable binding affinity predictor. To this end, we develop a graph convolutional network (GCN) enriched scoring function that operates on molecular graphs based on SILCS functional group types annotated with GFE contributions. The resulting physics-based ML scoring function extends the conventional LGFE formalism by learning target-dependent relationships among functional group contributions. While the resulting GCN model showed improved predictability of relative and absolute binding affinities on the training set, its ability to predict relative binding affinities on the three test protein systems distinct from the training set remained limited. However, the model showed promising, although variable, performance in predicting ligand selectivity across the evaluated protein pairs, indicating its utility for prediction of ligand specificity, highlighting the potential of this model as a more reliable tool for ligand design focusing on protein selectivity optimization.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">配体竞争饱和（SILCS）位点识别方法结合了显式溶剂分子动力学和目标大分子在化学多样性溶质存在下的巨正则蒙特卡洛模拟，以估算与不同功能基团相关的结合自由能。这些相互作用以三维网格自由能（GFE）图谱表示，随后可应用于下游计算机辅助药物设计（CADD）工作流程，如SILCS-蒙特卡洛对接。在此类应用中，配体网格自由能（LGFE）通过求和配体功能基团的GFE贡献来估算配体结合亲和力。尽管SILCS和基于LGFE的评分已在众多成功研究中得到验证，但LGFE形式隐含地假设所有功能基团贡献权重相等，这一近似可能无法准确捕捉靶标特异性相互作用。为克服此局限性，先前研究在实验结合数据可用时，将贝叶斯机器学习方法与LGFE结合，从而提高了单个靶标的预测性能。在当前工作中，我们利用深度学习，特别是图结构模型，来探究机器学习（ML）是否能更有效地学习如何组合GFE贡献，以生成通用、可迁移的结合亲和力预测器。为此，我们开发了一种基于SILCS功能基团类型并标注GFE贡献的分子图操作的图卷积网络（GCN）增强评分函数。所得到的基于物理的ML评分函数通过学习功能基团贡献间的靶标依赖性关系，扩展了传统LGFE形式。尽管所得GCN模型在训练集上显示出对相对和绝对结合亲和力预测能力的提升，但其对与训练集不同的三个测试蛋白系统的相对结合亲和力预测能力仍有限。然而，该模型在评估的蛋白对间预测配体选择性方面表现出有前景但可变的性能，表明其可用于预测配体特异性，凸显了该模型作为专注于蛋白选择性优化的配体设计更可靠工具的潜力。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Ligand-Protein Specificity Predictions Using Physics-based Ligand Docking Scoring Features in a Graph Neural Network</li>
+<li><strong>作者</strong>：Wenbo Yu; David J. Weber; Alexander D. MacKerell</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测为马里兰大学药学院相关团队，但原文未明确）</li>
+<li><strong>期刊/平台</strong>：ChemRxiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-10（预印本发布日期）</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 应用研究）</li>
+<li><strong>领域</strong>：蛋白质-配体结合亲和力预测、分子对接打分、图神经网络、SILCS 方法</li>
+<li><strong>关键词</strong>：SILCS, LGFE, graph convolutional network, binding affinity, ligand specificity, scoring function</li>
+<li><strong>DOI/arXiv 号</strong>：10.26434/chemrxiv.15013730/v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（训练/测试数据集细节未在摘要中给出）</li>
+<li><strong>阅读日期</strong>：2026-12-10（预印本发布当日）</li>
+<li><strong>在该方向中的位置</strong>：本文处于「蛋白质-配体结合亲和力预测 × 物理模拟（SILCS MD/GCMC）+ 深度学习（GCN）」交叉点。它试图用图神经网络替代传统 LGFE 线性加和打分，学习功能基团贡献的非线性组合，以提升亲和力预测的泛化性和配体选择性预测能力。该工作属于「物理特征 + ML 打分函数」这一活跃方向，与 DeepDock、GNINA、GraphBAR 等基于图神经网络的打分函数工作形成对照，但独特之处在于输入特征来自 SILCS 的物理模拟 GFE 网格而非纯几何/化学描述符。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文用图卷积网络（GCN）对 SILCS 分子动力学/巨正则蒙特卡洛模拟产生的功能基团网格自由能（GFE）贡献进行非线性加权组合，替代传统 LGFE 线性加和打分，以构建可迁移的结合亲和力预测器；结果显示 GCN 在训练集上显著提升相对/绝对亲和力预测，但在三个未见测试蛋白系统上相对亲和力预测能力有限，而对配体选择性（跨蛋白对）预测表现出有前景但不稳定的性能。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：传统 SILCS-LGFE 打分隐式假设所有功能基团对结合自由能的贡献等权线性加和，这一近似可能无法捕捉靶标特异的相互作用模式。能否用深度学习（特别是图神经网络）学习 GFE 贡献之间更复杂的、靶标依赖的组合关系，从而构建一个泛化性强、可迁移的结合亲和力预测器？</li>
+<li><strong>为什么重要</strong>：结合亲和力预测是计算机辅助药物设计（CADD）的核心环节。SILCS 方法已在实际药物设计中广泛使用，但其 LGFE 线性加和的近似限制了预测精度。若能通过 ML 学习更优的组合方式，可提升 SILCS 在虚拟筛选、先导化合物优化中的实用性。</li>
+<li><strong>现有方法为何不足</strong>：传统 LGFE 是线性加和，忽略功能基团间的协同/拮抗效应；此前引入的贝叶斯 ML 方法虽提升单靶标预测性能，但缺乏跨靶标的泛化能力，且需要每个靶标的实验数据。</li>
+<li><strong>精确研究问题</strong>：Can a graph convolutional network operating on SILCS functional group-annotated molecular graphs learn target-dependent relationships among GFE contributions to produce a generalized, transferable binding affinity predictor that outperforms the linear LGFE formalism?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文摘要及 SILCS 方法公开文献构建，标注为「经外部核验」部分基于 SILCS 方法学已知文献（如 MacKerell 团队 2013-2020 年系列工作），「仅本文框架」部分基于本文摘要。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. SILCS 物理模拟</td>
+<td>SILCS MD/GCMC（MacKerell 团队）</td>
+<td>显式溶剂 MD + GCMC 采样，获得功能基团三维 GFE 图</td>
+<td>GFE 图本身不直接给出配体亲和力</td>
+<td>本文的输入特征来源</td>
+</tr>
+<tr>
+<td>2. LGFE 线性打分</td>
+<td>SILCS-MC docking + LGFE 加和</td>
+<td>计算高效，已广泛验证</td>
+<td>等权线性加和，忽略靶标特异相互作用</td>
+<td>本文要替代的基线</td>
+</tr>
+<tr>
+<td>3. 贝叶斯 ML 增强</td>
+<td>Bayesian ML + LGFE（单靶标）</td>
+<td>单靶标预测精度提升</td>
+<td>需每靶标实验数据，泛化性差</td>
+<td>本文的出发点之一</td>
+</tr>
+<tr>
+<td>4. 图神经网络打分</td>
+<td>本文 GCN + SILCS GFE</td>
+<td>学习非线性组合，潜在跨靶标泛化</td>
+<td>未见测试集上相对亲和力预测有限</td>
+<td>本文贡献</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>此脉络中阶段 1-3 为「经外部核验」（基于 SILCS 方法学公开文献），阶段 4 为「仅本文框架」（基于摘要描述）。</p>
+</blockquote>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LGFE 等权线性加和近似</td>
+<td>功能基团贡献被简单相加，无法反映靶标特异相互作用</td>
+<td>作者指出 LGFE 形式隐含等权假设，可能无法准确捕捉靶标特异相互作用</td>
+<td>摘要第 2 段</td>
+</tr>
+<tr>
+<td>贝叶斯 ML 缺乏泛化性</td>
+<td>单靶标预测好，但需每靶标实验数据</td>
+<td>作者指出此前贝叶斯方法仅在单个靶标有实验数据时提升预测</td>
+<td>摘要第 2 段</td>
+</tr>
+<tr>
+<td>跨靶标迁移困难</td>
+<td>训练集上表现好，未见测试蛋白上相对亲和力预测有限</td>
+<td>作者承认 GCN 在三个未见测试蛋白系统上相对亲和力预测能力有限</td>
+<td>摘要第 3 段</td>
+</tr>
+<tr>
+<td>配体选择性预测不稳定</td>
+<td>跨蛋白对的选择性预测性能有前景但不稳定</td>
+<td>作者描述为「promising, although variable」</td>
+<td>摘要第 3 段</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+构建一个图卷积网络（GCN），输入为配体分子图，节点为 SILCS 功能基团类型标注的原子/基团，节点特征包含来自 SILCS 模拟的 GFE 贡献值。网络学习如何将各功能基团的 GFE 贡献非线性组合为结合亲和力预测。</p>
+<p><strong>2) 核心洞察</strong>：
+SILCS 的 GFE 图提供了物理模拟导出的、每个功能基团在靶标结合位点的自由能贡献，这些贡献本身是「物理信息丰富」的。传统 LGFE 只是简单加和，而 GCN 可以通过消息传递机制学习功能基团之间的空间/化学关系，从而捕捉靶标特异的协同或拮抗效应。关键洞察是：<strong>物理模拟产生的特征 + 图结构学习 = 比纯线性组合或纯数据驱动特征更优的打分函数</strong>。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 物理模拟产生的中间量（如 GFE 图）可以作为 ML 模型的「信息丰富」输入特征，而非仅用最终打分值。
+- 图神经网络天然适合处理「分子 = 原子/基团 + 连接关系」的表示，且能学习局部化学环境的非线性效应。
+- 训练集上性能提升 ≠ 跨靶标泛化；物理模拟特征虽含物理信息，但靶标特异性仍可能限制迁移。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：配体分子图（节点 = SILCS 功能基团类型标注的原子/基团，节点特征 = 对应 GFE 贡献值）+ 靶标蛋白的 SILCS GFE 图（用于计算配体各基团的 GFE）</li>
+<li><strong>输出</strong>：结合亲和力预测（绝对或相对值）</li>
+<li><strong>模块</strong>：
+  1. SILCS 模拟模块：对靶标蛋白进行 MD/GCMC 模拟，生成功能基团 GFE 三维网格图
+  2. 配体 GFE 映射模块：将配体各功能基团映射到 GFE 图，获得每个基团的 GFE 贡献
+  3. GCN 打分模块：以配体分子图为输入，节点特征为 GFE 贡献，通过图卷积层学习非线性组合，输出亲和力预测</li>
+<li><strong>训练</strong>：使用已知结合亲和力数据训练 GCN，学习 GFE 贡献到亲和力的映射</li>
+<li><strong>工具</strong>：SILCS 模拟（MD + GCMC）、图神经网络（GCN）</li>
+<li><strong>反馈回路</strong>：未在摘要中明确描述（可能涉及模型预测与实验数据比较后的迭代优化，但未提供）</li>
+<li><strong>假设</strong>：
+  1. SILCS GFE 图能准确反映功能基团在结合位点的自由能贡献
+  2. 图结构能捕捉功能基团间的化学/空间关系
+  3. 训练集（已知亲和力数据）能提供足够的监督信号学习非线性组合</li>
+</ul>
+<p><strong>文字流程</strong>：
+1. 对靶标蛋白进行 SILCS MD/GCMC 模拟 → 获得功能基团 GFE 三维网格图
+2. 对配体进行功能基团类型标注 → 构建分子图
+3. 将配体各功能基团映射到 GFE 图 → 提取每个基团的 GFE 贡献作为节点特征
+4. 将分子图 + GFE 特征输入 GCN → 图卷积层逐层更新节点表示 → 图池化 → 全连接层 → 输出亲和力预测
+5. 在训练集上优化网络参数，在测试集上评估泛化性</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SILCS MD/GCMC 模拟</td>
+<td>生成功能基团 GFE 三维网格图</td>
+<td>提供物理模拟导出的功能基团自由能贡献，是 LGFE 和 GCN 的共同输入基础</td>
+<td>输入：靶标蛋白结构 + 探针分子混合物；输出：各功能基团 GFE 图</td>
+<td>摘要第 1 段描述 SILCS 方法</td>
+<td>预期影响：无 GFE 图则无法计算配体基团贡献，整个方法失效（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>配体 GFE 映射</td>
+<td>将配体功能基团映射到 GFE 图，提取每个基团的 GFE 贡献</td>
+<td>将配体原子/基团与物理模拟结果关联</td>
+<td>输入：配体结构 + GFE 图；输出：配体各基团的 GFE 值</td>
+<td>摘要第 1 段描述 LGFE 计算方式</td>
+<td>预期影响：映射错误将导致节点特征错误，影响 GCN 预测（[Analysis] 预期效应）</td>
+</tr>
+<tr>
+<td>GCN 打分模块</td>
+<td>学习 GFE 贡献的非线性组合，输出亲和力预测</td>
+<td>替代 LGFE 线性加和，捕捉靶标特异相互作用</td>
+<td>输入：配体分子图（节点 = 基团，特征 = GFE）；输出：亲和力预测值</td>
+<td>摘要第 2-3 段描述 GCN 模型及性能</td>
+<td>实测影响：训练集上提升预测；测试集上相对亲和力预测有限（摘要第 3 段）</td>
+</tr>
+<tr>
+<td>贝叶斯 ML 基线（对比）</td>
+<td>单靶标亲和力预测</td>
+<td>作为与 GCN 对比的先前方法</td>
+<td>输入：LGFE 特征 + 实验数据；输出：亲和力预测</td>
+<td>摘要第 2 段提及</td>
+<td>预期影响：单靶标好但泛化差（作者主张）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<blockquote>
+<p>摘要中未提供具体公式。以下基于 SILCS-LGFE 方法学公开文献补充，标注来源。</p>
+</blockquote>
+<p><strong>1. LGFE 线性加和公式</strong>（SILCS 方法学标准公式，经外部核验）：
+[
+LGFE = \sum_{i} GFE_{i}
+]
+- ( GFE_i )：配体第 ( i ) 个功能基团在 SILCS GFE 图中的自由能贡献
+- 用途：传统 LGFE 打分，将各基团贡献简单加和
+- 直觉：每个基团独立贡献，无相互作用
+- 来源：SILCS 方法学文献（如 Ustach et al., J. Comput. Aided Mol. Des., 2019）</p>
+<p><strong>2. GCN 图卷积层更新公式</strong>（标准 GCN 形式，本文未给出具体形式，[Analysis] 推断）：
+[
+H^{(l+1)} = \sigma(\hat{A} H^{(l)} W^{(l)})
+]
+- ( H^{(l)} )：第 ( l ) 层节点特征矩阵
+- ( \hat{A} )：归一化邻接矩阵
+- ( W^{(l)} )：可学习权重矩阵
+- ( \sigma )：非线性激活函数
+- 用途：GCN 中逐层更新节点表示，学习基团间关系
+- 直觉：每个节点聚合邻居信息，逐步学习局部化学环境
+- 来源：本文未提供，基于 GCN 标准形式（Kipf &amp; Welling, 2017）推断</p>
+<h2>10 实验设计与证据链</h2>
+<blockquote>
+<p>摘要中未提供详细实验设计信息。以下基于摘要可提取内容，缺失项标注「Not assessable」。</p>
+</blockquote>
+<ul>
+<li><strong>数据集/群体</strong>：训练集（未提供具体规模）；测试集为三个与训练集不同的蛋白系统（未提供具体名称）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：相对亲和力预测、绝对亲和力预测、配体选择性预测（具体指标如 RMSE、R²、AUC 等未提供）</li>
+<li><strong>基线</strong>：传统 LGFE 线性打分；贝叶斯 ML 方法（单靶标）</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：SILCS MD/GCMC 模拟 + GCN</li>
+<li><strong>oracle 输入</strong>：实验结合亲和力数据（用于训练）</li>
+<li><strong>评测协议</strong>：训练集上评估拟合能力；三个未见蛋白系统上评估泛化性；跨蛋白对评估选择性预测</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练集亲和力预测</td>
+<td>GCN 能学习 GFE 贡献的非线性组合</td>
+<td>GCN vs LGFE 线性打分</td>
+<td>GCN 在训练集上提升相对和绝对亲和力预测</td>
+<td>GCN 能有效拟合训练数据</td>
+<td>不能说明泛化性</td>
+<td>摘要第 3 段</td>
+</tr>
+<tr>
+<td>三个未见蛋白系统相对亲和力预测</td>
+<td>GCN 能跨靶标泛化</td>
+<td>GCN 在测试集 vs 训练集表现</td>
+<td>相对亲和力预测能力有限</td>
+<td>GCN 泛化性受限</td>
+<td>不能说明完全失效</td>
+<td>摘要第 3 段</td>
+</tr>
+<tr>
+<td>配体选择性预测</td>
+<td>GCN 能预测配体跨蛋白选择性</td>
+<td>跨蛋白对评估</td>
+<td>有前景但不稳定</td>
+<td>GCN 有选择性预测潜力</td>
+<td>不能说明稳定可靠</td>
+<td>摘要第 3 段</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文任务为结合亲和力预测（相对/绝对）和配体选择性预测，输入为 SILCS GFE 特征 + 配体分子图。</li>
+<li><strong>oracle/真值输入</strong>：训练使用实验结合亲和力数据作为监督信号；SILCS GFE 图来自 MD/GCMC 模拟（物理模拟，非实验直接测量）。</li>
+<li><strong>端到端状态</strong>：非端到端——需要先进行 SILCS 模拟获得 GFE 图，再输入 GCN。GCN 本身是端到端训练，但整个流程依赖 SILCS 模拟。</li>
+<li><strong>算力成本</strong>：未提供。SILCS MD/GCMC 模拟计算成本较高（[Analysis] 基于 SILCS 方法学已知计算需求推断）。</li>
+<li><strong>历史数据依赖</strong>：训练需要已知结合亲和力数据；SILCS 模拟需要靶标蛋白结构。</li>
+<li><strong>模型依赖</strong>：GCN 架构选择、超参数、训练策略均可能影响结果；未提供消融实验。</li>
+<li><strong>最难情形</strong>：三个未见蛋白系统上相对亲和力预测有限，说明跨靶标泛化是难点；选择性预测不稳定说明对特定蛋白对可能失效。</li>
+<li><strong>不确定性</strong>：预印本，未经同行评审；摘要未提供统计显著性、误差棒、置信区间等信息。</li>
+<li><strong>群体/领域边界</strong>：结论仅适用于 SILCS GFE 特征 + GCN 框架；不能推广到其他打分函数或 ML 架构。</li>
+</ul>
+<p><strong>有边界的复述</strong>：在 SILCS GFE 特征 + GCN 框架下，模型能在训练集上拟合相对/绝对亲和力，但在三个未见蛋白系统上相对亲和力预测有限，配体选择性预测有潜力但不稳定。该结论仅适用于本文所述框架和数据集，不构成对 GCN 打分函数泛化能力的普遍性声明。</p>
+<h2>12 作者自认局限</h2>
+<blockquote>
+<p>摘要中作者明确承认的局限如下：</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨靶标泛化有限</td>
+<td>三个未见测试蛋白系统上相对亲和力预测能力有限</td>
+<td>未在摘要中明确提及</td>
+<td>摘要第 3 段</td>
+</tr>
+<tr>
+<td>选择性预测不稳定</td>
+<td>跨蛋白对的选择性预测性能「promising, although variable」</td>
+<td>未在摘要中明确提及</td>
+<td>摘要第 3 段</td>
+</tr>
+</tbody>
+</table>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 模型依赖 SILCS 模拟产生的 GFE 图，因此 SILCS 模拟的准确性直接影响模型输入质量（[Analysis] 推断，摘要未明确说明）。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练集上提升但测试集有限</td>
+<td>可能过拟合训练集分布；或 GFE 特征本身不足以支撑跨靶标泛化</td>
+<td>决定该方法是否值得进一步投入</td>
+<td>增加训练集多样性、正则化、交叉验证；对比不同特征组合</td>
+<td>摘要第 3 段</td>
+</tr>
+<tr>
+<td>选择性预测「variable」</td>
+<td>可能对特定蛋白对有效，对另一些失效；缺乏稳定性分析</td>
+<td>选择性预测是药物设计关键需求，不稳定则实用性存疑</td>
+<td>系统评估多蛋白对、多配体集的选择性预测一致性</td>
+<td>摘要第 3 段</td>
+</tr>
+<tr>
+<td>未提供与纯数据驱动 GCN 的对比</td>
+<td>无法判断 SILCS GFE 特征是否优于纯几何/化学描述符</td>
+<td>若纯数据驱动特征同样好，则 SILCS 模拟的高计算成本不必要</td>
+<td>对比 GCN + GFE vs GCN + 传统描述符</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>未提供贝叶斯 ML 与 GCN 的公平对比</td>
+<td>摘要仅提及贝叶斯方法「improved」，但未说明 GCN 是否超越贝叶斯</td>
+<td>需明确 GCN 相对已有 ML 方法的增量</td>
+<td>在相同数据集上对比 GCN vs Bayesian ML vs LGFE</td>
+<td>摘要第 2-3 段</td>
+</tr>
+<tr>
+<td>摘要未提供数据集细节</td>
+<td>无法评估训练/测试集分布、相似性、规模</td>
+<td>数据分布决定泛化性结论的可信度</td>
+<td>补充数据集描述、相似性分析</td>
+<td>摘要未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>物理模拟特征 + GNN 的组合范式</strong>：SILCS GFE 图提供了物理模拟导出的功能基团自由能贡献，将其作为 GNN 节点特征，比纯几何/化学描述符更具物理可解释性。可迁移到其他打分函数任务：如将 MD 模拟的相互作用能分解为原子/残基级特征，输入 GNN 预测结合亲和力。</p>
+</li>
+<li>
+<p><strong>图结构捕捉基团间协同效应</strong>：GCN 的消息传递机制天然适合学习功能基团间的空间/化学关系，弥补 LGFE 线性加和忽略协同效应的缺陷。可迁移到蛋白质-蛋白质相互作用预测、共价抑制剂结合位点分析等。</p>
+</li>
+<li>
+<p><strong>训练集与测试集性能差距的警示</strong>：本文训练集上提升但测试集有限，提示物理特征虽含信息，但跨靶标泛化仍需更多数据或更强正则化。可迁移到其他 ML 打分函数开发：需明确区分拟合能力与泛化能力。</p>
+</li>
+<li>
+<p><strong>选择性预测作为评估维度</strong>：本文引入配体跨蛋白选择性预测作为评估维度，比单一亲和力预测更贴近药物设计实际需求（选择性优化）。可迁移到激酶选择性、泛素连接酶选择性等课题。</p>
+</li>
+<li>
+<p><strong>SILCS 工作流作为特征生成器</strong>：SILCS MD/GCMC 模拟可视为一种「物理模拟特征提取器」，其输出（GFE 图）可灵活接入下游 ML 模型。可迁移到其他 CADD 流程：如将 SILCS 与强化学习结合进行分子生成。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>SILCS 方法学</strong>：本文基于 MacKerell 团队开发的 SILCS 方法（Ustach et al., J. Comput. Aided Mol. Des., 2019; Raman et al., J. Chem. Inf. Model., 2013）。SILCS 已广泛应用于药物设计，本文是其与深度学习结合的延伸。</li>
+<li><strong>GNN 打分函数</strong>：与 DeepDock（GraphTrans）、GNINA、GraphBAR 等基于图神经网络的打分函数工作相关，但本文独特之处在于输入特征来自物理模拟（SILCS GFE）而非纯几何/化学描述符。</li>
+<li><strong>物理 + ML 混合打分</strong>：与 Atomic Convolutional Network（Gomes et al.）、PotentialNet（Feinberg et al.）等物理启发 ML 打分函数方向一致，本文进一步强调「物理模拟中间量」作为特征的价值。</li>
+<li><strong>贝叶斯 ML + LGFE</strong>：本文明确提及此前贝叶斯方法（如 SILCS-Bayesian）在单靶标上的改进，本文 GCN 是对该方向的深度学习延伸。</li>
+<li><strong>配体选择性预测</strong>：与激酶选择性预测、多靶标药物设计相关，本文将其作为评估维度，与药物化学中「选择性优化」需求对接。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选：SILCS-GNN 跨靶标泛化增强</strong>
+   - 来源局限/观察：本文 GCN 在未见蛋白上相对亲和力预测有限，可能因训练集分布窄或特征表达不足。
+   - 核心假设：引入域适应（domain adaptation）或元学习（meta-learning）策略，可提升 GCN 在未见蛋白上的泛化性。
+   - 初步方法：在多个蛋白的 SILCS 数据上预训练 GCN，用少量目标蛋白数据微调；或使用对抗域适应对齐不同蛋白的特征分布。
+   - 验证方式：在多个蛋白系统上评估相对亲和力预测的 RMSE，对比本文方法。
+   - 创新状态：unverified</p>
+</li>
+<li>
+<p><strong>候选：SILCS-GNN 与扩散模型结合的配体生成</strong>
+   - 来源局限/观察：本文仅做打分预测，未涉及分子生成；SILCS GFE 图提供了结合位点的空间化学偏好信息。
+   - 核心假设：将 SILCS GFE 图作为条件输入扩散模型，可生成对特定靶标有高亲和力和选择性的配体。
+   - 初步方法：将 GFE 图编码为条件向量，输入等变扩散模型（如 DiffSBDD）进行靶标条件分子生成。
+   - 验证方式：生成分子的 SILCS 打分、对接打分、实验亲和力验证。
+   - 创新状态：unverified</p>
+</li>
+<li>
+<p><strong>候选：基于 SILCS-GNN 的蛋白质突变效应预测</strong>
+   - 来源局限/观察：本文聚焦配体打分，但 SILCS GFE 图也包含蛋白质结合位点的化学环境信息。
+   - 核心假设：GNN 可学习 GFE 图与蛋白质序列/结构突变之间的关系，预测突变对配体结合的影响。
+   - 初步方法：将蛋白质残基突变引入 SILCS 模拟，用 GNN 学习突变前后 GFE 变化与亲和力变化的关系。
+   - 验证方式：在已知突变-亲和力数据集上评估预测精度。
+   - 创新状态：unverified</p>
+</li>
+<li>
+<p><strong>候选：SILCS-GNN 特征重要性分析</strong>
+   - 来源局限/观察：本文未分析哪些 GFE 功能基团类型对预测贡献最大，缺乏可解释性。
+   - 核心假设：通过 GNN 可解释性工具（如 GNNExplainer、注意力权重分析），可识别对亲和力预测关键的功能基团类型，指导药物设计。
+   - 初步方法：对训练好的 GCN 进行注意力权重分析，统计不同功能基团类型的贡献分布。
+   - 验证方式：与已知药效团特征对比，评估可解释性分析是否与实验一致。
+   - 创新状态：unverified</p>
+</li>
+<li>
+<p><strong>候选：SILCS-GNN 与 MD 模拟的闭环优化</strong>
+   - 来源局限/观察：本文 SILCS 模拟是静态的，未利用 GNN 预测反馈优化模拟。
+   - 核心假设：将 GNN 预测与 SILCS 模拟迭代耦合，可加速结合位点特征探索。
+   - 初步方法：GNN 预测低亲和力区域 → 调整 SILCS 模拟的探针分子组成 → 重新模拟 → 更新 GNN。
+   - 验证方式：对比闭环优化与静态模拟的 GFE 图质量和下游预测精度。
+   - 创新状态：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a graph convolutional network (GCN) scoring function that augments SILCS-based grid free energy (GFE) maps with ligand functional group annotations to predict ligand binding affinities and selectivity. The model improves predictions on training data but shows limited transferability for relative binding affinities on three test protein systems, while demonstrating variable but promising performance for ligand selectivity across protein pairs.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, model architecture details, dataset descriptions, or validation metrics are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, model hyperparameters, training and test dataset compositions, baseline comparisons, statistical significance tests, and code or data availability statements</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a conceptually interesting integration of physics-based SILCS GFE maps with graph neural networks for ligand binding affinity prediction. The motivation is clear and the approach is timely. However, the abstract reveals a critical limitation in generalization performance for the primary task of binding affinity prediction, and the reported selectivity results are described only qualitatively as "variable." The evidence base is insufficient to evaluate the technical soundness or the strength of the claims. The work may be of interest to computational drug design researchers, but the current abstract does not establish a compelling case for broad impact.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational chemists and drug designers working on structure-based virtual screening and ligand selectivity prediction would be interested. The integration of physics-based free energy maps with deep learning is a growing area, and the focus on selectivity across protein targets addresses a practical need in drug discovery. Researchers developing machine learning scoring functions would also find the approach relevant.</li>
+<li><strong>Major strengths</strong> The use of SILCS GFE maps as physics-based features within a graph neural network is a novel combination that leverages both molecular dynamics simulation data and deep learning. The explicit acknowledgment of the limitations in generalization is honest and scientifically appropriate. The focus on ligand selectivity, rather than only affinity, addresses an important and underexplored problem in computational drug design.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The model "showed improved predictability of relative and absolute binding affinities on the training set" and "showed promising, although variable, performance in predicting ligand selectivity across the evaluated protein pairs"</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract reports improved training set performance but limited generalization for relative binding affinities on test systems. The selectivity results are described only as "promising, although variable" without any quantitative metrics, such as correlation coefficients, ranking accuracy, or enrichment factors. No comparison to baseline methods, such as standard LGFE scoring or previously published Bayesian approaches, is provided.</li>
+<li><strong>Why it matters</strong> Without quantitative performance metrics and baseline comparisons, the reader cannot assess whether the GCN approach offers any practical advantage over existing methods. The limited generalization for the primary task of affinity prediction raises questions about the model's utility, and the selectivity claims are currently unsupported.</li>
+<li><strong>Resolution test</strong> Provide quantitative results for training and test sets, including metrics such as Pearson or Spearman correlation, RMSE, and ranking accuracy. Include comparisons to standard LGFE scoring and at least one established machine learning baseline. Report selectivity performance with specific metrics, such as the fraction of correctly ranked ligand pairs across protein targets, with confidence intervals or statistical tests.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility and completeness</li>
+<li><strong>Claim pointer</strong> The development of a "graph convolutional network (GCN) enriched scoring function" and its evaluation on "three test protein systems"</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract provides no details on the GCN architecture, the number of parameters, the training procedure, the composition of the training and test datasets, or the criteria for selecting the three test protein systems. No information is given on how the SILCS GFE maps were converted into graph features, how functional group types were defined, or how the model was optimized.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for computational studies. Without these details, the work cannot be independently validated or built upon. The choice of test systems is critical for interpreting the generalization results, and the lack of this information prevents assessment of whether the test sets are appropriately challenging or representative.</li>
+<li><strong>Resolution test</strong> Include a full methods section describing the GCN architecture, feature construction from SILCS GFE maps, training and validation splits, hyperparameter selection, and a clear description of the three test protein systems, including their relationship to the training set in terms of sequence and structural similarity.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> The model is presented as "a more reliable tool for ligand design focusing on protein selectivity optimization"</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The claim of utility for ligand selectivity optimization is based on "variable" performance, which is not quantified. The abstract does not state how many protein pairs were evaluated, what the range of performance was, or whether the selectivity predictions were statistically significant. The term "variable" could indicate inconsistent performance across targets, which would undermine the stated utility.</li>
+<li><strong>Why it matters</strong> Selectivity is a key challenge in drug discovery, and a tool that is only sometimes accurate may not be practically useful. The claim of being "more reliable" requires evidence of consistency and robustness across diverse targets, which is not provided.</li>
+<li><strong>Resolution test</strong> Report selectivity performance for each protein pair individually, with error bars or confidence intervals. Discuss the variability and identify factors that correlate with better or worse performance. Provide a clear statement on the practical conditions under which the model can be expected to be reliable.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract wording</li>
+<li><strong>Evidence pointer</strong> Abstract, sentence on "physics-based ML scoring function"</li>
+<li><strong>Issue</strong> The phrase "physics-based ML scoring function" is ambiguous. The model uses physics-based features (SILCS GFE maps) but the scoring function itself is learned by the GCN. Clarify whether the physics enters only through the input features or also through constraints or loss functions.</li>
+<li><strong>Required correction</strong> Rephrase to specify that the model is a machine learning scoring function that uses physics-based SILCS GFE features as inputs, and state whether any physics-based constraints are applied during training.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract, no mention of data or code availability</li>
+<li><strong>Issue</strong> No statement is provided regarding availability of the model, training data, or code. For a computational methods paper, this is increasingly expected.</li>
+<li><strong>Required correction</strong> Add a data and code availability statement in the full manuscript, and mention it in the abstract if space permits.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> Abstract, "SILCS-Monte Carlo docking"</li>
+<li><strong>Evidence pointer</strong> Abstract, first paragraph</li>
+<li><strong>Issue</strong> The term "SILCS-Monte Carlo docking" is used without definition. Readers unfamiliar with SILCS may not understand what this entails.</li>
+<li><strong>Required correction</strong> Provide a brief definition or reference for SILCS-Monte Carlo docking in the full manuscript, and consider a parenthetical explanation in the abstract.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 and R1-M2 are blocking. The lack of quantitative results and methodological detail prevents evaluation of the core claims. The limited generalization for affinity prediction must be addressed with a clear analysis of why the model fails to transfer and whether modifications can improve this. The selectivity results must be quantified and contextualized.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The combination of SILCS GFE maps with graph neural networks is a novel contribution, though the general idea of using physics-based features in deep learning scoring functions is not entirely new. Scientific importance: The focus on selectivity is important, but the current results do not demonstrate a clear advance over existing methods. Interdisciplinary readership: The work bridges molecular simulation and machine learning, which could appeal to a broad audience, but the abstract is too technical and lacks context for nonspecialists. Technical soundness: Cannot be assessed from the abstract alone; the reported generalization limitations are concerning. Readability for nonspecialists: The abstract assumes familiarity with SILCS, GFE maps, and graph neural networks, and does not provide sufficient background or clear take-home messages for a general scientific audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract describes a reasonable research direction but does not provide sufficient quantitative evidence or methodological detail to support the claims. The authors should be encouraged to resubmit with full results, baseline comparisons, and a clearer discussion of the generalization limitations and the conditions under which the model is reliable.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>
