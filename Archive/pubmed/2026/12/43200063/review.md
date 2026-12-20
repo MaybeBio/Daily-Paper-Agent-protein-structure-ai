@@ -1,0 +1,78 @@
+## Review setup
+- **Input scope** Full manuscript text, including abstract, background, methods, results, discussion, and conclusions. Figures are referenced but not provided in full detail; supplementary materials are mentioned but not accessible.
+- **Assessment boundary** Scientific soundness, methodological rigor, validity of claims relative to provided evidence, and alignment with Nature-style criteria. No assessment of editorial fit or publication decision.
+- **Shared manuscript claim summary** The authors present a workflow integrating AlphaFold 3 structure prediction, focused mutagenesis, biolayer interferometry, and FFPE-IHC screening to engineer an anti-CD21 nanobody (VHH4) for improved diagnostic staining. They report identification of a Y32V/G101W dual mutant with 10.72-fold improved binding affinity and 2.45-fold increased IHC staining intensity versus parental VHH4-Fc, with retained tissue specificity.
+- **Visible evidence base** Methods descriptions for structure prediction, MD simulations, protein expression, BLI, IHC, and statistical analysis. Results sections describing epitope mapping, alanine scanning, focused mutagenesis, combinatorial mutagenesis, and structural analysis. Figures 1–4 are referenced with descriptive captions. Supplementary tables and figures are mentioned but not provided.
+- **Missing materials affecting confidence** Full figures and figure panels, supplementary tables (Table S1, S2), supplementary figures (Fig. S1–S5), raw data for BLI and IHC quantifications, statistical details beyond p-values, and any validation datasets. These omissions limit independent verification of quantitative claims.
+
+## Reviewer
+- **Overall assessment** This manuscript describes a pragmatic workflow for nanobody affinity maturation that explicitly incorporates tissue-level functional screening as a selection criterion. The core concept, that recombinant antigen binding alone may not predict FFPE-IHC performance, is well motivated and supported by the observed moderate correlation. The experimental design is logical and the reduction in screening burden (64 variants) is a practical advantage. However, the evidence base is incomplete in several critical areas: quantitative data are presented without full statistical reporting, the structural interpretations rely on computational predictions without experimental validation, and the generalizability claims extend beyond the single antigen-antibody pair tested. The manuscript is technically sound in its described methods but the strength of the conclusions is not fully established from the provided material.
+- **Who would be interested in the results, and why** Researchers in antibody engineering, diagnostic assay development, and structural biology would find the workflow relevant. Those working on nanobody-based reagents for immunohistochemistry or other tissue-based assays would benefit from the demonstration that tissue-level screening can be integrated early in the engineering pipeline. Computational biologists interested in the practical application of AlphaFold 3 for paratope prediction may also find value, though the lack of experimental structural validation tempers this interest.
+- **Major strengths** The workflow addresses a genuine gap in antibody engineering by treating tissue staining as a primary selection criterion rather than a post-hoc validation step. The use of AlphaFold 3 to prioritize a small set of residues is a sensible strategy to reduce experimental burden. The paired BLI and IHC measurements across the variant panel provide a useful dataset for examining the relationship between these two readouts. The identification of Y32 and G101 as plastic hotspots is a concrete, testable outcome.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency for quantitative claims
+  - **Claim pointer** The manuscript reports specific fold-improvements in binding affinity (10.72-fold) and IHC staining intensity (2.45-fold) for the Y32V/G101W dual mutant relative to parental VHH4-Fc.
+  - **Evidence pointer** Results sections "Alanine-scanning mutagenesis identifies critical paratope residues" and "Combinatorial mutagenesis yields a dual mutant with enhanced affinity and superior IHC performance"; Figures 2B, 2C, 3B, 3C; Table S2 (not provided)
+  - **Concern** The quantitative claims rely on BLI-derived KD values and IHC densitometry measurements, but the manuscript does not report error bars, replicate numbers for the final dual mutant measurements, or statistical comparisons beyond the p-values shown in Figure 3C. The BLI measurements are stated as n=2 independent replicates, which is insufficient to establish reliability. The IHC quantification methodology is described but the variability across tissue sections and fields is not fully characterized.
+  - **Why it matters** The central conclusion, that the dual mutant is superior to the parental antibody, depends on the robustness of these measurements. Without adequate replication and statistical reporting, the fold-improvements cannot be distinguished from experimental noise.
+  - **Resolution test** Provide full datasets for BLI and IHC measurements, including all replicates, with appropriate measures of dispersion and statistical tests. Report the number of independent experiments, tissue sections, and fields analyzed. If the fold-improvements remain significant with proper statistical analysis, the claim is supported.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Structural interpretation validity
+  - **Claim pointer** The manuscript states that "Y32V improves intramolecular hydrophobic packing, whereas G101W strengthens hydrophobic and backbone contacts at the CD21 interface" based on AF3-predicted structures and MM-PBSA calculations.
+  - **Evidence pointer** Results section "Structural basis of cooperativity between Y32V and G101W for binding improvement"; Figure 4; Table S1 (not provided)
+  - **Concern** The structural interpretations are derived entirely from computational predictions. AlphaFold 3 models are not experimentally validated for this system, and MM-PBSA calculations are known to be sensitive to force field parameters and sampling. The manuscript acknowledges these are hypotheses, but the language in the results section presents them as explanatory mechanisms. No experimental validation (e.g., mutagenesis designed to test the proposed contacts, hydrogen-deuterium exchange, or co-crystal structure) is provided.
+  - **Why it matters** The proposed mechanism for the improved binding is a key part of the narrative. If the structural basis is incorrect, the conclusions about how the mutations work are unsupported, which weakens the generalizability of the workflow.
+  - **Resolution test** Either provide experimental validation of the predicted structural changes (e.g., X-ray crystallography, cryo-EM, or targeted mutagenesis that disrupts the proposed contacts) or explicitly reframe the structural analysis as purely speculative and remove mechanistic claims from the conclusions.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability of workflow
+  - **Claim pointer** The manuscript concludes that "this proof-of-concept case showed that computationally prioritized affinity maturation can reduce experimental burden and improve IHC performance while preserving tissue specificity."
+  - **Evidence pointer** Discussion section; Conclusions
+  - **Concern** The workflow is demonstrated on a single nanobody-antigen pair. The authors acknowledge this limitation, but the conclusion implies broader applicability. The choice of CD21, a large multidomain membrane protein, may present unique challenges and opportunities that do not translate to other targets. The success of the workflow likely depends on the quality of the AlphaFold 3 model, which may vary substantially across antigens.
+  - **Why it matters** The value of the workflow lies in its potential transferability. Without testing on additional systems, the claim that it is a general strategy is not established.
+  - **Resolution test** Either temper the conclusions to be explicitly system-specific, or provide preliminary data on a second antigen-antibody pair to demonstrate transferability.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Methodological clarity
+  - **Affected element** BLI assay description
+  - **Evidence pointer** Methods section "BLI analysis"
+  - **Issue** The BLI assay uses anti-mouse IgG Fc biosensors to capture VHH4-Fc variants, but the manuscript does not specify whether the captured protein is oriented consistently across variants or whether the bivalent format affects the measured KD values. The use of a 1:1 binding model for a bivalent analyte may not be appropriate.
+  - **Required correction** Clarify the valency of the interaction and justify the use of a 1:1 binding model. If the bivalent format is expected to cause avidity effects, discuss how this affects the interpretation of KD values.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** IHC quantification
+  - **Evidence pointer** Methods section "Immunohistochemical (IHC) staining"; Figure 3C
+  - **Issue** The IHC quantification uses integrated optical density, but the manuscript does not describe how background staining was subtracted, whether the analysis was blinded, or how the five fields per section were selected. The p-values in Figure 3C are reported but the test used is not stated.
+  - **Required correction** Provide a detailed description of the IHC quantification pipeline, including background correction, field selection criteria, and the specific statistical test used.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology precision
+  - **Affected element** Use of "affinity maturation"
+  - **Evidence pointer** Title; Abstract; throughout
+  - **Issue** The term "affinity maturation" typically implies an iterative process of diversification and selection. Here, the workflow involves targeted mutagenesis based on structural predictions, which is more accurately described as "structure-guided affinity engineering" or "rational affinity optimization."
+  - **Required correction** Consider revising the terminology to more precisely reflect the methodology, or justify the use of "affinity maturation" in this context.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Data availability
+  - **Affected element** Supplementary materials
+  - **Evidence pointer** Supplementary Information section
+  - **Issue** The supplementary materials are referenced but not provided for review. Key data, including Table S1 (MM-PBSA values) and Table S2 (full variant list with KD and r-IOD values), are essential for evaluating the claims.
+  - **Required correction** Ensure all supplementary materials are available for review and include the referenced tables and figures.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (quantitative evidence sufficiency) and R1-M2 (structural interpretation validity) are the primary technical issues. The lack of full statistical reporting and the absence of experimental validation for the structural model prevent the core claims from being fully established.
+- **Assessment against Nature-style criteria** Originality: The integration of tissue-level functional screening with AlphaFold 3-guided mutagenesis is a novel combination, though each component is established. Scientific importance: The work addresses a practical problem in diagnostic antibody development, but the single-system demonstration limits its immediate impact. Interdisciplinary readership: The workflow spans structural biology, protein engineering, and pathology, which could attract a broad audience. Technical soundness: The described methods are appropriate, but the incomplete reporting of quantitative data and lack of structural validation are significant weaknesses. Readability for nonspecialists: The manuscript is generally clear, though the structural analysis section assumes familiarity with computational methods. Overall, the work has potential but does not yet meet the standard for a high-impact general journal.
+- **Recommendation posture** Supportive if technical concerns are resolved. The core concept is valuable and the workflow is practical, but the quantitative evidence must be strengthened and the structural interpretations either validated or appropriately qualified.
+
+## Risk / unsupported claims
+- The claim that the Y32V/G101W dual mutant achieves a 10.72-fold improvement in binding affinity is not fully supported due to insufficient replicate reporting and lack of statistical analysis.
+- The claim that the dual mutant shows a 2.45-fold increase in IHC staining intensity is similarly under-supported without full quantification details.
+- The proposed structural mechanism (Y32V improving hydrophobic packing, G101W strengthening interfacial contacts) is unsupported by experimental evidence and should be presented as speculative.
+- The conclusion that the workflow "can reduce experimental burden" is supported by the 64-variant design, but the claim that it "improve[s] IHC performance while preserving tissue specificity" is only demonstrated for a single system and should not be generalized.
+- The correlation between pKD and r-IOD (Pearson's r=0.49) is reported, but the manuscript does not provide the confidence interval or the number of data points beyond stating 65 clones, which limits interpretation.

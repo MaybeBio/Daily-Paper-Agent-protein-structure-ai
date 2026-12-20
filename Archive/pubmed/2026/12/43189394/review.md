@@ -1,0 +1,102 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, main text, section headings, references cited within text, data availability, author contributions, conflict of interest, generative AI statement, publisher's note). No figures or tables were provided.
+- **Assessment boundary** Conceptual and engineering framework proposal for an AI-enabled multi-omics-to-design (MoD) pipeline in livestock science, positioned for veterinary pharmacology and food-animal intervention research. The manuscript is presented as a Perspective, not as an experimental study.
+- **Shared manuscript claim summary** The authors propose that a standardized, decision-gated framework linking multi-omics discovery, causal prioritization, structural interpretation, generative molecular design, and staged experimental validation can improve the translation of association signals into candidate molecular interventions for livestock. They argue that two explicit qualification gates (causal and designability) and an auditable feedback architecture are necessary and sufficient organizing principles for this translation, and they use the 3-nitrooxypropanol (3-NOP)/methyl-coenzyme M reductase (MCR) case as a retrospective worked example.
+- **Visible evidence base** The manuscript cites published literature across human and livestock genetics, causal inference, structural biology, and AI-based design tools. It includes one worked example (3-NOP/MCR) with cited experimental evidence. It references Table 1 (evidence-level matrix) and Figure 1 (framework diagram), but neither was provided in the submitted material.
+- **Missing materials affecting confidence** Table 1 and Figure 1 are referenced but not supplied. No supplementary material was provided. The manuscript does not include original experimental data, benchmarking results, or a prospective case study with quantitative outcomes. The absence of these materials limits assessment of the framework's operational specificity and the accuracy of the evidence-level matrix.
+
+## Reviewer
+- **Overall assessment** This is a well-structured and clearly written Perspective that addresses a genuine and important problem: the gap between multi-omics association discovery and actionable molecular interventions in livestock science. The authors are appropriately cautious about the epistemic status of their framework, repeatedly stating that no end-to-end MoD pipeline has been demonstrated. The two-gate logic (causal and designability) is a sensible organizing principle, and the worked example of 3-NOP/MCR is a useful anchor. However, the manuscript is largely a synthesis of existing ideas and tools rather than a novel contribution. The framework's operational value depends on details that are not fully specified, and the absence of Table 1 and Figure 1 weakens the assessment. The paper would be of interest to researchers working at the interface of livestock genomics, microbiome science, and AI-driven molecular design, but its impact will depend on whether the authors can move from conceptual architecture to concrete, testable implementations.
+- **Who would be interested in the results, and why** Researchers in livestock genomics and breeding, veterinary pharmacology, microbiome engineering, and AI-driven protein design would find this framework relevant. The paper offers a shared vocabulary and decision architecture for groups that currently work in relative isolation. The explicit treatment of causal inference assumptions and failure modes in livestock, and the emphasis on negative result recording, may appeal to methodologists. The 3-NOP/MCR worked example provides a concrete reference point for methane-mitigation researchers.
+- **Major strengths** The manuscript is clearly organized and well written. The authors are explicit about the framework's limitations and avoid overclaiming. The two-gate logic is a useful conceptual contribution. The treatment of causal inference assumptions and failure modes in livestock is thoughtful and grounded in the literature. The worked example is well chosen and effectively illustrates the framework's components. The emphasis on decision-gated hand-offs and negative result recording is a practical and valuable perspective.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The manuscript claims that the MoD framework provides "an explicit translation chain from association signal to causal target, sequence-defined molecule, designable functional site, candidate intervention, and measurable phenotype" and that its decision gates make "every module hand-off auditable."
+  - **Evidence pointer** Section 4 (MoD engineering closed loop), Section 4.3 (Causal gate), Section 4.6 (Decision-gated hand-offs). Figure 1 is referenced but not provided.
+  - **Concern** The operational specificity of the framework is insufficiently demonstrated. The "preliminary advancement criteria" in Section 4.6 are qualitative (e.g., "reproducible association," "interpretable site with a stated confidence threshold") and the authors state that "exact thresholds are application-specific and must be set per project." This is a reasonable stance for a Perspective, but it means the framework, as presented, cannot be evaluated for whether it would actually improve translation outcomes. The absence of Figure 1, which presumably diagrams the decision gates and feedback arcs, is a significant gap. Without a concrete example of how thresholds would be set, or a retrospective analysis showing that the framework would have changed decisions in a real case, the claim of auditability remains aspirational.
+  - **Why it matters** The paper's central value proposition is that the MoD framework provides a systematic and auditable path from association to intervention. If the criteria for passing gates are not specified beyond qualitative descriptors, the framework risks being a restatement of good scientific practice rather than an operational tool. The 3-NOP/MCR example is retrospective and does not test the framework's decision rules.
+  - **Resolution test** The authors should provide a more detailed specification of at least one gate, including example thresholds or decision rules, and demonstrate how they would be applied in a prospective scenario. Alternatively, they could present a retrospective analysis of a case where the framework's gates would have changed a decision. Provision of Figure 1 is essential.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Originality
+  - **Claim pointer** The manuscript positions MoD as extending the Design-Build-Test-Learn (DBTL) cycle by "inserting a dedicated causal-structural translation layer upstream of the design step."
+  - **Evidence pointer** Section 1.1 (Scope of MoD and its relevance to pharmacology), Section 4 (MoD engineering closed loop).
+  - **Concern** The novelty of the framework relative to existing proposals is not clearly established. The authors cite DBTL cycles and causal inference pipelines, but they do not systematically compare MoD to other integrative frameworks, such as those proposed in human precision medicine or systems biology, that also combine multi-omics, causal reasoning, and AI-based design. The specific contribution of MoD, beyond combining existing components, is not articulated with sufficient precision.
+  - **Why it matters** For a Perspective, the conceptual contribution is the primary value. If the framework is primarily a synthesis of existing ideas, the authors need to state more clearly what is new about the architecture, the gate logic, or the application to livestock. Without this, the paper risks being seen as a useful but not novel review.
+  - **Resolution test** The authors should add a section or paragraph that explicitly differentiates MoD from at least two or three existing integrative frameworks, stating what MoD adds conceptually or operationally. This could be framed as a comparison table or a focused discussion.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The manuscript states that "MoD may provide a shared logic for precision breeding, disease control, microbiome engineering, intelligent nutrition, and low-emission livestock production."
+  - **Evidence pointer** Abstract, Section 5 (Representative application scenarios).
+  - **Concern** The breadth of claimed applicability is not matched by depth of analysis in the application scenarios. Each scenario (breeding, antimicrobial peptides, microbiome engineering, methane mitigation) is treated briefly, and the authors acknowledge that none has been executed end-to-end. The methane scenario is developed in more detail, but the others remain sketches. The paper would be stronger if it either focused on one or two scenarios in depth or provided a more systematic comparison of how the framework would need to be adapted across scenarios.
+  - **Why it matters** The claim of broad applicability is central to the paper's significance. If the framework is only demonstrated in one retrospective case, the claim that it provides a "shared logic" across multiple domains is not well supported.
+  - **Resolution test** The authors should either expand the application scenarios to include more specific discussion of how the gates and decision criteria would differ across domains, or narrow the claims of generality. A table comparing the framework's components across scenarios would be helpful.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** The manuscript states that "a target advances toward design only when causal support is triangulated with at least one additional convergent line (functional annotation, perturbation evidence, or pathway coherence), and each target card carries an explicit uncertainty score that is revisable as new data arrive."
+  - **Evidence pointer** Section 2.1 (Assumptions and failure modes of causal inference in livestock).
+  - **Concern** The concept of an "uncertainty score" is introduced but not defined. It is unclear what form this score would take, how it would be computed, or how it would be updated. The authors do not cite any existing framework for uncertainty quantification in causal inference that they would build upon. This is a critical detail for the framework's auditability claim.
+  - **Why it matters** The uncertainty score is a key mechanism for making the framework auditable and for preventing overconfidence in causal claims. Without a definition or example, this remains a vague aspiration.
+  - **Resolution test** The authors should provide a concrete definition or example of an uncertainty score, even if illustrative. They could cite relevant literature on uncertainty quantification in causal inference or propose a simple scoring scheme.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Section 2.1 (Assumptions and failure modes of causal inference in livestock)
+  - **Evidence pointer** Section 2.1
+  - **Issue** The discussion of Mendelian randomization assumptions and failure modes is dense and assumes familiarity with the terminology. A brief introductory sentence or a glossary term for readers outside the causal inference field would improve accessibility.
+  - **Required correction** Add a sentence defining Mendelian randomization and its purpose in this context, or provide a footnote explaining key terms.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Section 4.3 (Causal gate)
+  - **Evidence pointer** Section 4.3
+  - **Issue** The three convergent lines of evidence for causal qualification are listed, but the authors do not discuss how conflicts between lines would be resolved. For example, if MR supports a causal role but perturbation evidence does not, how should the gate be adjudicated?
+  - **Required correction** Add a brief discussion of how conflicting evidence would be handled, or state that this is a matter for project-specific protocols.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interdisciplinary readership
+  - **Affected element** Section 5 (Representative application scenarios)
+  - **Evidence pointer** Section 5
+  - **Issue** The scenarios are written at different levels of detail, and the transition between them is abrupt. The reader is not told why these four scenarios were chosen or whether they are meant to be exhaustive.
+  - **Required correction** Add a brief introductory paragraph to Section 5 explaining the selection criteria for the scenarios and how they illustrate different aspects of the framework.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Section 6 (Worked example)
+  - **Evidence pointer** Section 6
+  - **Issue** The worked example assumes familiarity with rumen methanogenesis biochemistry. A brief explanation of why MCR is a key enzyme and what 3-NOP does would help readers outside the methane-mitigation field.
+  - **Required correction** Add one or two sentences explaining the role of MCR in methanogenesis and the mechanism of 3-NOP inhibition.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Section 7 (Challenges and future action guide)
+  - **Evidence pointer** Section 7
+  - **Issue** The list of challenges is comprehensive but does not prioritize them. The reader is left without a sense of which challenges are most critical or tractable in the near term.
+  - **Required correction** Add a sentence or two prioritizing the challenges, or organize them into categories (e.g., data, methods, validation, regulatory).
+- **Technical failings that need to be addressed before the case is established** The absence of Figure 1 and Table 1 is a significant technical gap. The framework's decision gates and evidence-level matrix are central to the argument, and their visual representation is necessary for evaluation. The undefined "uncertainty score" is a second technical gap. The lack of any quantitative or semi-quantitative illustration of how the gates would operate in practice is a third.
+- **Assessment against Nature-style criteria**  
+  - **Originality** Moderate. The combination of causal inference, structural biology, and generative design into a single decision-gated framework for livestock is a useful synthesis, but the individual components are well established. The two-gate logic is a reasonable organizing principle but is not conceptually novel.  
+  - **Scientific importance** Moderate to high. The problem addressed is important and growing in relevance. The framework could help structure research in a fragmented field. However, the lack of any prospective demonstration limits the current importance.  
+  - **Interdisciplinary readership** Moderate. The paper bridges livestock genomics, microbiome science, AI-based design, and veterinary pharmacology. It is likely to appeal to readers in these fields, but the density of the causal inference section may limit accessibility.  
+  - **Technical soundness** Moderate. The discussion of causal inference assumptions and failure modes is sound. The framework's operational details are underspecified, and the missing figures and tables weaken the technical presentation.  
+  - **Readability for nonspecialists** Moderate. The writing is clear, but the paper assumes familiarity with a wide range of methods. A nonspecialist would struggle with the causal inference and structural biology sections.  
+  - **Overall** The paper is a competent and thoughtful Perspective, but it does not yet meet the bar for a high-impact general journal. The framework is plausible but not demonstrated, and the missing materials prevent full evaluation.
+- **Recommendation posture** Supportive if technical concerns are resolved. The manuscript presents a useful conceptual framework with appropriate caution. However, the missing figures and tables must be provided, the uncertainty score must be defined, and the authors should strengthen the case for the framework's operational value, either through a more detailed specification of the gates or a retrospective analysis. The paper would be more suitable for a specialized journal in its current form, but could be appropriate for a broader audience if the authors address the concerns above.
+
+## Risk / unsupported claims
+- The claim that MoD "links multi-omics discovery, causal prioritization, structural interpretation, generative molecular design, and staged experimental validation" is a description of the framework, not a demonstrated result. This is appropriately framed as a proposal.
+- The claim that the 3-NOP/MCR case demonstrates "every stage that MoD aims to connect" is supported by cited literature, but the retrospective reconstruction does not test the framework's decision rules.
+- The claim that "MoD may provide a shared logic" across multiple application domains is plausible but not demonstrated. The scenarios are sketches, not analyses.
+- The claim that "negative results are recorded in the target and design dossiers" is a design principle, not an observed practice. No evidence of such record-keeping is provided.
+- The "uncertainty score" is mentioned but not defined. This is an unsupported concept as presented.
+- The manuscript's statement that "MoD is positioned here as a decision-support framework for veterinary pharmacology and food-animal intervention development, not for animal breeding alone" is a scoping statement, not a claim requiring evidence.
+- The forward-looking vignette (pig disease-resistance/feed-efficiency) is explicitly labeled as illustrative and not claimed to have been executed. This is appropriately framed.

@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.27495v1",
+  "title": "Structured-Edit Backdoors on Event Extraction: Inverting Time, Dropping Arguments, and a Task-Structure Defense",
+  "authors": "Ruiyang Zhang",
+  "journal": "",
+  "published_date": "2026-12-15",
+  "window": {
+    "start": "2026-12-13",
+    "end": "2026-12-19"
+  },
+  "score": 0,
+  "one_liner_zh": "该文研究事件抽取中的结构化后门攻击与防御，属于自然语言处理领域，不涉及蛋白质结构计算或相关AI/物理模拟方法，与本课题无关。",
+  "abstract": "Textual backdoor research has concentrated almost entirely on text classification, where the adversary's objective is a single class flip. We study a different objective on a structured-prediction task: covertly inverting the predicted temporal order of two events (BEFORE<->AFTER) in a temporal-relation extractor whenever a trigger is present, while leaving clean predictions intact. On MATRES, a fixed sentence-initial subordinate-clause trigger poisoning only 1% of training pairs raises the targeted inversion rate to 0.56 +/- 0.08 (mean over three seeds; up to 0.61) and to 0.84 at 5%, with clean micro-F1 unchanged (-0.6 points) and far above random-trigger (0.08) and random-label (0.06) controls. The attack replicates on a second dataset (TB-Dense, ASR 0.47 at 1% at matched training budget) and transfers to a generative (T5) extractor (0.32 +/- 0.18 at 1%, rising to 0.63 at 5%). Because the target task obeys global constraints (transitivity and antisymmetry over a document's event graph), the poison leaves a structural fingerprint: inverted edges create constraint violations at an elevated rate. A simple inference-time mitigation, greedy constraint decoding, relabels the lowest-confidence edge of each violating cycle VAGUE and reduces the inversion rate by 23-40% relative across both datasets at zero measured clean-accuracy cost. To test generality, we add a second structured objective, an argument-drop backdoor on event-argument extraction (RAMS), which is much easier to install (attack success saturates at 1.0 at 1% poison) but also much blunter, and whose schema-completeness defense detects the poison (AUC 0.90) yet cannot correct it. All numbers are reproducible from released code and public data.",
+  "abstract_zh": "文本后门研究几乎完全集中在文本分类上，其中对手的目标是单一类别翻转。我们研究了一个在结构化预测任务上的不同目标：在存在触发器时，隐蔽地反转时间关系提取器中两个事件的预测时间顺序（BEFORE<->AFTER），同时保持干净预测不变。在MATRES上，一个固定的句首从句触发器仅污染1%的训练对，将目标反转率提升至0.56 ± 0.08（三个种子的平均值；最高达0.61），在5%时达到0.84，而干净微F1保持不变（-0.6个百分点），且远高于随机触发器（0.08）和随机标签（0.06）对照组。该攻击在第二个数据集（TB-Dense，在匹配训练预算下1%时ASR为0.47）上复现，并迁移到生成式（T5）提取器（1%时为0.32 ± 0.18，5%时升至0.63）。由于目标任务遵循全局约束（文档事件图上的传递性和反对称性），毒化留下了结构指纹：反转边以较高比率造成约束违反。一种简单的推理时缓解方法，即贪婪约束解码，将每个违反循环中置信度最低的边重新标记为VAGUE，并在两个数据集上将反转率相对降低23-40%，且零可测量的干净准确率成本。为测试泛化性，我们添加了第二个结构化目标，即事件参数提取（RAMS）上的参数缺失后门，该目标更容易安装（1%毒化时攻击成功率饱和至1.0），但也更粗糙，其模式完整性防御能检测到毒化（AUC 0.90）却无法纠正。所有数字均可从发布的代码和公共数据中复现。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "",
+  "review_path": "",
+  "url": "https://arxiv.org/abs/2612.27495v1",
+  "source_url": "https://arxiv.org/abs/2612.27495v1",
+  "paper_page_path": "papers/arxiv/2612.27495v1/index.html"
+}

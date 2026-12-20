@@ -1,0 +1,64 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors introduce ProteinMoE, a 16-billion-parameter sparse mixture-of-experts protein language model pretrained on 1.2 trillion amino acids. They claim that it activates only 28% of parameters per amino acid, reduces computation by 67.7%, runs up to three times faster than dense models of comparable size, achieves state-of-the-art performance across over 2,800 tasks, and exhibits interpretable expert-level specialization.
+- **Visible evidence base** Abstract text only; no quantitative benchmarks, baselines, statistical analyses, or architectural details are visible
+- **Missing materials affecting confidence** Full methods, model architecture description, training data composition and preprocessing, evaluation task definitions and metrics, baseline model specifications, benchmark results tables, interpretability analyses, and code or model availability statements
+
+## Reviewer
+- **Overall assessment** The abstract presents an ambitious and potentially impactful contribution to protein representation learning. The core idea of applying sparse mixture-of-experts to protein language models is timely and aligns with current trends in efficient large-scale modeling. However, the abstract alone provides insufficient evidence to evaluate the validity of the central claims. Key quantitative assertions, such as the 67.7% computation reduction and state-of-the-art performance across 2,800 tasks, are presented without methodological context or supporting data. The interpretability claim is intriguing but lacks any demonstration of how expert-level specialization was assessed. The manuscript may represent a significant advance, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein function prediction, variant effect prediction, and protein design would be the primary audience. Researchers developing large-scale foundation models for biological sequences would also be interested in the efficiency and interpretability aspects. The work could attract attention from the broader machine learning community interested in sparse architectures and model interpretability, as well as from experimental biologists who rely on predictive tools for mutation analysis and protein engineering.
+- **Major strengths** The problem addressed is well-motivated, as dense protein language models face genuine scalability and interpretability challenges. The mixture-of-experts approach is a principled and currently relevant solution. The scale of the model and training data is substantial and suggests a serious engineering effort. The claim of intrinsic interpretability through expert specialization is conceptually appealing and could differentiate this work from purely performance-oriented models.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "ProteinMoE delivers state-of-the-art performance across over 2,800 tasks, including mutation effect prediction, protein property prediction and de novo sequence design."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract claims state-of-the-art performance across over 2,800 tasks without specifying which benchmarks, which baseline models were compared, what the evaluation metrics were, or how statistical significance was determined. The number of tasks is unusually large and raises questions about task heterogeneity, potential redundancy, and whether some tasks were used for training rather than held-out evaluation.
+  - **Why it matters** State-of-the-art performance is the central scientific claim of the work. Without a clear description of the evaluation protocol, baseline comparisons, and statistical treatment, the claim cannot be verified or reproduced. The unusually large task count also invites scrutiny regarding potential data leakage or benchmark selection bias.
+  - **Resolution test** Provide a detailed evaluation section listing all task categories, the specific datasets used, the baseline models and their configurations, the metrics employed, and the statistical tests applied. Clarify whether any of the 2,800 tasks overlap with the pretraining data distribution.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "it only uses 28% of its parameters per amino acid, reducing computation by 67.7% and running up to three times faster than dense models of the same size"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The computation reduction of 67.7% and the speedup of up to three times are presented as precise figures, but the abstract does not describe how these were measured. It is unclear whether the comparison is against a dense model with the same total parameter count, the same active parameter count, or a different architecture. The relationship between the 28% active parameter fraction and the 67.7% computation reduction is not self-evident, as routing overhead, load balancing, and communication costs in mixture-of-experts models can offset theoretical savings.
+  - **Why it matters** Efficiency claims are a primary selling point of the work. If the measurement methodology is not transparent, the reported figures could be misleading. The discrepancy between 28% active parameters and 67.7% computation reduction requires explanation, as a naive expectation would be a 72% reduction if computation scaled linearly with active parameters.
+  - **Resolution test** Specify the hardware, software, batch sizes, sequence lengths, and measurement protocols used for the efficiency benchmarks. Provide a breakdown of where computation is spent, including routing, expert computation, and communication. Clarify the exact architecture of the dense baseline used for comparison.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Interpretability and scientific importance
+  - **Claim pointer** "Expert-level activations also reveal coherent, hierarchical specialization, from biochemical motifs to protein family and structural signals, providing intrinsic interpretability without post hoc analysis."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The interpretability claim is central to the novelty of the work, but the abstract provides no information on how expert specialization was identified, quantified, or validated. Terms such as "coherent" and "hierarchical" are subjective without operational definitions. It is unclear whether the observed specialization was statistically tested against null expectations, whether it was consistent across different protein families, or whether it was reproducible across model runs.
+  - **Why it matters** If the interpretability claim is not rigorously supported, the work reduces to an efficiency improvement on existing architectures. The claim of "intrinsic interpretability without post hoc analysis" is strong and requires demonstration that the expert structure is stable, meaningful, and not an artifact of the routing mechanism.
+  - **Resolution test** Provide a dedicated interpretability analysis section with quantitative measures of expert specialization, statistical significance tests against random routing, visualization of expert activation patterns across protein families, and validation against known biochemical and structural annotations.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Model and data availability
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not mention whether the model, training code, or evaluation pipelines will be made publicly available.
+  - **Required correction** State in the abstract or methods whether the model and code will be released, and under what license.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** "diverse biological lineages"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The phrase "diverse biological lineages" is vague and does not specify the taxonomic coverage, the number of species, or the balance of the training data.
+  - **Required correction** Provide a summary of the training data composition, including the number of species, major taxonomic groups, and any filtering or deduplication steps.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** "de novo sequence design"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract lists de novo sequence design as one of the task categories, but it is unclear what evaluation metrics were used for design tasks and whether the generated sequences were experimentally validated or only assessed in silico.
+  - **Required correction** Clarify the evaluation protocol for design tasks and specify whether any experimental validation was performed.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, and R1-M3 are all blocking concerns. The performance claim, the efficiency claim, and the interpretability claim each require substantial additional evidence that is not present in the abstract. Without addressing these, the central contributions of the work cannot be assessed.
+- **Assessment against Nature-style criteria** Originality: The application of mixture-of-experts to protein language models is a reasonable extension of existing sparse architecture work, but the abstract does not clearly differentiate this from prior mixture-of-experts models in other domains or from existing sparse protein models. Scientific importance: If the claims hold, the work could be important for enabling larger and more interpretable protein models, but the importance is contingent on the validity of the performance and interpretability claims. Interdisciplinary readership: The work would appeal to computational biologists and machine learning researchers, but the abstract is written in a way that is accessible to both communities. Technical soundness: Not assessable from the abstract alone; the efficiency and performance figures require methodological detail. Readability for nonspecialists: The abstract is clearly written and avoids excessive jargon, making the core ideas accessible.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting and potentially valuable contribution, but the central quantitative and qualitative claims cannot be verified without the full manuscript. I would be supportive if the technical concerns regarding evaluation methodology, efficiency measurement, and interpretability validation are resolved in the full paper.

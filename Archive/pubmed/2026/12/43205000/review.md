@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full methods, figures, or supplementary data
+- **Shared manuscript claim summary** The authors report that Stevia rebaudiana leaf extract and its steviol glycosides (stevioside and rebaudioside-A) inhibit human insulin aggregation under physicochemical stress, preserve insulin structure and monomer solubility, reduce fibril length, bind spontaneously to insulin, and protect HepG2 cells from amyloid-induced cytotoxicity without affecting glucose uptake.
+- **Visible evidence base** Thioflavin-T kinetics, intrinsic tyrosine fluorescence, circular dichroism, native PAGE, DLS, TEM, isothermal titration calorimetry, docking and MD simulations, MTT assays, fluorescent imaging
+- **Missing materials affecting confidence** Full methods, experimental conditions (buffer, temperature, pH, incubation time), replicate numbers, statistical analysis details, representative images, simulation parameters, and raw data
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting application of steviol glycosides as protein-stabilizing agents, with a broad set of biophysical and cellular assays. However, the evidence as summarized is insufficient to fully establish the mechanistic claims, particularly regarding the molecular basis of inhibition, the specificity of the effect, and the cytoprotective mechanism. Several quantitative claims lack statistical context, and the relationship between in vitro aggregation inhibition and cellular outcomes is not clearly delineated.
+- **Who would be interested in the results, and why** Researchers in protein misfolding and aggregation, particularly those studying amyloid-related disorders; investigators in biopharmaceutical formulation science interested in excipients that prevent protein aggregation; and scientists exploring non-nutritive plant-derived compounds for therapeutic or stabilizer applications.
+- **Major strengths** The study employs a complementary suite of biophysical techniques (ThT fluorescence, CD, DLS, TEM, ITC) to characterize the anti-aggregation effect. The inclusion of both extract and purified glycosides allows comparison of complex mixture versus defined compounds. The cellular assays extend the relevance beyond purely biophysical observations. The computational component (docking and MD) provides a plausible structural rationale for the observed interactions.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Quantitative rigor and statistical support
+  - **Claim pointer** The abstract claims dose-dependent inhibition, specific percentage reductions in lag phase (291%), aggregation rate (50%, 62%, 53%), monomer retention (74 +/- 4%, 97 +/- 3%), and fibril length reduction (192 +/- 15 nm, 318 +/- 47 nm).
+  - **Evidence pointer** Thioflavin-T assays, native PAGE, DLS, TEM; location not provided
+  - **Concern** The abstract reports numerical values with standard deviations or percentages but does not provide information on the number of independent replicates, statistical tests used, or significance thresholds. Without this context, it is impossible to assess whether the observed differences are statistically robust or within experimental noise.
+  - **Why it matters** The central claim of the paper is that steviol glycosides inhibit insulin aggregation. If the quantitative differences are not statistically validated, the conclusion is not supported. The lag phase extension to 291% and rate reductions are specific numbers that require error bars and significance testing to be meaningful.
+  - **Resolution test** Provide replicate numbers, error estimates for all reported values, and appropriate statistical comparisons (e.g., ANOVA or t-tests with multiple comparison correction) between control and treatment groups.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Mechanistic specificity
+  - **Claim pointer** The abstract states that docking and MD simulations indicate interactions of steviol glycosides with amyloidogenic motifs of HI, and that ITC demonstrates spontaneous interaction (DeltaG = -17.9 kJ mol(-1)).
+  - **Evidence pointer** ITC, docking, MD simulations; location not provided
+  - **Concern** The abstract does not specify which amyloidogenic motifs were identified, the binding affinity (Kd) from ITC, the stoichiometry of binding, or the simulation timescale and force field used. The single DeltaG value is insufficient to establish a specific molecular mechanism. It is unclear whether the interaction is with the native monomer, partially unfolded intermediates, or fibril ends.
+  - **Why it matters** The claim of a "molecular function" and a basis for further investigation rests on the specificity of the interaction. Without identifying the binding site and demonstrating that this interaction directly perturbs the aggregation pathway, the mechanism remains speculative.
+  - **Resolution test** Report ITC-derived Kd and stoichiometry, identify the specific residues or regions of insulin involved in binding from docking and MD, and show that mutation or competition at these sites abolishes the inhibitory effect.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Cellular relevance and mechanism
+  - **Claim pointer** The abstract claims MTT assays and fluorescent imaging in HepG2 cells showed up to 85% viability with the compounds, with no significant differences in glucose uptake compared to native HI.
+  - **Evidence pointer** MTT assays, fluorescent imaging; location not provided
+  - **Concern** The abstract does not clarify whether the cytoprotective effect was tested against insulin aggregates (pre-formed or co-incubated), what concentration of aggregates was used, or whether the compounds alone had any effect on cell viability. The glucose uptake result is mentioned but its relevance to the anti-aggregation claim is unclear.
+  - **Why it matters** The title claims prevention of amyloid-induced cytotoxicity, but the abstract does not explicitly show that the compounds rescue cells from aggregate-induced death. The 85% viability figure needs a control (e.g., cells treated with aggregates alone) to demonstrate a protective effect.
+  - **Resolution test** Include data showing viability of cells treated with insulin aggregates alone versus aggregates plus compounds, with statistical comparison. Clarify the experimental design for glucose uptake and its connection to the aggregation story.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of terminology
+  - **Affected element** "Comp(2)" and "Comp(3)" nomenclature
+  - **Evidence pointer** Abstract, first paragraph
+  - **Issue** The use of "Comp(2)" and "Comp(3)" without prior definition in the abstract is confusing. The compounds are named in the text but the numbering is not intuitive.
+  - **Required correction** Define the compounds explicitly in the abstract (e.g., "stevioside (compound 2)" and "rebaudioside-A (compound 3)") or use the full names throughout.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Data presentation
+  - **Affected element** Fibril length measurements
+  - **Evidence pointer** TEM and DLS results; location not provided
+  - **Issue** The abstract reports fibril length reduction from 1-2 mum to 192 +/- 15 nm and 318 +/- 47 nm, but it is unclear whether these are mean values with standard deviation or standard error, and how many fibrils were measured.
+  - **Required correction** Specify the statistical measure used and the number of measurements. Consider reporting a distribution rather than a single mean.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness of methods
+  - **Affected element** Physicochemical stress conditions
+  - **Evidence pointer** Abstract, first paragraph
+  - **Issue** The abstract states "under physicochemical stress" but does not specify the conditions (e.g., temperature, pH, agitation, concentration of insulin).
+  - **Required correction** Briefly state the stress conditions in the abstract or ensure they are clearly described in the full methods.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (statistical support), R1-M2 (mechanistic specificity), R1-M3 (cellular protection evidence)
+- **Assessment against Nature-style criteria** Originality: moderate. The use of steviol glycosides as anti-aggregation agents is a novel application, but the general concept of small molecules inhibiting insulin aggregation is well established. Scientific importance: potentially relevant to both amyloid disease research and biopharmaceutical formulation, but the abstract does not demonstrate a significant advance over existing knowledge. Interdisciplinary readership: the work spans biophysics, biochemistry, and cell biology, which could appeal to a broad audience, but the abstract is too specialized in its current form. Technical soundness: the suite of methods is appropriate, but the lack of statistical detail and mechanistic depth undermines confidence. Readability for nonspecialists: the abstract is dense with technical terms and numbers, making it difficult for a general scientific audience to grasp the key findings.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible and potentially interesting finding, but the lack of statistical context, mechanistic detail, and clear cellular protection data prevents a definitive assessment. Supportive if the technical concerns are resolved in the full manuscript.
+
+## Risk / unsupported claims
+- The claim that steviol glycosides interact with "amyloidogenic motifs" of insulin is not supported by the abstract alone, as no specific motifs or binding sites are identified.
+- The claim of "no significant differences in glucose uptake" is unverifiable without statistical details or a clear rationale for its inclusion.
+- The cytoprotective claim in the title ("prevent amyloid-induced cytotoxicity") is not directly supported by the abstract, which reports viability with the compounds but does not explicitly show rescue from aggregate-induced toxicity.
+- The DeltaG value from ITC is presented without associated errors or binding constants, making the thermodynamic claim incomplete.

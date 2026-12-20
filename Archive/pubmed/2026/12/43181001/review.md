@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full methods, figures, tables, or supplementary data
+- **Shared manuscript claim summary** The authors use molecular docking and molecular dynamics simulations to show that the binding site of a ligand on an amyloid-beta40 fibril determines the extent of fibril destabilization, with binding to the hydrophobic core (Site II) producing the most stable ligand-fibril complex yet also inducing specific structural perturbations, expanded conformational motions, and a shift toward unstable states.
+- **Visible evidence base** Abstract text only; no quantitative data, simulation parameters, or structural analyses are provided
+- **Missing materials affecting confidence** Full methods, force field parameters, simulation timescales, docking protocols, convergence criteria, all figures and tables, statistical analyses, and any validation or control simulations
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and potentially interesting computational hypothesis, namely that ligand binding site location modulates amyloid fibril destabilization. However, the current evidence base is insufficient to evaluate the technical soundness of the simulations or the robustness of the conclusions. Several statements appear internally inconsistent, and key quantitative results are absent. The work may be of interest to the computational biophysics and protein aggregation communities, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers studying amyloid aggregation and fibril disruption, computational chemists and biophysicists interested in protein-ligand interactions, and medicinal chemists exploring small molecule modulators of amyloid toxicity. The hypothesis that binding site location is a decisive factor could inform future drug design strategies, though experimental validation is explicitly acknowledged as pending.
+- **Major strengths** The research question is focused and mechanistically relevant. The combination of docking, MD, MM-PBSA, PCA, and FEL analyses represents a standard and potentially powerful computational workflow. The authors explicitly acknowledge the need for experimental validation, which is appropriate.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Internal consistency
+  - **Claim pointer** The abstract states that binding to Site II results in the most stable configuration, yet also claims that ligand binding expands fibril motions and drives the structure toward open and unstable states.
+  - **Evidence pointer** Abstract, results section (location not provided)
+  - **Concern** These two statements are in direct tension. A stable ligand-fibril complex does not necessarily imply a stable fibril, but the abstract does not clarify how a more stable binding configuration leads to greater fibril destabilization. The mechanistic link between binding affinity and structural disruption is not explained.
+  - **Why it matters** The central hypothesis depends on this distinction. Without a clear articulation of how binding stability relates to fibril destabilization, the reader cannot assess whether the conclusions follow from the data.
+  - **Resolution test** Provide a quantitative comparison of binding free energies and fibril stability metrics (e.g., RMSD, Rg, SASA) for each site, and explicitly discuss how a more stable binding pose can promote unfolding.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that specific structural alterations at Site II, including rearrangement of the hydrogen-bonding network and changes in salt bridges (Asp23-Lys28), were revealed.
+  - **Evidence pointer** Abstract, results section (location not provided)
+  - **Concern** No quantitative data are provided to support these claims. No values for hydrogen bond occupancies, salt bridge distances, or secondary structure percentages are given. The reader cannot verify the magnitude or significance of these changes.
+  - **Why it matters** These structural details are the core mechanistic evidence for the hypothesis. Without numbers, the claims are unverifiable.
+  - **Resolution test** Include specific values with uncertainties, and state the statistical significance of differences between binding sites and any control simulations.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical completeness
+  - **Claim pointer** The study uses molecular docking and MD simulations to reach its conclusions.
+  - **Evidence pointer** Abstract, methods (location not provided)
+  - **Concern** No methodological details are provided. The force field, water model, simulation length, number of replicas, docking scoring function, and convergence criteria are all absent. Without these, the reliability of the simulations cannot be assessed.
+  - **Why it matters** Computational results are highly sensitive to these choices. The absence of this information prevents any assessment of technical soundness.
+  - **Resolution test** Provide full methods, including software versions, parameters, and validation of simulation convergence.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The term "toxic fibrils" is used without definition or citation. Fibril toxicity is context dependent and not universally accepted.
+  - **Required correction** Clarify the intended meaning or cite relevant literature.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Precision
+  - **Affected element** Residue range
+  - **Evidence pointer** Abstract, results section
+  - **Issue** The abstract refers to "key residues (31-36)" without specifying which chain or why this range is key.
+  - **Required correction** Provide context for the residue numbering and justify the selection.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Comparison across sites
+  - **Evidence pointer** Abstract, results section
+  - **Issue** The abstract focuses on Site II but does not describe what happens at Sites I and III beyond stating that efficacy is location dependent.
+  - **Required correction** Briefly summarize the outcomes for all three sites to support the comparative claim.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3
+- **Assessment against Nature-style criteria** Originality: moderate. The idea that binding site location matters is not entirely new, but the specific focus on Abeta40 and the combination of analyses may offer a fresh angle. Scientific importance: potentially relevant to amyloid drug design, but the impact is limited without experimental validation. Interdisciplinary readership: likely to appeal to computational biophysicists and structural biologists, but the abstract is too technical and lacks context for a broader audience. Technical soundness: not assessable from the abstract alone. Readability for nonspecialists: poor. The abstract assumes familiarity with MD, MM-PBSA, PCA, FEL, and amyloid fibril structure, and does not explain these concepts.
+- **Recommendation posture** Currently not established from the provided evidence. The hypothesis is interesting, but the abstract contains internal inconsistencies and lacks the quantitative and methodological detail needed to evaluate the claims. A revised manuscript with full methods, quantitative results, and a clearer mechanistic narrative could change this assessment.
+
+## Risk / unsupported claims
+- The claim that binding to Site II results in the most stable configuration is unsupported without binding free energy values.
+- The claim that ligand binding expands fibril motions and drives the structure toward unstable states is unsupported without quantitative PCA or FEL data.
+- The claim that specific structural alterations occur at Site II is unsupported without hydrogen bond, salt bridge, or secondary structure data.
+- The claim that the ligand's binding orientation is a decisive factor in fibril destabilization is an interpretation that cannot be evaluated from the abstract alone.
+- The overall relevance to Alzheimer's disease is asserted but not substantiated with any biological context or experimental correlation.

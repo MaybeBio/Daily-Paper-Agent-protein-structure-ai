@@ -1,0 +1,95 @@
+## Review setup
+- **Input scope** Full manuscript text including abstract, introduction, results, discussion, materials and methods, and conclusion. Figures and supplementary materials referenced but not provided.
+- **Assessment boundary** Scientific validity, methodological soundness, interpretability of results, and alignment of claims with evidence as presented in the supplied text. No assessment of editorial fit or journal policy.
+- **Shared manuscript claim summary** The authors present a Structure-based Knowledge Identification (SKI) framework that integrates ligand-derived substructure enrichment, pyranose binding environment profiling, and geometric pocket analysis to predict off-target proteins of SGLT2 inhibitors across the human proteome. They report identification of conserved molecular recognition features and prioritize candidate off-targets including concentrative Na+-nucleoside cotransporter 3, cytosolic β-glucosidase, and galactose mutarotase, with molecular docking providing supporting evidence.
+- **Visible evidence base** Text descriptions of results including statistical analyses (odds ratio, Pearson correlation), structural analyses of hSGLT2 and vSGLT complexes, docking studies with iGEMDOCK, and pocket size measurements with CASTp. Data set sizes are reported (1578 hSGLT2i, 1573 pyranose LBSs, 280 hSGLT2-related structures). Figures S1–S4 and Tables S1–S2 are referenced but not visible.
+- **Missing materials affecting confidence** All figures and supplementary tables are referenced but not provided. Numerical results of the scoring function performance comparison (Figure 4B) are not described in text. Docking scores and interaction details are summarized qualitatively without quantitative reporting. Validation set composition and performance metrics are not fully described.
+
+## Reviewer
+- **Overall assessment** The manuscript presents a conceptually interesting approach to off-target prediction that addresses a genuine gap: the primary target of SGLT2 inhibitors has limited structural coverage, and conventional similarity-based methods may miss structurally unrelated off-targets. The integration of ligand-centric and structure-centric features into a unified scoring scheme is a reasonable strategy. However, the evidence as presented is insufficient to establish that the framework performs robustly. Key validation metrics are missing, the comparison against existing methods is not described quantitatively, and the docking results are reported only qualitatively. The biological relevance of the prioritized candidates is plausible but not experimentally supported. The manuscript would benefit from clearer reporting of validation procedures, quantitative performance measures, and a more critical discussion of limitations.
+- **Who would be interested in the results, and why** Computational pharmacologists and medicinal chemists working on off-target prediction and polypharmacology would find the framework of interest. Researchers studying SGLT2 inhibitor pharmacology, particularly those investigating pleiotropic effects in cardiovascular and renal disease, may find the candidate off-target list useful for generating hypotheses. The methodological approach may also interest structural bioinformaticians developing binding-site comparison tools.
+- **Major strengths** The manuscript addresses a relevant problem with a practical motivation. The framework is interpretable, combining chemically meaningful features rather than relying on black-box machine learning. The use of multiple data sources (BindingDB, PDB, structural alignments) is appropriate. The identification of conserved aromatic stacking and O4-centered hydrogen bonding as key recognition features is chemically sensible and consistent with known carbohydrate recognition principles.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validation and benchmarking
+  - **Claim pointer** The SKI framework "showed better performance than the individual components alone" and can effectively prioritize off-target candidates.
+  - **Evidence pointer** Results section "Identification of Off-Target Candidates Using the Knowledge-Based Scoring Model", Figure 4B (not provided)
+  - **Concern** The claim of superior performance of the integrated score over individual components is stated but no quantitative performance metrics are reported in the text. It is unclear what metric was used (e.g., enrichment factor, AUC, precision at a given cutoff), how the evaluation set was constructed, and whether the comparison was statistically meaningful. Without these details, the advantage of the integrated approach cannot be assessed.
+  - **Why it matters** The central contribution of the manuscript is the integrated scoring scheme. If its advantage over simpler approaches is not rigorously demonstrated, the value of the framework over existing methods is not established.
+  - **Resolution test** Provide quantitative performance metrics (e.g., ROC curves, enrichment plots, precision-recall) comparing the integrated score against each individual component and against standard baseline methods (e.g., sequence similarity, global structure similarity). Report confidence intervals or statistical tests for the differences.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validation set composition and ground truth
+  - **Claim pointer** The verification set was used to assess the possibility of each LBS to bind gliflozins, and proteins with efficacy below 20 μM were included as positive controls.
+  - **Evidence pointer** Materials and Methods section "Composition of the Verification Set"
+  - **Concern** The verification set is described as containing 22 unique proteins across five species, but the text does not report how many of these were used as positive controls, how many LBSs were evaluated, or how the negative set was defined. The 20 μM threshold for positive classification is not justified. Critically, the manuscript does not report the performance of the SKI score on this verification set, so the reader cannot determine whether the framework successfully distinguishes known gliflozin-binding proteins from non-binders.
+  - **Why it matters** A prediction framework is only as credible as its validation. Without a clear description of the ground truth and reported performance on it, the predictive power of SKI is unsubstantiated.
+  - **Resolution test** Clearly describe the verification set composition, including the number of positive and negative LBSs, the source of negative examples, and the rationale for the 20 μM threshold. Report sensitivity, specificity, and enrichment statistics for the SKI score on this set.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Docking evidence quality
+  - **Claim pointer** "Molecular docking further supported the presence of conserved interaction patterns in these candidates that are consistent with gliflozin recognition."
+  - **Evidence pointer** Results section "Identification of Off-Target Candidates Using the Knowledge-Based Scoring Model", Figures 4C–E (not provided)
+  - **Concern** The docking results are described only qualitatively. No docking scores, binding energies, or comparison against decoy poses are reported. It is unclear whether the docking poses for the prioritized candidates are energetically favorable relative to alternative poses or relative to docking into unrelated proteins. The selection of the "representative pose" based on consistency with SKI features introduces potential circularity, as the same features are used both to prioritize candidates and to select favorable poses.
+  - **Why it matters** Docking is used as supporting evidence for the biological plausibility of the predicted off-targets. Without quantitative rigor, this support is weak and potentially biased.
+  - **Resolution test** Report docking scores for the prioritized candidates, compare them against docking into a set of negative control proteins, and provide an objective criterion for pose selection that does not rely on the features being validated.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Candidate prioritization and ranking
+  - **Claim pointer** The framework "prioritized 15 candidate off-target proteins" and the top-ranked candidates include CNT3, cytosolic β-glucosidase, and galactose mutarotase.
+  - **Evidence pointer** Results section "Identification of Off-Target Candidates Using the Knowledge-Based Scoring Model", Figure 4A (not provided)
+  - **Concern** The manuscript does not report the full list of 15 candidates, their scores, or the distribution of scores across all 8232 precandidates. It is unclear how distinct the top candidates are from the rest of the distribution, and whether the prioritization is robust to reasonable variations in the scoring parameters or the data set composition.
+  - **Why it matters** The practical utility of the framework depends on its ability to produce a focused, reliable candidate list. Without information on score distributions and robustness, the prioritization cannot be evaluated.
+  - **Resolution test** Provide the full ranked list of candidates with scores, show the score distribution, and perform a sensitivity analysis varying key parameters (e.g., pocket size cutoff, weighting factors) to demonstrate stability of the top candidates.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Data set construction
+  - **Evidence pointer** Materials and Methods section "Data Set Preparation"
+  - **Issue** The description of the negative compound set selection states that 718 compounds were chosen based on heavy atom count similarity, but the exact procedure for ensuring "structural diversity" is not specified. The criteria for excluding compounds from the initial 990 are not described.
+  - **Required correction** Specify the exact filtering steps and any additional criteria used to select the 718 negative compounds.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Methodological clarity
+  - **Affected element** Pocket size threshold
+  - **Evidence pointer** Results section "Analysis of the Pocket Size for hSGLT2i Binding"
+  - **Issue** The choice of the 6 Å radius over the 8 Å radius is justified by "more consistent relationship with ligand occupancy," but the quantitative basis for this conclusion is not presented. The derivation of the 442 Å2 threshold as 0.9 times 491 Å2 is described, but the rationale for the 0.9 factor is not explained.
+  - **Required correction** Provide the data supporting the choice of 6 Å over 8 Å, and justify the 0.9 scaling factor or acknowledge it as an arbitrary safety margin.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Biological interpretation
+  - **Affected element** Discussion of candidate off-targets
+  - **Evidence pointer** Discussion section
+  - **Issue** The discussion of cytosolic β-glucosidase mentions prior work on trans-piceid hydrolysis, but the connection to SGLT2 inhibitor pharmacology is not developed. The potential functional consequences of the predicted off-target interactions are not discussed for any of the prioritized candidates.
+  - **Required correction** Expand the discussion to address the potential biological and clinical implications of the predicted off-targets, including whether the predicted interactions would be expected to be agonistic, antagonistic, or modulatory.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Technical detail
+  - **Affected element** Scoring function description
+  - **Evidence pointer** Materials and Methods section "Scoring Function for Prioritizing Off-Target hSGLT2i Candidates"
+  - **Issue** The scoring function equations contain notation that is difficult to parse, particularly the piecewise definition of S ski and the subscript conventions. The weighting coefficient α is defined as 32.45, but the text does not explain how this value was derived.
+  - **Required correction** Clarify the notation and provide a clear derivation or justification for the value of α.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Figure references
+  - **Evidence pointer** Throughout Results
+  - **Issue** Multiple figure references (Figures 1–4) are made without the figures being available for review. Some figure panels are referenced in the text but not described in sufficient detail to understand the presented data.
+  - **Required correction** Ensure that all key quantitative results are also reported in the text or tables, so that the main claims can be evaluated independently of the figures.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (validation metrics missing), R1-M2 (verification set performance not reported), R1-M3 (docking evidence lacks quantitative rigor). These are the primary technical issues that prevent the current evidence from supporting the manuscript's claims.
+- **Assessment against Nature-style criteria** Originality: The approach of combining ligand substructure analysis with binding-site environment profiling is a reasonable contribution, though the individual components are not novel. The application to SGLT2 inhibitors with limited structural coverage is a sensible use case. Scientific importance: The potential to identify off-targets of a widely prescribed drug class is clinically relevant, but the manuscript does not yet demonstrate that the predictions are biologically meaningful. Interdisciplinary readership: The work sits at the interface of structural biology, cheminformatics, and pharmacology, and would appeal to a specialized audience. Technical soundness: The methodology is described in reasonable detail, but the lack of quantitative validation and benchmarking is a significant weakness. Readability for nonspecialists: The manuscript is generally clearly written, though the scoring function description could be more accessible. Overall, the manuscript does not currently meet the standard of evidence required for a high-impact general journal, though it may be suitable for a specialized journal after substantial revision.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framework is promising and the problem is worth addressing, but the manuscript requires substantial additional validation, quantitative reporting, and methodological clarification before the claims can be considered supported.
+
+## Risk / unsupported claims
+- The claim that the integrated S ski score "showed better performance than the individual components alone" is unsupported, as no quantitative performance comparison is reported.
+- The claim that molecular docking "supported the presence of conserved interaction patterns" is weakly supported, as docking results are described only qualitatively without scores or statistical comparison.
+- The prioritization of 15 candidate off-target proteins is not evaluable without the full ranked list and score distributions.
+- The biological relevance of the prioritized candidates (CNT3, cytosolic β-glucosidase, galactose mutarotase) is speculative, as no experimental validation is presented.
+- The statement that the 6 Å radius "better captured the local binding space" is not quantitatively justified.
+- The derivation of the 442 Å2 threshold relies on an unexplained 0.9 scaling factor.

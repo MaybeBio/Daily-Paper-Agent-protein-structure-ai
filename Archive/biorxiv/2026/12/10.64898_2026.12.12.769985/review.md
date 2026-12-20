@@ -1,0 +1,114 @@
+## Review setup
+
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract, assessed against the stated benchmark results and methodological descriptions
+- **Shared manuscript claim summary** The authors introduce IterFold-v0.8, a biomolecular structure predictor that achieves state-of-the-art performance on antibody-antigen interface prediction, enables de novo design of single-domain antibodies against GPCR targets with high first-round hit rates, and reconstructs large protein assemblies from predicted subcomplexes with high global TM-scores, thereby providing a common foundation for protein design and virtual-cell modeling
+- **Visible evidence base** Abstract text only, including benchmark comparisons against IsoDDE, OpenDDE, Chai-2, and Claude-optimized Big mode, plus reported success rates and TM-scores
+- **Missing materials affecting confidence** Full manuscript, methods section, benchmark definitions, dataset descriptions, statistical analyses, model architecture details, experimental validation protocols, and all figures and tables
+
+## Reviewer
+
+- **Overall assessment** The abstract presents a broad and ambitious set of claims spanning interface prediction, antibody design, and large assembly reconstruction. The reported numbers are impressive, but the abstract alone provides insufficient methodological detail to evaluate the validity of the benchmarks, the statistical significance of the improvements, or the generalizability of the approach. The comparison against "Claude-optimized Big mode" is unusual and raises questions about the appropriateness of the baseline. The connection between the three application areas is asserted rather than demonstrated. The abstract would benefit from clearer articulation of the underlying method and its novelty relative to existing approaches.
+- **Who would be interested in the results, and why** Computational structural biologists working on protein-protein interaction prediction, protein engineers and antibody designers, researchers in integrative structural biology, and those developing virtual-cell simulation frameworks would find these results relevant. The claimed improvements in interface prediction accuracy and assembly reconstruction could have practical implications for therapeutic antibody development and cellular modeling.
+- **Major strengths** The abstract reports concrete quantitative results across multiple application domains. The antibody design results against GPCR targets, including a target lacking an experimental structure, are potentially impactful. The scale of the largest assembly reconstruction (216 chains, 183,600 residues) exceeds previously reported systems and could represent a technical advance.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "IterFold-v0.8 achieves a top-ranked success rate of 77.4% on the FoldBench antibody-antigen benchmark (DockQ ≥ 0.23), compared with 75.6% for IsoDDE and 70.0% for OpenDDE"
+  - **Evidence pointer** Abstract, benchmark comparison
+  - **Concern** The abstract reports a 1.8 percentage point improvement over IsoDDE and a 7.4 percentage point improvement over OpenDDE on the FoldBench benchmark. No statistical significance testing, confidence intervals, or information about the number of test cases is provided. The DockQ threshold of 0.23 is unusually low and its selection rationale is not explained.
+  - **Why it matters** Without statistical context, the reported differences may fall within expected variance for the benchmark. The choice of a low DockQ threshold could inflate apparent success rates and obscure meaningful differences at higher quality thresholds.
+  - **Resolution test** Provide the number of benchmark cases, per-case results, statistical significance testing (e.g., bootstrap or paired tests), and a justification for the DockQ threshold. Report results across multiple DockQ thresholds to demonstrate robustness.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "IterFold-v0.8 predicts 43.1% of interfaces with high accuracy (DockQ ≥ 0.80), substantially outperforming the other leading models evaluated at this threshold"
+  - **Evidence pointer** Abstract, high-accuracy benchmark comparison
+  - **Concern** The abstract states that IterFold outperforms other models at DockQ ≥ 0.80 but does not report the corresponding values for IsoDDE and OpenDDE at this threshold. The magnitude of the improvement is therefore not quantifiable from the provided information.
+  - **Why it matters** The claim of "substantially outperforming" requires the comparator values to be meaningful. Without them, the reader cannot assess whether the improvement is marginal or large.
+  - **Resolution test** Report the DockQ ≥ 0.80 values for all evaluated models in the same benchmark.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "achieving a first-round hit rate of 56.0% (65 of 116 designs)"
+  - **Evidence pointer** Abstract, antibody design results
+  - **Concern** The definition of a "hit" is not provided. No information is given about the assay used, the threshold for binding, the number of designs per target, or the per-target hit rates. The comparison to Chai-2 rates is presented as a ratio ("approximately 6 times" and "20 times") without the absolute Chai-2 values or the experimental conditions under which those published rates were obtained.
+  - **Why it matters** Hit rate definitions vary widely in antibody discovery and directly affect the reported numbers. Without a clear definition and per-target breakdown, the practical significance of the 56.0% rate cannot be evaluated.
+  - **Resolution test** Define the hit criteria, provide per-target design counts and hit rates, describe the binding assay, and report the absolute Chai-2 comparator rates with their original experimental contexts.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Compared with published results from Anthropic's Claude-optimized Big mode, IterFold achieved higher global TM-scores for both the p97 double hexamer (0.982 versus 0.54) and the PA28-capped proteasome (0.995 versus 0.69)"
+  - **Evidence pointer** Abstract, assembly reconstruction comparison
+  - **Concern** The comparison baseline is described as "Anthropic's Claude-optimized Big mode," which is not a standard benchmark in structural biology. The nature of this baseline, its methodology, and whether it represents a fair or meaningful comparison for protein assembly reconstruction is unclear. The abstract does not explain why this particular baseline was chosen over established methods in the field.
+  - **Why it matters** Comparisons against non-standard baselines can be misleading. The reader cannot assess whether the reported improvements reflect genuine advances or an artifact of the chosen comparator.
+  - **Resolution test** Provide details of the Big mode methodology, justify its selection as a baseline, and include comparisons against established assembly prediction methods.
+  - **Concern ID** R1-M5
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Originality
+  - **Claim pointer** "IterFold-v0.8 thus provides a common molecular interaction foundation for protein design and virtual-cell modeling"
+  - **Evidence pointer** Abstract, concluding claim
+  - **Concern** The abstract does not describe the underlying method of IterFold-v0.8. No information is provided about the model architecture, training data, or how it differs from existing approaches such as AlphaFold, RoseTTAFold, or the IsoDDE and OpenDDE baselines mentioned. The claim of providing a "common foundation" is an assertion without supporting methodological evidence.
+  - **Why it matters** Without understanding what IterFold-v0.8 actually is, the reader cannot assess its novelty or its potential contribution to the field. The claim of a common foundation for two distinct application areas requires demonstration that the same model or method underlies both.
+  - **Resolution test** Describe the model architecture, training procedure, and how the same framework is applied to interface prediction, antibody design, and assembly reconstruction.
+  - **Concern ID** R1-M6
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** "Starting from these reconstructed assemblies could substantially shorten molecular dynamics sampling times, making local virtual-cell simulations computationally feasible"
+  - **Evidence pointer** Abstract, virtual-cell simulation claim
+  - **Concern** This claim is speculative and not supported by any data presented in the abstract. No simulation times, comparisons of sampling efficiency, or feasibility demonstrations are provided.
+  - **Why it matters** The claim of computational feasibility for virtual-cell simulations is a strong statement that requires quantitative support. Without it, this part of the abstract reads as conjecture rather than a demonstrated result.
+  - **Resolution test** Provide data showing reduced sampling times when starting from reconstructed assemblies, or clearly label this as a future direction rather than a demonstrated outcome.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract, first sentence
+  - **Evidence pointer** Abstract, opening statement
+  - **Issue** The opening sentence about protein design and cellular machines is somewhat abstract and does not immediately convey the specific problem being addressed.
+  - **Required correction** Consider a more direct opening that states the problem of predicting biomolecular interaction geometry from sequence.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract, GPCR target description
+  - **Evidence pointer** Abstract, antibody design section
+  - **Issue** The abstract mentions "four challenging human G protein-coupled receptors (GPCR)" without naming them or explaining why they are challenging.
+  - **Required correction** Name the targets and briefly state the specific challenges they present for antibody design.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract, benchmark naming
+  - **Evidence pointer** Abstract, FoldBench benchmark
+  - **Issue** The benchmark name "FoldBench" is introduced without context. It is unclear whether this is an established benchmark or a new one introduced by the authors.
+  - **Required correction** Clarify whether FoldBench is a pre-existing benchmark or introduced in this work, and cite it appropriately.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract, model naming
+  - **Evidence pointer** Abstract, model comparisons
+  - **Issue** The models "IsoDDE" and "OpenDDE" are mentioned without any description of what they are or why they were chosen as comparators.
+  - **Required correction** Briefly describe these models and their relevance as baselines.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract, assembly reconstruction section
+  - **Evidence pointer** Abstract, assembly results
+  - **Issue** The transition from antibody design to assembly reconstruction is abrupt and the connection between these applications is not explained.
+  - **Required correction** Add a bridging sentence that explains how the same underlying method applies to both problems.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4, R1-M5, R1-M6
+- **Assessment against Nature-style criteria** Originality: The abstract does not describe the method, so the originality of the approach cannot be assessed. Scientific importance: The potential applications in antibody design and assembly reconstruction are significant, but the importance is not yet established without methodological detail and rigorous validation. Interdisciplinary readership: The results could appeal to structural biologists, protein engineers, and computational biologists, but the abstract assumes familiarity with specialized benchmarks and metrics. Technical soundness: The reported numbers lack statistical context, comparator details, and methodological transparency, so technical soundness cannot be evaluated from the abstract alone. Readability for nonspecialists: The abstract is generally accessible but contains unexplained terms and abrupt transitions between topics.
+
+## Risk / unsupported claims
+- The claim of providing a "common molecular interaction foundation" for protein design and virtual-cell modeling is unsupported without a description of the underlying method.
+- The claim that reconstructed assemblies "could substantially shorten molecular dynamics sampling times" is speculative and not supported by data in the abstract.
+- The comparison against "Anthropic's Claude-optimized Big mode" is not a standard baseline and its appropriateness cannot be evaluated.
+- The reported hit rate of 56.0% for antibody designs is not interpretable without a definition of "hit" and per-target breakdown.
+- The improvement at DockQ ≥ 0.80 is claimed but comparator values are not provided.
+- The statistical significance of the FoldBench performance differences is not reported.

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning RNA Structural Primitives for 3D Modeling amid Structure Scarcity. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Learning RNA Structural Primitives for 3D Modeling amid Structure Scarcity.</h1>
+      <div class="meta">Xiong, Yiduo; Zhang, Yi; Ou, Xiujuan; Xiao, Yi</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of chemical information and modeling</span>
+        · 2026-12-14
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43183047/">原文</a>
+      </div>
+      <p class="one-liner">该文针对RNA三维结构稀缺问题，提出在基序层面用深度学习扩展可复用模板库并组装全局结构，虽对象为RNA而非蛋白质，但其模板生成与组装框架可迁移至蛋白质结构建模，具有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Accurate modeling of RNA three-dimensional (3D) structures remains challenging: end-to-end approaches are constrained by the scarcity of full-length structures, whereas template-assembly approaches are limited by incomplete template coverage. Here, we address the coverage bottleneck by applying deep learning at the motif level to expand a reusable 3D template library. Rather than directly predicting a complete RNA fold, the model generates templates for motifs extracted from large secondary-structure resources. For a target RNA, its secondary structure is decomposed into motifs, candidate templates are retrieved from experimental and predicted libraries using sequence-similarity thresholds, and a global structure is assembled. Templates are generated on demand for motifs without suitable matches, and optional refinement addresses challenging topologies. On a benchmark of 53 nonredundant RNAs, the resulting workflow improves global structure prediction accuracy while remaining computationally efficient on a CPU. These results suggest that scalable template-library expansion can turn template assembly into a practical alternative to data-hungry end-to-end regression.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">RNA三维（3D）结构的精确建模仍具挑战性：端到端方法受限于全长结构的稀缺性，而模板组装方法则受限于模板覆盖不完整。在此，我们通过在基序水平上应用深度学习来扩展可复用的3D模板库，从而解决覆盖瓶颈问题。该模型并非直接预测完整的RNA折叠，而是为从大型二级结构资源中提取的基序生成模板。对于目标RNA，其二级结构被分解为基序，候选模板通过序列相似性阈值从实验和预测库中检索，并组装出全局结构。对于无合适匹配的基序，按需生成模板，可选的优化步骤处理具有挑战性的拓扑结构。在53个非冗余RNA的基准测试中，所提出的工作流程提高了全局结构预测准确性，同时在CPU上保持计算效率。这些结果表明，可扩展的模板库扩展可将模板组装转变为数据密集型端到端回归的实用替代方案。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Learning RNA Structural Primitives for 3D Modeling amid Structure Scarcity</li>
+<li><strong>作者与单位</strong>：Xiong, Yiduo; Zhang, Yi; Ou, Xiujuan; Xiao, Yi（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Journal of Chemical Information and Modeling</li>
+<li><strong>年份</strong>：2026-12-14</li>
+<li><strong>论文类型</strong>：方法学（深度学习 + 模板组装）</li>
+<li><strong>领域</strong>：RNA 3D 结构预测</li>
+<li><strong>关键词</strong>：RNA 3D modeling, motif-level deep learning, template library expansion, secondary structure decomposition, template assembly</li>
+<li><strong>DOI/arXiv 号</strong>：10.1021/acs.jcim.6c03213</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：53 个非冗余 RNA 基准集；实验与预测模板库（来源未详述）</li>
+<li><strong>阅读日期</strong>：2026-12-14</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质/核酸结构相关计算研究 × AI 方法」中的结构预测分支，但聚焦 RNA 而非蛋白质。其核心思路——在结构数据稀缺时，不直接端到端预测完整折叠，而是用深度学习在 motif 层面生成可复用的 3D 模板，再通过模板组装获得全局结构——对蛋白质结构预测中「模板覆盖不足」问题具有直接可迁移性，尤其适用于同源建模或 AlphaFold 预测失败区域的局部结构补全。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>针对 RNA 全长结构稀缺导致端到端预测受限、模板覆盖不全的问题，本文在 motif 层面用深度学习按需生成 3D 模板以扩展模板库，再通过序列相似性检索与全局组装，在 53 个非冗余 RNA 基准上提升了全局结构预测精度且保持 CPU 计算效率。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：RNA 3D 结构预测中，端到端方法受限于全长结构数据稀缺，模板组装方法受限于模板库覆盖不全，如何突破这一覆盖瓶颈？</li>
+<li><strong>为什么重要</strong>：RNA 结构决定功能，但实验解析的全长 RNA 结构远少于蛋白质，数据稀缺是 RNA 结构预测的核心障碍；模板组装虽不依赖大量全长结构，但模板缺失时无法工作。</li>
+<li><strong>现有方法为何不足</strong>：端到端回归需要大量全长结构作为训练数据，RNA 领域难以满足；模板组装依赖已有模板库的完整性，对新型或罕见 motif 覆盖不足。</li>
+<li><strong>精确研究问题</strong>：Can motif-level deep learning generate reusable 3D templates on demand, such that template assembly becomes a practical alternative to data-hungry end-to-end regression for RNA 3D modeling?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：此脉络为「仅本文框架」，基于摘要推断，未经外部核验）</em>
+- <strong>阶段一：端到端深度学习方法</strong>（如 AlphaFold 类架构应用于 RNA）——优点：无需显式模板；局限：需要大量全长结构训练，RNA 数据稀缺导致性能受限。
+- <strong>阶段二：传统模板组装方法</strong>——优点：不依赖大规模训练数据，利用已知结构片段；局限：模板库覆盖不全，对无匹配模板的 motif 无能为力。
+- <strong>阶段三（本文位置）</strong>：将深度学习应用于 motif 层面，按需生成缺失模板，扩展模板库，再走模板组装路线——结合了两者优点：不依赖全长结构数据，同时突破模板覆盖瓶颈。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全长 RNA 结构数据稀缺</td>
+<td>端到端方法训练数据不足，预测精度受限</td>
+<td>RNA 实验结构解析难度高、数量少</td>
+<td>摘要首句 "end-to-end approaches are constrained by the scarcity of full-length structures"</td>
+</tr>
+<tr>
+<td>模板覆盖不全</td>
+<td>目标 RNA 的某些 motif 在模板库中无匹配</td>
+<td>已知结构未覆盖所有可能的 RNA 序列/结构空间</td>
+<td>摘要 "template-assembly approaches are limited by incomplete template coverage"</td>
+</tr>
+<tr>
+<td>模板缺失时组装失败</td>
+<td>无模板可用的 motif 无法参与全局组装</td>
+<td>模板库是静态的，无法覆盖新 motif</td>
+<td>摘要 "Templates are generated on demand for motifs without suitable matches"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：将 RNA 二级结构分解为 motif，对每个 motif 从实验/预测模板库中检索候选模板（基于序列相似性阈值），无匹配时用深度学习按需生成模板，最后组装全局结构，可选精炼步骤处理困难拓扑。</li>
+<li><strong>核心洞察</strong>：与其直接预测完整 RNA 折叠（数据需求高），不如将问题分解到 motif 层面——motif 是 RNA 结构的可复用「积木」，其结构模式比全长结构更易学习，且模板库可以动态扩展而非静态依赖。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：在结构数据稀缺的领域（如 RNA、或蛋白质中的未折叠区域），「局部结构基元生成 + 全局组装」可能比「端到端全结构回归」更数据高效；模板库不应被视为固定资源，而应作为可动态扩展的生成目标。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：目标 RNA 的二级结构（序列 + 二级结构注释）</li>
+<li><strong>输出</strong>：目标 RNA 的全局 3D 结构</li>
+<li><strong>模块</strong>：
+  1. Motif 分解：将二级结构分解为 motif
+  2. 模板检索：从实验/预测模板库中按序列相似性阈值检索候选模板
+  3. 模板生成：对无匹配的 motif，用深度学习按需生成模板
+  4. 全局组装：将 motif 模板组装为完整 3D 结构
+  5. 可选精炼：处理困难拓扑</li>
+<li><strong>训练</strong>：深度学习模型在 motif 层面训练（具体训练数据与损失函数未提供）</li>
+<li><strong>工具</strong>：未提供具体工具名</li>
+<li><strong>反馈回路</strong>：未提及显式反馈回路</li>
+<li><strong>假设</strong>：RNA 二级结构可可靠分解为 motif；motif 结构模式可学习且可复用；序列相似性阈值能有效检索合适模板</li>
+<li><strong>流程</strong>：输入二级结构 → 分解为 motif → 对每个 motif 检索模板（有匹配则用，无匹配则生成）→ 组装全局结构 → 可选精炼 → 输出 3D 结构</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motif 分解</td>
+<td>将二级结构拆分为可独立处理的 motif</td>
+<td>将全局问题分解为局部可学习问题</td>
+<td>输入：二级结构；输出：motif 集合</td>
+<td>摘要 "secondary structure is decomposed into motifs"</td>
+<td>预期影响：无法进行局部模板检索与生成，退回全局预测（数据需求高）</td>
+</tr>
+<tr>
+<td>模板检索</td>
+<td>从实验/预测库中按序列相似性阈值匹配模板</td>
+<td>复用已知结构，避免不必要的生成</td>
+<td>输入：motif 序列；输出：候选模板</td>
+<td>摘要 "candidate templates are retrieved ... using sequence-similarity thresholds"</td>
+<td>预期影响：检索失败时需依赖生成模块，增加计算开销</td>
+</tr>
+<tr>
+<td>模板生成（深度学习）</td>
+<td>为无匹配 motif 生成 3D 模板</td>
+<td>突破模板库覆盖瓶颈</td>
+<td>输入：motif 序列/二级结构；输出：生成的 3D 模板</td>
+<td>摘要 "Templates are generated on demand for motifs without suitable matches"</td>
+<td>预期影响：移除后回到传统模板组装，覆盖不全问题重现</td>
+</tr>
+<tr>
+<td>全局组装</td>
+<td>将 motif 模板拼接为完整结构</td>
+<td>从局部到全局的整合</td>
+<td>输入：motif 模板集合；输出：全局 3D 结构</td>
+<td>摘要 "a global structure is assembled"</td>
+<td>预期影响：无法获得完整结构</td>
+</tr>
+<tr>
+<td>可选精炼</td>
+<td>处理困难拓扑</td>
+<td>组装可能产生冲突或低质量区域</td>
+<td>输入：组装结构；输出：精炼后结构</td>
+<td>摘要 "optional refinement addresses challenging topologies"</td>
+<td>预期影响：困难拓扑区域精度可能下降（未提供消融证据）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：所有影响均为 [Analysis] 预期推断，文中未提供消融实验证据。</em></p>
+<h2>09 关键公式符号</h2>
+<p>不适用。摘要中未提供任何数学公式或符号定义。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：53 个非冗余 RNA（基准集）</li>
+<li><strong>规模</strong>：53 个 RNA</li>
+<li><strong>指标</strong>：全局结构预测精度（具体指标如 RMSD/TM-score 未提供）</li>
+<li><strong>基线</strong>：未明确列出（推断为端到端方法与传统模板组装）</li>
+<li><strong>预算</strong>：CPU 上计算高效（具体时间未提供）</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle 输入</strong>：二级结构作为输入（假设已知）</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>53 个非冗余 RNA 基准测试</td>
+<td>整体流程提升全局预测精度</td>
+<td>未明确对比对象</td>
+<td>"improves global structure prediction accuracy"</td>
+<td>模板库扩展 + 组装流程有效</td>
+<td>未提供与具体基线的量化对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>CPU 计算效率评估</td>
+<td>流程计算高效</td>
+<td>CPU 环境</td>
+<td>"computationally efficient on a CPU"</td>
+<td>无需 GPU 即可运行</td>
+<td>未提供具体时间/资源数据</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：RNA 3D 结构预测，输入为二级结构，输出为全局 3D 结构。</li>
+<li><strong>Oracle/真值输入</strong>：二级结构作为输入，假设其已知或可准确预测——若二级结构预测有误，则下游组装可能失败。</li>
+<li><strong>端到端状态</strong>：非端到端——采用「分解-检索/生成-组装」流水线，中间步骤（motif 分解、模板检索）可能引入误差累积。</li>
+<li><strong>算力成本</strong>：CPU 上高效，但未提供具体时间或资源对比。</li>
+<li><strong>历史数据依赖</strong>：依赖实验模板库与预测模板库的初始覆盖；深度学习生成模型依赖训练数据（具体训练集未提供）。</li>
+<li><strong>模型依赖</strong>：深度学习生成模型的具体架构、训练数据、泛化能力未提供，无法评估其对新型 motif 的生成质量。</li>
+<li><strong>最难情形</strong>：困难拓扑（如假结、复杂三级相互作用）依赖可选精炼步骤，但精炼效果未量化。</li>
+<li><strong>群体/领域边界</strong>：仅 RNA；基准为 53 个非冗余 RNA，规模有限，泛化性未充分验证。</li>
+<li><strong>不确定性</strong>：未提供精度提升的量化幅度、失败案例分析、或与现有方法的统计显著性检验。</li>
+<li><strong>有边界的复述</strong>：在 53 个非冗余 RNA 上，该 motif 级模板生成 + 组装流程相比未明确列出的基线提升了全局预测精度，且 CPU 可运行；但提升幅度、与具体基线的对比、以及困难拓扑的处理效果均未量化。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><em>作者提及的相关约束（非正式局限）</em>：
+- 摘要提到 "optional refinement addresses challenging topologies"，暗示困难拓扑是已知难点，但未明确承认其为局限。
+- 摘要强调 "computationally efficient on a CPU"，可能暗示未依赖大规模 GPU 训练，但未说明这是设计选择还是资源限制。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供与具体基线的量化对比</td>
+<td>"improves accuracy" 可能仅相对传统模板组装，而非相对最新端到端方法</td>
+<td>无法判断该方法是否真正优于现有 SOTA</td>
+<td>要求作者提供与 AlphaFold3/RoseTTAFold-NA 等方法的 RMSD 对比</td>
+<td>摘要仅定性描述 "improves"</td>
+</tr>
+<tr>
+<td>二级结构作为输入是强假设</td>
+<td>实际应用中二级结构预测本身有误差，误差会传播到 motif 分解与组装</td>
+<td>若二级结构不准，整个流程可能失效</td>
+<td>测试二级结构预测误差对最终 3D 结构精度的影响</td>
+<td>摘要 "its secondary structure is decomposed into motifs"</td>
+</tr>
+<tr>
+<td>53 个 RNA 基准规模有限</td>
+<td>可能无法代表 RNA 结构多样性，尤其复杂拓扑</td>
+<td>泛化性存疑</td>
+<td>在更大基准（如 RNA-Puzzles）上测试</td>
+<td>摘要 "benchmark of 53 nonredundant RNAs"</td>
+</tr>
+<tr>
+<td>模板生成质量未量化</td>
+<td>深度学习生成的模板可能与真实结构偏差大，但被组装步骤掩盖</td>
+<td>生成模块的独立贡献未知</td>
+<td>单独评估生成模板与实验模板的 RMSD</td>
+<td>摘要未提供生成质量评估</td>
+</tr>
+<tr>
+<td>未提供失败案例分析</td>
+<td>哪些 motif 或拓扑下方法失效未知</td>
+<td>无法指导方法改进</td>
+<td>要求作者提供失败案例与错误模式分析</td>
+<td>摘要未提及失败分析</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>「局部基元生成 + 全局组装」范式</strong>：在结构数据稀缺时，不直接预测完整结构，而是将问题分解为可学习的局部基元（motif），再组装——可迁移到蛋白质结构预测中「无模板区域」的补全，或 AlphaFold 低置信度区域的局部结构优化。
+2. <strong>模板库动态扩展</strong>：将模板库视为可生成的目标而非静态资源，用深度学习按需补全缺失模板——可迁移到蛋白质同源建模中，当目标序列与模板库无匹配时，生成局部骨架再组装。
+3. <strong>序列相似性阈值检索</strong>：用序列相似性作为模板检索的判据，简单有效——可迁移到蛋白质中，用序列相似性快速筛选候选局部结构，再结合结构比对精化。
+4. <strong>CPU 高效设计</strong>：在资源受限场景下，通过分解问题避免大规模端到端训练——对蛋白质结构预测中「轻量级快速预测」需求有参考价值。
+5. <strong>二级结构作为中间表示</strong>：用二级结构作为分解依据，将三级结构预测问题转化为「二级结构 → motif 3D 模板 → 组装」——可迁移到蛋白质中，用二级结构元素（α-helix, β-strand, loop）作为局部基元。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：蛋白质结构预测中的「模板组装」传统方法（如 Swiss-Model 的同源建模）与本文思路一致，但本文创新在于用深度学习动态生成缺失模板，而非仅依赖静态库。</li>
+<li><strong>组合方向</strong>：与 AlphaFold 类端到端方法互补——端到端方法预测全局骨架，本文方法可填补其低置信度区域的局部结构；两者可组合为「端到端全局预测 + motif 级局部精修」流水线。</li>
+<li><strong>冲突点</strong>：与「端到端回归」范式存在张力——本文主张在数据稀缺时端到端不可行，但 AlphaFold3 等已证明端到端在蛋白质上有效；RNA 与蛋白质的数据规模差异是关键变量。</li>
+<li><strong>可迁移领域</strong>：蛋白质中的 intrinsically disordered regions (IDRs) 或 loop 区域结构预测，可借鉴「局部基元生成」思路；RNA 适配体、核酶等小 RNA 结构预测可直接应用本文方法。</li>
+<li><strong>候选方向</strong>：将本文的 motif 级生成思路迁移到蛋白质 loop 建模，或用于 AlphaFold 预测结构的局部修复。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：Protein Loop Primitive Generation for AlphaFold Low-Confidence Region Repair
+   - <strong>来源局限/观察</strong>：AlphaFold 在 loop 区域置信度低，且这些区域常无模板覆盖；本文的 motif 级生成思路可迁移。
+   - <strong>核心假设</strong>：蛋白质 loop 可分解为可学习的结构基元，用深度学习生成后组装，可提升 AlphaFold 低置信度区域的局部精度。
+   - <strong>初步方法</strong>：从 PDB 提取 loop 基元库，训练生成模型（如扩散模型），对 AlphaFold 预测的低置信度 loop 区域按需生成并替换。
+   - <strong>验证方式</strong>：在 CAMEO 或连续预测基准上比较修复前后 RMSD 与 MolProbity 分数。
+   - <strong>可能的失败模式</strong>：loop 构象多样性过高，基元库覆盖不足；替换可能破坏全局折叠能量。
+   - <strong>创新状态</strong>：unverified（需文献检索确认是否已有类似工作）。</p>
+</li>
+<li>
+<p><strong>名称</strong>：Template Library Expansion via Motif-Level Diffusion for RNA-Puzzles
+   - <strong>来源局限/观察</strong>：RNA-Puzzles 中许多目标无模板覆盖；本文方法在 53 个 RNA 上有效，但未在 RNA-Puzzles 上验证。
+   - <strong>核心假设</strong>：motif 级扩散生成可扩展模板库，提升 RNA-Puzzles 盲测表现。
+   - <strong>初步方法</strong>：在本文流程基础上，用扩散模型替代生成模块，在 RNA-Puzzles 标准上评测。
+   - <strong>验证方式</strong>：与 RNA-Puzzles 已发表结果对比，报告 RMSD 与 INF 分数。
+   - <strong>可能的失败模式</strong>：RNA 三级相互作用（假结）难以用 motif 组装捕获；扩散生成可能产生非物理构象。
+   - <strong>创新状态</strong>：partially checked（本文已做基础，但扩散替代与 RNA-Puzzles 评测未做）。</p>
+</li>
+<li>
+<p><strong>名称</strong>：Hybrid End-to-End + Motif Assembly for RNA 3D Prediction
+   - <strong>来源局限/观察</strong>：端到端方法在 RNA 上数据不足，模板组装覆盖不全；两者可互补。
+   - <strong>核心假设</strong>：端到端预测全局拓扑 + motif 级模板生成填充局部细节，可优于任一单独方法。
+   - <strong>初步方法</strong>：用端到端模型（如 RoseTTAFold-NA）预测粗骨架，对低置信度区域用本文的 motif 生成 + 组装替换，再能量最小化。
+   - <strong>验证方式</strong>：在 53 个 RNA 基准及 RNA-Puzzles 上对比混合方法与各单独方法。
+   - <strong>可能的失败模式</strong>：端到端与 motif 组装的接口处可能产生几何冲突；误差传播难以控制。
+   - <strong>创新状态</strong>：unverified（需确认是否已有类似混合方法）。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose a motif-level deep learning approach to expand a reusable RNA 3D template library, addressing coverage limitations of template-assembly methods. The workflow decomposes target RNA secondary structures into motifs, retrieves candidate templates from experimental and predicted libraries using sequence-similarity thresholds, assembles global structures, generates templates on demand for unmatched motifs, and optionally refines challenging topologies. On a benchmark of 53 nonredundant RNAs, the workflow reportedly improves global structure prediction accuracy while remaining computationally efficient on a CPU.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, benchmark details, or methodological specifics are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, benchmark definitions, evaluation metrics, baseline comparisons, computational cost measurements, and any figures or tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a conceptually interesting strategy that reframes the RNA structure prediction problem at the motif level, which could plausibly mitigate the template coverage bottleneck. However, the evidence provided is insufficient to evaluate the validity of the central claims. No quantitative results, benchmark composition, comparison baselines, or methodological details are visible. The claim of improved accuracy is unverifiable from the supplied material, and the computational efficiency claim lacks any supporting measurements. The work may have merit, but the case is not established from the abstract alone.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational structural biologists and bioinformaticians working on RNA 3D structure prediction, particularly those developing template-based or hybrid approaches. Researchers interested in deep learning applications to structural biology with limited training data may also find the motif-level strategy relevant. The potential to reduce dependence on end-to-end regression methods could appeal to groups seeking computationally efficient alternatives.</li>
+<li><strong>Major strengths</strong> The conceptual framing is clear and addresses a recognized limitation in the field, namely incomplete template coverage. The idea of generating templates on demand for unmatched motifs is a sensible and potentially practical contribution. The stated goal of scalable template-library expansion is well motivated and could have broad utility if validated.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li>R1-M1  </li>
+<li>R1-M2  </li>
+<li>R1-M3</li>
+<li><strong>Minor Comments</strong>  </li>
+<li>R1-m1  </li>
+<li>R1-m2  </li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3</li>
+<li><strong>Assessment against Nature-style criteria</strong><br />
+  Originality: The motif-level template generation strategy is a plausible conceptual contribution, though similar ideas may exist in protein structure prediction; the abstract does not establish novelty relative to prior RNA-specific work.<br />
+  Scientific importance: If validated, the approach could improve RNA structure prediction accessibility and efficiency, which is a meaningful goal. However, the importance is not demonstrated without quantitative evidence.<br />
+  Interdisciplinary readership: The work sits at the intersection of structural biology, machine learning, and bioinformatics, and the abstract is written in a way that nonspecialists can follow the general logic.<br />
+  Technical soundness: Cannot be assessed from the abstract. No methodological detail, evaluation protocol, or statistical analysis is visible.<br />
+  Readability for nonspecialists: The abstract is generally clear and avoids excessive jargon, though terms such as "motif" and "template library" are used without definition.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual direction is worth pursuing, but the abstract alone does not support the claims of improved accuracy or computational efficiency. A full manuscript with quantitative results and methodological transparency would be required to assess the work fairly.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> The workflow "improves global structure prediction accuracy" on a benchmark of 53 nonredundant RNAs.  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The abstract states that the workflow improves global structure prediction accuracy, but no quantitative results are provided. There are no accuracy metrics, no comparison to existing methods, no statistical significance tests, and no description of the evaluation protocol.  </li>
+<li><strong>Why it matters</strong> The central claim of the paper is that the proposed method outperforms existing approaches. Without any numerical evidence, the claim is unsupported and cannot be evaluated by readers or reviewers.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide accuracy metrics (e.g., RMSD, TM-score, or equivalent) for the proposed workflow and at least one established baseline on the same benchmark, with appropriate statistical analysis.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> The workflow "remains computationally efficient on a CPU."  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The computational efficiency claim is made without any supporting data. No runtime measurements, hardware specifications, or comparisons to alternative methods are provided.  </li>
+<li><strong>Why it matters</strong> Computational efficiency is presented as a key advantage over end-to-end approaches. Without quantitative evidence, this claim is unverifiable and may mislead potential users.  </li>
+<li>
+<p><strong>Resolution test</strong> Report wall-clock runtime and resource usage for the full workflow on the benchmark set, with a clear description of the CPU hardware and comparison to at least one alternative method.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Methodological transparency  </li>
+<li><strong>Claim pointer</strong> The model "generates templates for motifs extracted from large secondary-structure resources" and "templates are generated on demand for motifs without suitable matches."  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The abstract does not describe the deep learning architecture, training data, motif definition, sequence-similarity thresholds, or the template generation process. The benchmark composition and the criteria for "nonredundant" are also unspecified.  </li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for computational biology research. Without methodological detail, the work cannot be replicated, and the validity of the approach cannot be independently assessed.  </li>
+<li><strong>Resolution test</strong> Provide a complete methods section describing the model architecture, training procedure, motif extraction and definition, similarity thresholds, template generation, assembly algorithm, and benchmark construction criteria.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Terminology  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The terms "motif" and "template library" are used without definition, which may confuse nonspecialist readers.  </li>
+<li>
+<p><strong>Required correction</strong> Define these terms at first use, or provide a brief contextual explanation.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Scope justification  </li>
+<li><strong>Affected element</strong> Benchmark size  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The benchmark of 53 nonredundant RNAs is mentioned without justification for its size or composition. It is unclear whether this is a standard benchmark or a custom set.  </li>
+<li>
+<p><strong>Required correction</strong> State whether the benchmark is established in the field or newly constructed, and briefly justify its adequacy for evaluating the claims.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Comparative framing  </li>
+<li><strong>Affected element</strong> Baseline description  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The abstract mentions "end-to-end approaches" and "template-assembly approaches" as comparators but does not specify which particular methods were used for comparison.  </li>
+<li><strong>Required correction</strong> Name the specific baseline methods used in the evaluation, or clarify that no direct comparison was performed.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of improved global structure prediction accuracy is unsupported by any quantitative data in the provided material.</li>
+<li>The claim of computational efficiency on a CPU is unsupported by any runtime or resource measurements.</li>
+<li>The generalizability of the approach beyond the stated benchmark cannot be assessed.</li>
+<li>The novelty of the motif-level template generation strategy relative to existing RNA or protein structure prediction methods cannot be evaluated without a literature comparison.</li>
+<li>The practical utility of the workflow for real-world RNA structure prediction tasks is not demonstrated.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

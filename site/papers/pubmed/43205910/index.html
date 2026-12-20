@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DCAP-PROTAC: conformational landscape-aware and multi-resolution protein semantic modeling for PROTAC-induced degradation prediction. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>DCAP-PROTAC: conformational landscape-aware and multi-resolution protein semantic modeling for PROTAC-induced degradation prediction.</h1>
+      <div class="meta">Liu, Ziheng; Ju, Fanbo; Hu, Guang; Zhu, Fei</div>
+      <div class="meta muted">
+        
+        <span class="journal">Bioinformatics (Oxford, England)</span>
+        · 2026-12-17
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43205910/">原文</a>
+      </div>
+      <p class="one-liner">该文提出DCAP-PROTAC框架，通过链接子构象景观和多分辨率蛋白语义建模预测PROTAC诱导的蛋白降解，虽以蛋白降解为对象且涉及蛋白结构相关计算，但核心是药物活性预测而非直接的结构预测/采样/设计，方法上结合了AI与构象分析，对蛋白结构计算有间接启发。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">MOTIVATION: Proteolysis-targeting chimeras (PROTACs) induce targeted protein degradation by bridging a protein of interest (POI) and an E3 ubiquitin ligase. Accurate degradation prediction remains challenging due to the dependence of PROTACs on cooperative ternary-complex formation, where linker conformational flexibility and protein contextual semantics are often insufficiently captured by existing static or single-scale computational representations. RESULTS: We present DCAP-PROTAC, a multimodal framework centered on Linker Conformational Landscape Profiling (LCLP) for PROTAC-induced degradation prediction. LCLP converts optimized linker conformer ensembles into compact statistics describing spatial span, energy distribution, compactness, and torsional flexibility. In addition, we present a multi-resolution protein sequence encoder, termed PRISM, which combines convolutional, recurrent, and Transformer-based branches to capture local motifs, sequential dependencies, and long-range POI/E3 contextual semantics, thereby enabling complementary multi-scale protein context modeling. Fragment-level EGNN encodings, whole-molecule ChemBERTa semantics, LCLP descriptors, and PRISM protein representations are integrated via a dual-stream bidirectional cross-attention module to predict degradation state. On both the ET-PROTACs and the larger PROTAC-STAN benchmarks, DCAP-PROTAC outperforms traditional machine-learning and deep-learning baselines, ranking first on all six evaluation metrics on PROTAC-STAN and on five of six on ET-PROTACs; on ET-PROTACs it achieves an AUROC of 0.9094, an AUPR of 0.9507, and an F1 score of 0.9147. Matched-pair case studies further show that LCLP reduces linker-induced false-positive predictions and captures activity boundaries consistent with experimental changes in degradation. DCAP-PROTAC therefore provides a conformationally informed bioinformatics framework for more reliable prediction of PROTACs activity. AVAILABILITY AND IMPLEMENTATION: The source code and datasets are available at https://codeocean.com/capsule/6887573/tree and https://github.com/tony-soochow/DCAP-PROTAC.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">动机：蛋白水解靶向嵌合体（PROTACs）通过桥接目标蛋白（POI）和E3泛素连接酶诱导靶向蛋白降解。由于PROTACs依赖于协同三元复合物形成，而现有静态或单尺度计算表示往往未能充分捕捉连接子构象灵活性和蛋白质上下文语义，因此准确预测降解仍具挑战性。结果：我们提出DCAP-PROTAC，一种以连接子构象景观分析（LCLP）为核心的多模态框架，用于PROTAC诱导的降解预测。LCLP将优化的连接子构象集合转换为描述空间跨度、能量分布、紧凑性和扭转灵活性的紧凑统计量。此外，我们提出一种多分辨率蛋白质序列编码器，称为PRISM，其结合卷积、循环和基于Transformer的分支，以捕捉局部基序、序列依赖性和长程POI/E3上下文语义，从而实现互补的多尺度蛋白质上下文建模。片段级EGNN编码、全分子ChemBERTa语义、LCLP描述符和PRISM蛋白质表示通过双流双向交叉注意力模块集成，以预测降解状态。在ET-PROTACs和更大的PROTAC-STAN基准上，DCAP-PROTAC优于传统机器学习和深度学习基线，在PROTAC-STAN上所有六项评估指标中排名第一，在ET-PROTACs上六项中五项排名第一；在ET-PROTACs上，其AUROC为0.9094，AUPR为0.9507，F1分数为0.9147。配对病例研究进一步表明，LCLP减少了连接子诱导的假阳性预测，并捕捉到与实验降解变化一致的活性边界。因此，DCAP-PROTAC为更可靠的PROTACs活性预测提供了一个构象信息化的生物信息学框架。可用性和实现：源代码和数据集可在https://codeocean.com/capsule/6887573/tree 和 https://github.com/tony-soochow/DCAP-PROTAC 获取。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：DCAP-PROTAC: conformational landscape-aware and multi-resolution protein semantic modeling for PROTAC-induced degradation prediction</li>
+<li><strong>作者与单位</strong>：Liu, Ziheng; Ju, Fanbo; Hu, Guang; Zhu, Fei（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Bioinformatics (Oxford, England)</li>
+<li><strong>年份</strong>：2026-12-17</li>
+<li><strong>论文类型</strong>：方法学（method）研究</li>
+<li><strong>领域</strong>：PROTAC 诱导蛋白降解预测；AI 驱动的药物设计；蛋白质结构相关计算</li>
+<li><strong>关键词</strong>：PROTAC、靶向蛋白降解、构象系综、多分辨率蛋白语义建模、三元复合物、深度学习</li>
+<li><strong>DOI/arXiv 号</strong>：10.1093/bioinformatics/btag879</li>
+<li><strong>代码</strong>：https://codeocean.com/capsule/6887573/tree 和 https://github.com/tony-soochow/DCAP-PROTAC</li>
+<li><strong>数据</strong>：ET-PROTACs 基准（1086 条标注样本）和 PROTAC-STAN 基准（PROTAC-fine 子集，1257 条样本）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」交叉方向，聚焦 PROTAC 诱导降解活性预测。其核心创新在于将 linker 的构象系综统计（而非单一静态构象）与多分辨率蛋白序列语义编码相结合，通过双流双向交叉注意力建模 POI–PROTAC–E3 三元复合物的协同互作。该工作与分子对接、构象采样、蛋白-配体互作预测等课题直接相关，其「构象系综 → 统计描述符 → 深度学习融合」的范式可迁移至其他构象敏感的预测任务。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 DCAP-PROTAC 多模态框架，通过 LCLP 模块将 linker 构象系综转化为统计描述符，结合 PRISM 多分辨率蛋白编码器与 ChemBERTa 分子语义，经双流双向交叉注意力融合，在 ET-PROTACs 和 PROTAC-STAN 两个基准上实现优于现有方法的 PROTAC 降解活性预测（ET-PROTACs 上 AUROC 0.9094、AUPR 0.9507、F1 0.9147）。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何准确预测 PROTAC 分子诱导靶蛋白降解的活性（二分类：active/inactive）？</li>
+<li><strong>为什么重要</strong>：PROTAC 通过桥接 POI 和 E3 连接酶形成三元复合物来诱导靶蛋白降解，是一种超越传统抑制剂的治疗策略。准确预测降解活性可加速 PROTAC 筛选和优化，降低实验成本。</li>
+<li><strong>现有方法为何不足</strong>：
+  1. 现有方法多使用静态分子表示（如 SMILES、指纹、单一构象），无法捕捉 linker 的构象系综可变性——而 linker 的柔性、空间跨度、扭转自由度恰恰是决定三元复合物能否形成的关键因素。
+  2. 蛋白表示多依赖单一尺度（如仅序列或仅结构），难以同时捕捉局部 motif、序列依赖性和长程上下文语义。
+  3. 传统机器学习方法依赖手工特征，深度学习基线（如 DeepPROTACs、PROTAC-STAN）虽引入注意力机制，但仍未显式建模 linker 构象系综。</li>
+<li><strong>精确研究问题</strong>：Can a framework that jointly models linker conformational landscape statistics and multi-resolution protein sequence semantics outperform existing static or single-scale representations in predicting PROTAC-induced degradation activity?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文 Introduction 的叙述框架，标注为「仅本文框架」，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手工特征 + 传统 ML</td>
+<td>分子指纹/描述符 + RF/SVM 等</td>
+<td>简单、可解释</td>
+<td>无法捕捉 PROTAC 模块化结构、三元复合物协同性</td>
+<td>被超越</td>
+</tr>
+<tr>
+<td>深度学习组件级模型</td>
+<td>DeepPROTACs（子结构编码 + 蛋白信息）</td>
+<td>引入深度学习，捕捉组件级特征</td>
+<td>仍依赖静态分子表示，蛋白信息利用有限</td>
+<td>被超越</td>
+</tr>
+<tr>
+<td>结构感知 + 注意力</td>
+<td>PROTAC-STAN（结构感知三元注意力）</td>
+<td>引入三元复合物结构信息，提升可解释性</td>
+<td>未显式建模 linker 构象系综；蛋白表示仍偏单一尺度</td>
+<td>被超越</td>
+</tr>
+<tr>
+<td>跨模态 + 构象感知</td>
+<td>ET-PROTACs（跨模态学习 + 三元注意力）</td>
+<td>跨模态融合分子与蛋白信息</td>
+<td>仍以静态分子表示为主</td>
+<td>被超越</td>
+</tr>
+<tr>
+<td><strong>本文</strong></td>
+<td><strong>DCAP-PROTAC（LCLP + PRISM + 双流交叉注意力）</strong></td>
+<td><strong>显式建模 linker 构象系综统计；多分辨率蛋白语义；双流双向交叉注意力</strong></td>
+<td>依赖构象采样质量；数据规模有限</td>
+<td><strong>本文位置</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linker 构象柔性被忽略</td>
+<td>现有方法用静态 SMILES/指纹/单一构象表示 linker，无法反映其构象系综可变性</td>
+<td>Linker 的柔性、空间跨度、扭转自由度决定三元复合物能否形成，但静态表示无法捕捉这些动态特征</td>
+<td>Introduction: "linkers are still generally represented by static SMILES, molecular fingerprints, 2D graphs, or single conformations, which cannot explicitly capture conformer-ensemble variability or torsional flexibility"</td>
+</tr>
+<tr>
+<td>蛋白语义表示尺度单一</td>
+<td>蛋白编码难以同时捕捉局部 motif、序列依赖性和长程上下文</td>
+<td>单一尺度编码（如仅 CNN 或仅 Transformer）无法覆盖蛋白功能所需的多种语义层次</td>
+<td>Introduction: "protein representations often insufficiently integrate local motifs, sequential dependencies, long-range context, and evolutionary semantics"</td>
+</tr>
+<tr>
+<td>计算成本限制构象方法</td>
+<td>Docking/MD 可提供结构细节但计算昂贵，难以用于大规模预测</td>
+<td>高精度构象采样方法（如 MD）在大规模筛选场景下不可行</td>
+<td>Introduction: "Although docking and molecular dynamics can provide detailed structural insights, their computational cost limits their routine use in large-scale degradation prediction"</td>
+</tr>
+<tr>
+<td>静态表示导致假阳性</td>
+<td>对 linker 微小修饰导致活性丧失的分子对，现有模型仍预测为高活性</td>
+<td>模型被相同的 warhead/E3 配体特征误导，缺乏 linker 构象层面的判别信息</td>
+<td>Case study (Section 3.4): 去除 LCLP 后，模型对三个 inactive 类似物均预测 Pactive&gt;0.80</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>DCAP-PROTAC 是一个多模态深度学习框架，输入为 POI 序列、E3 序列和 PROTAC 分子（SMILES），输出为降解活性二分类预测。框架包含四个主要编码分支：
+- <strong>LCLP</strong>：对 linker 进行构象采样（ETKDGv3 + MMFF 优化），提取空间跨度、能量分布、紧凑度、扭转柔性等统计描述符；
+- <strong>PRISM</strong>：多分辨率蛋白序列编码器（CNN + BiLSTM + Transformer 三支并行）；
+- <strong>EGNN</strong>：对 PROTAC 的 warhead/linker/E3 配体三个片段分别进行 3D 等变图编码；
+- <strong>ChemBERTa</strong>：对完整 PROTAC 分子进行全局语义编码。</p>
+<p>最终通过双流双向交叉注意力模块融合 target 侧和 E3 侧信息，经 MLP 头输出预测。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>Linker 构象系综而非单一构象</strong>：linker 的柔性是 PROTAC 功能的关键决定因素。与其用静态表示，不如对构象系综进行统计汇总（分位数、均值、标准差），将「系综级」信息压缩为紧凑的向量，既保留构象多样性信息，又避免高维构象数据的计算负担。</li>
+<li><strong>多分辨率蛋白语义互补</strong>：CNN 捕捉局部 motif，BiLSTM 捕捉序列依赖，Transformer 捕捉长程上下文——三者互补，比单一尺度编码更全面地刻画蛋白功能相关语义。</li>
+<li><strong>双流双向交叉注意力模拟三元复合物协同性</strong>：将「Target+PROTAC」和「PROTAC+E3」视为两个对称的互作流，通过双向交叉注意力让两侧信息相互调制，模拟三元复合物中 POI 和 E3 通过 PROTAC 桥接产生的协同效应。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>「构象系综 → 统计描述符」是一种低成本引入构象信息的通用范式</strong>：在无法负担 MD 或大规模构象采样时，对关键片段（如 linker）做轻量级采样（ETKDGv3）并提取统计量，可在保持计算可行性的同时引入构象敏感性。这一思路可迁移至其他构象敏感的预测任务（如蛋白-配体结合亲和力、变构位点预测等）。</li>
+<li><strong>多分辨率编码 + 门控融合是处理多尺度生物序列的通用策略</strong>：生物序列的功能往往由局部 motif、中等尺度结构域和长程相互作用共同决定，单一尺度编码存在信息瓶颈。PRISM 的三支并行 + 门控融合设计可迁移至其他蛋白/核酸序列编码任务。</li>
+<li><strong>对称双流交叉注意力适合模拟「桥接型」三元互作</strong>：当两个实体通过第三个实体间接互作时（如 POI–PROTAC–E3），对称双流设计比单向注意力更自然地建模协同性。</li>
+</ul>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：POI 氨基酸序列、E3 连接酶氨基酸序列、PROTAC 分子 SMILES（可分解为 warhead、linker、E3 配体三个片段）</p>
+<p><strong>输出</strong>：二分类 logits（active/inactive）</p>
+<p><strong>处理流程</strong>：</p>
+<ol>
+<li>
+<p><strong>Linker 构象采样与 LCLP 描述符提取</strong>：对 linker SMILES 用 RDKit 解析拓扑 → ETKDGv3 生成 N=32 个初始构象 → RMSD 剪枝去冗余 → MMFF 力场能量最小化 → 对每个构象提取末端距离 d、回旋半径 Rg、MMFF 能量 E → 计算扭转熵 H_torsion → 对 d、E、Rg 计算 5 个分位数（0.05/0.25/0.50/0.75/0.95）+ 均值 + 标准差 → 拼接为 25 维 linker 描述符 → 经轻量 MLP 映射到 128 维隐藏空间。</p>
+</li>
+<li>
+<p><strong>PRISM 蛋白编码</strong>：POI 和 E3 序列分别经 token embedding + 位置编码 → 三支并行编码（CNN 捕捉局部 motif、BiLSTM 捕捉序列依赖、Transformer 捕捉长程上下文）→ 门控融合 → 输出 128 维蛋白表示。</p>
+</li>
+<li>
+<p><strong>EGNN 片段编码</strong>：warhead、linker、E3 配体分别构建 3D 分子图（原子坐标零中心化）→ 三层 E(3)-等变图神经网络（128 维原子嵌入）→ 分别得到三个片段的图级表示。</p>
+</li>
+<li>
+<p><strong>ChemBERTa 全局语义</strong>：完整 PROTAC SMILES 经 ChemBERTa 编码 → 384 维 → 投影到 128 维。</p>
+</li>
+<li>
+<p><strong>双流双向交叉注意力融合</strong>：
+   - Target 流：concat(warhead, linker, POI 表示) → 与 E3 流做双向交叉注意力
+   - E3 流：concat(E3 配体, linker, E3 表示) → 与 Target 流做双向交叉注意力
+   - 两流输出经池化、拼接、融合</p>
+</li>
+<li>
+<p><strong>预测头</strong>：融合向量 concat LCLP 描述符和 ChemBERTa 语义 → MLP 分类头 → 二分类 logits。</p>
+</li>
+</ol>
+<p><strong>训练</strong>：交叉熵损失；训练/验证/测试按 8:1:1 划分；4 个随机种子重复；早停基于验证集；所有基线在同一协议下重训。</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LCLP</strong></td>
+<td>将 linker 构象系综转化为紧凑统计描述符（空间跨度、能量分布、紧凑度、扭转柔性）</td>
+<td>Linker 构象柔性是三元复合物形成的关键决定因素，静态表示无法捕捉</td>
+<td>输入：linker SMILES；输出：25 维统计描述符 → 128 维嵌入</td>
+<td>Ablation (Table 2, Fig. 3): 移除 LCLP 导致性能下降；Case study (Fig. 7): 无 LCLP 时对 inactive 类似物产生假阳性</td>
+<td><strong>实测消融效应</strong>：ET-PROTACs 上 ACC 下降、F1 下降；PROTAC-STAN 上 AUPR 下降 0.046、AUROC 下降 0.040（最大单模块贡献）</td>
+</tr>
+<tr>
+<td><strong>PRISM</strong></td>
+<td>多分辨率蛋白序列编码（CNN + BiLSTM + Transformer 三支并行 + 门控融合）</td>
+<td>蛋白功能由局部 motif、序列依赖和长程上下文共同决定，单一尺度编码不足</td>
+<td>输入：POI/E3 氨基酸序列；输出：128 维蛋白表示</td>
+<td>Ablation (Table 2, Fig. 3): 移除 PRISM 导致性能下降</td>
+<td><strong>实测消融效应</strong>：F1 在 ET-PROTACs 上下降 0.020，PROTAC-STAN 上下降 0.005</td>
+</tr>
+<tr>
+<td><strong>EGTM 片段编码</strong></td>
+<td>对 warhead/linker/E3 配体分别进行 3D 等变图编码</td>
+<td>保留 PROTAC 的模块化结构和 3D 几何信息</td>
+<td>输入：片段 3D 分子图；输出：片段级图表示</td>
+<td>未单独消融（与 PRISM 联合消融）</td>
+<td><strong>预期效应</strong>：移除后丢失片段级 3D 几何信息，可能降低对 PROTAC 模块化结构的建模能力</td>
+</tr>
+<tr>
+<td><strong>ChemBERTa 语义增强</strong></td>
+<td>提供完整分子的全局化学语义先验</td>
+<td>补充片段级编码缺失的整体分子上下文</td>
+<td>输入：完整 PROTAC SMILES；输出：128 维投影</td>
+<td>Ablation (Table 2, Fig. 3): 移除 ChemBERTa 导致性能下降</td>
+<td><strong>实测消融效应</strong>：ET-PROTACs 上 ACC 下降 0.059、AUROC 下降 0.040、F1 下降 0.039（该数据集上最大单模块贡献）</td>
+</tr>
+<tr>
+<td><strong>双流双向交叉注意力</strong></td>
+<td>建模 Target 侧和 E3 侧通过 PROTAC 桥接的协同互作</td>
+<td>三元复合物的形成依赖 POI 和 E3 的协同适配，单向注意力无法捕捉双向依赖</td>
+<td>输入：Target 流和 E3 流表示；输出：互作增强的上下文表示</td>
+<td>未单独消融</td>
+<td><strong>预期效应</strong>：移除后丢失三元复合物协同性建模，可能降低对 cooperative ternary complex 形成依赖的预测能力</td>
+</tr>
+<tr>
+<td><strong>MLP 预测头</strong></td>
+<td>将融合表示映射为二分类 logits</td>
+<td>最终分类决策</td>
+<td>输入：融合向量；输出：2 维 logits</td>
+<td>标准组件</td>
+<td><strong>预期效应</strong>：替换为其他分类头可能影响性能，但非核心创新</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1. 末端距离与回旋半径</strong>（LCLP 模块）：</p>
+<p>$$d_i = |x_a^{(i)} - x_b^{(i)}|_2$$</p>
+<ul>
+<li>$d_i$：第 i 个构象中 linker 两端锚定原子间的欧氏距离</li>
+<li>$x_a^{(i)}, x_b^{(i)}$：warhead 侧和 E3 配体侧锚定原子的 3D 坐标</li>
+</ul>
+<p>$$R_{g,i} = \sqrt{\frac{1}{N_a} \sum_{j=1}^{N_a} |x_j^{(i)} - \bar{x}^{(i)}|^2}$$</p>
+<ul>
+<li>$R_{g,i}$：第 i 个构象的回旋半径</li>
+<li>$N_a$：原子数</li>
+<li>$\bar{x}^{(i)}$：构象的几何中心</li>
+</ul>
+<p><strong>2. 扭转熵</strong>（LCLP 模块）：</p>
+<p>$$H_{\text{torsion}} = -\sum_{m} \sum_{b=1}^{B} p_b^{(m)} \log(p_b^{(m)} + \epsilon)$$</p>
+<ul>
+<li>$p_b^{(m)}$：第 m 个可旋转键的二面角在第 b 个区间（共 B 个）的归一化概率</li>
+<li>$\epsilon = 1 \times 10^{-7}$：数值稳定性常数</li>
+<li>$H_{\text{torsion}}$ 越高，表示 linker 扭转自由度越大、构象越灵活</li>
+</ul>
+<p><strong>3. Linker 描述符拼接</strong>：</p>
+<p>$$D_{\text{linker}} = [Q(d), Q(E), Q(R_g), \mu, \sigma, N_{\text{rot}}, N_{\text{conf}}, N_{\text{torsion}}, H_{\text{torsion}}] \in \mathbb{R}^{25}$$</p>
+<ul>
+<li>$Q(\cdot) \in \mathbb{R}^5$：5 个分位数（0.05, 0.25, 0.50, 0.75, 0.95）</li>
+<li>$\mu, \sigma$：均值和标准差</li>
+<li>$N_{\text{rot}}, N_{\text{conf}}, N_{\text{torsion}}$：可旋转键数、有效构象数、有效扭转角数</li>
+</ul>
+<p><strong>4. 预测输出</strong>：</p>
+<p>$$\hat{y} = f_\theta(I, P, E) \in \mathbb{R}^2$$</p>
+<ul>
+<li>$f_\theta$：整个 DCAP-PROTAC 模型</li>
+<li>$\hat{y}$：二分类 logits</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：
+- ET-PROTACs 基准：1086 条标注 PROTAC 样本（784 active / 302 inactive），源自 PROTAC-DB 和 UniProt
+- PROTAC-STAN 基准：PROTAC-fine 子集，原始 1503 条，排除 246 条（16.4%）缺少完整三段注释后剩 1257 条（478 active / 779 inactive）
+- 标注协议：基于 DC50（阈值 1000 nM）优先，其次 Dmax&gt;70%，最后 IC50&lt;1000 nM 作为补充代理</p>
+<p><strong>评测协议</strong>：
+- 训练/验证/测试 = 8:1:1
+- 4 个随机种子重复，报告均值
+- 所有基线在同一协议下重训
+- 6 个指标：AUROC、ACC、Precision、Recall、AUPR、F1</p>
+<p><strong>基线</strong>：传统 ML（指纹 + 机器学习）和深度学习方法（DeepPROTACs、PROTAC-STAN 等）</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主实验：全模型 vs 基线</td>
+<td>DCAP-PROTAC 优于现有方法</td>
+<td>统一协议，4 种子重复，同划分</td>
+<td>ET-PROTACs: AUROC 0.9094, ACC 0.8795, Precision 0.8967, Recall 0.9346, AUPR 0.9507, F1 0.9147；PROTAC-STAN: AUROC 0.8792, ACC 0.8071, Precision 0.7831, Recall 0.7696, AUPR 0.8128, F1 0.7730；两数据集上均排名第一（除 ET-PROTACs 的 Recall 外）</td>
+<td>DCAP-PROTAC 在整体性能上优于所有基线</td>
+<td>未证明在外部独立数据集上的泛化性；Recall 在 ET-PROTACs 上未达最优</td>
+<td>Table 1, Fig. 2</td>
+</tr>
+<tr>
+<td>消融：移除 LCLP</td>
+<td>LCLP 提供有效构象信息</td>
+<td>同一协议下移除 LCLP 模块</td>
+<td>ET-PROTACs 上 ACC、AUROC、F1 显著下降；PROTAC-STAN 上 AUPR 下降 0.046、AUROC 下降 0.040</td>
+<td>LCLP 是 PROTAC-STAN 上贡献最大的单模块</td>
+<td>未量化 LCLP 与构象采样质量的依赖关系</td>
+<td>Table 2, Fig. 3</td>
+</tr>
+<tr>
+<td>消融：移除 ChemBERTa</td>
+<td>ChemBERTa 提供有效分子语义</td>
+<td>同一协议下移除 ChemBERTa</td>
+<td>ET-PROTACs 上 ACC 下降 0.059、AUROC 下降 0.040、F1 下降 0.039（该数据集最大单模块贡献）</td>
+<td>ChemBERTa 在 ET-PROTACs 上贡献最大</td>
+<td>未分析 ChemBERTa 与 LCLP 的交互效应</td>
+<td>Table 2, Fig. 3</td>
+</tr>
+<tr>
+<td>消融：移除 PRISM</td>
+<td>PRISM 提供有效蛋白语义</td>
+<td>同一协议下移除 PRISM</td>
+<td>两数据集上均有性能下降</td>
+<td>PRISM 提供互补的蛋白语义信息</td>
+<td>未单独分析 PRISM 三个子分支的独立贡献</td>
+<td>Table 2, Fig. 3</td>
+</tr>
+<tr>
+<td>消融：PRISM 子分支</td>
+<td>CNN/BiLSTM/Transformer 各自贡献</td>
+<td>逐一移除三个子分支</td>
+<td>不同数据集上不同子分支影响不同（Transformer 在 ET-PROTACs 上 AUPR 影响最大，CNN 在 PROTAC-STAN 上 AUPR/AUROC 影响最大）</td>
+<td>不同序列尺度提供互补信息</td>
+<td>未分析子分支间交互</td>
+<td>Table 2, Fig. 3</td>
+</tr>
+<tr>
+<td>案例研究：MMP 分子对</td>
+<td>LCLP 能纠正 linker 导致的假阳性</td>
+<td>3 组 MMP（KRAS G12C、HDAC1、AR），每组含 active/inactive 对，linker 为唯一变量</td>
+<td>无 LCLP 时对 inactive 类似物预测 Pactive&gt;0.80；加入 LCLP 后预测概率显著降低，三组均被正确分类</td>
+<td>LCLP 提供 linker 构象层面的判别信息，能纠正静态表示导致的假阳性</td>
+<td>样本量极小（3 组），无法推广统计结论</td>
+<td>Section 3.4, Figs 6-9</td>
+</tr>
+<tr>
+<td>描述符分布分析</td>
+<td>LCLP 描述符在 active/inactive 间有区分度</td>
+<td>比较两类样本的 linker 描述符分布</td>
+<td>各描述符分布部分重叠，无单一描述符可完全区分两类</td>
+<td>LCLP 描述符是 ensemble-level 先验而非独立分类规则</td>
+<td>未做多描述符联合判别分析</td>
+<td>Fig. 4</td>
+</tr>
+<tr>
+<td>特征空间可视化</td>
+<td>LCLP 改变特征空间结构</td>
+<td>比较有无 LCLP 时的特征空间可视化</td>
+<td>LCLP 改变局部邻域关系</td>
+<td>LCLP 提供额外结构上下文</td>
+<td>可视化分析为定性结论</td>
+<td>Fig. 5</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>：本文解决的是 PROTAC 降解活性的二分类预测问题，而非回归预测降解效率（如 DC50 的具体数值）或三元复合物结构预测。</p>
+<p><strong>输入依赖</strong>：模型需要 POI 序列、E3 序列和 PROTAC 的 SMILES（可分解为 warhead/linker/E3 配体三段）。预测依赖 linker 构象采样质量（ETKDGv3 + MMFF），采样质量可能影响 LCLP 描述符的有效性。</p>
+<p><strong>数据边界</strong>：
+- ET-PROTACs 和 PROTAC-STAN 两个基准均来自公开数据库（PROTAC-DB、UniProt），标注基于实验报告的分层规则（DC50 → Dmax → IC50），非统一实验条件下的实测值。
+- PROTAC-STAN 排除了 16.4% 缺少完整三段注释的样本，可能引入选择偏差。
+- 样本量有限（~1000-1300 条），模型在更广泛化学空间和更多 E3 连接酶上的泛化性未验证。</p>
+<p><strong>性能边界</strong>：
+- 在 ET-PROTACs 上 Recall 未达最优（0.9346 vs 基线最高 0.9542/0.9517），说明在召回率维度仍有提升空间。
+- 性能提升幅度为绝对百分比的小幅改进（AUROC +0.018~0.033），需注意在有限数据上的统计显著性。</p>
+<p><strong>端到端状态</strong>：模型是端到端训练的监督分类器，但依赖离线预计算的 ChemBERTa 和 PLM 嵌入（固定特征），并非完全端到端微调。</p>
+<p><strong>算力成本</strong>：构象采样（ETKDGv3 + MMFF）和预训练模型推理为离线步骤，训练时仅需加载预计算特征，计算成本可控。</p>
+<p><strong>有边界的复述</strong>：DCAP-PROTAC 在公开 PROTAC 降解数据集上，通过引入 linker 构象系综统计和多分辨率蛋白语义编码，实现了优于现有静态表示方法的分类性能，并能纠正 linker 修饰导致的假阳性预测；但其泛化性受限于数据规模、标注协议和构象采样质量。</p>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验标注数据有限</td>
+<td>"the available experimentally labeled PROTACs degradation data remain limited"</td>
+<td>"larger external datasets will be required to evaluate further the generalization ability"</td>
+<td>Discussion (Section 4)</td>
+</tr>
+<tr>
+<td>泛化性未充分验证</td>
+<td>未在更广泛靶点、E3 连接酶和 linker 化学类型上验证</td>
+<td>需要更大规模外部数据集评估</td>
+<td>Discussion (Section 4)</td>
+</tr>
+<tr>
+<td>未纳入 3D 蛋白结构信息</td>
+<td>当前模型仅使用蛋白序列（PRISM + PLM），未利用蛋白三维结构</td>
+<td>"Future work will explore incorporating 3D protein pockets"</td>
+<td>Discussion (Section 4)</td>
+</tr>
+<tr>
+<td>框架未扩展到其他降解模式</td>
+<td>当前仅针对 PROTAC（三元复合物）</td>
+<td>"extending the framework to molecular glues"</td>
+<td>Discussion (Section 4)</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LCLP 描述符基于 MMFF 力场优化的构象系综，但 MMFF 对 linker 构象的准确性有限</td>
+<td>力场精度可能影响描述符质量；更精确的构象采样（如 DFT、MD）可能改变结果</td>
+<td>LCLP 是核心创新模块，其有效性依赖构象采样的物理合理性</td>
+<td>对比不同构象采样方法（ETKDGv3 vs MD vs 更高级采样）下的 LCLP 描述符和最终预测性能</td>
+<td>Section 2.4.1</td>
+</tr>
+<tr>
+<td>消融实验仅报告了模块级移除，未报告 LCLP 描述符各维度（距离、能量、紧凑度、扭转）的独立贡献</td>
+<td>可能某些描述符维度冗余或无效</td>
+<td>影响对 LCLP 机制的理解和未来简化</td>
+<td>逐一移除 LCLP 描述符的各维度，观察性能变化</td>
+<td>Table 2, Fig. 3</td>
+</tr>
+<tr>
+<td>案例研究仅 3 组 MMP，样本量极小</td>
+<td>无法排除偶然性；未报告统计检验</td>
+<td>案例研究是 LCLP 有效性的关键定性证据</td>
+<td>扩大 MMP 验证集，增加统计检验</td>
+<td>Section 3.4</td>
+</tr>
+<tr>
+<td>模型在 ET-PROTACs 上 Recall 未达最优，但论文未深入讨论原因</td>
+<td>可能存在类别不平衡导致的偏置，或 LCLP 对某些 inactive 样本的判别力不足</td>
+<td>Recall 在药物筛选中可能比 Precision 更重要（漏检活性分子代价高）</td>
+<td>分析错误分类样本的特征，检查类别不平衡处理策略</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>预训练模型（ChemBERTa、PLM）作为固定特征提取器，未进行任务适配微调</td>
+<td>任务特定微调可能进一步提升性能</td>
+<td>影响模型性能上限</td>
+<td>对比固定特征 vs 端到端微调的性能差异</td>
+<td>Section 2.4.4</td>
+</tr>
+<tr>
+<td>未报告模型在不同 linker 化学类型（如 PEG、烷基链、芳环等）上的分层性能</td>
+<td>不同 linker 类型的构象特性差异大，LCLP 可能对某些类型更有效</td>
+<td>影响模型在实际筛选中的适用范围</td>
+<td>按 linker 化学类型分层报告性能</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>数据标注依赖 DC50/Dmax/IC50 的分层规则，不同实验条件下的数据混合可能引入噪声</td>
+<td>标注异质性可能影响模型学习的信号质量</td>
+<td>影响模型在统一实验条件下的真实性能</td>
+<td>在更严格标注的子集上验证</td>
+<td>Section 2.1</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li>
+<p><strong>「构象系综 → 统计描述符」的低成本构象感知范式</strong>：对关键分子片段（如 PROTAC linker）用轻量级采样（ETKDGv3）生成构象系综，提取分位数/均值/标准差等统计量作为特征。这一思路可迁移至其他构象敏感的预测任务，如蛋白-配体结合亲和力预测、变构位点预测、蛋白-蛋白相互作用界面预测等。核心优势是避免高维构象数据的计算负担，同时保留系综级信息。</p>
+</li>
+<li>
+<p><strong>多分辨率蛋白序列编码的「三支并行 + 门控融合」设计</strong>：CNN（局部 motif）+ BiLSTM（序列依赖）+ Transformer（长程上下文）三支并行，通过门控机制自适应融合。这一架构可迁移至任何需要多尺度蛋白序列语义的任务，如蛋白功能预测、蛋白-蛋白相互作用预测、蛋白稳定性预测等。</p>
+</li>
+<li>
+<p><strong>对称双流双向交叉注意力模拟「桥接型」三元互作</strong>：当两个实体（POI 和 E3）通过第三个实体（PROTAC）间接互作时，将系统拆分为两个对称的「实体+桥接分子」流，通过双向交叉注意力让两侧信息相互调制。这一设计可迁移至其他三元复合物体系（如分子胶、双特异性抗体）的建模。</p>
+</li>
+<li>
+<p><strong>消融实验的「模块级 + 案例级」双重验证策略</strong>：不仅报告模块级消融的量化指标，还通过 MMP 案例研究展示模型在特定化学场景（linker 修饰导致活性丧失）中的行为差异。这种「量化消融 + 机制案例」的组合验证方式值得在类似方法学论文中借鉴。</p>
+</li>
+<li>
+<p><strong>对「静态 vs 动态」表示的深刻认识</strong>：本文的核心论点是静态分子表示（SMILES/指纹/单构象）不足以捕捉 linker 柔性对功能的影响。这一认识可推广至其他柔性分子体系（如环肽、核酸适配体）的活性预测。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>DeepPROTACs</strong>（Li et al. 2022）：本文的直接基线之一，使用深度学习框架和 PROTAC 子结构信息进行降解预测。DCAP-PROTAC 在此基础上引入 linker 构象系综和多分辨率蛋白编码，属于同一任务上的方法演进。</li>
+<li><strong>PROTAC-STAN</strong>（Chen et al. 2025）：本文的另一直接基线，引入结构感知三元注意力。DCAP-PROTAC 的双流双向交叉注意力可视为对三元注意力机制的进一步扩展。</li>
+<li><strong>ET-PROTACs</strong>（Cai et al. 2025）：跨模态学习 + 三元注意力的代表工作，DCAP-PROTAC 在其基准上评测并超越。</li>
+<li><strong>EGNN</strong>（Satorras et al. 2021）：等变图神经网络，本文用于编码 PROTAC 片段 3D 结构。EGNN 在分子性质预测、构象生成等任务中已有广泛应用。</li>
+<li><strong>ChemBERTa</strong>：分子 SMILES 的 Transformer 预训练模型，本文用作全局分子语义提取器。与蛋白领域的 ESM 系列形成「分子-蛋白」双预训练模型互补。</li>
+<li><strong>蛋白语言模型（PLM）</strong>：本文使用 PLM 提取残基级进化语义，与 ESM、ProtBERT 等蛋白预训练模型同源。PLM 在结构预测（如 ESMFold）、功能预测等任务中已有大量应用。</li>
+<li><strong>构象系综与统计描述符</strong>：本文的 LCLP 与分子动力学（MD）模拟中的系综分析思想一脉相承，但通过轻量级采样（ETKDGv3 + MMFF）替代昂贵 MD，属于「系综思想的低成本实现」。</li>
+<li><strong>PROTAC-DB</strong>（Ge et al. 2025）：本文数据来源之一，是 PROTAC 领域的重要公共数据库。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：Conformer-Ensemble Graph Transformer for Protein–Ligand Binding Affinity Prediction
+   - <strong>来源局限/观察</strong>：DCAP-PROTAC 的 LCLP 仅对 linker 做构象系综统计，但未将系综信息注入图神经网络的消息传递过程；且该方法仅针对 PROTAC 三元体系。
+   - <strong>核心假设</strong>：将配体构象系综的多样性信息（如系综熵、构象间 RMSD 矩阵）作为图神经网络的边特征或全局上下文，可提升蛋白-配体结合亲和力预测的准确性。
+   - <strong>初步方法</strong>：对配体生成构象系综 → 构建「系综增强图」（节点为原子，边融合构象间距离分布统计）→ 与蛋白结构编码器联合训练。
+   - <strong>验证方式</strong>：在 PDBbind、DUD-E 等基准上对比静态图 vs 系综增强图的性能。
+   - <strong>可能的失败模式</strong>：构象系综质量对预测增益敏感；计算开销增加。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Multi-Resolution Protein Semantics with Structure-Aware Adapter for Mutation Effect Prediction
+   - <strong>来源局限/观察</strong>：PRISM 仅使用序列信息，未利用蛋白三维结构；且未与 AlphaFold 等结构预测工具联动。
+   - <strong>核心假设</strong>：将 PRISM 的多分辨率序列语义与 AlphaFold 预测的结构信息（如 pLDDT、残基接触图）通过 adapter 融合，可提升突变效应预测（如 ΔΔG、致病性）的准确性。
+   - <strong>初步方法</strong>：序列经 PRISM 编码 → AlphaFold 预测结构 → 提取结构特征 → 通过交叉注意力融合序列与结构语义。
+   - <strong>验证方式</strong>：在 ProteinGym、ClinVar 等基准上对比序列-only vs 序列+结构。
+   - <strong>可能的失败模式</strong>：AlphaFold 预测误差传播；结构特征与序列特征高度冗余。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Conformational Landscape-Aware Diffusion Model for PROTAC Linker Design
+   - <strong>来源局限/观察</strong>：DCAP-PROTAC 是判别模型（预测活性），未利用构象系综信息进行生成式设计；linker 设计是 PROTAC 优化的核心瓶颈。
+   - <strong>核心假设</strong>：将 linker 构象系综统计（如末端距离分布、扭转熵）作为扩散模型的引导条件，可生成构象上更优的 linker。
+   - <strong>初步方法</strong>：训练条件扩散模型，以 warhead/E3 配体为条件、LCLP 描述符为引导，生成 linker 分子图。
+   - <strong>验证方式</strong>：生成分子经 MD 模拟验证构象多样性；与已知活性 PROTAC 的 linker 对比。
+   - <strong>可能的失败模式</strong>：生成分子可合成性差；构象引导与化学有效性冲突。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Cross-Attention Ternary Complex Geometry Prediction via Symmetric Dual-Stream Encoding
+   - <strong>来源局限/观察</strong>：DCAP-PROTAC 的双流交叉注意力是序列/图级别的，未直接预测三元复合物的 3D 几何；且未与分子对接工具联动。
+   - <strong>核心假设</strong>：将双流交叉注意力扩展到 3D 坐标空间，可同时预测三元复合物结构及其降解活性。
+   - <strong>初步方法</strong>：POI 和 E3 结构经等变编码器处理 → 与 PROTAC 片段通过坐标级交叉注意力交互 → 输出复合物结构及活性预测。
+   - <strong>验证方式</strong>：在已知三元复合物结构上评估几何预测精度；在活性基准上评估分类性能。
+   - <strong>可能的失败模式</strong>：三元复合物结构数据稀缺；坐标级注意力计算开销大。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Uncertainty-Aware Active Learning for PROTAC Degradation Prediction with Limited Labels
+   - <strong>来源局限/观察</strong>：本文明确指出实验标注数据有限是主要局限；现有模型均为监督学习，未利用主动学习策略。
+   - <strong>核心假设</strong>：在有限标注下，基于模型不确定性的主动学习采样策略可显著提升标注效率。
+   - <strong>初步方法</strong>：用 DCAP-PROTAC 作为骨干模型，结合 MC-Dropout 或深度集成估计不确定性，迭代选择高不确定性样本进行标注。
+   - <strong>验证方式</strong>：模拟不同标注预算下的学习曲线，对比随机采样 vs 不确定性采样。
+   - <strong>可能的失败模式</strong>：不确定性估计不可靠；初始模型偏差导致采样偏差。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods, results, discussion, availability statement)</li>
+<li><strong>Assessment boundary</strong> Scientific and technical evaluation of the proposed method, experimental design, reported results, and claims as presented in the provided text. No external data or code verification performed.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose DCAP-PROTAC, a multimodal deep learning framework for predicting PROTAC-induced protein degradation. The framework integrates fragment-level equivariant graph neural networks, a multi-resolution protein sequence encoder (PRISM), linker conformational landscape profiling (LCLP), and pre-trained molecular/protein language model embeddings, fused via dual-stream bidirectional cross-attention. The authors claim state-of-the-art performance on two benchmark datasets (ET-PROTACs and PROTAC-STAN), with ablation studies and matched molecular pair case studies supporting the contribution of LCLP in reducing false-positive predictions.</li>
+<li><strong>Visible evidence base</strong> Main text tables (Table 1, Table 2), figures referenced (Fig. 1–9), benchmark descriptions, ablation results, case study descriptions. Supplementary sections referenced but not provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary sections (S1, S2.1), full figure contents, hyperparameter details, baseline implementation specifics, statistical significance tests, code repository contents, and full dataset details were not available for review.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript presents a technically ambitious and well-motivated framework for PROTAC degradation prediction, addressing a genuine gap in the field by incorporating linker conformational ensembles and multi-scale protein semantics. The architecture is thoughtfully designed, and the reported performance improvements over existing baselines are promising. However, several methodological details, evaluation rigor issues, and interpretability concerns need to be addressed before the claims can be fully substantiated. The case study is compelling but limited in scope, and the lack of statistical significance testing and external validation tempers the strength of the conclusions.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in computational drug discovery, targeted protein degradation, and cheminformatics would find this work relevant. The LCLP module and PRISM encoder offer reusable components for modeling conformational flexibility and protein context, which could extend to other ternary complex prediction tasks or PROTAC design pipelines. The benchmarking results also provide a useful reference point for future method development in this area.</li>
+<li><strong>Major strengths</strong> 1) The problem is well-motivated, with clear articulation of limitations in existing static or single-scale representations. 2) The LCLP module is a novel contribution that explicitly addresses linker conformational flexibility, a known but under-modeled factor in PROTAC activity. 3) The multi-resolution protein encoder (PRISM) is a sensible design that captures complementary sequence features. 4) The evaluation includes multiple baselines, two benchmarks, ablation studies, and case studies, providing a reasonably comprehensive assessment. 5) The matched molecular pair case study is a valuable addition that demonstrates practical utility beyond aggregate metrics.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (statistical significance), R1-M2 (dataset leakage and generalization), R1-M3 (case study scope and interpretation)</li>
+<li><strong>Assessment against Nature-style criteria</strong> <strong>Originality</strong>: The LCLP module and the specific integration of conformational ensembles with multi-scale protein semantics are novel contributions, though the overall multimodal architecture follows established trends in the field. <strong>Scientific importance</strong>: The work addresses a relevant problem in targeted protein degradation, and the methodological advances could have practical implications for PROTAC design. However, the demonstrated improvements are incremental and the generalizability remains uncertain. <strong>Interdisciplinary readership</strong>: The work bridges computational chemistry, machine learning, and chemical biology, and would appeal to a broad audience in bioinformatics and drug discovery. <strong>Technical soundness</strong>: The architecture is technically sound, but the evaluation lacks statistical rigor and the case study interpretation is overstated. <strong>Readability for nonspecialists</strong>: The manuscript is generally well-written and accessible, though some methodological details (e.g., LCLP equations) may be dense for a general readership.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved, particularly regarding statistical significance testing, dataset leakage analysis, and a more measured interpretation of the case study results.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Claim pointer</strong> "DCAP-PROTAC achieved the best performance on all six metrics on PROTAC-STAN and on five of the six metrics on ET-PROTACs" (Section 3.1)</li>
+<li><strong>Evidence pointer</strong> Table 1, Section 3.1</li>
+<li><strong>Concern</strong> The reported performance improvements are presented as mean values over four random seeds, but no measures of variance (e.g., standard deviation, confidence intervals) or statistical significance tests (e.g., paired t-test, Wilcoxon signed-rank test) are provided. Without this information, it is impossible to determine whether the observed differences between DCAP-PROTAC and the baselines are statistically meaningful or could arise from random variation.</li>
+<li><strong>Why it matters</strong> In a field where performance differences between methods are often small, statistical rigor is essential to establish that a proposed method genuinely outperforms existing approaches. The absence of significance testing weakens the central claim of the paper and limits its persuasiveness.</li>
+<li>
+<p><strong>Resolution test</strong> Provide standard deviations or confidence intervals for all metrics across the four seeds, and perform appropriate statistical tests (e.g., paired tests across the four repetitions) comparing DCAP-PROTAC against each baseline. Report p-values or effect sizes, and discuss whether the improvements are consistent across all repetitions.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Generalization and data leakage</li>
+<li><strong>Claim pointer</strong> "On both the ET-PROTACs and the larger PROTAC-STAN benchmarks, DCAP-PROTAC outperforms traditional machine-learning and deep-learning baselines" (Abstract and Section 3.1)</li>
+<li><strong>Evidence pointer</strong> Section 2.1, Section 3.1</li>
+<li><strong>Concern</strong> The manuscript does not describe how the train/validation/test splits were constructed, particularly whether the splits were performed at the level of individual PROTACs or at the level of POI–PROTAC–E3 triplets. If the same PROTAC or POI appears in both training and test sets, this could lead to data leakage and inflated performance estimates. Additionally, the authors do not report any external validation on independent datasets, which limits confidence in the model's generalizability to new chemical space.</li>
+<li><strong>Why it matters</strong> Data leakage is a common pitfall in cheminformatics and can lead to overly optimistic results that do not translate to real-world applications. The lack of external validation is particularly concerning given the limited size of the benchmark datasets and the risk of overfitting to dataset-specific patterns.</li>
+<li>
+<p><strong>Resolution test</strong> Clarify the splitting strategy, explicitly stating whether any scaffold-based or sequence-similarity-based splitting was used to prevent leakage. If not, perform additional experiments with a more stringent splitting scheme (e.g., split by POI or by PROTAC scaffold) and report the results. Ideally, validate the model on an independent external dataset to demonstrate generalizability.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Case study interpretation</li>
+<li><strong>Claim pointer</strong> "the integration of the LCLP module successfully identifies unfavorable linker conformations and substantially lowers the scores of the inactive analogs" (Section 3.4)</li>
+<li><strong>Evidence pointer</strong> Section 3.4, Figures 6–9</li>
+<li><strong>Concern</strong> The matched molecular pair case study is based on only three pairs (C1, C2, C3) from three target systems. While the results are illustrative, the sample size is too small to draw general conclusions about LCLP's ability to correct false-positive predictions. Furthermore, the correlation analysis in Figure 9 is described as showing "no simple monotonic relationship," which is acknowledged, but the interpretation that LCLP provides "pair-specific conformational information" is speculative given the limited data.</li>
+<li><strong>Why it matters</strong> The case study is presented as a key supporting evidence for the biological plausibility of the model. However, with only three examples, the findings may not be representative, and the interpretation risks overgeneralization. A more rigorous analysis with a larger set of matched pairs would strengthen the claim.</li>
+<li><strong>Resolution test</strong> Expand the case study to include a larger number of matched molecular pairs across diverse target systems. If this is not feasible, temper the language in the discussion to clearly acknowledge the exploratory nature of the analysis and avoid overstating the conclusions.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Model training details</li>
+<li><strong>Evidence pointer</strong> Section 2.5, Section 3.1</li>
+<li><strong>Issue</strong> The manuscript does not specify key hyperparameters (e.g., learning rate, batch size, number of epochs, optimizer, early stopping criteria) for the model and baselines. This information is essential for reproducibility and for fair comparison across methods.</li>
+<li>
+<p><strong>Required correction</strong> Provide a table or supplementary section listing all hyperparameters for DCAP-PROTAC and each baseline, along with the hardware and software environment used for training.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of methodology</li>
+<li><strong>Affected element</strong> LCLP module description</li>
+<li><strong>Evidence pointer</strong> Section 2.4.1</li>
+<li><strong>Issue</strong> The description of the LCLP module is dense and some steps are unclear, particularly the "latent-space projection" phase and how the zero-padding to 64 dimensions interacts with the feedforward encoder. The relationship between the LCLP descriptor vector and the downstream attention mechanism could be explained more explicitly.</li>
+<li>
+<p><strong>Required correction</strong> Expand the description of the LCLP pipeline, possibly with a small schematic or pseudocode, to clarify the data flow from raw conformer ensembles to the final embedding vector.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Baseline selection</li>
+<li><strong>Affected element</strong> Comparison set</li>
+<li><strong>Evidence pointer</strong> Section 3.1, Table 1</li>
+<li><strong>Issue</strong> The baseline set includes traditional machine learning and deep learning models, but it is unclear whether more recent PROTAC-specific predictors (e.g., those incorporating ternary complex structural information) are included. The choice of baselines may not fully represent the current state of the art.</li>
+<li>
+<p><strong>Required correction</strong> Clarify the rationale for baseline selection and, if applicable, include more recent PROTAC-specific methods in the comparison. If such methods are excluded for practical reasons, state this explicitly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Figure quality</li>
+<li><strong>Affected element</strong> Figures 4 and 5</li>
+<li><strong>Evidence pointer</strong> Section 3.3</li>
+<li><strong>Issue</strong> The text describes distributions and feature-space visualizations, but the figures themselves are not available for review. It is unclear whether the visualizations are informative and whether the claims about "reshaping" the feature space are visually supported.</li>
+<li>
+<p><strong>Required correction</strong> Ensure that Figures 4 and 5 are clear, well-labeled, and directly support the claims made in the text. Consider adding quantitative measures (e.g., silhouette score) to complement the visual analysis.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Availability statement</li>
+<li><strong>Affected element</strong> Code and data links</li>
+<li><strong>Evidence pointer</strong> Availability section</li>
+<li><strong>Issue</strong> The availability statement provides links to Code Ocean and GitHub, but it is not stated whether the code is versioned, documented, or accompanied by usage instructions. Additionally, the dataset links are not described in detail.</li>
+<li><strong>Required correction</strong> Provide a brief description of the repository contents, including any dependencies, usage examples, and a license. Ensure that the datasets are accessible and clearly described.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that LCLP "captures activity boundaries consistent with experimental changes in degradation" (Section 3.4) is based on only three matched pairs and is not statistically supported.</li>
+<li>The statement that "DCAP-PROTAC provides a conformationally informed bioinformatics framework for more reliable prediction of PROTACs activity" (Abstract) is a general claim that is not fully substantiated without external validation.</li>
+<li>The assertion that "the heterogeneous components in the framework provide complementary information" (Section 3.2) is supported by ablation results, but the magnitude of the contributions varies by metric and dataset, and the practical significance of these differences is not discussed.</li>
+<li>The claim that "no test information influenced training or hyperparameter tuning" (Section 3.1) is stated but not verifiable from the provided text; the exact procedure for model selection and early stopping is not described in sufficient detail.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

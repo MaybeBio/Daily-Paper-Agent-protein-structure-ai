@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, methods, or supplementary material were available for inspection
+- **Shared manuscript claim summary** The authors use coarse-grained molecular dynamics simulations to compare circular and linear polysomes across ribosome densities. They report that circular closure selects a quasi-planar global conformation, that circular topology and crowding cooperatively suppress structural fluctuations, that crowding drives in-plane reorganization toward a two-dimensional self-avoiding walk-like scaling exponent, and that closure accelerates radius-of-gyration decorrelation by approximately 40-fold. A fluctuation-informed crossover model links density-dependent scaling to inter-ribosomal subchain statistics.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary information provided
+- **Missing materials affecting confidence** Full manuscript, simulation methodology details, force-field parameters, system-size definitions, statistical error analysis, all figures and tables, and the crossover model derivation
+
+## Reviewer
+- **Overall assessment** The abstract presents a conceptually interesting hypothesis that circular topology and ribosome crowding act cooperatively to stabilize polysome conformation while enhancing internal dynamics. The reported effects are quantitatively specific and the proposed crossover model is potentially valuable. However, the abstract alone does not provide sufficient methodological detail or statistical evidence to assess the robustness of the claims. The distinction between topological and steric contributions is well framed, but the evidence base is too limited to establish the case.
+- **Who would be interested in the results, and why** Researchers in computational biophysics, mRNA translation and polysome biology, polymer physics applied to biological systems, and coarse-grained simulation methodology. The work offers a physical baseline model for circular polysome architecture that could inform experimental studies using cryo-electron tomography or single-molecule approaches.
+- **Major strengths** The conceptual separation of topological closure effects from density-dependent steric responses is clear and physically motivated. The reported 40-fold reduction in decorrelation time is a striking quantitative result. The use of a fluctuation-informed crossover model to connect global scaling to subchain statistics provides a mechanistic link rather than a purely descriptive observation.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that circular closure and ribosome crowding act cooperatively to suppress structural fluctuations, reducing relative global size fluctuations from approximately 0.16 to approximately 0.07.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract reports specific numerical values for DeltaRg/Rg but provides no information on how these values were computed, how many independent simulations were performed, what the statistical uncertainty is, or whether the difference between 0.16 and 0.07 is statistically significant. Without error bars or replicate information, the cooperativity claim cannot be evaluated.
+  - **Why it matters** The central thesis of the paper is that circular topology and crowding act cooperatively. If the fluctuation reduction is within statistical noise or depends on specific simulation parameters, the cooperative effect would not be established.
+  - **Resolution test** Provide replicate simulations, standard errors or confidence intervals for DeltaRg/Rg values, and a statistical test comparing circular crowded, circular uncrowded, linear crowded, and linear uncrowded conditions.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that the scaling exponent increases toward nu approximately 0.74-0.77, consistent with a two-dimensional self-avoiding walk-like value over the accessible finite-size window, 1000 less than or equal to N less than or equal to 4969.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract states a finite-size window but does not describe how the scaling exponent was extracted, whether finite-size corrections were applied, or how the quoted range 0.74-0.77 was determined. The theoretical two-dimensional self-avoiding walk exponent is approximately 0.75, but finite-size effects in simulations of this size range can produce apparent exponents that deviate substantially from asymptotic values. The claim of consistency with the theoretical value requires a demonstration that finite-size effects are controlled.
+  - **Why it matters** The scaling exponent is a key quantitative output that links simulation results to polymer physics theory. If the extraction method or finite-size analysis is not robust, the physical interpretation is weakened.
+  - **Resolution test** Describe the fitting procedure, show scaling plots with error estimates, and provide a comparison with known finite-size behavior for two-dimensional self-avoiding walks at comparable chain lengths.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that closure shortens the radius-of-gyration decorrelation time by approximately 40-fold relative to matched linear systems.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** A 40-fold difference in decorrelation time is a large effect. The abstract does not specify how decorrelation times were computed, whether the comparison was made at matched ribosome density, how many independent trajectories were used, or whether the linear systems reached equilibrium within the simulation time. If linear systems were not fully equilibrated, the decorrelation time could be artificially long.
+  - **Why it matters** The 40-fold acceleration is presented as a major consequence of topological closure. If this value is not robustly determined, the dynamical claim is not established.
+  - **Resolution test** Provide autocorrelation functions, convergence checks, and a clear description of how decorrelation times were extracted and compared across conditions.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The claim that a fluctuation-informed crossover model links the density dependence of the global scaling exponent to inter-ribosomal subchain statistics.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The crossover model is mentioned but not described. No equations, assumptions, or validation are provided. It is impossible to assess whether the model is predictive, descriptive, or fitted to the simulation data.
+  - **Why it matters** The model is presented as a key contribution that provides mechanistic understanding. Without details, the model cannot be evaluated or reproduced.
+  - **Resolution test** Provide the model derivation, its assumptions, and a comparison of model predictions to simulation data across the full density range.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "dshape approximately 2" is used without definition. It is unclear whether this refers to a fractal dimension, a shape parameter, or another metric.
+  - **Required correction** Define the metric explicitly and state how it was computed.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Simulation model description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that coarse-grained molecular dynamics simulations were used but provides no information on the model resolution, interaction potentials, or how ribosome crowding was represented.
+  - **Required correction** Add a brief description of the model in the abstract or ensure the full manuscript provides this information prominently.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Density range
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions "a range of ribosome densities" but does not specify the range or how density was varied.
+  - **Required correction** State the density range and the parameter used to control it.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Biological relevance
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract concludes with a statement about providing a physical framework for understanding polysome architecture but does not connect the simulation results to any specific biological context or experimental observable.
+  - **Required correction** Add one sentence relating the findings to experimentally testable predictions or known polysome behaviors.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4
+- **Assessment against Nature-style criteria** 
+  - Originality: The conceptual separation of topological closure from steric crowding effects is a useful framing, but the underlying idea that circular topology affects polymer conformation is not new in polymer physics. The originality lies in applying this to polysomes specifically.
+  - Scientific importance: Potentially important for understanding circular polysome architecture, but the biological implications are not yet articulated in the abstract.
+  - Interdisciplinary readership: The work bridges polymer physics and molecular biology, which could attract readers from both communities if the presentation is accessible.
+  - Technical soundness: Cannot be assessed from the abstract alone. The missing statistical and methodological details are substantial.
+  - Readability for nonspecialists: The abstract is largely accessible but uses polymer physics terminology without sufficient definition for a biology-oriented reader.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framework is promising, but the abstract alone does not provide sufficient methodological detail, statistical rigor, or model description to support the quantitative claims. A full manuscript with complete methods, figures, and statistical analysis would be required to evaluate the case.
+
+## Risk / unsupported claims
+- The cooperative suppression of structural fluctuations (0.16 to 0.07) is unsupported without statistical error analysis.
+- The scaling exponent range 0.74-0.77 and its consistency with two-dimensional self-avoiding walk behavior is unsupported without fitting details and finite-size analysis.
+- The 40-fold reduction in decorrelation time is unsupported without convergence checks and methodological description.
+- The fluctuation-informed crossover model is mentioned but entirely undescribed, making its claims unevaluable.
+- The claim that circular closure selects a quasi-planar conformational ensemble is not supported by any quantitative metric beyond the undefined "dshape approximately 2."

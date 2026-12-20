@@ -1,0 +1,93 @@
+## Review setup
+- **Input scope** Full manuscript text including abstract, introduction, methods, results, discussion, limitations, and figure legends
+- **Assessment boundary** Scientific content, methodological rigor, evidence consistency, and claim support based solely on the provided manuscript text
+- **Shared manuscript claim summary** The authors report that ZIKV infection in neonatal mice causes region-specific proteomic alterations, with the cerebellum and olfactory bulb most affected. Using top-down proteomics, they identify a Calmodulin-1 (CAM1) proteoform with K21 acetylation that is lost in infected cortex. Molecular dynamics simulations suggest that K21 acetylation, in combination with A1 acetylation and K115 trimethylation, promotes a compact CAM1 conformation that binds the CaMKIIα regulatory fragment more stably, providing a potential mechanism for ZIKV-induced synaptic dysfunction.
+- **Visible evidence base** Results sections for spatial proteomics, top-down proteomics, and molecular dynamics; figures 1 through 8 with legends; methods sections for all experimental procedures
+- **Missing materials affecting confidence** Supplementary tables and figures referenced but not provided; raw proteomics data not available; docking scores and interaction energies not reported; experimental validation of CAM1-CaMKIIα binding absent
+
+## Reviewer
+- **Overall assessment** This manuscript presents a technically ambitious integration of spatial bottom-up proteomics, top-down proteomics, and molecular dynamics simulations to investigate ZIKV effects on the neonatal mouse brain. The proteomics data appear substantial and the region-specific findings are potentially interesting. However, the central mechanistic claim regarding CAM1 proteoforms and CaMKIIα interaction is built on computational predictions without experimental validation, and the connection between the top-down proteomics observations and the molecular dynamics results is not rigorously established. The manuscript would benefit from clearer statistical reporting, validation of key findings, and a more cautious interpretation of the computational results.
+- **Who would be interested in the results, and why** Researchers studying ZIKV neuropathogenesis, congenital infection syndromes, and neurodevelopmental disorders would find the region-specific proteomic atlas valuable. The top-down proteomics approach for studying proteoform-level changes in brain tissue will interest proteomics specialists. The molecular dynamics component may appeal to computational biologists studying protein-protein interactions, though the lack of experimental validation limits its impact for this audience.
+- **Major strengths** The study addresses an important clinical problem with a multi-omics approach. The use of top-down proteomics to identify specific proteoforms is technically advanced and relatively rare in this field. The region-specific analysis across seven brain regions provides a comprehensive dataset. The integration of computational modeling with proteomics is conceptually innovative. The authors are appropriately cautious in their limitations section.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence-claim alignment
+  - **Claim pointer** The authors claim that "K21 acetylation as a key conformational trigger influencing CAM1 proteoform structure and function" and that the combined PTMs in structure 3 "enhance the depth and stability of target binding during long-timescale dynamics."
+  - **Evidence pointer** Results section "Modulation of CAM1–CaMKIIα Interaction by Post-Translational Modifications"; Figure 8
+  - **Concern** The molecular dynamics simulations show that structure 3 (with all three PTMs) transitions to a compact state, while structures 1 and 2 remain extended. However, the authors do not provide quantitative measures of binding affinity, interaction energy, or contact stability between CAM1 and the CaMKIIα fragment. The claim that structure 3 "enhances the depth and stability of target binding" is not supported by any quantitative binding metric. The RMSD and RMSF analyses describe conformational behavior but do not directly measure binding stability or affinity.
+  - **Why it matters** The central mechanistic conclusion of the paper rests on the claim that specific PTMs on CAM1 modulate its interaction with CaMKIIα. Without quantitative binding data from the simulations, this claim is speculative. The authors need to provide binding free energies, contact maps, or hydrogen bond analyses to support their interpretation.
+  - **Resolution test** Provide quantitative binding metrics (e.g., binding free energy calculations, contact persistence analysis, or hydrogen bond occupancy) comparing the CAM1-CaMKIIα complexes for structures 2 and 3. Alternatively, temper the claims to describe conformational differences without asserting enhanced binding stability.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical rigor
+  - **Claim pointer** The authors report "39 and 43 differentially abundant proteoforms (DAPrs) in the CX and BS regions, respectively" and present volcano plots in Figure 4B.
+  - **Evidence pointer** Results section "Region-Specific Impact of ZIKV on Cortex and Brainstem Development"; Figure 4B; Supplementary Table 4
+  - **Concern** The statistical methods for identifying differentially abundant proteoforms are not described in sufficient detail. The authors state that Welch's t-test was used with p-value < 0.05, but do not report whether multiple testing correction was applied, how missing values were handled, or what the false discovery rate was for the top-down data. For the bottom-up data, the adjusted p-value threshold is stated, but the number of tests and the correction method are not specified.
+  - **Why it matters** Without proper multiple testing correction, the reported differentially abundant proteoforms may include a substantial number of false positives. This is particularly concerning given the relatively small number of biological replicates (n=3) and the large number of proteoforms being tested. The reliability of the entire downstream analysis depends on the validity of these statistical calls.
+  - **Resolution test** Report the multiple testing correction method used, the number of tests performed, and the resulting q-values or adjusted p-values for all reported DAPrs. Provide details on missing value imputation and the proportion of proteoforms detected across replicates.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Interpretive caution
+  - **Claim pointer** The authors state that "the lack of K21 acetylation in the CAM1 proteoform affects its folding and interaction with CaMKIIα" and suggest this may explain reduced CaMKIIα abundance in infected cortex.
+  - **Evidence pointer** Discussion section; Results sections "ZIKV Specifically Impairs Glutamatergic Synapses" and "Modulation of CAM1–CaMKIIα Interaction"
+  - **Concern** The causal chain from ZIKV infection to reduced CAM1 proteoform B (K21-acetylated) to altered CaMKIIα interaction to reduced CaMKIIα abundance is not experimentally tested. The authors show correlative evidence: CAM1 proteoform B is absent in infected cortex, CaMKIIα is reduced, and simulations suggest K21 acetylation affects conformation. However, no experiment demonstrates that loss of K21 acetylation causes reduced CaMKIIα stability or abundance. Alternative explanations, such as transcriptional downregulation of CaMKIIα or increased degradation, are not addressed.
+  - **Why it matters** The title and abstract present this as a candidate mechanism, but the evidence is entirely correlative and computational. Overstating the mechanistic link could mislead readers and future research directions. The authors should either provide experimental evidence (e.g., using CAM1 mutants or knockdown/knockin approaches) or clearly frame this as a hypothesis requiring validation.
+  - **Resolution test** Provide experimental validation showing that manipulation of CAM1 K21 acetylation status affects CaMKIIα abundance or activity in neurons. Alternatively, revise the language throughout to clearly indicate this is a hypothesis generated from computational and correlative data, not a demonstrated mechanism.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Methodological transparency
+  - **Claim pointer** The authors state that "a Ca2⁺-bound CAM1 structure containing four Ca2⁺ ions was generated using AlphaFold" and that this model was used for subsequent simulations.
+  - **Evidence pointer** Methods section "Computational Methods"; Results section "Modulation of CAM1–CaMKIIα Interaction"
+  - **Concern** AlphaFold is a structure prediction tool that does not explicitly model ligand binding. The claim that the model contains "four Ca2⁺ ions" is unclear: were the ions placed manually, or was a holo structure used as a template? The methods do not describe how Ca2⁺ ions were incorporated into the AlphaFold model, nor how the quality of the ion coordination was assessed. Additionally, the choice to use AlphaFold rather than an experimentally determined Ca2⁺-bound CAM structure (which are available in the PDB) requires justification.
+  - **Why it matters** The presence and correct placement of Ca2⁺ ions is critical for CAM structure and function. If the ions were not properly coordinated, the simulation results may not reflect physiologically relevant CAM behavior. The lack of methodological detail prevents assessment of the model quality and the validity of the simulation results.
+  - **Resolution test** Provide details on how Ca2⁺ ions were added to the AlphaFold model, including the template or placement method used. Justify the choice of AlphaFold over available experimental structures. Report the coordination geometry of the Ca2⁺ ions and the stability of ion binding during the simulations.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Figure 1F description
+  - **Evidence pointer** Results section "Spatial Proteomics Overview"; Figure 1F
+  - **Issue** The K-means clustering analysis is described as showing "distinct grouping patterns between infected and control samples," but the figure legend does not specify the number of clusters chosen, the clustering method details, or how the optimal cluster number was determined.
+  - **Required correction** Provide details on the K-means clustering parameters, including the number of clusters, the distance metric, and the method for determining cluster number. Clarify what the ellipses represent and how cluster assignments were validated.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Figure 3G and H
+  - **Evidence pointer** Results section "Top-Down Proteomics Overview"; Figure 3G and H
+  - **Issue** The authors note "a slight tendency for an increased number of proteoforms with molecular weights below 10 kDa in response to ZIKV infection" but do not provide statistical testing for this observation or discuss its potential biological significance.
+  - **Required correction** Provide statistical comparison of the mass distributions between groups and discuss whether the increase in low-molecular-weight proteoforms could indicate enhanced proteolysis or technical artifacts.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Consistency
+  - **Affected element** Terminology for CAM1 proteoforms
+  - **Evidence pointer** Results sections "Top-Down Proteomics Overview" and "Modulation of CAM1–CaMKIIα Interaction"
+  - **Issue** The manuscript uses "proteoform A" and "proteoform B" for CAM1 variants, but the PTM compositions are described in the text and figure legends. The nomenclature could be clarified to include the specific PTMs in the names for easier reference.
+  - **Required correction** Consider using descriptive names such as "CAM1-AcA1-Me3K115" and "CAM1-AcA1-AcK21-Me3K115" or define the proteoform names clearly at first use.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Reporting
+  - **Affected element** Supplementary materials
+  - **Evidence pointer** Supplementary Information section
+  - **Issue** The supplementary tables are referenced throughout but were not available for review. The authors should ensure that all supplementary materials are complete and that the main text can be understood without them.
+  - **Required correction** Ensure that key results are presented in the main text or that supplementary materials are accessible and complete. Consider adding a summary of key supplementary findings in the main text.
+- **Technical failings that need to be addressed before the case is established** The lack of quantitative binding metrics in the molecular dynamics analysis (R1-M1) and the insufficient statistical reporting for the proteomics data (R1-M2) are the primary technical issues. The causal claim linking CAM1 proteoform loss to CaMKIIα reduction requires experimental validation or substantial tempering (R1-M3).
+- **Assessment against Nature-style criteria** 
+  - **Originality** Moderate. The combination of spatial bottom-up and top-down proteomics with molecular dynamics is relatively novel, and the focus on proteoform-level changes in ZIKV infection is a fresh angle. However, the individual techniques are well-established, and the conceptual framework of synaptic protein dysregulation in ZIKV is not new.
+  - **Scientific importance** Moderate. The region-specific proteomic atlas could be a useful resource, and the CAM1-CaMKIIα hypothesis is interesting. However, the lack of experimental validation limits the immediate impact. The findings are more incremental than transformative.
+  - **Interdisciplinary readership** Limited. The manuscript will primarily appeal to proteomics specialists and ZIKV researchers. The molecular dynamics component is not developed sufficiently to attract computational biology readers, and the neuroscience community may find the lack of functional experiments limiting.
+  - **Technical soundness** The proteomics workflows appear technically sound, but the statistical reporting is incomplete. The molecular dynamics simulations are described with insufficient detail to assess their validity, and the lack of quantitative binding analysis is a significant weakness.
+  - **Readability for nonspecialists** The manuscript is clearly written and the figures are generally well-designed. However, the methods sections are dense, and the significance of the CAM1 proteoform findings may not be immediately clear to readers outside the proteomics field. The graphical abstract is helpful.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript presents interesting data and a plausible hypothesis, but the central mechanistic claim is not supported by the evidence provided. The statistical reporting needs improvement, and the molecular dynamics results require quantitative binding analysis. Experimental validation of the CAM1-CaMKIIα interaction is essential to support the conclusions. The manuscript could become suitable for publication after substantial revision and additional experiments.
+
+## Risk / unsupported claims
+- The claim that K21 acetylation "enhances the depth and stability of target binding" is not supported by quantitative binding metrics from the simulations.
+- The causal link between loss of CAM1 proteoform B and reduced CaMKIIα abundance is correlative only and not experimentally tested.
+- The statement that "the lack of K21 acetylation in the CAM1 proteoform affects its folding and interaction with CaMKIIα" is presented as a finding but is a computational prediction.
+- The interpretation that increased low-molecular-weight proteoforms in infected samples "might be associated with elevated proteolysis" is speculative without direct protease activity measurements.
+- The claim that the AlphaFold model is "a Ca2⁺-bound CAM1 structure containing four Ca2⁺ ions" is not verifiable from the methods provided.
+- The assertion that regions such as BL and CB "retain a higher proportion of NPCs" is presented without direct evidence from this study.

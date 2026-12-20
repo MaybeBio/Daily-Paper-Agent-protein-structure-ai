@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the supplied abstract text
+- **Shared manuscript claim summary** The authors present a computational framework combining molecular dynamics simulations, the Jarzynski estimator, and symmetry-adapted perturbation theory (SAPT) to compute the potential of mean force for peptide transfer between soluble and crystalline protofibril states of the NNQQ peptide. They report that amyloid stability arises from combined contributions of peptide-peptide interactions, packing geometry, peptide-ion interactions, and ion-water interactions, modulated by ion identity, and suggest that observed ion-dependent trends may be consistent with the evolutionary preference for K+ within cells.
+- **Visible evidence base** Abstract text only; no figures, tables, methods details, or numerical results provided
+- **Missing materials affecting confidence** Full manuscript text, all figures and tables, computational methods details, simulation parameters, convergence criteria, error estimates, and any supporting information
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting computational approach to a challenging problem in amyloid biophysics. The combination of MD simulations with the Jarzynski estimator and SAPT analysis is methodologically ambitious. However, the abstract provides insufficient detail to evaluate the technical soundness of the approach, the convergence of the free energy calculations, or the robustness of the conclusions. The central claims about the molecular driving forces of amyloid stability and the connection to intracellular K+ preference are stated without quantitative support. The manuscript cannot be assessed for publication readiness from the supplied material alone.
+- **Who would be interested in the results, and why** Researchers in amyloid biophysics, protein aggregation, computational chemistry, and molecular biophysics would be interested. The work addresses fundamental questions about the physical forces governing amyloid stability and the role of ionic environment, which has relevance for understanding amyloid pathology and for designing aggregation inhibitors. The methodological combination of MD, Jarzynski estimator, and SAPT may also interest computational chemists developing free energy methods for biomolecular systems.
+- **Major strengths** The abstract addresses a significant and difficult question, namely the quantitative characterization of molecular driving forces in amyloid protofibril stability from a quantum chemical perspective. The proposed framework combining multiple computational techniques is conceptually innovative. The choice of the NNQQ peptide system with its known experimental context provides a concrete test case. The potential connection to intracellular ionic conditions adds biological relevance.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The abstract claims that the framework can "calculate/evaluate the potential of mean force associated with peptide transfer" and that results "demonstrate that amyloid stability arises from the combined contributions of peptide-peptide interactions, packing geometry, peptide-ion interactions, and ion-water interactions."
+  - **Evidence pointer** Abstract text; no methods or results section provided
+  - **Concern** The abstract provides no information about the convergence of the Jarzynski estimator calculations, the number of nonequilibrium trajectories, the simulation timescales, the force field parameters, the SAPT truncation level, or the uncertainty in the computed potentials of mean force. Free energy calculations of this type are notoriously sensitive to sampling and convergence, and without these details the reliability of the reported results cannot be assessed.
+  - **Why it matters** The central quantitative claims of the work rest entirely on the accuracy and convergence of the free energy calculations. If the calculations are not converged or the methodology is not appropriately validated, the conclusions about the relative contributions of different interaction terms would be unsupported.
+  - **Resolution test** The full manuscript must provide detailed methods including simulation parameters, convergence analysis, error bars on all reported free energy values, and validation against experimental or high-level reference data where available.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Support for conclusions
+  - **Claim pointer** The abstract claims that "the observed ion-dependent trends may be consistent with the evolutionary preference for K+ within cells."
+  - **Evidence pointer** Abstract text; no data provided
+  - **Concern** The abstract does not present any quantitative data on ion-dependent trends, nor does it explain the mechanistic link between the computed free energy components and evolutionary selection of K+ over other ions. The connection between a computational study of a single peptide system and a broad evolutionary claim requires substantial additional evidence and argumentation.
+  - **Why it matters** This claim extends the findings beyond the immediate computational results into speculative biological territory. Without a clear mechanistic argument and supporting data, this statement risks overinterpretation of the results.
+  - **Resolution test** The full manuscript must present the ion-dependent data explicitly and provide a rigorous argument, likely with additional calculations or literature synthesis, connecting the physical chemistry of ion-peptide interactions to evolutionary selection pressures.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Reproducibility
+  - **Claim pointer** The abstract describes a "computational framework that combines molecular dynamics simulations, the Jarzynski estimator, and symmetry-adapted perturbation theory (SAPT)."
+  - **Evidence pointer** Abstract text; no methods details provided
+  - **Concern** The abstract does not specify which software packages were used, how the MD simulations were coupled to the Jarzynski estimator, how SAPT calculations were performed on configurations extracted from MD trajectories, or how the potential of mean force was decomposed into the reported interaction components. The methodological pipeline is described only at a high level.
+  - **Why it matters** Reproducibility is a core requirement for computational studies. Without sufficient methodological detail, other researchers cannot replicate the calculations or assess whether the approach is sound.
+  - **Resolution test** The full manuscript must provide a complete description of the computational pipeline, including software versions, analysis protocols, and any approximations made in combining the different methods.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract text
+  - **Issue** The phrase "calculate/evaluate" is imprecise and suggests uncertainty about what was actually done.
+  - **Required correction** Use a single precise verb, such as "calculate" or "compute," and specify the exact quantity being reported.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Context
+  - **Affected element** Literature framing
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract cites a single experimental reference for NNQQ fibril formation but does not situate the work within the broader computational literature on amyloid stability or previous free energy calculations on similar systems.
+  - **Required correction** The full manuscript should include a more comprehensive literature review that positions this work relative to prior computational studies of amyloid stability.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Biological relevance
+  - **Affected element** Translational claim
+  - **Evidence pointer** Abstract text
+  - **Issue** The statement that the findings "may guide the rational design of amyloid inhibitors" is vague and not substantiated by any specific mechanistic insight that would inform inhibitor design.
+  - **Required correction** Either provide a concrete example of how the identified interaction components could be targeted by inhibitors, or temper the claim to reflect the fundamental nature of the findings.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (convergence and validation of free energy calculations), R1-M2 (quantitative support for ion-dependent trends and evolutionary claim), R1-M3 (reproducibility of the computational pipeline)
+- **Assessment against Nature-style criteria** 
+  - Originality: The combination of MD, Jarzynski estimator, and SAPT for amyloid systems appears novel and potentially original. However, the abstract does not clearly differentiate this approach from prior computational studies of amyloid stability.
+  - Scientific importance: The question of what drives amyloid protofibril stability is of significant importance in biophysics and pathology. The potential connection to intracellular ionic conditions adds importance.
+  - Interdisciplinary readership: The work bridges computational chemistry, biophysics, and cell biology, which could attract a broad readership if the findings are robust and clearly presented.
+  - Technical soundness: Cannot be assessed from the abstract alone. The lack of methodological detail and convergence information is a major concern.
+  - Readability for nonspecialists: The abstract is reasonably accessible but uses specialized terminology without sufficient explanation. The connection between the computational results and the biological implications is not clearly articulated.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a potentially valuable study, but the technical details and quantitative results necessary to evaluate the claims are not available in the supplied material. A full assessment requires the complete manuscript.
+
+## Risk / unsupported claims
+- The claim that amyloid stability arises from the combined contributions of the four listed interaction components is unsupported without quantitative decomposition data.
+- The claim that ion-dependent trends may be consistent with the evolutionary preference for K+ is speculative and unsupported by the abstract.
+- The claim that the findings offer mechanistic insights that may guide the design of amyloid inhibitors is not substantiated.
+- The overall accuracy and convergence of the computational framework cannot be evaluated from the abstract alone.

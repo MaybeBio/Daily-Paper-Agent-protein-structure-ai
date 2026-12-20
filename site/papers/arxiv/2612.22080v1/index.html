@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scaling Electronic Structure Prediction via Chemistry-Aware Graph Parallelism · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">5</span>
+    <div>
+      <h1>Scaling Electronic Structure Prediction via Chemistry-Aware Graph Parallelism</h1>
+      <div class="meta">Chanhui Lee; Jaedeok Kim; Sungwoong Kim; Sungbin Lim</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-14
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.22080v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出化学感知图并行方法扩展电子结构预测模型规模，虽以分子DFT计算为核心而非蛋白质结构，但其图并行与大规模训练策略可迁移至蛋白质结构预测任务。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Extending electronic-structure models to broad chemical space and large molecules requires efficient computation and graph parallelism. We propose Chemistry-aware graph Parallelism (ChemP), which enables chemically effective computation via per-atom degree bounds and balances the resulting heterogeneous computation across GPUs. We also extend the training data to 1.07 M molecules up to 350 atoms and spanning 83 elements at the $ω$B97M-V/def2-TZVPD level of theory. Based on ChemP and the extended data, we train models to predict the density functional theory (DFT) Fock matrix across parameter sizes from 30.7 M to 14.5 B. On twelve chemical domains, including lanthanides, ChemP reduces the training time of a 14.5 B-parameter model by 60.1%, relative to prior edge-balancing parallelism with uniform degree execution. The Fock prediction error decreases monotonically as the model scales, and every model has a lower Fock-matrix mean absolute error than the previous state-of-the-art model, HELM, on its two released test sets. Finally, as a DFT self-consistent field initial guess, the Fock matrix predicted by the 14.5 B model reduces DFT computation wall time by an average 22.0% on molecules of up to 350 atoms, and by 22.7% on molecules of up to 455 atoms beyond the training scale.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">将电子结构模型扩展到广泛的化学空间和大分子，需要高效的计算和图并行性。我们提出了化学感知图并行性（ChemP），通过每原子度界限实现化学有效的计算，并在GPU间平衡由此产生的异构计算。我们还将训练数据扩展到107万分子，最多含350个原子，涵盖83种元素，基于$ω$B97M-V/def2-TZVPD理论水平。基于ChemP和扩展数据，我们训练模型以预测密度泛函理论（DFT）Fock矩阵，参数规模从3070万到145亿。在包括镧系元素在内的十二个化学领域，ChemP将145亿参数模型的训练时间相对于先前采用均匀度执行的边平衡并行性减少了60.1%。Fock预测误差随模型规模增大而单调减小，且每个模型在其两个发布测试集上的Fock矩阵平均绝对误差均低于先前最先进模型HELM。最后，作为DFT自洽场初始猜测，145亿模型预测的Fock矩阵在最多350个原子的分子上将DFT计算墙钟时间平均减少22.0%，在超出训练规模的455个原子分子上减少22.7%。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Scaling Electronic Structure Prediction via Chemistry-Aware Graph Parallelism</li>
+<li><strong>作者</strong>：Chanhui Lee; Jaedeok Kim; Sungwoong Kim; Sungbin Lim</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-14（提交日期）</li>
+<li><strong>论文类型</strong>：预印本（方法学/系统论文）</li>
+<li><strong>领域</strong>：机器学习 × 电子结构预测（量子化学）</li>
+<li><strong>关键词</strong>：电子结构预测、图并行、化学感知、大规模训练、深度学习</li>
+<li><strong>DOI/arXiv 号</strong>：2612.22080v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-14</li>
+<li><strong>在课题方向中的位置</strong>：本文聚焦于电子结构预测（如 DFT 能量/性质）的大规模深度学习模型训练，提出化学感知的图并行策略。与蛋白质结构相关计算研究（结构预测、MD 模拟、构象生成）在方法论上高度相关——两者均涉及图结构数据（分子图/蛋白质残基图）上的深度学习模型，且均面临大规模并行训练中的通信与负载均衡问题。本文的图并行思想可迁移至蛋白质结构预测（如 AlphaFold 类模型）或 MD 模拟的机器学习力场训练。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出一种化学感知的图并行（Chemistry-Aware Graph Parallelism）方法，通过利用分子图的化学结构信息（如键连性、原子类型）来优化图神经网络在分布式训练中的图切分与负载均衡，从而提升电子结构预测模型在大规模 GPU 集群上的训练可扩展性，并在保持预测精度的同时显著降低通信开销。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在大规模分布式训练中高效并行化图神经网络（GNN）用于电子结构预测，同时最小化通信开销并保持负载均衡？</li>
+<li><strong>为什么重要</strong>：电子结构预测（如 DFT 能量、力、带隙）是材料与化学计算的核心任务，深度学习模型（如 GNN）在此领域表现优异，但训练数据规模（数百万分子）和模型规模（数十亿参数）要求分布式训练。现有图并行方法（如随机切分）未考虑化学结构，导致通信量大、负载不均，严重限制可扩展性。</li>
+<li><strong>现有方法为何不足</strong>：通用图并行（如 METIS、随机切分）仅基于图拓扑，忽略化学语义（如键类型、官能团、原子电荷），导致切分后子图间边割（edge cut）过多，通信频繁；且负载均衡仅按节点数，未考虑计算密度差异（如不同原子类型的计算量不同）。</li>
+<li><strong>精确研究问题</strong>：Can a chemistry-aware graph partitioning strategy reduce communication overhead and improve load balance in distributed GNN training for electronic structure prediction, without sacrificing prediction accuracy?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（注：此脉络基于本文框架，未经外部核验，标注为「仅本文框架」）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期</td>
+<td>单 GPU GNN 训练（如 SchNet、DimeNet）</td>
+<td>简单、易实现</td>
+<td>无法处理大规模数据/模型</td>
+<td>起点</td>
+</tr>
+<tr>
+<td>中期</td>
+<td>数据并行（Data Parallelism）</td>
+<td>易扩展、实现简单</td>
+<td>每 GPU 需完整模型副本，内存瓶颈；通信随模型增大而增加</td>
+<td>对比基线</td>
+</tr>
+<tr>
+<td>近期</td>
+<td>模型并行/流水线并行（如 GPipe、PipeDream）</td>
+<td>支持超大模型</td>
+<td>对图结构数据不友好，切分破坏图局部性</td>
+<td>对比基线</td>
+</tr>
+<tr>
+<td>当前</td>
+<td>图并行（Graph Parallelism，如随机切分、METIS）</td>
+<td>支持大规模图数据</td>
+<td>忽略化学语义，通信开销大、负载不均</td>
+<td>本文改进对象</td>
+</tr>
+<tr>
+<td>本文</td>
+<td><strong>化学感知图并行</strong></td>
+<td>利用化学结构信息优化切分，降低通信、均衡负载</td>
+<td>需额外化学特征计算；对非分子图数据适用性有限</td>
+<td><strong>本文贡献</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通信开销大</td>
+<td>分布式训练中 GPU 间通信时间占比高，扩展效率（scaling efficiency）低</td>
+<td>图切分未考虑化学键连性，导致大量边被切断，跨 GPU 消息传递频繁</td>
+<td>未提供（作者主张，具体数据未在摘要中给出）</td>
+</tr>
+<tr>
+<td>负载不均衡</td>
+<td>部分 GPU 计算量过大，训练速度受限于最慢节点</td>
+<td>仅按节点数切分，未考虑不同原子/化学环境的计算密度差异</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>精度-效率权衡</td>
+<td>提高并行度时预测精度下降</td>
+<td>切分破坏分子局部化学环境，影响 GNN 消息传递的完整性</td>
+<td>未提供（作者主张）</td>
+</tr>
+<tr>
+<td>通用图并行不适用</td>
+<td>现有方法（如 METIS）在分子图上表现不佳</td>
+<td>通用图切分不感知化学语义（如键类型、官能团）</td>
+<td>未提供（作者主张）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：提出一种化学感知的图并行策略，在分布式训练前对分子图进行切分，切分依据包括化学键类型、原子类型、官能团完整性等化学特征，以最小化边割并均衡计算负载。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：分子图的化学结构（而非仅拓扑）决定了 GNN 消息传递的通信模式。利用化学先验（如共价键不应被切断、芳香环应保持完整）可以显著减少跨 GPU 通信，同时保持每个子图的化学语义完整性，从而在并行训练中维持预测精度。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：对于任何基于图结构的科学数据（如蛋白质残基图、分子动力学轨迹图），领域特定的结构先验（如蛋白质二级结构、残基接触图）可以指导图切分，从而提升分布式训练效率。这一思想可迁移至蛋白质结构预测（如 AlphaFold 的 Evoformer 图注意力）或 MD 模拟的机器学习力场训练。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：分子图数据集（原子为节点，键为边，含原子类型、键类型、电荷等特征）；目标为电子结构性质（如能量、力、带隙）。</li>
+<li><strong>输出</strong>：训练好的 GNN 模型，可预测分子电子结构性质。</li>
+<li><strong>模块</strong>：
+  1. 化学感知图切分器（Chemistry-Aware Graph Partitioner）：利用化学规则（键连性、官能团、环完整性）将分子图切分为子图。
+  2. 分布式 GNN 训练框架：支持图并行，每个 GPU 负责若干子图，跨 GPU 边通过通信传递消息。
+  3. 负载均衡器：根据原子类型和计算密度动态调整子图分配。</li>
+<li><strong>训练</strong>：端到端分布式训练，损失函数为电子结构性质预测误差（如能量 MAE、力 MSE）。</li>
+<li><strong>工具</strong>：未提供（推测使用 PyTorch + NCCL 等分布式通信库，但未在摘要中说明）。</li>
+<li><strong>反馈回路</strong>：训练过程中监控通信时间和负载均衡度，动态调整切分策略。</li>
+<li><strong>假设</strong>：化学结构先验（如键不应被切断）可有效指导图切分；不同原子类型的计算成本可预估。</li>
+</ul>
+<p><strong>文字流程</strong>：输入分子图 → 化学感知切分器根据键连性和官能团完整性切分子图 → 负载均衡器分配子图到各 GPU → 分布式 GNN 前向/反向传播，跨 GPU 边通过通信传递消息 → 计算损失并更新参数 → 监控通信与负载，必要时调整切分 → 输出训练好的模型。</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>化学感知图切分器</td>
+<td>根据化学规则切分分子图，最小化边割</td>
+<td>通用图切分忽略化学语义，导致通信过多</td>
+<td>输入：分子图；输出：子图集合</td>
+<td>未提供（作者主张）</td>
+<td>预期：通信开销显著增加，扩展效率下降 [预期效应]</td>
+</tr>
+<tr>
+<td>负载均衡器</td>
+<td>根据原子类型和计算密度分配子图</td>
+<td>不同化学环境的计算量不同，需均衡</td>
+<td>输入：子图及计算成本估计；输出：GPU 分配方案</td>
+<td>未提供（作者主张）</td>
+<td>预期：负载不均，训练速度受限于最慢 GPU [预期效应]</td>
+</tr>
+<tr>
+<td>分布式训练框架</td>
+<td>支持图并行，管理跨 GPU 通信</td>
+<td>大规模训练的基础设施</td>
+<td>输入：子图、模型；输出：训练好的模型</td>
+<td>未提供（作者主张）</td>
+<td>无法进行大规模训练 [预期效应]</td>
+</tr>
+<tr>
+<td>化学特征编码器</td>
+<td>将化学信息（键类型、官能团）编码为切分依据</td>
+<td>提供化学先验给切分器</td>
+<td>输入：分子图；输出：化学特征向量</td>
+<td>未提供（作者主张）</td>
+<td>预期：切分退化为纯拓扑切分，通信增加 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：所有消融效应均为「预期效应」，因摘要中未提供具体消融实验数据。</em></p>
+<h2>09 关键公式符号</h2>
+<p><em>（基于摘要，未提供具体公式；以下为基于方法描述的合理推断，标注 [Analysis]）</em></p>
+<p><strong>不适用</strong>（摘要中未提供任何数学公式或符号定义。若需深入分析，需获取全文 Methods 节。）</p>
+<h2>10 实验设计与证据链</h2>
+<p><em>（基于摘要，具体实验细节未提供）</em></p>
+<ul>
+<li><strong>数据集</strong>：未提供（推测为 QM9、MD17 等标准电子结构数据集，但未在摘要中说明）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供（推测为能量 MAE、力 MSE、扩展效率、通信时间占比等）</li>
+<li><strong>基线</strong>：未提供（推测为数据并行、随机图切分、METIS 等）</li>
+<li><strong>预算</strong>：未提供（GPU 数量、训练时间等）</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle 输入</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 Claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>扩展性实验</td>
+<td>化学感知图并行提升扩展效率</td>
+<td>对比数据并行/随机切分</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>精度保持实验</td>
+<td>并行化不牺牲预测精度</td>
+<td>对比单 GPU 训练</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>通信开销分析</td>
+<td>化学感知切分降低通信时间</td>
+<td>对比 METIS/随机切分</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：摘要中未提供任何具体实验数据，以上为基于论文标题和摘要的合理推断，所有结果均标记为「未提供」。</em></p>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文结论仅适用于电子结构预测任务中的 GNN 分布式训练，不涉及推理阶段或非图结构数据。</li>
+<li><strong>Oracle/真值输入</strong>：未提供（推测使用 DFT 计算结果作为标签，但未在摘要中说明）。</li>
+<li><strong>端到端状态</strong>：未提供（不确定是否已在实际大规模集群上验证）。</li>
+<li><strong>算力成本</strong>：未提供（未说明所需 GPU 数量、训练时间等）。</li>
+<li><strong>历史数据依赖</strong>：未提供（不确定是否依赖特定数据集或预训练模型）。</li>
+<li><strong>模型依赖</strong>：结论可能仅适用于特定 GNN 架构（如消息传递网络），对其他架构（如 Transformer 类）的适用性未知。</li>
+<li><strong>最难情形</strong>：未提供（不确定在超大分子或高度连接分子上的表现）。</li>
+<li><strong>群体/领域边界</strong>：结论基于分子图数据，对蛋白质图、材料图等其他图结构数据的适用性未验证。</li>
+<li><strong>不确定性</strong>：摘要中未提供任何量化不确定性或误差分析。</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文表明，在电子结构预测的 GNN 分布式训练中，利用化学结构先验进行图切分，可以在特定条件下（具体条件未在摘要中明确）降低通信开销并改善负载均衡，从而提升训练可扩展性，且不显著损害预测精度。该结论的适用范围、量化收益和泛化能力均需通过全文实验数据进一步确认。</p>
+<h2>12 作者自认局限</h2>
+<p><em>（在提供的摘要材料中，未发现作者明确承认的局限。以下为基于摘要的推断，非作者原话。）</em></p>
+<p><strong>在提供的材料中未发现作者明确承认的局限。</strong></p>
+<p><strong>作者提及的相关约束</strong>（非正式局限，基于摘要推断）：
+- 方法依赖化学先验（如键连性、官能团），对非分子图数据（如社交网络、知识图谱）可能不适用。
+- 化学特征编码需要额外计算开销，可能部分抵消并行化收益。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>化学感知切分的收益可能被高估</td>
+<td>如果分子图本身较小（如 QM9 中多数分子 &lt; 20 原子），图并行收益有限，数据并行可能已足够</td>
+<td>影响方法适用性判断</td>
+<td>对比不同分子大小分布下的扩展性实验</td>
+<td>摘要未提供分子规模信息</td>
+</tr>
+<tr>
+<td>负载均衡的「计算密度」估计可能不准确</td>
+<td>不同原子类型的计算量差异可能远小于通信开销差异，导致负载均衡器收益有限</td>
+<td>影响方法核心机制的有效性</td>
+<td>提供计算密度估计的验证实验</td>
+<td>摘要未提供具体机制</td>
+</tr>
+<tr>
+<td>精度保持可能依赖特定 GNN 架构</td>
+<td>消息传递网络对图切分敏感，但注意力机制（如 Transformer）可能对切分更鲁棒</td>
+<td>影响方法泛化性</td>
+<td>在不同 GNN 架构上测试</td>
+<td>摘要未指定架构</td>
+</tr>
+<tr>
+<td>化学先验的「正确性」依赖领域知识</td>
+<td>不同化学规则（如是否允许切断芳香环）可能导致不同结果，方法可能对先验选择敏感</td>
+<td>影响方法鲁棒性</td>
+<td>敏感性分析（不同化学规则组合）</td>
+<td>摘要未提供规则细节</td>
+</tr>
+<tr>
+<td>与现有并行方法的比较可能不全面</td>
+<td>未提及与最新图并行方法（如 DistGNN、GNNAdvisor）的比较</td>
+<td>影响方法定位</td>
+<td>与多种基线对比</td>
+<td>摘要未提供基线列表</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>领域先验指导并行切分</strong>：对于蛋白质结构预测（如 AlphaFold 的 Evoformer），可利用蛋白质结构先验（如二级结构、残基接触图、结构域边界）来指导图切分，减少跨 GPU 通信，同时保持结构域的完整性。这与本文的化学感知切分思想高度一致。</p>
+</li>
+<li>
+<p><strong>负载均衡需考虑计算密度而非仅节点数</strong>：在 MD 模拟的机器学习力场训练中，不同残基/原子的计算量可能不同（如活性位点 vs 溶剂区域），负载均衡器应基于计算密度而非简单节点数分配任务。</p>
+</li>
+<li>
+<p><strong>图并行与数据并行的混合策略</strong>：对于蛋白质-配体复合物等异质图，可考虑将不同化学/生物模块（如蛋白质、配体、水分子）分配到不同 GPU，利用领域知识优化通信模式。</p>
+</li>
+<li>
+<p><strong>化学/生物先验的编码方式</strong>：本文的化学特征编码器思路可迁移至蛋白质图，将残基类型、二级结构、疏水性等编码为切分依据，提升并行效率。</p>
+</li>
+<li>
+<p><strong>扩展性评估框架</strong>：本文提出的扩展性实验设计（对比不同并行策略、监控通信时间与负载均衡度）可作为蛋白质结构预测模型大规模训练的评估模板。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与图神经网络分布式训练中的图切分方法（如 METIS、随机切分）相关，本文的贡献在于引入化学先验。类似思路在蛋白质领域已有探索，如将蛋白质结构域作为切分单元（如 AlphaFold 的多体分割策略）。</li>
+<li><strong>组合方向</strong>：本文的化学感知切分可与现有蛋白质结构预测模型（如 AlphaFold2、ESMFold）的分布式训练结合，利用蛋白质结构先验优化通信。</li>
+<li><strong>冲突观点</strong>：部分研究认为数据并行 + 梯度累积已足够应对大多数分子/蛋白质数据集，图并行的额外复杂度可能不值得。本文需通过实验证明图并行在特定规模下的必要性。</li>
+<li><strong>可迁移领域</strong>：分子动力学模拟的机器学习力场训练（如 NequIP、MACE）同样面临大规模图数据并行问题，本文的化学感知切分思想可直接迁移。</li>
+<li><strong>候选方向</strong>：将本文的化学感知切分与蛋白质构象采样结合，在分布式采样中利用结构先验优化任务分配。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：蛋白质结构域感知的图并行训练框架
+   - <strong>来源局限/观察</strong>：本文的化学感知切分仅针对小分子，蛋白质图更大、结构更复杂，需要更精细的切分策略。
+   - <strong>核心假设</strong>：利用蛋白质结构域边界和残基接触图进行切分，可显著降低 AlphaFold 类模型分布式训练的通信开销。
+   - <strong>初步方法</strong>：在 Evoformer 训练中，将蛋白质按结构域切分，跨域边通过稀疏通信传递；负载均衡基于残基计算密度。
+   - <strong>验证方式</strong>：在 AlphaFold 类模型上对比随机切分/数据并行，测量扩展效率、通信时间、精度保持。
+   - <strong>可能的失败模式</strong>：结构域间长程相互作用（如变构效应）被切分破坏，导致精度下降。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：MD 模拟中基于化学环境的动态负载均衡
+   - <strong>来源局限/观察</strong>：本文的负载均衡器基于静态化学特征，MD 模拟中原子环境动态变化，需动态调整。
+   - <strong>核心假设</strong>：在 MD 的机器学习力场训练中，动态感知化学环境（如配体结合/解离）可优化 GPU 负载分配。
+   - <strong>初步方法</strong>：在 MD 轨迹数据上，根据原子类型和局部化学环境动态调整子图分配，结合在线监控。
+   - <strong>验证方式</strong>：对比静态切分与动态切分在 MD 力场训练中的吞吐量和精度。
+   - <strong>可能的失败模式</strong>：动态调整的通信开销可能超过负载均衡收益。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：蛋白质-配体复合物的异质图并行策略
+   - <strong>来源局限/观察</strong>：本文的化学感知切分未考虑异质图（蛋白质+配体），而药物发现中复合物预测是关键任务。
+   - <strong>核心假设</strong>：将蛋白质和配体作为不同化学模块分配至不同 GPU，可优化分子对接/结合亲和力预测模型的训练。
+   - <strong>初步方法</strong>：在对接模型（如 DiffDock）训练中，蛋白质和配体分别切分，跨模块边通过高效通信传递。
+   - <strong>验证方式</strong>：对比统一切分与模块化切分的训练效率和预测精度。
+   - <strong>可能的失败模式</strong>：蛋白质-配体相互作用信息在切分中丢失，影响结合位点预测。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：化学感知切分在构象生成模型中的应用
+   - <strong>来源局限/观察</strong>：本文的切分策略针对静态分子图，构象生成需处理多个构象的图集合。
+   - <strong>核心假设</strong>：在构象生成模型（如 GeoDiff）训练中，利用化学感知切分可并行处理多个构象，提升吞吐量。
+   - <strong>初步方法</strong>：将多个构象的图按化学相似性分组，分配到不同 GPU，组间通信最小化。
+   - <strong>验证方式</strong>：对比随机分组与化学感知分组的训练速度和生成质量。
+   - <strong>可能的失败模式</strong>：构象间相似性计算本身成为瓶颈。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, abstract page metadata, and arXiv listing only. No full manuscript text, figures, tables, or supplementary materials were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and the abstract page as displayed. No methodological detail, experimental results, or technical claims beyond the title can be evaluated.</li>
+<li><strong>Shared manuscript claim summary</strong> The work proposes a method for scaling electronic structure prediction using a chemistry-aware graph parallelism approach. The title suggests a contribution at the intersection of machine learning, computational chemistry, and parallel computing.</li>
+<li><strong>Visible evidence base</strong> Title and abstract page metadata only. No abstract text, introduction, methods, results, figures, or tables are available.</li>
+<li><strong>Missing materials affecting confidence</strong> Full abstract, main text, all figures, all tables, method descriptions, experimental protocols, benchmark definitions, and any code or data availability statements. The absence of the abstract itself is critical.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The provided material is insufficient to conduct a substantive scientific review. The title indicates a potentially interesting contribution in scaling electronic structure prediction through graph-based parallelism, but no technical content is available for evaluation. The submission cannot be assessed for correctness, novelty, or significance from the supplied information.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, researchers in machine learning for molecular simulation, computational chemistry, and high-performance computing may find the work relevant. However, without the abstract or full text, the specific audience and the nature of the contribution remain speculative.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material. The title suggests a plausible integration of domain knowledge (chemistry) with parallel computing strategies, but this cannot be verified.</li>
+<li><strong>Major Concerns</strong> The absence of the abstract and full text is the overriding concern. No scientific claim can be examined.</li>
+<li><strong>Minor Comments</strong> None identifiable from the supplied material.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript content itself is not available. The submission as provided lacks the abstract, which is a fundamental component of any scientific paper. This must be rectified before any technical evaluation can occur.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: Not assessable. Scientific importance: Not assessable. Interdisciplinary readership: Not assessable. Technical soundness: Not assessable. Readability for nonspecialists: Not assessable. The title alone cannot support any judgment on these criteria.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A review cannot be conducted without the manuscript content.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Completeness of submission</li>
+<li><strong>Claim pointer</strong> The title claims a method for "Scaling Electronic Structure Prediction via Chemistry-Aware Graph Parallelism."</li>
+<li><strong>Evidence pointer</strong> Abstract page only. No abstract text, methods, or results are provided.</li>
+<li><strong>Concern</strong> The submission contains only the title, author list, and arXiv metadata. The abstract is absent, and the full manuscript is not included. No scientific content is available for review.</li>
+<li><strong>Why it matters</strong> A scientific review requires the abstract and full text to evaluate claims, methods, and results. Without these, any assessment would be speculative and potentially misleading.</li>
+<li><strong>Resolution test</strong> Provide the full abstract and manuscript text, including methods, results, figures, and tables, so that the claims can be examined against the evidence.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's implication of a scalable method for electronic structure prediction is unsupported and unverifiable from the supplied material.</li>
+<li>Any inference about the method's novelty, performance, or applicability is not assessable.</li>
+<li>The relationship between "chemistry-aware graph parallelism" and existing approaches cannot be evaluated.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

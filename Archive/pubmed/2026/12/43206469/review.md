@@ -1,0 +1,84 @@
+## Review setup
+- **Input scope** Full manuscript text, including abstract, introduction, results, discussion, experimental procedures, and supplementary figure/table legends.
+- **Assessment boundary** Scientific validity, technical soundness, and significance of the claims as presented in the provided manuscript. No assessment of editorial fit or publication policy.
+- **Shared manuscript claim summary** The authors report the computational design, using RFdiffusion and ProteinMPNN, of de novo protein binders targeting the monomeric form of human Cu/Zn-superoxide dismutase (SOD1). They identify binder #313, which selectively binds monomeric SOD1, and through iterative redesign generate an improved variant, #313-604, with higher affinity. X-ray crystallography confirms that the designed complex closely matches the AlphaFold2-predicted model. The authors further demonstrate that #313-604 suppresses both disulfide-crosslinked oligomer formation and amyloid-like fibril formation of monomeric SOD1 variants in vitro, suggesting a potential strategy for modulating SOD1 aggregation implicated in amyotrophic lateral sclerosis.
+- **Visible evidence base** Abstract; Introduction; Results and discussion sections with Figures 1-7; Experimental procedures; Table 1 (crystallographic statistics); Supplementary figure legends (S1-S10); Supplementary data file descriptions.
+- **Missing materials affecting confidence** Supplementary Data 1 (source data for binding curves, turbidity, CD), Supplementary Data 2 (uncropped blots/gels), Supplementary Data 3 (predicted structural models), and the ML-Reporting-Summary were not provided. These are essential for full verification of quantitative claims, reproducibility of computational analyses, and assessment of data quality.
+
+## Reviewer
+- **Overall assessment** This manuscript presents a well-executed application of state-of-the-art machine-learning-based protein design to a disease-relevant target. The work is technically sound in its core methodology, and the key claims are largely supported by the data presented. The selective targeting of the monomeric form of SOD1 is a conceptually interesting approach, and the demonstration of functional inhibition of aggregation is a valuable advance. However, several concerns regarding the quantitative rigor of the binding data, the mechanistic interpretation of the aggregation inhibition, and the generalizability of the design pipeline limit the strength of the conclusions as currently presented. The manuscript would benefit from additional controls and a more nuanced discussion of the limitations of the computational metrics used.
+- **Who would be interested in the results, and why** Researchers in the fields of computational protein design, protein misfolding and aggregation, neurodegeneration (particularly ALS), and structural biology. The work demonstrates a practical application of RFdiffusion/ProteinMPNN to generate functional binders against a conformationally dynamic disease target, which is of broad interest to the protein engineering community. The specific targeting of the SOD1 monomer and the inhibition of its aggregation will be of interest to those studying SOD1-linked ALS and protein aggregation mechanisms generally.
+- **Major strengths**
+    1.  The study addresses a significant and challenging problem: generating binders against a specific conformational state (the monomer) of a protein that is natively a stable dimer.
+    2.  The experimental validation is comprehensive, including binding assays (BLI), structural validation (X-ray crystallography), and functional assays (aggregation inhibition).
+    3.  The crystal structure of the designed complex closely matching the computational model is a strong validation of the design methodology.
+    4.  The inclusion and analysis of non-binding designs, and the discussion of why they may have failed, is a valuable contribution to the field, which often only reports successes.
+    5.  The writing is clear and the figures are generally well-organized.
+- **Major Concerns**
+    - **R1-M1**
+        - **Severity** Major
+        - **Blocking** No
+        - **Axis** Technical soundness / Quantitative rigor
+        - **Claim pointer** The authors claim a dissociation constant (Kd) of 7.4 ± 0.8 µM for #313 and 1.5 ± 0.1 µM for #313-604, estimated from the concentration dependence of the binding signal at the end of the association step.
+        - **Evidence pointer** Figure 1E, Figure 3F, Experimental procedures (Biolayer interferometry)
+        - **Concern** The Kd values are estimated from steady-state binding responses rather than from global kinetic fitting, which the authors state was not possible due to rapid association and dissociation phases. This approach is acceptable for a rough estimate, but the reported errors (± 0.8 µM, ± 0.1 µM) are likely underestimated as they only represent the fitting error of the steady-state response, not the error associated with the experimental setup or the model choice. More critically, the claim of "improved binding affinity" for #313-604 (1.5 µM) versus #313 (7.4 µM) rests entirely on this steady-state analysis. If the binding is too fast to measure kinetically, the system may not be at true equilibrium during the measurement, and the steady-state response may not accurately reflect the Kd. This is a central quantitative claim of the paper.
+        - **Why it matters** The improvement in affinity is a key result of the redesign process. If the Kd values are not accurately determined, the conclusion that #313-604 is a higher-affinity binder is weakened. This is the foundation for the subsequent functional experiments and the overall narrative of successful optimization.
+        - **Resolution test** The authors should provide a more robust analysis of the binding affinity. This could include: (1) attempting global kinetic fitting with a wider range of concentrations and a longer association/dissociation time to see if the kinetics can be resolved; (2) using an orthogonal method such as isothermal titration calorimetry (ITC) or surface plasmon resonance (SPR) to confirm the Kd values; (3) at minimum, reporting the standard error of the mean (SEM) from the three independent experiments and acknowledging the limitations of the steady-state fitting approach in the text.
+    - **R1-M2**
+        - **Severity** Major
+        - **Blocking** No
+        - **Axis** Technical soundness / Mechanistic interpretation
+        - **Claim pointer** The authors claim that #313-604 suppresses SOD1 aggregation by selectively binding the monomeric species, thereby stabilizing it and preventing its aggregation.
+        - **Evidence pointer** Figure 7, Results and discussion (Inhibition of SOD1 aggregation by #313 binders)
+        - **Concern** The mechanism of inhibition is inferred from the binding selectivity and the observed suppression of aggregation. However, the data presented do not directly demonstrate that the binder acts by stabilizing the monomer. It is possible that the binder inhibits aggregation by a different mechanism, such as sterically blocking the aggregation-prone interface on the monomer, or by promoting an off-pathway oligomer. The experiments show that the binder prevents aggregation, but not how. The claim that it "stabilizes" the monomer is a specific mechanistic statement that is not directly supported by the data.
+        - **Why it matters** Understanding the mechanism of action is crucial for assessing the therapeutic potential of the binder. If the binder merely caps the aggregation interface, it may be less effective against other aggregation pathways or mutants. If it truly stabilizes the native monomer, it could be a more general strategy. The distinction is important for future development.
+        - **Resolution test** The authors should perform experiments to directly test the mechanism. This could include: (1) size-exclusion chromatography or analytical ultracentrifugation to show that the monomer is the predominant species in the presence of the binder; (2) hydrogen-deuterium exchange mass spectrometry to map the binding interface and assess the conformational dynamics of the monomer in the presence and absence of the binder; (3) a more detailed kinetic analysis of the aggregation process to determine if the lag phase is extended (consistent with monomer stabilization) or if the elongation rate is reduced (consistent with capping).
+    - **R1-M3**
+        - **Severity** Major
+        - **Blocking** No
+        - **Axis** Technical soundness / Reproducibility
+        - **Claim pointer** The authors state that "the crystal structure of the complex between #313-604 and SOD1 monomer closely matched the model predicted by AlphaFold2, confirming the designed interface."
+        - **Evidence pointer** Figure 4, Results and discussion (Structural characterization of the complex between #313-604 and SOD1MM)
+        - **Concern** The statement of "closely matched" is qualitative. The manuscript does not provide a quantitative measure of the similarity between the predicted and experimental structures, such as the root-mean-square deviation (RMSD) of the interface Cα atoms or the buried surface area. While the overall fold may be similar, the precise atomic contacts at the interface could differ, which is critical for understanding the binding energetics. Furthermore, the resolution of the complex structure is 2.7 Å, which is moderate, and the Rfree is 0.3351, which is on the higher side, suggesting the model may have some inaccuracies.
+        - **Why it matters** A key validation of the design process is the accuracy of the computational prediction. A quantitative comparison is necessary to assess the quality of the design and to understand the limitations of the prediction tools. The high Rfree also raises questions about the overall quality of the structural model.
+        - **Resolution test** The authors should provide a quantitative comparison, such as the Cα RMSD between the predicted and experimental structures for the entire complex and for the interface residues. They should also discuss the relatively high Rfree value and provide an analysis of the model geometry and fit to the electron density. If the interface is not accurately predicted, this should be discussed as a limitation.
+- **Minor Comments**
+    - **R1-m1**
+        - **Severity** Minor
+        - **Axis** Clarity / Reproducibility
+        - **Affected element** Experimental procedures (Biolayer interferometry)
+        - **Evidence pointer** Experimental procedures
+        - **Issue** The description of the BLI experiments is brief. It is not clear what the "BLI assay buffer" is, what the immobilization level of the ligand was, or how the steady-state response was converted to a Kd (e.g., what model was used for the fit).
+        - **Required correction** Provide a more detailed description of the BLI experiments, including buffer composition, immobilization density, and the specific fitting model used to derive the Kd values from the steady-state responses.
+    - **R1-m2**
+        - **Severity** Minor
+        - **Axis** Clarity / Data presentation
+        - **Affected element** Figure 7B
+        - **Evidence pointer** Figure 7B
+        - **Issue** The turbidity assay is presented as a measure of aggregation, but the y-axis label is not shown in the figure legend. It is also unclear if the data points represent the mean of three independent experiments, as stated in the legend, or if they are from a single representative experiment.
+        - **Required correction** Clarify the y-axis label in the figure legend and explicitly state whether the data are from a single experiment or the mean of three independent experiments. If the latter, error bars should be shown.
+    - **R1-m3**
+        - **Severity** Minor
+        - **Axis** Clarity / Data presentation
+        - **Affected element** Figure 6
+        - **Evidence pointer** Figure 6
+        - **Issue** The western blot images in Figure 6 are not quantified. The claim that #313-604 forms a larger amount of crosslinked complex with SOD1MM than with SOD1WT is based on visual inspection.
+        - **Required correction** Provide a quantification of the western blot bands (e.g., densitometry) to support the qualitative conclusion.
+    - **R1-m4**
+        - **Severity** Minor
+        - **Axis** Scientific importance / Context
+        - **Affected element** Introduction and Discussion
+        - **Evidence pointer** Introduction, Results and discussion (Conclusions)
+        - **Issue** The discussion of the therapeutic potential of the binder is somewhat speculative. The authors state that the binder "may be useful for detecting monomeric SOD1" and that the work "supports the broader application" of the design strategy, but they do not discuss the significant challenges that would need to be overcome for in vivo application, such as cellular delivery, stability, and potential off-target effects.
+        - **Required correction** Add a brief paragraph discussing the challenges and future directions for translating this approach into a therapeutic or diagnostic tool.
+- **Technical failings that need to be addressed before the case is established**
+    - The quantitative basis for the claimed affinity improvement (R1-M1) needs to be strengthened.
+    - The mechanistic model of aggregation inhibition (R1-M2) requires direct experimental support.
+    - A quantitative comparison of the predicted and experimental complex structures (R1-M3) is needed to fully validate the design approach.
+- **Assessment against Nature-style criteria**
+    - **Originality:** The application of RFdiffusion/ProteinMPNN to design a binder against a specific conformational state (monomer) of a disease-relevant protein is a novel and interesting application of the technology. The analysis of non-binding designs is also a valuable contribution.
+    - **Scientific importance:** The work addresses a key challenge in protein misfolding diseases and provides a proof-of-concept for a new approach to modulating aggregation. The findings are of interest to a specialized but significant community.
+    - **Interdisciplinary readership:** The work is primarily of interest to researchers in protein design, structural biology, and biophysics. The disease connection to ALS broadens the potential audience, but the technical nature of the manuscript may limit its accessibility to a general biomedical audience.
+    - **Technical soundness:** The core experimental work (design, expression, binding, crystallography, and aggregation assays) appears technically sound. However, the quantitative rigor of the binding analysis and the lack of direct mechanistic evidence for the proposed mode of action are weaknesses.
+    - **Readability for nonspecialists:** The manuscript is clearly written and the logic is easy to follow. The figures are helpful. However, some of the computational and biophysical jargon may be challenging for a non-specialist.
+- **Recommendation posture** Supportive if technical concerns are resolved. The manuscript presents a potentially important advance, but the strength of the central claims regarding affinity improvement and mechanism of action needs to be bolstered with more rigorous quantitative data and direct experimental evidence. The authors should also provide a more detailed quantitative comparison of the predicted and experimental structures.

@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adapting Co-Folding Models for Structure-Based Protein-Protein Docking Through Flow Matching. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Adapting Co-Folding Models for Structure-Based Protein-Protein Docking Through Flow Matching.</h1>
+      <div class="meta">Xu, Da; Chu, Lee-Shin; Gray, Jeffrey J</div>
+      <div class="meta muted">
+        
+        <span class="journal">PRX life</span>
+        · 2026-12-13
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43179090/">原文</a>
+      </div>
+      <p class="one-liner">该文通过流匹配目标将共折叠模型AlphaFold-Multimer改造为基于结构的蛋白质-蛋白质对接生成模型AF2Dock，在抗体/纳米抗体复合物上取得竞争性表现，属于蛋白质结构预测与对接的核心计算建模方法创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Co-folding models like AlphaFold have revolutionized protein complex structure prediction, yet their reliance on multiple sequence alignments (MSAs) limits their applicability on challenging targets such as antibody-antigen complexes. An alternative approach, structure-based protein-protein docking, predicts the bound complex structure from the unbound monomer structures without requiring MSAs. In this work, we propose a novel method to adapt co-folding models for structure-based protein-protein docking by replacing their template module with a docking module, followed by training end-to-end with a flow-matching objective. We apply our method to AlphaFold-Multimer (AF-M) using the OpenFold implementation and transform it into a generative docking model, which we name AF2Dock. We evaluate AF2Dock and various baseline methods on the PINDER-AF2 benchmark and an antibody/nanobody test set. When using non-holo inputs, AF2Dock shows competitive performance compared to other structure-based docking methods and, in the case of nanobody complexes, outperforms all other docking methods tested here. Although AF2Dock underperforms co-folding AF-M and AF3 in success rates when using non-holo inputs, it produces orthogonal predictions and successfully identifies correct structures for targets where co-folding models fail. Ablation studies confirm that full-parameter fine-tuning of the AF-M components is critical for performance and reveal that, surprisingly, the inclusion of ESM embeddings can hinder success rates in certain cases such as nanobody complexes. The code is available at https://github.com/Graylab/AF2Dock.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">共折叠模型（如AlphaFold）已彻底改变了蛋白质复合物结构预测领域，然而它们对多序列比对（MSAs）的依赖限制了其在具有挑战性目标（如抗体-抗原复合物）上的适用性。另一种方法，基于结构的蛋白质-蛋白质对接，无需MSAs即可从非结合单体结构预测结合复合物结构。在本工作中，我们提出了一种新方法，通过将共折叠模型的模板模块替换为对接模块，并采用流匹配目标进行端到端训练，从而将共折叠模型适应于基于结构的蛋白质-蛋白质对接。我们将此方法应用于使用OpenFold实现的AlphaFold-Multimer（AF-M），并将其转化为生成式对接模型，命名为AF2Dock。我们在PINDER-AF2基准和一个抗体/纳米抗体测试集上评估了AF2Dock及各种基线方法。当使用非全息输入时，AF2Dock与其他基于结构的对接方法相比表现出竞争性性能，并且在纳米抗体复合物情况下，优于此处测试的所有其他对接方法。尽管AF2Dock在使用非全息输入时在成功率上不如共折叠AF-M和AF3，但它产生了正交预测，并成功识别了共折叠模型失败目标中的正确结构。消融研究确认，AF-M组件的全参数微调对性能至关重要，并揭示出令人惊讶的是，在某些情况下（如纳米抗体复合物），包含ESM嵌入可能会阻碍成功率。代码可在https://github.com/Graylab/AF2Dock获取。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Adapting Co-Folding Models for Structure-Based Protein-Protein Docking Through Flow Matching</li>
+<li><strong>作者</strong>：Xu, Da; Chu, Lee-Shin; Gray, Jeffrey J</li>
+<li><strong>单位</strong>：未提供（根据通讯作者 Gray 推断为 Johns Hopkins University，但原文未明确标注）</li>
+<li><strong>期刊/平台</strong>：PRX Life</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：方法学（Method）论文</li>
+<li><strong>领域</strong>：蛋白质-蛋白质对接（Protein-Protein Docking）× 生成式 AI（Flow Matching）</li>
+<li><strong>关键词</strong>：co-folding models, structure-based docking, flow matching, AlphaFold-Multimer, antibody-antigen</li>
+<li><strong>DOI/arXiv 号</strong>：10.1103/zfn9-18y7</li>
+<li><strong>代码</strong>：https://github.com/Graylab/AF2Dock</li>
+<li><strong>数据</strong>：模型权重 Zenodo 17782958；训练集 PINDER [21]；测试集 PINDER-AF2 benchmark [21] 和抗体/纳米抗体集 [22]</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在本课题方向中的位置</strong>：本文处于「蛋白质结构预测 × 生成式模型」交叉点，核心贡献是将 AlphaFold-Multimer 从 MSA 依赖的共折叠模型改造为基于 flow matching 的生成式结构对接模型，属于「结构预测模型 → 构象采样/生成」的迁移范式，与扩散模型对接（DiffDock-PP、DFMDock）形成直接竞争，同时探索了与共折叠模型（AF-M、AF3）的互补性。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过将 AlphaFold-Multimer 的模板模块替换为 docking module，并用 flow matching 目标端到端训练，构建了生成式结构对接模型 AF2Dock，在 PINDER-AF2 benchmark 和抗体/纳米抗体测试集上达到与现有对接方法相当或更优的性能，但与共折叠模型 AF-M/AF3 相比仍有差距，且预测与共折叠模型正交互补。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：能否将依赖 MSA 的共折叠模型（如 AlphaFold-Multimer）改造为不依赖 MSA 的生成式结构对接模型，用于基于未结合单体结构的蛋白质-蛋白质对接？</li>
+<li><strong>为什么重要</strong>：抗体-抗原、pMHC-TCR 等复合物缺乏共进化信号，MSA 方法在这些靶标上表现不佳；而结构对接不依赖 MSA，可应用于更广泛的靶标。</li>
+<li><strong>现有方法不足</strong>：</li>
+<li>共折叠模型（AF-M、AF3）依赖 MSA，在抗体-抗原等靶标上受限；</li>
+<li>现有扩散对接模型（DiffDock-PP、DFMDock）仅支持刚体对接，且性能远低于共折叠模型；</li>
+<li>物理对接方法（HDock、ZDock）精度有限。</li>
+<li><strong>精确研究问题</strong>：Can a co-folding model (AlphaFold-Multimer) be adapted into a generative structure-based docking model via flow matching, achieving competitive performance without MSA inputs?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文引言及引用，经外部核验标注。</p>
+</blockquote>
+<ol>
+<li><strong>共折叠模型时代（2021-至今）</strong>：AlphaFold2 [1] → AlphaFold-Multimer [1] → AlphaFold3 [2] 等模型通过 MSA 提取共进化信号预测复合物结构。优点：精度高；局限：依赖 MSA，在缺乏共进化信号的靶标（如抗体-抗原）上受限。<em>（经外部核验）</em></li>
+<li><strong>MSA 非依赖方法探索</strong>：Chai-1 [3] 等模型尝试仅用 ESM embedding 替代 MSA。<em>（经外部核验）</em></li>
+<li><strong>生成式对接模型（2023-至今）</strong>：DiffDock-PP [12] 首次将扩散模型用于蛋白质对接；DFMDock [13] 统一采样与排序。优点：不依赖 MSA；局限：仅刚体对接，性能低于共折叠模型。<em>（经外部核验）</em></li>
+<li><strong>AlphaFold 能量函数挖掘</strong>：Roney &amp; Ovchinnikov 的 AF2Rank [16] 和 Mirabello 等的 AF-M 模板实验 [17] 证明 AlphaFold 在无 MSA 时仍能通过结构特征评估结构质量。<em>（经外部核验）</em></li>
+<li><strong>本文位置</strong>：在上述脉络中，本文首次将 flow matching 与 AlphaFold 架构结合，将共折叠模型改造为生成式对接模型，填补了「MSA 非依赖 + 生成式采样 + 全原子柔性」的空白。</li>
+</ol>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSA 依赖限制共折叠模型应用</td>
+<td>抗体-抗原等靶标上 AF-M/AF3 性能下降</td>
+<td>抗体-抗原缺乏共进化信号，MSA 中无相关共变信息</td>
+<td>Introduction 第 1-2 段</td>
+</tr>
+<tr>
+<td>现有扩散对接模型性能不足</td>
+<td>DiffDock-PP、DFMDock 显著低于共折叠模型</td>
+<td>仅支持刚体对接，无法建模结合诱导的构象变化</td>
+<td>Introduction 第 3 段；Results 图 2</td>
+</tr>
+<tr>
+<td>对接模型无法有效探索亚基柔性</td>
+<td>使用预测单体输入时，AF2Dock 输出与输入 ps-iRMSD 远小于输入与 GT 的差异</td>
+<td>模型倾向于保留输入构象，无法产生结合所需的构象变化</td>
+<td>Results 图 3a；Discussion 第 1 段</td>
+</tr>
+<tr>
+<td>ipTM 排序不可靠</td>
+<td>预测正确结构但排序失败，Top-1/Top-5 成功率低于 oracle</td>
+<td>ipTM 对假阳性结构过度自信</td>
+<td>Results 图 5；Discussion 第 2 段</td>
+</tr>
+<tr>
+<td>输入结构错误导致对接失败</td>
+<td>预测单体结构中 CDRH3 环构象错误导致对接失败</td>
+<td>输入结构误差在对接中无法被纠正</td>
+<td>Results 图 S9a；Discussion 第 3 段</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>将 AlphaFold-Multimer 的模板模块替换为 docking module，该模块同时执行结构嵌入和去噪，用 flow matching 目标训练模型，使模型学会从噪声复合物结构生成结合构象。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>AlphaFold 已内化结构-能量关系</strong>：AF-M 在无 MSA 时仍能通过结构特征评估质量（AF2Rank 等证据），说明其能量函数不依赖共进化信号。</li>
+<li><strong>Flow matching 天然适配对接</strong>：对接可视为从随机刚体位置/构象到结合构象的生成过程，flow matching 提供连续概率路径，与扩散模型相比更灵活。</li>
+<li><strong>模板模块 → 去噪模块的语义转换</strong>：模板模块原本用于嵌入已知结构信息，改造为 docking module 后，其输入从「辅助信息」变为「待去噪的噪声结构」，实现了从条件预测到生成采样的转变。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>模型改造优于从零训练</strong>：在预训练模型基础上做最小架构改动（替换一个模块）比从头训练生成模型更高效，尤其当预训练模型已学到丰富的结构-序列关系。</li>
+<li><strong>生成目标与评估指标对齐</strong>：flow matching 的损失函数与对接评估指标（DockQ、RMSD）不完全对齐，但通过辅助损失（FAPE、ipTM）可部分弥合。</li>
+<li><strong>柔性建模是瓶颈</strong>：即使生成模型能采样多样构象，若无法有效改变输入单体构象，对接精度仍受限于输入质量。</li>
+</ul>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：未结合的单体结构（holo/apo/预测结构）+ 氨基酸序列 + ESM-C embedding</li>
+<li><strong>输出</strong>：结合复合物结构（全原子坐标）+ 置信度分数（ipTM）</li>
+<li><strong>模块</strong>：
+  1. <strong>Docking module</strong>（替换模板模块）：结构嵌入 + 去噪，含 structure embedder、conditioning embedder、pair denoiser
+  2. <strong>AF-M 其余组件</strong>：Evoformer、Structure module（未修改）</li>
+<li><strong>训练</strong>：三阶段</li>
+<li>Stage 1：仅用 holo 单体输入，训练 docking module，冻结 AF-M 权重</li>
+<li>Stage 2：随机采样 holo/apo/预测单体，训练 docking module，冻结 AF-M 权重</li>
+<li>Stage 3：全参数微调（docking module + AF-M）</li>
+<li><strong>损失函数</strong>：flow matching 条件最优传输路径 + AF-M 原始损失（FAPE 等）</li>
+<li><strong>推理</strong>：从先验分布采样噪声复合物 → 沿学习的速度场积分（10 步）→ 生成结合构象 → 用 ipTM 排序</li>
+<li><strong>关键假设</strong>：
+  1. AF-M 的能量函数可迁移到无 MSA 场景
+  2. Flow matching 的迭代去噪可替代 MSA 提供的共进化信息
+  3. 受体对齐的刚体插值 + 内部柔性扰动足以覆盖结合构象空间</li>
+</ul>
+<p><strong>文字流程</strong>：输入单体结构 → 计算结构特征（距离矩阵、方向向量）→ docking module 嵌入并去噪 → 输出去噪后的 pair representation → Evoformer 处理 → Structure module 折叠 → 输出复合物结构 → ipTM 排序</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structure embedder</td>
+<td>将噪声结构编码为 pair representation</td>
+<td>将结构信息转化为模型可处理的表示</td>
+<td>输入：噪声结构坐标；输出：噪声 pair representation</td>
+<td>Methods 节 "Docking module"；Algorithm S1</td>
+<td>预期：模型无法感知输入结构，退化为无条件生成</td>
+</tr>
+<tr>
+<td>Conditioning embedder</td>
+<td>生成时间步 t 的条件嵌入</td>
+<td>为去噪过程提供时间感知</td>
+<td>输入：结构特征 + 时间 t；输出：conditioning embedding</td>
+<td>Methods 节 "Docking module"；Algorithm S2</td>
+<td>预期：模型无法区分不同噪声水平，去噪失败</td>
+</tr>
+<tr>
+<td>Pair denoiser</td>
+<td>对噪声 pair representation 进行条件去噪</td>
+<td>核心创新：将模板嵌入改为去噪</td>
+<td>输入：噪声 pair representation + conditioning；输出：去噪 pair representation</td>
+<td>Methods 节 "Docking module"；Algorithm S3；图 1c</td>
+<td>实测：模型退化为单步预测，性能大幅下降（消融实验，图 S11-S12）</td>
+</tr>
+<tr>
+<td>Evoformer（冻结/微调）</td>
+<td>处理 pair representation 和序列特征</td>
+<td>AF-M 核心组件，负责结构-序列关系建模</td>
+<td>输入：去噪 pair representation + 序列；输出：更新后的表示</td>
+<td>未修改架构</td>
+<td>预期：完全移除则无法折叠</td>
+</tr>
+<tr>
+<td>Structure module</td>
+<td>从表示生成 3D 坐标</td>
+<td>AF-M 的坐标输出模块</td>
+<td>输入：Evoformer 输出；输出：全原子坐标</td>
+<td>未修改架构</td>
+<td>预期：无法输出结构</td>
+</tr>
+<tr>
+<td>Flow matching 训练目标</td>
+<td>定义从噪声到数据的概率路径</td>
+<td>提供生成式训练信号</td>
+<td>输入：噪声-数据对；输出：速度场损失</td>
+<td>Methods 节 "Flow-matching objective"；公式 1-11</td>
+<td>实测：替换为直接回归损失后性能下降（消融实验，图 S11-S12）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>符号含义</th>
+<th>用途</th>
+<th>直觉</th>
+<th>来源指针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dx_t = u_t(x_t)dt</td>
+<td>x_t：时间 t 的样本；u_t：速度场</td>
+<td>定义概率路径的 ODE</td>
+<td>样本沿速度场从噪声流向数据</td>
+<td>公式 1</td>
+</tr>
+<tr>
+<td>L_FM(θ) = E_{t,p_t(x_t)}‖v_t(x_t;θ) - u_t(x_t)‖²</td>
+<td>v_t：神经网络预测的速度场；θ：网络参数</td>
+<td>Flow matching 目标</td>
+<td>让网络预测真实速度场</td>
+<td>公式 2</td>
+</tr>
+<tr>
+<td>L_CFM(θ) = E_{t,p_1(x_1),p_t(x_t</td>
+<td>x_1)}‖v_t(x_t;θ) - u_t(x_t</td>
+<td>x_1)‖²</td>
+<td>x_1：数据样本；u_t(x_t</td>
+<td>x_1)：条件速度场</td>
+</tr>
+<tr>
+<td>x_t</td>
+<td>x_1 = (1-t)·x_0 + t·x_1</td>
+<td>x_0：噪声样本</td>
+<td>条件最优传输路径</td>
+<td>线性插值噪声和数据</td>
+</tr>
+<tr>
+<td>u_t(x_t</td>
+<td>x_1) = (x_1 - x_t)/(1-t)</td>
+<td>—</td>
+<td>条件速度场</td>
+<td>插值路径的导数</td>
+</tr>
+<tr>
+<td>v_t(x_t;θ) = (x̂(x_t,t;θ) - x_t)/(1-t)</td>
+<td>x̂：网络预测的去噪样本</td>
+<td>重参数化</td>
+<td>将速度预测转为去噪预测</td>
+<td>公式 8</td>
+</tr>
+<tr>
+<td>L(θ) = E[1/(1-t)²‖x̂(x_t,t;θ) - x_1‖²]</td>
+<td>—</td>
+<td>简化目标</td>
+<td>直接预测去噪样本</td>
+<td>公式 9</td>
+</tr>
+<tr>
+<td>L(θ) = E[AFMLoss(x̂(x_t,t;θ), x_1)]</td>
+<td>AFMLoss：FAPE 等</td>
+<td>实际训练目标</td>
+<td>用 AF-M 损失替代 MSE</td>
+<td>公式 11</td>
+</tr>
+<tr>
+<td>c_t</td>
+<td>c_1 = (1-t)·c_0 + t·c_1</td>
+<td>c：配体质量中心</td>
+<td>平移插值</td>
+<td>线性插值位置</td>
+</tr>
+<tr>
+<td>R_t</td>
+<td>R_1 = exp_{R_1}[(1-t)·log_{R_1}(R_0)]</td>
+<td>R：旋转矩阵</td>
+<td>旋转插值</td>
+<td>测地线插值旋转</td>
+</tr>
+<tr>
+<td>x̄_t</td>
+<td>x̄_1 = (1-t)·x̄_0 + t·x̄_1</td>
+<td>x̄：内部坐标</td>
+<td>内部柔性插值</td>
+<td>线性插值原子坐标</td>
+</tr>
+</tbody>
+</table>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- 训练集：PINDER 训练集（230 万双蛋白复合物），含 holo、apo、AF2 预测单体结构
+- 测试集 1：PINDER-AF2 benchmark（180 holo + 30 apo + 127 预测单体复合物）
+- 测试集 2：抗体/纳米抗体测试集（49 抗体 + 60 纳米抗体复合物），来自 [22]</p>
+<p><strong>指标</strong>：成功率（success rate），按 DockQ 阈值分类（可接受/中等/高质量）</p>
+<p><strong>基线</strong>：
+- 共折叠模型：AF-M（标准 MSA 模式）、AF3
+- 结构对接模型：单序列 AF-M（自定义模板输入）、DiffDock-PP、DFMDock
+- 物理对接：HDock、ZDock</p>
+<p><strong>评测协议</strong>：
+- 对每个靶标采样多个结构，按 ipTM 排序取 Top-1/Top-5
+- Oracle 成功率 = 所有采样结构中最高 DockQ 的命中率（不考虑排序）</p>
+<p><strong>实验列表</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PINDER-AF2 benchmark 主实验</td>
+<td>AF2Dock 在结构对接任务上达到或超过现有方法</td>
+<td>对比单序列 AF-M、DiffDock-PP、DFMDock、HDock、ZDock</td>
+<td>AF2Dock 在 holo 输入下优于所有结构对接基线；在预测输入下与 DiffDock-PP 相当或更优</td>
+<td>AF2Dock 是有效的结构对接方法</td>
+<td>不能声称 AF2Dock 在所有条件下都最优</td>
+<td>Results 图 2</td>
+</tr>
+<tr>
+<td>与共折叠模型对比</td>
+<td>AF2Dock 与 AF-M/AF3 预测互补</td>
+<td>对比 AF-M、AF3 的成功率</td>
+<td>AF2Dock 成功率低于 AF-M/AF3，但存在正交成功靶标</td>
+<td>两种方法预测互补</td>
+<td>不能声称 AF2Dock 优于共折叠模型</td>
+<td>Results 图 2、图 4</td>
+</tr>
+<tr>
+<td>抗体/纳米抗体测试</td>
+<td>AF2Dock 在抗体-抗原靶标上表现</td>
+<td>对比所有基线</td>
+<td>纳米抗体上 AF2Dock 优于所有其他结构对接方法；抗体上表现中等</td>
+<td>AF2Dock 适合纳米抗体靶标</td>
+<td>不能声称 AF2Dock 在抗体上最优</td>
+<td>Results 图 5</td>
+</tr>
+<tr>
+<td>消融：移除全参数微调</td>
+<td>全参数微调对性能至关重要</td>
+<td>对比仅训练 docking module 的变体</td>
+<td>移除后成功率显著下降</td>
+<td>全参数微调是关键组件</td>
+<td>未提供具体数值</td>
+<td>Results 图 S11-S12</td>
+</tr>
+<tr>
+<td>消融：移除 ESM embedding</td>
+<td>ESM embedding 的作用</td>
+<td>对比无 ESM 变体</td>
+<td>holo 输入下无 ESM 变体更好；预测输入下两者相当</td>
+<td>ESM 并非总是有益</td>
+<td>未提供具体数值</td>
+<td>Results 图 S11-S12</td>
+</tr>
+<tr>
+<td>消融：插值过程</td>
+<td>flow matching 插值的作用</td>
+<td>对比无插值变体</td>
+<td>插值过程提升成功率</td>
+<td>Flow matching 训练有效</td>
+<td>未提供具体数值</td>
+<td>Results 图 S14</td>
+</tr>
+<tr>
+<td>外部打分测试</td>
+<td>外部打分可改善排序</td>
+<td>用 Rosetta Isc、Piston、AFMRank 重排序</td>
+<td>各打分器表现不同，无一致改善</td>
+<td>排序仍是挑战</td>
+<td>未提供具体数值</td>
+<td>Results 图 S15-S21</td>
+</tr>
+<tr>
+<td>内插值（inpainting）测试</td>
+<td>移除错误 CDRH3 可改善对接</td>
+<td>对比完整输入 vs 移除 CDRH3</td>
+<td>部分靶标改善，部分恶化</td>
+<td>内插值效果不一致</td>
+<td>未提供具体数值</td>
+<td>Results 图 S9-S10</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅限双蛋白复合物对接（two-body docking），未涉及多聚体或核酸-蛋白复合物。</li>
+<li><strong>输入条件</strong>：需要已知未结合单体结构（holo/apo/预测），不适用于仅序列输入的预测场景。</li>
+<li><strong>Orcale/真值输入</strong>：训练时使用 PINDER 中的真实复合物结构作为 x₁；测试时使用已知单体结构作为输入。</li>
+<li><strong>端到端状态</strong>：模型是端到端训练的，但推理依赖 ipTM 排序，排序质量是瓶颈。</li>
+<li><strong>算力成本</strong>：未提供具体训练/推理时间；推理需 10 步积分 × 每步网络前向，成本高于单次 AF-M 前向。</li>
+<li><strong>历史数据依赖</strong>：训练依赖 PINDER 数据集，该数据集基于 PDB 结构聚类，存在结构库偏差。</li>
+<li><strong>模型依赖</strong>：基于 OpenFold 实现，不同 AF-M 版本可能影响结果。</li>
+<li><strong>最难情形</strong>：需要大幅构象变化的靶标（如 induced fit 结合）、预测单体输入质量差的靶标。</li>
+<li><strong>不确定性</strong>：未报告置信区间或多次运行方差；成功率在 apo 测试集上波动大（仅 30 个靶标）。</li>
+<li><strong>边界化复述</strong>：AF2Dock 在无需 MSA 的条件下，对双蛋白复合物的结构对接达到与现有方法相当或更优的性能，尤其擅长纳米抗体靶标；但其成功率仍低于使用 MSA 的共折叠模型，且无法有效建模亚基柔性变化。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无法有效探索亚基柔性</td>
+<td>使用预测单体输入时，输出与输入 ps-iRMSD 远小于所需构象变化</td>
+<td>训练时使用更多样化的单体结构；更明确的内部柔性先验</td>
+<td>Discussion 第 1 段</td>
+</tr>
+<tr>
+<td>排序不可靠</td>
+<td>ipTM 对假阳性结构过度自信，Top-1/Top-5 成功率低于 oracle</td>
+<td>探索更好的排序方法或组合多个打分器</td>
+<td>Discussion 第 2 段</td>
+</tr>
+<tr>
+<td>仅限双蛋白复合物</td>
+<td>未测试多聚体或更复杂体系</td>
+<td>扩展到多聚体对接</td>
+<td>Discussion 第 4 段</td>
+</tr>
+<tr>
+<td>训练数据多样性有限</td>
+<td>PINDER 中单体结构多样性不足</td>
+<td>使用物理模拟或深度学习生成更多样化的单体构象</td>
+<td>Discussion 第 1 段</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>与共折叠模型对比不公平</td>
+<td>AF2Dock 使用未结合单体输入，而 AF-M/AF3 使用 MSA + 序列输入，信息量不同</td>
+<td>成功率差异可能源于输入信息差异而非模型能力</td>
+<td>在相同输入条件下对比（如 AF-M 单序列模式）</td>
+<td>Results 图 2</td>
+</tr>
+<tr>
+<td>纳米抗体优势可能源于数据偏差</td>
+<td>PINDER 中纳米抗体复合物结构相似度高，训练/测试可能重叠</td>
+<td>性能优势可能高估</td>
+<td>检查训练/测试集序列或结构重叠</td>
+<td>Results 图 5</td>
+</tr>
+<tr>
+<td>消融实验仅报告成功率</td>
+<td>未报告 DockQ 分布或错误模式</td>
+<td>成功率可能掩盖系统性偏差</td>
+<td>分析失败案例的错误类型</td>
+<td>Results 图 S11-S12</td>
+</tr>
+<tr>
+<td>外部打分测试样本量小</td>
+<td>未报告具体靶标数</td>
+<td>结论可能不稳健</td>
+<td>扩大测试集</td>
+<td>Results 图 S15-S21</td>
+</tr>
+<tr>
+<td>未与最新共折叠模型（如 AF3 单序列模式）对比</td>
+<td>AF3 可能已具备类似能力</td>
+<td>本文贡献可能被高估</td>
+<td>与 AF3 单序列模式直接对比</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>训练策略的普适性存疑</td>
+<td>方法依赖 AF-M 的预训练权重，迁移到其他模型可能不适用</td>
+<td>方法可推广性未知</td>
+<td>在 AF2 或 RoseTTAFold 上重复实验</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>模型改造策略</strong>：将预训练条件预测模型（AF-M）改造为生成模型时，最小化架构改动（仅替换一个模块）并保留其余预训练组件，可显著降低训练难度。可迁移到其他结构预测模型的生成式改造。</p>
+</li>
+<li>
+<p><strong>Flow matching 用于构象采样的设计模式</strong>：将刚体变换（平移/旋转）和内部坐标插值分离处理，分别定义概率路径，可有效处理蛋白质对接中的多尺度自由度。可迁移到 MD 模拟增强采样或构象生成任务。</p>
+</li>
+<li>
+<p><strong>训练数据采样策略</strong>：三阶段训练（holo → 混合 → 全微调）可稳定训练过程，先学简单任务再逐步增加难度。可迁移到其他结构生成模型的训练策略设计。</p>
+</li>
+<li>
+<p><strong>正交性评估方法</strong>：通过对比不同方法在相同靶标上的成功/失败模式，可识别互补性，为模型集成提供依据。可迁移到结构预测模型的集成策略设计。</p>
+</li>
+<li>
+<p><strong>输入特征的选择性使用</strong>：ESM embedding 并非总是有益，在特定靶标（纳米抗体）上可能引入噪声。提示在结构生成任务中，特征选择需针对靶标类型调优。</p>
+</li>
+<li>
+<p><strong>柔性建模的评估指标</strong>：ps-I-RMSD 可有效分离刚体对接精度与内部构象变化能力，是评估柔性对接模型的关键诊断指标。可迁移到构象采样任务的评估设计。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold-Multimer [1]</strong>：本文的基础模型，直接改造其模板模块。AF-M 的 MSA 依赖性是本文的出发点。</li>
+<li><strong>AlphaFold3 [2]</strong>：AF3 的 pairformer 架构与扩散模块是本文 docking module 设计的参考。</li>
+<li><strong>Flow Matching [19, 26, 27]</strong>：本文训练目标的数学基础，条件最优传输路径来自 [19]。</li>
+<li><strong>FrameFlow / FoldFlow [28]</strong>：将 flow matching 应用于蛋白质构象生成的前作，本文借鉴其条件路径设计。</li>
+<li><strong>DiffDock-PP [12]</strong> 和 <strong>DFMDock [13]</strong>：现有扩散对接模型，本文的直接对比基线。</li>
+<li><strong>AF2Rank [16]</strong> 和 <strong>AlphaFold-Unmasked [17]</strong>：证明 AF 能量函数不依赖 MSA 的关键证据，支撑本文的核心假设。</li>
+<li><strong>PINDER [21]</strong>：本文训练和测试数据集，提供结构聚类划分的复合物数据。</li>
+<li><strong>Docking Benchmark 4.0 [32]</strong>：用于定义难度分类（刚体/中等/困难），本文用于分析不同难度下的性能。</li>
+<li><strong>AlphaRED [40]</strong>：物理松弛后处理策略，本文引用为改善诱导拟合的未来方向。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：FlexDock-MD —— 将 AF2Dock 与 MD 模拟结合的混合柔性对接框架
+   - <strong>来源局限/观察</strong>：AF2Dock 无法有效探索亚基柔性（作者自认局限），而 MD 模拟擅长局部构象变化
+   - <strong>核心假设</strong>：AF2Dock 生成粗粒度对接姿态 + MD 模拟进行局部诱导拟合，可优于任一单独方法
+   - <strong>初步方法</strong>：AF2Dock 采样 Top-K 姿态 → 对每个姿态进行短 MD 模拟（显式溶剂或隐式溶剂）→ 用 MM-GBSA 或 Rosetta 能量重排序
+   - <strong>验证方式</strong>：在 Docking Benchmark 5.0 上对比 AF2Dock、AF3 和本方法的成功率；分析 ps-I-RMSD 变化
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：OrthoDock-Ensemble —— 利用 AF2Dock 与共折叠模型的预测正交性构建集成对接系统
+   - <strong>来源局限/观察</strong>：AF2Dock 与 AF-M/AF3 预测正交（图 4、图 6），但简单组合未改善排序
+   - <strong>核心假设</strong>：基于预测间分歧度量的置信度校准可优于单一 ipTM
+   - <strong>初步方法</strong>：对同一靶标运行 AF2Dock 和 AF-M，计算预测间 RMSD 分歧 → 训练一个轻量级排序器（如 XGBoost）整合 ipTM、分歧度、界面残基保守性等特征
+   - <strong>验证方式</strong>：在抗体/纳米抗体测试集上对比 Top-1 成功率；分析排序器特征重要性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：ESM-Aware Docking Module —— 自适应特征门控的 docking module
+   - <strong>来源局限/观察</strong>：ESM embedding 在纳米抗体上反而有害（图 7a），提示特征使用需靶标自适应
+   - <strong>核心假设</strong>：可学习的特征门控机制可自动决定何时使用序列 embedding
+   - <strong>初步方法</strong>：在 docking module 中引入门控网络，根据输入结构质量（如 pLDDT）动态调节 ESM 特征权重
+   - <strong>验证方式</strong>：对比 base AF2Dock 在抗体/纳米抗体/常规复合物上的成功率；分析门控权重与靶标类型的关系
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Multi-Scale Flow Matching for Conformational Ensembles
+   - <strong>来源局限/观察</strong>：AF2Dock 的 flow matching 路径仅覆盖刚体变换 + 小扰动，无法采样大尺度构象变化
+   - <strong>核心假设</strong>：多尺度 flow matching（先采样刚体姿态，再采样内部构象）可覆盖更广的构象空间
+   - <strong>初步方法</strong>：设计两阶段 flow：第一阶段在 SE(3) 上采样刚体姿态，第二阶段在内部坐标上采样构象变化，两阶段联合训练
+   - <strong>验证方式</strong>：在构象变化大的靶标（如 kinase 激活）上测试 ensemble 多样性（RMSD 覆盖度）和近天然结构命中率
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Inpainting-Aware Training for Flexible Docking
+   - <strong>来源局限/观察</strong>：内插值策略效果不一致（图 S9-S10），可能因为模型未针对内插值训练
+   - <strong>核心假设</strong>：在训练时显式加入内插值增强，可提升模型对缺失/错误区域的修复能力
+   - <strong>初步方法</strong>：训练时随机移除界面残基或低 pLDDT 区域，让模型学习从部分结构生成完整复合物
+   - <strong>验证方式</strong>：对比标准训练 vs 内插值增强训练在 CDRH3 移除场景下的成功率
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods, results, discussion, data availability) without figures, tables, or supplementary material</li>
+<li><strong>Assessment boundary</strong> Scientific soundness, methodological clarity, claims versus evidence, and suitability for a broad interdisciplinary readership</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present AF2Dock, a generative structure-based protein-protein docking model that adapts the AlphaFold-Multimer architecture by replacing the template module with a novel docking module and training end-to-end with a flow-matching objective. They report competitive performance against other structure-based docking methods on the PINDER-AF2 benchmark and an antibody/nanobody test set, orthogonal predictions relative to co-folding models, and ablation results showing the importance of full-parameter fine-tuning and nuanced effects of ESM embeddings.</li>
+<li><strong>Visible evidence base</strong> Main text methods and results sections, figure captions referenced but figures not provided, references to supplementary algorithms and figures not provided</li>
+<li><strong>Missing materials affecting confidence</strong> Figures 1-7, all supplementary figures (S1-S21), supplementary algorithms (S1-S3, S5, S7), detailed hyperparameters, training curves, and full benchmark result tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript addresses a timely and relevant problem: adapting co-folding models for structure-based docking without MSAs. The core idea of replacing the template module with a trainable docking module and using flow matching is conceptually interesting and technically plausible. However, the current manuscript cannot be fully evaluated because all quantitative results are presented only through figures that were not provided. The claims of competitive performance, orthogonality, and the ablation findings rest entirely on visual data that I cannot inspect. The methodological description is reasonably detailed but several important implementation choices require clarification. The discussion of limitations is honest and constructive. Overall, the work has potential, but the evidence base as provided is insufficient to establish the central claims.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational structural biologists working on protein-protein docking, developers of deep learning models for biomolecular structure prediction, and researchers studying antibody and nanobody design. The work is also relevant to those interested in adapting large pre-trained models for generative tasks beyond their original training objectives.</li>
+<li><strong>Major strengths</strong> The problem is well motivated, with a clear rationale for why MSA-free docking matters. The architectural choice to replace the template module rather than modifying the entire network is elegant and leverages existing pre-trained weights. The flow-matching framework is a modern and appropriate choice for generative docking. The evaluation includes multiple baseline types (co-folding, diffusion-based, physics-based) and two distinct benchmarks. The orthogonality analysis is a thoughtful contribution that goes beyond simple accuracy comparisons. The ablation studies address important questions about fine-tuning and input features.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence availability</li>
+<li><strong>Claim pointer</strong> The manuscript claims specific performance levels for AF2Dock relative to baselines on the PINDER-AF2 benchmark and antibody/nanobody test set, including "outperforms all other docking methods tested here" for nanobody complexes with non-holo inputs.</li>
+<li><strong>Evidence pointer</strong> Figures 2, 3, 5, 6, 7; supplementary figures S1-S21; location not provided for numerical values</li>
+<li><strong>Concern</strong> All quantitative results are presented exclusively through figures that were not included in the provided material. I cannot verify any of the performance claims, assess statistical significance, or evaluate the magnitude of reported effects. The manuscript text describes trends and comparisons, but without the actual data, these descriptions are unverifiable assertions.</li>
+<li><strong>Why it matters</strong> The central claims of the paper are empirical. Without access to the results, the scientific case for AF2Dock cannot be assessed. This is a blocking issue for any meaningful evaluation.</li>
+<li><strong>Resolution test</strong> Provide all figures with clear axis labels, error bars or confidence intervals, and numerical values for all reported success rates. Ideally, include a table with exact numbers for all methods and conditions.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological clarity</li>
+<li><strong>Claim pointer</strong> The authors state that the docking module performs "both embedding and denoising to produce a denoised pair representation based on the noisy structure input xt" and describe a "diffusion-transformer-like architecture" with "pair conditioning embedding process and a conditioned denoising process."</li>
+<li><strong>Evidence pointer</strong> Methods section, Docking module subsection; Algorithms S1-S3, S5, S7 in supplementary material not provided</li>
+<li><strong>Concern</strong> The architectural description is too high-level to be reproducible. Key details are missing: the exact dimensionality of the pair representation, the number of blocks in the pair denoiser, the specific attention mechanisms used, how the time conditioning is embedded, the precise formulation of the AdaLN parameters, and how the denoised pair representation is integrated with the Evoformer. The supplementary algorithms are referenced but not provided.</li>
+<li><strong>Why it matters</strong> Reproducibility is a core requirement for computational methods papers. Without sufficient architectural detail, other researchers cannot implement or build upon this approach.</li>
+<li><strong>Resolution test</strong> Provide complete architectural specifications in the main text or supplementary material, including all hyperparameters, layer counts, and tensor dimensions. Include the referenced algorithms.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Experimental design</li>
+<li><strong>Claim pointer</strong> The authors claim that AF2Dock "cannot effectively explore the flexibility of the input monomer structures" and that this limits performance on targets requiring conformational changes.</li>
+<li><strong>Evidence pointer</strong> Results section, Figure 3, Figure S1</li>
+<li><strong>Concern</strong> The analysis of internal flexibility relies on comparing input-output, input-ground truth, and output-ground truth ps-iRMSD values. The authors report that differences between input-ground truth and output-ground truth are not statistically significant based on a Wilcoxon signed-rank test. However, the manuscript does not report effect sizes, the number of targets analyzed, or whether the test was appropriately powered. The difficulty-stratified analysis in Figure S1 is referenced but not shown.</li>
+<li><strong>Why it matters</strong> The flexibility limitation is presented as a key finding and motivates future work. The statistical analysis needs to be more rigorous to support this conclusion.</li>
+<li><strong>Resolution test</strong> Report the number of targets in each analysis, effect sizes, and confidence intervals. Show the difficulty-stratified results. Consider whether the Wilcoxon test is the most appropriate choice given the sample sizes.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Comparison fairness</li>
+<li><strong>Claim pointer</strong> The authors compare AF2Dock against co-folding AF-M and AF3, noting that AF2Dock "underperforms co-folding AF-M and AF3 in success rates when using non-holo inputs."</li>
+<li><strong>Evidence pointer</strong> Results section, Figures 2, 5</li>
+<li><strong>Concern</strong> The comparison with co-folding models may not be entirely fair. Co-folding AF-M and AF3 use MSAs, which provide evolutionary information that AF2Dock deliberately does not use. The manuscript acknowledges this but does not discuss whether the comparison is intended to show the trade-off between MSA dependence and docking performance. Additionally, the number of samples generated per target for AF2Dock versus baselines is not clearly stated, which could affect success rate comparisons.</li>
+<li><strong>Why it matters</strong> The interpretation of the results depends on understanding what comparison is being made and why. If the goal is to show that structure-based docking can approach co-folding performance without MSAs, the framing should be explicit.</li>
+<li><strong>Resolution test</strong> Clarify the purpose of the co-folding comparisons. State the sampling budget for each method. Discuss whether the comparison is intended to demonstrate a trade-off or a complementary relationship.</li>
+<li><strong>Concern ID</strong> R1-M5</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Data leakage assessment</li>
+<li><strong>Claim pointer</strong> The authors note that the antibody/nanobody test set "was filtered using less stringent criteria compared to the PINDER-AF2 benchmark, mainly because antibody sequences and structures are highly homologous while data are scarce."</li>
+<li><strong>Evidence pointer</strong> Results section, antibody/nanobody test set subsection</li>
+<li><strong>Concern</strong> The potential for data leakage in the antibody/nanobody test set is acknowledged but not analyzed. The authors do not quantify the sequence or structural similarity between training and test examples, nor do they assess how leakage might affect the reported results. This is particularly important because the claim of outperforming all other docking methods on nanobodies could be influenced by training set overlap.</li>
+<li><strong>Why it matters</strong> Data leakage can inflate performance estimates and undermine the validity of benchmark comparisons. The authors should either demonstrate that leakage is minimal or discuss its potential impact on their conclusions.</li>
+<li><strong>Resolution test</strong> Provide a similarity analysis between training and test examples. Discuss the potential impact of leakage on the reported results. Consider whether a more stringent filtering approach is feasible.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Introduction, paragraph 2</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The sentence "Anecdotally, this approach has proven successful in certain cases [18], but a comprehensive evaluation of its performance is not available" is vague. The reference [18] is not described in sufficient detail.</li>
+<li><strong>Required correction</strong> Briefly describe what the anecdotal evidence consists of and why a comprehensive evaluation is needed.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical detail</li>
+<li><strong>Affected element</strong> Methods, Flow-matching objective</li>
+<li><strong>Evidence pointer</strong> Equations 1-14</li>
+<li><strong>Issue</strong> The choice of the prior distribution for internal flexibility is described as "the collection of all realistic unbound protein structures" sampled from the PINDER training set. It is unclear how this prior is parameterized and how sampling is performed during training.</li>
+<li><strong>Required correction</strong> Clarify the exact form of the internal flexibility prior and the sampling procedure.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Results, PINDER-AF2 benchmark section</li>
+<li><strong>Evidence pointer</strong> Figure 2</li>
+<li><strong>Issue</strong> The manuscript reports success rates but does not specify whether these are averaged over multiple runs, how variance is estimated, or whether differences between methods are statistically significant.</li>
+<li><strong>Required correction</strong> Report the number of independent runs, variance estimates, and statistical tests for all reported comparisons.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Runtime and computational cost</li>
+<li><strong>Affected element</strong> Methods, Model training and inference</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The manuscript does not report training time, inference time per sample, or GPU requirements. This information is important for assessing practical usability.</li>
+<li><strong>Required correction</strong> Add a brief statement on computational requirements.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Code availability</li>
+<li><strong>Affected element</strong> Data availability section</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The code is available on GitHub, but there is no mention of a license, documentation, or instructions for reproducing the results.</li>
+<li><strong>Required correction</strong> Add a clear license and basic usage instructions.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (missing figures and data) and R1-M2 (insufficient architectural detail) are blocking. The manuscript cannot be evaluated for scientific soundness without the results, and the method cannot be reproduced without complete architectural specifications.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The approach of adapting a co-folding model for docking via a trainable module and flow matching is original and distinct from prior diffusion-based docking methods. Scientific importance: The problem of MSA-free docking is important, and the potential for complementary predictions to co-folding models is valuable. However, the demonstrated impact cannot be assessed without the results. Interdisciplinary readership: The topic is of interest to structural biologists and machine learning researchers, but the manuscript assumes significant familiarity with both AlphaFold architecture and generative modeling. Technical soundness: The methodological framework is plausible, but the missing details and unverifiable results prevent a full assessment. Readability for nonspecialists: The introduction and discussion are accessible, but the methods section is dense and would benefit from additional context for readers outside the immediate field.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript has clear potential and addresses a relevant problem, but the absence of all figures and supplementary material makes it impossible to verify the central claims. I would be willing to reassess if the full evidence base is provided.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>All quantitative performance claims (competitive performance, outperforming baselines on nanobodies, orthogonality, ablation results) are unsupported because the figures presenting these results were not provided.</li>
+<li>The claim that AF2Dock "cannot effectively explore the flexibility of the input monomer structures" is based on a statistical analysis that is not fully reported.</li>
+<li>The claim that the inclusion of ESM embeddings "can hinder success rates in certain cases" is presented as a surprising finding but the underlying data are not visible.</li>
+<li>The claim that the interpolation process improves performance over vanilla single-sequence AF-M is referenced to Figure S14, which was not provided.</li>
+<li>The statement that naive combination of AF2Dock and co-folding predictions does not improve success rates is referenced to supplementary figures that were not provided.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

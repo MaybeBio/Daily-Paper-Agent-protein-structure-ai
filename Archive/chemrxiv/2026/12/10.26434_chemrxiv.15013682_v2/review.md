@@ -1,0 +1,87 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to methods, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors present eqDAR, a unified framework combining equivariant graph neural networks, variational learning of slow dynamics, geometric attention, and committor-based transition-state analysis to extract kinetically relevant representations and molecular mechanisms from MD simulations. They report applications to WW-domain folding and AlkD DNA repair enzyme translocation, including a 56 μs slowest relaxation timescale, identification of two previously overlooked protein–DNA interaction motifs, and transition-state ensemble analysis revealing hydrogen-bond disruption during rotation versus redistribution during translation.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary data provided
+- **Missing materials affecting confidence** Full manuscript, methods description, all figures and tables, simulation details, validation protocols, and any statistical analyses
+
+## Reviewer
+- **Overall assessment** The abstract presents an ambitious and potentially valuable integration of geometric deep learning with kinetic and transition-state analyses for protein conformational dynamics. The conceptual framing is strong, and the two application systems are well chosen to demonstrate breadth. However, the abstract alone provides insufficient detail to assess the technical validity of the methods, the robustness of the reported timescales, or the statistical significance of the claimed mechanistic findings. Several claims, particularly regarding the superiority of eqDAR over manually selected descriptors and the novelty of the identified interaction motifs, cannot be evaluated without access to the underlying data and methods.
+- **Who would be interested in the results, and why** Computational biophysicists and chemists working on protein dynamics and conformational transitions would be the primary audience. Researchers in the machine learning for molecular sciences community would also be interested in the methodological integration of equivariant networks with kinetic models. Experimental biochemists studying DNA repair mechanisms, particularly AlkD function, may find the predicted interaction motifs relevant for hypothesis generation, though experimental validation is not presented in the abstract.
+- **Major strengths** The conceptual integration of geometric representation learning with committor-based transition-state analysis is timely and addresses a genuine gap in the field. The choice of two distinct applications, folding and enzyme translocation, demonstrates potential generality. The claim that geometric attention identifies previously overlooked interaction motifs, including a residue with known experimental relevance, suggests the method may offer biological insight beyond existing approaches.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "eqDAR captures the slowest relaxation timescale of 56 μs, compared with 16 μs obtained using manually selected descriptors"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports a 56 μs timescale from eqDAR versus 16 μs from manually selected descriptors, implying the former is more accurate. However, no reference value from experiment or converged simulation is provided to establish which estimate is correct. A larger timescale is not inherently better; it may reflect overfitting, poor convergence, or an artifact of the variational objective.
+  - **Why it matters** The central claim of the paper is that eqDAR learns kinetically relevant representations. The timescale comparison is the primary quantitative evidence for this claim. Without a ground truth reference, the reader cannot determine whether 56 μs represents an improvement or a deviation.
+  - **Resolution test** Provide a converged reference timescale from an independent method, such as Markov state model validation against experimental relaxation measurements, or demonstrate that the 56 μs value converges with simulation length and replicates across independent trajectories.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "Geometric attention identifies two previously overlooked protein–DNA interaction motifs, including one containing Y27, a residue previously shown experimentally to influence AlkD diffusion"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The claim that these motifs are "previously overlooked" requires a systematic comparison against prior structural and simulation studies of AlkD. The abstract does not describe how the authors established novelty, nor does it provide quantitative metrics for the attention weights or their statistical significance. The connection to Y27 is suggestive but does not constitute validation of the motif's mechanistic role.
+  - **Why it matters** The biological insight claim is a major selling point of the paper. If the novelty assessment is incomplete or the attention weights are noisy, the mechanistic conclusions may not be robust.
+  - **Resolution test** Provide a systematic literature comparison demonstrating that the two motifs are absent from prior AlkD structures and simulations. Report attention weight distributions, confidence intervals, and a null model test showing that the identified motifs are statistically enriched relative to random attention.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "The kinetic relevance of the attention-selected molecular features is further supported by an independently trained kinetic model"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states that an independently trained kinetic model supports the attention-selected features, but no details are given about the model architecture, training data, or comparison protocol. It is unclear whether the independent model uses the same simulation data, which would compromise the independence claim, or whether the comparison is apples-to-apples.
+  - **Why it matters** This validation step is critical for distinguishing eqDAR's attention mechanism from a post hoc rationalization of known features. Without clarity on the independence and comparability of the kinetic model, the claim of kinetic relevance is not established.
+  - **Resolution test** Describe the independent kinetic model in full, specify the training and test data split, and show that the attention-selected features outperform alternative feature sets under identical evaluation conditions.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "analysis of committor-selected transition-state ensembles reveals substantial disruption of protein–DNA hydrogen bonds during the rate-limiting rotational step of AlkD translocation, in contrast to their redistribution during translation"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports a qualitative contrast between hydrogen-bond disruption during rotation and redistribution during translation. No quantitative metrics are provided, such as hydrogen-bond counts, lifetimes, or statistical comparisons between the two steps. The number of transition-state configurations analyzed and the convergence of committor estimates are not stated.
+  - **Why it matters** The mechanistic distinction between rotation and translation is a key biological finding. Without quantitative support, the claim remains anecdotal and cannot be distinguished from noise in a small transition-state sample.
+  - **Resolution test** Provide quantitative hydrogen-bond statistics with error bars, statistical tests comparing rotation and translation ensembles, and convergence analysis for committor values.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Framework description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states eqDAR is a "unified framework" but does not clarify how the geometric representation learning, variational slow dynamics, and committor analysis are integrated into a single pipeline versus being sequential modules.
+  - **Required correction** Provide a brief schematic of the framework architecture in the abstract or state explicitly how the components interact.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Simulation details
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** No information is given about the MD simulation lengths, force fields, or system sizes for either application.
+  - **Required correction** Include key simulation parameters in the abstract or refer to a methods section with these details.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretability
+  - **Affected element** WW-domain result
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The WW-domain result is described as revealing "distinct sequences of β-hairpin formation along parallel folding pathways," but no comparison to known experimental or computational folding studies is provided to contextualize the novelty.
+  - **Required correction** Add a brief statement comparing the predicted pathway sequences to prior WW-domain folding studies.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "Transition-state ensembles"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "transition-state ensembles" is used without defining the committor threshold or the criteria for membership in the ensemble.
+  - **Required correction** Define the committor value range used to select transition-state configurations.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (timescale validation), R1-M2 (novelty and statistical significance of attention motifs), R1-M3 (independence of kinetic model validation), R1-M4 (quantitative support for mechanistic claims)
+- **Assessment against Nature-style criteria** Originality is high; the integration of equivariant geometric learning with committor-based transition-state analysis appears novel. Scientific importance is potentially substantial for both computational methodology and biological mechanism discovery, particularly for AlkD. Interdisciplinary readership is plausible, spanning machine learning, biophysics, and enzymology. Technical soundness cannot be assessed from the abstract alone; the quantitative claims require full methods and validation data. Readability for nonspecialists is adequate, though the abstract assumes familiarity with equivariant networks and committor theory.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framework is promising and the applications are well chosen, but the abstract-level evidence is insufficient to verify the central quantitative and mechanistic claims. A full manuscript with methods, validation, and statistical analyses would be required to assess whether the case is made.
+
+## Risk / unsupported claims
+- The 56 μs versus 16 μs timescale comparison is presented without a reference ground truth, making the claim of improved kinetic accuracy unsupported.
+- The claim that two interaction motifs are "previously overlooked" is unsupported without a systematic literature comparison.
+- The independence of the kinetic model used for validation is asserted but not verifiable from the abstract.
+- The qualitative contrast between hydrogen-bond disruption during rotation and redistribution during translation is unsupported without quantitative metrics.
+- The general claim that eqDAR "enables the discovery of molecular mechanisms" is a reasonable aspiration but is not established as a general capability from two case studies presented at abstract level.

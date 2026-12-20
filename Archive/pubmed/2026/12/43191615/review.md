@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no full-text methods, figures, or supplementary materials were available for evaluation
+- **Shared manuscript claim summary** The authors report that the DCM-linked E525K mutation in beta-cardiac myosin stabilizes the autoinhibited interacting-heads motif (IHM) via electrostatic strengthening of the blocked-head (BH)-S2 interface, while concurrently inducing local structural changes in the isolated S1 motor domain that are consistent with enhanced motor activity. These dual effects are proposed to explain the differential regulation of S1 and IHM by a single mutation.
+- **Visible evidence base** Cryo-EM structures of E525K IHM and S1, wild-type comparators, 3D variability analysis, MD simulations, electrostatic analyses (all referenced in abstract; no numerical data, resolution values, or statistical metrics provided)
+- **Missing materials affecting confidence** Full methods, cryo-EM data quality metrics (resolution, map validation), MD simulation parameters and convergence criteria, quantitative electrostatic calculations, functional assay data for motor activity, statistical analyses, all figures and supplementary information
+
+## Reviewer
+- **Overall assessment** The abstract presents a mechanistically plausible and potentially significant finding that a single cardiomyopathy mutation exerts opposing effects on two myosin states. The combination of cryo-EM and MD is appropriate and timely. However, the abstract alone does not provide sufficient quantitative evidence to fully evaluate the strength of the structural claims, particularly regarding the degree of IHM stabilization, the specificity of the electrostatic mechanism, and the causal link between S1 structural changes and enhanced motor activity. The work is likely of interest to the muscle biophysics and cardiomyopathy communities, but the case as presented is not fully established from the supplied material.
+- **Who would be interested in the results, and why** Researchers studying sarcomeric protein structure and function, investigators focused on the molecular mechanisms of inherited cardiomyopathies, and groups developing myosin-targeted therapeutics. The dual-state analysis provides a framework for understanding how mutations can differentially affect regulatory and catalytic states, which is relevant to both basic muscle biology and translational applications.
+- **Major strengths** The study addresses a clinically important mutation with previously unclear structural consequences. The use of both IHM and isolated S1 states is a comprehensive approach that captures the two relevant functional contexts. The combination of cryo-EM with MD and 3D variability analysis provides complementary evidence for conformational effects. The proposed electrostatic mechanism at the BH-S2 interface is specific and testable.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "E525K-mutated myosin exclusively adopted a single S2 conformation in IHM, in contrast to the conformational heterogeneity observed in wild-type myosin."
+  - **Evidence pointer** Cryo-EM IHM structures, 3D variability analysis (location not provided)
+  - **Concern** The claim of "exclusively" adopting a single S2 conformation is a strong statement. The abstract does not report the number of particles, the number of 3D classes examined, the resolution of the reconstructions, or the statistical significance of the difference in conformational heterogeneity between mutant and wild-type. Without these metrics, it is impossible to determine whether the observed difference reflects a genuine biological effect or a sampling/classification artifact.
+  - **Why it matters** This claim is foundational to the central conclusion that E525K stabilizes the IHM. If the conformational difference is not robustly demonstrated, the entire stabilization mechanism is called into question.
+  - **Resolution test** Provide quantitative comparison of 3D variability analysis (e.g., variance maps, principal component scores) with appropriate statistical testing, and report particle numbers and classification occupancy for both wild-type and mutant.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Causal inference
+  - **Claim pointer** "The mutation increased positive charge density at the BH-S2 interface, strengthening interactions with negatively charged residues within S2."
+  - **Evidence pointer** Structural and electrostatic analyses (location not provided)
+  - **Concern** The abstract states that the mutation "increased positive charge density" and "strengthening interactions," but no quantitative electrostatic calculations (e.g., Poisson-Boltzmann, free energy perturbation) or interaction energy values are reported. It is unclear whether the E525K substitution actually strengthens specific inter-residue contacts or merely alters the local charge environment without a net stabilizing effect.
+  - **Why it matters** The electrostatic mechanism is the proposed structural basis for IHM stabilization. Without quantitative support, the mechanism remains speculative and could be an oversimplification of a more complex energetic landscape.
+  - **Resolution test** Report calculated interaction energies or electrostatic potential maps for wild-type versus mutant, with error estimates, and demonstrate that the identified interactions are energetically significant in the context of the full IHM interface.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim-evidence alignment
+  - **Claim pointer** "The mutation induced local conformational rearrangements in the helix-loop-helix motif and Loop 3 region, the SH3-like domain, and the essential light chain of S1, revealing structural changes that support the enhanced motor activity previously reported for isolated E525K myosin motors."
+  - **Evidence pointer** Cryo-EM S1 structures (location not provided)
+  - **Concern** The abstract claims that structural changes "support" enhanced motor activity, but no functional data are presented in this study. The link between the identified structural rearrangements and increased motor activity is inferential. The regions mentioned (helix-loop-helix, Loop 3, SH3-like domain, essential light chain) are not all canonically associated with the actin-binding or nucleotide-binding sites that typically govern motor activity, and the abstract does not explain how these changes would mechanistically enhance activity.
+  - **Why it matters** The dual-effect narrative (stabilized IHM, activated S1) is a key selling point of the paper. If the S1 structural changes do not have a clear functional consequence, the "activation" claim is weakened, and the paper becomes primarily a structural description rather than a mechanistic study.
+  - **Resolution test** Either include functional data (e.g., actin-activated ATPase, in vitro motility) for the E525K S1 in the same study, or provide a more explicit structural rationale with supporting evidence (e.g., comparison to known active-state conformations) for how the observed changes enhance activity.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** "The dilated cardiomyopathy (DCM) E525K mutation alters both thick filament regulation and motor activity" is stated without citation or context. It is unclear whether this is established prior work or a hypothesis.
+  - **Required correction** Add a brief citation or clarify that this is the premise being tested.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Methods reporting
+  - **Evidence pointer** Abstract, methods description
+  - **Issue** The abstract does not specify the species or isoform of beta-cardiac myosin used (e.g., human, porcine, bovine) or the construct boundaries for IHM and S1. This is important for reproducibility and for assessing relevance to human disease.
+  - **Required correction** Include species and construct details in the abstract or ensure they are prominently stated in the main text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Conclusion
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The phrase "differentially regulates cardiac myosin S1 and IHM structure and function" implies a regulatory role, but the study is structural and does not demonstrate regulation in a cellular or physiological context.
+  - **Required correction** Soften the language to "differentially affects" or "differentially modulates" to avoid overinterpretation.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (conformational exclusivity not quantitatively supported), R1-M2 (electrostatic mechanism not quantitatively demonstrated), R1-M3 (functional link for S1 activation not established)
+- **Assessment against Nature-style criteria** Originality: The dual-state analysis of a single mutation is a novel angle, though the general concept of mutations affecting both regulatory and catalytic states is not new. Scientific importance: Potentially high for cardiomyopathy mechanisms and myosin drug development, but the impact depends on the robustness of the structural and mechanistic claims. Interdisciplinary readership: Likely to appeal to structural biologists, biophysicists, and cardiovascular researchers, but the abstract is somewhat specialized and may not be immediately accessible to a broad audience. Technical soundness: The combination of cryo-EM and MD is appropriate, but the abstract does not provide enough technical detail to assess the quality of the structures or simulations. Readability for nonspecialists: The abstract is dense and assumes familiarity with myosin nomenclature (IHM, BH, S2, S1, SH3), which may limit accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting hypothesis with a plausible structural mechanism, but the key claims require quantitative support from the full manuscript. I would be supportive if the technical concerns regarding conformational analysis, electrostatic calculations, and functional correlation are adequately addressed in the full text.
+
+## Risk / unsupported claims
+- The claim that E525K "exclusively" adopts a single S2 conformation is unsupported without quantitative classification data.
+- The claim that the mutation "strengthening interactions" at the BH-S2 interface is unsupported without energy calculations.
+- The claim that S1 structural changes "support" enhanced motor activity is unsupported without functional data or a direct structural comparison to known active states.
+- The overall conclusion that the mutation "differentially regulates" both states is an interpretation that extends beyond the structural evidence presented in the abstract.

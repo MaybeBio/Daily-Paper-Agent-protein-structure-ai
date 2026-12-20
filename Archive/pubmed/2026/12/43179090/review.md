@@ -1,0 +1,103 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, methods, results, discussion, data availability) without figures, tables, or supplementary material
+- **Assessment boundary** Scientific soundness, methodological clarity, claims versus evidence, and suitability for a broad interdisciplinary readership
+- **Shared manuscript claim summary** The authors present AF2Dock, a generative structure-based protein-protein docking model that adapts the AlphaFold-Multimer architecture by replacing the template module with a novel docking module and training end-to-end with a flow-matching objective. They report competitive performance against other structure-based docking methods on the PINDER-AF2 benchmark and an antibody/nanobody test set, orthogonal predictions relative to co-folding models, and ablation results showing the importance of full-parameter fine-tuning and nuanced effects of ESM embeddings.
+- **Visible evidence base** Main text methods and results sections, figure captions referenced but figures not provided, references to supplementary algorithms and figures not provided
+- **Missing materials affecting confidence** Figures 1-7, all supplementary figures (S1-S21), supplementary algorithms (S1-S3, S5, S7), detailed hyperparameters, training curves, and full benchmark result tables
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a timely and relevant problem: adapting co-folding models for structure-based docking without MSAs. The core idea of replacing the template module with a trainable docking module and using flow matching is conceptually interesting and technically plausible. However, the current manuscript cannot be fully evaluated because all quantitative results are presented only through figures that were not provided. The claims of competitive performance, orthogonality, and the ablation findings rest entirely on visual data that I cannot inspect. The methodological description is reasonably detailed but several important implementation choices require clarification. The discussion of limitations is honest and constructive. Overall, the work has potential, but the evidence base as provided is insufficient to establish the central claims.
+- **Who would be interested in the results, and why** Computational structural biologists working on protein-protein docking, developers of deep learning models for biomolecular structure prediction, and researchers studying antibody and nanobody design. The work is also relevant to those interested in adapting large pre-trained models for generative tasks beyond their original training objectives.
+- **Major strengths** The problem is well motivated, with a clear rationale for why MSA-free docking matters. The architectural choice to replace the template module rather than modifying the entire network is elegant and leverages existing pre-trained weights. The flow-matching framework is a modern and appropriate choice for generative docking. The evaluation includes multiple baseline types (co-folding, diffusion-based, physics-based) and two distinct benchmarks. The orthogonality analysis is a thoughtful contribution that goes beyond simple accuracy comparisons. The ablation studies address important questions about fine-tuning and input features.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence availability
+  - **Claim pointer** The manuscript claims specific performance levels for AF2Dock relative to baselines on the PINDER-AF2 benchmark and antibody/nanobody test set, including "outperforms all other docking methods tested here" for nanobody complexes with non-holo inputs.
+  - **Evidence pointer** Figures 2, 3, 5, 6, 7; supplementary figures S1-S21; location not provided for numerical values
+  - **Concern** All quantitative results are presented exclusively through figures that were not included in the provided material. I cannot verify any of the performance claims, assess statistical significance, or evaluate the magnitude of reported effects. The manuscript text describes trends and comparisons, but without the actual data, these descriptions are unverifiable assertions.
+  - **Why it matters** The central claims of the paper are empirical. Without access to the results, the scientific case for AF2Dock cannot be assessed. This is a blocking issue for any meaningful evaluation.
+  - **Resolution test** Provide all figures with clear axis labels, error bars or confidence intervals, and numerical values for all reported success rates. Ideally, include a table with exact numbers for all methods and conditions.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological clarity
+  - **Claim pointer** The authors state that the docking module performs "both embedding and denoising to produce a denoised pair representation based on the noisy structure input xt" and describe a "diffusion-transformer-like architecture" with "pair conditioning embedding process and a conditioned denoising process."
+  - **Evidence pointer** Methods section, Docking module subsection; Algorithms S1-S3, S5, S7 in supplementary material not provided
+  - **Concern** The architectural description is too high-level to be reproducible. Key details are missing: the exact dimensionality of the pair representation, the number of blocks in the pair denoiser, the specific attention mechanisms used, how the time conditioning is embedded, the precise formulation of the AdaLN parameters, and how the denoised pair representation is integrated with the Evoformer. The supplementary algorithms are referenced but not provided.
+  - **Why it matters** Reproducibility is a core requirement for computational methods papers. Without sufficient architectural detail, other researchers cannot implement or build upon this approach.
+  - **Resolution test** Provide complete architectural specifications in the main text or supplementary material, including all hyperparameters, layer counts, and tensor dimensions. Include the referenced algorithms.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Experimental design
+  - **Claim pointer** The authors claim that AF2Dock "cannot effectively explore the flexibility of the input monomer structures" and that this limits performance on targets requiring conformational changes.
+  - **Evidence pointer** Results section, Figure 3, Figure S1
+  - **Concern** The analysis of internal flexibility relies on comparing input-output, input-ground truth, and output-ground truth ps-iRMSD values. The authors report that differences between input-ground truth and output-ground truth are not statistically significant based on a Wilcoxon signed-rank test. However, the manuscript does not report effect sizes, the number of targets analyzed, or whether the test was appropriately powered. The difficulty-stratified analysis in Figure S1 is referenced but not shown.
+  - **Why it matters** The flexibility limitation is presented as a key finding and motivates future work. The statistical analysis needs to be more rigorous to support this conclusion.
+  - **Resolution test** Report the number of targets in each analysis, effect sizes, and confidence intervals. Show the difficulty-stratified results. Consider whether the Wilcoxon test is the most appropriate choice given the sample sizes.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Comparison fairness
+  - **Claim pointer** The authors compare AF2Dock against co-folding AF-M and AF3, noting that AF2Dock "underperforms co-folding AF-M and AF3 in success rates when using non-holo inputs."
+  - **Evidence pointer** Results section, Figures 2, 5
+  - **Concern** The comparison with co-folding models may not be entirely fair. Co-folding AF-M and AF3 use MSAs, which provide evolutionary information that AF2Dock deliberately does not use. The manuscript acknowledges this but does not discuss whether the comparison is intended to show the trade-off between MSA dependence and docking performance. Additionally, the number of samples generated per target for AF2Dock versus baselines is not clearly stated, which could affect success rate comparisons.
+  - **Why it matters** The interpretation of the results depends on understanding what comparison is being made and why. If the goal is to show that structure-based docking can approach co-folding performance without MSAs, the framing should be explicit.
+  - **Resolution test** Clarify the purpose of the co-folding comparisons. State the sampling budget for each method. Discuss whether the comparison is intended to demonstrate a trade-off or a complementary relationship.
+  - **Concern ID** R1-M5
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Data leakage assessment
+  - **Claim pointer** The authors note that the antibody/nanobody test set "was filtered using less stringent criteria compared to the PINDER-AF2 benchmark, mainly because antibody sequences and structures are highly homologous while data are scarce."
+  - **Evidence pointer** Results section, antibody/nanobody test set subsection
+  - **Concern** The potential for data leakage in the antibody/nanobody test set is acknowledged but not analyzed. The authors do not quantify the sequence or structural similarity between training and test examples, nor do they assess how leakage might affect the reported results. This is particularly important because the claim of outperforming all other docking methods on nanobodies could be influenced by training set overlap.
+  - **Why it matters** Data leakage can inflate performance estimates and undermine the validity of benchmark comparisons. The authors should either demonstrate that leakage is minimal or discuss its potential impact on their conclusions.
+  - **Resolution test** Provide a similarity analysis between training and test examples. Discuss the potential impact of leakage on the reported results. Consider whether a more stringent filtering approach is feasible.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Introduction, paragraph 2
+  - **Evidence pointer** Location not provided
+  - **Issue** The sentence "Anecdotally, this approach has proven successful in certain cases [18], but a comprehensive evaluation of its performance is not available" is vague. The reference [18] is not described in sufficient detail.
+  - **Required correction** Briefly describe what the anecdotal evidence consists of and why a comprehensive evaluation is needed.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical detail
+  - **Affected element** Methods, Flow-matching objective
+  - **Evidence pointer** Equations 1-14
+  - **Issue** The choice of the prior distribution for internal flexibility is described as "the collection of all realistic unbound protein structures" sampled from the PINDER training set. It is unclear how this prior is parameterized and how sampling is performed during training.
+  - **Required correction** Clarify the exact form of the internal flexibility prior and the sampling procedure.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Results, PINDER-AF2 benchmark section
+  - **Evidence pointer** Figure 2
+  - **Issue** The manuscript reports success rates but does not specify whether these are averaged over multiple runs, how variance is estimated, or whether differences between methods are statistically significant.
+  - **Required correction** Report the number of independent runs, variance estimates, and statistical tests for all reported comparisons.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Runtime and computational cost
+  - **Affected element** Methods, Model training and inference
+  - **Evidence pointer** Location not provided
+  - **Issue** The manuscript does not report training time, inference time per sample, or GPU requirements. This information is important for assessing practical usability.
+  - **Required correction** Add a brief statement on computational requirements.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Code availability
+  - **Affected element** Data availability section
+  - **Evidence pointer** Location not provided
+  - **Issue** The code is available on GitHub, but there is no mention of a license, documentation, or instructions for reproducing the results.
+  - **Required correction** Add a clear license and basic usage instructions.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (missing figures and data) and R1-M2 (insufficient architectural detail) are blocking. The manuscript cannot be evaluated for scientific soundness without the results, and the method cannot be reproduced without complete architectural specifications.
+- **Assessment against Nature-style criteria** Originality: The approach of adapting a co-folding model for docking via a trainable module and flow matching is original and distinct from prior diffusion-based docking methods. Scientific importance: The problem of MSA-free docking is important, and the potential for complementary predictions to co-folding models is valuable. However, the demonstrated impact cannot be assessed without the results. Interdisciplinary readership: The topic is of interest to structural biologists and machine learning researchers, but the manuscript assumes significant familiarity with both AlphaFold architecture and generative modeling. Technical soundness: The methodological framework is plausible, but the missing details and unverifiable results prevent a full assessment. Readability for nonspecialists: The introduction and discussion are accessible, but the methods section is dense and would benefit from additional context for readers outside the immediate field.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript has clear potential and addresses a relevant problem, but the absence of all figures and supplementary material makes it impossible to verify the central claims. I would be willing to reassess if the full evidence base is provided.
+
+## Risk / unsupported claims
+- All quantitative performance claims (competitive performance, outperforming baselines on nanobodies, orthogonality, ablation results) are unsupported because the figures presenting these results were not provided.
+- The claim that AF2Dock "cannot effectively explore the flexibility of the input monomer structures" is based on a statistical analysis that is not fully reported.
+- The claim that the inclusion of ESM embeddings "can hinder success rates in certain cases" is presented as a surprising finding but the underlying data are not visible.
+- The claim that the interpolation process improves performance over vanilla single-sequence AF-M is referenced to Figure S14, which was not provided.
+- The statement that naive combination of AF2Dock and co-folding predictions does not improve success rates is referenced to supplementary figures that were not provided.

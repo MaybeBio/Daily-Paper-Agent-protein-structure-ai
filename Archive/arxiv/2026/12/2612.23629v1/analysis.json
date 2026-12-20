@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.23629v1",
+  "title": "DuET-MD: Training-Free Rare-Event Steering for Frozen Molecular Dynamics Surrogates",
+  "authors": "Sejin Na; Wooyeol Lee; Kyungsu Kim",
+  "journal": "",
+  "published_date": "2026-12-15",
+  "window": {
+    "start": "2026-12-13",
+    "end": "2026-12-19"
+  },
+  "score": 9,
+  "one_liner_zh": "该文提出训练免费的推理时框架DuET-MD，通过内外双层粒子过程引导冻结的MD代理模型高效采样蛋白质罕见构象转变，直接命中蛋白质构象采样与AI模拟核心问题，方法创新性强。",
+  "abstract": "Protein dynamics is central to understanding biological function, while atomistic molecular dynamics simulation is too costly to observe rare transitions across high free-energy barriers. Recent MD surrogates accelerate trajectory generation by learning ps-to-ns finite-lag transitions, but faster propagation alone does not solve rare-event sampling: their default rollouts remain dominated by common transitions, making rare conformational transitions difficult to observe. We introduce DuET-MD, a training-free inference-time framework for steering frozen iterative MD surrogates. DuET-MD couples two particle processes along distinct inference axes: the internal decoder steps of next-frame generation and the physical-time steps of trajectory evolution. Within each next-frame generation, inner particles use guidance and intermediate resampling to discover promising transitions before frame completion. Across physical time, an outer particle process uses the selected frame together with an estimated local normalizer to properly weight and resample competing trajectory prefixes. This enables path conditioning without retraining the surrogate. Across protein-folding and cryptic-pocket-opening tasks, DuET-MD increases the recovery of rare-transition candidates over default surrogate rollouts under matched decoder-sampling budgets. We further evaluate geometric validity and mechanistic ordering not encoded in the steering objective. DuET-MD thus extends accelerated MD surrogates from fast rollout to training-free rare-transition sampling.",
+  "abstract_zh": "蛋白质动力学是理解生物功能的核心，而原子级分子动力学模拟因成本过高，难以观察跨越高自由能垒的稀有转变。近期MD替代模型通过学习皮秒至纳秒尺度的有限滞后转变来加速轨迹生成，但仅靠更快的传播并不能解决稀有事件采样问题：其默认展开仍以常见转变为主导，使得稀有构象转变难以被观察。我们提出DuET-MD，一种无需训练、仅在推理阶段运行的框架，用于引导冻结的迭代式MD替代模型。DuET-MD沿不同推理轴耦合两个粒子过程：下一帧生成的内部解码器步骤和轨迹演化的物理时间步骤。在每个下一帧生成中，内部粒子利用引导和中间重采样，在帧完成前发现有前景的转变。跨物理时间，外部粒子过程利用选定帧及估计的局部归一化因子，对竞争性轨迹前缀进行适当加权和重采样。这实现了路径条件化，而无需重新训练替代模型。在蛋白质折叠和隐口袋开放任务中，在匹配解码器采样预算下，DuET-MD相比默认替代模型展开，提高了稀有转变候选的恢复率。我们进一步评估了引导目标中未编码的几何有效性和机制顺序。因此，DuET-MD将加速MD替代模型从快速展开扩展至无需训练的稀有转变采样。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2612.23629v1",
+  "source_url": "https://arxiv.org/abs/2612.23629v1",
+  "paper_page_path": "papers/arxiv/2612.23629v1/index.html"
+}

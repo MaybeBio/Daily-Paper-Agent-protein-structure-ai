@@ -1,0 +1,94 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, materials and methods, results, discussion, conclusion) as provided in the preprint.
+- **Assessment boundary** Scientific soundness, methodological rigor, validity of claims relative to the presented evidence, and clarity of presentation. No assessment of editorial fit or publication venue.
+- **Shared manuscript claim summary** The authors claim that latent representations from protein design and foundation models contain interpretable, hierarchical determinants of protein thermostability, that Sparse Autoencoders (SAEs) trained on these representations can discover established thermostability determinants, and that a dictionary of such SAE features can identify experimentally validated stabilizing residues in test proteins (GB1, CD4 D1-D2) with accuracy competitive to supervised baselines.
+- **Visible evidence base** Abstract, Introduction, Materials and Methods (dataset assembly, embedding computation, classification, SAE training and analysis, dictionary construction, application to GB1 and CD4), Results (classification performance, dimension-level interpretability, SAE feature analysis, dictionary application), Discussion, Conclusion. References to Supplementary Figures 1-3, Supplementary Table 1, and Tables 1-6 are made but their contents are not provided.
+- **Missing materials affecting confidence** Supplementary figures and tables (including Table 1 hyperparameters, Table 2-3 motif definitions and rubric criteria, Table 4 dimension ranking, Table 6 dictionary contents) are referenced but not supplied. Full methodological details for several steps (e.g., exact SAE architecture, training hyperparameters, dictionary construction thresholds) are incomplete. The GB1 and CD4 datasets are described but not fully characterized. Statistical details for classification and correlation analyses are partially reported.
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a timely and important problem: interpreting the basis of protein thermostability in the latent spaces of modern protein ML models. The central idea, that SAEs can disentangle polysemantic representations to reveal interpretable thermostability determinants, is novel and potentially impactful. The authors demonstrate that embeddings from several models are predictive of thermophilic origin, and that SAE-derived features can identify known stabilizing motifs and experimentally validated stabilizing mutations. However, the manuscript as presented has several significant gaps. The most critical concerns are: (1) the lack of a rigorous, quantitative comparison of the SAE dictionary against a broader set of baselines, including simple sequence-based predictors; (2) the absence of a clear, falsifiable definition of what constitutes a "thermostability determinant" in the SAE features, and how the dictionary was validated beyond visual inspection; (3) the potential for data leakage inflating classification and dictionary performance, which the authors acknowledge but do not quantify; and (4) the incomplete reporting of methods and results, particularly for the SAE training and the GB1/CD4 application, which limits reproducibility. The core claims are plausible and interesting, but the evidence provided is insufficient to fully establish them. The manuscript would benefit from a more rigorous, quantitative evaluation framework and a clearer articulation of the novelty and limitations of the approach.
+- **Who would be interested in the results, and why** Researchers in protein engineering, computational protein design, and machine learning for biology. The work is relevant to those interested in interpretability of deep learning models for proteins, and to experimentalists seeking rational starting points for thermostability engineering. The finding that SAEs can extract interpretable biophysical features from model embeddings could have broad implications for understanding what protein ML models learn.
+- **Major strengths** 1. The problem is important and the proposed approach (SAEs for interpreting protein model embeddings) is novel and timely. 2. The use of multiple, diverse models (sequence, structure, and joint) is a strength, allowing for a comparative analysis. 3. The validation on experimental datasets (GB1, CD4) is a significant step beyond purely computational analysis. 4. The authors identify and discuss several important limitations, including data leakage and model-specific performance differences.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validity of claims
+  - **Claim pointer** The authors claim that the SAE dictionary is "competitive with state-of-the-art supervised learning models at identifying stabilizing residues within protein structures and sequences."
+  - **Evidence pointer** Results section "The sparse feature dictionary finds known starting residues for thermostability optimization"; Discussion section.
+  - **Concern** The comparison against "state-of-the-art supervised learning models" (RINAMI, ThermoMPNN) is not a fair or complete benchmark. These models are trained on labelled stability data (protease susceptibility), whereas the SAE method is unsupervised. A more appropriate comparison would include simple, unsupervised or sequence-based baselines (e.g., conservation scores, amino acid propensity scales, or a random forest trained on easily computable features). The reported accuracy numbers (65% vs. 70% for RINAMI) are close, and the claim of "competitiveness" is not strongly supported without a more comprehensive benchmark. Furthermore, the authors note that RINAMI and ThermoMPNN were trained on GB1 data, which inflates their performance, but this also means the comparison is not on equal footing. The claim as stated is therefore not established by the provided evidence.
+  - **Why it matters** The central practical claim of the paper is that this unsupervised method can compete with supervised methods. If this claim is not rigorously demonstrated, the impact of the work is significantly diminished.
+  - **Resolution test** Provide a more comprehensive benchmark, including at least one simple sequence-based baseline (e.g., a logistic regression on amino acid identity or a conservation-based method). Report performance on a held-out set of proteins not used in any training or validation. Clearly state the statistical significance of any performance differences. If the SAE method is not competitive with a simple baseline, the claim should be revised.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological rigor
+  - **Claim pointer** The authors claim that SAE features "discover interpretable, established thermostability determinants" and that a "dictionary" of these features can be applied to proteins.
+  - **Evidence pointer** Methods section "SAE feature dictionary construction"; Results section "Construction of a cross-model SAE feature thermostability dictionary".
+  - **Concern** The process of identifying and validating "thermostability determinants" in the SAE features is not described with sufficient rigor. The authors state that features were identified by "correlation to known thermostability propensities" and by a "rubric" (Table 3), but the details of these correlations, the rubric criteria, and the thresholds for inclusion in the dictionary are not provided. The validation of the dictionary features appears to rely heavily on visual inspection in PyMOL, which is subjective and not a quantitative validation. The authors need to provide a clear, quantitative, and falsifiable definition of what constitutes a "thermostability determinant" in their framework, and a systematic method for validating that a given SAE feature truly represents that determinant.
+  - **Why it matters** The interpretability of the SAE features is the core scientific contribution of the paper. If the identification and validation of these features is not rigorous, the central claim of the paper is weakened.
+  - **Resolution test** Provide a detailed, step-by-step description of the dictionary construction process, including the exact correlation metric, the threshold for significance, and the rubric criteria. Provide a quantitative validation of the dictionary features, e.g., by showing that the features are significantly enriched for known stabilizing/destabilizing residues in a large, independent dataset, rather than just visual inspection of a few examples.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The authors claim that the method is "scalable, generalizable and faster than comparable state-of-the-art methods."
+  - **Evidence pointer** Methods section "SAE data and training"; Discussion section.
+  - **Concern** The manuscript lacks sufficient detail to reproduce the work. The exact architecture of the SAE (e.g., number of layers, width, sparsity penalty, activation function) is not specified. The hyperparameter tuning process is described only as an "exhaustive grid search" without listing the search space. The training details (e.g., optimizer, learning rate schedule, number of epochs, batch size) are not provided. The exact composition of the dataset (e.g., how the 2,154 thermophile/non-thermophile pairs were selected, the distribution of protein families) is not fully described. The code and trained models are not mentioned as being available. Without these details, the work cannot be reproduced or built upon.
+  - **Why it matters** Reproducibility is a cornerstone of scientific progress. The lack of methodological detail prevents other researchers from validating or extending this work.
+  - **Resolution test** Provide a complete description of the SAE architecture and training procedure, either in the main text or a supplement. Make the code and trained models publicly available. Provide a detailed description of the dataset construction, including the full list of organisms and the criteria for inclusion.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Validity of claims
+  - **Claim pointer** The authors claim that "the intrinsic property of thermostability is contained in structure-based, sequence-based and joint sequence-structure embeddings to varying degrees of interpretability on the dimensional level."
+  - **Evidence pointer** Results section "Embeddings contain signal predictive of thermostable protein adaptations"; "Embeddings with strong predictive performance have an interpretable relationship with biophysical thermostability determinants".
+  - **Concern** The classification task is a binary classification of thermophile vs. non-thermophile origin. This is a proxy for thermostability, but it is not a direct measure. The authors acknowledge this in the Discussion, but the claim that the embeddings contain "the intrinsic property of thermostability" is too strong. The classification performance could be driven by other phylogenetic or ecological factors correlated with thermophily, not thermostability per se. The authors should temper this claim and more clearly distinguish between predicting thermophilic origin and predicting thermostability.
+  - **Why it matters** Overstating the findings could mislead readers about the nature of the signal in the embeddings.
+  - **Resolution test** Revise the claim to state that the embeddings are predictive of thermophilic origin, which is a proxy for thermostability. If possible, validate the findings on a dataset with direct thermostability measurements (e.g., melting temperatures) to strengthen the claim.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract states that the dictionary is "competitive with state-of-the-art supervised learning models" without specifying the benchmark or the metric. This is an overstatement given the limited comparison.
+  - **Required correction** Specify the benchmark and the metric in the abstract, or soften the claim to "competitive with a supervised baseline on a specific test set."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Methods section "SAE dimensional decomposition and analysis"
+  - **Evidence pointer** Methods section
+  - **Issue** The formula for amino acid residue enrichment is incomplete. The text reads "calculated using log , where f freq is..." The base of the logarithm and the full formula are missing.
+  - **Required correction** Provide the complete formula, including the base of the logarithm and the full expression.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Results section "The sparse feature dictionary finds known starting residues for thermostability optimization"
+  - **Evidence pointer** Results section
+  - **Issue** The description of the GB1 comparison is confusing. The authors state that RINAMI and ThermoMPNN were "trained on labelled GB1 protease susceptibility data," which is a potential conflict of interest for the comparison. This is mentioned in the Discussion but should be stated more prominently in the Results.
+  - **Required correction** Move the statement about RINAMI and ThermoMPNN training data to the Results section where the comparison is first made.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Methods section "SAE data and training"
+  - **Evidence pointer** Methods section
+  - **Issue** The number of SAE features per model is not reported. This is important for understanding the size and complexity of the dictionary.
+  - **Required correction** Report the number of features for each SAE model.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Discussion
+  - **Evidence pointer** Discussion
+  - **Issue** The Discussion mentions "generative steering" as a potential application, but this is not elaborated upon. It is unclear how the SAE features would be used for steering.
+  - **Required correction** Provide a brief explanation of how the SAE features could be used for generative steering, or remove the mention.
+- **Technical failings that need to be addressed before the case is established** 1. Incomplete reporting of SAE architecture and training details (R1-M3). 2. Lack of a rigorous, quantitative validation of the SAE dictionary features (R1-M2). 3. Insufficient benchmarking against appropriate baselines (R1-M1). 4. Incomplete formula in the Methods section (R1-m2).
+- **Assessment against Nature-style criteria** *Originality*: The application of SAEs to interpret protein model embeddings for thermostability is novel and represents a creative use of recent interpretability techniques. *Scientific importance*: The problem of understanding what protein ML models learn is of high importance. The potential to extract interpretable biophysical determinants from these models could have broad implications. However, the importance is tempered by the lack of rigorous validation. *Interdisciplinary readership*: The work bridges machine learning, structural biology, and protein engineering, and would be of interest to a broad audience. *Technical soundness*: The core idea is sound, but the technical execution is incomplete. The lack of methodological detail and the limited benchmarking prevent a full assessment of technical soundness. *Readability for nonspecialists*: The manuscript is generally well-written and accessible, but some sections (e.g., the SAE methods) may be challenging for non-experts. The authors do a good job of explaining the biological context.
+- **Recommendation posture** Supportive if technical concerns are resolved. The core idea is promising and the preliminary results are interesting, but the manuscript requires substantial revisions to provide a rigorous, reproducible, and fully validated case for the claims. The authors must address the major concerns regarding benchmarking, validation, and methodological detail before the claims can be considered established.
+
+## Risk / unsupported claims
+- The claim that the SAE dictionary is "competitive with state-of-the-art supervised learning models" is not supported by the limited comparison presented.
+- The claim that the embeddings contain "the intrinsic property of thermostability" is too strong, as the classification task is a proxy (thermophile vs. non-thermophile origin).
+- The claim that the method is "scalable, generalizable and faster" is not quantitatively supported.
+- The claim that the SAE features "discover interpretable, established thermostability determinants" is not rigorously validated, as the identification and validation process is not fully described and relies on subjective visual inspection.
+- The performance of the SAE dictionary on the CD4 D1-D2 dataset is presented as a series of anecdotal examples (A55, I24, G6, etc.) without a systematic, quantitative assessment of sensitivity or specificity.

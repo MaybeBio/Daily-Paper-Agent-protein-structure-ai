@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.22580v1",
+  "title": "UTRMAR: Bridging Continuous Guidance and Local Control for 5'UTR Design",
+  "authors": "Pinfeng Huang; Xuchen Li; Kaixiong Zhou",
+  "journal": "",
+  "published_date": "2026-12-14",
+  "window": {
+    "start": "2026-12-13",
+    "end": "2026-12-19"
+  },
+  "score": 5,
+  "one_liner_zh": "该文提出UTRMAR模型用于5'UTR序列设计，虽非蛋白质结构，但其掩码自回归与连续去噪结合的生成框架及无训练引导策略，对蛋白质序列设计具有可借鉴的方法论价值。",
+  "abstract": "De novo 5'UTR design aims to optimize properties such as mean ribosome load (MRL) and translation efficiency (TE) while preserving the naturalness of biological sequences. Existing generative approaches, however, face limitations in controllable sequence design. Conventional autoregressive models generate in a fixed left-to-right order, limiting their ability to exploit bidirectional context or support infilling and motif-constrained generation. Discrete diffusion models enable iterative bidirectional refinement, but their categorical sampling process makes gradient-based guidance difficult, whereas continuous diffusion models are easier to guide but do not naturally produce valid discrete tokens. Here, we propose the UTR Masked AutoRegressive model (UTRMAR), which combines masked autoregressive generation with local continuous denoising. UTRMAR progressively fills masked positions using bidirectional context and refines each selected nucleotide through a short continuous trajectory before mapping it back to a categorical distribution. To enable efficient training-free guidance during partial generation, UTRMAR further constructs soft estimates for unresolved positions, allowing frozen sequence-level predictors to directly guide local token selection without repeated sequence completion. Experiments on MRL and TE optimization across Human25-100 and FiveSpecies datasets show that UTRMAR consistently improves functional rewards while preserving sequence naturalness, diversity, novelty, and structural stability, and substantially mitigates the mode collapse observed in guided discrete baselines. Code and pretrained models are available at https://github.com/PinfengH/UTRMAR.",
+  "abstract_zh": "从头设计5'UTR旨在优化平均核糖体负载（MRL）和翻译效率（TE）等特性，同时保持生物序列的自然性。然而，现有的生成方法在可控序列设计方面面临局限性。传统的自回归模型以固定的从左到右顺序生成，限制了其利用双向上下文或支持填充和基序约束生成的能力。离散扩散模型能够进行迭代双向细化，但其分类采样过程使得基于梯度的引导变得困难，而连续扩散模型更易于引导，但自然生成有效离散标记的能力不足。在此，我们提出UTR掩码自回归模型（UTRMAR），该模型结合了掩码自回归生成与局部连续去噪。UTRMAR利用双向上下文逐步填充掩码位置，并通过短连续轨迹细化每个选定的核苷酸，然后将其映射回分类分布。为了在部分生成过程中实现高效的免训练引导，UTRMAR进一步为未解析位置构建软估计，使冻结的序列级预测器能够直接引导局部标记选择，而无需重复序列完成。在Human25-100和FiveSpecies数据集上的MRL和TE优化实验表明，UTRMAR在保持序列自然性、多样性、新颖性和结构稳定性的同时，持续改善功能奖励，并显著缓解了引导离散基线中观察到的模式崩溃。代码和预训练模型可在https://github.com/PinfengH/UTRMAR获取。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2612.22580v1",
+  "source_url": "https://arxiv.org/abs/2612.22580v1",
+  "paper_page_path": "papers/arxiv/2612.22580v1/index.html"
+}

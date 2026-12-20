@@ -1,0 +1,89 @@
+## Review setup
+
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no figures, methods, or supplementary material were provided for evaluation
+- **Shared manuscript claim summary** The authors report computational investigations of the barnacle shell formation protein (bsf) from *Amphibalanus amphitrite* using AlphaFold3 modeling and all-atom molecular dynamics simulations. They claim that calcium ions interact with an aspartate-rich region, chitin binds predominantly to disordered linkers, and that steered molecular dynamics simulations demonstrate self-healing capacity of the protein after force release.
+- **Visible evidence base** Abstract text only; no figures, tables, methods sections, or supplementary materials were provided
+- **Missing materials affecting confidence** Full methods, simulation parameters, force field details, convergence criteria, statistical analyses, all figures and tables, supplementary information, and any experimental validation data
+
+## Reviewer
+
+- **Overall assessment** The abstract presents a potentially interesting computational study of a biomineralization-related protein, but the evidence base available for review is limited to the abstract alone. The claims regarding calcium binding, chitin interaction, and self-healing behavior are plausible but cannot be adequately evaluated without access to the underlying simulation data, methodological details, and quantitative results. The work addresses a relevant topic in biomineralization and bioinspired materials, but the current evidence base is insufficient to establish the case.
+- **Who would be interested in the results, and why** Researchers in biomineralization, biomimetic materials science, and computational biophysics would find these results relevant. The self-healing property of a structural protein involved in barnacle shell formation could inform bioinspired materials design and antifouling research. The study also contributes to understanding protein-chitin and protein-calcium interactions at the molecular level.
+- **Major strengths** The study addresses a previously unexplored aspect of bsf protein dynamics, filling a gap between structural prediction and functional understanding. The combination of AlphaFold3 with all-atom MD simulations and steered MD is a reasonable approach for investigating protein mechanics and interactions. The focus on self-healing behavior under mechanical force is a distinctive angle that could have broader materials science implications.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that calcium ions "frequently interact" with an aspartate-rich region of bsf and that chitin interacts "predominantly" with disordered linkers.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract provides no quantitative metrics for these interaction claims. No binding affinities, interaction frequencies, residence times, or statistical comparisons are reported. The terms "frequently" and "predominantly" are qualitative and cannot be assessed without supporting data.
+  - **Why it matters** Without quantitative measures of interaction strength, specificity, and occupancy, the biological relevance of these interactions cannot be established. A claim of calcium binding requires demonstration that the interactions are specific and energetically favorable rather than transient and nonspecific.
+  - **Resolution test** Provide quantitative data such as radial distribution functions, binding free energies, contact residence times, and comparison against control regions or proteins. Statistical analysis of interaction frequencies across multiple independent simulations would strengthen the claim.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that bsf demonstrates "self-healing" capacity by returning toward its original state and reforming hydrogen bonds after force release in steered MD simulations.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract does not report the extent of structural recovery, the timescale of recovery, the simulation length after force release, or whether the recovered state is thermodynamically stable. "Returned toward its original state" is ambiguous and could represent partial or transient recovery that would not constitute genuine self-healing.
+  - **Why it matters** Self-healing is a strong claim with materials science implications. Demonstrating this requires evidence that the protein recovers a significant fraction of its native contacts, that the recovered state is stable over extended simulation times, and that the behavior is reproducible across multiple simulations and force magnitudes.
+  - **Resolution test** Report quantitative measures of structural recovery such as root-mean-square deviation to the native state, fraction of native contacts recovered, hydrogen bond reformation kinetics, and simulation lengths sufficient to establish stability of the recovered state. Multiple replicate simulations with varying force magnitudes would strengthen the claim.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility and completeness
+  - **Claim pointer** The study uses AlphaFold3 protein modeling and all-atom MD simulations with AMBER, but no methodological details are provided.
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract lacks essential methodological information including the specific AMBER force field used, water model, ionic conditions, simulation box size, equilibration protocol, simulation length, temperature and pressure coupling schemes, steered MD parameters (pulling velocity, spring constant, direction of force), and the number of replicate simulations. The AlphaFold3 confidence metrics and how the predicted structure was validated before MD simulation are also not described.
+  - **Why it matters** Molecular dynamics results are highly sensitive to simulation parameters and force field choice. Without these details, the reproducibility of the study cannot be assessed, and the reliability of the conclusions cannot be evaluated. The absence of replicate information raises concerns about whether the observed behaviors are robust or stochastic.
+  - **Resolution test** Provide a complete methods section with all simulation parameters, force field versions, validation of the AlphaFold3 model, convergence checks, and replicate information. Deposition of simulation input files and trajectories in a public repository would further support reproducibility.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance and context
+  - **Claim pointer** The authors state that this work "represents the first study of bsf dynamics and provides new insights into its interactions with barnacle shell components beyond what experimental and AI-based protein modeling tools alone can provide."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The claim of being the "first study" of bsf dynamics is a strong priority claim that cannot be verified from the abstract alone. Additionally, the assertion that the study provides insights "beyond what experimental and AI-based protein modeling tools alone can provide" is not substantiated with specific examples of what new understanding was gained.
+  - **Why it matters** Priority claims require thorough literature verification. The added value of the computational approach over existing experimental data should be explicitly articulated to justify the study's contribution.
+  - **Resolution test** Provide a comprehensive literature search demonstrating no prior dynamics studies of bsf. Clearly articulate specific mechanistic insights that could not have been obtained from static structural predictions or experimental characterization alone.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract background
+  - **Evidence pointer** Abstract, first paragraph
+  - **Issue** The abstract opens with the economic and environmental consequences of barnacle colonization, which is appropriate context, but the transition to the structural biology of bsf is abrupt. The relationship between the silk-like fibers, the beta-sheet organization, and the functional relevance to shell mechanics could be clarified.
+  - **Required correction** Add one or two sentences connecting the macroscopic consequences of barnacle fouling to the molecular function of bsf in shell formation, explaining why understanding bsf dynamics matters for the broader problem.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Simulation methodology description
+  - **Evidence pointer** Abstract, methods description
+  - **Issue** The abstract states that AlphaFold3 was used for "protein modeling" but does not clarify whether the full-length protein or specific domains were modeled, nor whether the predicted structure was experimentally validated or compared to the known structural organization of two fourteen-stranded beta sheets.
+  - **Required correction** Clarify the construct modeled, the confidence of the AlphaFold3 prediction, and how the predicted structure relates to previously reported structural features of bsf.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Discussion of implications
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The abstract does not discuss the broader implications of the self-healing property for understanding barnacle shell mechanics or for bioinspired materials design. The significance of the findings is asserted but not elaborated.
+  - **Required correction** Add a brief statement on how the self-healing capacity of bsf might contribute to shell resilience in high-energy environments and what implications this has for biomimetic materials or antifouling strategies.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (quantitative interaction evidence), R1-M2 (quantitative self-healing evidence), R1-M3 (methodological completeness and reproducibility)
+- **Assessment against Nature-style criteria** 
+  - Originality: The study addresses a previously unexplored aspect of bsf dynamics, which is a novel contribution. However, the conceptual novelty of applying MD simulations to study protein self-healing is moderate, as similar approaches have been used for other structural proteins.
+  - Scientific importance: The topic is relevant to biomineralization and bioinspired materials, but the significance of the specific findings cannot be fully assessed without quantitative results. The self-healing claim, if rigorously demonstrated, would enhance the importance.
+  - Interdisciplinary readership: The work bridges structural biology, computational biophysics, and materials science, which could attract a broad readership. However, the abstract currently reads primarily as a computational methods application without clear cross-disciplinary framing.
+  - Technical soundness: Cannot be adequately evaluated from the abstract alone. The absence of methodological details and quantitative results prevents assessment of the technical rigor.
+  - Readability for nonspecialists: The abstract is generally accessible but uses specialized terminology without sufficient context. The significance of the findings for nonspecialist audiences is not clearly articulated.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible computational study with potentially interesting findings, but the evidence base is insufficient to evaluate the technical soundness of the simulations, the quantitative basis for the interaction and self-healing claims, or the reproducibility of the results. A full review of the complete manuscript with methods, figures, and supplementary materials would be required to assess whether the case can be established.
+
+## Risk / unsupported claims
+
+- The claim that calcium ions "frequently interact" with an aspartate-rich region is unsupported without quantitative interaction metrics.
+- The claim that chitin interacts "predominantly" with disordered linkers is unsupported without comparative binding data across different protein regions.
+- The claim of "self-healing" capacity is unsupported without quantitative measures of structural recovery and stability.
+- The claim that this is the "first study of bsf dynamics" is unverifiable from the abstract alone.
+- The claim that the work provides insights "beyond what experimental and AI-based protein modeling tools alone can provide" is not substantiated with specific examples.
+- The overall biological relevance of the observed interactions cannot be assessed without free energy calculations or comparison to known binding affinities in similar systems.

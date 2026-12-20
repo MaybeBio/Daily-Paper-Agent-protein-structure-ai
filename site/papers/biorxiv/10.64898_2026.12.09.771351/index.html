@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidential Graph Neural Networks for Explainable and Uncertainty-Aware Thermostability Prediction · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Evidential Graph Neural Networks for Explainable and Uncertainty-Aware Thermostability Prediction</h1>
+      <div class="meta">Sjöberg D; Koenekoop L; Åqvist J; Gutiérrez-de-Terán H</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-14
+         · 全文(europepmc)
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.09.771351">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于证据图神经网络的GUESSER模型，从局部蛋白结构描述符预测突变稳定性变化及不确定性，并解释物理相互作用，属于蛋白质结构相关的AI计算建模，与课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Predicting how mutations change protein stability is central to protein engineering and variant interpretation. Recent deep-learning predictors achieve high accuracy using pretrained embeddings, yet most neither quantify confidence nor explain which physical interactions drive predictions. We present GUESSER, an evidential graph neural network predicting stability changes and uncertainty for single and double mutations from explicit physicochemical and energetic descriptors of local protein structure. Across benchmarks, GUESSER approaches pretrained single-mutant predictors while matching double-mutant accuracy on MegaScale and capturing close-contact epistasis. For single mutations, uncertainty ranks errors, cuts false positives when selecting neutral or stabilizing variants, and maps error-prone positions onto 3D structure; across single and double mutations, protein-averaged uncertainty flags poorly ranked targets. Attributing both predictions and uncertainty reveals burial-dependent rules for hydrophobicity, cavity formation, and charge burial, with lower confidence where these rules are less decisive. Predictive confidence and physical attribution make stability predictions and their limits interpretable.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">预测突变如何改变蛋白质稳定性是蛋白质工程和变异解读的核心。近期基于深度学习的预测器利用预训练嵌入达到了高精度，但大多数既不量化置信度，也不解释哪些物理相互作用驱动了预测。我们提出了GUESSER，一种证据图神经网络，利用局部蛋白质结构的显式物理化学和能量描述符，预测单突变和双突变引起的稳定性变化及不确定性。在多个基准测试中，GUESSER接近预训练的单突变预测器，同时在MegaScale上匹配双突变精度，并捕捉近距离上位效应。对于单突变，不确定性对误差进行排序，在选择中性或稳定变异时减少假阳性，并将易出错位置映射到三维结构上；对于单突变和双突变，蛋白质平均不确定性标记出排序不佳的目标。对预测和不确定性的归因揭示了疏水性、空腔形成和电荷埋藏的埋藏依赖性规则，在这些规则不太决定性时置信度较低。预测置信度和物理归因使稳定性预测及其局限性变得可解释。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Evidential Graph Neural Networks for Explainable and Uncertainty-Aware Thermostability Prediction</li>
+<li><strong>作者与单位</strong>：Sjöberg D; Koenekoop L; Åqvist J; Gutiérrez-de-Terán H（瑞典乌普萨拉大学，生物化学系；具体单位信息未提供）</li>
+<li><strong>期刊/预印本平台</strong>：bioRxiv</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 基准评测）</li>
+<li><strong>领域</strong>：蛋白质稳定性预测（ΔΔG）、图神经网络、不确定性量化、可解释 AI</li>
+<li><strong>关键词</strong>：thermostability prediction, evidential regression, graph neural networks, uncertainty quantification, integrated gradients, epistasis</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.12.09.771351</li>
+<li><strong>代码</strong>：https://github.com/davsjob/guesser</li>
+<li><strong>数据</strong>：MegaScale、FireProtDB、SSYM、S669、PTMUL、ProteinGym（均公开）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的稳定性预测子方向，核心贡献在于将 evidential deep learning（单次前向传播同时输出预测值与不确定性）与基于显式物理化学描述符的局部图神经网络结合，并利用 integrated gradients 对预测和不确定性同时进行物理解释。与 AlphaFold 等结构预测方法不同，本文聚焦于突变效应（ΔΔG）预测，且刻意放弃预训练 embedding，换取可解释性。其不确定性估计与可解释性框架对 MD 模拟、分子对接等物理模拟方法的置信度评估具有直接迁移价值。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>GUESSER 用 evidential graph neural network，以 23 个显式物理化学描述符和 MadraX 能量项为节点特征，在局部结构图上同时预测单/双突变 ΔΔG 及其认知不确定性（σ_e），并通过 integrated gradients 将预测和不确定性归因到残基与物理特征，在 MegaScale 等基准上达到接近预训练模型（ThermoMPNN）的精度，同时提供校准的不确定性用于变异筛选和错误定位。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：能否在不使用预训练 embedding 的前提下，构建一个同时具备（a）competitive 的 ΔΔG 预测精度、（b）校准的不确定性估计、（c）物理可解释性的单一模型？</li>
+<li><strong>为什么重要</strong>：蛋白质稳定性预测是蛋白质工程和变异解读的核心工具。现有深度学习方法（如 ThermoMPNN）精度高但为确定性黑箱，无法回答「这个预测有多可靠？」和「为什么这样预测？」两个实际问题。在实验验证成本高昂的场景下，不确定性估计可直接指导实验优先级排序；可解释性则帮助研究者理解突变致病的物理机制。</li>
+<li><strong>现有方法不足</strong>：（1）多数深度学习方法为点估计，无不确定性输出；（2）基于预训练 embedding 的方法难以将预测归因到具体物理相互作用；（3）单点突变模型无法处理双突变中的上位效应（epistasis）；（4）贝叶斯近似（如 MC-dropout、deep ensemble）计算成本高或校准不佳。</li>
+<li><strong>精确研究问题</strong>：Can an evidential graph neural network with explicit physicochemical descriptors achieve competitive ΔΔG prediction accuracy while providing calibrated uncertainty and physically interpretable attributions for both predictions and confidence?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文引言及作者引用，标注为「仅本文框架」，未经外部系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物理/经验势函数</td>
+<td>Rosetta, FoldX</td>
+<td>物理可解释、计算快</td>
+<td>精度有限，依赖能量函数近似</td>
+<td>本文用 MadraX 能量项作为特征而非打分函数</td>
+</tr>
+<tr>
+<td>统计/机器学习</td>
+<td>序列特征 + 回归/分类</td>
+<td>比物理势函数精度高</td>
+<td>特征工程繁琐，泛化有限</td>
+<td>—</td>
+</tr>
+<tr>
+<td>深度序列模型</td>
+<td>预训练蛋白语言模型（PLM）embedding + 预测头</td>
+<td>精度显著提升</td>
+<td>黑箱、无不确定性、难以归因到物理机制</td>
+<td>本文刻意放弃 PLM，换取可解释性</td>
+</tr>
+<tr>
+<td>图神经网络</td>
+<td>GNN 编码局部结构</td>
+<td>自然捕捉空间邻近性</td>
+<td>多为确定性输出</td>
+<td>本文采用 GNN + evidential head</td>
+</tr>
+<tr>
+<td>不确定性量化</td>
+<td>MC-dropout, deep ensemble, evidential deep learning</td>
+<td>提供置信度</td>
+<td>贝叶斯近似成本高或校准差；EDL 需仔细验证</td>
+<td>本文采用 EDL（Deep Evidential Regression）</td>
+</tr>
+<tr>
+<td>可解释性</td>
+<td>Integrated gradients, attention 可视化</td>
+<td>归因到输入特征</td>
+<td>对隐式 embedding 难以物理解释</td>
+<td>本文用 IG 归因到显式物理特征</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：在「精度—不确定性—可解释性」三角中，本文认为通过显式物理描述符 + evidential regression + IG，可以在不依赖预训练 embedding 的情况下同时获得三个维度，且精度损失有限（单点突变 r 低 0.04–0.08，双点突变持平）。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>深度预测器缺乏不确定性输出</td>
+<td>返回点估计，无法判断单次预测可信度</td>
+<td>标准训练目标（MSE/交叉熵）不建模预测分布</td>
+<td>Abstract；Introduction 第 2 段</td>
+</tr>
+<tr>
+<td>预训练 embedding 不可解释</td>
+<td>无法回答「哪个物理相互作用驱动了预测」</td>
+<td>隐式表征将物理信号与进化/共进化信号纠缠</td>
+<td>Introduction 第 2 段；Discussion 第 1 段</td>
+</tr>
+<tr>
+<td>单点突变模型无法处理上位效应</td>
+<td>双突变 ΔΔG ≠ 单突变 ΔΔG 之和</td>
+<td>模型未显式建模残基间相互作用</td>
+<td>Introduction 第 1 段；Results 2.2 节</td>
+</tr>
+<tr>
+<td>不确定性估计与误差不匹配</td>
+<td>高置信度预测未必低误差</td>
+<td>模型未校准或不确定性来源未分解</td>
+<td>Results 2.3 节；图 3A</td>
+</tr>
+<tr>
+<td>可解释性方法依赖隐式表征</td>
+<td>归因结果难以用物理学术语表述</td>
+<td>IG/attention 作用于 latent space</td>
+<td>Methods 4.7 节</td>
+</tr>
+<tr>
+<td>双突变预测精度不足</td>
+<td>现有方法在双突变上精度显著低于单突变</td>
+<td>数据稀疏 + 上位效应复杂</td>
+<td>Results 2.2 节；图 2B</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+GUESSER 是一个残基级图神经网络，输入为突变位点周围 9 Å 内的局部结构子图。每个节点携带 23 个显式特征（11 个氨基酸物化性质 + 野生型 SASA + 11 个 MadraX 能量项），边特征为 Cα–Cα 距离和侧链取向。模型由 GATv2 消息传递层编码图，输出由三部分相加：全局图读出（γ_base）、线性物理先验（γ_phys，基于 MadraX 能量差）、注意力双突变分支（γ_epi，仅双突变激活）。预测头为 Deep Evidential Regression，输出 Normal-Inverse-Gamma 分布的四个参数（γ, ν, α, β），从而在单次前向传播中得到预测均值 μ、认知不确定性 σ_e 和偶然不确定性 σ_a。训练时使用 EDL 损失 + 反对称性约束（antisymmetry loss）。可解释性通过 integrated gradients 实现，分别对 μ 和 log σ_e 进行归因。</p>
+<p><strong>2) 核心洞察</strong>：
+- <strong>显式特征是可解释性的前提</strong>：只有输入特征是物理量，归因结果才能直接翻译为物理规则（如「疏水性损失导致去稳定」）。这是对预训练 embedding 路线的有意取舍。
+- <strong>不确定性可分解为「位点固有」和「突变特异」两部分</strong>：通过将 log σ_e 归因分解为位点基线（g₀，由野生型环境决定）和突变特异部分（g − g₀），作者发现模型的不确定性主要来自位点本身（如埋藏残基），而非具体突变。这解释了为什么 σ_e 能定位易错区域。
+- <strong>局部图结构足以捕捉近距离上位效应</strong>：当双突变位点距离 &lt; 9 Å 时，它们的邻域合并为同一子图，共享 MadraX 能量项，从而自然建模非加性相互作用；远距离双突变则退化为两个独立子图，近似可加。
+- <strong>物理先验作为线性项而非约束</strong>：将 MadraX 能量差作为线性先验加入，而非硬约束，既提供了物理锚点，又不限制网络的表达能力。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 在「精度 vs. 可解释性」的权衡中，显式物理描述符 + 现代 GNN 架构的精度损失可能远小于预期（单点 r 仅低 0.04–0.08），说明预训练 embedding 的精度优势部分来自其隐式编码的物理规则，而这些规则可以被显式特征 + 足够数据部分替代。
+- 不确定性估计的价值不仅在于「过滤低置信度预测」，更在于揭示模型的知识边界（如哪些区域、哪些突变类型是模型难以预测的），这为主动学习、数据增强和模型迭代提供了方向。
+- 将不确定性归因与预测归因解耦（通过 EDL 的分离输出头）是一种通用设计模式，可迁移到其他物理量预测任务（如结合自由能、对接打分）。</p>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：野生型蛋白质结构（PDB 格式）+ 突变列表（单突变或双突变）。对每个突变，提取突变位点 Cα 周围 9 Å 内的残基子图。</li>
+<li><strong>输出</strong>：预测 ΔΔG（μ，kcal/mol）、认知不确定性 σ_e、偶然不确定性 σ_a、以及每个残基/特征的归因分数（对 μ 和 log σ_e）。</li>
+<li><strong>模块</strong>：
+  1. <strong>图构建</strong>：残基为节点，Cα–Cα 距离 ≤ 9 Å 为边；节点特征 = [野生型 23 维特征，突变后 23 维特征 − 野生型 23 维特征]（拼接后 46 维）；边特征 = [cos(取向向量), 距离]。
+  2. <strong>GATv2 编码器</strong>：4 层 GATv2 消息传递，残差连接，输出节点表征。
+  3. <strong>预测头</strong>：全局读出（sum pooling + MLP）→ γ_base；MadraX 能量差线性投影 → γ_phys；双突变时注意力分支 → γ_epi；三者相加得 γ。
+  4. <strong>Evidential head</strong>：从图表征映射到 NIG 分布参数（γ, ν, α, β），输出 μ = γ, σ_e = β/(α−1), σ_a = β/(ν(α−1))。
+  5. <strong>归因模块</strong>：对 μ 和 log σ_e 分别计算 integrated gradients，归因到节点特征和边。</li>
+<li><strong>训练</strong>：EDL 负对数似然 + 证据正则项（λ 从 0 线性升至 0.05）+ 反对称性损失（λ_anti = 1.0）；AdamW 优化器；early stopping 基于验证集 Pearson r；8 个随机种子独立训练取平均。</li>
+<li><strong>校准</strong>：在验证集上拟合单一缩放因子 s* = 1.71，用于缩放 σ_e 以匹配观测误差。</li>
+<li><strong>工具</strong>：MadraX（突变结构生成 + 能量项计算）、PyTorch（GNN 实现）、Biopython（SASA 计算）。</li>
+<li><strong>假设</strong>：野生型主链在突变后保持不变（未做结构弛豫）；局部 9 Å 邻域足以捕捉决定 ΔΔG 的物理相互作用。</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>局部图构建（9 Å 子图）</td>
+<td>提取突变位点周围的结构环境</td>
+<td>避免全图计算，聚焦局部物理相互作用；双突变邻域合并以建模上位效应</td>
+<td>输入：PDB + 突变位点；输出：残基子图 + 边</td>
+<td>Results 2.1 节；图 1B</td>
+<td>预期：扩大半径增加计算量但精度提升有限；缩小半径丢失关键远程相互作用 [Analysis]</td>
+</tr>
+<tr>
+<td>23 维显式节点特征</td>
+<td>编码氨基酸物化性质 + SASA + MadraX 能量项</td>
+<td>提供可归因的物理量，替代隐式 embedding</td>
+<td>输入：残基类型 + 结构；输出：23 维向量</td>
+<td>Methods 4.2 节；表 S2</td>
+<td>移除 MadraX 能量项后精度显著下降（Extended Data 图 2）；移除物化性质后归因失去物理意义 [Analysis]</td>
+</tr>
+<tr>
+<td>GATv2 消息传递层</td>
+<td>在局部图上传播结构信息</td>
+<td>捕捉残基间相互作用，特别是近距离上位效应</td>
+<td>输入：节点/边特征；输出：更新后的节点表征</td>
+<td>Methods 4.3 节；表 S1</td>
+<td>层数减少则表达能力下降；层数增加可能过平滑 [Analysis]</td>
+</tr>
+<tr>
+<td>三支路预测头（base + phys + epi）</td>
+<td>分别建模全局效应、物理先验、双突变非加性效应</td>
+<td>将物理先验作为可调节的线性项，而非硬约束</td>
+<td>输入：图表征 + MadraX 能量差；输出：γ 的三个分量</td>
+<td>Methods 4.3 节；表 S5</td>
+<td>移除 phys 支路精度略降；移除 epi 支路双突变精度下降（表 S5）</td>
+</tr>
+<tr>
+<td>Evidential regression head</td>
+<td>输出 NIG 分布参数，分解认知/偶然不确定性</td>
+<td>单次前向传播获得不确定性，无需采样或集成</td>
+<td>输入：图表征；输出：γ, ν, α, β</td>
+<td>Methods 4.4 节；图 1A</td>
+<td>替换为确定性回归则失去不确定性输出；替换为 MC-dropout 则需多次前向传播 [Analysis]</td>
+</tr>
+<tr>
+<td>Integrated gradients 归因</td>
+<td>将 μ 和 log σ_e 归因到特征/残基</td>
+<td>提供物理可解释的预测依据和不确定性来源</td>
+<td>输入：模型 + 输入图；输出：每个特征/残基的归因分数</td>
+<td>Results 2.5 节；图 5</td>
+<td>移除后模型退化为黑箱，无法解释预测和不确定性</td>
+</tr>
+<tr>
+<td>校准缩放因子 s*</td>
+<td>缩放 σ_e 以匹配观测误差</td>
+<td>EDL 原始 σ_e 可能低估误差，需经验校准</td>
+<td>输入：验证集预测；输出：单一缩放因子</td>
+<td>Results 2.3 节；Eq. 2</td>
+<td>不校准则 σ_e 绝对值不可靠，但相对排序仍有效 [Analysis]</td>
+</tr>
+<tr>
+<td>8 种子集成</td>
+<td>平均多个独立训练模型的预测</td>
+<td>降低随机初始化方差，稳定预测和归因</td>
+<td>输入：8 个模型；输出：平均 μ 和 σ_e</td>
+<td>Results 2.1 节</td>
+<td>减少种子数则方差增大；增加种子数收益递减 [Analysis]</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>符号含义</th>
+<th>用途</th>
+<th>直觉</th>
+<th>来源指针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ΔΔG = ΔG_mt − ΔG_wt</td>
+<td>ΔG_mt：突变体折叠自由能；ΔG_wt：野生型折叠自由能</td>
+<td>定义预测目标</td>
+<td>正值 = 去稳定，负值 = 稳定</td>
+<td>Introduction 第 1 段</td>
+</tr>
+<tr>
+<td>γ = γ_base + γ_epi + γ_phys</td>
+<td>γ_base：图读出；γ_epi：双突变交互项；γ_phys：MadraX 线性先验</td>
+<td>预测的加性分解</td>
+<td>三个来源分别建模全局、上位、物理先验</td>
+<td>Methods 4.3 节</td>
+</tr>
+<tr>
+<td>μ = γ（NIG 均值）</td>
+<td>γ：NIG 分布的均值参数</td>
+<td>点预测</td>
+<td>EDL 的期望预测</td>
+<td>Methods 4.4 节</td>
+</tr>
+<tr>
+<td>σ_e = β/(α−1)</td>
+<td>β, α：NIG 分布参数</td>
+<td>认知不确定性</td>
+<td>证据越少，σ_e 越大</td>
+<td>Methods 4.4 节</td>
+</tr>
+<tr>
+<td>σ_a = β/(ν(α−1))</td>
+<td>ν：NIG 分布参数</td>
+<td>偶然不确定性</td>
+<td>数据固有噪声</td>
+<td>Methods 4.4 节</td>
+</tr>
+<tr>
+<td>L = L_NLL + λ</td>
+<td>y−γ</td>
+<td>(2ν+α) + λ_anti⟨(γ_fwd+γ_rev)²⟩</td>
+<td>L_NLL：NIG 负对数似然；λ：证据正则权重；λ_anti：反对称权重</td>
+<td>训练损失</td>
+</tr>
+<tr>
+<td>σ_e^cal = s*·σ_e</td>
+<td>s* = 1.71：校准因子</td>
+<td>校准不确定性</td>
+<td>缩放 σ_e 以匹配观测误差</td>
+<td>Results 2.3 节；Eq. 2</td>
+</tr>
+<tr>
+<td>IG_f(x) = (x−x′)∫∇F(x′+t(x−x′))dt</td>
+<td>x：输入；x′：基线；F：模型输出</td>
+<td>Integrated gradients 归因</td>
+<td>沿路径累积梯度，满足完备性</td>
+<td>Methods 4.7 节；Eq. 5</td>
+</tr>
+<tr>
+<td>g = g₀ + (g−g₀)</td>
+<td>g₀：位点基线（零突变的不确定性）；g−g₀：突变特异部分</td>
+<td>不确定性分解</td>
+<td>区分「位点固有」与「突变引入」的不确定性</td>
+<td>Methods 4.7 节；Eq. 9</td>
+</tr>
+<tr>
+<td>Δ_f = mean_A_f(去稳定) − mean_A_f(稳定)</td>
+<td>A_f：特征 f 的归因</td>
+<td>特征区分度</td>
+<td>正 Δ = 该特征驱动去稳定</td>
+<td>Methods 4.7 节；Eq. 10</td>
+</tr>
+<tr>
+<td>VarShare_c = Cov(y,c)/Var(y)</td>
+<td>y：归因输出；c：分量</td>
+<td>方差贡献</td>
+<td>分解输出方差到各分量</td>
+<td>Methods 4.7 节；Eq. 11</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- <strong>训练</strong>：MegaScale（cDNA display proteolysis 数据，356,226 个单/双突变），使用 ThermoMPNN-D 的同源聚类划分（210 训练蛋白 / 31 验证 / 28 测试），排除与 PTMUL-D 同源的 29 个蛋白。训练集：186,617 单突变 + 85,253 双突变；验证集：27,328 + 10,282；测试集：28,172 单突变 + 18,574 双突变（20 个蛋白）。
+- <strong>外部基准</strong>：FireProt-HF、SSYM、S669（单突变）；PTMUL-D（双突变）；6 个 DMS 双突变适应度数据集（ProteinGym）。
+- <strong>同源性检查</strong>：MMseqs2 25% 序列同一性阈值，仅 S669 含 52/669 同源突变，剔除后相关性变化 &lt; 0.01。</p>
+<p><strong>指标</strong>：Pearson r、Spearman ρ、RMSE（kcal/mol）；AUCO（不确定性排序质量）；ENCE（校准误差）；MAE（选择性预测）。</p>
+<p><strong>基线</strong>：ThermoMPNN、ThermoMPNN-D、Rosetta、FoldX、SPURS、Mutate Everything。</p>
+<p><strong>评测协议</strong>：单突变在 4 个数据集上评估；双突变在 MegaScale-D、PTMUL-D 及 6 个 DMS 数据集上评估；不确定性通过 AUCO、选择性预测曲线、ENCE 评估；可解释性通过归因的物理一致性检验。</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单突变精度（MegaScale-S）</td>
+<td>显式特征可接近预训练模型精度</td>
+<td>GUESSER vs. ThermoMPNN, Rosetta, FoldX</td>
+<td>r = 0.71, RMSE = 0.75；ThermoMPNN r 高 0.04–0.08</td>
+<td>显式特征 + GNN 可达到 competitive 精度</td>
+<td>不能声称超越预训练模型</td>
+<td>Results 2.2 节；图 2A</td>
+</tr>
+<tr>
+<td>单突变精度（FireProt-HF, SSYM, S669）</td>
+<td>跨数据集泛化</td>
+<td>同上</td>
+<td>FireProt-HF r = 0.57；SSYM r = 0.66；S669 r = 0.30 vs. ThermoMPNN 0.43</td>
+<td>在部分数据集上匹配或接近</td>
+<td>S669 上差距较大，泛化有限</td>
+<td>Results 2.2 节；表 1</td>
+</tr>
+<tr>
+<td>双突变精度（MegaScale-D）</td>
+<td>直接建模双突变优于加和单突变</td>
+<td>GUESSER vs. ThermoMPNN-D</td>
+<td>r = 0.54, ρ = 0.53, RMSE = 0.99 vs. ThermoMPNN-D RMSE 1.07</td>
+<td>匹配 ThermoMPNN-D 且 RMSE 更低</td>
+<td>不能声称全面超越</td>
+<td>Results 2.2 节；图 2B</td>
+</tr>
+<tr>
+<td>双突变精度（PTMUL-D）</td>
+<td>外部双突变泛化</td>
+<td>GUESSER vs. ThermoMPNN-D（含/不含增强）</td>
+<td>r = 0.42 vs. 0.36（未增强）</td>
+<td>优于未增强 ThermoMPNN-D</td>
+<td>落后于增强版（r = 0.57）</td>
+<td>Results 2.2 节；表 1</td>
+</tr>
+<tr>
+<td>DMS 适应度（6 个数据集）</td>
+<td>双突变适应度预测</td>
+<td>GUESSER vs. ThermoMPNN-D, Rosetta, FoldX, Mutate Everything</td>
+<td>平均 ρ = 0.31；高于 ThermoMPNN-D（0.23）于 4/6 数据集</td>
+<td>在部分 DMS 上优于直接基线</td>
+<td>落后于 Mutate Everything（0.35）和 FoldX（0.39）</td>
+<td>Results 2.2 节；表 S3</td>
+</tr>
+<tr>
+<td>近距离上位效应</td>
+<td>近距离残基对存在非加性效应</td>
+<td>E_calc vs. E_exp，按 Cα–Cα 距离分层</td>
+<td>ρ = 0.49（&lt; 6 Å）vs. 0.24（6–9 Å）vs. 0.21（&gt; 9 Å）；偏相关 &lt; 6 Å 为 0.28</td>
+<td>近距离存在可捕捉的上位效应</td>
+<td>远距离上位效应不可靠</td>
+<td>Results 2.2 节；图 2C</td>
+</tr>
+<tr>
+<td>直接 vs. 加和预测</td>
+<td>直接双突变预测优于加和单突变</td>
+<td>GUESSER 直接预测 vs. 加和自身单突变预测</td>
+<td>ρ = 0.53 vs. 0.45；15/20 蛋白更优</td>
+<td>直接建模双突变有增益</td>
+<td>增益幅度因蛋白而异</td>
+<td>Results 2.2 节；图 2D</td>
+</tr>
+<tr>
+<td>不确定性排序（AUCO）</td>
+<td>σ_e 能排序误差</td>
+<td>1/Φ vs. σ_e vs. σ_a</td>
+<td>1/Φ AUCO = 0.52（MegaScale-S）、0.56（FireProt-HF）；σ_a AUCO 0.81–0.92</td>
+<td>1/Φ 和 σ_e 能有效排序误差；σ_a 不能</td>
+<td>排序质量非完美</td>
+<td>Results 2.3 节；表 S6</td>
+</tr>
+<tr>
+<td>校准（ENCE）</td>
+<td>σ_e 大小匹配误差</td>
+<td>缩放前后 ENCE</td>
+<td>MegaScale-S ENCE 1.06→0.31；MegaScale-D 2.39→0.99</td>
+<td>单因子校准有效</td>
+<td>外部数据集上仍低估误差</td>
+<td>Results 2.3 节；图 3A</td>
+</tr>
+<tr>
+<td>选择性预测</td>
+<td>不确定性过滤提升精度</td>
+<td>按 σ_e 过滤后 MAE</td>
+<td>MAE 从 0.55 降至 0.27（10% 保留）</td>
+<td>不确定性过滤有效</td>
+<td>过滤后样本偏向小效应突变</td>
+<td>Results 2.3 节；图 3B</td>
+</tr>
+<tr>
+<td>蛋白水平标志</td>
+<td>平均 σ_e 标志难预测蛋白</td>
+<td>蛋白平均 σ_e vs. 蛋白 r</td>
+<td>FireProt-HF r = −0.68（p &lt; 0.001）；MegaScale-D r = −0.58（p = 0.007）</td>
+<td>平均 σ_e 可标志蛋白可预测性</td>
+<td>相关性中等，非决定性</td>
+<td>Results 2.4 节；图 4C–D</td>
+</tr>
+<tr>
+<td>位点水平标志</td>
+<td>位点 σ_e 标志易错位点</td>
+<td>位点平均 σ_e vs. 位点 MAE</td>
+<td>28/28 蛋白正相关（中位 ρ = 0.61）</td>
+<td>σ_e 可定位易错位点</td>
+<td>位点 σ_e 与位点基线 g₀ 高度相关</td>
+<td>Results 2.4 节；图 4E</td>
+</tr>
+<tr>
+<td>归因物理一致性</td>
+<td>归因反映已知物理规则</td>
+<td>去稳定 vs 稳定突变的归因差异</td>
+<td>疏水性损失、体积损失、电荷埋藏为主要去稳定驱动</td>
+<td>归因与疏水效应、空腔代价、电荷去溶剂化一致</td>
+<td>归因是模型内部规则，非因果证据</td>
+<td>Results 2.5 节；图 5A</td>
+</tr>
+<tr>
+<td>消融实验</td>
+<td>各组件贡献</td>
+<td>移除 MadraX 特征 / 交互支路 / 物理先验</td>
+<td>MadraX 特征移除后精度显著下降；交互支路和物理先验影响较小</td>
+<td>MadraX 能量项是关键特征</td>
+<td>交互支路和物理先验的增益有限</td>
+<td>Extended Data 图 2；表 S5</td>
+</tr>
+<tr>
+<td>反对称性</td>
+<td>预测满足 ΔΔG_AB ≈ −ΔΔG_BA</td>
+<td>前向+反向预测之和</td>
+<td>训练中 L_anti 惩罚</td>
+<td>模型近似满足反对称性</td>
+<td>非严格满足</td>
+<td>Methods 4.5 节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文的结论仅限于「单/双点突变的 ΔΔG 预测」，不涉及多突变组合、插入/删除、或非天然氨基酸。模型输入需要野生型结构，无法处理无结构蛋白。</li>
+<li><strong>精度边界</strong>：单点突变精度接近但未超越预训练模型（ThermoMPNN），S669 上差距最大（r 0.30 vs. 0.43）。双点突变在 MegaScale-D 上匹配 ThermoMPNN-D，但 PTMUL-D 上落后于增强版。DMS 适应度预测平均 ρ = 0.31，低于 Mutate Everything 和 FoldX。</li>
+<li><strong>不确定性边界</strong>：σ_e 的绝对大小仅在训练分布（MegaScale 的 cDNA 实验）上校准；迁移到外部数据集（SSYM、S669、FireProt-HF）时，σ_e 低估绝对误差（ENCE &gt; 1），仅相对排序有效。双突变上 σ_e 不排序误差。</li>
+<li><strong>可解释性边界</strong>：归因反映的是模型学到的规则，与已知物理化学原理一致（疏水效应、空腔代价、电荷去溶剂化），但这是相关性而非因果性证据。归因基于未弛豫的野生型主链，可能遗漏弛豫效应。</li>
+<li><strong>上位效应边界</strong>：模型能捕捉 Cα–Cα &lt; 6 Å 的近距离上位效应，但远距离（&gt; 9 Å）上位效应不可靠，且部分远距离信号来自实验数据的全局饱和而非真实物理耦合。</li>
+<li><strong>端到端状态</strong>：模型是端到端训练的，但依赖 MadraX 预先计算的能量项，这些能量项本身是物理近似。移除 MadraX 特征后精度显著下降，说明模型高度依赖该物理先验。</li>
+<li><strong>算力成本</strong>：8 个种子集成 + 64 点 Gauss-Legendre 积分计算归因，推理成本高于单模型，但远低于 MD 模拟或 FEP 计算。</li>
+<li><strong>历史数据依赖</strong>：训练数据来自单一实验平台（cDNA display proteolysis），实验误差和平台偏差可能被模型学习。S669 等外部数据集的误差分布不同，导致 σ_e 校准失效。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单点突变精度低于预训练模型</td>
+<td>S669 上 r = 0.30 vs. ThermoPNN 0.43</td>
+<td>引入预训练 embedding 或更大训练集</td>
+<td>Discussion 第 2 段</td>
+</tr>
+<tr>
+<td>双突变不确定性不可靠</td>
+<td>σ_e 不排序双突变误差；σ_e 低估双突变误差</td>
+<td>需要更多双突变训练数据</td>
+<td>Results 2.3 节；Discussion 第 3 段</td>
+</tr>
+<tr>
+<td>反对称性不完美</td>
+<td>前向+反向预测存在偏差</td>
+<td>更强的反对称约束或数据增强</td>
+<td>Discussion 第 4 段</td>
+</tr>
+<tr>
+<td>未弛豫主链假设</td>
+<td>使用野生型主链，突变后结构弛豫被忽略</td>
+<td>引入快速侧链/主链弛豫</td>
+<td>Discussion 第 5 段</td>
+</tr>
+<tr>
+<td>训练数据单一平台</td>
+<td>仅 cDNA display proteolysis 数据</td>
+<td>多平台联合训练或领域自适应</td>
+<td>Discussion 第 6 段</td>
+</tr>
+<tr>
+<td>远距离上位效应不可靠</td>
+<td>&gt; 9 Å 的上位效应信号弱且与全局饱和混淆</td>
+<td>更大规模双突变数据 + 更精细的交互建模</td>
+<td>Results 2.2 节；Discussion 第 3 段</td>
+</tr>
+<tr>
+<td>归因非因果</td>
+<td>归因反映模型规则，不保证物理因果</td>
+<td>与湿实验验证结合</td>
+<td>Discussion 第 7 段</td>
+</tr>
+<tr>
+<td>双突变数据覆盖有限</td>
+<td>训练数据中双突变组合空间远未穷尽</td>
+<td>主动学习选择信息量大的双突变</td>
+<td>Discussion 第 3 段</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>精度对比仅报告相关性，未报告分类/排序指标</td>
+<td>相关性高可能掩盖系统偏差（如压缩到均值）</td>
+<td>实际应用中排序质量比相关性更关键</td>
+<td>计算 top-k 召回率、AUC 等排序指标</td>
+<td>Results 2.2 节仅报告 r/ρ/RMSE</td>
+</tr>
+<tr>
+<td>校准因子 s* 在外部数据集上失效</td>
+<td>单一缩放因子无法跨分布校准</td>
+<td>用户可能误用 σ_e 的绝对值</td>
+<td>报告各数据集独立校准后的 ENCE</td>
+<td>Results 2.3 节；表 S6</td>
+</tr>
+<tr>
+<td>归因一致性仅与已知物理规则对比</td>
+<td>模型可能学到与已知规则一致但错误的中间表征</td>
+<td>可解释性可能产生虚假的「理解感」</td>
+<td>设计反事实实验：扰动特定物理量，观察预测变化</td>
+<td>Results 2.5 节</td>
+</tr>
+<tr>
+<td>双突变精度提升可能来自数据增强而非模型架构</td>
+<td>联合训练单/双突变可能只是隐式数据增强</td>
+<td>无法区分架构贡献与数据贡献</td>
+<td>对比仅用双突变数据训练的模型</td>
+<td>Extended Data 图 2</td>
+</tr>
+<tr>
+<td>近距离上位效应分析未控制残基类型</td>
+<td>近距离相关性可能由特定残基对驱动，而非普遍现象</td>
+<td>结论可能过度泛化</td>
+<td>按残基类型分层分析上位效应</td>
+<td>Results 2.2 节；图 2C</td>
+</tr>
+<tr>
+<td>未报告计算成本</td>
+<td>8 个模型集成 + IG 归因的推理成本可能限制实际应用</td>
+<td>实用性评估不完整</td>
+<td>报告单次推理时间和内存占用</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>训练/验证/测试划分基于序列同源性，但结构同源性未控制</td>
+<td>结构相似的蛋白可能被分到不同集合，导致数据泄漏</td>
+<td>精度可能被高估</td>
+<td>按结构相似性（如 TM-score）重新划分</td>
+<td>Methods 4.1 节</td>
+</tr>
+<tr>
+<td>与 ThermoPNN 的对比未控制训练数据量</td>
+<td>ThermoPNN 可能使用了更多或不同的训练数据</td>
+<td>精度差异可能来自数据而非方法</td>
+<td>在相同训练数据上重新训练 ThermoPNN</td>
+<td>Results 2.2 节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li><strong>显式物理描述符 + GNN 的可解释性设计模式</strong>：将输入特征限定为可解释的物理量（氨基酸物化性质、能量项、SASA），使 integrated gradients 的归因结果直接可翻译为物理规则。可迁移到分子对接打分、MD 模拟自由能预测等任务，替代黑盒 embedding。</li>
+<li><strong>Evidential regression 作为不确定性量化框架</strong>：单次前向传播同时输出预测值和认知/偶然不确定性，无需 MC-dropout 或 deep ensemble 的多次采样。适用于 MD 模拟或对接计算中需要快速不确定性估计的场景。</li>
+<li><strong>不确定性归因的「位点基线 + 突变特异」分解</strong>：将 log σ_e 分解为位点固有部分（g₀）和突变特异部分（g − g₀），揭示不确定性主要来自位点本身而非具体突变。这一分解方法可迁移到任何「预测 + 不确定性」任务中，帮助理解模型的知识边界。</li>
+<li><strong>局部子图 + 近距离上位效应建模</strong>：通过合并重叠的 9 Å 邻域子图，自然建模近距离非加性相互作用；远距离突变则退化为独立子图。这种「局部性假设」可迁移到蛋白质-配体结合、蛋白质-蛋白质界面等需要捕捉近距离耦合的任务。</li>
+<li><strong>物理先验作为线性可调节项</strong>：将 MadraX 能量差作为线性先验加入预测，而非硬约束，既提供物理锚点又不限制网络表达。可迁移到 MD 模拟中，将物理势能项作为先验与神经网络预测结合。</li>
+<li><strong>校准因子的跨分布失效警示</strong>：单一缩放因子在训练分布上有效，但迁移到外部数据集时失效。这提醒在 MD 模拟或对接任务中，不确定性校准必须针对目标分布重新拟合。</li>
+<li><strong>反对称性作为训练约束</strong>：通过 L_anti 惩罚强制 ΔΔG_AB ≈ −ΔΔG_BA，利用物理对称性约束模型。可迁移到任何具有已知对称性的物理量预测任务。</li>
+<li><strong>选择性预测的实验设计</strong>：通过不确定性过滤提升精度（MAE 0.55→0.27），并区分「全局过滤」与「箱内过滤」的效果差异。这种评估协议可直接用于 MD 模拟或对接结果的置信度筛选。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>Evidential Deep Learning</strong>：本文使用 Amini et al. (2020) 的 Deep Evidential Regression，将 NIG 分布参数化并分解认知/偶然不确定性。与 MC-dropout（Gal &amp; Ghahramani, 2016）和 deep ensemble（Lakshminarayanan et al., 2017）形成对比，后者需要多次前向传播。</li>
+<li><strong>蛋白质稳定性预测</strong>：与 ThermoMPNN（Dieckhaus et al., 2024）、SPURS（2024）等预训练模型对比。本文的定位是「可解释性优先」的替代路线，精度略低但提供不确定性输出。</li>
+<li><strong>图神经网络在蛋白质中的应用</strong>：与 GNN 在蛋白质界面预测、功能预测中的应用一致，但本文强调「局部子图」而非全图，与 ProteinMPNN 等方法的全图编码不同。</li>
+<li><strong>Integrated Gradients</strong>：本文将其应用于分子图，与 Sundararajan et al. (2017) 的原始方法一致，但扩展到了不确定性输出（log σ_e），这是新的应用场景。</li>
+<li><strong>上位效应（Epistasis）</strong>：与双突变实验研究（如 Olson et al., 2014）和计算方法（如 FoldX 双突变扫描）相关。本文的贡献在于用局部图结构直接建模近距离上位效应。</li>
+<li><strong>蛋白质稳定性数据库</strong>：MegaScale（Tsuboyama et al., 2023）、FireProtDB、S669、PTMUL 均为公开基准。本文使用 ThermoMPNN-D 的同源聚类划分，与先前工作可比。</li>
+<li><strong>MD 模拟/自由能计算</strong>：本文的 MadraX 能量项与 MD 模拟中的力场能量项相关，但本文将其作为特征而非打分函数。FEP 方法（如作者实验室的 Q 方法）是本文的物理灵感来源。</li>
+<li><strong>可解释 AI 在结构生物学</strong>：与 AlphaFold 的注意力可视化、ESM 的 embedding 分析等不同，本文强调「输入可解释性」而非「模型内部可解释性」。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：不确定性引导的主动学习用于双突变数据采集
+   - <strong>来源局限/观察</strong>：本文双突变不确定性不可靠，且训练数据覆盖有限；σ_e 能定位易错位点但无法排序双突变误差。
+   - <strong>核心假设</strong>：用 σ_e 的位点基线（g₀）指导双突变实验设计，优先选择高不确定性位点组合，可更高效地提升模型在双突变空间的表现。
+   - <strong>初步方法</strong>：在 MegaScale 训练集上训练 GUESSER，用 g₀ 排序未探索的位点对，模拟主动学习循环：每轮选择 top-k 高不确定性位点对进行「虚拟实验」（用实验数据或高精度 FEP 计算标注），重新训练并评估。
+   - <strong>验证方式</strong>：比较随机采样 vs. 不确定性引导采样的学习曲线（精度 vs. 标注数量）。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：将 evidential uncertainty 迁移到 MD 模拟的构象采样
+   - <strong>来源局限/观察</strong>：本文的 evidential regression 框架在单次前向传播中输出不确定性，但仅用于 ΔΔG 预测；MD 模拟中构象采样的充分性判断仍依赖启发式。
+   - <strong>核心假设</strong>：用 evidential GNN 预测每个构象的局部稳定性不确定性，可指导 MD 模拟中哪些区域需要更长的采样或增强采样。
+   - <strong>初步方法</strong>：在 MD 轨迹上训练 evidential GNN 预测每个残基的局部稳定性，用 σ_e 识别采样不充分的区域，与增强采样方法（如 replica exchange）结合。
+   - <strong>验证方式</strong>：比较 σ_e 引导的采样 vs. 均匀采样在自由能面收敛速度上的差异。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：物理先验 + 神经网络的混合自由能预测器
+   - <strong>来源局限/观察</strong>：本文的线性物理先验（γ_phys）贡献较小，但 MadraX 特征本身是关键；MD/FEP 方法精度高但计算昂贵。
+   - <strong>核心假设</strong>：将 MD 模拟的物理能量项作为特征输入 GNN，而非线性先验，可提升预测精度同时保持可解释性。
+   - <strong>初步方法</strong>：在 GUESSER 基础上，将 MadraX 能量项替换为 MD 模拟的力场能量项（如 AMBER/OPLS），比较不同能量项组合的预测精度和归因可解释性。
+   - <strong>验证方式</strong>：在 MD 模拟的 ΔΔG 基准上比较 GUESSER 变体的精度和归因一致性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：跨任务迁移的 evidential 不确定性校准
+   - <strong>来源局限/观察</strong>：本文的 σ_e 在外部数据集上低估误差，需要重新校准；不同实验平台（cDNA、热变性、DMS）的误差分布不同。
+   - <strong>核心假设</strong>：用多任务学习或域自适应，将 σ_e 校准到目标实验平台，可提升跨平台不确定性可靠性。
+   - <strong>初步方法</strong>：在多平台数据上联合训练 evidential GNN，用域自适应层调整 σ_e 的尺度；评估各平台上的 ENCE 和 AUCO。
+   - <strong>验证方式</strong>：比较单平台 vs. 多平台训练的 σ_e 校准质量。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：基于归因的蛋白质工程位点推荐
+   - <strong>来源局限/观察</strong>：本文的归因能识别驱动去稳定/稳定的物理特征，但未直接用于位点推荐。
+   - <strong>核心假设</strong>：用 integrated gradients 的残基级归因排序候选突变位点，可优先推荐具有明确物理机制（如疏水性损失、空腔形成）的位点。
+   - <strong>初步方法</strong>：在测试蛋白上计算每个位点的归因分数，与实验验证的稳定性变化比较，评估归因分数作为位点优先级排序指标的有效性。
+   - <strong>验证方式</strong>：在已有双突变数据上，比较归因排序 vs. 预测 ΔΔG 排序的位点推荐质量。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：局部图结构 vs. 全局结构编码的精度-可解释性权衡
+   - <strong>来源局限/观察</strong>：本文的 9 Å 局部子图假设可能遗漏长程相互作用；但全局编码会牺牲可解释性。
+   - <strong>核心假设</strong>：存在一个最优的局部半径，在精度和可解释性之间取得平衡；且不同物理特征的最优半径不同。
+   - <strong>初步方法</strong>：系统扫描局部半径（6/9/12/15 Å），评估精度、归因稳定性和物理一致性；分析不同特征（疏水性、静电、体积）的最优空间范围。
+   - <strong>验证方式</strong>：在多个基准上比较不同半径的精度和归因质量。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, results, discussion, methods, and supplementary figure/table references)</li>
+<li><strong>Assessment boundary</strong> Scientific validity, technical soundness, clarity of claims, and alignment with stated evidence; no assessment of editorial fit or publication venue</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present GUESSER, an evidential graph neural network that predicts ΔΔG and uncertainty for single and double mutations using explicit physicochemical and energetic descriptors. They claim accuracy approaching pretrained models on single mutants, matching double-mutant accuracy on MegaScale, capturing close-contact epistasis, and providing calibrated uncertainty that improves variant selection and flags poorly predicted proteins. They further claim that integrated gradients on interpretable features reveal biophysical rules governing predictions and confidence.</li>
+<li><strong>Visible evidence base</strong> Main text figures (Fig 1–5), Extended Data Figures 1–6, Tables 1 and S1–S7, and methods sections 4.1–4.8</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary tables (S1–S7) and extended data figures are referenced but not provided in the submitted material; exact hyperparameter values, dataset composition details, and full benchmark results are therefore not independently verifiable</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> This manuscript presents a well-motivated and technically competent contribution to protein stability prediction, with a novel combination of evidential regression, local graph construction, and interpretable feature attribution. The uncertainty quantification is thoughtfully evaluated across multiple practical use cases, and the analysis of what drives model confidence is a genuine strength. However, several technical concerns limit the strength of the claims as currently stated, particularly regarding the calibration methodology, the interpretation of the epistasis analysis, and the generalizability of the uncertainty estimates to external benchmarks. The manuscript would benefit from additional validation and clarification before the case is fully established.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Researchers in protein engineering, computational protein design, and variant interpretation would find this work relevant, as it addresses the practical need for trustworthy predictions with calibrated confidence. The interpretability analysis will also appeal to the broader machine learning for molecular sciences community, particularly those interested in explainable AI applied to physical systems. The methodological framework could transfer to other biophysical prediction tasks, which broadens the potential readership.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong>
+  1. The evidential regression approach with explicit aleatoric/epistemic decomposition is a principled and timely contribution to protein stability prediction, where uncertainty quantification is underdeveloped.
+  2. The use of explicit physicochemical descriptors rather than opaque embeddings enables direct interpretability, which is demonstrated convincingly through the attribution analysis.
+  3. The evaluation of uncertainty in practical decision-making scenarios (variant selection, protein-level flagging, positional mapping) is thorough and goes beyond standard calibration checks.
+  4. The analysis of what drives model confidence, particularly the finding that uncertainty is higher where biophysical rules are less decisive, is insightful and novel.
+  5. The joint modeling of single and double mutations within one architecture, with explicit handling of epistasis, addresses a real gap in the field.</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness of calibration methodology</li>
+<li><strong>Claim pointer</strong> The authors claim that a single calibration factor fitted on the MegaScale validation set (s* = 1.71) produces calibrated uncertainty estimates that transfer to external benchmarks, and that σe "matches their magnitude on the assay scale it was calibrated on."</li>
+<li><strong>Evidence pointer</strong> Section 2.3, Figure 3A, Table S6</li>
+<li><strong>Concern</strong> The calibration factor is fitted on the same dataset (MegaScale) used for training and validation, and the authors acknowledge that it underestimates absolute error on higher-RMSE literature sets (ENCE 1.12 on S669, 1.17 on FireProt-HF). This is not merely a scale mismatch; it indicates that the uncertainty estimates are not well-calibrated outside the training distribution. The claim that σe "matches their magnitude" is only true for MegaScale-S, which is the training distribution. The manuscript does not provide a principled method for recalibrating on new datasets, which limits the practical utility of the uncertainty estimates.</li>
+<li><strong>Why it matters</strong> The central value proposition of this work is that the uncertainty estimates are trustworthy and useful for decision-making. If the calibration does not transfer, then the practical recommendations (e.g., selecting variants for experimental testing) may be based on miscalibrated probabilities when applied to new protein systems or assay types.</li>
+<li>
+<p><strong>Resolution test</strong> Provide recalibration results on held-out datasets with different assay types or demonstrate that the calibration factor can be estimated from a small number of labeled examples per new dataset. Alternatively, show that the relative ranking of uncertainty (not absolute magnitude) is sufficient for the claimed practical benefits, and state this limitation explicitly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Validity of the epistasis analysis</li>
+<li><strong>Claim pointer</strong> The authors claim that GUESSER "captures close-contact epistasis" and that the correlation between predicted and experimental non-additivity peaks for residues in close contact (Cα–Cα &lt; 6 Å, ρ = 0.49).</li>
+<li><strong>Evidence pointer</strong> Section 2.2, Figure 2C, Extended Data Figure 1</li>
+<li><strong>Concern</strong> The analysis of non-additivity is performed on the 16,923 MegaScale-D doubles with both constituent singles measured, but the authors do not report how many of these pairs are in close contact versus distant. The confidence intervals for the ρ values at different distance bins are not reported, and the partial correlation analysis controlling for global saturation is described but the results are not shown. More critically, the claim that the model "captures" epistasis is based on correlation with experimental non-additivity, but the magnitude of the predicted non-additivity (E_calc) is not compared to the experimental values in absolute terms. A correlation of 0.49, while statistically significant, may still represent a small fraction of variance explained.</li>
+<li><strong>Why it matters</strong> The ability to model epistasis is a key differentiator of this work relative to single-mutant predictors. If the evidence for this claim is weak or the effect size is small, the practical significance of the double-mutant modeling is diminished.</li>
+<li>
+<p><strong>Resolution test</strong> Report the distribution of distances in the analysis set, provide confidence intervals for the ρ values, show the partial correlation results, and include a scatter plot of predicted versus experimental non-additivity with the absolute error quantified.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability of uncertainty to double mutants</li>
+<li><strong>Claim pointer</strong> The authors state that "mean σe was 20% lower than for single mutants despite a 42% higher MAE, indicating overconfidence in its predictions for doubles" and that "neither measure meaningfully ranked double-mutant errors."</li>
+<li><strong>Evidence pointer</strong> Section 2.4, Figure 4D, Extended Data Figure 3</li>
+<li><strong>Concern</strong> The manuscript acknowledges that the uncertainty estimates are overconfident and do not rank errors for double mutants, yet the abstract claims that "uncertainty ranks errors" without qualifying that this applies only to single mutants. This is a significant overstatement of the results. The practical utility of the uncertainty for double mutants, which are arguably more important for engineering applications, is not demonstrated.</li>
+<li><strong>Why it matters</strong> The abstract and introduction set expectations for the uncertainty quantification that are not met for double mutants. This discrepancy could mislead readers about the scope of the method's applicability.</li>
+<li>
+<p><strong>Resolution test</strong> Revise the abstract and summary claims to explicitly state that uncertainty ranking is demonstrated for single mutants only, and discuss the limitations for double mutants. If possible, provide a post-hoc analysis of why the uncertainty fails for doubles (e.g., insufficient training data for double mutants).</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Robustness of attribution analysis</li>
+<li><strong>Claim pointer</strong> The authors claim that attribution analysis reveals "burial-dependent rules for hydrophobicity, cavity formation, and charge burial" and that "lower confidence where these rules are less decisive."</li>
+<li><strong>Evidence pointer</strong> Section 2.5, Figure 5, Extended Data Figure 6</li>
+<li><strong>Concern</strong> The attribution analysis is performed on the model's predictions, not on experimental data. The authors correctly note that these are "the model's internal decision rules and learned biases, not direct causal biophysics," but the presentation in the results section often blurs this distinction. The claim that the model has "no strong dedicated stabilizing signal" is based on attribution magnitudes, but this could be an artifact of the training data distribution (MegaScale is dominated by destabilizing mutations) rather than a property of the underlying biophysics. The stability of the attributions across ensemble members is reported for feature importance rankings but not for the signed attribution values used in the burial-dependent analysis.</li>
+<li><strong>Why it matters</strong> The interpretability analysis is a major selling point of the work, but if the attributions are not stable or are biased by the training distribution, the conclusions about biophysical rules may not be reliable.</li>
+<li>
+<p><strong>Resolution test</strong> Validate the attribution stability more rigorously (e.g., bootstrap confidence intervals on the driving shifts), and explicitly discuss how the training data distribution (destabilization-heavy) might bias the attribution analysis.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of claims</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract, Section 2.3</li>
+<li><strong>Issue</strong> The abstract states "uncertainty ranks errors" without specifying that this applies to single mutants only. Given the acknowledged failure for double mutants, this is misleading.</li>
+<li>
+<p><strong>Required correction</strong> Qualify the claim, e.g., "for single mutations, uncertainty ranks errors" and note the limitation for doubles.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Methods Section 4.3</li>
+<li><strong>Evidence pointer</strong> Section 4.3, Table S1</li>
+<li><strong>Issue</strong> The hyperparameters are referenced to Table S1, which is not provided in the submitted material. Key architectural details (e.g., number of layers, hidden dimensions, learning rate schedule) are not verifiable.</li>
+<li>
+<p><strong>Required correction</strong> Include the hyperparameter table in the main text or ensure it is available with the submission.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Section 2.2, Figure 2C</li>
+<li><strong>Evidence pointer</strong> Section 2.2, Figure 2C</li>
+<li><strong>Issue</strong> Confidence intervals for the correlation coefficients in the distance-binned epistasis analysis are not reported.</li>
+<li>
+<p><strong>Required correction</strong> Add confidence intervals or bootstrap estimates for the reported ρ values.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Comparison fairness</li>
+<li><strong>Affected element</strong> Section 2.2, Table 1</li>
+<li><strong>Evidence pointer</strong> Section 2.2, Table 1</li>
+<li><strong>Issue</strong> The comparison with ThermoMPNN on single mutants reports a correlation gap of 0.04–0.08, but it is unclear whether the comparison uses the same train/test splits and whether the reported ThermoMPNN numbers are from the original publication or recomputed.</li>
+<li>
+<p><strong>Required correction</strong> Clarify the source of the ThermoMPNN benchmark numbers and ensure the comparison is apples-to-apples.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Presentation of uncertainty decomposition</li>
+<li><strong>Affected element</strong> Section 4.4</li>
+<li><strong>Evidence pointer</strong> Section 4.4</li>
+<li><strong>Issue</strong> The equations for the evidential regression are referenced but not fully written out in the text. The relationship between the NIG parameters and the reported σe and σa is not fully explicit.</li>
+<li>
+<p><strong>Required correction</strong> Include the full equations for the NIG parameterization and the derived uncertainty quantities.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m6</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Discussion of limitations</li>
+<li><strong>Affected element</strong> Section 3</li>
+<li><strong>Evidence pointer</strong> Section 3</li>
+<li><strong>Issue</strong> The discussion of the antisymmetry failure on SSYM-Rev is brief and does not fully explore the implications for the model's physical consistency.</li>
+<li>
+<p><strong>Required correction</strong> Expand the discussion of the antisymmetry limitation and its implications for the model's applicability to reverse mutations.</p>
+</li>
+<li>
+<p><strong>Technical failings that need to be addressed before the case is established</strong></p>
+</li>
+<li>R1-M1: Calibration transfer to external benchmarks is not demonstrated; the single-factor calibration is fitted on the training distribution and underestimates error on higher-RMSE sets.</li>
+<li>R1-M2: The epistasis analysis lacks key statistical details (distance distribution, confidence intervals, partial correlation results) and does not quantify absolute error in non-additivity prediction.</li>
+<li>
+<p>R1-M3: The abstract overstates the uncertainty ranking capability by not qualifying that it applies to single mutants only.</p>
+</li>
+<li>
+<p><strong>Assessment against Nature-style criteria</strong></p>
+</li>
+<li><strong>Originality</strong>: The combination of evidential regression with explicit physicochemical descriptors and dual attribution (prediction and uncertainty) is a novel contribution. The analysis of what drives model confidence, rather than just prediction accuracy, is a fresh perspective in this domain.</li>
+<li><strong>Scientific importance</strong>: The work addresses a real need for trustworthy and interpretable predictions in protein engineering. The uncertainty quantification and its practical evaluation are valuable contributions. However, the demonstrated advantages over existing methods are modest in terms of raw accuracy, and the practical benefits of the uncertainty estimates are shown primarily for single mutants.</li>
+<li><strong>Interdisciplinary readership</strong>: The work bridges machine learning, biophysics, and protein engineering. The interpretability analysis makes it accessible to a broader audience, though the methods section assumes familiarity with evidential regression and graph neural networks.</li>
+<li><strong>Technical soundness</strong>: The methodology is generally sound, but the calibration transfer issue (R1-M1) and the incomplete statistical reporting in the epistasis analysis (R1-M2) are significant concerns. The attribution stability analysis is also incomplete.</li>
+<li>
+<p><strong>Readability for nonspecialists</strong>: The manuscript is well-written and the figures are informative. The practical use cases in Section 2.4 help ground the technical contributions. However, the abstract could be more precise about the scope of the uncertainty claims.</p>
+</li>
+<li>
+<p><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The core ideas are promising and the interpretability analysis is a genuine strength, but the calibration transfer issue and the overstatement of uncertainty capabilities for double mutants need to be addressed. The manuscript would be strengthened by additional validation of the uncertainty estimates on external datasets and a more careful qualification of the claims in the abstract and summary.</p>
+</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

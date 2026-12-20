@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enhancing protein structure prediction accuracy by prioritizing important residues using protein language models. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Enhancing protein structure prediction accuracy by prioritizing important residues using protein language models.</h1>
+      <div class="meta">Liu, Yu; Kang, Boming; Li, Peng; Cui, Qinghua</div>
+      <div class="meta muted">
+        
+        <span class="journal">Communications biology</span>
+        · 2026-12-17
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43199462/">原文</a>
+      </div>
+      <p class="one-liner">该文提出i-Fold，在AlphaFold2框架中整合蛋白语言模型导出的残基重要性权重，提升蛋白质结构预测精度，直接命中蛋白质结构预测核心问题，方法创新且验证充分。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Accurate prediction of protein tertiary structures from amino acid sequences remains a fundamental challenge in computational biology. Although AlphaFold2 represents a major advance, systematic discrepancies persist between its predictions and experimentally determined structures. Given that individual residues contribute differentially to protein function, we hypothesize that incorporating residue-specific importance metrics improves prediction accuracy. Here, we develop i-Fold (importance Fold), an enhanced neural architecture that builds upon the AlphaFold2 framework by integrating protein language model-derived residue importance scores as dynamic positional weights during training. Evaluation on a benchmark test set of 3599 protein structures reveals that the prediction error of i-Fold is reduced by 0.3 A on average, improving the prediction success rate by 7.6%, and consistent results are obtained on an independent test set of 167 recently released protein structures. Notably, i-Fold demonstrates particular improvements for targets that are typically challenging for AlphaFold2, including ribosomal proteins, membrane proteins, and orphan proteins. Our findings indicate that explicit integration of evolutionary residue importance can advance the state-of-the-art in protein structure prediction, producing more accurate and generalizable models without substantially increasing computational cost.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">从氨基酸序列准确预测蛋白质三级结构仍是计算生物学中的一个基本挑战。尽管AlphaFold2代表了重大进展，但其预测与实验确定的结构之间仍存在系统性差异。鉴于单个残基对蛋白质功能的贡献不同，我们假设引入残基特异性重要性指标可提高预测准确性。在此，我们开发了i-Fold（importance Fold），这是一种增强型神经架构，基于AlphaFold2框架，在训练过程中整合蛋白质语言模型衍生的残基重要性评分作为动态位置权重。在包含3599个蛋白质结构的基准测试集上的评估显示，i-Fold的预测误差平均降低0.3 Å，预测成功率提高7.6%，并且在包含167个近期发布的蛋白质结构的独立测试集上获得了一致的结果。值得注意的是，i-Fold在通常对AlphaFold2具有挑战性的靶标上表现出特别改进，包括核糖体蛋白、膜蛋白和孤儿蛋白。我们的研究结果表明，明确整合进化残基重要性可以推进蛋白质结构预测的最新技术水平，在不显著增加计算成本的情况下产生更准确和更泛化的模型。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Enhancing protein structure prediction accuracy by prioritizing important residues using protein language models</li>
+<li><strong>作者与单位</strong>：Liu, Yu; Kang, Boming; Li, Peng; Cui, Qinghua（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Communications Biology</li>
+<li><strong>年份</strong>：2026-12-17</li>
+<li><strong>论文类型</strong>：研究论文（Research Article）</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 蛋白质语言模型（Protein Language Models）</li>
+<li><strong>关键词</strong>：蛋白质结构预测、AlphaFold2、残基重要性、ESM-2、损失函数加权</li>
+<li><strong>DOI/arXiv 号</strong>：10.1038/s42003-026-10725-8</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：训练数据来自 AWS Open Data 上的 AlphaFold2 原始数据集（185,158 个蛋白质结构及 MSA）；独立测试集 167 个结构（2024 年 6 月 1 日后发布）从 PDB 整理</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构预测 × 深度学习」方向，具体为在 AlphaFold2/OpenFold 框架基础上，通过引入蛋白质语言模型（ESM-2）导出的残基重要性分数（RIS）作为训练时动态位置权重，改进 FAPE 损失函数，从而在不增加推理成本的前提下提升预测精度。该工作属于「结构预测精度提升」与「损失函数设计」的交叉创新，与构象采样、分子对接等方向无直接关联，但其「利用语言模型先验知识指导结构建模」的思路可迁移至其他蛋白质计算任务。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 i-Fold，在 AlphaFold2/OpenFold 训练框架中将 ESM-2 蛋白质语言模型导出的残基重要性分数（RIS）作为 FAPE 损失的动态位置权重，在 3599 个蛋白质的基准测试集上将平均 r.m.s.d. 降低 0.3 Å，预测成功率提升 7.6%，且不增加推理计算成本。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：AlphaFold2 在预测蛋白质三维结构时存在系统性偏差，且其 FAPE 损失函数对所有残基的预测误差一视同仁，未考虑不同残基在功能上的差异重要性。能否通过引入残基重要性度量来改进损失函数，从而提升预测精度？</li>
+<li><strong>为什么重要</strong>：蛋白质中不同残基对功能的贡献不同，功能关键区域的错误预测后果更严重。若能在训练中引导模型优先关注重要残基，有望在不增加推理成本的前提下提升整体预测精度，尤其对膜蛋白、核糖体蛋白等 AlphaFold2 的难点目标。</li>
+<li><strong>现有方法为何不足</strong>：AlphaFold2 的 FAPE 损失对所有残基等权处理；已有改进工作多聚焦于模型架构或 MSA 质量，较少利用残基级功能重要性信息；ESM 等语言模型虽能捕获进化信息，但多作为输入特征而非训练信号。</li>
+<li><strong>精确研究问题</strong>：Can incorporating residue-specific importance scores derived from protein language models into the training loss function improve protein structure prediction accuracy over the standard AlphaFold2 framework?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文引言及 Methods 节整理，部分外部信息未逐一核验，标注为「部分经外部核验」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统实验结构解析</td>
+<td>X-ray 晶体学、冷冻电镜</td>
+<td>原子级精度</td>
+<td>通量低、成本高</td>
+<td>作为测试基准</td>
+</tr>
+<tr>
+<td>早期计算方法</td>
+<td>同源建模、threading</td>
+<td>可利用已知结构</td>
+<td>对孤儿蛋白失效</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>深度学习革命</td>
+<td>AlphaFold2 (2021)</td>
+<td>CASP14 达 0.96 Å 主干精度</td>
+<td>对多结构域、膜蛋白、孤儿蛋白仍有系统偏差；FAPE 损失等权处理所有残基</td>
+<td>本文基座</td>
+</tr>
+<tr>
+<td>开源复现与改进</td>
+<td>OpenFold, ColabFold</td>
+<td>可训练、可扩展</td>
+<td>精度与 AlphaFold2 相当，未解决残基重要性差异</td>
+<td>本文训练框架</td>
+</tr>
+<tr>
+<td>蛋白质语言模型</td>
+<td>ESM / ESM-2</td>
+<td>无监督捕获进化信息，无需 MSA</td>
+<td>直接用于结构预测精度低于 AlphaFold2</td>
+<td>本文利用其导出 RIS</td>
+</tr>
+<tr>
+<td>位置加权范式</td>
+<td>RNA 二级结构预测中的 SHAPE 约束、ECNet 的共进化加权</td>
+<td>在序列分析任务中有效</td>
+<td>尚未系统应用于蛋白质结构预测训练损失</td>
+<td>本文核心创新</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：在 AlphaFold2/OpenFold 框架中，将 ESM-2 导出的残基重要性分数作为 FAPE 损失的动态位置权重，形成「热插拔」式改进组件，不改变模型架构、不增加推理成本。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FAPE 损失等权处理所有残基</td>
+<td>功能关键区域与连接区域的预测误差对损失的贡献相同</td>
+<td>作者认为功能关键残基的错误更应被惩罚，但标准 FAPE 未区分</td>
+<td>Results 节 "Under the conventional FAPE loss, both types errors contribute equally to the total loss"</td>
+</tr>
+<tr>
+<td>AlphaFold2 对特定蛋白类别精度不足</td>
+<td>膜蛋白、核糖体蛋白、孤儿蛋白预测精度低</td>
+<td>这些蛋白 MSA 信息有限或功能约束强，需要额外先验</td>
+<td>Results 节 GO 富集分析显示 i-Fold 在翻译相关、膜相关蛋白上优势显著</td>
+</tr>
+<tr>
+<td>MSA 质量依赖</td>
+<td>低同源序列（medium-homology）目标预测差</td>
+<td>AlphaFold2 依赖 MSA 提供进化共变信息</td>
+<td>Results 节 "on sequences with fewer than 500 effective MSA hits, AlphaFold2 yielded an average r.m.s.d. of 5.23 Å, whereas i-Fold reduced this by 1.08 Å"</td>
+</tr>
+<tr>
+<td>语言模型直接用于结构预测精度不足</td>
+<td>ESM 嵌入作为输入特征时精度低于 AlphaFold2</td>
+<td>语言模型捕获的是序列级进化信息，缺乏结构几何约束</td>
+<td>Discussion 节 "ESM-based approaches, though independent of MSA and computationally efficient, demonstrate lower precision in 3D coordinate prediction compared to AlphaFold2"</td>
+</tr>
+<tr>
+<td>语言模型可能引入「进化噪声」</td>
+<td>少数案例中 i-Fold 预测精度低于 AlphaFold2</td>
+<td>ESM 可能将非保守 loop 误判为重要区域</td>
+<td>Results 节 图 5 及 Anomalous RIS Ratio 分析</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+- 使用 ESM-2 对每个蛋白质序列生成氨基酸概率矩阵 p（维度 L×20）
+- 计算每个位置的信息熵 Eᵢ = −Σⱼ pᵢⱼ·log₂(pᵢⱼ)
+- 将熵转换为残基重要性分数 RISᵢ = (1 + K/(1+Eᵢ)) / (1 + K/(1+Eₘ))，其中 K 为超参数（网格搜索优化），Eₘ 为最大熵常数
+- 将 RIS 作为权重乘入 FAPE 损失：FAPERIS = (1/L) Σᵢ RISᵢ · FAPEᵢ
+- 在 OpenFold 框架中重新训练模型（10 epochs，4×A100 80GB，约 7 天）</p>
+<p><strong>2) 核心洞察</strong>：
+- 进化上保守的残基（低熵）更可能形成特定结构域并执行关键功能，因此其预测误差应被赋予更高权重
+- 语言模型（ESM-2）无需 MSA 即可捕获进化信息，可作为 MSA 的补充信号，尤其对低同源序列目标
+- 将 RIS 嵌入损失函数而非作为输入特征，避免了推理时的额外计算开销，使 i-Fold 成为「热插拔」组件
+- 对有序结构区域（α-helix、β-sheet）的加权建模可产生级联效应，改善周围柔性 loop 区域的预测精度</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 损失函数设计是模型改进中「性价比」极高的切入点：不改变架构、不增加推理成本，仅通过重新加权训练信号即可获得稳定提升
+- 语言模型学到的「先验知识」可以多种方式注入下游任务：作为输入特征（如 ESM-embedding）、作为训练信号（如本文的 RIS 加权）、或作为约束条件——本文展示了第二种范式的可行性
+- 「重要性加权」思想可推广至其他蛋白质计算任务：如分子对接中关键界面残基的加权、MD 模拟中功能位点的约束、构象采样中活性位点的优先采样等</p>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：蛋白质氨基酸序列（单序列，无需额外 MSA 输入到 ESM-2）；训练时使用 AlphaFold2 原始数据集（185,158 个蛋白质结构及对应 MSA）</p>
+<p><strong>输出</strong>：预测的蛋白质三维结构（原子坐标）</p>
+<p><strong>模块</strong>：
+1. <strong>ESM-2 编码器</strong>：对每个输入序列生成 L×20 的氨基酸概率矩阵
+2. <strong>熵计算模块</strong>：从概率矩阵计算每个位置的信息熵 Eᵢ
+3. <strong>RIS 生成模块</strong>：将熵转换为 RIS 分数（公式 2），K 为超参数
+4. <strong>OpenFold 主干网络</strong>：标准 AlphaFold2 架构（Evoformer + Structure Module），不修改架构
+5. <strong>加权损失模块</strong>：FAPERIS = (1/L) Σᵢ RISᵢ · FAPEᵢ</p>
+<p><strong>训练</strong>：4×NVIDIA A100 80GB，10 epochs（1250 steps/epoch），约 7 天；固定随机种子保证可复现性；超参数 K 通过网格搜索优化</p>
+<p><strong>推理流程</strong>：输入序列 → ESM-2 计算 RIS → OpenFold 主干网络预测结构 → 输出坐标（RIS 仅在训练时使用，推理时无需额外计算）</p>
+<p><strong>文字流程</strong>：
+1. 对每个训练样本，先用 ESM-2 生成氨基酸概率矩阵
+2. 计算每个位置的信息熵，进而得到 RIS 分数
+3. 将 RIS 分数与 FAPE 损失逐位置相乘，得到加权损失
+4. 用加权损失训练 OpenFold 模型
+5. 推理时仅使用训练好的 OpenFold 模型，不调用 ESM-2</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESM-2 编码器</td>
+<td>从序列生成氨基酸概率矩阵</td>
+<td>捕获进化信息，无需 MSA</td>
+<td>输入：氨基酸序列；输出：L×20 概率矩阵</td>
+<td>Methods 节 "the protein language model ESM-2 was used to generate an amino acid probability matrix"</td>
+<td>无法计算 RIS，整个方法失效</td>
+</tr>
+<tr>
+<td>熵计算</td>
+<td>量化每个位置的进化保守性</td>
+<td>保守位点更可能功能关键</td>
+<td>输入：概率矩阵；输出：每个位置的熵 Eᵢ</td>
+<td>Methods 公式 (1)</td>
+<td>无法区分残基重要性</td>
+</tr>
+<tr>
+<td>RIS 生成</td>
+<td>将熵转换为权重分数</td>
+<td>低熵（保守）位点获得高权重</td>
+<td>输入：熵 Eᵢ；输出：RISᵢ ∈ (0, 1+1/(1+Eₘ))</td>
+<td>Methods 公式 (2)；图 1C-D 显示 K=10 最优</td>
+<td>若移除（即 K=0），退化为标准 FAPE 损失，即 AlphaFold2 基线</td>
+</tr>
+<tr>
+<td>OpenFold 主干</td>
+<td>结构预测核心网络</td>
+<td>提供端到端可训练的结构预测框架</td>
+<td>输入：序列+MSA+模板；输出：原子坐标</td>
+<td>Methods 节 "We used OpenFold, a trainable PyTorch-based implementation of AlphaFold2"</td>
+<td>无此模块则无法预测结构</td>
+</tr>
+<tr>
+<td>加权 FAPE 损失</td>
+<td>按残基重要性加权训练信号</td>
+<td>引导模型优先优化功能关键区域</td>
+<td>输入：预测坐标、真实坐标、RIS；输出：标量损失</td>
+<td>Methods 公式 (3)；Results 图 2A-B 显示精度提升</td>
+<td>若移除，模型退化为标准 AlphaFold2，平均 r.m.s.d. 增加 0.3 Å，成功率下降 7.6%</td>
+</tr>
+<tr>
+<td>超参数 K 搜索</td>
+<td>控制 RIS 加权的强度</td>
+<td>平衡重要残基与全局精度的权重</td>
+<td>输入：候选 K 值；输出：最优 K=10</td>
+<td>Results 图 1C-D</td>
+<td>K 过大可能过度拟合保守位点，K 过小则效果不明显</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>公式 1：信息熵</strong>
+Eᵢ = −Σⱼ₌₁²⁰ pᵢⱼ · log₂(pᵢⱼ)</p>
+<ul>
+<li>Eᵢ：位置 i 的信息熵，衡量该位点的氨基酸多样性（进化保守性）</li>
+<li>pᵢⱼ：ESM-2 预测的位置 i 处为氨基酸 j 的概率</li>
+<li>20：标准氨基酸种类数</li>
+<li>直觉：熵越低，该位点越保守，越可能功能关键</li>
+</ul>
+<p><strong>公式 2：RIS 分数</strong>
+RISᵢ = (1 + K/(1+Eᵢ)) / (1 + K/(1+Eₘ))</p>
+<ul>
+<li>RISᵢ：位置 i 的残基重要性分数</li>
+<li>K：超参数，通过网格搜索优化，最优值为 10</li>
+<li>Eₘ：最大信息熵常数（用于归一化）</li>
+<li>直觉：熵 Eᵢ 越小，RISᵢ 越大，该位点在损失中的权重越高</li>
+</ul>
+<p><strong>公式 3：加权 FAPE 损失</strong>
+FAPERIS = (1/L) Σᵢ₌₁ᴸ RISᵢ · FAPEᵢ</p>
+<ul>
+<li>L：蛋白质序列长度</li>
+<li>FAPEᵢ：位置 i 的原始 FAPE 损失</li>
+<li>直觉：将每个残基的 FAPE 损失按其重要性加权后取平均</li>
+</ul>
+<p><strong>公式 4-5：MSA 保守性分数（对照指标）</strong>
+Cₖ = −Σⱼ₌₁²⁰ pₖⱼ · log₂(pₖⱼ)
+pₖⱼ = Σwᵢ|k∈氨基酸j / Σwᵢ|k∈20种氨基酸</p>
+<ul>
+<li>Cₖ：基于 MSA 的位置 k 保守性</li>
+<li>wᵢ：序列 i 的聚类权重</li>
+<li>用途：用于与 ESM 导出的 RIS 对比，验证 RIS 捕获了超越纯进化保守性的信息（图 4B 显示二者仅中等相关，ρ=0.45）</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：
+- 训练集：AlphaFold2 原始训练数据（185,158 个蛋白质结构及 MSA），来自 AWS Open Data
+- 基准测试集：从中随机抽取 3,599 个蛋白质结构
+- 独立测试集：167 个 2024 年 6 月 1 日后发布的 PDB 新结构（确保训练集无重叠）</p>
+<p><strong>基线</strong>：
+1. AlphaFold2（通过 OpenFold 框架从零训练，相同超参数，仅损失函数不同）——最公平的消融对照
+2. Chai-1（预训练模型，官方推荐配置）
+3. Boltz-1（预训练模型，官方推荐配置）</p>
+<p><strong>评测指标</strong>：r.m.s.d.（主指标）、TM-score、lDDT、预测成功率（r.m.s.d. ≤ 2.0 Å 定义为成功）</p>
+<p><strong>评测协议</strong>：单模型单次预测（无模型集成），与 AlphaFold2 完全一致的推理流程</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准测试集精度对比</td>
+<td>i-Fold 整体优于 AlphaFold2</td>
+<td>n=3599，配对 Wilcoxon 检验</td>
+<td>中位 r.m.s.d. 1.482 Å vs 1.794 Å，p&lt;1×10⁻³⁰⁰；成功率 62.7% vs 55.1%，p=6.15×10⁻¹¹</td>
+<td>i-Fold 在基准集上显著优于 AlphaFold2</td>
+<td>未证明对所有蛋白质类别均有效</td>
+<td>Results 图 2A，Supplementary Fig. 1A</td>
+</tr>
+<tr>
+<td>独立测试集验证</td>
+<td>i-Fold 泛化到新结构</td>
+<td>n=167，2024 年后发布的新结构</td>
+<td>中位 r.m.s.d. 2.03 Å vs 2.61 Å，p=1.67×10⁻¹¹；成功率 49.7% vs 43.7%</td>
+<td>i-Fold 的改进具有泛化性，非过拟合训练集</td>
+<td>独立集规模较小，统计功效有限</td>
+<td>Results 图 2B，Supplementary Fig. 1B</td>
+</tr>
+<tr>
+<td>与 SOTA 开源模型对比</td>
+<td>i-Fold 与 Chai-1/Boltz-1 相当或更优</td>
+<td>n=167，r.m.s.d./lDDT/TM-score 三指标</td>
+<td>r.m.s.d.: i-Fold vs Chai-1 p=0.83，vs Boltz-1 p=0.95；lDDT: p=0.14/0.09；TM-score: p=0.87/0.99</td>
+<td>i-Fold 与当前 SOTA 开源模型精度相当</td>
+<td>差异不显著，不能声称 i-Fold 优于 Chai-1/Boltz-1</td>
+<td>Results 图 2C-E</td>
+</tr>
+<tr>
+<td>同源度分层分析</td>
+<td>i-Fold 对低同源序列优势更大</td>
+<td>按有效 MSA hits 分层（&lt;500 vs &gt;1000）</td>
+<td>MSA hits &lt;500 时 i-Fold 平均 r.m.s.d. 降低 1.08 Å</td>
+<td>ESM 先验可部分补偿 MSA 信息不足</td>
+<td>未提供各层级的置信区间</td>
+<td>Results 节，Supplementary Fig. 6</td>
+</tr>
+<tr>
+<td>二级结构区域精度分析</td>
+<td>i-Fold 对有序区域改进更大</td>
+<td>按 α-helix/β-sheet/random coil 分层</td>
+<td>有序区域 r.m.s.d. 从 2.67→2.13 Å（p=1×10⁻⁶），无序区域 2.80→2.48 Å（p=0.046）</td>
+<td>RIS 加权对有序结构区域改进更显著</td>
+<td>无序区域改进较弱，可能受限于 ESM 对无序区域的判断</td>
+<td>Results 节，Supplementary Fig. 4</td>
+</tr>
+<tr>
+<td>RIS 与保守性相关性</td>
+<td>RIS 捕获超越保守性的信息</td>
+<td>与 MSA 保守性分数对比</td>
+<td>Spearman ρ=0.45（中等相关）</td>
+<td>RIS 提供与纯保守性不同的信息</td>
+<td>未分析 ρ 低的具体原因</td>
+<td>Results 图 4B</td>
+</tr>
+<tr>
+<td>负例分析</td>
+<td>识别 i-Fold 失效模式</td>
+<td>36 个 i-Fold 精度低于 AlphaFold2 的案例</td>
+<td>ARR 与 r.m.s.d. 增加显著正相关（ρ=0.43/0.56）</td>
+<td>ESM 可能产生「进化噪声」，将非保守 loop 误判为重要区域</td>
+<td>样本量小，需更大规模验证</td>
+<td>Results 图 5，Supplementary Fig. 8</td>
+</tr>
+<tr>
+<td>训练开销对比</td>
+<td>i-Fold 不显著增加训练成本</td>
+<td>4×A100 80GB，10 epochs</td>
+<td>训练时间与 AlphaFold2 相当（p=0.40）</td>
+<td>RIS 加权不增加训练时间</td>
+<td>未报告具体 GPU 小时数</td>
+<td>Results 图 1B</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文仅针对<strong>单链蛋白质结构预测</strong>，不涉及多聚体、蛋白质-配体复合物、构象集合预测。结论不能外推至这些任务。</li>
+<li><strong>真值/基准</strong>：以实验解析的静态晶体结构为真值，r.m.s.d. 为全原子或 Cα 的均方根偏差（具体未明确）。对天然存在多种构象的蛋白质，单一静态结构作为基准可能低估模型性能。</li>
+<li><strong>端到端状态</strong>：i-Fold 是<strong>训练阶段</strong>的改进，推理时与 AlphaFold2 完全一致（无额外计算）。因此推理速度、内存占用与 AlphaFold2 相同。</li>
+<li><strong>算力成本</strong>：训练需 4×A100 80GB 约 7 天（10 epochs），与 AlphaFold2 基线相当。但未报告完整训练至收敛所需的 GPU 小时数，也未与 Chai-1/Boltz-1 的训练成本对比。</li>
+<li><strong>历史数据依赖</strong>：训练数据与 AlphaFold2 相同（185,158 个结构），但 ESM-2 的预训练数据未说明。ESM-2 本身是在大规模蛋白质序列上预训练的，其知识可能包含测试集中的序列信息，存在潜在的数据泄漏风险（作者未讨论）。</li>
+<li><strong>模型依赖</strong>：i-Fold 的改进效果依赖于 ESM-2 的表示质量。若更换其他语言模型（如 ESM-3、ProtTrans），效果可能不同。作者未做语言模型消融实验。</li>
+<li><strong>最难情形</strong>：作者承认对某些蛋白质（如 Nibbler 7JW6），ESM 可能产生误导性的 RIS 分布，导致 i-Fold 精度下降。这类「进化噪声」案例的具体比例未统计。</li>
+<li><strong>不确定性</strong>：所有比较均基于单模型单次预测，无模型集成、无多次重复实验的方差报告。p 值极小（&lt;1×10⁻³⁰⁰）但效应量中等（0.3 Å），需注意统计显著性≠实际显著性。</li>
+<li><strong>有边界的复述</strong>：在 AlphaFold2/OpenFold 框架下，将 ESM-2 导出的残基重要性分数作为 FAPE 损失的动态位置权重，可以在不增加推理成本的前提下，在 3599 个蛋白质的基准集上将平均 r.m.s.d. 降低约 0.3 Å、成功率提升 7.6%，并在 167 个新发布结构上验证了泛化性；该改进对低同源序列和有序二级结构区域效果更显著，但存在少数因语言模型「进化噪声」导致的失败案例。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RIS 依赖 ESM-2 的静态序列表示</td>
+<td>无法区分蛋白质在不同生理条件下的动态构象变化</td>
+<td>引入构象感知的 RIS 更新机制</td>
+<td>Discussion 节 "the current RIS calculation relies on the ESM-2 model trained on static sequences, which cannot distinguish the dynamic conformational changes of proteins under different physiological conditions"</td>
+</tr>
+<tr>
+<td>语言模型可能产生「进化噪声」</td>
+<td>对多构象蛋白，RIS 可能产生误导信号；如 Nibbler 案例中 loop 区域被错误加权</td>
+<td>引入置信度感知机制，使模型在低置信 RIS 时自动回退到标准 FAPE 损失</td>
+<td>Discussion 节 "erroneous weighting caused by hallucinations in the protein language model currently represents the greatest potential risk"</td>
+</tr>
+<tr>
+<td>未探索更优的 RIS 计算方法</td>
+<td>仅使用信息熵作为重要性度量，未与其他重要性评分（如突变效应预测、共进化分析）对比</td>
+<td>探索更准确的重要性量化算法或更好的加权函数</td>
+<td>Discussion 节 "whether more accurate importance quantification algorithms or better weighting functions than ESM-2 exist has not been fully discussed"</td>
+</tr>
+<tr>
+<td>RIS 为静态、序列级</td>
+<td>未在结构优化迭代中动态更新 RIS</td>
+<td>类似 AlphaFold2 的 recycling 机制，根据生成的结构实时重新评估残基重要性</td>
+<td>Discussion 节 "If it could be dynamically updated during structure optimization iterations... it might more closely approximate the true biological folding process"</td>
+</tr>
+<tr>
+<td>训练预算有限</td>
+<td>仅训练 10 epochs，远未达到 OpenFold 的完整训练量（约 660,000 样本）</td>
+<td>在更大计算预算下验证 i-Fold 的极限性能</td>
+<td>Discussion 节 "the performance reported here should be interpreted as a benchmark for early stages"</td>
+</tr>
+<tr>
+<td>仅关注单链预测</td>
+<td>未扩展到蛋白质-蛋白质、蛋白质-配体复合物</td>
+<td>将重要性加权框架扩展到复合物结构预测</td>
+<td>Discussion 节 "the growing importance of biomolecular complexes in structural biology motivates extending the importance-weighted framework to protein-protein and protein-ligand interactions"</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准测试集与训练集同源</td>
+<td>3599 个测试集从训练数据（185,158 个结构）中随机抽取，可能包含与训练样本高度同源的蛋白质，导致精度提升被高估</td>
+<td>若测试集与训练集同源性高，模型可能通过记忆而非泛化获得提升</td>
+<td>使用 CATH/SCOP 域级别划分的严格非冗余测试集，或按序列相似性（如 &lt;30% 同源性）分层报告精度</td>
+<td>Methods 节 "a random sample of 3599 sequences was selected to form the benchmark test set"</td>
+</tr>
+<tr>
+<td>与 Chai-1/Boltz-1 对比的公平性</td>
+<td>Chai-1/Boltz-1 为预训练模型，未针对本测试集微调；i-Fold 在相同训练数据上从零训练。比较的是「训练策略」而非「模型能力」</td>
+<td>若读者误读为 i-Fold 优于 Chai-1/Boltz-1，将高估本文贡献</td>
+<td>明确说明对比条件为「相同训练数据下的训练策略差异」，或增加 Chai-1/Boltz-1 在相同数据上微调后的对比</td>
+<td>Results 图 2C-E 显示 p 值均不显著（0.09-0.99）</td>
+</tr>
+<tr>
+<td>效应量较小</td>
+<td>平均 r.m.s.d. 降低 0.3 Å（约 17% 相对改善），但未报告分布、置信区间或按蛋白质类别分层的效应量</td>
+<td>0.3 Å 的改善在结构生物学中是否具有实际意义取决于下游应用场景</td>
+<td>报告 r.m.s.d. 改善的分布（如分位数）、按蛋白质长度/类别分层的效应量，以及改善/退化的案例比例</td>
+<td>Results 图 2A-B 仅报告中位数</td>
+</tr>
+<tr>
+<td>未报告失败案例的系统特征</td>
+<td>仅分析了 36 个 i-Fold 劣于 AlphaFold2 的案例，未系统统计失败率及失败案例的序列/结构特征</td>
+<td>若失败案例集中在特定蛋白质类别，将限制 i-Fold 的适用范围</td>
+<td>在完整测试集上统计 i-Fold 劣于 AlphaFold2 的比例，并分析这些案例的序列长度、二级结构组成、疏水性等特征</td>
+<td>Results 节 "Analysis of outliers" 仅覆盖独立测试集中的 36 个案例</td>
+</tr>
+<tr>
+<td>ESM-2 与 MSA 信息冗余性未充分讨论</td>
+<td>图 4B 显示 RIS 与 MSA 保守性仅中等相关（ρ=0.45），但未分析 RIS 中独立于 MSA 的信息量</td>
+<td>若 RIS 提供的信息大部分可从 MSA 中获取，则方法的增量贡献有限</td>
+<td>控制 MSA 质量后比较 i-Fold 与 AlphaFold2 的精度差异；或使用 MSA 导出的保守性分数替代 RIS 做消融</td>
+<td>Results 图 4B</td>
+</tr>
+<tr>
+<td>训练策略的普适性未验证</td>
+<td>仅验证了 OpenFlow 框架 + FAPE 损失下的效果，未测试在其他结构预测框架（如 ESMFold、RoseTTAFold）中是否同样有效</td>
+<td>「热插拔」声称需要跨框架验证</td>
+<td>在 ESMFold 或 RoseTTAFold 的训练流程中引入 RIS 加权，比较精度变化</td>
+<td>Discussion 节 "hot-pluggable component" 声称</td>
+</tr>
+<tr>
+<td>计算成本报告不完整</td>
+<td>仅报告训练时间与 AlphaFold2 相当（p=0.40），未报告 ESM-2 推理的额外时间、显存占用、总 GPU 小时数</td>
+<td>若 ESM-2 特征计算成为训练瓶颈，大规模扩展时成本可能显著增加</td>
+<td>报告 ESM-2 特征提取的时间/显存开销，以及端到端训练的总成本</td>
+<td>Results 图 1B</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>损失函数加权是「低成本高回报」的模型改进切入点</strong>：不修改架构、不增加推理成本，仅通过重新加权训练信号即可获得稳定精度提升。本课题（蛋白质结构预测、构象生成、分子对接）中，可系统审视现有损失函数是否对所有残基/原子等权处理，考虑引入功能重要性先验进行加权。</p>
+</li>
+<li>
+<p><strong>语言模型先验的「训练期注入」范式</strong>：不同于将 ESM 嵌入作为输入特征（推理时需计算），本文展示了将语言模型知识编码为训练信号的方法——推理时完全不需要语言模型。这种「训练时蒸馏、推理时免开销」的范式可迁移至其他任务：如 MD 模拟的力场参数化、对接打分函数的训练、构象采样的偏置势设计。</p>
+</li>
+<li>
+<p><strong>信息熵作为残基重要性的代理指标</strong>：ESM-2 输出的概率分布熵可量化进化保守性，无需 MSA 即可计算。这一指标计算简单、可微、可解释，可迁移至：蛋白质设计中的关键残基识别、突变效应预测中的位点加权、功能位点预测等。</p>
+</li>
+<li>
+<p><strong>「有序区域优先」的级联效应</strong>：本文发现对 α-helix/β-sheet 区域的加权建模可改善周围 loop 区域的预测精度。这提示在蛋白质计算中，优先精确建模核心结构元件可能产生全局收益——可迁移至构象采样中的片段组装策略、MD 模拟中的约束施加顺序等。</p>
+</li>
+<li>
+<p><strong>失败模式分析的方法论</strong>：作者通过「Anomalous RIS Ratio」量化语言模型误导性权重与预测精度下降的关系，这种「归因分析」方法可迁移至其他 AI 辅助蛋白质计算任务中，用于识别模型失效的系统性原因。</p>
+</li>
+<li>
+<p><strong>「热插拔」设计原则</strong>：i-Fold 作为独立组件可无缝集成到现有训练流程中，无需修改模型架构。这种设计原则对蛋白质计算领域的工程实践有借鉴意义——新方法应尽量设计为可插拔模块，降低采用门槛。</p>
+</li>
+<li>
+<p><strong>对照实验的严谨性</strong>：作者使用 OpenFlow 从零训练 AlphaFold2 作为对照，确保唯一变量是损失函数。这种「同框架、同数据、同超参数」的消融设计值得本课题所有方法对比实验借鉴。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2 (Jumper et al., Nature 2021)</strong>：本文直接基于 AlphaFold2 框架，FAPE 损失函数源自该工作。本文的贡献是在 FAPE 基础上引入残基重要性加权，属于「损失函数工程」层面的改进。</li>
+<li><strong>OpenFlow (Ahdritz et al., Nat. Methods 2024)</strong>：本文使用 OpenFlow 作为可训练的实现框架，其开源可训练特性使损失函数修改成为可能。这提示本课题中，选择可训练的开源实现是方法创新的前提。</li>
+<li><strong>ESM-2 (Lin et al., Science 2023)</strong>：本文使用 ESM-2 生成残基重要性分数。ESM 系列模型在突变效应预测、功能位点识别等任务中已被广泛验证，本文将其引入结构预测训练，属于跨任务知识迁移。</li>
+<li><strong>残基保守性与功能重要性的经典研究</strong>：进化保守性作为功能重要性指标可追溯至早期生物信息学（如 ConSurf、Rate4Site 等）。本文用 ESM-2 替代 MSA 计算保守性，是经典概念与深度学习的结合。</li>
+<li><strong>位置加权损失函数</strong>：类似思想在 RNA 二级结构预测（如 SHAPE 约束）、蛋白质设计（如关键残基加权）中已有应用。本文将其系统引入结构预测训练，并验证了「重要性先验可提升全局精度」的假设。</li>
+<li><strong>Chai-1 (Chai Discovery, 2024) 与 Boltz-1 (Wohlwend et al., 2024)</strong>：本文将其作为 SOTA 基线对比。这些模型代表了结构预测的前沿方向（扩散模型、统一架构），本文的 RIS 加权策略理论上也可迁移至这些框架。</li>
+<li><strong>候选方向（未验证）</strong>：本文的 RIS 加权策略可尝试迁移至：① 蛋白质-配体对接中的热点残基加权；② MD 模拟中功能位点的约束势设计；③ 构象生成模型中功能构象的优先采样；④ 蛋白质设计中的关键位点定向优化。这些迁移方向在本文中未涉及，属于 [Analysis] 推测。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：RIS 加权策略在蛋白质-配体对接评分函数中的迁移应用
+   - <strong>来源局限/观察</strong>：本文验证了残基重要性加权在结构预测中的有效性，但未涉及对接任务。对接评分函数通常对所有原子等权处理，而热点残基的精确匹配对结合构象至关重要。
+   - <strong>核心假设</strong>：在对接评分函数中引入 RIS 加权（对热点残基的接触项赋予更高权重），可提升结合构象预测精度，尤其对配体结合位点高度保守的蛋白质。
+   - <strong>初步方法</strong>：使用 i-Fold 的 RIS 计算流程，对训练集中的蛋白质-配体复合物计算残基重要性分数；在现有对接评分函数（如 Glide、AutoDock Vina 的深度学习变体）中引入 RIS 加权项；在 PDBbind 等基准集上对比加权与未加权版本的 Top-1 成功率。
+   - <strong>验证方式</strong>：PDBbind 精细集 + 独立测试集，指标包括 Top-1 成功率、RMSD ≤ 2.0 Å 的比例、结合亲和力预测的 Pearson 相关系数。
+   - <strong>可能的失败模式</strong>：RIS 反映的是进化保守性而非配体结合特异性，可能对非保守但关键的结合残基赋予低权重；需引入配体感知的 RIS 修正。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：动态 RIS 更新的循环结构预测框架（RIS-Recycling）
+   - <strong>来源局限/观察</strong>：作者明确指出当前 RIS 是静态的、序列级的，无法反映结构上下文。AlphaFold2 的 recycling 机制已被证明可迭代优化结构，但 recycling 过程中未利用残基重要性信息。
+   - <strong>核心假设</strong>：在 recycling 迭代中，根据当前预测结构的局部质量动态更新 RIS（如对低置信区域降低权重、对高置信功能区域提高权重），可进一步提升预测精度。
+   - <strong>初步方法</strong>：在 OpenFlow 框架中，每个 recycling 轮次后计算当前预测结构的 pLDDT 或局部 RMSD，结合 ESM-2 的静态 RIS 生成动态权重；将动态权重用于下一轮次的 FAPE 损失计算；对比静态 RIS、无 RIS、动态 RIS 三种策略的最终精度。
+   - <strong>验证方式</strong>：与本文相同的基准测试集（n=3599）和独立测试集（n=167），指标为 r.m.s.d.、TM-score、lDDT。
+   - <strong>可能的失败模式</strong>：动态权重可能引入训练不稳定；recycling 轮次增加导致训练时间显著上升。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：多维度重要性评分融合（ESM + 结构 + 功能注释）
+   - <strong>来源局限/观察</strong>：本文仅使用 ESM-2 信息熵作为重要性度量，未与其他重要性信号（如共进化分析、结构域注释、功能位点数据库）融合。图 4B 显示 RIS 与 MSA 保守性仅中等相关，说明不同信号可能互补。
+   - <strong>核心假设</strong>：融合多种重要性信号（ESM 熵、共进化保守性、UniProt 功能位点注释、预测的配体结合位点）可生成更鲁棒的残基重要性评分，进一步提升结构预测精度。
+   - <strong>初步方法</strong>：对每个残基提取多维特征（ESM 熵、EVcouplings 共进化分数、UniProt 注释、AlphaFold2 pLDDT 先验），训练一个小型融合模型（如逻辑回归或浅层 MLP）生成综合重要性分数；将该分数用于 FAPE 损失加权；对比单信号与多信号融合的效果。
+   - <strong>验证方式</strong>：基准测试集 + 独立测试集，重点分析在功能注释丰富的蛋白质（如酶、受体）上的精度提升。
+   - <strong>可能的失败模式</strong>：功能注释覆盖率低，可能引入缺失数据偏差；多信号融合可能过拟合特定蛋白质类别。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：RIS 引导的构象采样偏置（应用于 MD 模拟）
+   - <strong>来源局限/观察</strong>：本文聚焦静态结构预测，但残基重要性信息同样可用于分子动力学（MD）模拟中的增强采样。功能重要残基的构象变化往往与蛋白质功能相关，但常规 MD 采样难以充分探索这些区域的构象空间。
+   - <strong>核心假设</strong>：将 RIS 作为偏置势（bias potential）施加于高重要性残基，可加速功能相关构象的采样，同时不扭曲全局构象分布。
+   - <strong>初步方法</strong>：在增强采样方法（如 metadynamics、umbrella sampling）中，将 RIS 分数作为偏置势的空间权重；对高 RIS 残基施加更强的偏置，对低 RIS 残基施加较弱偏置；在构象变化已知的蛋白质（如激酶、通道蛋白）上验证采样效率。
+   - <strong>验证方式</strong>：与无偏置的常规 MD 对比，指标包括功能构象的采样频率、自由能面的收敛速度、与实验构象的 RMSD。
+   - <strong>可能的失败模式</strong>：RIS 反映进化保守性而非构象灵活性，高保守残基可能恰恰是构象刚性残基，偏置可能无效或产生误导。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：RIS 感知的蛋白质设计序列重排
+   - <strong>来源局限/观察</strong>：本文验证了 RIS 在结构预测中的价值，但未涉及蛋白质设计。在蛋白质设计中，功能位点的精确设计至关重要，而现有设计方法（如 ProteinMPNN、RFDiffusion）对残基重要性缺乏显式建模。
+   - <strong>核心假设</strong>：在设计过程中对高 RIS（功能关键）残基施加更强的序列约束，可提高设计序列的功能保留率，同时保持全局可折叠性。
+   - <strong>初步方法</strong>：在 ProteinMPNN 或 RFDiffusion 的损失函数中引入 RIS 加权项；对高 RIS 残基限制氨基酸类型（如仅允许保守替换），对低 RIS 残基允许自由设计；在功能蛋白（如酶、结合蛋白）的重新设计任务中验证。
+   - <strong>验证方式</strong>：设计序列的体外表达、折叠验证（圆二色谱、SEC）、功能活性测定；计算指标包括序列恢复率、结构 RMSD、功能位点结构保守性。
+   - <strong>可能的失败模式</strong>：过度约束高 RIS 残基可能限制序列多样性，降低设计成功率；RIS 与可设计性之间的关系可能因蛋白质家族而异。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, results, discussion, methods) and figure legends as provided.</li>
+<li><strong>Assessment boundary</strong> Scientific soundness, technical validity, clarity of claims, and alignment with stated evidence. Editorial or stylistic preferences are noted only where they affect comprehension.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose i-Fold, an AlphaFold2-based architecture that integrates residue importance scores derived from the ESM-2 protein language model into the training loss function. They report improved prediction accuracy over a retrained AlphaFold2 baseline on a benchmark set of 3599 structures and an independent set of 167 structures, with particular gains for challenging targets such as ribosomal, membrane, and orphan proteins.</li>
+<li><strong>Visible evidence base</strong> Main text figures (Fig. 1A–D, Fig. 2A–E, Fig. 3A–C, Fig. 4A–E, Fig. 5A–C), supplementary figures and tables referenced (Supplementary Figs. 1–8, Supplementary Tables 1–8), and methods section describing training, baselines, loss function, and evaluation metrics.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary figures and tables are referenced but not provided. The exact grid search procedure for hyperparameter K is not described. Details on the composition and curation of the independent test set are incomplete. No information is given on statistical variability across training runs, as only a single model was trained.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript presents a conceptually interesting and potentially useful idea: weighting the training loss of a structure prediction model by residue-level importance derived from a protein language model. The reported improvements, while modest in absolute terms, are consistent across two test sets and are supported by several complementary metrics. However, the study has notable limitations in experimental design, particularly the lack of multiple training replicates, the absence of a comparison against other weighting schemes, and the incomplete reporting of the independent test set. The mechanistic claims are plausible but not fully established by the data presented. The manuscript is clearly written and accessible, but several technical details require clarification before the case is fully convincing.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in computational structural biology, particularly those working on protein structure prediction, deep learning architectures, and the application of protein language models. The work may also interest developers of training strategies for geometric deep learning models, as the weighting approach is generalizable beyond AlphaFold2. The analysis of failure cases and the proposed "anomalous residue ratio" metric could be of interest to those studying model robustness and interpretability.</li>
+<li><strong>Major strengths</strong></li>
+<li>The core idea is simple, well-motivated, and potentially generalizable. Integrating residue importance into the loss function is a clean and plausible mechanism for improving accuracy.</li>
+<li>The evaluation is reasonably thorough, using multiple metrics (r.m.s.d., TM-score, lDDT) and two test sets, including a set of recently released structures.</li>
+<li>The analysis of failure cases (Fig. 5, Supplementary Fig. 8) is a valuable addition. It provides a mechanistic explanation for when and why the weighting can hurt, and it offers a diagnostic metric (ARR) that could be useful for future work.</li>
+<li>The manuscript is generally well-written and the figures are clear.</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that i-Fold "significantly enhances prediction accuracy" is based on a comparison against a single retrained AlphaFold2 baseline.</li>
+<li><strong>Evidence pointer</strong> Results section, Fig. 2A–E; Methods, "Baseline methods"</li>
+<li><strong>Concern</strong> The comparison is made against a single model trained from scratch with the same limited training budget (10 epochs). The authors acknowledge this in the Discussion, but the claim of "state-of-the-art" advancement is not supported without a comparison against the original AlphaFold2 weights, or against other open-source models trained to convergence. The reported improvement of 0.3 Å may simply reflect that the baseline is undertrained. The authors' estimate that i-Fold would improve by "at least 10%" with more compute is speculative and not a substitute for a direct comparison.</li>
+<li><strong>Why it matters</strong> The central claim of the paper is that the weighting scheme improves accuracy. If the baseline is not representative of AlphaFold2's true performance, the improvement may be an artifact of the training setup rather than a genuine benefit of the weighting.</li>
+<li>
+<p><strong>Resolution test</strong> Retrain the baseline and i-Fold with the same compute budget to convergence, or compare i-Fold against the official AlphaFold2 weights on the same test sets. Report the performance gap under these conditions.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that the improvement is attributable to the residue importance weighting mechanism.</li>
+<li><strong>Evidence pointer</strong> Results, Fig. 1D; Methods, "Residue importance-weighted loss function"</li>
+<li><strong>Concern</strong> The only ablation shown is a "Shuffle" condition where the RIS weights are randomly permuted (Fig. 1D). This is a weak control. It does not rule out the possibility that any position-specific weighting, even one not based on evolutionary information, would produce a similar effect. A more informative control would be to use a different importance metric, such as MSA-based conservation scores, or random but fixed weights.</li>
+<li><strong>Why it matters</strong> The paper's mechanistic claim is that ESM-derived importance is uniquely beneficial. Without a stronger ablation, the observed improvement could be due to any form of position-specific weighting, or even to a regularization effect.</li>
+<li>
+<p><strong>Resolution test</strong> Compare i-Fold against a model trained with MSA-derived conservation scores as weights, and against a model trained with random but fixed position-specific weights. If the ESM-based weights outperform these controls, the claim is strengthened.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> The claim that i-Fold is a reproducible and robust method.</li>
+<li><strong>Evidence pointer</strong> Methods, "Model training" and "Statistics and reproducibility"</li>
+<li><strong>Concern</strong> Only a single model was trained per condition. No information is provided on the variance of the training process. The statistical tests reported (e.g., Wilcoxon tests) are on the per-target predictions, not on the training runs. This means the reported improvements could be within the noise of a single training run.</li>
+<li><strong>Why it matters</strong> Deep learning training is stochastic. Without multiple replicates, it is impossible to know if the reported improvement is stable or a lucky draw.</li>
+<li>
+<p><strong>Resolution test</strong> Train at least three models per condition and report the mean and standard deviation of the performance metrics. If this is computationally prohibitive, the authors should state this limitation explicitly and temper their claims accordingly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Evidence quality</li>
+<li><strong>Claim pointer</strong> The claim that i-Fold shows "particular improvements for targets that are typically challenging for AlphaFold2, including ribosomal proteins, membrane proteins, and orphan proteins."</li>
+<li><strong>Evidence pointer</strong> Results, Fig. 3A–C; Supplementary Tables 7 and 8</li>
+<li><strong>Concern</strong> The GO enrichment analysis is presented as evidence for this claim, but the analysis is performed on the set of proteins where i-Fold improved by at least 2 Å. This is a selected subset, and the enrichment may reflect the composition of the test set rather than a general property of the model. The number of proteins in this subset is not stated. The analysis would be more convincing if it were performed on all proteins, or if the authors showed that the improvement is correlated with these categories in a regression framework.</li>
+<li><strong>Why it matters</strong> The claim of specific improvement for challenging targets is a key selling point of the method. If it is based on a biased subset, it may not hold in general.</li>
+<li>
+<p><strong>Resolution test</strong> Report the number of proteins in the "i-Fold-genes" set. Perform the enrichment analysis on the full test set, or show a continuous relationship between improvement and protein category.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M5</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that the improvement is "without substantially increasing computational cost."</li>
+<li><strong>Evidence pointer</strong> Results, Fig. 1B; Methods, "Model training"</li>
+<li><strong>Concern</strong> The comparison of training time per epoch (Fig. 1B) shows no significant difference, which is expected since the weighting only affects the loss calculation. However, the total training time is not reported, and the inference time is not discussed. More importantly, the claim of "no substantial increase" is only about training. The method requires an additional ESM-2 forward pass to compute the weights, which is a non-trivial computational cost. The authors do not report the time or resources needed for this step.</li>
+<li><strong>Why it matters</strong> The practical utility of the method depends on its total computational footprint, not just the training time per epoch.</li>
+<li>
+<p><strong>Resolution test</strong> Report the total wall-clock time for the full pipeline (ESM-2 scoring plus training) and compare it to the baseline. Also report inference time.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Methods, "Residue importance-weighted loss function"</li>
+<li><strong>Evidence pointer</strong> Equation (2)</li>
+<li><strong>Issue</strong> The definition of Em as "the maximum value of the information entropy E" is ambiguous. Is this the theoretical maximum (log2(20) ≈ 4.32) or the maximum observed in the training set? This affects the interpretation of the weights.</li>
+<li>
+<p><strong>Required correction</strong> Clarify the definition of Em and justify the choice.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Results, "i-Fold significantly enhances prediction accuracy"</li>
+<li><strong>Evidence pointer</strong> Fig. 2C–E</li>
+<li><strong>Issue</strong> The comparison with Chai-1 and Boltz-1 is stated as "comparable accuracy," but the p-values reported (p = 0.83 and 0.95 for r.m.s.d.) are from a test of equivalence, not a test of superiority. The authors should state what test was used and what "comparable" means statistically.</li>
+<li>
+<p><strong>Required correction</strong> Specify the statistical test used for the comparison with Chai-1 and Boltz-1, and state the equivalence margin if applicable.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Methods, "Data preparation and preprocessing"</li>
+<li><strong>Evidence pointer</strong> Methods section</li>
+<li><strong>Issue</strong> The description of the independent test set is incomplete. The authors state it comprises 167 structures "published after June 1, 2024," but do not specify how these were selected, whether they were filtered for redundancy, or how the MSAs were generated.</li>
+<li>
+<p><strong>Required correction</strong> Provide details on the selection criteria and redundancy filtering for the independent test set.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Discussion</li>
+<li><strong>Evidence pointer</strong> Discussion section</li>
+<li><strong>Issue</strong> The sentence "the current i-Fold training budget covers only a small fraction of this broad trajectory" is vague. The authors should state the total number of training steps and the equivalent number of samples seen.</li>
+<li>
+<p><strong>Required correction</strong> Quantify the training budget in terms of steps and samples.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Methods, "Model training"</li>
+<li><strong>Evidence pointer</strong> Table 1</li>
+<li><strong>Issue</strong> The table lists "seq_len" as 256, which is a truncation length. This means the model is trained on truncated sequences. The authors do not discuss how this truncation affects the evaluation on full-length proteins.</li>
+<li>
+<p><strong>Required correction</strong> Discuss the potential impact of sequence truncation during training on the evaluation of full-length targets.</p>
+</li>
+<li>
+<p><strong>Technical failings that need to be addressed before the case is established</strong></p>
+</li>
+<li>R1-M1: Lack of comparison against a converged baseline or official AlphaFold2 weights.</li>
+<li>R1-M2: Insufficient ablation to isolate the effect of the ESM-derived weights.</li>
+<li>
+<p>R1-M3: Single training run per condition, no variance estimate.</p>
+</li>
+<li>
+<p><strong>Assessment against Nature-style criteria</strong></p>
+</li>
+<li><strong>Originality</strong> The idea of using residue importance as a loss weighting is a novel contribution. While the concept of weighting is not new in machine learning, its specific application to protein structure prediction using language model-derived importance scores is original.</li>
+<li><strong>Scientific importance</strong> The problem of improving structure prediction accuracy is of high importance. However, the reported improvement is modest, and the lack of a strong baseline comparison tempers the significance of the finding. The potential for the method to be "hot-pluggable" into other architectures is an important aspect.</li>
+<li><strong>Interdisciplinary readership</strong> The work is primarily of interest to computational biologists and machine learning researchers. The biological implications are limited to the GO enrichment analysis, which is not deeply explored. The manuscript is unlikely to attract a broad readership beyond these fields.</li>
+<li><strong>Technical soundness</strong> The technical approach is sound in principle, but the experimental design has significant gaps, as detailed in the major concerns. The lack of multiple replicates and the weak baseline are the most serious issues.</li>
+<li>
+<p><strong>Readability for nonspecialists</strong> The manuscript is clearly written and the concepts are explained well. The figures are helpful. A nonspecialist could follow the main argument, though the technical details of the loss function and training procedure may be challenging.</p>
+</li>
+<li>
+<p><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The core idea is promising and the results are suggestive, but the current evidence does not fully establish the claimed advantage. The authors must address the baseline comparison, the ablation, and the reproducibility issues before the case is convincing.</p>
+</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

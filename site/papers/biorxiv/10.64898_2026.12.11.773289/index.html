@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparison of physics-based and machine-learned predictors for conformational biasing mutations in MAD2 · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Comparison of physics-based and machine-learned predictors for conformational biasing mutations in MAD2</h1>
+      <div class="meta">Schmidt L; Dukic M; Schneider S; Faesen A; de Groot BL</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-14
+         · 全文(europepmc)
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773289">原文</a>
+      </div>
+      <p class="one-liner">该文以变构蛋白MAD2为对象，用物理自由能计算预测影响构象平衡的突变，并与多种机器学习预测器对比，核心贡献在蛋白质构象计算建模，方法创新明确。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Metamorphic proteins such as MAD2 can reversibly switch between two structurally and functionally distinct conformers. This unusual protein behavior is the basis for creating regulated master switches in a variety of biological pathways. Single point mutations can shift the equilibrium between conformers and even result in the loss of this metamorphic behavior. Predicting such mutations would allow to study and control protein metamorphosis and thus cellular fates, but it remains challenging. Here, we use alchemical free energy calculations to compute the effect of mutations on the conformational equilibrium of MAD2. An alanine scan of 190 positions identified 25 mutants with state-shifting effects of at least 10 kJ/mol, with 19 favouring the ‘open’ and 6 the ‘closed’ fold. Of the six mutants tested experimentally, five shifted the equilibrium in the predicted direction, while all remained metamorphic. Machine-learning predictors (ProteinMPNN, Frame2seq, ESM-IF1, ThermoMPNN and their ensemble) reproduced the direction of the computed effects only modestly (58–65 % sign agreement, Spearman ρ up to 0.38), and ThermoMPNN performed no better than chance. Charge and helix-propensity terms correlate with the free-energy results but not with the ML scores, which is consistent with electrostatic and secondary-structure effects being resolved by explicit-solvent simulations but not by inverse-folding scores. Large effects arise where side chains sit in rigid, densely packed environments of one state. Residue-interaction networks differ between the states, but we find no clear evidence for an allosteric role of the hub residues beyond local packing. &lt;h4&gt;Impact&lt;/h4&gt; Metamorphic proteins can switch between distinct structural states to regulate biological functions, but predicting mutations that control these transitions remains challenging. Using MAD2 as a model, we show that physics-based free-energy calculations can identify mutations that bias conformational equilibria and compare them to current machine-learning predictors. This work provides a framework for understanding and engineering conformational switches, with implications for protein design and the study of multistate proteins.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">变形蛋白（metamorphic proteins）如MAD2能够在两种结构和功能上截然不同的构象体之间可逆切换。这种不寻常的蛋白质行为是在多种生物通路中创建受调控主开关的基础。单点突变可以改变构象体之间的平衡，甚至导致这种变形行为的丧失。预测此类突变将有助于研究和控制蛋白质变形，从而影响细胞命运，但这仍然具有挑战性。在此，我们使用炼金术自由能计算（alchemical free energy calculations）来评估突变对MAD2构象平衡的影响。对190个位点的丙氨酸扫描（alanine scan）识别出25个具有至少10 kJ/mol状态偏移效应的突变体，其中19个偏向“开放”折叠，6个偏向“闭合”折叠。在实验测试的六个突变体中，五个按预测方向偏移了平衡，而所有突变体仍保持变形特性。机器学习预测器（ProteinMPNN、Frame2seq、ESM-IF1、ThermoMPNN及其集成）仅适度重现了计算效应的方向（符号一致性58–65%，Spearman ρ最高达0.38），且ThermoMPNN的表现不优于随机水平。电荷和螺旋倾向性项与自由能结果相关，但与机器学习评分无关，这与静电和二级结构效应被显式溶剂模拟解析但未被逆折叠评分解析一致。大效应出现在侧链位于一个状态中刚性、紧密堆积环境的位置。残基相互作用网络在状态间存在差异，但我们未发现枢纽残基（hub residues）在局部堆积之外具有变构作用的明确证据。
+
+&lt;h4&gt;影响&lt;/h4&gt; 变形蛋白可在不同结构状态间切换以调节生物功能，但预测控制这些转变的突变仍具挑战性。以MAD2为模型，我们展示了基于物理的自由能计算能够识别偏向构象平衡的突变，并将其与当前机器学习预测器进行比较。这项工作为理解和工程化构象开关提供了框架，对蛋白质设计和多状态蛋白质研究具有重要意义。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Comparison of physics-based and machine-learned predictors for conformational biasing mutations in MAD2</li>
+<li><strong>作者</strong>：Schmidt L; Dukic M; Schneider S; Faesen A; de Groot BL（LS 与 MD 为共同第一作者）</li>
+<li><strong>单位</strong>：未提供（推测为 Max Planck Society 相关研究所，依据致谢）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：方法比较 + 实验验证研究</li>
+<li><strong>领域</strong>：蛋白质构象转换（metamorphic protein）突变预测；物理模拟（alchemical free energy）vs 机器学习预测器</li>
+<li><strong>关键词</strong>：MAD2, metamorphic protein, conformational equilibrium, alchemical free energy calculation, machine learning, ProteinMPNN, ESM-IF1, Frame2seq, ThermoMPNN</li>
+<li><strong>DOI/arXiv</strong>：10.64898/2026.12.11.773289</li>
+<li><strong>代码</strong>：未提供（计算数据及模拟起始结构公开于 https://doi.org/10.5281/zenodo.24687708）</li>
+<li><strong>数据</strong>：公开于 Zenodo（同上）</li>
+<li><strong>阅读日期</strong>：2026-12-14</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × 物理模拟 + AI 方法」交叉方向，核心贡献为：(1) 以 alchemical free energy calculation 为参考，系统评估多种 ML 逆折叠模型（ProteinMPNN, Frame2seq, ESM-IF1, ThermoMPNN）在预测 metamorphic protein 构象偏置突变上的表现；(2) 提供实验验证（SEC、离子交换层析、CDC20 结合、TRIP13 重塑）确认计算预测；(3) 揭示 ML 逆折叠模型在捕捉静电和二级结构效应对构象平衡影响方面的局限。该文为「构象采样/构象生成 × AI 方法」课题提供了重要的基准比较框架和可迁移的评估协议。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文以 MAD2 蛋白为模型，使用 alchemical free energy calculations 对 190 个丙氨酸突变进行构象偏置效应扫描，发现 25 个显著偏置突变（|ΔΔG| ≥ 10 kJ/mol），实验验证 5/6 预测正确，并系统比较了 ProteinMPNN、Frame2seq、ESM-IF1、ThermoMPNN 及集成模型的预测能力，结果显示 ML 预测器与 MD 结果的一致性仅为中等（符号一致率 58–65%，Spearman ρ ≤ 0.38），ThermoMPNN 不优于随机。</p>
+<hr />
+<h2>03 研究问题</h2>
+<p><strong>具体问题</strong>：能否用计算手段（物理模拟或机器学习）可靠地预测 metamorphic protein（以 MAD2 为模型）中哪些单点突变会显著偏置开放/闭合构象之间的平衡？</p>
+<p><strong>为什么重要</strong>：
+- Metamorphic protein 可逆地在两个不同折叠状态间切换，是天然「构象开关」，在细胞周期调控（如 MAD2 参与纺锤体组装检查点 SAC）等关键生物过程中发挥核心作用。
+- 能够预测并设计构象偏置突变，是理解蛋白质构象转换机制、工程化构象开关、以及设计变构调控蛋白的基础。
+- 目前缺乏对物理模拟与 ML 预测器在构象偏置突变预测上的系统比较。</p>
+<p><strong>现有方法为何不足</strong>：
+- ML 逆折叠模型（ProteinMPNN 等）主要评估序列与单一结构的兼容性，不直接评估突变对两个构象间相对稳定性的影响。
+- 物理模拟（如 alchemical free energy）计算成本高，难以高通量应用。
+- 缺乏以统一框架对两类方法进行系统比较的基准。</p>
+<p><strong>精确研究问题</strong>：Can alchemical free energy calculations reliably identify single-point mutations that bias the conformational equilibrium of MAD2, and do current machine-learned predictors (ProteinMPNN, Frame2seq, ESM-IF1, ThermoMPNN) reproduce these predictions?</p>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文引用与论述整理，标注为「仅本文框架」——即主要依据本文 Introduction 与 Discussion 中的引用构建，未经外部系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法/工作</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发现 metamorphic protein</td>
+<td>MAD2 等少数案例（~4% PDB 蛋白可能具有第二构象）</td>
+<td>揭示蛋白质构象多样性的新维度</td>
+<td>案例稀少，机制不清</td>
+<td>本文以 MAD2 为模型系统</td>
+</tr>
+<tr>
+<td>实验表征构象平衡</td>
+<td>晶体结构（pdb: 2v64）、SEC、离子交换层析</td>
+<td>直接观测构象偏好</td>
+<td>低通量，难以系统扫描突变</td>
+<td>本文用实验验证 6 个预测突变</td>
+</tr>
+<tr>
+<td>物理模拟预测突变效应</td>
+<td>alchemical free energy calculations（pmx, Aldeghi 等）</td>
+<td>显式溶剂、物理原理明确，可捕捉静电/二级结构效应</td>
+<td>计算成本高，需要结构准备</td>
+<td>本文以 MD ΔΔG 为参考标准</td>
+</tr>
+<tr>
+<td>ML 逆折叠模型</td>
+<td>ProteinMPNN, ESM-IF1, Frame2seq, ThermoMPNN</td>
+<td>极快，可高通量扫描</td>
+<td>训练目标非构象平衡；不捕捉显式溶剂/动力学效应</td>
+<td>本文系统比较其与 MD 的一致性</td>
+</tr>
+<tr>
+<td>构象偏置预测框架</td>
+<td>Cavanagh 等（2024）提出的 ML 构象偏置框架</td>
+<td>将逆折叠分数转化为构象偏置预测</td>
+<td>未与物理模拟系统比较</td>
+<td>本文采用该框架并与 MD 对比</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：物理模拟（alchemical free energy）可提供可靠的构象偏置突变预测（实验验证 5/6），而当前 ML 逆折叠模型仅能中等程度复现 MD 结果，尤其无法捕捉静电和二级结构效应，应视为快速预筛选工具而非替代方案。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ML 逆折叠模型无法充分预测构象偏置</td>
+<td>符号一致率仅 58–65%，ThermoMPNN 47.9%（≈随机）；Spearman ρ ≤ 0.38</td>
+<td>逆折叠模型评估序列与单一结构的兼容性，而非两个构象间的相对稳定性；不包含显式溶剂和动力学信息</td>
+<td>Results 表 1、图 4A；"ThermoMPNN showed no relation (ρ = 0.04)"</td>
+</tr>
+<tr>
+<td>大效应突变（</td>
+<td>ΔΔG</td>
+<td>≥ 10 kJ/mol）的 ML 预测仍不理想</td>
+<td>即使限制在 25 个显著突变，仅 ProteinMPNN（80%）和 ESM-IF1（72%）显著优于随机</td>
+</tr>
+<tr>
+<td>静电效应是构象偏置的重要决定因素但 ML 模型未捕捉</td>
+<td>电荷变化与 MD ΔΔG 相关性最强（ρ = 0.34），但 ML 分数中无对应信号</td>
+<td>逆折叠模型基于序列-结构兼容性训练，不包含静电相互作用能的显式评估</td>
+<td>Results 第 5 节；"The strongest association was with the change in side-chain charge on mutation (ρ = 0.34)"</td>
+</tr>
+<tr>
+<td>二级结构倾向（helix propensity）影响构象偏置但 ML 模型未捕捉</td>
+<td>helix propensity × 局部螺旋含量与 MD ΔΔG 相关（ρ = −0.27 至 −0.31），ML 分数中无此信号</td>
+<td>逆折叠模型不评估突变对二级结构形成能的贡献</td>
+<td>Results 第 5 节；"the product of the change in helix propensity and the local helical content... (ρ = −0.27 and −0.31)"</td>
+</tr>
+<tr>
+<td>实验验证成本高，难以高通量</td>
+<td>仅 6 个突变进行了实验验证</td>
+<td>蛋白纯化、层析、结合实验耗时耗力</td>
+<td>Methods 8.4–8.7；"we purified six MAD2 mutants"</td>
+</tr>
+<tr>
+<td>计算成本限制全蛋白扫描</td>
+<td>190 个丙氨酸突变 × 2 构象 × 3 重复的 alchemical 计算</td>
+<td>每个突变需要独立的 MD 模拟和自由能计算</td>
+<td>Methods 8.3；"we ran an alanine scan over the whole protein (190 mutants)"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<ul>
+<li>以 MAD2 的开放/闭合两个构象（pdb: 2v64）为起点，使用 pmx 工具进行 alchemical free energy calculations，对 190 个丙氨酸突变逐一计算 ΔΔG（开放态 vs 闭合态的相对稳定化能）。</li>
+<li>使用 Cavanagh 等建立的框架，将四种 ML 逆折叠模型（ProteinMPNN, Frame2seq, ESM-IF1, ThermoMPNN）及集成模型的分数转化为构象偏置预测。</li>
+<li>对 6 个预测突变进行实验验证：SEC 检测二聚化、离子交换层析检测构象分布、CDC20 结合实验检测功能、TRIP13 重塑实验检测可逆转换能力。</li>
+</ul>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>物理模拟可捕捉 ML 模型遗漏的物理化学效应</strong>：MD ΔΔG 与电荷变化（ρ = 0.34）和 helix propensity × 局部螺旋含量（ρ = −0.27 至 −0.31）显著相关，而 ML 逆折叠分数主要反映序列-结构兼容性，无法捕捉这些显式溶剂和静电效应。</li>
+<li><strong>构象偏置突变的机制是「局部致密环境的去稳定化」</strong>：大效应突变（|ΔΔG| ≥ 10 kJ/mol）往往位于刚性、致密堆积的区域，突变通过去除关键侧链相互作用（盐桥、氢键网络、疏水堆积）来偏置构象平衡。</li>
+<li><strong>ML 模型可作为快速预筛选工具，但需物理模拟作为最终仲裁</strong>：ML 模型在 25 个显著突变上的表现优于全谱（如 ProteinMPNN 80% vs 62%），说明它们能部分识别「重要位置」，但对效应方向和幅度的预测精度有限。</li>
+<li><strong>构象偏置与「丧失转换能力」是不同维度</strong>：实验表明所有测试突变仍保持 metamorphic 能力（能被 TRIP13 重塑），说明偏置突变改变的是平衡位置而非转换机制本身。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>对「构象生成/构象采样 × AI」课题</strong>：逆折叠模型（如 ProteinMPNN）的分数本质上是「给定骨架的序列似然」，而非「给定序列的构象偏好」。将逆折叠分数直接用于构象平衡预测时，需意识到这一根本性局限。可考虑将物理模拟（如 alchemical free energy 或 enhanced sampling）与 ML 分数结合，形成两级筛选流程。</li>
+<li><strong>对「蛋白质设计 × AI」课题</strong>：设计构象开关或变构调控蛋白时，应优先关注刚性、致密堆积位点，并考虑静电和二级结构效应——这些是当前 ML 模型容易遗漏的维度。可开发将物理能量项（静电、溶剂化、二级结构倾向）作为特征或约束注入 ML 模型的混合方法。</li>
+<li><strong>对「MD 模拟 × AI」课题</strong>：本文的「以 MD 为参考、以实验为验证」的评估框架可迁移至其他构象平衡预测任务。网络分析（betweenness centrality）与 ΔΔG 的弱关联提示：构象偏置可能更多由局部堆积效应而非全局网络通信驱动，这对变构机制的建模有启示。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：
+- MAD2 开放态和闭合态晶体结构（pdb: 2v64，分辨率 2.90 Å）
+- MAD2 野生型序列（206 个残基）
+- 190 个丙氨酸突变（排除天然丙氨酸位置）</p>
+<p><strong>输出</strong>：
+- 每个突变的 MD 衍生 ΔΔG（开放态 vs 闭合态相对稳定化能，kJ/mol）
+- 每个突变的 ML 预测偏置分数（四种模型 + 集成）
+- 6 个实验验证突变体的构象分布、CDC2O 结合能力、TRIP32 重塑能力</p>
+<p><strong>模块</strong>：
+1. <strong>结构准备</strong>：从 pdb: 2v64 提取开放/闭合构象，末端加 ACE/CT3 封端，CHARMM-GUI 溶剂化（TIP3P 水，150 mM NaCl）
+2. <strong>MD 模拟</strong>：CHARMM36m 力场，GROMACS 2025，每个系统 5 µs × 3 重复（每构象 15 µs 总计）
+3. <strong>Alchemical free energy calculation</strong>：pmx 生成杂合残基拓扑，非平衡（NEQ）协议，每个突变 200 个起始帧（来自平衡轨迹最后 20 ns，间隔 100 ps），100 ps NEQ 转换
+4. <strong>ML 预测</strong>：ProteinMPNN（v_48_020 权重，ColabDesign 实现，伪对数似然）、Frame2seq（三模型集成平均）、ESM-IF1（自回归对数似然）、ThermoMPNN（预测 ΔΔG，符号反转）；分数标准化后取开放态与闭合态之差作为偏置分数
+5. <strong>实验验证</strong>：蛋白表达（E. coli / Hi5 细胞）、SEC、离子交换层析、GST pull-down（CDC20 结合）、TRIP13/p31^comet 重塑实验
+6. <strong>网络分析</strong>：基于 MD 轨迹构建残基相互作用网络（持久接触 &gt;75% + 相关运动），计算 betweenness centrality</p>
+<p><strong>训练/参考</strong>：ML 模型均为预训练模型，未针对 MAD2 微调；MD 结果作为比较参考，实验作为最终验证</p>
+<p><strong>文字流程</strong>：</p>
+<pre><code>晶体结构 → 系统构建（CHARMM-GUI）→ 平衡 MD（5 µs × 3）→ 提取 200 帧/突变
+→ alchemical NEQ 转换（pmx）→ ΔΔG 计算
+→ 同时：ML 模型对 190 突变 × 2 构象打分 → 偏置分数
+→ 比较 MD vs ML（相关分析、符号一致率）
+→ 选择 6 个突变进行实验验证（SEC、离子交换、CDC20 结合、TRIP13 重塑）
+→ 网络分析（betweenness centrality）检验变构假说
+</code></pre>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alchemical free energy calculation（pmx）</td>
+<td>计算每个突变对开放/闭合构象相对稳定性的影响</td>
+<td>提供物理上严格的 ΔΔG 参考值，显式溶剂和全原子力场</td>
+<td>输入：杂合残基拓扑 + 200 帧/突变；输出：ΔΔG（kJ/mol）</td>
+<td>实验验证 5/6 预测正确（Results 图 1B）；"five shifted the equilibrium in the predicted direction"</td>
+<td>移除后无物理参考基准，ML 比较无法进行</td>
+</tr>
+<tr>
+<td>MD 平衡模拟（CHARMM36m, GROMACS）</td>
+<td>生成构象系综，提取起始帧</td>
+<td>为 alchemical 转换提供平衡构象；同时用于 RMSF、网络分析</td>
+<td>输入：溶剂化结构；输出：5 µs × 3 轨迹/构象</td>
+<td>RMSF 与 ΔΔG 相关（ρ = −0.29）；网络分析基于轨迹</td>
+<td>移除后无法计算 ΔΔG 或动力学特征</td>
+</tr>
+<tr>
+<td>ML 逆折叠模型（ProteinMPNN, Frame2seq, ESM-IF1, ThermoMPNN）</td>
+<td>从序列-结构兼容性角度预测突变效应</td>
+<td>提供快速高通量的替代方案</td>
+<td>输入：结构 + 突变序列；输出：偏置分数</td>
+<td>符号一致率 58–65%，ρ ≤ 0.38（Results 表 1）</td>
+<td>移除后无法进行 ML vs MD 比较；但 MD 流程独立完整</td>
+</tr>
+<tr>
+<td>集成模型（ensemble）</td>
+<td>平均四种模型标准化分数</td>
+<td>探索多模型集成是否能提升预测</td>
+<td>输入：四种模型分数；输出：集成分数</td>
+<td>集成符号一致率 65.3%，为最高（Results 表 1）</td>
+<td>移除后无法评估集成增益</td>
+</tr>
+<tr>
+<td>实验验证（SEC、离子交换、CDC20 结合、TRIP13 重塑）</td>
+<td>验证计算预测的生物学真实性</td>
+<td>确认计算 ΔΔG 与实验构象偏置一致</td>
+<td>输入：6 个纯化突变体；输出：构象分布、结合/重塑能力</td>
+<td>5/6 预测方向正确（Results 图 1B, 图 2, 图 3）</td>
+<td>移除后计算预测缺乏实验锚定</td>
+</tr>
+<tr>
+<td>残基相互作用网络分析</td>
+<td>检验变构/枢纽残基假说</td>
+<td>评估 hotspot 是否具有高 betweenness centrality</td>
+<td>输入：MD 轨迹 + 接触图；输出：网络指标</td>
+<td>"no clear evidence for an allosteric role of the hub residues beyond local packing"（Results 第 6 节）</td>
+<td>移除后无法排除变构机制</td>
+</tr>
+<tr>
+<td>特征相关分析（142 个描述符）</td>
+<td>识别 ΔΔG 的物理化学决定因素</td>
+<td>理解构象偏置的分子机制</td>
+<td>输入：MD 衍生特征 + ΔΔG；输出：Spearman ρ</td>
+<td>电荷（ρ = 0.34）、helix propensity × 螺旋含量（ρ = −0.27 至 −0.31）为最强相关</td>
+<td>移除后机制解释不完整</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>1. Alchemical free energy 差值（核心量）</strong></p>
+<p>ΔΔG = ΔG_open→mut − ΔG_closed→mut</p>
+<ul>
+<li>ΔG_state→mut：在给定构象（开放或闭合）中将野生型残基 alchemically 转变为丙氨酸的自由能变化</li>
+<li>ΔΔG &gt; 0：突变稳定化闭合态（即开放态被去稳定化）</li>
+<li>ΔΔG &lt; 0：突变稳定化开放态</li>
+<li>单位：kJ/mol</li>
+<li>阈值：|ΔΔG| ≥ 10 kJ/mol 定义为「显著偏置」（对应 ≈48 倍平衡常数变化，T = 310.15 K）</li>
+</ul>
+<p><strong>2. 平衡常数变化</strong></p>
+<p>ΔΔG = −RT ln(K_mut/K_wt)</p>
+<ul>
+<li>R：气体常数</li>
+<li>T = 310.15 K（生理温度）</li>
+<li>K_mut/K_wt ≈ exp(−ΔΔG/RT)</li>
+<li>|ΔΔG| = 10 kJ/mol → ≈48 倍变化</li>
+</ul>
+<p><strong>3. ML 偏置分数</strong></p>
+<p>B(v) = z_open(v) − z_closed(v)</p>
+<ul>
+<li>z_s(v) = [S_s(v) − mean_s] / std_s：模型分数在构象 s 上对所有变体的标准化分数</li>
+<li>S_s(v) = l_s(v) − l_s(wt)：变体 v 在构象 s 上的对数似然与野生型的差</li>
+<li>B(v) &gt; 0：预测偏置开放态；B(v) &lt; 0：预测偏置闭合态</li>
+<li>单位：标准差</li>
+</ul>
+<p><strong>4. 符号一致率（sign agreement）</strong></p>
+<p>Agreement = (1/N) Σ I[sign(ΔΔG_ML(v)) = sign(ΔΔG_MD(v))]</p>
+<ul>
+<li>N = 190（丙氨酸突变总数）</li>
+<li>I[·]：指示函数</li>
+<li>范围 58.4%–65.3%（各模型）</li>
+</ul>
+<p><strong>5. Spearman 秩相关</strong></p>
+<p>ρ = 1 − (6 Σ dᵢ²) / (n(n² − 1))</p>
+<ul>
+<li>dᵢ：第 i 个突变在 MD ΔΔG 与 ML 分数中的秩差</li>
+<li>n = 190</li>
+<li>范围 0.04（ThermoMPNN）至 0.38（集成）</li>
+</ul>
+<p><strong>6. Betweenness centrality（网络分析）</strong></p>
+<p>g(v) = Σ_{s≠v≠t} σ_st(v) / σ_st</p>
+<ul>
+<li>σ_st：节点 s 到 t 的最短路径数</li>
+<li>σ_st(v)：经过节点 v 的最短路径数</li>
+<li>用于识别网络枢纽残基，检验变构假说</li>
+</ul>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- MAD2 蛋白（206 残基），开放态和闭合态结构来自 pdb: 2v64
+- 190 个丙氨酸突变（全蛋白丙氨酸扫描）
+- 6 个突变体进行实验验证（L13A, V68A, V131A, T187A, T188A, V193A）
+- 4 个 ML 模型 + 1 个集成模型</p>
+<p><strong>规模</strong>：
+- MD：2 构象 × 5 µs × 3 重复 = 30 µs 总模拟
+- Alchemical：190 突变 × 200 帧 × 2 方向 = 76,000 个 NEQ 转换
+- ML：190 突变 × 2 构象 × 4 模型 = 1,520 次评分</p>
+<p><strong>指标</strong>：
+- MD：ΔΔG（kJ/mol），显著性阈值 |ΔΔG| ≥ 10 kJ/mol，p &lt; 0.05
+- ML：符号一致率（%）、Spearman ρ、R²、RMSE（kcal/mol）
+- 实验：SEC 洗脱体积（二聚/单体）、离子交换洗脱盐浓度（构象分布）、CDC20 结合量、TRIP13 重塑效率</p>
+<p><strong>基线</strong>：
+- 随机猜测：符号一致率 50%
+- ThermoMPNN 作为「稳定性预测器」基线（结果显示不优于随机）</p>
+<p><strong>评测协议</strong>：
+- ML 分数在开放态和闭合态结构上分别计算，标准化后取差值作为偏置预测
+- 与 MD ΔΔG 进行相关分析和符号一致性检验
+- 6 个突变体（3 个预测偏置开放 + 3 个预测偏置闭合）进行实验验证</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>丙氨酸扫描（190 突变）</td>
+<td>alchemical free energy 可系统预测构象偏置突变</td>
+<td>全蛋白扫描，</td>
+<td>ΔΔG</td>
+<td>≥ 10 kJ/mol 为显著</td>
+<td>25 个显著突变（19 偏置开放，6 偏置闭合）</td>
+<td>物理模拟可识别构象偏置热点</td>
+</tr>
+<tr>
+<td>实验验证 6 个突变体</td>
+<td>MD 预测的构象偏置方向在实验中可复现</td>
+<td>SEC + 离子交换层析 + CDC20 结合 + TRIP13 重塑</td>
+<td>5/6 突变体构象偏置方向与预测一致</td>
+<td>MD ΔΔG 具有实验可验证性</td>
+<td>样本量小（n=6），不能推广到所有预测</td>
+<td>Results 图 1B, 图 2, 图 3</td>
+</tr>
+<tr>
+<td>ML vs MD 全谱比较</td>
+<td>ML 逆折叠模型可复现 MD 构象偏置预测</td>
+<td>4 模型 + 集成，190 突变</td>
+<td>符号一致率 58.4–65.3%，ρ = 0.04–0.38</td>
+<td>ML 模型仅中等程度复现 MD 结果</td>
+<td>不能断言 ML 模型完全无效（部分模型 ρ 显著）</td>
+<td>Results 表 1, 图 4A</td>
+</tr>
+<tr>
+<td>ThermoMPNN 单独检验</td>
+<td>ThermoMPNN 可预测构象偏置</td>
+<td>与 MD ΔΔG 比较</td>
+<td>ρ = 0.04（≈随机），符号一致率 47.9%</td>
+<td>ThermoMPNN 不适用于构象偏置预测</td>
+<td>不能排除 ThermoMPNN 在其他蛋白上有效</td>
+<td>Results 表 1</td>
+</tr>
+<tr>
+<td>显著突变子集检验</td>
+<td>ML 模型在大效应突变上表现更好</td>
+<td>25 个</td>
+<td>ΔΔG</td>
+<td>≥ 10 kJ/mol 突变</td>
+<td>ProteinMPNN 80%、ESM-IF1 72% 符号一致</td>
+<td>大效应突变更易被 ML 识别</td>
+</tr>
+<tr>
+<td>特征相关分析</td>
+<td>电荷和 helix propensity 是构象偏置的决定因素</td>
+<td>142 个描述符 vs ΔΔG</td>
+<td>电荷变化 ρ = 0.34；helix propensity × 螺旋含量 ρ = −0.27 至 −0.31</td>
+<td>静电和二级结构效应是构象偏置的主要驱动</td>
+<td>相关非因果；未做多变量分析</td>
+<td>Results 第 5 节</td>
+</tr>
+<tr>
+<td>网络分析</td>
+<td>Hotspot 残基具有高 betweenness centrality（变构枢纽）</td>
+<td>hotspot vs 非 hotspot 的 betweenness</td>
+<td>无显著差异</td>
+<td>不支持变构枢纽假说；偏置由局部堆积驱动</td>
+<td>网络构建参数可能影响结果</td>
+<td>Results 第 6 节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>：
+- 本文任务为「预测单点丙氨酸突变对 MAD2 开放/闭合构象平衡的偏置方向」，而非「预测任意突变对任意蛋白构象平衡的影响」。
+- 比较的 ML 模型为逆折叠模型（ProteinMPNN, Frame2seq, ESM-IF1）和稳定性预测器（ThermoMPNN），不涵盖所有 ML 蛋白预测方法（如 AlphaFold 等结构预测器未纳入）。</p>
+<p><strong>Oracle/真值输入</strong>：
+- MD ΔΔG 作为 ML 比较的参考，但 MD 本身是计算预测，非实验真值。
+- 实验验证仅覆盖 6 个突变体，且主要报告构象偏置方向（开放/闭合）而非定量 ΔΔG。
+- 实验方法（SEC、离子交换）主要报告优势构象，不能精确定量平衡常数。</p>
+<p><strong>端到端状态</strong>：
+- 本文为「预测 → 实验验证」的端到端研究，但验证规模有限（6/190 突变）。
+- 未测试 ML 模型独立预测（不经 MD 参考）在实际设计任务中的表现。</p>
+<p><strong>算力成本</strong>：
+- 每个突变需要 200 个 NEQ 转换 × 100 ps = 20 ns 的 alchemical 模拟时间（未报告 GPU 小时数）。
+- 全蛋白扫描（190 突变 × 2 构象）的计算成本显著高于 ML 推理。</p>
+<p><strong>历史数据依赖</strong>：
+- ML 模型为预训练模型，训练数据不包含 MAD2 特异性构象平衡信息。
+- MD 模拟依赖力场参数（CHARMM36m）和结构起始点（pdb: 2v64），不同力场/结构可能影响 ΔΔG。</p>
+<p><strong>模型依赖</strong>：
+- 结论「ML 预测器仅中等程度复现 MD」受限于所选 ML 模型版本和评分协议。
+- 集成模型表现最佳（65.3%），但提升幅度有限。</p>
+<p><strong>最难情形</strong>：
+- 预测「偏置闭合态」的突变（仅 6/25 个显著突变）比预测「偏置开放态」更难，ML 模型在闭合态偏置突变上表现更差。
+- 带电残基突变（静电效应主导）是 ML 模型系统性失灵的类别。</p>
+<p><strong>群体/领域边界</strong>：
+- 结论基于单一蛋白（MAD2），不可直接推广至所有 metamorphic protein。
+- MAD2 的开放/闭合构象差异较大（大尺度结构重排），较小构象差异的蛋白可能表现不同。</p>
+<p><strong>有边界的复述</strong>：在 MAD2 蛋白中，alchemical free energy calculations 能可靠预测丙氨酸突变的构象偏置方向（实验验证 5/6），而当前逆折叠 ML 模型（ProteinMPNN, Frame2seq, ESM-IF1, ThermoMPNN）与 MD 结果的一致性仅为中等（符号一致率 58–65%，ρ ≤ 0.38），其中 ThermoMPNN 不优于随机。ML 模型的主要局限在于无法捕捉静电和二级结构效应对构象平衡的贡献。该结论适用于 MAD2 及其类似的大尺度构象转换蛋白，且以 MD 为参考而非直接以实验为真值。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验验证规模有限</td>
+<td>仅 6 个突变体进行了实验验证，且主要报告构象偏置方向而非定量平衡常数</td>
+<td>未明确提及（隐含需要更大规模实验验证）</td>
+<td>Results 第 2 节；"we purified six MAD2 mutants"</td>
+</tr>
+<tr>
+<td>计算与实验的定量差异</td>
+<td>实验主要报告优势构象，不能精确定量 ΔΔG 与预测值的对应关系</td>
+<td>未明确提及</td>
+<td>Results 第 2 节；"chromatographic assays primarily report predominant conformational states rather than quantitative equilibrium populations"</td>
+</tr>
+<tr>
+<td>计算未描述转换路径</td>
+<td>模拟分别对两个构象进行，未描述构象转换的过渡路径和动力学</td>
+<td>"would require analyses of the transition process itself rather than simulations of the two conformational states independently"</td>
+<td>Results 第 6 节</td>
+</tr>
+<tr>
+<td>骨架约束限制构象弛豫</td>
+<td>alchemical 计算中使用位置约束（Cα），可能限制突变诱导的局部结构重排</td>
+<td>未明确提及（隐含需要无约束或增强采样方法）</td>
+<td>Methods 8.3；"position restraints were applied to all Cα atoms"</td>
+</tr>
+<tr>
+<td>丙氨酸扫描的局限性</td>
+<td>仅测试丙氨酸突变，未覆盖其他氨基酸替换类型</td>
+<td>未明确提及</td>
+<td>Results 第 2 节；"alanine scan"</td>
+</tr>
+<tr>
+<td>ML 比较的参考依赖 MD</td>
+<td>ML 与 MD 的比较以 MD 为参考，MD 本身的误差未纳入分析</td>
+<td>未明确提及</td>
+<td>Results 第 3 节；"because the MD results serve as the reference in this comparison, the analysis evaluates agreement between computational approaches rather than their absolute accuracy against experiment"</td>
+</tr>
+<tr>
+<td>网络分析未发现变构证据</td>
+<td>betweenness centrality 与 hotspot 无显著关联</td>
+<td>未明确提及（隐含需要更精细的动力学网络分析）</td>
+<td>Results 第 6 节；"we find no clear evidence for an allosteric role of the hub residues beyond local packing"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验验证仅 6 个突变，且选择标准未明确</td>
+<td>可能存在选择偏差——选中的突变可能偏向「预测置信度高」或「实验可行」的位点，导致 5/6 成功率被高估</td>
+<td>实验验证是本文的核心 claim 支撑，选择偏差会直接影响结论可信度</td>
+<td>要求作者报告突变选择标准；用全部 25 个显著突变进行盲测；或报告未选中突变的预测与实验对比</td>
+<td>Results 第 2 节；"we purified six MAD2 mutants" 未说明选择标准</td>
+</tr>
+<tr>
+<td>MD ΔΔG 作为 ML 比较的参考，但 MD 本身未与实验定量验证</td>
+<td>MD 预测的 ΔΔG 定量值可能偏离真实值，ML 与 MD 的低相关性可能反映 MD 误差而非 ML 缺陷</td>
+<td>如果 MD 参考不可靠，则「ML 预测器表现不佳」的结论需要重新审视</td>
+<td>对更多突变进行定量实验（如 ITC、NMR），直接比较 MD 与实验的定量一致性</td>
+<td>Results 第 3 节；"the MD results serve as the reference"</td>
+</tr>
+<tr>
+<td>位置约束（Cα restraints）可能人为降低大效应突变的 ΔΔG</td>
+<td>约束限制突变后侧链重排和局部骨架弛豫，可能低估真实自由能变化，尤其对致密堆积位点</td>
+<td>如果约束导致 ΔΔG 系统性偏差，hotspot 识别和 ML 比较均受影响</td>
+<td>对部分突变进行无约束或增强采样（如 replica exchange）模拟，比较 ΔΔG 差异</td>
+<td>Methods 8.3；"position restraints were applied to all Cα atoms"</td>
+</tr>
+<tr>
+<td>ML 模型评分协议可能未最优</td>
+<td>使用伪对数似然（pLL）而非其他评分（如能量、概率比），不同评分可能改变 ML 预测表现</td>
+<td>ML 模型结论可能受评分协议影响，换用其他评分可能提升相关性</td>
+<td>测试多种评分协议（如 pLL、能量、概率比、结构损失）对相关性的影响</td>
+<td>Methods 8.9；"sum over all positions of the log-probability"</td>
+</tr>
+<tr>
+<td>142 个描述符的相关分析未做多重检验校正</td>
+<td>大量特征中可能产生假阳性相关；作者仅报告最强相关</td>
+<td>机制解释（电荷、helix propensity）可能部分来自偶然相关</td>
+<td>使用 Benjamini-Hochberg 校正或置换检验重新评估显著性</td>
+<td>Results 第 5 节；未提及多重检验校正</td>
+</tr>
+<tr>
+<td>网络分析中 betweenness centrality 与 hotspot 无关联，但网络构建参数（接触阈值、相关运动定义）可能影响结果</td>
+<td>不同网络构建策略可能产生不同结论；「无变构证据」可能是网络构建过于粗糙</td>
+<td>变构机制的排除需要更稳健的网络分析或动力学分析（如社区动力学、信息流）</td>
+<td>使用多种网络构建参数进行敏感性分析；或使用 TICA/MSM 分析动力学网络</td>
+<td>Results 第 6 节；"occupancy &gt;75% of trajectory length"</td>
+</tr>
+<tr>
+<td>未报告 ML 模型预测的效应大小与 MD ΔΔG 的定量关系</td>
+<td>仅报告符号一致率和秩相关，未报告效应大小的校准（如线性回归斜率、Bland-Altman 分析）</td>
+<td>即使符号一致，ML 预测的效应大小可能系统性偏差，影响实际设计应用</td>
+<td>报告 ML 分数 vs MD ΔΔG 的线性回归、Bland-Altman 图</td>
+<td>Results 表 1；仅报告 ρ 和 R²</td>
+</tr>
+<tr>
+<td>单蛋白（MAD2）结论推广需谨慎</td>
+<td>MAD2 的构象差异大、转换机制特殊，其他 metamorphic protein 可能表现不同</td>
+<td>结论的普适性未验证</td>
+<td>在第二个 metamorphic protein（如 RfaH, KaiB）上重复相同流程</td>
+<td>全文仅涉及 MAD2</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<blockquote>
+<p>标题：Agent 提炼的知识候选</p>
+</blockquote>
+<p><strong>1. 可迁移的评估框架：以物理模拟为参考、实验为锚的 ML 预测器基准测试</strong>
+- 本文提供了一个「全蛋白丙氨酸扫描 → MD ΔΔG 参考 → ML 预测器比较 → 实验验证」的完整评估流程。
+- 可迁移至本课题：对任意 metamorphic protein 或构象切换系统，可建立类似基准，系统评估不同 ML 方法（包括结构预测器、逆折叠模型、蛋白质语言模型）在构象偏置预测上的表现。</p>
+<p><strong>2. 逆折叠模型在构象平衡预测中的根本局限</strong>
+- 逆折叠模型（ProteinMPNN 等）评估的是「序列-结构兼容性」，而非「两个构象间的相对稳定性」。本文证明这一差异导致 ML 预测器无法捕捉静电和二级结构效应。
+- 可迁移至本课题：在设计构象开关或变构调控蛋白时，不应单独依赖逆折叠模型分数；需结合物理能量项（静电、溶剂化、二级结构倾向）或使用混合方法。</p>
+<p><strong>3. 电荷变化是构象偏置的最强单一预测因子</strong>
+- MD ΔΔG 与侧链电荷变化的相关性最强（ρ = 0.34），提示带电残基的去除/引入是偏置构象平衡的有效策略。
+- 可迁移至本课题：在设计构象偏置突变时，优先考虑带电残基位点，尤其是位于两个构象中局部环境差异大的带电残基。</p>
+<p><strong>4. 刚性、致密堆积位点是构象偏置突变的热点</strong>
+- Hotspot 残基（|ΔΔG| ≥ 10 kJ/mol）往往位于刚性、致密堆积环境，突变通过去除关键侧链相互作用来偏置构象。
+- 可迁移至本课题：可利用 MD 模拟或 B-factor 分析识别刚性区域，优先在这些区域设计构象偏置突变。</p>
+<p><strong>5. 构象偏置与转换能力可分离</strong>
+- 实验表明所有测试突变仍保持 metamorphic 能力（能被 TRIP13 重塑），说明偏置突变改变的是平衡位置而非转换机制。
+- 可迁移至本课题：设计构象开关时，可分别优化「平衡位置」和「转换速率」，两者可能由不同的残基/区域控制。</p>
+<p><strong>6. 网络分析可用于排除变构机制</strong>
+- betweenness centrality 与 hotspot 无显著关联，提示构象偏置主要由局部效应驱动，而非全局网络通信。
+- 可迁移至本课题：在分析构象偏置突变机制时，可先进行网络分析快速排除变构假说，聚焦局部机制。</p>
+<p><strong>7. 实验验证的层次化设计</strong>
+- 本文采用「SEC（二聚化）→ 离子交换（构象分布）→ CDC20 结合（功能）→ TRIP13 重塑（可逆性）」的递进式实验验证。
+- 可迁移至本课题：对构象偏置突变的实验验证，可先进行低成本的构象分布检测（离子交换、SEC），再进行功能验证（结合、活性），最后进行机制验证（重塑、动力学）。</p>
+<p><strong>8. 集成模型可小幅提升预测性能</strong>
+- 四种 ML 模型的集成（65.3% 符号一致率）优于任何单一模型（58.4–62.1%），但提升有限。
+- 可迁移至本课题：在使用 ML 预测器进行构象偏置预测时，集成多种模型可提供更稳健的排序，但不应期望集成解决根本性的物理化学信息缺失问题。</p>
+<hr />
+<h2>15 与已有知识连接</h2>
+<p><strong>1. Metamorphic protein 与构象转换</strong>
+- MAD2 是研究最充分的 metamorphic protein 之一，其开放/闭合构象转换在纺锤体组装检查点（SAC）中发挥核心作用（引用 1–4）。
+- 与用户课题「构象采样/构象生成」直接相关：本文提供了 metamorphic protein 构象平衡的计算预测框架，可扩展至其他 metamorphic 系统（如 RfaH, KaiB, CLIC1）。</p>
+<p><strong>2. Alchemical free energy calculation 在蛋白质设计中的应用</strong>
+- 本文使用 pmx 工具（引用 19–20）和 Aldeghi 等建立的协议（引用 18, 49），该方法已广泛应用于蛋白质稳定性预测和配体结合自由能计算。
+- 与用户课题「MD 模拟 × AI」相关：alchemical free energy 可作为 ML 预测器的物理参考，也可作为 ML 训练数据的生成工具。</p>
+<p><strong>3. 逆折叠模型（ProteinMPNN, ESM-IF1, Frame2seq）</strong>
+- ProteinMPNN（引用 24）和 ESM-IF1（引用 25–26）是当前最常用的逆折叠模型，Frame2seq（引用 27）为较新的结构感知序列设计模型。
+- 与用户课题「结构/序列设计 × AI」直接相关：本文揭示了这些模型在构象平衡预测中的局限，提示在设计构象开关时需谨慎使用逆折叠分数。</p>
+<p><strong>4. ThermoMPNN 与稳定性预测</strong>
+- ThermoMPNN（引用 28）是专门为热稳定性预测训练的变体，本文发现其在构象偏置预测上不优于随机，说明「稳定性」与「构象偏置」是不同维度。
+- 与用户课题「结构/序列设计 × AI」相关：稳定性预测器不应直接用于构象平衡预测，需开发专门的构象偏置预测模型。</p>
+<p><strong>5. Cavanagh 等的构象偏置预测框架</strong>
+- 本文采用 Cavanagh 等（引用 16）建立的 ML 构象偏置预测框架，该框架将逆折叠分数转化为两个构象间的偏置预测。
+- 与用户课题「构象生成 × AI」相关：该框架可迁移至其他双态系统，但需注意其物理化学信息缺失的局限。</p>
+<p><strong>6. 残基相互作用网络与变构</strong>
+- 本文使用网络分析（betweenness centrality）检验变构假说，未发现显著关联。
+- 与用户课题「MD 模拟 × AI」相关：网络分析是分析 MD 轨迹中残基通信的常用工具，但本文结果提示构象偏置可能更多由局部效应驱动。</p>
+<p><strong>7. 实验验证方法</strong>
+- SEC、离子交换层析、CDC20 结合实验、TRIP13 重塑实验构成了 metamorphic protein 构象偏置验证的标准实验组合。
+- 与用户课题「结构预测/构象采样」相关：这些实验方法可作为计算预测的实验验证方案。</p>
+<p><strong>8. 与 AlphaFold 等结构预测器的关系 [Analysis]</strong>
+- 本文未将 AlphaFold 等端到端结构预测器纳入比较。AlphaFold 可预测单点突变对结构的影响，但其对构象平衡（而非单一结构）的预测能力有限。本文的 MD 参考框架可扩展至评估 AlphaFold 在构象偏置预测上的表现。</p>
+<hr />
+<h2>16 研究想法</h2>
+<blockquote>
+<p>标题：Agent 生成的研究候选</p>
+</blockquote>
+<p><strong>候选 1：基于物理信息增强的 ML 构象偏置预测器</strong>
+- <strong>来源局限/观察</strong>：本文显示逆折叠模型无法捕捉静电和二级结构效应（ρ ≤ 0.38），而 MD ΔΔG 与电荷变化（ρ = 0.34）和 helix propensity（ρ = −0.27 至 −0.31）显著相关。
+- <strong>核心假设</strong>：将物理描述符（静电、helix propensity、溶剂可及性、局部堆积密度）作为特征注入逆折叠模型，可显著提升构象偏置预测精度。
+- <strong>初步方法</strong>：以本文 190 个丙氨酸突变数据为训练/测试集，构建混合模型（ML 分数 + 物理描述符），比较与纯 ML 和纯 MD 的性能。
+- <strong>验证方式</strong>：在第二个 metamorphic protein（如 RfaH）上交叉验证；与本文 MD 结果和实验数据对比。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 2：基于 AlphaFold 的构象偏置预测评估与增强</strong>
+- <strong>来源局限/观察</strong>：本文未评估 AlphaFold 等结构预测器；AlphaFold 可预测突变对单一结构的影响，但无法直接预测构象平衡偏移。
+- <strong>核心假设</strong>：AlphaFold 对两个构象的 pLDDT/PAE 差异可部分预测构象偏置，但需结合物理能量项增强。
+- <strong>初步方法</strong>：对 MAD2 的 190 个丙氨酸突变，分别用 AlphaFold 预测开放/闭合构象的稳定性分数，计算 ΔpLDDT 并与 MD ΔΔG 比较；构建 AlphaFold + 物理描述符的混合预测器。
+- <strong>验证方式</strong>：与本文 MD 结果和实验数据对比；扩展至其他 metamorphic protein。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 3：构象偏置突变的增强采样验证与路径分析</strong>
+- <strong>来源局限/观察</strong>：本文使用位置约束的 alchemical 计算，可能限制突变诱导的构象弛豫；且未描述转换路径。
+- <strong>核心假设</strong>：无约束增强采样（如 replica exchange, metadynamics）能更准确预测大效应突变的 ΔΔG，并揭示突变如何影响构象转换路径。
+- <strong>初步方法</strong>：对 25 个 hotspot 突变进行无约束增强采样模拟，比较 ΔΔG 与约束计算的差异；使用 TICA/MSM 分析构象转换路径变化。
+- <strong>验证方式</strong>：与本文实验数据对比；分析转换路径变化是否与 CDC20 结合动力学相关。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 4：基于图神经网络的构象偏置热点预测</strong>
+- <strong>来源局限/观察</strong>：本文 hotspot 分析显示大效应突变位于刚性、致密堆积区域，但未开发预测模型。
+- <strong>核心假设</strong>：图神经网络（GNN）以残基接触图和 MD 衍生特征为输入，可学习「局部致密环境 + 状态特异性相互作用」的模式，预测任意位点的构象偏置效应。
+- <strong>初步方法</strong>：以本文 190 个丙氨酸突变数据为训练集，构建 GNN 模型（节点特征：残基类型、RMSF、SASA、接触数；边特征：接触持久性、相关运动），预测 ΔΔG。
+- <strong>验证方式</strong>：交叉验证；在第二个 metamorphic protein 上测试；与 ML 逆折叠模型和 MD 结果对比。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 5：构象偏置突变在蛋白质设计中的应用——可调构象开关的理性设计</strong>
+- <strong>来源局限/观察</strong>：本文证明偏置突变可保持 metamorphic 能力（所有测试突变仍能被 TRIP13 重塑），提示可设计「可调开关」。
+- <strong>核心假设</strong>：通过组合多个偏置突变（叠加效应），可定量调节开放/闭合构象的平衡位置，而不破坏转换能力。
+- <strong>初步方法</strong>：基于本文 hotspot 列表，设计组合突变（如 2–3 个偏置开放突变叠加），用 alchemical free energy 预测叠加效应，实验验证构象分布。
+- <strong>验证方式</strong>：SEC/离子交换检测构象分布；CDC20 结合检测功能；TRIP13 重塑检测可逆性。
+- <strong>创新状态</strong>：unverified</p>
+<p><strong>候选 6：ML 预测器在构象偏置上的系统性基准扩展</strong>
+- <strong>来源局限/观察</strong>：本文仅评估了 4 种逆折叠模型在 MAD2 上的表现，未涵盖其他 metamorphic protein 或更广泛的 ML 方法。
+- <strong>核心假设</strong>：不同 metamorphic protein 的构象偏置可预测性不同，取决于构象差异程度和转换机制。
+- <strong>初步方法</strong>：将本文评估框架扩展至 3–5 个 metamorphic protein（如 RfaH, KaiB, CLIC1, Lymphotactin），系统比较 MD ΔΔG 与多种 ML 预测器（包括蛋白质语言模型如 ESM-2, ProtGPT2）的一致性。
+- <strong>验证方式</strong>：跨蛋白一致性分析；识别 ML 预测器系统性失效的蛋白类别和突变类型。
+- <strong>创新状态</strong>：unverified</p></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, results, methods, supplementary figure/table references) as provided.</li>
+<li><strong>Assessment boundary</strong> Scientific content, methodological soundness, validity of claims relative to the presented evidence, and clarity of presentation. No assessment of formatting or journal policy.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors use alchemical free energy calculations to predict alanine mutations that shift the conformational equilibrium of the metamorphic protein MAD2, validate a subset experimentally, and compare their results to machine-learning predictors, finding that the latter show only modest agreement with the physics-based calculations.</li>
+<li><strong>Visible evidence base</strong> Abstract, full main text (Sections 1–7), methods (Section 8), references to supplementary figures/tables (Fig S1–S6, Tables S1–S11), and a data availability statement.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary figures and tables (S1–S11) are referenced but not provided; no experimental raw data (chromatograms, gels, mass photometry traces) are shown; no statistical details for experimental replicates beyond the text; no convergence or error analysis for the free energy calculations beyond a single standard deviation; no details on the MD simulation parameters for the production runs beyond the methods text.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This manuscript presents a systematic and technically sound application of alchemical free energy calculations to predict conformational biasing mutations in a metamorphic protein, with a modest but valuable experimental validation. The comparison with machine-learning predictors is timely and of interest to the protein design community. However, the study is limited by the small experimental sample size, the lack of quantitative experimental equilibrium measurements, and the absence of a direct experimental benchmark for the computational predictions. The claims about the limitations of ML predictors are supported by the data but are framed within a narrow computational comparison. The structural analysis is descriptive and does not provide a mechanistic model for how mutations shift the equilibrium. Overall, the work is a useful contribution but does not yet establish a general framework for engineering conformational switches, as claimed in the abstract.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in protein biophysics, computational chemistry, and protein engineering would be interested. Specifically, those working on metamorphic proteins, conformational switches, and the application of free energy calculations to protein design. The comparison with ML predictors is relevant to the growing community using inverse folding models for protein design and would be of interest to method developers and users alike.</li>
+<li><strong>Major strengths</strong> The study addresses a challenging and important problem: predicting mutations that bias conformational equilibria in metamorphic proteins. The use of alchemical free energy calculations is appropriate and state-of-the-art. The experimental validation, while limited, is a valuable addition and demonstrates the feasibility of the approach. The comparison with multiple ML predictors is systematic and provides a clear, quantitative assessment of their limitations in this context. The structural analysis, while descriptive, offers a plausible explanation for the observed effects. The manuscript is generally well-written and the methods are described in sufficient detail for reproduction.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract and conclusion state that the work "provides a framework for understanding and engineering conformational switches" and that the approach can "identify mutations that bias conformational equilibria."</li>
+<li><strong>Evidence pointer</strong> Section 2, Figure 1, Section 7</li>
+<li><strong>Concern</strong> The experimental validation is limited to six mutants, and the readout is qualitative (predominant conformer by ion-exchange chromatography) or indirect (CDC20 binding and TRIP13 remodeling). No quantitative measurement of the conformational equilibrium (e.g., population ratios) is provided for any mutant. The claim of a "framework" for engineering switches is therefore overstated, as the predictive power of the method is not quantitatively benchmarked against experiment.</li>
+<li><strong>Why it matters</strong> Without quantitative experimental equilibrium constants or populations, the accuracy of the computational predictions cannot be rigorously assessed. The current data show that the direction of the shift is often correct, but the magnitude of the effect is not validated. This limits the utility of the method for quantitative design.</li>
+<li><strong>Resolution test</strong> Provide quantitative experimental measurements of the conformational equilibrium (e.g., by NMR, FRET, or other methods) for a larger set of mutants, and compare these to the computational predictions. Alternatively, temper the claims to reflect the qualitative nature of the validation.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The free energy calculations are used to predict the effect of mutations on the conformational equilibrium, with a threshold of |ΔΔG| ≥ 10 kJ/mol for a "shift."</li>
+<li><strong>Evidence pointer</strong> Section 2, Section 8.3</li>
+<li><strong>Concern</strong> The methods describe the use of position restraints on all Cα atoms during the alchemical transitions to prevent unfolding. This is a significant perturbation that could bias the computed free energy differences, as it restricts the conformational relaxation of the protein in response to the mutation. The impact of these restraints on the results is not discussed or quantified.</li>
+<li><strong>Why it matters</strong> If the restraints prevent the protein from relaxing into a low-energy conformation after mutation, the computed ΔΔG values could be systematically wrong, affecting the identification of hotspots and the comparison with ML predictors.</li>
+<li><strong>Resolution test</strong> Perform control calculations without restraints (or with weaker restraints) for a subset of mutants to assess the sensitivity of the results. Discuss the potential impact of the restraints on the conclusions.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Interpretive depth</li>
+<li><strong>Claim pointer</strong> The structural analysis concludes that "large effects arise where side chains sit in rigid, densely packed environments of one state" and that there is "no clear evidence for an allosteric role of the hub residues beyond local packing."</li>
+<li><strong>Evidence pointer</strong> Section 6, Figure 6</li>
+<li><strong>Concern</strong> The analysis is purely correlative and descriptive. The comparison of hotspot vs. non-hotspot residues is based on a small number of hotspots (25), and the statistical power is limited. The conclusion that there is no allosteric role is based on a lack of significant correlation with betweenness centrality, but this does not rule out allosteric mechanisms that do not involve hub residues.</li>
+<li><strong>Why it matters</strong> The structural analysis is presented as a key finding, but it does not provide a mechanistic understanding of how mutations shift the equilibrium. A more rigorous analysis, such as perturbation response scanning or energy decomposition, would be needed to support the claims.</li>
+<li><strong>Resolution test</strong> Perform a more detailed energetic analysis of the hotspot mutations, such as decomposing the free energy changes into per-residue contributions, to identify the specific interactions that are disrupted. Use a larger dataset or a more sensitive network analysis to test for allosteric effects.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Section 2, Figure 1</li>
+<li><strong>Evidence pointer</strong> Figure 1, Section 2</li>
+<li><strong>Issue</strong> The text states that "T187A<em>" and "V131A</em>" have |ΔΔG| &lt;= 10 kJ/mol, but the asterisk notation is not defined in the text or figure legend.</li>
+<li><strong>Required correction</strong> Define the asterisk notation in the text or figure legend.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Section 8.3</li>
+<li><strong>Evidence pointer</strong> Section 8.3</li>
+<li><strong>Issue</strong> The methods state that "position restraints were applied to all Cα atoms" but do not specify the force constant used for these restraints.</li>
+<li><strong>Required correction</strong> Provide the force constant value for the position restraints.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Section 3, Table 1</li>
+<li><strong>Evidence pointer</strong> Table 1, Section 3</li>
+<li><strong>Issue</strong> The p-values for the binomial tests are reported, but the confidence intervals for the sign agreement percentages are not provided.</li>
+<li><strong>Required correction</strong> Add confidence intervals for the reported percentages.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Section 8.4</li>
+<li><strong>Evidence pointer</strong> Section 8.4</li>
+<li><strong>Issue</strong> The methods section for protein expression and purification is missing the names of the proteins being expressed. The text reads "were expressed as a fusion construct..." without a subject.</li>
+<li><strong>Required correction</strong> Specify which proteins are being expressed in each paragraph.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Data presentation</li>
+<li><strong>Affected element</strong> Section 2, Figure 1</li>
+<li><strong>Evidence pointer</strong> Figure 1</li>
+<li><strong>Issue</strong> The ion-exchange chromatograms are described in the text but not shown in the main figures. It is unclear if they are in the supplementary material.</li>
+<li><strong>Required correction</strong> Clarify the location of the ion-exchange data or include a representative chromatogram in the main text.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The lack of quantitative experimental validation (R1-M1) and the potential bias from position restraints (R1-M2) are the primary technical issues. The descriptive nature of the structural analysis (R1-M3) also weakens the mechanistic claims.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li><strong>Originality</strong> The application of alchemical free energy calculations to predict conformational biasing mutations in a metamorphic protein is not entirely new, but the systematic comparison with multiple ML predictors is a useful and timely contribution.</li>
+<li><strong>Scientific importance</strong> The problem of predicting mutations that control conformational switching is of significant importance for understanding protein function and for protein engineering. The study provides a step forward, but the limited experimental validation prevents it from being a definitive demonstration.</li>
+<li><strong>Interdisciplinary readership</strong> The topic is of interest to computational biologists, biophysicists, and protein engineers. The manuscript is written in a way that is accessible to these groups, but the lack of quantitative experimental data may limit its appeal to a broader biological audience.</li>
+<li><strong>Technical soundness</strong> The computational methods are state-of-the-art, but the potential issue with position restraints and the lack of quantitative experimental validation are significant concerns.</li>
+<li><strong>Readability for nonspecialists</strong> The manuscript is generally well-written and the concepts are explained clearly. However, the methods section is dense and may be challenging for nonspecialists.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The study addresses an important problem and the computational approach is sound. However, the lack of quantitative experimental validation and the potential bias from the position restraints need to be addressed before the claims can be fully supported.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the work provides a "framework for understanding and engineering conformational switches" is not fully supported by the limited experimental validation.</li>
+<li>The claim that "large effects arise where side chains sit in rigid, densely packed environments" is a correlative observation, not a demonstrated mechanism.</li>
+<li>The claim that there is "no clear evidence for an allosteric role of the hub residues" is based on a lack of correlation, which is not definitive evidence of absence.</li>
+<li>The comparison with ML predictors is framed as a test of their utility, but it is only a comparison within the computational framework, as the authors acknowledge. The claim that ML predictors are limited is therefore only valid in this specific context.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

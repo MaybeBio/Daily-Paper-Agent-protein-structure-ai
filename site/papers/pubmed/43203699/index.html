@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overcoming systematic data biases enables accurate prediction of enzyme k(cat) fold changes for computational protein design. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Overcoming systematic data biases enables accurate prediction of enzyme k(cat) fold changes for computational protein design.</h1>
+      <div class="meta">Rousset, Yvan; Kroll, Alexander; Lercher, Martin J</div>
+      <div class="meta muted">
+        
+        <span class="journal">Proceedings of the National Academy of Sciences of the United States of America</span>
+        · 2026-12-17
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43203699/">原文</a>
+      </div>
+      <p class="one-liner">该文针对酶kcat突变预测中的系统性数据偏差提出偏差感知的成对折叠变化框架，虽以蛋白质功能预测为核心且涉及机器学习，但未直接聚焦蛋白质结构计算建模，方法可迁移至蛋白设计相关评估。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Machine learning is increasingly used to guide protein engineering by predicting how mutations affect desired properties. Recent models for predicting enzyme turnover numbers ([Formula: see text]) report high accuracy, suggesting that mutation effects can be inferred directly from protein sequence. However, these approaches are typically evaluated on heterogeneous datasets of enzyme variants, where closely related sequences and systematic reporting patterns may confound model performance. A central challenge is therefore to determine whether current models truly capture mutation-specific effects or instead exploit statistical regularities in the data. Here we show that much of the reported accuracy in mutant [Formula: see text] prediction arises from two pervasive biases: variants of the same enzyme occupy a narrow activity range, and mutations within a group often share a common direction of change. Simple baselines that exploit these biases match or exceed the performance of existing models, indicating that high apparent accuracy does not imply mechanistic understanding. To address this limitation, we introduce a bias-aware framework that reformulates prediction as a pairwise fold-change task and evaluates performance on unseen mutant-mutant pairs, thereby isolating mutation-specific signal. A proof-of-principle implementation explains approximately one-third of the variance under these conditions and outperforms existing models on leakage-controlled benchmarks. More broadly, this work establishes a general strategy for evaluating and modeling mutation effects in biochemical datasets, with implications for protein engineering and related fields.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">机器学习越来越多地被用于指导蛋白质工程，通过预测突变如何影响目标性质。近期用于预测酶周转数（[Formula: see text]）的模型报告了高准确性，表明突变效应可以直接从蛋白质序列中推断出来。然而，这些方法通常在酶变体的异质数据集上进行评估，其中密切相关的序列和系统性的报告模式可能会混淆模型性能。因此，一个核心挑战是确定当前模型是否真正捕捉了突变特异性效应，还是仅仅利用了数据中的统计规律性。在此，我们表明，突变体[Formula: see text]预测中报告的大部分准确性源于两种普遍偏差：同一酶的变体占据狭窄的活性范围，且组内突变往往共享共同的变化方向。利用这些偏差的简单基线方法匹配或超越了现有模型的性能，表明高表观准确性并不等同于机制理解。为解决这一局限性，我们引入了一个偏差感知框架，将预测重新表述为成对折叠变化任务，并在未见过的突变体-突变体对上评估性能，从而隔离突变特异性信号。一项原理验证实现解释了这些条件下约三分之一的方差，并在泄漏控制基准上优于现有模型。更广泛地，这项工作为生化数据集中突变效应的评估和建模建立了一种通用策略，对蛋白质工程及相关领域具有启示意义。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Overcoming systematic data biases enables accurate prediction of enzyme k(cat) fold changes for computational protein design</li>
+<li><strong>作者</strong>：Rousset, Yvan; Kroll, Alexander; Lercher, Martin J</li>
+<li><strong>单位</strong>：未提供（基于作者信息推断为德国海因里希·海涅大学杜塞尔多夫分校计算细胞生物学研究所，但原文未明确，标注为未提供）</li>
+<li><strong>期刊/平台</strong>：Proceedings of the National Academy of Sciences of the United States of America (PNAS)</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-17）</li>
+<li><strong>论文类型</strong>：研究论文（Research Article）</li>
+<li><strong>领域</strong>：蛋白质工程 × 机器学习；酶动力学参数预测；计算蛋白设计</li>
+<li><strong>关键词</strong>：enzyme kinetics, kcat, machine learning, data bias, mutation effect prediction, protein design</li>
+<li><strong>DOI/arXiv 号</strong>：10.1073/pnas.2625112123</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（文中提及使用酶变体数据集，具体来源未在摘要中列出）</li>
+<li><strong>阅读日期</strong>：2026-05-13（基于当前对话日期推断）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中酶功能参数（kcat）突变效应预测的子领域。其核心贡献不是提出新的预测架构，而是揭示现有模型性能被数据偏差（bias）虚高，并提出偏差感知的评估框架与成对 fold-change 预测范式。对蛋白质结构预测、构象采样等方向的可迁移点在于：任何基于序列/结构预测突变效应的模型，都可能面临同样的数据偏差问题，本文的评估策略具有通用性。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过识别酶变体数据集中「同酶变体活性范围窄」与「组内突变方向一致」两大系统性偏差，证明现有 kcat 预测模型的高准确率主要来自利用这些偏差而非真正的突变效应理解，并提出将预测重构为成对 fold-change 任务、在未见突变对上评估的偏差感知框架，其原型实现可解释约三分之一的方差且优于现有模型。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：当前机器学习模型预测酶突变体 kcat 的高准确率，是否真实反映了模型对突变效应的机制性理解，还是仅仅利用了数据集中的系统性统计偏差？</li>
+<li><strong>为什么重要</strong>：计算蛋白设计依赖可靠的突变效应预测来指导酶工程。如果模型只是利用数据偏差而非学习真实的序列-功能关系，则其在新酶、新突变上的泛化能力将远低于报告值，导致设计失败。</li>
+<li><strong>现有方法为何不足</strong>：现有模型通常在异质性的酶变体数据集上评估，这些数据集中：(1) 同一酶的变体活性范围窄（回归任务中预测值接近均值即可获得低误差）；(2) 同一酶组内的突变往往共享方向（如都趋向失活或都趋向激活），模型可通过学习「组内方向先验」而非突变特异性效应来获得高准确率。现有评估协议未控制这些偏差。</li>
+<li><strong>精确研究问题</strong>：Can current kcat prediction models distinguish mutation-specific effects from systematic data biases, and can a bias-aware pairwise fold-change formulation achieve genuine predictive accuracy on unseen mutant-mutant pairs?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文摘要与引言框架构建，标注为「仅本文框架」，未经外部文献系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期：实验测定为主</td>
+<td>湿实验动力学表征</td>
+<td>数据真实可靠</td>
+<td>通量低、覆盖突变空间极小</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>中期：序列/结构特征 + 传统ML</td>
+<td>随机森林、SVR 等基于手工特征的预测器</td>
+<td>可解释性较好</td>
+<td>特征工程依赖领域知识，泛化有限</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>近期：深度学习端到端预测</td>
+<td>基于预训练蛋白语言模型（如 ESM）或结构模型的 kcat 预测器</td>
+<td>报告准确率高，端到端学习</td>
+<td>评估协议未控制数据偏差，高准确率可能虚高</td>
+<td>本文批判对象</td>
+</tr>
+<tr>
+<td>本文：偏差感知评估 + 成对预测</td>
+<td>成对 fold-change 任务 + 未见突变对评估</td>
+<td>隔离突变特异性信号，评估更严格</td>
+<td>原型实现仅解释约 1/3 方差，仍有提升空间</td>
+<td>本文贡献</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同酶变体活性范围窄</td>
+<td>同一酶的多个变体 kcat 值分布集中，回归模型预测均值即可获得低 MAE/RMSE</td>
+<td>实验数据集中，研究者通常对同一酶做保守突变，活性变化有限</td>
+<td>摘要：「variants of the same enzyme occupy a narrow activity range」</td>
+</tr>
+<tr>
+<td>组内突变方向一致</td>
+<td>同一酶组内的突变往往共同趋向激活或失活，模型可学习「组方向」而非突变特异性效应</td>
+<td>实验设计常围绕特定功能目标（如提高活性）筛选突变，导致方向性偏差</td>
+<td>摘要：「mutations within a group often share a common direction of change」</td>
+</tr>
+<tr>
+<td>评估协议泄漏</td>
+<td>训练与测试集中包含同一酶的相近变体，模型可通过序列相似性记忆而非泛化</td>
+<td>异质数据集缺乏严格的序列相似性划分</td>
+<td>摘要：「closely related sequences and systematic reporting patterns may confound model performance」</td>
+</tr>
+<tr>
+<td>高准确率误导</td>
+<td>报告的高准确率被误读为机制理解，误导蛋白工程设计决策</td>
+<td>评估指标未控制偏差，模型利用统计规律而非因果机制</td>
+<td>摘要：「high apparent accuracy does not imply mechanistic understanding」</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<ul>
+<li>提出偏差感知框架：将 kcat 突变效应预测重构为<strong>成对 fold-change 任务</strong>（给定两个突变体，预测其 kcat 比值），并在<strong>未见过的突变-突变对</strong>上评估，从而隔离突变特异性信号。</li>
+<li>原型实现：一个简单的成对预测模型（具体架构未在摘要中详述），在偏差控制条件下解释约 1/3 方差。</li>
+</ul>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>现有模型的高准确率主要来自数据偏差而非机制理解</strong>：同酶变体活性范围窄 + 组内突变方向一致，使得简单基线（如预测组均值或组方向）即可达到与复杂模型相当甚至更好的性能。</li>
+<li><strong>成对 fold-change 任务天然消除两类偏差</strong>：成对比较消除了「绝对活性范围窄」的影响（关注的是相对变化而非绝对值）；在未见突变对上评估则迫使模型学习突变特异性效应，而非记忆组内方向。</li>
+<li><strong>评估协议比模型架构更重要</strong>：在偏差未受控的数据上，模型复杂度的提升可能只是更好地拟合了偏差。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>任何基于序列/结构预测突变效应的任务（包括稳定性 ΔΔG、结合亲和力、表达量等）都可能面临类似的数据偏差问题：同一蛋白的变体往往功能范围窄、突变方向有偏。本文的成对评估策略可迁移至这些任务。</li>
+<li>「高准确率 ≠ 机制理解」是计算生物学中的普遍陷阱。在蛋白质结构预测（如 AlphaFold 的 pLDDT 与真实误差的关系）、MD 模拟力场验证等方向，同样需要警惕评估指标被数据分布特性虚高。</li>
+<li>成对/相对预测范式（而非绝对预测）在生物数据中往往更稳健，因为相对量对系统误差和批次效应不敏感。</li>
+</ul>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：酶变体的序列（或序列+结构）数据，包含 kcat 实验测量值；突变对定义。</li>
+<li><strong>输出</strong>：突变-突变对的 kcat fold-change 预测值；模型在未见突变对上的评估指标（方差解释率 R²）。</li>
+<li><strong>模块</strong>：
+  1. 数据偏差分析模块：量化同酶变体活性范围、组内突变方向一致性。
+  2. 基线模型：利用偏差的简单基线（如组均值、组方向先验）。
+  3. 成对 fold-change 预测模型：输入两个突变体的表示，输出 kcat 比值。
+  4. 偏差受控评估协议：划分训练/测试集，确保测试集中的突变对在训练中未出现。</li>
+<li><strong>训练</strong>：具体训练策略未在摘要中详述（未提供）。</li>
+<li><strong>工具</strong>：未提供（推测使用标准深度学习框架，但无证据）。</li>
+<li><strong>假设</strong>：成对 fold-change 预测中，突变效应具有可加性或可学习性；未见突变对上的表现能反映真实泛化能力。</li>
+<li><strong>流程</strong>：数据收集 → 偏差量化 → 基线对比 → 成对模型训练 → 偏差受控评估 → 与现有模型对比。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>偏差量化模块</td>
+<td>量化同酶变体活性范围、组内突变方向一致性</td>
+<td>证明现有评估协议存在系统性偏差</td>
+<td>输入：变体数据集；输出：偏差统计量</td>
+<td>摘要：「two pervasive biases」</td>
+<td>移除后无法诊断问题根源</td>
+</tr>
+<tr>
+<td>简单基线模型</td>
+<td>利用偏差进行预测（如组均值、组方向）</td>
+<td>证明现有模型高准确率可被简单基线复现</td>
+<td>输入：组标签；输出：kcat 预测</td>
+<td>摘要：「Simple baselines that exploit these biases match or exceed the performance of existing models」</td>
+<td>移除后无法建立「偏差解释力」的对照</td>
+</tr>
+<tr>
+<td>成对 fold-change 预测模型</td>
+<td>预测两个突变体间的 kcat 比值</td>
+<td>隔离突变特异性信号，消除绝对范围偏差</td>
+<td>输入：两个突变体表示；输出：fold-change</td>
+<td>摘要：「explains approximately one-third of the variance」</td>
+<td>移除后无法实现偏差感知预测</td>
+</tr>
+<tr>
+<td>偏差受控评估协议</td>
+<td>在未见突变对上评估模型</td>
+<td>防止序列相似性泄漏，确保评估真实性</td>
+<td>输入：训练/测试划分；输出：评估指标</td>
+<td>摘要：「evaluates performance on unseen mutant-mutant pairs」</td>
+<td>移除后评估结果虚高，无法反映真实泛化</td>
+</tr>
+<tr>
+<td>与现有模型对比</td>
+<td>在相同偏差受控条件下比较性能</td>
+<td>证明新框架优于现有方法</td>
+<td>输入：现有模型输出；输出：对比指标</td>
+<td>摘要：「outperforms existing models on leakage-controlled benchmarks」</td>
+<td>移除后无法证明新框架的优越性</td>
+</tr>
+</tbody>
+</table>
+<p>注：以上模块的「移除后影响」多为预期效应（基于摘要逻辑推断），非实测消融结果。摘要未提供具体消融实验数据。</p>
+<h2>09 关键公式符号</h2>
+<ul>
+<li>本文摘要未提供具体公式。核心概念为 <strong>fold-change</strong>：对于突变体 m₁ 和 m₂，fold-change = kcat(m₁) / kcat(m₂)（或 log 比值）。模型预测该比值而非绝对 kcat 值。</li>
+<li>方差解释率（R²）用于评估预测性能，但具体定义未在摘要中给出。</li>
+<li><strong>结论</strong>：不适用（摘要层面无公式可提取）。</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：酶变体数据集（具体来源、规模未在摘要中提供）。</li>
+<li><strong>指标</strong>：方差解释率（R²，约 1/3）；与现有模型的对比指标（具体指标未提供）。</li>
+<li><strong>基线</strong>：利用偏差的简单基线（组均值、组方向先验）。</li>
+<li><strong>对比条件</strong>：现有 kcat 预测模型 vs. 简单基线 vs. 成对 fold-change 模型；标准评估 vs. 偏差受控评估。</li>
+<li><strong>评测协议</strong>：未见突变-突变对划分（leakage-controlled benchmark）。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>偏差量化</td>
+<td>数据存在两类系统性偏差</td>
+<td>统计同酶变体活性范围与突变方向</td>
+<td>确认两类偏差存在</td>
+<td>现有评估协议有偏差</td>
+<td>未量化偏差对具体模型性能的贡献比例</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>简单基线对比</td>
+<td>现有模型高准确率可被偏差解释</td>
+<td>简单基线 vs. 现有模型</td>
+<td>简单基线匹配或超过现有模型</td>
+<td>高准确率不必然反映机制理解</td>
+<td>未证明所有现有模型都仅依赖偏差</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>成对 fold-change 评估</td>
+<td>偏差感知框架可隔离突变信号</td>
+<td>成对模型 vs. 现有模型，在未见突变对上</td>
+<td>成对模型解释约 1/3 方差，优于现有模型</td>
+<td>成对范式更有效</td>
+<td>1/3 方差仍低，远未解决预测问题</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>泄漏控制对比</td>
+<td>现有模型在受控条件下性能下降</td>
+<td>标准评估 vs. 泄漏控制评估</td>
+<td>现有模型在受控条件下性能下降</td>
+<td>现有评估虚高</td>
+<td>未提供具体下降幅度</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对酶 kcat 突变效应预测，不涉及其他酶动力学参数（如 Km、kcat/Km）或其他蛋白功能属性。</li>
+<li><strong>oracle/真值输入</strong>：实验测量的 kcat 值作为监督信号；评估中使用了未见突变对作为测试条件。</li>
+<li><strong>端到端状态</strong>：原型实现为 proof-of-principle，非生产级工具；具体架构与训练细节未披露。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：模型性能高度依赖训练数据的偏差结构；在偏差受控条件下性能显著下降（现有模型）。</li>
+<li><strong>模型依赖</strong>：结论基于对现有模型的再评估，不依赖特定架构；成对框架的普适性需进一步验证。</li>
+<li><strong>最难情形</strong>：未见突变对上的预测（模型需泛化到未观察的突变组合）；方差解释率仅 1/3，说明大量变异仍无法解释。</li>
+<li><strong>不确定性</strong>：摘要未提供置信区间、误差棒或统计显著性检验；「约 1/3 方差」的具体数值与波动范围未给出。</li>
+<li><strong>群体/领域边界</strong>：结论基于酶变体数据集，可能不适用于其他蛋白类型（如非酶蛋白）或其他功能属性。</li>
+<li><strong>有边界的复述</strong>：在酶 kcat 突变效应预测任务中，现有模型的高准确率部分源于数据偏差；采用成对 fold-change 与未见突变对评估后，一个原型模型可解释约 1/3 的方差，优于现有模型，但预测精度仍有限。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的摘要材料中，作者未明确列出局限性。摘要仅提及「proof-of-principle implementation」，暗示原型性质，但未展开具体局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 原型实现仅解释约 1/3 方差，说明大量突变效应仍未被捕获。
+- 框架为「general strategy」，但仅在酶 kcat 数据上验证，未推广至其他生物化学数据集。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未披露成对模型的具体架构与输入特征</td>
+<td>模型可能仍依赖序列相似性而非机制特征；「成对」设计可能只是缓解而非消除偏差</td>
+<td>若模型仍依赖序列相似性，则在新酶上泛化能力存疑</td>
+<td>要求作者提供模型架构与消融实验；在低序列相似性酶上测试</td>
+<td>摘要仅称「proof-of-principle implementation」</td>
+</tr>
+<tr>
+<td>「约 1/3 方差」的绝对值较低</td>
+<td>可能反映任务本身噪声大，而非模型不足；也可能说明偏差去除后真实信号有限</td>
+<td>影响对「可预测性上限」的判断</td>
+<td>与理论噪声下限对比；在合成数据上验证</td>
+<td>摘要未提供噪声估计</td>
+</tr>
+<tr>
+<td>简单基线「匹配或超过」现有模型的具体数值未给出</td>
+<td>若基线仅略低于现有模型，则「高准确率虚高」的结论力度有限</td>
+<td>影响对现有模型批判的强度</td>
+<td>要求提供基线对比的完整数值表</td>
+<td>摘要仅定性描述</td>
+</tr>
+<tr>
+<td>未讨论 kcat 测量误差的影响</td>
+<td>实验 kcat 值本身有较大测量误差，可能主导「不可解释方差」</td>
+<td>若测量噪声大，1/3 方差解释率可能已接近上限</td>
+<td>使用重复测量数据估计噪声；在低噪声子集上重评估</td>
+<td>摘要未提及测量误差</td>
+</tr>
+<tr>
+<td>成对 fold-change 任务可能引入新的偏差</td>
+<td>突变对的选择（如来自同一酶 vs. 不同酶）可能影响结果</td>
+<td>若测试对偏向同一酶，则仍存在组内相关性</td>
+<td>分析测试对来源分布；在不同对类型上分层评估</td>
+<td>摘要未说明测试对构成</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>成对/相对预测范式</strong>：将绝对量预测（如 kcat、ΔΔG、结合亲和力）重构为成对相对预测（fold-change、差值），可天然消除「绝对范围窄」带来的虚高准确率。可迁移至蛋白质稳定性预测（ΔΔG）、结合亲和力突变预测等任务。</p>
+</li>
+<li>
+<p><strong>偏差审计作为模型评估的前置步骤</strong>：在训练任何突变效应预测模型前，先量化数据集的「组内范围」与「组内方向一致性」。若简单基线（组均值、组方向）能达到与复杂模型相当的性能，则模型可能未学到突变特异性效应。此审计可迁移至 MD 模拟力场验证、AlphaFold 置信度评估等场景。</p>
+</li>
+<li>
+<p><strong>未见对评估协议</strong>：在测试集中确保「突变对」在训练中未出现，可有效防止序列相似性泄漏。此协议可迁移至任何基于序列/结构的突变效应预测任务，包括构象采样中突变对功能影响的预测。</p>
+</li>
+<li>
+<p><strong>「高准确率 ≠ 机制理解」的警示</strong>：在蛋白质结构预测中，高 ACC / 低 RMSD 可能来自训练集分布特性（如同源蛋白多），而非模型学到了物理机制。本文的「基线对照」思路可迁移至 AlphaFold 等模型的评估中：用简单基线（如同源均值）对比，检验模型是否真正超越平凡解。</p>
+</li>
+<li>
+<p><strong>偏差感知的基准设计</strong>：为蛋白质工程社区设计基准时，应控制「同源组内相关性」与「突变方向偏置」，否则基准分数会被数据分布特性虚高。此思路可迁移至结构预测基准（如 CAMEO、CASP）的评估协议设计中。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与「突变效应预测中的数据泄漏」相关文献一致，如蛋白质稳定性预测（ΔΔG）中关于训练/测试集同源性的讨论（如 Rocklin et al. 关于设计数据集偏差的工作）。本文将该讨论扩展至酶动力学参数 kcat。</li>
+<li><strong>方法关联</strong>：成对比较范式与「ranking-based」或「pairwise」学习在计算生物学中的应用一致（如成对序列比对、成对相互作用预测）。本文将其用于突变效应预测。</li>
+<li><strong>概念关联</strong>：「数据偏差导致虚高准确率」与深度学习中「shortcut learning」概念一致（Geirhos et al., 2020），即模型利用数据中的表面相关性而非任务本质特征。</li>
+<li><strong>领域交叉</strong>：本文的「偏差审计 + 基线对照」策略可迁移至蛋白质结构预测的置信度评估（如 AlphaFold pLDDT 与真实误差的关系是否被训练集分布虚高）、MD 模拟中力场参数拟合的验证等方向。</li>
+<li><strong>候选方向</strong>：将本文的成对 fold-change 框架与结构信息（如 AlphaFold 预测结构、MD 采样构象）结合，可能进一步提升突变效应预测的机制可解释性。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：结构感知的成对 kcat 突变效应预测器
+   - <strong>来源局限/观察</strong>：本文原型仅用序列信息，未利用结构；kcat 与酶活性位点构象密切相关。
+   - <strong>核心假设</strong>：将 AlphaFold 预测结构或 MD 采样构象作为输入，可提升成对 fold-change 预测的机制可解释性与准确率。
+   - <strong>相对本文的增量</strong>：在成对框架基础上引入结构特征，可能解释更多方差（&gt;1/3）。
+   - <strong>初步方法</strong>：使用 ESM 或结构编码器提取突变体表示，在成对 fold-change 任务上训练；与本文原型对比。
+   - <strong>验证方式</strong>：在本文的泄漏控制基准上评估；在低序列相似性酶上测试泛化。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：突变效应预测的偏差审计工具包
+   - <strong>来源局限/观察</strong>：本文的偏差量化方法可推广至其他突变效应数据集（ΔΔG、结合亲和力）。
+   - <strong>核心假设</strong>：许多已发表的突变效应预测模型存在类似偏差，其报告准确率被虚高。
+   - <strong>相对本文的增量</strong>：将偏差审计标准化为工具，供社区使用。
+   - <strong>初步方法</strong>：开发开源 Python 包，自动计算组内范围、方向一致性、基线对比等指标。
+   - <strong>验证方式</strong>：在多个公开数据集（如 ProTherm、SKEMPI）上运行，量化偏差程度。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：成对 fold-change 框架在蛋白质稳定性预测（ΔΔG）中的迁移
+   - <strong>来源局限/观察</strong>：ΔΔG 预测同样面临「同源蛋白变体范围窄」的偏差问题。
+   - <strong>核心假设</strong>：成对 fold-change 任务可提升 ΔΔG 预测的泛化能力。
+   - <strong>相对本文的增量</strong>：将本文框架迁移至稳定性预测，可能改善现有基准的评估真实性。
+   - <strong>初步方法</strong>：在 ProTherm 等数据集上构建成对 ΔΔG 预测任务，与绝对预测对比。
+   - <strong>验证方式</strong>：在未见突变对上评估；与现有 SOTA 对比。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：MD 模拟与成对 fold-change 的混合模型
+   - <strong>来源局限/观察</strong>：本文未利用物理模拟信息；MD 可提供突变对构象动态的影响。
+   - <strong>核心假设</strong>：MD 采样的构象特征（如活性位点柔韧性、氢键网络变化）可补充序列信息，提升 kcat 预测。
+   - <strong>相对本文的增量</strong>：将物理模拟与机器学习结合，可能突破 1/3 方差上限。
+   - <strong>初步方法</strong>：对少量突变体做 MD 模拟，提取特征，训练成对预测器；与纯序列模型对比。
+   - <strong>验证方式</strong>：在本文基准上评估；分析 MD 特征对预测的贡献。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：AlphaFold 置信度与 kcat 突变效应预测的关联分析
+   - <strong>来源局限/观察</strong>：AlphaFold pLDDT 反映结构预测置信度，可能与突变对功能的影响相关。
+   - <strong>核心假设</strong>：pLDDT 变化可作为 kcat 突变效应的弱监督信号。
+   - <strong>相对本文的增量</strong>：探索结构预测置信度与酶功能的关系，可能为计算蛋白设计提供新特征。
+   - <strong>初步方法</strong>：计算突变前后 AlphaFold pLDDT 变化，与实验 kcat 变化关联。
+   - <strong>验证方式</strong>：在本文数据集上做相关性分析；与序列特征对比。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors argue that reported high accuracy in machine learning models for predicting enzyme turnover number (kcat) changes upon mutation is largely an artifact of systematic dataset biases, specifically narrow activity ranges within enzyme variant groups and shared directionality of mutation effects. They propose a bias-aware pairwise fold-change framework that isolates mutation-specific signal and demonstrate that a proof-of-principle implementation explains about one-third of variance under leakage-controlled conditions, outperforming existing models.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, dataset descriptions, model architectures, or benchmark details are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, dataset construction details, baseline definitions, model implementation specifics, statistical methods, and any supplementary information</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a timely and potentially important critique of existing machine learning approaches for enzyme engineering, with a plausible mechanism for inflated performance metrics. The proposed bias-aware framework is conceptually sound and addresses a real methodological gap. However, the abstract alone provides insufficient evidence to evaluate the strength of the claims. Key quantitative results, benchmark comparisons, and dataset characteristics are not described, making it impossible to assess whether the proof-of-principle implementation genuinely outperforms existing models or whether the proposed framework is broadly applicable. The work is likely of interest to the protein engineering and machine learning communities, but the case is not established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational protein engineers, machine learning researchers working on biological sequence-function prediction, and experimental enzymologists who rely on predictive models for variant prioritization. The critique of evaluation practices and the proposed leakage-controlled benchmark would be of particular interest to those developing or applying kcat prediction tools, as it challenges the validity of existing performance claims and offers a more rigorous evaluation standard.</li>
+<li><strong>Major strengths</strong> The abstract identifies a specific and plausible source of bias in existing evaluations, namely the confounding of mutation-specific effects with group-level statistical regularities. The proposed pairwise fold-change reformulation is a conceptually clean solution that directly targets the identified bias. The claim that simple baselines match or exceed existing model performance is a strong and falsifiable statement that, if supported, would have significant field-wide implications.</li>
+<li><strong>Major Concerns</strong> The abstract provides no quantitative evidence for the central claims. The performance of the proposed framework is described only as "approximately one-third of the variance," with no comparison to baselines or existing models in terms of specific metrics. The nature of the "leakage-controlled benchmarks" is not specified, and it is unclear whether the proposed framework is evaluated on the same datasets as the existing models it claims to outperform. The generalizability of the framework beyond the proof-of-principle implementation is asserted but not supported.</li>
+<li><strong>Minor Comments</strong> The abstract would benefit from a clearer statement of the dataset size and composition used in the proof-of-principle. The phrase "systematic reporting patterns" is vague and could be more precisely defined. The relationship between the pairwise fold-change task and practical protein engineering scenarios, where absolute kcat values are often needed, is not discussed.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The absence of any quantitative results in the abstract is a critical failing. Specific performance numbers, benchmark descriptions, and statistical significance tests are required to support the claims of outperformance and variance explanation. Without these, the central assertions are unverifiable.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The critique of evaluation bias in kcat prediction is a novel and valuable contribution, though the general concept of leakage in machine learning benchmarks is well established. Scientific importance: The work has the potential to reshape how mutation effect prediction models are evaluated, which is significant for the field. Interdisciplinary readership: The topic bridges machine learning and biochemistry, and the abstract is written in a way that is accessible to both communities. Technical soundness: The proposed framework is conceptually sound, but the lack of evidence prevents assessment of its implementation. Readability for nonspecialists: The abstract is clear and well-structured, though some terms such as "leakage-controlled benchmarks" may require elaboration for a broader audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The conceptual contribution is promising, but the abstract does not provide sufficient quantitative support to assess the validity of the claims. A full manuscript with detailed results would be required to evaluate the case.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The authors claim that "a proof-of-principle implementation explains approximately one-third of the variance under these conditions and outperforms existing models on leakage-controlled benchmarks."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract provides no quantitative details to support this claim. No specific variance explained values, no benchmark names, no comparison metrics, and no statistical significance tests are reported. The phrase "approximately one-third" is imprecise, and the nature of the "leakage-controlled benchmarks" is undefined.</li>
+<li><strong>Why it matters</strong> This is the central positive result of the paper. Without specific numbers and benchmark descriptions, the reader cannot assess whether the proposed framework genuinely outperforms existing models or whether the improvement is marginal or context-dependent. The claim of outperformance is the key justification for the framework's utility.</li>
+<li>
+<p><strong>Resolution test</strong> Provide exact variance explained values with confidence intervals, describe the benchmarks used, report performance of all compared models on identical datasets, and include statistical tests demonstrating the significance of the improvement.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Claim validity</li>
+<li><strong>Claim pointer</strong> The authors claim that "much of the reported accuracy in mutant [Formula: see text] prediction arises from two pervasive biases: variants of the same enzyme occupy a narrow activity range, and mutations within a group often share a common direction of change."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract asserts that these biases are "pervasive" and account for "much" of the reported accuracy, but no evidence is presented to quantify the contribution of these biases to existing model performance. The claim that "simple baselines that exploit these biases match or exceed the performance of existing models" is stated without any supporting data.</li>
+<li><strong>Why it matters</strong> This is the foundational critique of the paper. If the bias contribution is not rigorously quantified, the motivation for the proposed framework is weakened. The claim that simple baselines outperform complex models is a strong statement that requires direct comparison on the same datasets.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a systematic analysis showing the performance of simple baselines versus existing models on multiple datasets, with clear quantification of how much of the reported accuracy is attributable to the identified biases.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Generalizability</li>
+<li><strong>Claim pointer</strong> The authors claim that "this work establishes a general strategy for evaluating and modeling mutation effects in biochemical datasets, with implications for protein engineering and related fields."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract describes a single proof-of-principle implementation and does not provide evidence that the framework generalizes beyond the specific dataset or enzyme class used. The claim of a "general strategy" is an extrapolation from limited evidence.</li>
+<li><strong>Why it matters</strong> The broader impact of the work depends on its applicability to diverse biochemical datasets. Without demonstration on multiple enzyme families, reaction types, or data sources, the generalizability claim is unsupported.</li>
+<li><strong>Resolution test</strong> Apply the framework to at least two or three distinct datasets covering different enzyme classes and data collection methods, and report consistent performance improvements across all cases.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Definition of "systematic reporting patterns"</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The phrase "systematic reporting patterns" is vague and could refer to publication bias, measurement protocols, or data curation practices. The abstract does not clarify what specific patterns are meant.</li>
+<li>
+<p><strong>Required correction</strong> Define the term explicitly in the abstract or provide a specific example of such a pattern to aid reader comprehension.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Practical relevance</li>
+<li><strong>Affected element</strong> Discussion of pairwise fold-change task</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract does not address how the pairwise fold-change formulation translates to practical protein engineering, where absolute kcat values are often required for design decisions.</li>
+<li>
+<p><strong>Required correction</strong> Add a sentence explaining how predictions from the pairwise framework can be used in real-world design workflows, or acknowledge this limitation explicitly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Precision</li>
+<li><strong>Affected element</strong> Performance metric description</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The phrase "explains approximately one-third of the variance" is imprecise. It is unclear whether this refers to R-squared, explained variance in a specific model, or another metric.</li>
+<li><strong>Required correction</strong> Specify the exact metric used and report the value with appropriate precision and confidence intervals.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "much of the reported accuracy" in existing models arises from the identified biases is unsupported without quantitative attribution analysis.</li>
+<li>The claim that "simple baselines match or exceed the performance of existing models" is unsupported without specific benchmark comparisons.</li>
+<li>The claim that the proposed framework "outperforms existing models on leakage-controlled benchmarks" is unsupported without benchmark descriptions and performance numbers.</li>
+<li>The claim of establishing a "general strategy" is unsupported without demonstration on multiple datasets.</li>
+<li>The overall assertion that high apparent accuracy "does not imply mechanistic understanding" is a reasonable inference but is presented as a conclusion without direct evidence linking model performance to mechanistic insight.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

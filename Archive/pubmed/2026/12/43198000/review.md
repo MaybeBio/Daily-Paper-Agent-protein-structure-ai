@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors present MAHLER, an open-source hybrid machine learning and physics method that combines metadynamics with inverse folding models to predict relative antibody-antigen residence times. They report screening-grade accuracy for dissociation kinetics across point mutants, with a per-prediction cost of 4 minutes on a single NVIDIA A100 GPU after initial antigen-specific setup, contrasting with days required for enhanced molecular dynamics simulations. The method is positioned as a kinetics-aware complement to affinity-focused computational design.
+- **Visible evidence base** Abstract text only; no quantitative performance metrics, benchmark definitions, or methodological details are available
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, benchmark datasets, comparison baselines, code repository contents, and any validation statistics
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable contribution to computational antibody engineering by addressing the under-served problem of kinetics prediction. The proposed hybrid architecture, combining metadynamics with inverse folding models, is conceptually interesting and the reported computational speedup is notable. However, the abstract alone provides insufficient evidence to evaluate the central claims of accuracy, generalizability, and practical utility. The term "screening-grade accuracy" is undefined, no quantitative results are presented, and the scope of validation (number of antibodies, mutants, antigen systems) is not stated. The claim of "first-in-class" performance cannot be assessed without comparison to existing methods. The work may be of interest to computational biophysicists and antibody engineers, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational antibody engineers and protein design groups would be interested in a fast kinetics predictor that could complement existing affinity-based screening pipelines. Molecular dynamics method developers would be interested in the integration of inverse folding models with enhanced sampling. Pharmaceutical researchers focused on developability and pharmacokinetics of biologics would value tools that address off-rate prediction, which is often more clinically relevant than affinity alone.
+- **Major strengths** The problem addressed is important and under-served, as most computational antibody design tools focus on affinity rather than kinetics. The reported computational efficiency (4 minutes per prediction on a single GPU) is a substantial practical advantage if reproducible. The open-source commitment is commendable and would facilitate community adoption and benchmarking. The hybrid ML/physics approach is conceptually novel and could inspire similar strategies in other biomolecular systems.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** "MAHLER shows first-in-class screening-grade accuracy in calculating relative antibody-antigen dissociation kinetics across a family of point mutants"  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The central accuracy claim is presented without any quantitative support. No correlation coefficients, error metrics, rank-order statistics, or comparison to experimental residence times are provided. The term "screening-grade accuracy" is not defined, and "first-in-class" implies a benchmark comparison that is not described.  
+  - **Why it matters** The primary contribution of the work is the claimed predictive accuracy. Without quantitative evidence, the reader cannot judge whether the method is useful for its stated purpose, and the "first-in-class" claim cannot be verified or falsified.  
+  - **Resolution test** Provide quantitative accuracy metrics (e.g., Spearman or Pearson correlation between predicted and experimental relative residence times), define the accuracy threshold that constitutes "screening-grade," and include a comparison to at least one established kinetics prediction method on the same benchmark set.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Scope and generalizability  
+  - **Claim pointer** "predicts relative antibody-antigen residence times at scale" and "across a family of point mutants"  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract does not specify the number of antibodies, antigens, or mutants studied, nor the diversity of the systems. It is unclear whether the method was validated on a single antibody-antigen pair with many mutants or across multiple distinct complexes. The phrase "at scale" is not quantified.  
+  - **Why it matters** Generalizability is a core requirement for a method intended for practical screening. If validation is limited to one system, the method's utility for the broader antibody engineering community is unproven.  
+  - **Resolution test** State the number of antibody-antigen systems and total mutants evaluated, describe the sequence and structural diversity of the test set, and clarify whether the "antigen-specific setup" is required per antigen or per antibody-antigen pair.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Methodological clarity  
+  - **Claim pointer** "Incorporating inverse-folding models into molecular dynamics simulations" and "Metadynamics-Anchored Hybrid Learning"  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract does not explain how inverse folding models are integrated with metadynamics, what role each component plays, or what the "hybrid learning" entails. The nature of the machine learning component (trained on what data, predicting what intermediate quantity) is unclear.  
+  - **Why it matters** Without methodological detail, the reader cannot assess the novelty, the potential failure modes, or the transferability of the approach. The claim of a "hybrid" method requires a clear description of the interface between physics and learning.  
+  - **Resolution test** Provide a concise description of the architecture, including the input and output of each component, the training data and procedure, and the specific role of metadynamics in the prediction pipeline.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Benchmark and comparison  
+  - **Claim pointer** "compared to days even with already enhanced molecular dynamics simulations"  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The computational speedup claim is presented as a comparison to enhanced MD, but no details are given on the MD protocol used for comparison, the hardware, the system size, or the number of replicates. The 4-minute figure is stated without context on what portion of the pipeline it includes (e.g., inference only, or including setup).  
+  - **Why it matters** Computational cost claims are only meaningful with a well-defined comparison. If the 4-minute figure excludes the "antigen-specific setup" time, the practical wall-clock advantage may be smaller than implied.  
+  - **Resolution test** Specify the full pipeline timing, including setup, and describe the MD baseline protocol (method, simulation length, hardware) used for the comparison.  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Terminology  
+  - **Affected element** "screening-grade accuracy"  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The term is not standard and is undefined.  
+  - **Required correction** Define the term explicitly, for example by specifying a rank-order correlation threshold or a classification accuracy for "fast" versus "slow" off-rates.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Reproducibility  
+  - **Affected element** "fully open-source"  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The abstract does not state where the code and data will be made available, nor the license.  
+  - **Required correction** Provide the repository URL and license in the abstract or main text.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Scope of claims  
+  - **Affected element** "relative antibody-antigen residence times"  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The method predicts relative, not absolute, residence times. The abstract should clarify whether this limitation is inherent to the method or a choice of the authors.  
+  - **Required correction** State explicitly that predictions are relative and discuss the implications for use cases requiring absolute kinetic constants.  
+  - **Concern ID** R1-m4  
+  - **Severity** Minor  
+  - **Axis** Practical applicability  
+  - **Affected element** "After initial antigen-specific setup"  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The setup requirement is mentioned but not quantified. The reader cannot estimate the total time to first prediction for a new antigen.  
+  - **Required correction** Provide an estimate of the setup time and the expertise required to perform it.  
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The accuracy claim is unsupported by any quantitative data, and the scope of validation is undefined. These must be resolved before the method's utility can be assessed. R1-M3 and R1-M4, while not blocking, are necessary for a complete evaluation of the method's novelty and practical advantage.
+- **Assessment against Nature-style criteria**  
+  - Originality: The combination of inverse folding models with metadynamics for kinetics prediction appears conceptually novel, but the abstract does not provide enough detail to distinguish it from prior hybrid ML/MD approaches.  
+  - Scientific importance: The problem of kinetics prediction for antibodies is important and timely, and a fast, accurate method would be a significant contribution.  
+  - Interdisciplinary readership: The work bridges machine learning, molecular dynamics, and immunology, and would appeal to a broad readership if the claims are substantiated.  
+  - Technical soundness: Cannot be assessed from the abstract. The absence of any quantitative validation is a major gap.  
+  - Readability for nonspecialists: The abstract is clear and accessible, with the acronym defined and the core idea stated simply. However, the undefined term "screening-grade accuracy" and the lack of context for the speedup claim reduce clarity for nonspecialists.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting idea and a plausible workflow, but the central claims of accuracy and generalizability are unsupported. The authors should be encouraged to resubmit with quantitative validation data, a defined benchmark, and a clear description of the method architecture and comparison baselines. If the full manuscript provides the missing evidence, the work could be a valuable contribution to the field.

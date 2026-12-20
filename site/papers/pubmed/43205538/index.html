@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phyre2.2 Ligand: Predicting the Pose of a Ligand in a Phyre2.2 modelled Protein Structure. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Phyre2.2 Ligand: Predicting the Pose of a Ligand in a Phyre2.2 modelled Protein Structure.</h1>
+      <div class="meta">Powell, Harold R; Stevens, Eleanor C; Conev, Anja; Islam, Suhail A; David, Alessia; Sternberg, Michael J E</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of molecular biology</span>
+        · 2026-12-17
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43205538/">原文</a>
+      </div>
+      <p class="one-liner">该文在Phyre2.2同源建模结构上通过模板移植或AutoDock Vina对接预测配体结合姿态，属于蛋白质-配体复合物结构计算建模，方法为物理对接与模板移植，虽非全新算法但直接相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Phyre2.2 is a widely-used server to predict protein structure based on the coordinates of a homologous structure, which is called the template. In many applications, biological insight can be gained by predicting the conformation of a bound ligand. This can help to interpret the impact of a missense variant or to model the docking of an inhibitor, such as a potential drug, into the protein. We report Phyre2.2 Ligand, which enables a user to predict the location of a ligand within a Phyre2.2 predicted structure via two different approaches. The first is transplanting the coordinates of the ligand from the template into the Phyre2.2 predicted structure. The second is to run AutoDock Vina and dock the ligand into the predicted structure. The predicted Phyre2.2 structure with the predicted ligand pose can be displayed using JSMol and the coordinates downloaded. We report the accuracy of modelling the protein/ligand complex in 12 case studies using both approaches and compare the results to using Boltz-2, a diffusion-based approach, and to AlphaFill, a transplanting approach. Access to Phyre2.2 with Phyre2.2 Ligand web site is freely available to all including commercial users at https://www.sbg.bio.ic.ac.uk/phyre2 .</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">Phyre2.2是一个广泛使用的服务器，用于基于同源结构（称为模板）的坐标预测蛋白质结构。在许多应用中，通过预测结合配体的构象可以获得生物学见解。这有助于解释错义变异的影响，或模拟抑制剂（如潜在药物）与蛋白质的对接。我们报告了Phyre2.2 Ligand，它使用户能够通过两种不同方法预测配体在Phyre2.2预测结构中的位置。第一种方法是将配体的坐标从模板移植到Phyre2.2预测结构中。第二种方法是运行AutoDock Vina并将配体对接至预测结构中。带有预测配体姿态的Phyre2.2预测结构可以使用JSMol显示，并下载坐标。我们报告了在12个案例研究中，使用这两种方法建模蛋白质/配体复合物的准确性，并将结果与基于扩散方法的Boltz-2和移植方法的AlphaFill进行比较。Phyre2.2及Phyre2.2 Ligand网站对所有用户（包括商业用户）免费开放，网址为https://www.sbg.bio.ic.ac.uk/phyre2。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Phyre2.2 Ligand: Predicting the Pose of a Ligand in a Phyre2.2 modelled Protein Structure</li>
+<li><strong>作者与单位</strong>：Powell, Harold R; Stevens, Eleanor C; Conev, Anja; Islam, Suhail A; David, Alessia; Sternberg, Michael J E（Imperial College London，英国伦敦帝国理工学院）</li>
+<li><strong>期刊/预印本平台</strong>：Journal of Molecular Biology</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-17）</li>
+<li><strong>论文类型</strong>：方法/工具报告（含基准评估）</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 配体对接/移植（结构生物信息学）</li>
+<li><strong>关键词</strong>：Phyre2.2；配体对接；AutoDock Vina；AlphaFill；Boltz-2；同源建模；配体移植</li>
+<li><strong>DOI/arXiv 号</strong>：10.1016/j.jmb.2026.170144</li>
+<li><strong>代码</strong>：未提供（服务通过 Web 服务器公开，https://www.sbg.bio.ic.ac.uk/phyre2）</li>
+<li><strong>数据</strong>：12 个案例研究（具体数据集未在摘要中列出）</li>
+<li><strong>阅读日期</strong>：2026-05-13（基于当前日期）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构预测（同源建模）× 配体结合位姿预测」交叉方向，将传统同源建模服务器 Phyre2.2 扩展为蛋白-配体复合物建模工具，对比了移植法（AlphaFill 类）与对接法（AutoDock Vina 类），并引入扩散模型 Boltz-2 作为基准。该文处于「结构预测后处理/功能注释」环节，与 AlphaFold 类端到端预测形成互补。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文在 Phyre2.2 同源建模流程中新增配体位姿预测模块，通过模板配体坐标移植和 AutoDock Vina 对接两种途径生成配体构象，并在 12 个案例中与 Boltz-2 和 AlphaFill 对比，报告了各方法的准确度差异。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在 Phyre2.2 同源建模产生的蛋白结构上可靠地预测配体结合位姿？</li>
+<li><strong>为什么重要</strong>：配体位姿预测有助于解释错义变异的功能影响、模拟抑制剂（如潜在药物）与蛋白的结合模式，是将静态结构预测转化为生物学洞察的关键步骤。</li>
+<li><strong>现有方法为何不足</strong>：Phyre2.2 本身只输出蛋白坐标，不提供配体信息；AlphaFill 仅做移植（依赖模板配体存在），Boltz-2 为扩散模型但可能不适用于所有同源建模场景；AutoDock Vina 需要用户自行准备受体和配体文件，缺乏与建模流程的集成。</li>
+<li><strong>精确研究问题</strong>：Can Phyre2.2 Ligand 的两种配体预测途径（模板移植与 Vina 对接）在 12 个案例中达到与 Boltz-2 和 AlphaFill 相当或更优的配体位姿准确度？</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络为「仅本文框架」——基于摘要中提及的方法关系构建，未经外部文献系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同源建模</td>
+<td>Phyre2.2</td>
+<td>快速、广泛使用、基于模板坐标</td>
+<td>不输出配体</td>
+<td>本文的宿主平台</td>
+</tr>
+<tr>
+<td>配体移植</td>
+<td>AlphaFill</td>
+<td>简单、快速、保留模板配体-蛋白相互作用</td>
+<td>依赖模板中有配体；无法处理模板无配体情形</td>
+<td>本文方法一（移植）的对比对象</td>
+</tr>
+<tr>
+<td>配体对接</td>
+<td>AutoDock Vina</td>
+<td>可搜索配体结合位姿、不依赖模板配体</td>
+<td>需要受体准备、计算成本较高、可能产生假阳性位点</td>
+<td>本文方法二（对接）的实现工具</td>
+</tr>
+<tr>
+<td>扩散模型</td>
+<td>Boltz-2</td>
+<td>端到端、可同时预测蛋白与配体</td>
+<td>计算成本高、可能不适用于所有同源建模场景</td>
+<td>本文的对比基准</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同源建模不输出配体</td>
+<td>Phyre2.2 仅预测蛋白坐标，用户无法直接获得配体信息</td>
+<td>传统同源建模聚焦蛋白主链/侧链，配体非模板坐标的一部分</td>
+<td>摘要：Phyre2.2 基于模板预测蛋白结构，未提及配体</td>
+</tr>
+<tr>
+<td>移植法依赖模板配体</td>
+<td>若模板无配体，AlphaFill 类方法无法工作</td>
+<td>移植法本质是坐标复制，需要模板中存在配体</td>
+<td>摘要：AlphaFill 为 transplanting approach</td>
+</tr>
+<tr>
+<td>对接法需要额外准备</td>
+<td>用户需自行准备受体和配体文件，流程繁琐</td>
+<td>AutoDock Vina 为独立工具，未与建模流程集成</td>
+<td>摘要：Phyre2.2 Ligand 将 Vina 集成到服务器流程</td>
+</tr>
+<tr>
+<td>端到端模型可能不适用</td>
+<td>Boltz-2 等扩散模型可能不适用于所有同源建模场景</td>
+<td>扩散模型训练分布与同源建模输入存在差异</td>
+<td>摘要：将 Boltz-2 作为对比基准，暗示其并非总是最优</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：在 Phyre2.2 服务器中新增配体预测模块，提供两种途径——(a) 从模板直接移植配体坐标；(b) 调用 AutoDock Vina 在预测结构上进行配体对接。结果通过 JSMol 可视化并允许下载坐标。</li>
+<li><strong>核心洞察</strong>：同源建模的模板中往往已包含配体-蛋白共结晶信息，这些信息可被直接利用（移植法）；当模板无配体时，对接法可作为补充。两种方法互补，覆盖不同场景。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：结构预测工具的价值不仅在于输出坐标本身，更在于如何将预测结构连接到下游功能注释（如配体结合、变异解释）。将「预测-对接-可视化」整合为单一流程，可显著降低用户使用门槛，提高结构预测结果的可解释性。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：用户提交的蛋白序列（或已有 Phyre2.2 建模结果）</li>
+<li><strong>输出</strong>：蛋白-配体复合物坐标（含配体位姿），可通过 JSMol 查看并下载</li>
+<li><strong>模块</strong>：
+  1. Phyre2.2 同源建模模块（生成蛋白结构）
+  2. 配体移植模块（从模板提取配体坐标并叠加到预测结构）
+  3. AutoDock Vina 对接模块（在预测结构上搜索配体结合位姿）
+  4. 可视化/输出模块（JSMol 显示，坐标下载）</li>
+<li><strong>训练</strong>：无新训练；使用已有 Phyre2.2 模型和 AutoDock Vina 工具</li>
+<li><strong>工具</strong>：Phyre2.2、AutoDock Vina、JSMol、AlphaFill（对比）、Boltz-2（对比）</li>
+<li><strong>假设</strong>：模板配体坐标可有效移植到同源模型；AutoDock Vina 能在同源模型上找到合理结合位姿</li>
+<li><strong>流程</strong>：用户提交序列 → Phyre2.2 建模 → 检测模板是否含配体 → 若有则提供移植选项 → 同时提供 Vina 对接选项 → 用户选择或并行运行 → 输出复合物坐标并可视化</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phyre2.2 同源建模</td>
+<td>生成蛋白结构</td>
+<td>提供配体预测的受体结构</td>
+<td>输入：序列；输出：蛋白坐标</td>
+<td>摘要：Phyre2.2 为广泛使用的建模服务器</td>
+<td>无受体结构，整个流程无法运行</td>
+</tr>
+<tr>
+<td>配体移植</td>
+<td>从模板复制配体坐标</td>
+<td>快速获得配体位姿，保留模板相互作用</td>
+<td>输入：模板配体坐标+预测结构；输出：复合物坐标</td>
+<td>摘要：方法一为移植法</td>
+<td>移除后仅剩对接法，模板有配体时失去快速选项</td>
+</tr>
+<tr>
+<td>AutoDock Vina 对接</td>
+<td>在预测结构上搜索配体位姿</td>
+<td>不依赖模板配体，可处理模板无配体情形</td>
+<td>输入：受体结构+配体文件；输出：对接位姿</td>
+<td>摘要：方法二为 Vina 对接</td>
+<td>移除后无法处理模板无配体情形</td>
+</tr>
+<tr>
+<td>JSMol 可视化</td>
+<td>显示复合物结构</td>
+<td>用户可交互查看配体位置</td>
+<td>输入：复合物坐标；输出：交互式视图</td>
+<td>摘要：可用 JSMol 显示</td>
+<td>移除后用户无法直观检查结果</td>
+</tr>
+<tr>
+<td>对比基准（Boltz-2/AlphaFill）</td>
+<td>评估本文方法性能</td>
+<td>提供准确度参照</td>
+<td>输入：相同案例；输出：配体位姿</td>
+<td>摘要：12 案例中对比</td>
+<td>移除后无法判断本文方法相对优劣</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用。摘要中未提供任何数学公式或评分函数细节。配体对接使用 AutoDock Vina 的既有评分函数，但具体公式未在摘要中给出。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：12 个案例研究（具体蛋白/配体对未在摘要中列出）</li>
+<li><strong>规模</strong>：12 个案例</li>
+<li><strong>指标</strong>：配体位姿准确度（具体指标如 RMSD 等未在摘要中说明）</li>
+<li><strong>基线</strong>：Boltz-2（扩散模型）、AlphaFill（移植法）</li>
+<li><strong>评测协议</strong>：将 Phyre2.2 Ligand 的两种方法（移植+Vina）与 Boltz-2、AlphaFill 在相同案例上比较</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 案例配体预测</td>
+<td>Phyre2.2 Ligand 能预测配体位姿</td>
+<td>移植法 vs AlphaFill；Vina 法 vs Boltz-2</td>
+<td>摘要未给出具体数值</td>
+<td>两种方法均可运行并产生结果</td>
+<td>无法判断哪种方法更优（数值未提供）</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>移植法 vs AlphaFill</td>
+<td>移植法准确度与 AlphaFill 相当或更优</td>
+<td>相同案例、相同移植策略</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>Vina 法 vs Boltz-2</td>
+<td>Vina 对接准确度与扩散模型相当或更优</td>
+<td>相同案例</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖 12 个案例，不构成大规模基准；案例选择标准未说明。</li>
+<li><strong>oracle/真值输入</strong>：移植法依赖模板中存在配体坐标；Vina 法需要用户提供配体文件（可能来自实验或假设）。</li>
+<li><strong>端到端状态</strong>：Phyre2.2 Ligand 为端到端 Web 服务，但配体输入文件需用户准备。</li>
+<li><strong>算力成本</strong>：未提供运行时间或资源消耗数据。</li>
+<li><strong>历史数据依赖</strong>：移植法依赖模板库中配体-蛋白共结晶结构的存在。</li>
+<li><strong>模型依赖</strong>：Vina 对接结果受受体结构质量影响（同源模型精度）；Boltz-2 对比结果受其训练分布影响。</li>
+<li><strong>最难情形</strong>：模板无配体且同源模型精度低时，两种方法均可能失败。</li>
+<li><strong>群体/领域边界</strong>：仅适用于有同源模板的蛋白；对全新折叠蛋白不适用。</li>
+<li><strong>不确定性</strong>：摘要未报告置信区间或误差分析。</li>
+<li><strong>有边界的复述</strong>：Phyre2.2 Ligand 在 12 个案例中成功运行了移植和对接两种配体预测途径，并与 Boltz-2 和 AlphaFill 进行了对比，但具体准确度数值和优劣结论需阅读全文获取。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 移植法依赖模板中存在配体（摘要中描述为「transplanting the coordinates of the ligand from the template」）
+- 案例数量有限（12 个），可能不足以代表广泛场景</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>案例数仅 12 个</td>
+<td>样本量小，统计功效不足；案例选择可能有偏</td>
+<td>无法推广到一般场景</td>
+<td>要求作者提供案例选择标准和更大规模验证</td>
+<td>摘要明确「12 case studies」</td>
+</tr>
+<tr>
+<td>未报告具体准确度数值</td>
+<td>摘要仅说「report the accuracy」但无数字</td>
+<td>无法独立评估方法优劣</td>
+<td>阅读全文获取 RMSD 等指标</td>
+<td>摘要未提供数值</td>
+</tr>
+<tr>
+<td>移植法本质是坐标复制</td>
+<td>可能无法处理配体构象变化（诱导契合）</td>
+<td>对构象变化大的体系可能失效</td>
+<td>测试 apo/holo 构象差异大的案例</td>
+<td>摘要描述移植法为坐标转移</td>
+</tr>
+<tr>
+<td>Vina 对接依赖受体质量</td>
+<td>同源模型误差可能传导至对接结果</td>
+<td>模型精度低时对接不可靠</td>
+<td>对比不同建模精度下的对接表现</td>
+<td>摘要未讨论此依赖</td>
+</tr>
+<tr>
+<td>与 Boltz-2 对比可能不公平</td>
+<td>Boltz-2 为端到端模型，输入不同（序列 vs 结构）</td>
+<td>对比条件不一致可能误导结论</td>
+<td>明确对比协议和输入差异</td>
+<td>摘要未说明对比条件</td>
+</tr>
+</tbody>
+</table>
+<h2>14 Agent 提炼的知识候选</h2>
+<table>
+<thead>
+<tr>
+<th>知识候选</th>
+<th>来源</th>
+<th>可迁移方向</th>
+<th>迁移方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同源建模+配体移植的整合流程</td>
+<td>本文方法一</td>
+<td>蛋白质结构预测后处理</td>
+<td>在 AlphaFold/Phyre2 类流程中增加模板配体检测与移植模块</td>
+</tr>
+<tr>
+<td>移植与对接的互补策略</td>
+<td>本文两种方法</td>
+<td>配体结合位点预测</td>
+<td>根据模板是否有配体自动选择方法，或并行运行取共识</td>
+</tr>
+<tr>
+<td>Web 服务器集成模式</td>
+<td>本文整体设计</td>
+<td>结构预测工具开发</td>
+<td>将预测-对接-可视化整合为单一 Web 服务，降低使用门槛</td>
+</tr>
+<tr>
+<td>多方法对比基准设计</td>
+<td>本文对比 Boltz-2/AlphaFill</td>
+<td>方法评估</td>
+<td>在配体预测任务中同时对比移植类、对接类、扩散类方法</td>
+</tr>
+<tr>
+<td>变异解释的配体视角</td>
+<td>摘要提及 missense variant 解释</td>
+<td>变异致病性预测</td>
+<td>将配体结合位点信息纳入变异影响评估流程</td>
+</tr>
+</tbody>
+</table>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：AlphaFill（移植法，作者直接对比）；AutoDock Vina（对接工具，作者直接使用）；Boltz-2（扩散模型，作者直接对比）</li>
+<li><strong>相关领域</strong>：Phyre2 系列（同源建模）；AlphaFold 后处理（配体预测为结构预测下游任务）；分子对接（Vina 为经典对接工具）</li>
+<li><strong>候选方向 [Analysis]</strong>：与「结构预测+配体对接」的端到端方法（如 DiffDock、Uni-Mol）形成对比——本文为模块化组合，端到端方法为联合预测；可探索将 Phyre2.2 建模质量指标（如 confidence score）作为对接输入的加权因子。</li>
+<li><strong>冲突点 [Analysis]</strong>：移植法假设模板配体构象可直接复用，与「诱导契合」理论存在张力；扩散模型（Boltz-2）可能更适合处理构象变化，但计算成本更高。</li>
+</ul>
+<h2>16 Agent 生成的研究候选</h2>
+<table>
+<thead>
+<tr>
+<th>候选</th>
+<th>名称</th>
+<th>来源局限/观察</th>
+<th>核心假设</th>
+<th>相对本文增量</th>
+<th>初步方法</th>
+<th>验证方式</th>
+<th>失败模式</th>
+<th>创新状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>同源建模质量感知的配体对接加权</td>
+<td>本文未讨论建模质量对对接的影响</td>
+<td>建模 confidence 可预测对接可靠性</td>
+<td>增加质量感知层</td>
+<td>将 Phyre2.2 confidence score 作为 Vina 搜索空间约束</td>
+<td>在更大数据集上对比加权 vs 非加权对接</td>
+<td>质量指标与对接成功无相关性</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>2</td>
+<td>移植-对接共识评分</td>
+<td>本文两种方法独立运行</td>
+<td>两种方法一致时结果更可靠</td>
+<td>增加共识机制</td>
+<td>计算移植与对接位姿的 RMSD，低于阈值时输出共识</td>
+<td>在 12 案例上比较共识 vs 单方法</td>
+<td>两种方法系统性偏差一致</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>3</td>
+<td>模板配体构象多样性采样</td>
+<td>移植法固定模板构象</td>
+<td>多构象模板可提高成功率</td>
+<td>扩展移植法</td>
+<td>从 PDB 收集同一配体多种结合构象，逐一移植并评分</td>
+<td>在构象变化大的案例上测试</td>
+<td>构象多样性不足或评分函数不敏感</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>4</td>
+<td>变异-配体互作扰动预测</td>
+<td>摘要提及变异解释但未展开</td>
+<td>配体结合位点变异影响可量化</td>
+<td>增加变异分析模块</td>
+<td>对错义变异位点计算配体接触变化</td>
+<td>与 ClinVar 注释对比</td>
+<td>变异效应与配体结合无强关联</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>5</td>
+<td>同源模型与扩散模型的混合管线</td>
+<td>Boltz-2 对比但未集成</td>
+<td>混合可兼顾速度与精度</td>
+<td>方法融合</td>
+<td>先用 Phyre2.2 快速建模，再用 Boltz-2 精修配体区域</td>
+<td>在 12 案例上对比混合 vs 单一方法</td>
+<td>精修引入新误差</td>
+<td>unverified</td>
+</tr>
+</tbody>
+</table>
+<p><strong>创新状态说明</strong>：所有候选均基于本文摘要的有限信息生成，未进行 prior art 检索，标记为 unverified。</p></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors report a new web server feature, Phyre2.2 Ligand, that predicts ligand poses within Phyre2.2 modelled protein structures using two approaches: template-based coordinate transplanting and AutoDock Vina docking. They claim accuracy assessment in 12 case studies, with comparisons to Boltz-2 and AlphaFill, and state free availability of the tool.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, case study details, or benchmark methodology are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, case study descriptions, accuracy metrics, statistical analyses, and any figures or tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially useful extension to a widely used protein structure prediction server. The two proposed approaches are conceptually straightforward and the comparison to existing tools is relevant. However, the abstract provides no quantitative evidence of accuracy, no description of the case study selection criteria, and no methodological detail on how the docking or transplanting was validated. The claims of accuracy and comparison to Boltz-2 and AlphaFill are therefore not assessable from the supplied material. The work may be of interest to the structural biology community, but the current evidence base is insufficient to evaluate its technical soundness or scientific contribution.</li>
+<li><strong>Who would be interested in the results, and why</strong> Structural biologists and bioinformaticians who use Phyre2 for protein structure prediction and need to model ligand binding, particularly for interpreting missense variants or preliminary drug docking studies. The free availability and integration into an established server would appeal to a broad user base, including those without advanced docking expertise.</li>
+<li><strong>Major strengths</strong> The tool addresses a practical need by extending a widely used server with ligand pose prediction. The dual approach, combining template transplanting and docking, offers flexibility. The comparison to Boltz-2 and AlphaFill is timely given the rise of diffusion-based methods. Free access including for commercial users is a notable strength.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The authors claim "We report the accuracy of modelling the protein/ligand complex in 12 case studies using both approaches and compare the results to using Boltz-2, a diffusion-based approach, and to AlphaFill, a transplanting approach."</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> No accuracy metrics, case study details, or comparison results are presented in the abstract. The reader cannot assess how well the methods performed, what metric was used (e.g., RMSD, docking score), or whether the comparison to Boltz-2 and AlphaFill was favorable.</li>
+<li><strong>Why it matters</strong> The central claim of the work is the accuracy of the new tool. Without quantitative results, the scientific contribution cannot be evaluated, and the claim is unsupported.</li>
+<li><strong>Resolution test</strong> Provide accuracy metrics for all 12 case studies, define the evaluation metric, and present the comparison results to Boltz-2 and AlphaFill in a table or figure.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological transparency</li>
+<li><strong>Claim pointer</strong> The abstract states "The first is transplanting the coordinates of the ligand from the template into the Phyre2.2 predicted structure. The second is to run AutoDock Vina and dock the ligand into the predicted structure."</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> No details are given on how the ligand is selected, how the template is chosen, how the docking search space is defined, or how the predicted structure is prepared for docking. These parameters critically affect the outcome and reproducibility.</li>
+<li><strong>Why it matters</strong> Without methodological detail, the results cannot be reproduced or compared fairly with other tools. The scientific validity of the approach depends on these choices.</li>
+<li><strong>Resolution test</strong> Describe the full protocol for both approaches, including input preparation, parameter settings, and any filtering or scoring steps.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scope of validation</li>
+<li><strong>Claim pointer</strong> The abstract implies the tool is generally applicable for ligand pose prediction in Phyre2.2 modelled structures.</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Concern</strong> Only 12 case studies are mentioned, with no indication of diversity in protein families, ligand types, or difficulty levels. The generalizability of the approach is unclear.</li>
+<li><strong>Why it matters</strong> A small and potentially biased case study set may not represent the range of real-world applications, limiting confidence in the tool's broad utility.</li>
+<li><strong>Resolution test</strong> Describe the selection criteria for the 12 case studies and discuss their diversity. If possible, include additional validation on a larger or more varied benchmark.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract wording</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The phrase "predict the location of a ligand" is vague. It is unclear whether this refers to the binding site, the exact pose, or both.</li>
+<li><strong>Required correction</strong> Clarify the output of the tool, for example, whether it predicts the binding pocket, the full atomic pose, or a ranked list of poses.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Accessibility</li>
+<li><strong>Affected element</strong> Web server description</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract states the web site is freely available but does not mention any usage limits, input size restrictions, or required user registration.</li>
+<li><strong>Required correction</strong> Add a brief note on any practical constraints for users, such as maximum protein size or number of jobs.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Comparison fairness</li>
+<li><strong>Affected element</strong> Comparison to Boltz-2 and AlphaFill</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> It is not stated whether the same 12 case studies were used for all methods, or whether the comparison was performed under identical conditions.</li>
+<li><strong>Required correction</strong> State explicitly that the same benchmark and evaluation protocol were applied to all methods.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 and R1-M2 are blocking. The absence of quantitative results and methodological detail means the core claims of accuracy and utility are not established from the provided evidence.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The combination of transplanting and docking within an established server is a modest incremental contribution, not a conceptual breakthrough. Scientific importance: Potentially useful for the structural biology community, but the importance depends on demonstrated accuracy, which is not shown. Interdisciplinary readership: The tool would interest structural biologists, bioinformaticians, and possibly medicinal chemists, but the abstract does not convey a broad interdisciplinary impact. Technical soundness: Not assessable from the abstract; the lack of methodological detail and quantitative results prevents evaluation. Readability for nonspecialists: The abstract is clear and accessible, but the absence of results limits its informative value for a general audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The work may be supportable if the full manuscript provides quantitative accuracy data, methodological transparency, and a fair comparison to existing tools. The abstract alone does not justify publication in a high-impact venue.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "accuracy of modelling the protein/ligand complex in 12 case studies" is unsupported because no accuracy data are provided.</li>
+<li>The implied superiority or equivalence of the approach compared to Boltz-2 and AlphaFill is not assessable.</li>
+<li>The general applicability of the tool to diverse ligand-protein systems is not supported by the described case study set.</li>
+<li>The statement that the tool "enables a user to predict the location of a ligand" is not validated by any example or performance metric.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

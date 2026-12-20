@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On the Compressibility of Domain-Specific AlphaFold Models: A Case Study in MHC-Peptide Structure Prediction. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>On the Compressibility of Domain-Specific AlphaFold Models: A Case Study in MHC-Peptide Structure Prediction.</h1>
+      <div class="meta">Kalitin, Dmytro; Beigi, Fatemeh Aslan; Glukhov, Ernest; Zhu, Yimin; Stepanenko, Darya; Averkava, Veranika; Jones, George; Simmerling, Carlos; Vajda, Sandor; Padhorny, Dzmitry; Kozakov, Dima</div>
+      <div class="meta muted">
+        
+        <span class="journal">Bioinformatics (Oxford, England)</span>
+        · 2026-12-16
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43194320/">原文</a>
+      </div>
+      <p class="one-liner">该文针对MHC-肽复合物结构预测，压缩领域特化AlphaFold模型（MHC-Fine Light），去除MSA依赖并减少Evoformer块，在保持高精度下显著降低计算成本，属于蛋白质结构预测的模型压缩与优化研究。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">MOTIVATION: Large protein structure prediction models such as AlphaFold 2 rely on extensive parameterization and Multiple Sequence Alignment (MSA) data, resulting in substantial computational costs. However, for structurally hyper-conserved protein families such as Major Histocompatibility Complex (MHC) proteins, much of this complexity may be unnecessary. We investigate whether domain-specific models can be substantially compressed while retaining high prediction accuracy. RESULTS: We introduce MHC-Fine Light, a compressed and lightweight model derived from MHC-Fine. By progressively noising MSA inputs, reducing MSA activations, and introducing skip connections, we developed a model that is fully independent of MSA data while maintaining strong predictive performance. Further reduction of the number of Evoformer blocks produced substantial computational gains. MHC-Fine Light reduces inference time by 50%, achieves a median peptide C alpha RMSD of 1.136 A, and produces 79.49% of predictions with an RMSD below 2 A. These results demonstrate that heavily compressed, domain-specific models can preserve high structural accuracy while substantially reducing computational requirements. AVAILABILITY AND IMPLEMENTATION: Code and model weights are available via Zenodo ( https://doi.org/10.5281/zenodo.19688392 ) and the repository on Bitbucket ( https://bitbucket.org/abc-group/mhc-fine/src/compressed/ ). SUPPLEMENTARY INFORMATION: Supplementary materials are available at Bioinformatics online.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">动机：大型蛋白质结构预测模型（如AlphaFold 2）依赖大量参数化和多序列比对（Multiple Sequence Alignment, MSA）数据，导致显著的计算成本。然而，对于结构高度保守的蛋白质家族（如主要组织相容性复合体（Major Histocompatibility Complex, MHC）蛋白），这种复杂性中的大部分可能是不必要的。我们研究领域特异性模型是否可以在保持高预测精度的同时被大幅压缩。结果：我们引入了MHC-Fine Light，一种源自MHC-Fine的压缩轻量级模型。通过逐步对MSA输入添加噪声、减少MSA激活以及引入跳跃连接，我们开发了一个完全独立于MSA数据且保持强预测性能的模型。进一步减少Evoformer块的数量带来了显著的计算增益。MHC-Fine Light将推理时间减少了50%，实现了中位肽Cα RMSD为1.136 Å，并产生了79.49%的RMSD低于2 Å的预测。这些结果表明，高度压缩的领域特异性模型可以在大幅降低计算需求的同时保持高结构精度。可用性和实现：代码和模型权重可通过Zenodo（ https://doi.org/10.5281/zenodo.19688392 ）和Bitbucket上的仓库（ https://bitbucket.org/abc-group/mhc-fine/src/compressed/ ）获取。补充信息：补充材料可在Bioinformatics在线获取。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：On the Compressibility of Domain-Specific AlphaFold Models: A Case Study in MHC-Peptide Structure Prediction</li>
+<li><strong>作者与单位</strong>：Kalitin, Dmytro; Beigi, Fatemeh Aslan; Glukhov, Ernest; Zhu, Yimin; Stepanenko, Darya; Averkava, Veranika; Jones, George; Simmerling, Carlos; Vajda, Sandor; Padhorny, Dzmitry; Kozakov, Dima（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Bioinformatics (Oxford, England)</li>
+<li><strong>年份</strong>：2026-12-16（在线发表日期）</li>
+<li><strong>论文类型</strong>：研究论文（方法学/模型压缩研究）</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 模型压缩 × 领域特化（MHC-肽段）</li>
+<li><strong>关键词</strong>：AlphaFold 2、模型压缩、MHC、肽段结构预测、MSA 无关、Evoformer</li>
+<li><strong>DOI/arXiv 号</strong>：10.1093/bioinformatics/btag703</li>
+<li><strong>代码</strong>：Zenodo (https://doi.org/10.5281/zenodo.19688392) 和 Bitbucket (https://bitbucket.org/abc-group/mhc-fine/src/compressed/)</li>
+<li><strong>数据</strong>：未提供（推测使用 MHC 相关数据集，具体未在摘要中说明）</li>
+<li><strong>阅读日期</strong>：2026-12-16</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构预测 × 模型压缩」交叉方向，针对结构高度保守的 MHC 蛋白家族，探索 AlphaFold 2 类模型在领域特化场景下的可压缩性。其核心贡献在于证明 MSA 依赖可被完全去除、Evoformer 块数可大幅缩减，同时保持高精度——这对本课题中「如何为特定蛋白家族构建轻量级、高效的结构预测/构象采样模型」具有直接参考价值。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>针对结构高度保守的 MHC 蛋白家族，通过渐进式噪声化 MSA 输入、减少 MSA 激活、引入 skip connections 并缩减 Evoformer 块数，将 MHC-Fine 压缩为完全 MSA 无关的 MHC-Fine Light，在保持中位肽段 Cα RMSD 1.136 Å 的同时将推理时间降低 50%。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：对于结构高度保守的蛋白家族（如 MHC），AlphaFold 2 类模型的复杂参数化和 MSA 依赖是否必要？能否在不显著损失精度的情况下大幅压缩模型？</li>
+<li><strong>为什么重要</strong>：AlphaFold 2 依赖大规模参数和 MSA 数据，计算成本高，限制了其在高通量、资源受限场景（如大规模 MHC-肽段筛选）中的应用。若能证明领域特化模型可被大幅压缩，将显著降低计算门槛。</li>
+<li><strong>现有方法为何不足</strong>：通用压缩方法（如蒸馏、剪枝）通常针对通用模型，未利用目标蛋白家族的结构保守性；且现有压缩研究多保留 MSA 依赖，未探索完全去除 MSA 的可行性。</li>
+<li><strong>精确研究问题</strong>：Can a domain-specific AlphaFold 2 model for MHC-peptide prediction be compressed to be fully MSA-independent and substantially smaller, while retaining high structural accuracy (median Cα RMSD &lt; 1.5 Å)?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络基于本文框架，未经外部核验）
+- <strong>阶段 1：通用大模型</strong>——AlphaFold 2 等依赖 Evoformer + MSA，精度高但计算昂贵。局限：资源消耗大，不适合高通量领域应用。
+- <strong>阶段 2：领域特化模型</strong>——MHC-Fine 等针对 MHC 家族微调，保留 AlphaFold 2 架构但利用领域知识。优点：精度提升；局限：仍依赖 MSA，计算成本未根本降低。
+- <strong>阶段 3：模型压缩</strong>——本文提出 MHC-Fine Light，通过渐进式 MSA 噪声化、减少 MSA 激活、引入 skip connections、缩减 Evoformer 块数，实现完全 MSA 无关的轻量模型。优点：推理时间减半，精度保持；局限：仅针对 MHC 家族，通用性未验证。
+- <strong>本文主张的位置</strong>：在「领域特化 × 模型压缩」交叉点，证明结构保守家族可大幅压缩且无需 MSA，为其他保守家族（如抗体、酶活性位点）提供可迁移范式。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算成本高</td>
+<td>AlphaFold 2 类模型推理慢、资源占用大</td>
+<td>大规模参数化 + MSA 数据处理</td>
+<td>摘要：substantial computational costs</td>
+</tr>
+<tr>
+<td>MSA 依赖</td>
+<td>模型需要 MSA 输入，增加预处理负担</td>
+<td>通用模型设计假设序列多样性信息必要</td>
+<td>摘要：rely on extensive parameterization and MSA data</td>
+</tr>
+<tr>
+<td>领域冗余</td>
+<td>对结构保守家族，通用模型复杂度可能不必要</td>
+<td>结构超保守家族（如 MHC）序列多样性低，MSA 信息冗余</td>
+<td>摘要：much of this complexity may be unnecessary</td>
+</tr>
+<tr>
+<td>精度-效率权衡</td>
+<td>压缩常伴随精度下降</td>
+<td>未利用领域结构约束</td>
+<td>本文通过渐进式压缩保持精度（中位 RMSD 1.136 Å）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：对 MHC-Fine 进行系统性压缩——渐进式噪声化 MSA 输入、减少 MSA 激活、引入 skip connections、缩减 Evoformer 块数，最终得到 MHC-Fine Light。</li>
+<li><strong>核心洞察</strong>：对于结构高度保守的蛋白家族，MSA 提供的序列多样性信息是冗余的；模型可通过结构先验（如 skip connections 保留关键特征）在无 MSA 条件下维持精度。压缩不是简单剪枝，而是针对领域特性重新设计信息流。</li>
+<li><strong>[Analysis] 可能的普适教训</strong>：领域特化模型的压缩应基于「结构保守性」这一先验，而非通用剪枝；MSA 无关化可能适用于其他超保守家族（如抗体框架区、组蛋白），但需验证序列多样性阈值。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：MHC 蛋白序列 + 肽段序列（无 MSA）</li>
+<li><strong>输出</strong>：肽段 Cα 坐标（结构预测）</li>
+<li><strong>模块</strong>：渐进式 MSA 噪声化 → 减少 MSA 激活 → 引入 skip connections → 缩减 Evoformer 块数</li>
+<li><strong>训练</strong>：基于 MHC-Fine 微调/重训练（具体细节未提供）</li>
+<li><strong>工具</strong>：AlphaFold 2 架构（Evoformer 变体）</li>
+<li><strong>反馈回路</strong>：未提供</li>
+<li><strong>假设</strong>：MHC 结构保守性使 MSA 信息冗余；skip connections 可补偿 Evoformer 块数减少带来的信息损失</li>
+<li><strong>流程</strong>：输入序列 → 无 MSA 的 Evoformer 编码（块数减少 + skip connections）→ 结构模块 → 输出肽段 Cα 坐标</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>渐进式 MSA 噪声化</td>
+<td>逐步增加 MSA 噪声，训练模型适应无 MSA 输入</td>
+<td>平滑过渡，避免精度骤降</td>
+<td>输入：带噪 MSA；输出：去噪表示</td>
+<td>摘要：progressively noising MSA inputs</td>
+<td>预期：直接去除 MSA 会导致精度下降（未实测）</td>
+</tr>
+<tr>
+<td>减少 MSA 激活</td>
+<td>降低 MSA 分支的激活强度</td>
+<td>减少 MSA 信息依赖</td>
+<td>输入：MSA 表示；输出：弱化激活</td>
+<td>摘要：reducing MSA activations</td>
+<td>预期：加速推理，但可能损失序列多样性信息</td>
+</tr>
+<tr>
+<td>Skip connections</td>
+<td>跨层连接保留早期特征</td>
+<td>补偿 Evoformer 块数减少的信息损失</td>
+<td>输入：前层特征；输出：后层特征融合</td>
+<td>摘要：introducing skip connections</td>
+<td>预期：维持精度，但增加内存（未实测）</td>
+</tr>
+<tr>
+<td>Evoformer 块数缩减</td>
+<td>减少堆叠块数</td>
+<td>降低计算量</td>
+<td>输入：特征；输出：编码表示</td>
+<td>摘要：reduction of Evoformer blocks</td>
+<td>实测：推理时间减 50%，精度保持（中位 RMSD 1.136 Å）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（摘要未提供具体公式）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供（推测为 MHC-肽段结构数据集，如 MHC-I/II 复合物）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：肽段 Cα RMSD（中位数 1.136 Å；&lt;2 Å 比例 79.49%）</li>
+<li><strong>基线</strong>：MHC-Fine（未压缩版本）</li>
+<li><strong>评测协议</strong>：未提供（推测为结构预测标准协议）</li>
+<li><strong>表格</strong>：
+| 实验 | 检验的 claim | 对比与条件 | 结果 | 支持的结论 | 不支持更强的结论 | 来源 |
+|------|-------------|------------|------|------------|------------------|------|
+| 渐进式 MSA 噪声化 | MSA 可被逐步去除 | 不同噪声水平 vs 原始 MSA | 未提供具体数值 | 支持 MSA 无关化可行性 | 未证明最优噪声策略 | 摘要 |
+| 减少 MSA 激活 | MSA 激活可被削减 | 不同激活水平 vs 原始 | 未提供具体数值 | 支持 MSA 依赖降低 | 未证明激活削减的极限 | 摘要 |
+| 引入 skip connections | 可补偿块数减少 | 有/无 skip connections | 未提供具体数值 | 支持 skip connections 必要性 | 未证明最优连接方式 | 摘要 |
+| 缩减 Evoformer 块数 | 块数可大幅减少 | 不同块数 vs 原始 | 推理时间减 50%，中位 RMSD 1.136 Å | 支持大幅压缩可行性 | 未证明最小块数阈值 | 摘要 |</li>
+</ul>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对 MHC-肽段结构预测，不涉及通用蛋白结构预测。</li>
+<li><strong>oracle/真值输入</strong>：无 MSA 输入，依赖序列本身。</li>
+<li><strong>端到端状态</strong>：模型为端到端结构预测，但训练细节未提供。</li>
+<li><strong>算力成本</strong>：推理时间减 50%，但训练成本未报告。</li>
+<li><strong>历史数据依赖</strong>：依赖 MHC 结构训练数据，未说明数据规模。</li>
+<li><strong>模型依赖</strong>：基于 AlphaFold 2 架构，未验证其他架构。</li>
+<li><strong>最难情形</strong>：未报告（如多肽长度变化、MHC 等位基因多样性）。</li>
+<li><strong>群体/领域边界</strong>：仅适用于 MHC 家族，其他保守家族需验证。</li>
+<li><strong>不确定性</strong>：未提供置信区间或误差分析。</li>
+<li><strong>有边界的复述</strong>：在 MHC-肽段预测任务中，通过渐进式压缩，模型可在无 MSA 条件下达到中位 Cα RMSD 1.136 Å，推理时间减半；但该结论仅适用于 MHC 家族，且未报告训练成本、数据规模及最差情况表现。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。
+<strong>作者提及的相关约束</strong>（非正式局限）：
+- 模型仅针对 MHC 家族，通用性未验证。
+- 压缩策略（噪声化、激活削减、skip connections）的具体最优参数未报告。
+- 训练成本未提及，可能仍较高。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅报告中位 RMSD 和 &lt;2 Å 比例</td>
+<td>可能掩盖长尾失败案例（如特定肽段长度或等位基因）</td>
+<td>影响模型在真实筛选中的可靠性</td>
+<td>要求作者提供 RMSD 分布、按肽段长度/等位基因分层分析</td>
+<td>摘要仅给汇总指标</td>
+</tr>
+<tr>
+<td>未报告训练成本</td>
+<td>压缩可能仅降低推理成本，训练仍昂贵</td>
+<td>影响「轻量」主张的完整性</td>
+<td>要求报告训练时间、GPU 小时数</td>
+<td>摘要未提及训练</td>
+</tr>
+<tr>
+<td>未与通用压缩方法对比</td>
+<td>无法判断领域特化压缩是否优于通用剪枝/蒸馏</td>
+<td>影响方法新颖性论证</td>
+<td>与 DeepSpeed、蒸馏等对比</td>
+<td>摘要未提供对比</td>
+</tr>
+<tr>
+<td>未报告数据规模</td>
+<td>若训练数据小，精度可能依赖特定数据集</td>
+<td>影响泛化性结论</td>
+<td>要求报告训练/测试集划分及规模</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>未说明 MSA 噪声化的具体策略</td>
+<td>渐进式噪声化的实现细节可能影响可复现性</td>
+<td>影响方法迁移</td>
+<td>要求提供伪代码或超参数</td>
+<td>摘要仅描述概念</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>MSA 无关化策略</strong>：对于结构保守家族，可通过渐进式噪声化训练实现 MSA 无关，可迁移至其他保守蛋白（如抗体、酶）的结构预测。
+2. <strong>Skip connections 的补偿作用</strong>：在减少 Evoformer 块数时，skip connections 可维持精度，提示在模型压缩中应保留跨层信息流。
+3. <strong>领域特化压缩范式</strong>：先识别结构保守性，再针对性削减冗余模块（MSA、块数），而非通用剪枝。
+4. <strong>评估指标选择</strong>：中位 RMSD 和 &lt;2 Å 比例是肽段结构预测的关键指标，但需补充分布分析。
+5. <strong>推理效率优化</strong>：50% 推理时间缩减对高通量 MHC-肽段筛选（如免疫治疗靶点发现）有直接价值。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似</strong>：与 AlphaFold 2 蒸馏/剪枝研究（如 AF2 轻量版）相关，但本文强调领域特化而非通用压缩。</li>
+<li><strong>组合</strong>：可与「MHC-肽段对接」方法（如 NetMHCpan、DockTope）结合，作为结构生成模块。</li>
+<li><strong>冲突</strong>：与「MSA 对 AlphaFold 精度至关重要」的普遍认知形成对比，提示结构保守性可替代 MSA 信息。</li>
+<li><strong>可迁移领域</strong>：抗体-抗原结构预测、酶-底物复合物建模、膜蛋白保守域预测。</li>
+<li><strong>候选方向</strong>：将 MHC-Fine Light 的压缩策略应用于其他 AlphaFold 变体（如 AlphaFold 3 的领域特化版本）。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：
+1. <strong>名称</strong>：通用保守家族压缩框架（Generalized Conservative Family Compression, GCFC）
+   - <strong>来源局限/观察</strong>：本文仅验证 MHC，未提供通用方法。
+   - <strong>核心假设</strong>：结构保守性（以序列同源性或结构 RMSD 衡量）可预测 MSA 无关化的可行性。
+   - <strong>初步方法</strong>：对多个保守家族（抗体、组蛋白、G 蛋白）应用渐进式噪声化 + 块数缩减，建立「保守性-压缩率-精度」关系曲线。
+   - <strong>验证方式</strong>：跨家族基准测试，对比压缩前后精度与推理时间。
+   - <strong>可能的失败模式</strong>：保守性阈值不明确，或某些家族仍需 MSA 信息。
+   - <strong>创新状态</strong>：unverified。</p>
+<ol start="2">
+<li>
+<p><strong>名称</strong>：Skip Connection 补偿机制分析
+   - <strong>来源局限/观察</strong>：本文引入 skip connections 但未分析其作用机制。
+   - <strong>核心假设</strong>：skip connections 通过保留浅层结构特征（如二级结构偏好）补偿深层块数减少。
+   - <strong>初步方法</strong>：消融实验 + 特征可视化，比较有/无 skip connections 的中间表示。
+   - <strong>验证方式</strong>：分析特征相似性（CKA）和结构输出差异。
+   - <strong>可能的失败模式</strong>：skip connections 仅起正则化作用，无特定补偿机制。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：MHC-Fine Light 在高通量筛选中的应用
+   - <strong>来源局限/观察</strong>：推理时间减半，但未展示实际筛选场景。
+   - <strong>核心假设</strong>：MHC-Fine Light 可在全外显子组规模下进行肽段-等位基因结合筛选。
+   - <strong>初步方法</strong>：集成到现有筛选流程（如 pMHC 亲和力预测），评估吞吐量。
+   - <strong>验证方式</strong>：与 MHC-Fine 对比筛选通量、假阳性率。
+   - <strong>可能的失败模式</strong>：精度在长肽段或稀有等位基因上下降。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：MSA 无关化的理论边界
+   - <strong>来源局限/观察</strong>：本文未讨论 MSA 无关化的适用条件。
+   - <strong>核心假设</strong>：存在序列多样性阈值，低于该阈值时 MSA 无关化可行。
+   - <strong>初步方法</strong>：对 MHC 家族不同亚型（MHC-I/II）及突变体进行系统测试。
+   - <strong>验证方式</strong>：绘制「序列熵-精度损失」曲线。
+   - <strong>可能的失败模式</strong>：阈值因蛋白家族而异，难以通用。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no full text, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose that domain-specific protein structure prediction models, exemplified by MHC-Fine Light derived from MHC-Fine, can be substantially compressed via MSA input noising, reduced MSA activations, and skip connections, achieving MSA independence, 50% inference time reduction, and high structural accuracy (median peptide C-alpha RMSD 1.136 A, 79.49% predictions below 2 A RMSD)</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no methodological details, quantitative comparisons, or validation data beyond the reported metrics</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, supplementary information, code repository contents, and benchmark definitions</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially valuable concept, namely that domain-specific compression of large structure prediction models is feasible without major accuracy loss. However, the evidence provided is insufficient to evaluate the validity, generalizability, or technical soundness of the claims. Key methodological details, baseline comparisons, and statistical rigor are absent. The reported metrics are promising but cannot be independently assessed from the abstract alone.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians working on protein structure prediction, particularly those focused on MHC-peptide interactions for immunology and vaccine design. Researchers developing lightweight or resource-efficient deep learning models for biomedical applications would also find the compression strategy relevant. The potential for reduced computational cost without sacrificing accuracy could appeal to labs with limited GPU resources.</li>
+<li><strong>Major strengths</strong> The core idea is timely and practically motivated, addressing a real bottleneck in applying large models to high-throughput or resource-constrained settings. The reported performance metrics, if reproducible, suggest that substantial compression is achievable for a hyper-conserved protein family. The explicit goal of MSA independence is a clear and testable design objective.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The claim that MHC-Fine Light "maintains strong predictive performance" and achieves "median peptide C-alpha RMSD of 1.136 A" with "79.49% of predictions with an RMSD below 2 A"</li>
+<li><strong>Evidence pointer</strong> Abstract results section; location not provided</li>
+<li><strong>Concern</strong> The abstract provides no baseline comparison. It is unclear how these metrics compare to the original MHC-Fine model, AlphaFold 2, or other state-of-the-art MHC-peptide predictors. Without a baseline, the claim of "maintaining" performance is unsubstantiated.</li>
+<li><strong>Why it matters</strong> The central thesis is that compression does not sacrifice accuracy. This can only be demonstrated relative to an uncompressed reference. The absence of such comparison makes the primary claim untestable from the provided material.</li>
+<li><strong>Resolution test</strong> Provide a table or figure comparing MHC-Fine Light against MHC-Fine and at least one external baseline on the same test set, including RMSD distributions, median values, and fraction below 2 A, with statistical significance tests.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility and methodology</li>
+<li><strong>Claim pointer</strong> The claim that "progressively noising MSA inputs, reducing MSA activations, and introducing skip connections" led to a model "fully independent of MSA data"</li>
+<li><strong>Evidence pointer</strong> Abstract methods description; location not provided</li>
+<li><strong>Concern</strong> The abstract does not specify how MSA independence was achieved or validated. For example, it is unclear whether the model was trained without MSA from the start, or whether MSA inputs were ablated post-training. The noising procedure and activation reduction are described only qualitatively.</li>
+<li><strong>Why it matters</strong> MSA independence is a key claimed innovation. Without a clear description of the training and inference protocol, the claim cannot be reproduced or verified. This is a fundamental methodological gap.</li>
+<li><strong>Resolution test</strong> In the full methods, specify the exact noising schedule, the architecture changes (e.g., which activations were reduced and by what factor), and the procedure for removing MSA inputs at inference. Provide ablation results showing the contribution of each modification.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Generalizability and scope</li>
+<li><strong>Claim pointer</strong> The claim that "heavily compressed, domain-specific models can preserve high structural accuracy" as a general statement</li>
+<li><strong>Evidence pointer</strong> Abstract results and conclusion; location not provided</li>
+<li><strong>Concern</strong> The abstract only evaluates a single model on a single protein family (MHC). The generalization to other "structurally hyper-conserved protein families" is asserted but not demonstrated. The choice of evaluation metrics (C-alpha RMSD) may not capture full structural quality.</li>
+<li><strong>Why it matters</strong> The conclusion is framed as a general principle, but the evidence is limited to one case study. Overgeneralization without broader validation weakens the scientific claim.</li>
+<li><strong>Resolution test</strong> Either temper the conclusion to be specific to MHC, or provide additional case studies on at least one other hyper-conserved family with comparable metrics.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of reporting</li>
+<li><strong>Affected element</strong> Inference time reduction claim</li>
+<li><strong>Evidence pointer</strong> Abstract results section; location not provided</li>
+<li><strong>Issue</strong> The abstract states "reduces inference time by 50%" but does not specify the hardware, batch size, sequence length, or comparison baseline for this measurement.</li>
+<li><strong>Required correction</strong> Specify the exact benchmarking conditions and the reference model used for the 50% reduction.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical rigor</li>
+<li><strong>Affected element</strong> RMSD metrics</li>
+<li><strong>Evidence pointer</strong> Abstract results section; location not provided</li>
+<li><strong>Issue</strong> The median RMSD and fraction below 2 A are reported as point estimates without confidence intervals or number of test cases.</li>
+<li><strong>Required correction</strong> Report the number of test structures and provide confidence intervals or standard deviations for the metrics.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Availability</li>
+<li><strong>Affected element</strong> Code and model access</li>
+<li><strong>Evidence pointer</strong> Availability section; location not provided</li>
+<li><strong>Issue</strong> The Zenodo DOI and Bitbucket repository are mentioned, but it is not stated whether the code is open-source licensed, whether the model weights are fully downloadable, or whether a usage guide is provided.</li>
+<li><strong>Required correction</strong> Clarify the license, provide a direct link to the model weights, and state whether a minimal usage example is included.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (missing baseline comparison), R1-M2 (insufficient methodological detail for MSA independence), R1-M3 (overgeneralization beyond the single case study)</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is moderate, as the concept of model compression is not new, but applying it to domain-specific structure prediction with MSA independence is a novel angle. Scientific importance is potentially high for practical applications, but the current evidence does not establish a broad impact. Interdisciplinary readership is plausible, given the intersection of machine learning, structural biology, and immunology. Technical soundness cannot be assessed from the abstract due to missing methodological and comparative details. Readability for nonspecialists is adequate, as the abstract is concise and avoids excessive jargon, though terms like "Evoformer blocks" may require context for a general audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract is promising but lacks the necessary comparative and methodological detail to support the central claims. A revised submission with full methods, baseline comparisons, and statistical validation could change this assessment.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that MHC-Fine Light "maintains strong predictive performance" is unsupported without baseline comparison.</li>
+<li>The claim of "fully independent of MSA data" is unverifiable without a detailed description of the training and inference protocol.</li>
+<li>The general conclusion about "heavily compressed, domain-specific models" is unsupported beyond the single MHC case study.</li>
+<li>The 50% inference time reduction is not contextualized with benchmarking conditions.</li>
+<li>The reported RMSD metrics lack statistical confidence intervals and test set size.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

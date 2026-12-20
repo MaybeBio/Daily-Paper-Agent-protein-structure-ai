@@ -1,0 +1,88 @@
+## Review setup
+- **Input scope** Full manuscript text, including abstract, introduction, methods, results, discussion, and conclusion sections. Figures and tables are referenced but not fully visible in the provided material.
+- **Assessment boundary** This review evaluates the scientific claims, methodological rigor, and interpretive validity of the study as presented in the manuscript text. It does not assess the quality of figures or supplementary materials beyond what is described in the text.
+- **Shared manuscript claim summary** The authors claim that glyphosate tolerance in four Egyptian sugarcane cultivars is mediated by multi-target toxicity beyond EPSPS, that transcriptional EPSPS upregulation does not predict tolerance, and that cultivar G2005-47 is the most tolerant due to a hypothesized protein-level mechanism.
+- **Visible evidence base** The manuscript provides biochemical data (chlorophyll, carotenoid, proline), qRT-PCR expression data, and molecular docking results against 97 AlphaFold-derived protein structures. Statistical analyses are described for both physiological and expression data.
+- **Missing materials affecting confidence** Figures 1-9, Supplementary Tables S-ANOVA, SX, SY, Supplementary Figures S1-S2, and Supplementary Materials 1-3 are referenced but not provided. Raw data files, primer validation details, and docking output files are not available for independent verification.
+
+## Reviewer
+- **Overall assessment** This manuscript addresses a relevant agronomic question with an integrative approach combining physiology, gene expression, and computational docking. The study design is logical and the data presentation is generally clear. However, several methodological limitations substantially weaken the strength of the conclusions. The docking analysis lacks experimental validation and uses a non-standard approach without redocking benchmarks. The qRT-PCR data show high within-cell variability that undermines the statistical power of key comparisons. The operational definition of tolerance is limited to pigment and proline maintenance without growth or viability endpoints. The central claim that G2005-47 tolerance is mediated by a protein-level mechanism is presented as a hypothesis but is not directly tested. The manuscript would benefit from additional validation steps and a more cautious framing of the conclusions relative to the evidence provided.
+- **Who would be interested in the results, and why** Agronomists and sugarcane breeders in Egypt and other glyphosate-using regions would find the cultivar ranking useful for selection decisions. Researchers studying non-transgenic herbicide tolerance mechanisms would be interested in the multi-target docking predictions and the observation that transcriptional responses do not correlate with tolerance. The study also has relevance for those working on sustainable weed management in sugarcane systems.
+- **Major strengths** The integration of three analytical tiers (physiology, gene expression, docking) within a single controlled experimental framework is commendable. The study addresses a genuine knowledge gap for non-GMO sugarcane cultivars. The authors are transparent about several limitations, including the lack of direct growth endpoints and the need for field validation. The docking screen against the full proteome is a comprehensive approach that goes beyond single-target analyses.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness of molecular docking methodology
+  - **Claim pointer** The authors claim that molecular docking predicted EPSPS as the primary glyphosate target and identified secondary targets including ATP synthase, RuBisCO, Cytochrome f, and 6-phosphofructokinase, supporting a multi-target mode of toxicity.
+  - **Evidence pointer** Methods section "Molecular docking analysis"; Results section "Identification of the primary binding target"; Table 1; Figures 1-2
+  - **Concern** The docking methodology lacks critical validation steps. The authors used QuickVina-2 with CB-Dock2-predicted binding sites but did not perform redocking against an experimentally resolved EPSPS-ligand complex to validate pose prediction accuracy. No pose-RMSD or equivalent benchmark metric is reported. The authors acknowledge this limitation in the Discussion, but the absence of validation means the predicted binding affinities and interaction networks cannot be considered reliable. Furthermore, the docking scores for secondary targets (e.g., -5.3 to -5.8 kcal/mol) are close to the EPSPS score (-6.0 kcal/mol), and the authors do not provide statistical or energetic criteria to distinguish meaningful off-target binding from non-specific interactions. The claim of a "multi-target mode of toxicity" is therefore not supported by the evidence presented.
+  - **Why it matters** The multi-target toxicity model is a central conclusion of the study and has implications for resistance management strategies. If the docking predictions are not validated, the secondary target claims are speculative and could mislead future research directions.
+  - **Resolution test** The authors should perform redocking validation against an experimentally resolved plant EPSPS-glyphosate complex and report pose-RMSD values. They should also provide a statistical threshold or energy-based criterion for defining meaningful binding interactions, and ideally validate at least one secondary target prediction with an independent method such as surface plasmon resonance or enzymatic inhibition assay.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical robustness of gene expression data
+  - **Claim pointer** The authors claim that G2005-47 showed no significant changes in EPSPS1 expression across all glyphosate concentrations, and that G2004-26 showed significant upregulation at 0.4 mM but remained susceptible at higher doses.
+  - **Evidence pointer** Methods section "RNA extraction and qRT-PCR analysis"; Results section "Differential expression of native EPSPS1 under glyphosate stress"; Table 3; Figures 6-9
+  - **Concern** The qRT-PCR data exhibit extremely high within-cell variability, as acknowledged by the authors in the description of Figure 9. For example, the standard error of the mean for G2003-47 at 0.4 mM is 1.92 on a log2 scale, which corresponds to a fold-change uncertainty of nearly 4-fold. The authors pooled data across three time points (Days 5, 10, 15) and treated them as replicate-level observations, which conflates temporal variation with biological replication. This approach inflates the apparent sample size while not providing true independent replication at any single time point. The three-way ANOVA is described, but the degrees of freedom and effect sizes are not reported, making it impossible to assess whether the analysis was adequately powered. The non-significant result for G2005-47 could reflect a true absence of transcriptional response or simply insufficient statistical power.
+  - **Why it matters** The conclusion that transcriptional upregulation does not predict tolerance is based on a comparison between G2005-47 (no response) and G2004-26 (response but susceptible). If the expression data are too variable to detect meaningful differences, this conclusion is not robust.
+  - **Resolution test** The authors should report the number of biological replicates per time point, the within-time-point variability, and the results of the three-way ANOVA including F-statistics and degrees of freedom. They should either analyze each time point separately or justify the pooling approach with a formal statistical test for time-concentration interaction. Ideally, they should increase biological replication or use a more sensitive normalization strategy with multiple reference genes.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validity of tolerance classification
+  - **Claim pointer** The authors claim that G2005-47 is the most glyphosate-tolerant cultivar based on pigment homeostasis and stable EPSPS1 expression, and that G2003-47 is the most susceptible.
+  - **Evidence pointer** Methods section "Experimental design and glyphosate application"; Results section "Biochemical responses to glyphosate treatment"; Table 2; Figures 3-5
+  - **Concern** The operational definition of tolerance is limited to maintenance of photosynthetic pigments and attenuation of proline depletion. No growth, biomass, survival, or visible injury endpoints were measured. The authors acknowledge this limitation in the Discussion, but the classification of G2005-47 as "most tolerant" and G2003-47 as "most susceptible" is based entirely on these indirect biochemical proxies. The hormetic-like response in GT54-9, with increased pigments at low doses, is interpreted as a stress-priming response, but this interpretation is speculative without supporting physiological data. The absence of a direct fitness or viability measure means the agronomic relevance of the tolerance ranking is unclear.
+  - **Why it matters** The practical recommendation that G2005-47 is best suited for environments with glyphosate exposure is a key translational claim. If the biochemical proxies do not correlate with actual plant performance under glyphosate stress, this recommendation could be misleading.
+  - **Resolution test** The authors should include growth-based endpoints such as fresh weight, dry weight, shoot length, or survival rate in their experimental design. Alternatively, they should temper the tolerance classification and explicitly state that the ranking is based on biochemical proxies only, pending field validation.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability of findings
+  - **Claim pointer** The authors claim that their findings provide "molecular evidence to guide cultivar selection and inform sustainable herbicide management practices" in Egyptian sugarcane.
+  - **Evidence pointer** Discussion section "Implications for cultivar selection and herbicide management"; Conclusion
+  - **Concern** The study was conducted under controlled tissue culture conditions with a single glyphosate formulation and a limited set of concentrations. The authors acknowledge that field validation is needed, but the translational claims in the conclusion are stated with more confidence than the evidence supports. Tissue culture conditions do not replicate field soil, light, temperature, or weed competition dynamics. The glyphosate formulation was characterized, which is commendable, but the relevance to commercial application rates and spray conditions is not established.
+  - **Why it matters** The practical value of the study depends on whether the tissue culture results translate to field performance. Overstated translational claims could lead to inappropriate cultivar recommendations.
+  - **Resolution test** The authors should either include preliminary field or greenhouse data or substantially temper the translational claims in the conclusion, explicitly stating that field validation is required before any agronomic recommendations can be made.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of hypothesis framing
+  - **Affected element** Introduction, final paragraph
+  - **Evidence pointer** Introduction, "The present study was therefore designed..."
+  - **Issue** The hypotheses are phrased as questions ("whether...") rather than as testable predictions. The second hypothesis predicts weaker binding affinity in tolerant cultivars, but the docking results are not stratified by cultivar, so this hypothesis is not directly tested.
+  - **Required correction** Reframe the hypotheses as clear, falsifiable predictions. Clarify whether the docking analysis was performed on cultivar-specific EPSPS sequences or a single reference sequence, and if the latter, state that the structural hypothesis is not directly tested by the docking data.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Methods section "Statistical analysis"
+  - **Evidence pointer** Methods, "Statistical analysis"
+  - **Issue** The statistical methods are described but key details are missing, including the number of replicates, the software version for Python packages, and the specific post-hoc tests used after ANOVA.
+  - **Required correction** Provide complete statistical reporting, including sample sizes, degrees of freedom, effect sizes, and the specific post-hoc test used.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Primer validation
+  - **Affected element** Methods section "RNA extraction and qRT-PCR analysis"
+  - **Evidence pointer** Methods, "RNA extraction and qRT-PCR analysis"
+  - **Concern** The qRT-PCR primers were adapted from a published assay for transgenic sugarcane, and the in silico specificity check did not confirm a match to native Saccharum EPSPS sequences. The authors acknowledge this in the Discussion, but the Methods section does not describe any wet-lab validation such as gel electrophoresis of PCR products or sequencing of amplicons.
+  - **Required correction** Describe any wet-lab validation performed, or state explicitly that amplicon identity was not confirmed and that this is a limitation.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Figure accessibility
+  - **Affected element** Figures 1-9
+  - **Evidence pointer** Results section
+  - **Concern** The figures are referenced but not visible in the provided material. Based on the text descriptions, some figures appear to contain multiple panels with complex information that may be difficult to interpret without clear labeling.
+  - **Required correction** Ensure all figure panels are clearly labeled and that figure legends provide sufficient detail for independent interpretation.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (docking validation), R1-M2 (statistical robustness of qRT-PCR), R1-M3 (absence of growth-based tolerance endpoints). These three issues collectively prevent the manuscript from establishing its central claims.
+- **Assessment against Nature-style criteria** Originality: Moderate. The integration of approaches is somewhat novel for non-GMO sugarcane, but the individual methods are well-established. Scientific importance: Moderate. The findings are relevant to regional agriculture but do not fundamentally advance understanding of glyphosate tolerance mechanisms. Interdisciplinary readership: Limited. The study will primarily interest agronomists and plant biologists; the docking component is not sufficiently validated to attract computational biology readers. Technical soundness: Weak. The docking methodology lacks validation, and the qRT-PCR data show high variability that undermines key comparisons. Readability for nonspecialists: Adequate. The manuscript is generally well-written and accessible, though some sections are dense.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript addresses a relevant question and has a logical structure, but the central claims are not supported by the evidence as presented. Major revisions addressing the docking validation, statistical robustness, and inclusion of growth-based endpoints are required before the case can be established.
+
+## Risk / unsupported claims
+- The claim of a "multi-target mode of toxicity" is unsupported due to lack of docking validation and absence of statistical criteria for defining meaningful off-target interactions.
+- The classification of G2005-47 as "most tolerant" and G2003-47 as "most susceptible" is based solely on biochemical proxies without growth or viability endpoints, making the agronomic relevance unsubstantiated.
+- The hypothesis that G2005-47 tolerance reflects a "structural or post-translational" mechanism is presented as a conclusion in the abstract and conclusion sections but is explicitly acknowledged in the Discussion as untested.
+- The translational claim that findings "equip Egyptian agronomists and sugarcane growers with molecular evidence for evidence-based cultivar selection" is overstated given the tissue culture conditions and lack of field validation.
+- The statement that "proline declined rather than accumulating" is interpreted as evidence against osmolyte-based defense, but the authors acknowledge that proteolysis or nitrogen disturbance cannot be excluded, making the mechanistic interpretation uncertain.
+- The claim that GT54-9 exhibits a "hormetic-like" response is speculative without dose-response curve analysis or statistical testing for hormesis.

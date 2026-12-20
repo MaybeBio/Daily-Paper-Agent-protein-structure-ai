@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RiboLoop: A parameter-efficient and interpretable RNA foundation Model. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>RiboLoop: A parameter-efficient and interpretable RNA foundation Model.</h1>
+      <div class="meta">Zhang, Jiahao; Jiang, Shiyu; Xu, Xinyue; Ding, Jiayuan; Wang, Hao; Guizani, Mohsen; Fakhreddine; Karray; Song, Le; Li, Chenglong; Weller, Adrian; Li, Yanjun; Hu, Lijie</div>
+      <div class="meta muted">
+        
+        <span class="journal">ArXiv</span>
+        · 2026-12-17
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43200908/">原文</a>
+      </div>
+      <p class="one-liner">该文提出参数高效的RNA基础模型RiboLoop，用于RNA结构、功能与相互作用预测，虽对象为RNA而非蛋白质，但其循环共享Transformer层和稀疏自编码器可解释性分析框架对蛋白质结构预测与表征学习具有可迁移的启发价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">RNA language models learn from unlabeled sequences to predict RNA structure, interactions, and function. However, how these different types of biological information emerge during computation remains unclear. Here, we introduce RiboLoop, a family of RNA foundation models that repeatedly apply shared Transformer layers, enabling greater computational depth without additional parameters while allowing representations traceable across successive loops. Across 31 non-coding RNA assays, RiboLoop models ranked first and second overall in zero-shot prediction of mutation effects on RNA activity. The top-ranked RiboLoop model outperformed Evo 2 (40B) using approximately 1/260 as many parameters while maintaining high inference throughput. With identical small predictors trained on each model&#39;s frozen representations, RiboLoop predicted secondary structure best on three of four standard test sets, and led in protein-binding prediction (22 data sets), non-coding RNA classification, and splicing-event prediction. Beyond performance, sparse autoencoder analyses identified features associated with RNA function, structure, and molecular interactions. Tracing representations across loops further revealed distinct computational trajectories: RNA function predictions approached final performance within the first few loops, whereas secondary structure predictions improved more gradually. Results establish that RiboLoop is parameter-efficient for RNA property prediction and for investigating how functional and structural information emerges through iterative computation, with potential in drug discovery and therapeutic design.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">RNA语言模型从未标记序列中学习以预测RNA结构、相互作用和功能。然而，这些不同类型的生物信息在计算过程中如何涌现仍不清楚。在此，我们引入RiboLoop，一个RNA基础模型家族，它重复应用共享的Transformer层，从而在不增加参数的情况下实现更大的计算深度，同时使表示能够在连续循环中可追踪。在31项非编码RNA检测中，RiboLoop模型在RNA活性突变效应的零样本预测中总体排名第一和第二。排名最高的RiboLoop模型以约1/260的参数数量超越了Evo 2（40B），同时保持了高推理吞吐量。使用在每个模型冻结表示上训练的相同小型预测器，RiboLoop在四个标准测试集中的三个上最佳预测了二级结构，并在蛋白质结合预测（22个数据集）、非编码RNA分类和剪接事件预测中领先。除性能外，稀疏自编码器分析识别了与RNA功能、结构和分子相互作用相关的特征。跨循环追踪表示进一步揭示了不同的计算轨迹：RNA功能预测在前几个循环内接近最终性能，而二级结构预测则更渐进地改善。结果表明，RiboLoop在RNA性质预测以及研究功能和结构信息如何通过迭代计算涌现方面具有参数效率，并在药物发现和治疗设计中有潜在应用。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：RiboLoop: A parameter-efficient and interpretable RNA foundation Model</li>
+<li><strong>作者</strong>：Zhang, Jiahao; Jiang, Shiyu; Xu, Xinyue; Ding, Jiayuan; Wang, Hao; Guizani, Mohsen; Fakhreddine; Karray; Song, Le; Li, Chenglong; Weller, Adrian; Li, Yanjun; Hu, Lijie</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：ArXiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-17</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 基准评估）</li>
+<li><strong>领域</strong>：RNA 基础模型、RNA 结构/功能预测、可解释性</li>
+<li><strong>关键词</strong>：RNA foundation model、parameter-efficient、interpretability、sparse autoencoder、secondary structure、protein-binding、zero-shot prediction</li>
+<li><strong>DOI/arXiv 号</strong>：DOI: 43200908；URL: https://pubmed.ncbi.nlm.nih.gov/43200908/</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：31 个非编码 RNA 数据集、4 个二级结构标准测试集、22 个蛋白结合数据集（具体名称未提供）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「RNA 结构/功能预测 × 深度学习基础模型」方向，核心创新在于参数高效的循环共享层架构（recurrent shared layers）与可解释性分析（sparse autoencoder + 跨循环表征追踪）。对蛋白质结构计算研究的可迁移点在于：共享层循环计算策略（类似深度绑定但参数不增）、表征可追踪性设计、以及用稀疏自编码器解析模型内部特征与结构/功能信息的对应关系。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>RiboLoop 通过反复应用共享 Transformer 层（增加计算深度而不增加参数），在 31 个非编码 RNA 零样本突变效应预测中排名第一/第二，并以约 1/260 的参数超越 Evo 2 (40B)，同时用稀疏自编码器和跨循环追踪揭示了 RNA 功能与结构信息在迭代计算中的不同涌现轨迹。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：RNA 语言模型虽然能预测结构、相互作用和功能，但不同生物信息类型在模型计算过程中如何涌现（emerge）仍不清楚；同时现有模型参数规模巨大，推理成本高。</li>
+<li><strong>为什么重要</strong>：理解信息涌现机制有助于设计更可解释、更高效的生物基础模型；参数效率直接影响模型在资源受限场景（如药物发现、临床）中的可用性。</li>
+<li><strong>现有方法为何不足</strong>：现有 RNA 基础模型（如 Evo 2、RNA-FM 等）多为深层堆叠 Transformer，参数规模大、推理开销高，且内部表征难以追踪——信息在深层中如何逐步形成缺乏可解释性工具。</li>
+<li><strong>精确研究问题</strong>：Can a parameter-efficient RNA foundation model with shared recurrent layers achieve competitive performance across diverse RNA prediction tasks while enabling interpretable tracing of how functional and structural information emerges through iterative computation?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络为「仅本文框架」——基于本文引言与相关工作推断，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期序列编码</td>
+<td>one-hot、k-mer 统计</td>
+<td>简单</td>
+<td>无上下文语义</td>
+<td>—</td>
+</tr>
+<tr>
+<td>浅层深度学习</td>
+<td>CNN、LSTM 用于 RNA 二级结构/结合位点预测</td>
+<td>捕捉局部模式</td>
+<td>长程依赖弱</td>
+<td>—</td>
+</tr>
+<tr>
+<td>预训练语言模型</td>
+<td>RNA-FM、DNABERT、Evo 2</td>
+<td>从无标注序列学习通用表征</td>
+<td>参数巨大、推理贵、内部不可解释</td>
+<td>本文主张：共享层循环可在不增参数下加深计算</td>
+</tr>
+<tr>
+<td>可解释性分析</td>
+<td>attention 可视化、probing</td>
+<td>部分揭示内部表征</td>
+<td>难以追踪跨层信息流</td>
+<td>本文主张：跨循环追踪 + 稀疏自编码器可解析功能/结构涌现轨迹</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数规模爆炸</td>
+<td>现有 RNA 基础模型（如 Evo 2 40B）参数巨大，推理成本高</td>
+<td>深层堆叠 Transformer 每层独立参数</td>
+<td>Abstract: "outperformed Evo 2 (40B) using approximately 1/260 as many parameters"</td>
+</tr>
+<tr>
+<td>内部表征不可解释</td>
+<td>无法知道模型在哪些计算步骤中编码了功能或结构信息</td>
+<td>深层网络信息流难以逐层追踪</td>
+<td>Abstract: "how these different types of biological information emerge during computation remains unclear"</td>
+</tr>
+<tr>
+<td>功能与结构信息涌现速度不同</td>
+<td>不同任务对计算深度的需求不同</td>
+<td>未提供明确机制解释</td>
+<td>Abstract: "function predictions approached final performance within the first few loops, whereas secondary structure predictions improved more gradually"</td>
+</tr>
+<tr>
+<td>零样本泛化不足</td>
+<td>突变效应预测需要大量标注数据</td>
+<td>未提供明确解释</td>
+<td>Abstract: "zero-shot prediction of mutation effects on RNA activity" 作为核心评估场景</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：RiboLoop 是一族 RNA 基础模型，核心架构是反复应用共享的 Transformer 层（"loops"），即同一组参数被多次循环使用，从而在不增加参数量的情况下增加计算深度。训练后，用稀疏自编码器（sparse autoencoder）分析内部特征，并追踪表征在 successive loops 中的变化轨迹。</p>
+<p><strong>2) 核心洞察</strong>：共享层循环使得模型的计算深度与参数规模解耦——深度增加不带来参数增长；同时，由于每一 loop 使用相同参数，表征在不同 loop 之间天然可比较、可追踪，这为理解信息如何逐步涌现提供了窗口。作者发现功能信息在前几个 loop 内快速收敛，而结构信息需要更多 loop 逐步改善——说明不同生物信息类型对迭代计算深度的需求不同。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：对于蛋白质结构计算研究，这一设计提示：(a) 深度与参数解耦的循环计算策略可能适用于蛋白质语言模型，在资源受限时获得更深计算；(b) 共享层设计天然提供"计算轨迹"可追踪性，可用于研究蛋白质结构/功能信息在模型中的涌现顺序；(c) 稀疏自编码器可作为解析蛋白质模型内部特征与结构/功能对应关系的通用工具。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：未标注的 RNA 序列（预训练阶段）；下游任务中为 RNA 序列及其突变体</li>
+<li><strong>输出</strong>：RNA 序列的隐表征（frozen representations），用于下游任务（突变效应、二级结构、蛋白结合、ncRNA 分类、剪接事件）</li>
+<li><strong>核心模块</strong>：
+  1. 共享 Transformer 层（shared layers），反复应用 L 次（loops）
+  2. 稀疏自编码器（sparse autoencoder），用于解析内部特征
+  3. 下游小预测头（small predictors），在 frozen representations 上训练</li>
+<li><strong>训练</strong>：预训练（无标注序列）+ 下游微调（仅预测头，表征冻结）</li>
+<li><strong>工具</strong>：未提供具体框架信息</li>
+<li><strong>反馈回路</strong>：无显式反馈回路；下游任务仅训练预测头，不反向传播到共享层</li>
+<li><strong>假设</strong>：共享层循环可提供足够计算深度；frozen representations 可迁移到多种下游任务；稀疏自编码器特征可对应生物语义</li>
+<li><strong>文字流程</strong>：RNA 序列 → tokenization → 共享 Transformer 层循环应用 L 次 → 每 loop 输出表征 → 最终表征（或各 loop 表征）→ 下游预测头 → 任务预测；同时，稀疏自编码器对最终/中间表征进行特征分解 → 生物学语义注释</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共享 Transformer 层（loops）</td>
+<td>反复应用同一组参数，增加计算深度</td>
+<td>参数高效地加深网络；使表征跨 loop 可追踪</td>
+<td>输入：上一 loop 表征；输出：当前 loop 表征</td>
+<td>Abstract: "repeatedly apply shared Transformer layers, enabling greater computational depth without additional parameters"</td>
+<td>预期影响：移除后参数不变但计算深度降低，可能损害需要深度的任务（如二级结构）[预期效应，未提供消融]</td>
+</tr>
+<tr>
+<td>稀疏自编码器</td>
+<td>将内部表征分解为稀疏特征，注释生物语义</td>
+<td>提供可解释性，识别功能/结构相关特征</td>
+<td>输入：模型表征；输出：稀疏特征及其激活</td>
+<td>Abstract: "sparse autoencoder analyses identified features associated with RNA function, structure, and molecular interactions"</td>
+<td>预期影响：移除后失去可解释性分析能力，但不影响预测性能 [预期效应]</td>
+</tr>
+<tr>
+<td>下游预测头</td>
+<td>在 frozen 表征上训练小模型</td>
+<td>评估表征质量，实现任务预测</td>
+<td>输入：frozen 表征；输出：任务预测</td>
+<td>Abstract: "With identical small predictors trained on each model's frozen representations"</td>
+<td>预期影响：移除后无法进行任务评估 [预期效应]</td>
+</tr>
+<tr>
+<td>跨 loop 表征追踪</td>
+<td>比较不同 loop 的表征变化轨迹</td>
+<td>揭示功能/结构信息涌现顺序</td>
+<td>输入：各 loop 表征；输出：轨迹分析</td>
+<td>Abstract: "Tracing representations across loops further revealed distinct computational trajectories"</td>
+<td>预期影响：移除后失去信息涌现分析能力 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用——本文为预印本摘要，未提供具体公式。核心架构（共享层循环）可形式化为：$h_{l+1} = f_\theta(h_l)$，其中 $\theta$ 为共享参数，$l$ 为 loop 索引，但此公式为 [Analysis] 推断，非原文提供。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：31 个非编码 RNA 检测（零样本突变效应预测）；4 个标准二级结构测试集；22 个蛋白结合数据集；ncRNA 分类和剪接事件预测数据集（具体名称未提供）</li>
+<li><strong>规模</strong>：未提供具体序列数量</li>
+<li><strong>指标</strong>：未提供具体指标名称（推测为 AUC/ACC 等，但原文未明示）</li>
+<li><strong>基线</strong>：Evo 2 (40B) 等（具体基线列表未提供）</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle 输入</strong>：零样本突变效应预测中，未使用 oracle 结构信息（推测为纯序列输入）</li>
+<li><strong>评测协议</strong>：frozen representations + 相同小预测头，保证公平比较</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31 个 ncRNA 零样本突变效应预测</td>
+<td>RiboLoop 在突变效应预测上具有竞争力</td>
+<td>与 Evo 2 等对比</td>
+<td>排名第一和第二</td>
+<td>RiboLoop 参数高效且预测性能强</td>
+<td>未提供具体数值，无法判断效应量</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>参数效率对比</td>
+<td>约 1/260 参数超越 Evo 2 (40B)</td>
+<td>RiboLoop 最优模型 vs Evo 2</td>
+<td>超越</td>
+<td>参数效率极高</td>
+<td>未提供具体参数量与 FLOPs 对比</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>二级结构预测</td>
+<td>RiboLoop 表征可预测二级结构</td>
+<td>4 个标准测试集，相同预测头</td>
+<td>3/4 最佳</td>
+<td>结构信息编码在表征中</td>
+<td>未提供与专用结构预测工具（如 UFold）对比</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>蛋白结合预测</td>
+<td>表征可迁移到分子相互作用任务</td>
+<td>22 个数据集</td>
+<td>领先</td>
+<td>表征包含相互作用信息</td>
+<td>未提供与专用结合预测工具对比</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>稀疏自编码器分析</td>
+<td>内部特征对应生物语义</td>
+<td>特征-功能/结构关联分析</td>
+<td>识别出功能、结构、相互作用相关特征</td>
+<td>模型内部具有可解释结构</td>
+<td>未提供特征-语义映射的定量评估</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>跨 loop 追踪</td>
+<td>功能与结构信息涌现速度不同</td>
+<td>比较不同 loop 的表征预测性能</td>
+<td>功能快速收敛，结构渐进改善</td>
+<td>不同信息类型对深度需求不同</td>
+<td>未提供机制解释</td>
+<td>Abstract</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文结论限于 RNA 序列的突变效应、二级结构、蛋白结合、ncRNA 分类和剪接事件预测，不涉及 RNA 三级结构或动力学。</li>
+<li><strong>Oracle/真值输入</strong>：零样本突变效应预测中未使用实验结构或功能标注作为 oracle；下游任务使用 frozen 表征，未端到端微调。</li>
+<li><strong>端到端状态</strong>：非端到端——预训练与下游预测头分离，表征冻结。</li>
+<li><strong>算力成本</strong>：未提供训练/推理 FLOPs 或时间数据，仅以参数量对比说明效率。</li>
+<li><strong>历史数据依赖</strong>：预训练数据来源和规模未提供，无法评估数据偏差。</li>
+<li><strong>模型依赖</strong>：结论基于 RiboLoop 特定架构（共享层循环），不可直接推广到其他架构。</li>
+<li><strong>最难情形</strong>：未提供失败案例或表现最差的任务类型。</li>
+<li><strong>群体/领域边界</strong>：结论限于 RNA，不涉及 DNA 或蛋白质；非编码 RNA 为主，未覆盖 mRNA 编码区。</li>
+<li><strong>不确定性</strong>：未提供置信区间、方差或显著性检验信息。</li>
+<li><strong>有边界的复述</strong>：RiboLoop 在 31 个 ncRNA 突变效应零样本预测中排名前二，以约 1/260 参数超越 Evo 2 (40B)；在 4 个二级结构测试集中 3 个最佳；在 22 个蛋白结合数据集中领先；稀疏自编码器识别出功能/结构/相互作用相关特征；跨 loop 追踪显示功能信息快速涌现而结构信息渐进改善。这些结论限于 RNA 序列预测任务，未涉及三级结构或动力学。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 摘要中未讨论失败案例、数据偏差或计算成本细节，这些缺失可能暗示实际约束（[Analysis] 推断，非作者明示）。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数效率对比仅以参数量衡量</td>
+<td>推理速度还取决于计算量（FLOPs），共享层循环虽参数少但计算量可能不低</td>
+<td>若计算量相近，则"参数高效"的实际收益有限</td>
+<td>对比 RiboLoop 与 Evo 2 的推理 FLOPs 和延迟</td>
+<td>Abstract 仅提 "maintaining high inference throughput"，未给具体数据</td>
+</tr>
+<tr>
+<td>零样本突变效应预测的"零样本"定义不明确</td>
+<td>预训练数据可能已包含相关 RNA 家族，导致泄漏</td>
+<td>影响零样本泛化结论的可信度</td>
+<td>检查预训练数据与测试集的序列相似性</td>
+<td>Abstract 未提供预训练数据细节</td>
+</tr>
+<tr>
+<td>二级结构预测仅 3/4 最佳</td>
+<td>未达 4/4，说明结构预测仍有短板</td>
+<td>结构信息编码可能不完整</td>
+<td>分析失败案例的特征</td>
+<td>Abstract: "best on three of four standard test sets"</td>
+</tr>
+<tr>
+<td>稀疏自编码器特征-语义关联缺乏定量评估</td>
+<td>特征可能只是统计共现而非因果对应</td>
+<td>可解释性结论可能过强</td>
+<td>做特征扰动实验或因果干预测试</td>
+<td>Abstract 仅说 "identified features associated with"，未给定量指标</td>
+</tr>
+<tr>
+<td>跨 loop 追踪的"功能快速收敛"可能受任务难度影响</td>
+<td>不同任务本身难度不同，收敛速度差异可能不反映信息本质</td>
+<td>影响对信息涌现机制的解释</td>
+<td>控制任务难度后比较收敛曲线</td>
+<td>Abstract 未提供任务难度控制</td>
+</tr>
+<tr>
+<td>与 Evo 2 对比可能不公平</td>
+<td>预训练数据、训练策略、任务设置可能不同</td>
+<td>影响"超越"结论的普适性</td>
+<td>要求作者提供公平对比设置细节</td>
+<td>Abstract 未提供对比设置</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>共享层循环架构（recurrent shared layers）</strong>：反复应用同一组 Transformer 参数可增加计算深度而不增加参数量。可迁移到蛋白质语言模型——在资源受限时获得更深计算，或作为蛋白质结构预测模型的编码器。</li>
+<li><strong>表征可追踪性设计</strong>：共享层使不同 loop 的表征天然可比，可用于研究蛋白质结构/功能信息在模型中的涌现顺序。可迁移到蛋白质模型的可解释性分析。</li>
+<li><strong>稀疏自编码器解析生物语义</strong>：用 SAE 将模型内部表征分解为稀疏特征并注释为功能/结构/相互作用相关。可直接迁移到蛋白质模型，解析哪些特征对应二级结构、结合位点或功能域。</li>
+<li><strong>功能 vs 结构信息涌现速度差异</strong>：功能预测在前几个 loop 快速收敛，结构预测需要更多 loop。提示蛋白质模型中不同任务可能需要不同计算深度，可据此设计自适应计算策略。</li>
+<li><strong>Frozen 表征 + 小预测头的评估协议</strong>：用相同小预测头在 frozen 表征上评估，保证跨模型公平比较。可迁移到蛋白质模型基准测试。</li>
+<li><strong>零样本突变效应预测作为评估范式</strong>：无需标注数据即可评估模型对序列-功能关系的理解。可迁移到蛋白质突变效应预测（如 deep mutational scanning）。</li>
+<li><strong>参数效率与性能的权衡</strong>：以约 1/260 参数超越 40B 模型，说明参数规模不是性能的唯一决定因素。对蛋白质基础模型设计有直接启示。</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：Evo 2（Brixi et al., 2025）——大规模基因组基础模型，RiboLoop 直接与之对比；RNA-FM（Chen et al., 2022）——RNA 语言模型；DNABERT（Ji et al., 2021）——DNA 语言模型。RiboLoop 的贡献在于参数效率和可解释性，而非单纯规模扩展。</li>
+<li><strong>可迁移领域</strong>：蛋白质语言模型（如 ESM-2、ProtTrans）可借鉴共享层循环策略；AlphaFold 的 Evoformer 也可探索共享层变体以降低参数。</li>
+<li><strong>方法关联</strong>：稀疏自编码器（SAE）在 LLM 可解释性中已有应用（如 Anthropic 的 SAE 研究），本文将其引入 RNA 模型，可迁移到蛋白质模型。</li>
+<li><strong>候选方向</strong>：将 RiboLoop 的循环共享层 + SAE 分析框架迁移到蛋白质结构预测或蛋白质设计任务，研究蛋白质功能/结构信息的涌现轨迹。</li>
+<li><strong>冲突/差异</strong>：RiboLoop 强调参数高效，与当前"越大越好"的基础模型趋势形成对比，提示可能存在更高效的架构设计空间。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：ProLoop——共享层循环蛋白质语言模型
+   - <strong>来源局限/观察</strong>：RiboLoop 在 RNA 上验证了共享层循环的有效性，但未在蛋白质上验证；蛋白质序列更长、结构约束更复杂。
+   - <strong>核心假设</strong>：共享层循环可让蛋白质语言模型在参数不增的情况下获得足够计算深度，且表征可追踪性有助于解析蛋白质结构/功能信息涌现。
+   - <strong>初步方法</strong>：将 RiboLoop 架构迁移到蛋白质序列，预训练后评估二级结构、接触图、突变效应预测。
+   - <strong>验证方式</strong>：与 ESM-2 同参数量对比，测量 FLOPs、性能、可解释性。
+   - <strong>可能的失败模式</strong>：蛋白质序列长度远超 RNA，循环计算可能导致梯度消失或训练不稳定。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：跨循环表征追踪用于蛋白质结构信息涌现分析
+   - <strong>来源局限/观察</strong>：RiboLoop 发现功能信息快速涌现、结构信息渐进改善，但未在蛋白质上验证此现象是否普遍。
+   - <strong>核心假设</strong>：蛋白质模型中，二级结构信息比功能信息需要更多计算深度，且此差异可用于设计自适应计算策略。
+   - <strong>初步方法</strong>：在现有蛋白质语言模型（如 ESM-2）中插入循环共享层，追踪各 loop 的结构/功能预测性能。
+   - <strong>验证方式</strong>：比较不同 loop 的二级结构/功能预测准确率曲线，检验涌现顺序。
+   - <strong>可能的失败模式</strong>：蛋白质结构信息可能在早期层已充分编码，无显著渐进改善。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：SAE 解析蛋白质模型中的结构/功能特征
+   - <strong>来源局限/观察</strong>：RiboLoop 用 SAE 识别了 RNA 功能/结构/相互作用相关特征，但未在蛋白质模型上做类似分析。
+   - <strong>核心假设</strong>：蛋白质语言模型的 SAE 特征可对应二级结构元件、结合位点、功能域等生物语义。
+   - <strong>初步方法</strong>：对 ESM-2 或 ProtTrans 的中间表征训练 SAE，用已知蛋白质注释（SCOP、GO）验证特征语义。
+   - <strong>验证方式</strong>：特征-注释关联的定量评估（如 AUROC、互信息）。
+   - <strong>可能的失败模式</strong>：蛋白质特征高度多义，难以映射到单一生物语义。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：参数高效的蛋白质-配体共折叠模型
+   - <strong>来源局限/观察</strong>：RiboLoop 的参数高效策略可扩展到蛋白质-配体相互作用预测，该领域模型通常参数庞大。
+   - <strong>核心假设</strong>：共享层循环可降低蛋白质-配体共折叠模型的参数需求，同时保持或提升精度。
+   - <strong>初步方法</strong>：将循环共享层集成到现有共折叠模型中，评估对接/亲和力预测性能。
+   - <strong>验证方式</strong>：在标准对接基准（如 PDBbind）上对比参数量-性能曲线。
+   - <strong>可能的失败模式</strong>：共折叠任务需要异构输入处理，共享层可能无法有效捕捉配体-蛋白质交互。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：零样本突变效应预测的统一评估框架
+   - <strong>来源局限/观察</strong>：RiboLoop 用 31 个 ncRNA 检测评估零样本突变效应预测，但蛋白质领域缺乏类似统一基准。
+   - <strong>核心假设</strong>：统一的零样本突变效应评估框架可公平比较不同蛋白质模型的序列-功能理解能力。
+   - <strong>初步方法</strong>：整合 deep mutational scanning 数据集，统一评估协议（frozen 表征 + 相同预测头）。
+   - <strong>验证方式</strong>：在统一框架下对比 ESM-2、ProtTrans、ProLoop 等模型。
+   - <strong>可能的失败模式</strong>：不同 DMS 数据集的任务难度差异大，统一指标可能掩盖模型间差异。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors introduce RiboLoop, a family of RNA foundation models using shared Transformer layers applied repeatedly to increase computational depth without adding parameters. They claim state-of-the-art zero-shot prediction of mutation effects on RNA activity across 31 non-coding RNA assays, outperforming Evo 2 (40B) with far fewer parameters; strong performance in secondary structure prediction, protein-binding prediction, non-coding RNA classification, and splicing-event prediction; and interpretability via sparse autoencoder features and distinct computational trajectories for functional versus structural information.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, benchmark details, model architecture specifications, or analysis outputs are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, benchmark definitions, baseline comparisons, statistical analyses, sparse autoencoder details, and computational cost measurements</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents an ambitious and potentially impactful RNA foundation model with a novel parameter-sharing architecture and interpretability claims. However, the provided material is insufficient to evaluate the validity of the performance claims, the rigor of the benchmarking, or the strength of the interpretability analyses. The core claims are plausible but currently unverifiable from the abstract alone.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and machine learning researchers working on RNA structure and function prediction, foundation models for genomics, and model interpretability. The parameter efficiency and interpretability angles may also appeal to researchers in drug discovery and therapeutic design who require scalable and explainable models.</li>
+<li><strong>Major strengths</strong> The proposed architecture of repeatedly applying shared Transformer layers is conceptually elegant and addresses a real limitation of large foundation models, namely parameter overhead. The claim of outperforming Evo 2 (40B) with 1/260 of the parameters is striking and, if substantiated, would represent a significant practical advance. The inclusion of interpretability analyses via sparse autoencoders and trajectory tracing is a forward-looking addition that goes beyond typical benchmark reporting.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "Across 31 non-coding RNA assays, RiboLoop models ranked first and second overall in zero-shot prediction of mutation effects on RNA activity."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract provides no quantitative details on the zero-shot prediction results, such as the specific metrics used, the magnitude of improvement over baselines, or the statistical significance of the rankings. Without these data, the claim of "first and second overall" cannot be assessed for robustness or practical relevance.</li>
+<li><strong>Why it matters</strong> Zero-shot prediction of mutation effects is a central claim of the paper. If the performance margin is marginal or the evaluation protocol is flawed, the headline result would be misleading. The lack of any numbers prevents the reader from judging whether the improvement is meaningful.</li>
+<li><strong>Resolution test</strong> Provide the full benchmark results, including metric values, baseline comparisons, and confidence intervals or significance tests, in the main text or supplementary materials.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "The top-ranked RiboLoop model outperformed Evo 2 (40B) using approximately 1/260 as many parameters while maintaining high inference throughput."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The comparison with Evo 2 is presented without specifying the evaluation tasks, the exact parameter counts, the hardware used, or the throughput measurements. It is unclear whether the comparison is apples-to-apples in terms of training data, task difficulty, and computational setup.</li>
+<li><strong>Why it matters</strong> Parameter efficiency claims are only meaningful when the comparison is fair and the measurement conditions are controlled. Without these details, the claim could be an artifact of different training regimes or evaluation protocols.</li>
+<li><strong>Resolution test</strong> Disclose the full experimental setup for the Evo 2 comparison, including model sizes, training data, evaluation tasks, and throughput measurement methodology.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "With identical small predictors trained on each model's frozen representations, RiboLoop predicted secondary structure best on three of four standard test sets, and led in protein-binding prediction (22 data sets), non-coding RNA classification, and splicing-event prediction."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract lists multiple benchmark results but provides no numerical outcomes, no baseline names, and no statistical assessment. The phrase "led in" is vague and does not indicate the margin of improvement or whether the differences are significant.</li>
+<li><strong>Why it matters</strong> The breadth of claimed superiority across diverse tasks is a key selling point. Without quantitative support, the reader cannot determine whether RiboLoop is genuinely state-of-the-art or merely competitive within noise.</li>
+<li><strong>Resolution test</strong> Include a summary table of all benchmark results with metric values, baseline comparisons, and significance tests, and reference it explicitly in the abstract or main text.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> "Sparse autoencoder analyses identified features associated with RNA function, structure, and molecular interactions. Tracing representations across loops further revealed distinct computational trajectories."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The interpretability claims are described qualitatively with no examples of identified features, no validation of their biological relevance, and no quantitative measure of the distinctness of the computational trajectories. The claim that "function predictions approached final performance within the first few loops" is not supported by any data.</li>
+<li><strong>Why it matters</strong> Interpretability is a major stated contribution. If the features are not validated against known biology or the trajectories are not statistically distinct, the interpretability section would be anecdotal rather than rigorous.</li>
+<li><strong>Resolution test</strong> Provide concrete examples of identified features with biological annotations, quantitative comparisons of trajectory convergence, and statistical tests for the distinctness of functional versus structural processing.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract wording</li>
+<li><strong>Evidence pointer</strong> Abstract, first sentence</li>
+<li><strong>Issue</strong> The phrase "how these different types of biological information emerge during computation" is broad and could be interpreted as a claim about biological mechanisms rather than model representations.</li>
+<li><strong>Required correction</strong> Clarify that the emergence refers to model-internal representations, not biological processes.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Model family description</li>
+<li><strong>Evidence pointer</strong> Abstract, "a family of RNA foundation models"</li>
+<li><strong>Issue</strong> The abstract does not specify the number of models in the family, their size range, or how they differ.</li>
+<li><strong>Required correction</strong> Briefly state the model size range and the number of variants evaluated.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Training data description</li>
+<li><strong>Evidence pointer</strong> Abstract, "learn from unlabeled sequences"</li>
+<li><strong>Issue</strong> No information is given on the training data source, size, or diversity, which is critical for assessing generalizability.</li>
+<li><strong>Required correction</strong> Mention the training data source and scale in the abstract or refer to a methods section.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Precision</li>
+<li><strong>Affected element</strong> Performance claim</li>
+<li><strong>Evidence pointer</strong> Abstract, "ranked first and second overall"</li>
+<li><strong>Issue</strong> The ranking is stated without specifying the number of competing models or the evaluation metric.</li>
+<li><strong>Required correction</strong> Specify the number of baselines and the primary metric used for ranking.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4. All four major concerns relate to the absence of quantitative evidence and experimental details. Without these, the core claims of state-of-the-art performance and interpretability are not established.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li>Originality: The shared-layer iterative architecture is a novel contribution, and the interpretability approach is distinctive. However, the abstract does not demonstrate how this differs from prior recurrent or weight-sharing models in a way that yields new biological insights.</li>
+<li>Scientific importance: If the performance claims hold, the work would be important for RNA biology and model efficiency. The potential for drug discovery adds translational relevance.</li>
+<li>Interdisciplinary readership: The work bridges machine learning and RNA biology, which could attract a broad audience. However, the abstract assumes familiarity with both fields and does not explain key concepts for nonspecialists.</li>
+<li>Technical soundness: Cannot be assessed from the abstract. The lack of any methodological detail or quantitative result precludes evaluation of the experimental rigor.</li>
+<li>Readability for nonspecialists: The abstract is dense and uses jargon such as "sparse autoencoder" and "zero-shot prediction" without definition. A clearer explanation of the core idea and its significance would improve accessibility.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents promising ideas and claims, but the absence of any quantitative results, methodological details, or validation of interpretability analyses means the case is not made. A full manuscript with comprehensive benchmarking and rigorous statistical analysis would be required to assess the claims.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of outperforming Evo 2 (40B) with 1/260 of the parameters is unsupported without specifying the evaluation tasks, hardware, and throughput measurement.</li>
+<li>The claim of "first and second overall" in zero-shot prediction is unsupported without metric values and baseline counts.</li>
+<li>The claim of leading in protein-binding prediction, non-coding RNA classification, and splicing-event prediction is unsupported without numerical results.</li>
+<li>The interpretability claims regarding sparse autoencoder features and computational trajectories are unsupported without examples, validation, or statistical tests.</li>
+<li>The potential for drug discovery and therapeutic design is stated as a possibility but is not substantiated by any evidence in the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

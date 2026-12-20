@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract
+- **Shared manuscript claim summary** The authors report that the troponin T linker region is intrinsically disordered and dynamic in both isolated troponin and the fully regulated thin filament, undergoes polyampholyte expansion under high salt, shows conformational changes during complex assembly, and that the DeltaE160 hypertrophic cardiomyopathy mutation allosterically alters intermolecular interactions and rewires linker-thin filament contacts, contributing to hypercontractility. They conclude that structure-only interpretation of variants in disordered regions is insufficient.
+- **Visible evidence base** Single-molecule FRET, molecular dynamics simulations, and functional reconstitution assays, as stated in the abstract. No quantitative data, figures, or methodological details are provided.
+- **Missing materials affecting confidence** Full text, figures, tables, experimental protocols, statistical analyses, simulation parameters, and functional assay details are not available. The abstract alone does not permit independent verification of the reported findings.
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially important contribution to the understanding of cardiac troponin T linker dynamics and the functional impact of a cardiomyopathy-associated mutation. The combination of single-molecule FRET, simulations, and functional assays is well suited to the question. However, the abstract provides insufficient detail to evaluate the rigor of the methods, the robustness of the conclusions, or the generalizability of the claims. Several statements, particularly regarding allosteric rewiring and hypercontractility, require stronger evidentiary support than is visible here.
+- **Who would be interested in the results, and why** Researchers in cardiac muscle physiology, troponin structure-function, intrinsically disordered protein biology, and clinical genetics of cardiomyopathy would find these results relevant. The work bridges biophysical characterization and disease variant interpretation, which is of interest to both basic scientists and translational investigators seeking improved pathogenicity prediction tools.
+- **Major strengths** The study addresses a previously untested hypothesis about the disordered nature of the troponin T linker in a physiologically relevant context. The use of multiple complementary techniques, including single-molecule FRET and molecular dynamics simulations, strengthens the plausibility of the conformational claims. The focus on a clinically significant mutation, DeltaE160, adds translational relevance.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The linker behaves as a dynamic, intrinsically disordered region in both isolated troponin and the fully regulated thin filament.
+  - **Evidence pointer** Abstract, methods not specified
+  - **Concern** The abstract states that the linker is disordered and dynamic in both contexts, but no quantitative metrics such as FRET efficiencies, distance distributions, or simulation-derived order parameters are provided. Without these, the claim cannot be assessed for statistical robustness or biological significance.
+  - **Why it matters** The central conclusion of the paper rests on this claim. If the evidence is not clearly presented and quantified, the reader cannot determine whether the observed dynamics are distinct from a folded or partially folded state.
+  - **Resolution test** Provide representative FRET efficiency histograms, fitted distance distributions, and comparison to controls or theoretical models for disordered chains. Include simulation validation against experimental observables.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Causal inference
+  - **Claim pointer** The DeltaE160 mutation allosterically alters intermolecular interactions between troponin complex subunits and rewires interactions between the linker and the thin filament, contributing to molecular hypercontractility.
+  - **Evidence pointer** Abstract, functional reconstitution assays
+  - **Concern** The abstract claims a causal chain from mutation to altered interactions to hypercontractility, but no functional data are shown. It is unclear whether the hypercontractility is measured directly, whether the interaction changes are observed in the same system, and whether the allosteric mechanism is supported by structural or dynamic evidence.
+  - **Why it matters** This is a strong mechanistic claim with clinical implications. Without clear evidence linking the molecular changes to the functional phenotype, the conclusion may overreach the data.
+  - **Resolution test** Show functional assay results with appropriate controls, such as calcium sensitivity or force measurements, and demonstrate that the observed interaction changes are necessary and sufficient for the hypercontractile phenotype.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability
+  - **Claim pointer** The results highlight the need to move away from a structure-only viewpoint when interpreting variants in troponin's disordered regions.
+  - **Evidence pointer** Abstract, conclusion
+  - **Concern** The abstract generalizes from a single mutation and a single linker region to a broad recommendation about variant interpretation. It is not clear whether the findings apply to other mutations in the linker or to other disordered regions of troponin.
+  - **Why it matters** The conclusion has practical implications for clinical variant interpretation. Overgeneralization without broader evidence could mislead future studies or clinical decisions.
+  - **Resolution test** Discuss the extent to which the findings are specific to DeltaE160 or representative of other variants. If possible, include additional mutation analysis or a clear rationale for generalizability.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, first paragraph
+  - **Issue** The term "polyampholyte expansion" is used without definition or context. Nonspecialist readers may not understand its significance.
+  - **Required correction** Briefly define polyampholyte behavior and explain why expansion under high salt is relevant to the linker's function.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods description
+  - **Evidence pointer** Abstract, methods not specified
+  - **Issue** The abstract does not specify the constructs, labeling sites, or salt concentrations used in the FRET experiments. This limits reproducibility assessment.
+  - **Required correction** Include key experimental details in the main text or supplement, such as construct boundaries, dye positions, and buffer conditions.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Mutation nomenclature
+  - **Evidence pointer** Abstract, DeltaE160
+  - **Issue** The mutation is referred to as DeltaE160, but the numbering system is not specified. It is unclear whether this refers to the mature protein or the precursor.
+  - **Required correction** Clarify the numbering convention and, if applicable, provide the corresponding reference sequence.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the core claims of disorder and mutation-driven hypercontractility are not supported by visible quantitative or functional evidence. R1-M3 is non-blocking but should be addressed for a complete argument.
+- **Assessment against Nature-style criteria** 
+  - Originality: The work appears original in testing the disorder hypothesis for the troponin T linker in a native-like context. However, the abstract does not clearly distinguish the findings from prior structural or computational predictions.
+  - Scientific importance: The topic is important for cardiac physiology and disease variant interpretation. The potential to shift interpretation frameworks is significant if the evidence is robust.
+  - Interdisciplinary readership: The findings would appeal to biophysicists, structural biologists, and cardiovascular researchers. The abstract is accessible but uses some specialized terms without explanation.
+  - Technical soundness: The combination of methods is appropriate, but the abstract does not provide enough detail to assess technical rigor. Key controls and validations are not described.
+  - Readability for nonspecialists: The abstract is generally clear but could benefit from brief definitions of technical terms and a more explicit statement of the functional significance.
+- **Recommendation posture** Supportive if technical concerns are resolved. The research question is timely and the methodological approach is promising, but the abstract alone does not establish the central claims. Full review of the manuscript with complete data is necessary to determine whether the conclusions are justified.
+
+## Risk / unsupported claims
+- The claim that the linker is intrinsically disordered in the thin filament is unsupported without quantitative FRET or simulation data.
+- The claim that DeltaE160 allosterically alters intermolecular interactions and rewires linker-thin filament contacts is unsupported without direct interaction or structural evidence.
+- The claim that the mutation contributes to molecular hypercontractility is unsupported without functional assay data.
+- The general recommendation to move away from a structure-only viewpoint is not supported by the single mutation studied.

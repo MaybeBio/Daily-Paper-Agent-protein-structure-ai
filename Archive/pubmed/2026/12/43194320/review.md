@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose that domain-specific protein structure prediction models, exemplified by MHC-Fine Light derived from MHC-Fine, can be substantially compressed via MSA input noising, reduced MSA activations, and skip connections, achieving MSA independence, 50% inference time reduction, and high structural accuracy (median peptide C-alpha RMSD 1.136 A, 79.49% predictions below 2 A RMSD)
+- **Visible evidence base** Abstract text only; no methodological details, quantitative comparisons, or validation data beyond the reported metrics
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, supplementary information, code repository contents, and benchmark definitions
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable concept, namely that domain-specific compression of large structure prediction models is feasible without major accuracy loss. However, the evidence provided is insufficient to evaluate the validity, generalizability, or technical soundness of the claims. Key methodological details, baseline comparisons, and statistical rigor are absent. The reported metrics are promising but cannot be independently assessed from the abstract alone.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein structure prediction, particularly those focused on MHC-peptide interactions for immunology and vaccine design. Researchers developing lightweight or resource-efficient deep learning models for biomedical applications would also find the compression strategy relevant. The potential for reduced computational cost without sacrificing accuracy could appeal to labs with limited GPU resources.
+- **Major strengths** The core idea is timely and practically motivated, addressing a real bottleneck in applying large models to high-throughput or resource-constrained settings. The reported performance metrics, if reproducible, suggest that substantial compression is achievable for a hyper-conserved protein family. The explicit goal of MSA independence is a clear and testable design objective.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that MHC-Fine Light "maintains strong predictive performance" and achieves "median peptide C-alpha RMSD of 1.136 A" with "79.49% of predictions with an RMSD below 2 A"
+  - **Evidence pointer** Abstract results section; location not provided
+  - **Concern** The abstract provides no baseline comparison. It is unclear how these metrics compare to the original MHC-Fine model, AlphaFold 2, or other state-of-the-art MHC-peptide predictors. Without a baseline, the claim of "maintaining" performance is unsubstantiated.
+  - **Why it matters** The central thesis is that compression does not sacrifice accuracy. This can only be demonstrated relative to an uncompressed reference. The absence of such comparison makes the primary claim untestable from the provided material.
+  - **Resolution test** Provide a table or figure comparing MHC-Fine Light against MHC-Fine and at least one external baseline on the same test set, including RMSD distributions, median values, and fraction below 2 A, with statistical significance tests.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility and methodology
+  - **Claim pointer** The claim that "progressively noising MSA inputs, reducing MSA activations, and introducing skip connections" led to a model "fully independent of MSA data"
+  - **Evidence pointer** Abstract methods description; location not provided
+  - **Concern** The abstract does not specify how MSA independence was achieved or validated. For example, it is unclear whether the model was trained without MSA from the start, or whether MSA inputs were ablated post-training. The noising procedure and activation reduction are described only qualitatively.
+  - **Why it matters** MSA independence is a key claimed innovation. Without a clear description of the training and inference protocol, the claim cannot be reproduced or verified. This is a fundamental methodological gap.
+  - **Resolution test** In the full methods, specify the exact noising schedule, the architecture changes (e.g., which activations were reduced and by what factor), and the procedure for removing MSA inputs at inference. Provide ablation results showing the contribution of each modification.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability and scope
+  - **Claim pointer** The claim that "heavily compressed, domain-specific models can preserve high structural accuracy" as a general statement
+  - **Evidence pointer** Abstract results and conclusion; location not provided
+  - **Concern** The abstract only evaluates a single model on a single protein family (MHC). The generalization to other "structurally hyper-conserved protein families" is asserted but not demonstrated. The choice of evaluation metrics (C-alpha RMSD) may not capture full structural quality.
+  - **Why it matters** The conclusion is framed as a general principle, but the evidence is limited to one case study. Overgeneralization without broader validation weakens the scientific claim.
+  - **Resolution test** Either temper the conclusion to be specific to MHC, or provide additional case studies on at least one other hyper-conserved family with comparable metrics.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of reporting
+  - **Affected element** Inference time reduction claim
+  - **Evidence pointer** Abstract results section; location not provided
+  - **Issue** The abstract states "reduces inference time by 50%" but does not specify the hardware, batch size, sequence length, or comparison baseline for this measurement.
+  - **Required correction** Specify the exact benchmarking conditions and the reference model used for the 50% reduction.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Statistical rigor
+  - **Affected element** RMSD metrics
+  - **Evidence pointer** Abstract results section; location not provided
+  - **Issue** The median RMSD and fraction below 2 A are reported as point estimates without confidence intervals or number of test cases.
+  - **Required correction** Report the number of test structures and provide confidence intervals or standard deviations for the metrics.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Availability
+  - **Affected element** Code and model access
+  - **Evidence pointer** Availability section; location not provided
+  - **Issue** The Zenodo DOI and Bitbucket repository are mentioned, but it is not stated whether the code is open-source licensed, whether the model weights are fully downloadable, or whether a usage guide is provided.
+  - **Required correction** Clarify the license, provide a direct link to the model weights, and state whether a minimal usage example is included.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (missing baseline comparison), R1-M2 (insufficient methodological detail for MSA independence), R1-M3 (overgeneralization beyond the single case study)
+- **Assessment against Nature-style criteria** Originality is moderate, as the concept of model compression is not new, but applying it to domain-specific structure prediction with MSA independence is a novel angle. Scientific importance is potentially high for practical applications, but the current evidence does not establish a broad impact. Interdisciplinary readership is plausible, given the intersection of machine learning, structural biology, and immunology. Technical soundness cannot be assessed from the abstract due to missing methodological and comparative details. Readability for nonspecialists is adequate, as the abstract is concise and avoids excessive jargon, though terms like "Evoformer blocks" may require context for a general audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract is promising but lacks the necessary comparative and methodological detail to support the central claims. A revised submission with full methods, baseline comparisons, and statistical validation could change this assessment.
+
+## Risk / unsupported claims
+- The claim that MHC-Fine Light "maintains strong predictive performance" is unsupported without baseline comparison.
+- The claim of "fully independent of MSA data" is unverifiable without a detailed description of the training and inference protocol.
+- The general conclusion about "heavily compressed, domain-specific models" is unsupported beyond the single MHC case study.
+- The 50% inference time reduction is not contextualized with benchmarking conditions.
+- The reported RMSD metrics lack statistical confidence intervals and test set size.

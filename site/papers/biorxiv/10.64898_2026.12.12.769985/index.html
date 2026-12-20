@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IterFold-v0.8: Accurate Biomolecular Interaction Prediction for Protein Design and Virtual Cell Modeling · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>IterFold-v0.8: Accurate Biomolecular Interaction Prediction for Protein Design and Virtual Cell Modeling</h1>
+      <div class="meta">IterMIX Labs Team; Shihao Xu; Xindong Chen</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-18
+         · 全文(europepmc)
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.12.769985">原文</a>
+      </div>
+      <p class="one-liner">该文提出蛋白质-生物分子相互作用预测器IterFold-v0.8，在抗体-抗原对接基准上取得领先精度，并用于单域抗体设计和大型蛋白复合物组装重建，直接服务于蛋白质结构计算与设计，方法为AI结构预测，与课题高度契合。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein design and the assembly of cellular machines both depend on the geometry of binding interfaces, yet predicting this geometry accurately from sequence remains challenging. Here we introduce IterFold-v0.8, a biomolecular structure predictor that achieves a top-ranked success rate of 77.4% on the FoldBench antibody-antigen benchmark (DockQ ≥ 0.23), compared with 75.6% for IsoDDE and 70.0% for OpenDDE. IterFold-v0.8 predicts 43.1% of interfaces with high accuracy (DockQ ≥ 0.80), substantially outperforming the other leading models evaluated at this threshold. We used these more accurate interface predictions to guide the de novo design of single-domain antibodies (VHHs) against four challenging human G protein-coupled receptors (GPCR), achieving a first-round hit rate of 56.0% (65 of 116 designs). Binding hit rates were approximately 6 times the published Chai-2 rate for CXCR4 and 20 times that for CXCR6, which lacked an experimental structure at the time of design. Large protein assemblies translate molecular interactions into cellular behavior by coordinating the activities of their constituent proteins in space and time. We therefore extended IterFold-v0.8 to reconstruct large protein assemblies from predicted subcomplexes. Compared with published results from Anthropic&#39;s Claude-optimized Big mode, IterFold achieved higher global TM-scores for both the p97 double hexamer (0.982 versus 0.54) and the PA28-capped proteasome (0.995 versus 0.69). Its largest reconstruction captured the architecture of a 216-chain clathrin cage (TM-score 0.852) comprising 183,600 residues, 2.61 times the residue count of the largest system tested in the Big mode study. Starting from these reconstructed assemblies could substantially shorten molecular dynamics sampling times, making local virtual-cell simulations computationally feasible. IterFold-v0.8 thus provides a common molecular interaction foundation for protein design and virtual-cell modeling.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质设计及细胞机器的组装均依赖于结合界面的几何结构，然而从序列出发精确预测这一几何结构仍具挑战性。在此，我们引入IterFold-v0.8，一种生物分子结构预测器，在FoldBench抗体-抗原基准测试中达到77.4%的最高排名成功率（DockQ ≥ 0.23），相比之下，IsoDDE为75.6%，OpenDDE为70.0%。IterFold-v0.8预测了43.1%的界面具有高精度（DockQ ≥ 0.80），在该阈值下显著优于其他领先模型。我们利用这些更精确的界面预测，指导针对四种具有挑战性的人类G蛋白偶联受体（GPCR）的单域抗体（VHH）的从头设计，实现了56.0%的首轮命中率（116个设计中65个成功）。结合命中率约为已发表的Chai-2对CXCR4的6倍，对CXCR6的20倍，后者在设计时缺乏实验结构。大型蛋白质组装体通过协调其组成蛋白在空间和时间上的活动，将分子相互作用转化为细胞行为。因此，我们将IterFold-v0.8扩展至从预测的子复合物重建大型蛋白质组装体。与Anthropic的Claude优化Big模式发表的结果相比，IterFold在p97双六聚体（0.982对0.54）和PA28帽状蛋白酶体（0.995对0.69）上均获得了更高的全局TM分数。其最大重建捕获了一个包含216条链的网格蛋白笼（TM分数0.852），由183,600个残基组成，残基数量是Big模式研究中测试的最大系统的2.61倍。从这些重建的组装体出发，可大幅缩短分子动力学采样时间，使局部虚拟细胞模拟在计算上变得可行。因此，IterFold-v0.8为蛋白质设计和虚拟细胞建模提供了共同的分子相互作用基础。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：IterFold-v0.8: Accurate Biomolecular Interaction Prediction for Protein Design and Virtual Cell Modeling</li>
+<li><strong>作者</strong>：IterMIX Labs Team; Shihao Xu; Xindong Chen</li>
+<li><strong>单位</strong>：IterMIX Labs（具体机构信息未提供）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-18</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 应用验证）</li>
+<li><strong>领域</strong>：蛋白质结构预测、蛋白质-蛋白质相互作用（PPI）界面预测、抗体设计、蛋白质组装重建、虚拟细胞建模</li>
+<li><strong>关键词</strong>：结构预测、界面几何、抗体设计、GPCR、蛋白质组装、虚拟细胞、DockQ、TM-score</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.12.12.769985</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（FoldBench 基准、GPCR 设计数据、p97/蛋白酶体/网格蛋白组装数据均未提供公开链接）</li>
+<li><strong>阅读日期</strong>：2026-12-19（按预印本发布次日计）</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>复合物结构预测与界面几何建模</strong>方向，同时延伸到<strong>基于结构预测的抗体设计</strong>与<strong>大型组装体重建</strong>两个下游应用。其核心主张是：通过高精度的界面几何预测，统一支撑蛋白设计（VHH 抗体）与虚拟细胞建模（大型组装体 → MD 模拟初值）两个任务。与 AlphaFold 系列（单体/复合物预测）、IsoDDE/OpenDDE（抗体-抗原对接）、Chai-2（抗体设计）等构成直接竞争或互补关系。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>IterFold-v0.8 通过改进的界面几何预测架构，在抗体-抗原基准上达到 77.4% 的 top-ranked 成功率（DockQ ≥ 0.23），并将该精度转化为 VHH 抗体设计（首轮命中率 56.0%）与大型组装体重建（p97 双六聚体 TM-score 0.982、216 链网格蛋白笼 TM-score 0.852）的实际收益，从而为蛋白设计与虚拟细胞模拟提供统一的分子相互作用基础。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何从序列出发准确预测蛋白质结合界面的几何结构（而非仅预测单体折叠），并让这种界面预测精度足以支撑两个下游任务——(1) 针对挑战性靶点的抗体设计；(2) 大型蛋白组装体的结构重建，进而为虚拟细胞模拟提供初始构象。</li>
+<li><strong>为什么重要</strong>：蛋白质设计（如抗体）与细胞机器组装（如蛋白酶体、网格蛋白笼）的成败都取决于结合界面的几何精度。现有方法在单体结构预测上已较成熟，但界面几何预测的精度仍不足以可靠指导设计；同时，大型组装体的实验结构解析困难，计算重建是虚拟细胞建模的关键前置步骤。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>抗体-抗原对接工具（如 IsoDDE、OpenDDE）在 DockQ ≥ 0.23 阈值下成功率尚可，但在高精度阈值（DockQ ≥ 0.80）下表现大幅下降，说明界面原子级精度不足。</li>
+<li>通用结构预测器（如 AlphaFold 类）对大型组装体（&gt;100 链、&gt;10 万残基）的计算可行性与精度均受限。</li>
+<li>抗体设计管线（如 Chai-2）对无实验结构的靶点（如 CXCR6）命中率低。</li>
+<li><strong>精确研究问题</strong>：Can a unified interface-geometry-focused structure predictor achieve both state-of-the-art antibody-antigen docking accuracy and sufficient assembly-level reconstruction quality to serve as a practical foundation for protein design and virtual-cell MD simulation?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络主要基于本文摘要中的引述与对比，标注为「仅本文框架」——因未提供全文引用列表，无法逐一核验外部文献。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单体结构预测</td>
+<td>AlphaFold2 及后续</td>
+<td>单体/简单复合物精度高</td>
+<td>对大型复合物、界面构象多样性处理有限</td>
+<td>本文不直接挑战单体预测，而是聚焦界面</td>
+</tr>
+<tr>
+<td>复合物/对接预测</td>
+<td>AlphaFold-Multimer、IsoDDE、OpenDDE</td>
+<td>可预测二聚/抗体-抗原复合物</td>
+<td>高精度阈值（DockQ ≥ 0.80）下成功率低；对无模板靶点泛化有限</td>
+<td>本文在 DockQ ≥ 0.23 与 ≥ 0.80 两个阈值上均超越这些方法</td>
+</tr>
+<tr>
+<td>抗体设计</td>
+<td>Chai-2 等生成式方法</td>
+<td>可端到端生成抗体序列</td>
+<td>对无实验结构靶点（如 CXCR6）命中率低</td>
+<td>本文用更准的界面预测指导 VHH 设计，命中率提升约 20 倍（CXCR6）</td>
+</tr>
+<tr>
+<td>大型组装体重建</td>
+<td>Claude-optimized Big mode（Anthropic）</td>
+<td>可处理大规模系统</td>
+<td>重建精度有限（p97 TM-score 0.54）</td>
+<td>本文从预测子复合物出发重建，p97 TM-score 0.982，并扩展到 216 链网格蛋白笼</td>
+</tr>
+<tr>
+<td>虚拟细胞模拟</td>
+<td>粗粒化/全原子 MD</td>
+<td>可模拟分子行为</td>
+<td>需要高质量初始构象，否则采样时间过长</td>
+<td>本文提供组装体初始构象，缩短 MD 采样时间</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：IterFold-v0.8 不是又一个通用折叠预测器，而是以「界面几何」为核心优化目标的结构预测器，同时服务于设计（正向生成）与组装重建（反向组装）两个方向，试图成为虚拟细胞建模的「分子相互作用基础」。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>界面几何预测精度不足</td>
+<td>抗体-抗原对接在高精度阈值（DockQ ≥ 0.80）下成功率低</td>
+<td>现有方法优化目标偏向整体折叠而非界面原子级几何</td>
+<td>摘要：IterFold 43.1% 高精度 vs 其他模型在该阈值下表现大幅落后</td>
+</tr>
+<tr>
+<td>无实验结构靶点的抗体设计困难</td>
+<td>CXCR6 缺乏实验结构时，现有方法命中率极低</td>
+<td>缺乏结构模板时，生成式设计缺乏几何约束</td>
+<td>摘要：IterFold 命中率约为 Chai-2 的 20 倍（CXCR6）</td>
+</tr>
+<tr>
+<td>大型组装体重建精度低</td>
+<td>p97 双六聚体在 Claude Big mode 下 TM-score 仅 0.54</td>
+<td>直接端到端预测超大系统超出模型能力</td>
+<td>摘要：IterFold 达 0.982</td>
+</tr>
+<tr>
+<td>虚拟细胞 MD 模拟计算不可行</td>
+<td>全原子 MD 需要极长采样时间</td>
+<td>缺乏高质量初始构象，需从随机/粗略构象开始采样</td>
+<td>摘要：从重建组装体出发可「substantially shorten」采样时间</td>
+</tr>
+<tr>
+<td>统一基础缺失</td>
+<td>蛋白设计与虚拟细胞建模使用不同工具链</td>
+<td>缺乏以界面几何为核心的统一预测基础</td>
+<td>摘要：IterFold 提供「common molecular interaction foundation」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>IterFold-v0.8 是一个端到端的生物分子结构预测器，输入序列（可能包括多链），输出复合物三维结构（含界面几何）。在 FoldBench 抗体-抗原基准上评估 DockQ 指标；在 VHH 设计任务中，用预测的界面几何指导抗体序列生成；在组装重建任务中，先预测子复合物，再组装成完整的大型复合物（如 p97 双六聚体、PAAC20S 蛋白酶体、216 链网格蛋白笼）。</p>
+<h3>2) 核心洞察</h3>
+<p>[Analysis] 本文的核心洞察可归纳为：<strong>界面几何精度是连接「结构预测」与「设计/模拟」两个下游任务的关键瓶颈</strong>。与单体折叠精度相比，界面几何（尤其是抗体-抗原这类弱亲和、高构象多样性的界面）对 DockQ 高阈值指标更敏感，也直接决定设计命中率与组装重建质量。因此，将优化目标从「整体结构正确」转向「界面几何精确」，可以同时提升设计（正向）与组装（反向）两个方向的实用性。另一个隐含洞察是：<strong>大型组装体不需要端到端预测，而可以通过「子复合物预测 + 层次化组装」的策略实现</strong>，这绕开了超大系统的计算与精度瓶颈。</p>
+<h3>3) 可能的普适教训</h3>
+<p>[Analysis] 一个可迁移的普适教训是：<strong>在结构预测驱动的下游任务中，应针对任务定义「关键几何子集」（如结合界面、活性位点），并围绕该子集设计评估与优化目标，而非仅依赖全局指标（如 TM-score、pLDDT）</strong>。另一个教训是：<strong>对于超出模型直接处理能力的超大系统，采用「分而治之 + 层次化组装」的策略，比强行端到端预测更可行</strong>——这一思路对蛋白质课题中的大型复合物、病毒衣壳、信号转导复合体等均有参考价值。</p>
+<hr />
+<h2>07 方法总览</h2>
+<blockquote>
+<p>注：由于仅提供摘要，以下方法细节部分为基于摘要的合理推断，标注 [Analysis]；无法确认处写「未提供」。</p>
+</blockquote>
+<ul>
+<li><strong>输入</strong>：蛋白质/多链复合物的氨基酸序列（可能包含多聚体 stoichiometry 信息）；对 VHH 设计任务，输入靶点（GPCR）序列与设计约束；对组装重建任务，输入组成亚基序列与亚基间拓扑关系。</li>
+<li><strong>输出</strong>：预测的三维复合物结构（含界面几何）；对设计任务，输出候选 VHH 序列；对组装任务，输出完整组装体结构。</li>
+<li><strong>模块</strong>（[Analysis] 基于摘要推断）：
+  1. 序列编码模块（类似 Evoformer/Transformer 架构）
+  2. 成对表示与几何约束模块（侧重界面残基对）
+  3. 结构模块（生成三维坐标）
+  4. 界面精度优化模块（可能是训练损失中加大界面区域权重）
+  5. 组装模块（子复合物 → 完整组装体）</li>
+<li><strong>训练</strong>：未提供（推测在大型结构数据库 + 复合物数据上训练，界面区域加权）</li>
+<li><strong>工具</strong>：未提供（推测使用 PyTorch 等深度学习框架）</li>
+<li><strong>反馈回路</strong>：未提供（推测设计任务中可能有「预测 → 实验验证 → 迭代」的闭环，但摘要未明示）</li>
+<li><strong>假设</strong>：</li>
+<li>界面几何精度是设计/组装任务的关键瓶颈（[Analysis] 本文核心主张）</li>
+<li>子复合物预测 + 层次化组装可替代端到端超大系统预测（[Analysis] 基于 p97/蛋白酶体/网格蛋白结果推断）</li>
+<li><strong>文字流程</strong>（[Analysis] 推断）：
+  1. 输入多链序列 → 2. 序列编码与成对表示 → 3. 结构模块生成初始复合物坐标 → 4. 界面几何精修（针对 DockQ 优化）→ 5a. 对设计任务：用界面几何约束生成 VHH 候选序列 → 5b. 对组装任务：将预测的子复合物按拓扑关系组装 → 6. 输出最终结构/设计候选</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<blockquote>
+<p>注：由于仅提供摘要，模块级细节未提供。以下表格中「支撑证据」均来自摘要中的整体性能数据，模块级消融实验未提供。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列编码器</td>
+<td>将氨基酸序列转换为隐表示</td>
+<td>所有结构预测的基础</td>
+<td>输入：序列；输出：残基级嵌入</td>
+<td>未提供（整体性能间接支持）</td>
+<td>[预期] 无法进行任何结构预测</td>
+</tr>
+<tr>
+<td>成对表示模块</td>
+<td>建模残基对/链间相互作用</td>
+<td>界面几何预测的核心</td>
+<td>输入：单链嵌入；输出：成对表示</td>
+<td>未提供</td>
+<td>[预期] 界面精度显著下降，DockQ 高阈值成功率降低</td>
+</tr>
+<tr>
+<td>结构生成模块</td>
+<td>从表示生成三维坐标</td>
+<td>输出最终结构</td>
+<td>输入：成对表示；输出：原子坐标</td>
+<td>未提供</td>
+<td>[预期] 无法输出结构</td>
+</tr>
+<tr>
+<td>界面精度优化（训练损失加权）</td>
+<td>在训练中加大对界面区域的优化权重</td>
+<td>提升 DockQ ≥ 0.80 高精度比例</td>
+<td>输入：训练损失；输出：加权后的损失</td>
+<td>摘要中 43.1% 高精度（DockQ ≥ 0.80）</td>
+<td>[预期] 高精度阈值下成功率下降，接近 IsoDDE/OpenDDE 水平</td>
+</tr>
+<tr>
+<td>子复合物预测 + 组装模块</td>
+<td>先预测子复合物，再组装为完整复合物</td>
+<td>处理超大系统（&gt;100 链）</td>
+<td>输入：亚基序列与拓扑；输出：完整组装体</td>
+<td>p97 TM-score 0.982、蛋白酶体 0.995、网格蛋白笼 0.852</td>
+<td>[预期] 无法处理超大系统，或精度大幅下降</td>
+</tr>
+<tr>
+<td>设计引导模块（VHH）</td>
+<td>用界面几何约束生成抗体序列</td>
+<td>将预测精度转化为设计收益</td>
+<td>输入：靶点结构/序列 + 界面约束；输出：VHH 候选序列</td>
+<td>首轮命中率 56.0%（65/116）</td>
+<td>[预期] 命中率下降至 Chai-2 水平</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<blockquote>
+<p>注：摘要中未提供任何公式。以下为基于 DockQ 指标的标准定义（外部知识），标注来源。</p>
+</blockquote>
+<p><strong>DockQ</strong>（标准定义，来自 DockQ 原始文献，非本文提供）：</p>
+<p>$$DockQ = \frac{1}{3} \left( \frac{L_{RMS}}{1 + L_{RMS}} + \frac{f_{nat}}{1 + f_{nat}} + \frac{1}{1 + I_{RMS}} \right)$$</p>
+<ul>
+<li>$L_{RMS}$：配体 RMSD（ligand RMSD），衡量配体相对受体 docking 后的位移</li>
+<li>$f_{nat}$：native 接触保留比例（fraction of native contacts）</li>
+<li>$I_{RMS}$：界面 RMSD（interface RMSD），衡量界面残基的位移</li>
+<li>DockQ ≥ 0.23 通常视为可接受（acceptable）预测；DockQ ≥ 0.80 视为高精度（high accuracy）</li>
+</ul>
+<p><strong>TM-score</strong>（标准定义，来自 TM-score 原始文献，非本文提供）：</p>
+<p>$$TM\text{-}score = \frac{1}{L_{target}} \sum_{i=1}^{L_{aligned}} \frac{1}{1 + (d_i / d_0)^2}$$</p>
+<ul>
+<li>$L_{target}$：目标蛋白长度</li>
+<li>$d_i$：第 i 对对齐残基的 Cα 距离</li>
+<li>$d_0 = 1.24 \sqrt[3]{L_{target} - 15} - 1.8$：长度依赖的归一化距离</li>
+</ul>
+<p><strong>用途</strong>：DockQ 用于评估抗体-抗原界面预测精度；TM-score 用于评估组装体重建质量。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<blockquote>
+<p>注：由于仅提供摘要，以下实验细节大部分未提供。可确认的信息来自摘要中的数字。</p>
+</blockquote>
+<p><strong>可确认的数据集/基准</strong>：
+- FoldBench 抗体-抗原基准（用于 docking 评估）
+- 4 个 GPCR 靶点（CXCR4、CXCR6 等，具体列表未提供）
+- p97 双六聚体、PAAC20S 蛋白酶体、216 链网格蛋白笼（用于组装重建评估）</p>
+<p><strong>可确认的指标与结果</strong>：
+- FoldBench top-ranked 成功率（DockQ ≥ 0.23）：IterFold 77.4% vs IsoDDE 75.6% vs OpenDDE 70.0%
+- 高精度（DockQ ≥ 0.80）：IterFold 43.1%，其他模型未给出具体数值（仅称「substantially outperforming」）
+- VHH 设计：首轮命中率 56.0%（65/116）
+- CXCR4 命中率约为 Chai-2 的 6 倍；CXCR6 约为 20 倍
+- p97 双六聚体 TM-score：0.982 vs Claude Big mode 0.54
+- PAAC20S 蛋白酶体 TM-score：0.995 vs Claude Big mode 0.69
+- 网格蛋白笼：216 链、183,600 残基，TM-score 0.852；为 Claude Big mode 最大系统的 2.61 倍残基数</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FoldBench 抗体-抗原 docking</td>
+<td>IterFold 界面预测精度优于现有方法</td>
+<td>与 IsoDDE、OpenDDE 对比，top-ranked 成功率</td>
+<td>77.4% vs 75.6% vs 70.0%（DockQ ≥ 0.23）</td>
+<td>IterFold 在可接受精度阈值下优于对比方法</td>
+<td>差异是否统计显著未报告；仅一个基准</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>FoldBench 高精度阈值</td>
+<td>IterFold 在高精度区间优势更大</td>
+<td>DockQ ≥ 0.80</td>
+<td>43.1%，其他模型未给数值</td>
+<td>IterFold 高精度预测能力显著更强</td>
+<td>无法量化优势幅度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>VHH 设计（4 个 GPCR）</td>
+<td>界面预测精度可转化为设计命中率</td>
+<td>首轮实验验证，116 个设计</td>
+<td>65 个命中（56.0%）</td>
+<td>预测精度可指导有效设计</td>
+<td>命中定义（结合亲和力阈值）未提供；无阴性对照</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>CXCR4/CXCR6 对比</td>
+<td>IterFold 设计优于 Chai-2</td>
+<td>与已发表 Chai-2 数据对比</td>
+<td>6 倍（CXCR4）、20 倍（CXCR6）</td>
+<td>对无结构靶点优势显著</td>
+<td>对比条件（实验流程、筛选标准）是否一致未说明</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>p97 双六聚体重建</td>
+<td>组装重建精度优于 Claude Big mode</td>
+<td>TM-score 对比</td>
+<td>0.982 vs 0.54</td>
+<td>IterFold 组装精度大幅领先</td>
+<td>仅一个系统；输入条件（是否使用实验约束）未说明</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>PAAC20S 蛋白酶体重建</td>
+<td>同上</td>
+<td>TM-score 对比</td>
+<td>0.995 vs 0.69</td>
+<td>同上</td>
+<td>同上</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>网格蛋白笼重建</td>
+<td>可扩展到超大系统</td>
+<td>216 链、183,600 残基</td>
+<td>TM-score 0.852</td>
+<td>可处理超大规模组装</td>
+<td>计算成本、运行时间未报告</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文的结论严格限定在 (1) 抗体-抗原复合物的界面几何预测；(2) 针对 4 个 GPCR 的 VHH 设计；(3) 3 个大型组装体（p97、蛋白酶体、网格蛋白笼）的重建。不能外推到所有蛋白质-蛋白质相互作用、所有靶点类型或所有组装体。</li>
+<li><strong>oracle/真值输入</strong>：未提供。关键问题包括：VHH 设计是否使用了实验表位信息作为 oracle 输入？组装重建是否使用了交联质谱、冷冻电镜密度图等实验约束？这些信息缺失意味着「从序列端到端预测」的纯度无法确认。</li>
+<li><strong>端到端状态</strong>：摘要未说明 IterFold-v0.8 是否完全端到端（序列 → 结构），还是包含多个阶段（如先预测单体再对接）。「子复合物预测 + 组装」的描述暗示后者。</li>
+<li><strong>算力成本</strong>：未提供。训练与推理的计算成本、GPU 需求均未报告。</li>
+<li><strong>历史数据依赖</strong>：未提供训练数据来源与规模。模型是否依赖 MSA、是否使用结构数据库蒸馏等信息缺失。</li>
+<li><strong>最难情形</strong>：未提供失败案例分析。DockQ 高阈值下 56.9% 的失败案例（100% - 43.1%）未分析。</li>
+<li><strong>不确定性</strong>：预印本，未经同行评审。所有性能数字均为作者自报，无独立复现。</li>
+<li><strong>有边界的复述</strong>：IterFold-v0.8 在作者报告的评估条件下，对 FoldBench 抗体-抗原基准的 top-ranked 成功率（DockQ ≥ 0.23）为 77.4%，高精度（DockQ ≥ 0.80）为 43.1%；在 4 个 GPCR 的 VHH 设计中首轮命中 65/116；在 3 个大型组装体上取得高于 Claude Big mode 的 TM-score。这些结果支持「界面几何精度提升可同时惠及设计与组装」的主张，但其泛化性、端到端纯度、计算成本与统计显著性尚待进一步验证。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<blockquote>
+<p>在提供的材料（摘要）中，未发现作者明确承认的局限。摘要未包含 Limitations 段落或类似内容。</p>
+</blockquote>
+<p><strong>作者提及的相关约束</strong>（非正式局限，来自摘要中的措辞）：
+- 摘要提到 CXCR6「lacked an experimental structure at the time of design」，暗示该靶点对现有方法构成挑战，但未将其作为 IterFold 的局限。
+- 摘要称「making local virtual-cell simulations computationally feasible」，用「local」限定范围，暗示全细胞模拟仍不可行。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对比基线仅提及 IsoDDE、OpenDDE、Claude Big mode</td>
+<td>未与 AlphaFold-Multimer、AlphaFold3、RoseTTAFold 等主流方法对比</td>
+<td>无法判断 IterFold 是否真正超越当前 SOTA</td>
+<td>在相同基准上运行多种方法，报告完整对比</td>
+<td>摘要仅列出 3 个对比对象</td>
+</tr>
+<tr>
+<td>DockQ ≥ 0.23 的 77.4% 与 75.6% 差距仅 1.8 个百分点</td>
+<td>差异可能不显著；未报告方差或多次运行</td>
+<td>核心性能主张的稳健性存疑</td>
+<td>要求作者提供多次运行的标准差或置信区间</td>
+<td>摘要未报告统计检验</td>
+</tr>
+<tr>
+<td>VHH 设计命中率 56.0% 缺乏命中定义</td>
+<td>「命中」的阈值（亲和力、表达量、特异性）未定义</td>
+<td>无法判断该数字的实际意义</td>
+<td>要求提供命中判定的具体标准与实验方法</td>
+<td>摘要仅给出数字</td>
+</tr>
+<tr>
+<td>CXCR4/CXCR6 与 Chai-2 的对比条件不明</td>
+<td>实验流程、筛选规模、评估标准可能不一致</td>
+<td>倍数差异可能来自方法学差异而非模型能力</td>
+<td>要求提供与 Chai-2 完全一致的对比协议</td>
+<td>摘要未说明对比条件</td>
+</tr>
+<tr>
+<td>组装重建可能使用了额外约束</td>
+<td>若使用了冷冻电镜密度图或交联数据，则「从序列预测」的纯度降低</td>
+<td>影响对模型能力的判断</td>
+<td>要求说明组装任务的输入信息</td>
+<td>摘要仅称「reconstruct from predicted subcomplexes」</td>
+</tr>
+<tr>
+<td>网格蛋白笼 TM-score 0.852 的评估细节缺失</td>
+<td>对称性是否被利用？评估是否考虑了对称副本？</td>
+<td>对称复合物的 TM-score 可能虚高</td>
+<td>要求提供对称性处理与评估细节</td>
+<td>摘要未说明</td>
+</tr>
+<tr>
+<td>预印本未经同行评审</td>
+<td>方法细节、代码、数据均未公开</td>
+<td>无法复现与验证</td>
+<td>等待同行评审或代码发布</td>
+<td>预印本状态</td>
+</tr>
+<tr>
+<td>未报告失败案例</td>
+<td>56.9% 的高精度阈值失败案例未分析</td>
+<td>失败模式可能揭示方法边界</td>
+<td>要求提供失败案例分析</td>
+<td>摘要未包含</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>以界面几何为核心优化目标</strong>：IterFold 的核心思路是将优化目标从「整体结构正确」转向「界面几何精确」。这一思路可直接迁移到本课题的分子对接、复合物结构预测任务中——在设计训练损失时，可对界面残基对的距离/方向误差赋予更高权重，而非仅使用全局 TM-score 或 pLDDT 作为目标。</p>
+</li>
+<li>
+<p><strong>子复合物预测 + 层次化组装策略</strong>：对于超出模型直接处理能力的大型复合物（如病毒衣壳、信号转导复合体、核孔复合物），IterFold 展示了「先预测子复合物、再按拓扑组装」的可行性。本课题中处理多亚基复合物时，可考虑类似的分解-组装策略，而非强行端到端预测。</p>
+</li>
+<li>
+<p><strong>界面精度与设计命中率的正相关性</strong>：IterFold 将 docking 精度（DockQ ≥ 0.80 的 43.1%）与 VHH 设计命中率（56.0%）直接关联，提示在本课题的抗体/蛋白设计任务中，界面预测精度可能是比整体折叠精度更重要的设计质量指标。</p>
+</li>
+<li>
+<p><strong>无结构靶点的设计可行性</strong>：CXCR6 在无实验结构时仍取得高命中率（约为 Chai-2 的 20 倍），提示基于预测结构的抗体设计对「难靶点」可能比依赖实验结构的方法更具优势。本课题中面对无实验结构的靶点（如新发现的膜蛋白、 intrinsically disordered 蛋白）时，可考虑以预测结构为设计基础。</p>
+</li>
+<li>
+<p><strong>统一基础模型的架构思路</strong>：IterFold 试图用单一模型同时服务「设计」（正向生成）与「组装」（反向重建）两个方向，这种「一个基础模型 + 多个下游任务头」的架构思路，对本课题中构建多功能结构预测平台有参考价值。</p>
+</li>
+<li>
+<p><strong>评估指标的选择</strong>：DockQ 的分层阈值（0.23 可接受 / 0.80 高精度）提示在评估对接/界面预测时，应分层报告而非仅报告平均值，以便下游任务判断可用性。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li>
+<p><strong>AlphaFold2/AlphaFold-Multimer</strong>（Jumper et al., Nature 2021; Evans et al., 2022）：AlphaFold 系列是单体/复合物结构预测的基准方法。IterFold 的界面优化思路可视为对 AlphaFold 类架构的针对性改进——AlphaFold-Multimer 虽能预测复合物，但其训练目标并非专门针对界面几何。本课题中可对比 IterFold 与 AlphaFold-Multimer 在相同复合物基准上的表现。</p>
+</li>
+<li>
+<p><strong>AlphaFold3</strong>（Abramson et al., Nature 2024）：AlphaFold3 扩展了预测范围至蛋白-配体、蛋白-核酸等。IterFold 聚焦于蛋白-蛋白界面，两者在覆盖范围上互补。本课题中可探索将 IterFold 的界面优化策略与 AlphaFold3 的通用架构结合。</p>
+</li>
+<li>
+<p><strong>DockQ 指标</strong>（Méndez et al., Proteins 2003; Basu &amp; Wallner, Structure 2016）：DockQ 是蛋白-蛋白对接评估的标准指标，本文使用 DockQ ≥ 0.23 与 ≥ 0.80 作为阈值。本课题中评估对接/界面预测时可直接采用该指标。</p>
+</li>
+<li>
+<p><strong>TM-score</strong>（Zhang &amp; Skolnick, Proteins 2004）：TM-score 是结构相似性的标准度量，本文用于组装体重建评估。本课题中评估大型复合物重建质量时可沿用。</p>
+</li>
+<li>
+<p><strong>Chai-2</strong>（Chai Discovery, 2025）：Chai-2 是抗体设计的生成式方法。IterFold 在 GPCR 抗体设计上与之对比，提示本课题中抗体设计任务可同时考虑「预测-指导」与「生成式」两条路线。</p>
+</li>
+<li>
+<p><strong>Claude-optimized Big mode</strong>（Anthropic, 2026）：该工作尝试用 LLM 优化的大规模结构预测模式处理大型组装体。IterFold 的「子复合物 + 组装」策略与之形成对比，提示本课题中处理超大系统时，「分解-组装」可能优于「端到端硬算」。</p>
+</li>
+<li>
+<p><strong>虚拟细胞建模</strong>（如 E-Cell、Virtual Cell 等项目）：本文声称 IterFold 可为虚拟细胞模拟提供初始构象。本课题中若涉及细胞尺度的模拟，可考虑将结构预测与 MD 模拟的衔接作为关键流程。</p>
+</li>
+<li>
+<p><strong>[Analysis] 候选方向</strong>：IterFold 的「界面几何精度」与「设计命中率」的关联，与蛋白质设计领域「能量函数精度决定设计成功率」的经典认识一致（如 Rosetta 的设计流程）。本课题中可探索将界面预测精度作为设计筛选的预过滤器，减少实验筛选成本。</p>
+</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<h3>候选 1：界面加权损失函数在复合物预测中的系统评估</h3>
+<ul>
+<li><strong>名称</strong>：Interface-Weighted Training for Complex Structure Prediction</li>
+<li><strong>来源局限/观察</strong>：IterFold 声称界面精度提升带来下游收益，但未提供消融实验证明「界面加权」是核心贡献</li>
+<li><strong>核心假设</strong>：在训练复合物预测模型时，对界面残基对的损失赋予更高权重，可显著提升 DockQ ≥ 0.80 比例，且不损害整体折叠质量</li>
+<li><strong>相对本文的增量</strong>：提供可复现的消融实验，量化界面加权的独立贡献</li>
+<li><strong>初步方法</strong>：在 AlphaFold-Multimer 或类似架构上，修改 FAPE 损失的残基对权重（界面残基对 ×2-5 权重），在 Docking Benchmark 5.5 上评估</li>
+<li><strong>验证方式</strong>：DockQ 分层报告、与标准训练对比、统计显著性检验</li>
+<li><strong>可能的失败模式</strong>：界面加权可能导致过拟合于训练集中的界面类型，泛化性下降</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 2：无实验结构靶点的预测-设计闭环</h3>
+<ul>
+<li><strong>名称</strong>：Prediction-Guided Antibody Design for Orphan Receptors</li>
+<li><strong>来源局限/观察</strong>：CXCR6 无实验结构时 IterFold 仍取得高命中率，但机制不明——是预测结构足够准，还是设计流程对结构误差鲁棒？</li>
+<li><strong>核心假设</strong>：对于无实验结构的膜蛋白靶点，基于预测结构的抗体设计命中率取决于「界面残基的预测置信度」而非整体结构质量</li>
+<li><strong>相对本文的增量</strong>：将「预测置信度」与「设计成功率」建立定量关联，指导设计策略选择</li>
+<li><strong>初步方法</strong>：对多个无结构 GPCR 靶点，用 IterFold 预测结构并输出界面残基置信度；用置信度高低分层设计 VHH，比较命中率</li>
+<li><strong>验证方式</strong>：实验命中率与预测置信度的相关性分析</li>
+<li><strong>可能的失败模式</strong>：预测置信度与设计成功率无显著相关，需引入其他特征</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 3：子复合物组装策略的通用性评估</h3>
+<ul>
+<li><strong>名称</strong>：Hierarchical Assembly Prediction for Large Complexes: A Benchmark</li>
+<li><strong>来源局限/观察</strong>：IterFold 在 3 个组装体上展示了「子复合物 + 组装」策略，但未说明该策略的适用边界（多大系统、何种拓扑最有效）</li>
+<li><strong>核心假设</strong>：对于链数 &gt; 50 的复合物，「子复合物预测 + 层次化组装」的精度显著优于端到端预测，且收益随系统规模增大而增大</li>
+<li><strong>相对本文的增量</strong>：建立大型复合物组装预测的基准测试集与评估协议</li>
+<li><strong>初步方法</strong>：收集已解析的大型复合物（核孔复合物、病毒衣壳、纤毛等），按链数分层，比较端到端预测与层次化组装的 TM-score 与计算成本</li>
+<li><strong>验证方式</strong>：TM-score、DockQ、运行时间、显存占用</li>
+<li><strong>可能的失败模式</strong>：对某些拓扑（如高度交织的复合物），子复合物划分本身即困难，组装策略失效</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 4：界面几何精度与 MD 模拟初始构象质量的关系</h3>
+<ul>
+<li><strong>名称</strong>：Interface Quality as a Predictor of MD Simulation Convergence</li>
+<li><strong>来源局限/观察</strong>：IterFold 声称其组装体可缩短 MD 采样时间，但未提供 MD 模拟数据</li>
+<li><strong>核心假设</strong>：复合物初始构象的界面几何精度（DockQ）与 MD 模拟达到平衡态所需时间呈负相关，且存在阈值效应</li>
+<li><strong>相对本文的增量</strong>：定量建立「预测精度 → 模拟成本」的映射，为虚拟细胞模拟的初始构象选择提供依据</li>
+<li><strong>初步方法</strong>：对同一复合物，用不同精度（DockQ 0.2-0.9）的初始构象启动 MD 模拟，测量达到 RMSD 平台期所需时间</li>
+<li><strong>验证方式</strong>：模拟时间 vs 初始 DockQ 的回归分析</li>
+<li><strong>可能的失败模式</strong>：MD 模拟的收敛时间受力场、温度等影响大于初始构象，效应被掩盖</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 5：界面几何特征作为蛋白质设计评分函数的可迁移模块</h3>
+<ul>
+<li><strong>名称</strong>：Interface Geometry Features as Transferable Design Scoring Terms</li>
+<li><strong>来源局限/观察</strong>：IterFold 的界面预测精度高，但未展示其内部表示是否可直接用于设计评分</li>
+<li><strong>核心假设</strong>：IterFold 的界面残基对表示（pairwise representation）可提取为通用特征，迁移到蛋白质设计评分函数中，提升设计成功率</li>
+<li><strong>相对本文的增量</strong>：将「预测器内部表示」转化为「设计工具」，扩展 IterFold 的用途</li>
+<li><strong>初步方法</strong>：提取 IterFold 的成对表示作为特征，训练一个轻量级设计评分头，在 ProteinMPNN 或 Rosetta 设计流程中作为附加评分项</li>
+<li><strong>验证方式</strong>：设计序列的实验表达与结合成功率</li>
+<li><strong>可能的失败模式</strong>：预测器的表示空间与设计任务的需求不匹配，迁移效果有限</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>候选 6：界面几何预测的置信度校准</h3>
+<ul>
+<li><strong>名称</strong>：Calibrated Interface Confidence for Reliable Design Decisions</li>
+<li><strong>来源局限/观察</strong>：IterFold 报告了平均性能，但未报告每个预测的置信度——设计决策需要知道「哪些预测可信」</li>
+<li><strong>核心假设</strong>：IterFold 可输出界面残基级别的置信度，且该置信度与真实误差良好校准</li>
+<li><strong>相对本文的增量</strong>：为设计任务提供「可信/不可信」的决策边界</li>
+<li><strong>初步方法</strong>：分析 IterFold 输出的置信度与 DockQ 误差的关系，构建校准曲线；在低置信度区域引入实验约束（如交联数据）作为补充</li>
+<li><strong>验证方式</strong>：校准误差（ECE）、可靠性图</li>
+<li><strong>可能的失败模式</strong>：模型过度自信，校准失败，需额外的温度缩放或集成方法</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract, assessed against the stated benchmark results and methodological descriptions</li>
+<li><strong>Shared manuscript claim summary</strong> The authors introduce IterFold-v0.8, a biomolecular structure predictor that achieves state-of-the-art performance on antibody-antigen interface prediction, enables de novo design of single-domain antibodies against GPCR targets with high first-round hit rates, and reconstructs large protein assemblies from predicted subcomplexes with high global TM-scores, thereby providing a common foundation for protein design and virtual-cell modeling</li>
+<li><strong>Visible evidence base</strong> Abstract text only, including benchmark comparisons against IsoDDE, OpenDDE, Chai-2, and Claude-optimized Big mode, plus reported success rates and TM-scores</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, benchmark definitions, dataset descriptions, statistical analyses, model architecture details, experimental validation protocols, and all figures and tables</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a broad and ambitious set of claims spanning interface prediction, antibody design, and large assembly reconstruction. The reported numbers are impressive, but the abstract alone provides insufficient methodological detail to evaluate the validity of the benchmarks, the statistical significance of the improvements, or the generalizability of the approach. The comparison against "Claude-optimized Big mode" is unusual and raises questions about the appropriateness of the baseline. The connection between the three application areas is asserted rather than demonstrated. The abstract would benefit from clearer articulation of the underlying method and its novelty relative to existing approaches.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational structural biologists working on protein-protein interaction prediction, protein engineers and antibody designers, researchers in integrative structural biology, and those developing virtual-cell simulation frameworks would find these results relevant. The claimed improvements in interface prediction accuracy and assembly reconstruction could have practical implications for therapeutic antibody development and cellular modeling.</li>
+<li><strong>Major strengths</strong> The abstract reports concrete quantitative results across multiple application domains. The antibody design results against GPCR targets, including a target lacking an experimental structure, are potentially impactful. The scale of the largest assembly reconstruction (216 chains, 183,600 residues) exceeds previously reported systems and could represent a technical advance.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "IterFold-v0.8 achieves a top-ranked success rate of 77.4% on the FoldBench antibody-antigen benchmark (DockQ ≥ 0.23), compared with 75.6% for IsoDDE and 70.0% for OpenDDE"</li>
+<li><strong>Evidence pointer</strong> Abstract, benchmark comparison</li>
+<li><strong>Concern</strong> The abstract reports a 1.8 percentage point improvement over IsoDDE and a 7.4 percentage point improvement over OpenDDE on the FoldBench benchmark. No statistical significance testing, confidence intervals, or information about the number of test cases is provided. The DockQ threshold of 0.23 is unusually low and its selection rationale is not explained.</li>
+<li><strong>Why it matters</strong> Without statistical context, the reported differences may fall within expected variance for the benchmark. The choice of a low DockQ threshold could inflate apparent success rates and obscure meaningful differences at higher quality thresholds.</li>
+<li><strong>Resolution test</strong> Provide the number of benchmark cases, per-case results, statistical significance testing (e.g., bootstrap or paired tests), and a justification for the DockQ threshold. Report results across multiple DockQ thresholds to demonstrate robustness.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "IterFold-v0.8 predicts 43.1% of interfaces with high accuracy (DockQ ≥ 0.80), substantially outperforming the other leading models evaluated at this threshold"</li>
+<li><strong>Evidence pointer</strong> Abstract, high-accuracy benchmark comparison</li>
+<li><strong>Concern</strong> The abstract states that IterFold outperforms other models at DockQ ≥ 0.80 but does not report the corresponding values for IsoDDE and OpenDDE at this threshold. The magnitude of the improvement is therefore not quantifiable from the provided information.</li>
+<li><strong>Why it matters</strong> The claim of "substantially outperforming" requires the comparator values to be meaningful. Without them, the reader cannot assess whether the improvement is marginal or large.</li>
+<li><strong>Resolution test</strong> Report the DockQ ≥ 0.80 values for all evaluated models in the same benchmark.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "achieving a first-round hit rate of 56.0% (65 of 116 designs)"</li>
+<li><strong>Evidence pointer</strong> Abstract, antibody design results</li>
+<li><strong>Concern</strong> The definition of a "hit" is not provided. No information is given about the assay used, the threshold for binding, the number of designs per target, or the per-target hit rates. The comparison to Chai-2 rates is presented as a ratio ("approximately 6 times" and "20 times") without the absolute Chai-2 values or the experimental conditions under which those published rates were obtained.</li>
+<li><strong>Why it matters</strong> Hit rate definitions vary widely in antibody discovery and directly affect the reported numbers. Without a clear definition and per-target breakdown, the practical significance of the 56.0% rate cannot be evaluated.</li>
+<li><strong>Resolution test</strong> Define the hit criteria, provide per-target design counts and hit rates, describe the binding assay, and report the absolute Chai-2 comparator rates with their original experimental contexts.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "Compared with published results from Anthropic's Claude-optimized Big mode, IterFold achieved higher global TM-scores for both the p97 double hexamer (0.982 versus 0.54) and the PA28-capped proteasome (0.995 versus 0.69)"</li>
+<li><strong>Evidence pointer</strong> Abstract, assembly reconstruction comparison</li>
+<li><strong>Concern</strong> The comparison baseline is described as "Anthropic's Claude-optimized Big mode," which is not a standard benchmark in structural biology. The nature of this baseline, its methodology, and whether it represents a fair or meaningful comparison for protein assembly reconstruction is unclear. The abstract does not explain why this particular baseline was chosen over established methods in the field.</li>
+<li><strong>Why it matters</strong> Comparisons against non-standard baselines can be misleading. The reader cannot assess whether the reported improvements reflect genuine advances or an artifact of the chosen comparator.</li>
+<li><strong>Resolution test</strong> Provide details of the Big mode methodology, justify its selection as a baseline, and include comparisons against established assembly prediction methods.</li>
+<li><strong>Concern ID</strong> R1-M5</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Originality</li>
+<li><strong>Claim pointer</strong> "IterFold-v0.8 thus provides a common molecular interaction foundation for protein design and virtual-cell modeling"</li>
+<li><strong>Evidence pointer</strong> Abstract, concluding claim</li>
+<li><strong>Concern</strong> The abstract does not describe the underlying method of IterFold-v0.8. No information is provided about the model architecture, training data, or how it differs from existing approaches such as AlphaFold, RoseTTAFold, or the IsoDDE and OpenDDE baselines mentioned. The claim of providing a "common foundation" is an assertion without supporting methodological evidence.</li>
+<li><strong>Why it matters</strong> Without understanding what IterFold-v0.8 actually is, the reader cannot assess its novelty or its potential contribution to the field. The claim of a common foundation for two distinct application areas requires demonstration that the same model or method underlies both.</li>
+<li><strong>Resolution test</strong> Describe the model architecture, training procedure, and how the same framework is applied to interface prediction, antibody design, and assembly reconstruction.</li>
+<li><strong>Concern ID</strong> R1-M6</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> "Starting from these reconstructed assemblies could substantially shorten molecular dynamics sampling times, making local virtual-cell simulations computationally feasible"</li>
+<li><strong>Evidence pointer</strong> Abstract, virtual-cell simulation claim</li>
+<li><strong>Concern</strong> This claim is speculative and not supported by any data presented in the abstract. No simulation times, comparisons of sampling efficiency, or feasibility demonstrations are provided.</li>
+<li><strong>Why it matters</strong> The claim of computational feasibility for virtual-cell simulations is a strong statement that requires quantitative support. Without it, this part of the abstract reads as conjecture rather than a demonstrated result.</li>
+<li><strong>Resolution test</strong> Provide data showing reduced sampling times when starting from reconstructed assemblies, or clearly label this as a future direction rather than a demonstrated outcome.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract, first sentence</li>
+<li><strong>Evidence pointer</strong> Abstract, opening statement</li>
+<li><strong>Issue</strong> The opening sentence about protein design and cellular machines is somewhat abstract and does not immediately convey the specific problem being addressed.</li>
+<li><strong>Required correction</strong> Consider a more direct opening that states the problem of predicting biomolecular interaction geometry from sequence.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract, GPCR target description</li>
+<li><strong>Evidence pointer</strong> Abstract, antibody design section</li>
+<li><strong>Issue</strong> The abstract mentions "four challenging human G protein-coupled receptors (GPCR)" without naming them or explaining why they are challenging.</li>
+<li><strong>Required correction</strong> Name the targets and briefly state the specific challenges they present for antibody design.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Abstract, benchmark naming</li>
+<li><strong>Evidence pointer</strong> Abstract, FoldBench benchmark</li>
+<li><strong>Issue</strong> The benchmark name "FoldBench" is introduced without context. It is unclear whether this is an established benchmark or a new one introduced by the authors.</li>
+<li><strong>Required correction</strong> Clarify whether FoldBench is a pre-existing benchmark or introduced in this work, and cite it appropriately.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Abstract, model naming</li>
+<li><strong>Evidence pointer</strong> Abstract, model comparisons</li>
+<li><strong>Issue</strong> The models "IsoDDE" and "OpenDDE" are mentioned without any description of what they are or why they were chosen as comparators.</li>
+<li><strong>Required correction</strong> Briefly describe these models and their relevance as baselines.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Abstract, assembly reconstruction section</li>
+<li><strong>Evidence pointer</strong> Abstract, assembly results</li>
+<li><strong>Issue</strong> The transition from antibody design to assembly reconstruction is abrupt and the connection between these applications is not explained.</li>
+<li><strong>Required correction</strong> Add a bridging sentence that explains how the same underlying method applies to both problems.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4, R1-M5, R1-M6</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The abstract does not describe the method, so the originality of the approach cannot be assessed. Scientific importance: The potential applications in antibody design and assembly reconstruction are significant, but the importance is not yet established without methodological detail and rigorous validation. Interdisciplinary readership: The results could appeal to structural biologists, protein engineers, and computational biologists, but the abstract assumes familiarity with specialized benchmarks and metrics. Technical soundness: The reported numbers lack statistical context, comparator details, and methodological transparency, so technical soundness cannot be evaluated from the abstract alone. Readability for nonspecialists: The abstract is generally accessible but contains unexplained terms and abrupt transitions between topics.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of providing a "common molecular interaction foundation" for protein design and virtual-cell modeling is unsupported without a description of the underlying method.</li>
+<li>The claim that reconstructed assemblies "could substantially shorten molecular dynamics sampling times" is speculative and not supported by data in the abstract.</li>
+<li>The comparison against "Anthropic's Claude-optimized Big mode" is not a standard baseline and its appropriateness cannot be evaluated.</li>
+<li>The reported hit rate of 56.0% for antibody designs is not interpretable without a definition of "hit" and per-target breakdown.</li>
+<li>The improvement at DockQ ≥ 0.80 is claimed but comparator values are not provided.</li>
+<li>The statistical significance of the FoldBench performance differences is not reported.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

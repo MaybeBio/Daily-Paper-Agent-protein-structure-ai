@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PSSKB: a database of annotated protein structural motifs from AI-based recognition. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>PSSKB: a database of annotated protein structural motifs from AI-based recognition.</h1>
+      <div class="meta">Nikolsky, Kirill; Rudnev, Vladimir; Petrovskiy, Denis; Kulikova, Liudmila; Butkova, Tatiana; Malsagova, Kristina; Kopylov, Arthur; Nakhod, Valeriya; Kaysheva, Anna</div>
+      <div class="meta muted">
+        
+        <span class="journal">Bioinformatics (Oxford, England)</span>
+        · 2026-12-16
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43192999/">原文</a>
+      </div>
+      <p class="one-liner">该文构建了基于AI识别的蛋白质超二级结构基序数据库PSSKB，提供几何、理化及生物功能注释，并集成结构比对与模拟工具，虽以数据库为主，但核心对象和问题均属蛋白质结构计算范畴，且方法涉及神经网络，对结构基序分析和设计有参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">SUMMARY: Structural motifs, or supersecondary structures, are compact, spatially conserved protein fragments that serve as folding nuclei and scaffolds for designing artificial antibodies (affibodies, DARPins). Despite their importance, no specialized database has systematically combined geometric, physicochemical, and biological annotations for these motifs. Here, we present PSSKB (Protein Supersecondary Structure Knowledge Base), a publicly accessible resource comprising over 5.15 million structural entries for the 50 most prevalent motif types extracted from the PDB. Each entry is annotated with 37 unique features, including the radius of gyration, solvent-accessible surface area, hydrogen bonds, hydrophobic interactions, and binding sites. The database enables flexible searching, sorting, and statistical analysis of large datasets and integrates structural analysis tools for identifying spatially similar structures and in silico modeling of amino acid substitutions and post-translational modifications. The database is populated using a neural network algorithm based on a structural alphabet. AVAILABILITY AND IMPLEMENTATION: The PSSKB structural motifs database is freely available at https://psskb.org/structural-elements under the Creative Commons Attribution 4.0 International (CC BY 4.0) license. The web interface offers both basic and advanced search options, 3D visualization through NGL Viewer, and individual motif pages featuring four functional tabs (3D View, Substitutions, Modifications, Similar Motifs). Programmatic access is provided via a REST API (https://api.psskb.org/docs/swagger_ui/#/). The source codes of SAFoldNet and SCPacker are hosted on GitHub at https://github.com/protdb/ABBNet and https://github.com/protdb/SCPacker under the MIT license.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">摘要：结构基序（structural motifs），又称超二级结构（supersecondary structures），是紧凑且空间保守的蛋白质片段，作为折叠核和支架用于设计人工抗体（affibodies、DARPins）。尽管其重要性显著，但目前尚无专门数据库系统性地整合这些基序的几何、物理化学和生物学注释。在此，我们介绍PSSKB（蛋白质超二级结构知识库，Protein Supersecondary Structure Knowledge Base），这是一个公开可访问的资源，包含从PDB中提取的50种最普遍基序类型的超过515万条结构条目。每个条目注释有37个独特特征，包括回旋半径、溶剂可及表面积、氢键、疏水相互作用和结合位点。该数据库支持大型数据集的灵活搜索、排序和统计分析，并整合了结构分析工具，用于识别空间相似结构以及氨基酸替换和翻译后修饰的计算机模拟。该数据库使用基于结构字母表的神经网络算法填充。可用性和实现：PSSKB结构基序数据库可在https://psskb.org/structural-elements 免费访问，采用知识共享署名4.0国际（CC BY 4.0）许可。网页界面提供基本和高级搜索选项，通过NGL Viewer进行3D可视化，以及包含四个功能标签（3D视图、替换、修饰、相似基序）的单个基序页面。编程访问通过REST API提供（https://api.psskb.org/docs/swagger_ui/#/）。SAFoldNet和SCPacker的源代码托管在GitHub上，地址为https://github.com/protdb/ABBNet 和 https://github.com/protdb/SCPacker，采用MIT许可。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：PSSKB: a database of annotated protein structural motifs from AI-based recognition</li>
+<li><strong>作者</strong>：Nikolsky, Kirill; Rudnev, Vladimir; Petrovskiy, Denis; Kulikova, Liudmila; Butkova, Tatiana; Malsagova, Kristina; Kopylov, Arthur; Nakhod, Valeriya; Kaysheva, Anna</li>
+<li><strong>单位</strong>：Institute of Biomedical Chemistry (IBMC), Moscow, Russia（依据 Funding 与作者单位信息推断，具体单位列表未完整提供）</li>
+<li><strong>期刊/平台</strong>：Bioinformatics (Oxford, England)</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-16）</li>
+<li><strong>论文类型</strong>：数据库资源（Database/Resource）论文</li>
+<li><strong>领域</strong>：结构生物信息学；蛋白质超二级结构（supersecondary structure）数据库；AI 结构识别</li>
+<li><strong>关键词</strong>：structural motifs, supersecondary structures, protein database, structural alphabet, neural network, SAFoldNet</li>
+<li><strong>DOI/arXiv 号</strong>：10.1093/bioinformatics/btag878</li>
+<li><strong>代码</strong>：SAFoldNet (https://github.com/protdb/ABBNet)、SCPacker (https://github.com/protdb/SCPacker)、数据准备脚本 (https://github.com/protdb/dbenrich26)，均以 MIT 许可证发布</li>
+<li><strong>数据</strong>：PSSKB 数据库，https://psskb.org/structural-elements，CC BY 4.0 许可证；REST API 见 https://api.psskb.org/docs/swagger_ui/#/</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>结构基序（motif）识别与注释</strong>方向。其核心贡献在于：利用基于结构字母表（structural alphabet）的神经网络 SAFoldNet 对 PDB 全库进行拓扑相似性搜索，构建了大规模（515 万条）带 37 维注释的蛋白质超二级结构基序数据库。该工作与结构预测（AlphaFold）、构象采样、分子对接等方向互补：它提供的是<strong>结构基序层面的先验知识库</strong>，可作为构象生成、结构设计（如抗体模拟物设计）的模板来源和约束条件。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>为解决蛋白质结构基序缺乏系统性几何、理化与生物学注释数据库的问题，作者用基于结构字母表的神经网络 SAFoldNet 从 PDB 全库识别 50 种最普遍的超二级结构基序，构建了含 515 万条条目、每条 37 维注释的 PSSKB 数据库，并集成结构比对与模拟突变/修饰工具，但该数据库仅覆盖序列连续基序且未包含非连续基序。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：蛋白质超二级结构基序（structural motifs / supersecondary structures）在折叠成核、酶活性位点、配体结合位点、蛋白-蛋白互作界面以及人工抗体（affibody、DARPins）设计中具有关键作用，但缺乏一个系统整合几何、理化与生物学注释的专门数据库。</li>
+<li><strong>为什么重要</strong>：全长度蛋白质建模计算成本高，聚焦保守结构基序是结构生物信息学的合理策略。基序的自主稳定性使其可作为折叠单元和设计模板，但基序在完整蛋白中的性质受全局折叠环境影响，需要大规模、多维度注释数据来研究这种上下文依赖性。</li>
+<li><strong>现有方法不足</strong>：已有数据库（如 CATH、SCOP）提供结构分类，但未系统整合几何参数（如回旋半径、SASA）、理化相互作用（氢键、疏水相互作用、二硫键）与生物学注释（结合位点、分子功能、生物学过程）于同一资源中，且缺乏针对基序的模拟突变/修饰工具。</li>
+<li><strong>精确研究问题</strong>：Can a neural network based on a structural alphabet enable systematic identification and multi-dimensional annotation of protein structural motifs across the entire PDB, and can such a database support in silico engineering of motif variants?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络主要基于本文引言与参考文献构建，标注为「仅本文框架」；部分经典工作（如 Chothia 1992、CATH、SCOP）为外部可核验知识。</p>
+</blockquote>
+<ul>
+<li><strong>阶段一：结构域/折叠分类时代</strong>（1990s–2000s）：Chothia (1992) 提出蛋白质结构可分解为保守结构单元；CATH (Sillitoe et al. 2021) 与 SCOP 建立层次化折叠分类体系。优点：提供全局折叠分类框架；局限：分类粒度在结构域水平，未聚焦超二级结构基序。</li>
+<li><strong>阶段二：基序/超二级结构研究</strong>（2010s–2020s）：Efimov (2010)、Su et al. (2013)、Mackenzie and Grigoryan (2017) 等研究揭示超二级结构基序作为折叠成核单元和设计模板的重要性。小蛋白（≤100 aa）研究（Lee and Blaber 2011, Lai et al. 2015, Culka and Rulíšek 2019）证明单基序可自主折叠。局限：缺乏大规模系统注释。</li>
+<li><strong>阶段三：AI 结构识别与数据库整合</strong>（2020s–至今）：本文提出的 PSSKB 结合结构字母表神经网络（SAFoldNet）实现全 PDB 拓扑搜索，并整合 37 维注释与模拟工具。其定位是：在 AlphaFold 等全结构预测方法之外，提供<strong>基序层面的可搜索、可注释、可工程化</strong>的知识库。</li>
+<li><strong>本文主张的位置</strong>：PSSKB 是首个系统结合几何、理化与生物学注释的蛋白质超二级结构基序数据库，且通过 SAFoldNet 实现 AI 驱动的全库识别。</li>
+</ul>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺乏基序级综合数据库</td>
+<td>已有资源（CATH、SCOP）提供分类但未整合几何、理化、生物学多维注释</td>
+<td>现有数据库聚焦结构域分类，未针对超二级结构基序设计</td>
+<td>Introduction 第 1–2 段</td>
+</tr>
+<tr>
+<td>基序性质受上下文影响</td>
+<td>基序在孤立小蛋白中自主稳定，但在多结构域蛋白中性质可能改变</td>
+<td>长程三级相互作用显著贡献于基序稳定性</td>
+<td>Introduction 第 2 段（"the autonomous stability of a motif in a small protein does not guarantee the preservation of its structural and functional properties within a multidomain protein"）</td>
+</tr>
+<tr>
+<td>全蛋白建模计算成本高</td>
+<td>全长度蛋白质建模计算需求大</td>
+<td>计算建模的固有挑战</td>
+<td>Introduction 第 1 段（"The analysis of full-length proteins remains challenging owing to the computational demands of modeling"）</td>
+</tr>
+<tr>
+<td>缺乏基序工程化工具</td>
+<td>研究者需要模拟氨基酸替换和翻译后修饰对基序结构的影响</td>
+<td>现有数据库多为静态注释，未集成模拟工具</td>
+<td>Methods 2.2 节、Application 3.2 节（SCPacker 集成）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建一个包含 515 万条基序条目、50 种基序类型、37 维注释的在线数据库（PSSKB），并集成 3D 可视化（NGL Viewer）、结构相似性搜索、氨基酸替换模拟（SCPacker）和翻译后修饰模拟工具。数据来源为 PDB 全库，通过 SAFoldNet 神经网络进行拓扑相似性搜索。</li>
+<li><strong>核心洞察</strong>：将蛋白质三维几何转换为结构字母表序列（structural alphabet），使拓扑相似性搜索可以高效地在序列层面进行，从而实现对全 PDB 的快速、可扩展的基序识别。同时，通过多维注释（几何、理化、生物学）捕捉基序的上下文依赖性。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：结构字母表方法将连续的三维结构空间离散化为符号序列，这一思想可迁移到其他结构比较任务（如构象聚类、MD 模拟轨迹分析），将几何比较问题转化为序列比对问题，从而利用成熟的序列比对算法和索引结构。此外，数据库设计强调「从一般属性到工程化模拟」的渐进式分析流程（3D View → Substitutions → Modifications → Similar Motifs），这种分层设计对结构生物信息学工具的开发具有参考价值。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：PDB 全库结构；小蛋白（≤100 aa）作为基序模板来源（约 1760 条链）；CATH 4.3 分类用于折叠类型标注。</li>
+<li><strong>输出</strong>：PSSKB 数据库（515 万条基序条目，50 种类型，37 维注释）；每个基序的独立网页（含 3D 可视化、注释表、模拟工具入口）。</li>
+<li><strong>模块</strong>：
+  1. <strong>基序模板收集</strong>：从小蛋白中按 CATH 分类识别 50 种最普遍基序类型。
+  2. <strong>SAFoldNet 识别</strong>：神经网络将 3D 几何转换为结构字母表序列，在全 PDB 中搜索拓扑相似片段。
+  3. <strong>注释流水线</strong>：ProDy（相互作用）、Biopython（回旋半径、序列处理）、FreeSASA（溶剂可及表面积）、自定义脚本（UniProt 元数据提取）。
+  4. <strong>Web 界面与 API</strong>：基本搜索（UniProt ID、PDB ID、FASTA 序列）、高级搜索（文本、数值、列表三类过滤条件）、REST API。
+  5. <strong>模拟工具</strong>：SCPacker 用于氨基酸替换和翻译后修饰的结构模拟。</li>
+<li><strong>训练</strong>：SAFoldNet 在 SCOP（3537 蛋白）和 CATH（1754 结构域）两个序列同源性 &lt;20% 的数据集上验证。</li>
+<li><strong>假设</strong>：结构字母表序列能有效编码拓扑相似性；小蛋白中识别的基序类型可代表全 PDB 中最普遍的基序。</li>
+<li><strong>文字流程</strong>：从 PDB 提取小蛋白 → CATH 分类确定 50 种基序模板 → SAFoldNet 将模板与全 PDB 结构比对 → 对每个匹配片段计算 37 维注释 → 存入数据库 → 通过 Web 界面/API 提供搜索、可视化和模拟功能。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAFoldNet 识别引擎</td>
+<td>将 3D 几何转换为结构字母表序列，搜索拓扑相似基序</td>
+<td>全 PDB 规模的结构比对需要高效算法</td>
+<td>输入：PDB 结构；输出：基序匹配列表</td>
+<td>Methods 2.1 节；验证：SCOP 覆盖率 91.71%（E&lt;10⁻¹⁰）、CATH 覆盖率 93.54%（E&lt;10⁻¹⁰）</td>
+<td>移除后无法实现全库自动识别，数据库规模将大幅缩减（预期影响）</td>
+</tr>
+<tr>
+<td>37 维注释流水线</td>
+<td>计算几何（Rg、SASA、burial coefficient）、理化（氢键、疏水相互作用、二硫键）、生物学（结合位点、功能）注释</td>
+<td>多维注释是 PSSKB 区别于其他数据库的核心</td>
+<td>输入：基序结构；输出：37 维注释向量</td>
+<td>Methods 2.2 节</td>
+<td>移除后数据库退化为纯结构分类资源，失去上下文依赖性分析能力（预期影响）</td>
+</tr>
+<tr>
+<td>Web 搜索界面</td>
+<td>基本搜索（ID/序列）与高级搜索（文本/数值/列表过滤）</td>
+<td>提供灵活的数据访问</td>
+<td>输入：查询条件；输出：匹配基序列表</td>
+<td>Application 3.1 节</td>
+<td>移除后数据不可访问，数据库失去实用价值（预期影响）</td>
+</tr>
+<tr>
+<td>3D 可视化（NGL Viewer）</td>
+<td>交互式展示基序在孤立/母链/完整四级结构中的上下文</td>
+<td>帮助用户评估全局折叠环境对基序的影响</td>
+<td>输入：基序条目；输出：3D 视图</td>
+<td>Application 3.2 节</td>
+<td>移除后用户无法直观评估基序上下文（预期影响）</td>
+</tr>
+<tr>
+<td>SCPacker 模拟工具</td>
+<td>氨基酸替换和翻译后修饰的结构模拟</td>
+<td>支持基序工程化设计</td>
+<td>输入：基序结构 + 替换/修饰方案；输出：预测结构</td>
+<td>Application 3.2 节；引用 Petrovskiy et al. 2023a, 2025</td>
+<td>移除后失去工程化设计能力（预期影响）</td>
+</tr>
+<tr>
+<td>REST API</td>
+<td>程序化数据访问</td>
+<td>支持自动化与第三方集成</td>
+<td>输入：API 请求；输出：JSON 数据</td>
+<td>Methods 2.1 节</td>
+<td>移除后限制批量分析和外部工具集成（预期影响）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。本文为数据库资源论文，未包含数学公式或算法推导。核心方法（SAFoldNet）的细节引用自 Petrovskiy et al. (2023b)，本文未重复公式。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：</li>
+<li>基序模板来源：小蛋白（≤100 aa），约 1760 条链，无分类学限制。</li>
+<li>SAFoldNet 验证集：SCOP（3537 蛋白）与 CATH（1754 结构域），序列同源性 &lt;20%。</li>
+<li><strong>指标</strong>：覆盖率（coverage = TP/Total），在不同 E-value 阈值下评估。</li>
+<li><strong>基线/对比</strong>：SAFoldNet 与 3D-BLAST、PDBeFold、RCSB PDB Search 对比。</li>
+<li><strong>评测协议</strong>：在 SCOP 和 CATH 独立验证集上评估真阳性（TP）与假阳性（FP）匹配。</li>
+<li><strong>oracle 输入</strong>：CATH 4.3 分类作为基序类型标注的金标准。</li>
+<li><strong>骨干/仪器</strong>：未提供具体计算平台信息。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAFoldNet 在 SCOP 上的覆盖率</td>
+<td>结构字母表方法能有效识别拓扑相似基序</td>
+<td>E-value &lt; 10⁻¹⁰</td>
+<td>覆盖率 91.71%</td>
+<td>SAFoldNet 在 SCOP 上具有高覆盖率</td>
+<td>未提供与 3D-BLAST 等的逐项对比数据</td>
+<td>Methods 2.4 节</td>
+</tr>
+<tr>
+<td>SAFoldNet 在 CATH 上的覆盖率</td>
+<td>同上</td>
+<td>E-value &lt; 10⁻¹⁰</td>
+<td>覆盖率 93.54%</td>
+<td>SAFoldNet 在 CATH 上具有高覆盖率</td>
+<td>未提供 E-value 阈值敏感性分析</td>
+<td>Methods 2.4 节</td>
+</tr>
+<tr>
+<td>SAFoldNet 与现有工具对比</td>
+<td>SAFoldNet 性能优于或持平现有工具</td>
+<td>与 3D-BLAST、PDBeFold、RCSB PDB Search 对比</td>
+<td>SAFoldNet 匹配 PDBeFold 性能，优于 3D-BLAST 和 RCSB PDB Search 至少 2 倍</td>
+<td>SAFoldNet 在识别正确结构数量上具有优势</td>
+<td>未提供具体数值对比表</td>
+<td>Methods 2.4 节</td>
+</tr>
+<tr>
+<td>应用案例：PSD-95 PDZ 基序搜索</td>
+<td>数据库支持实际工程应用</td>
+<td>搜索 PDZ3 域，Rg 11.8–12 Å，SASA 5100–5600 Å²，4–6 β-strands，X-ray，分辨率 ≤3.5 Å</td>
+<td>161 条结果（从 5245 条中），识别出 3ZRT 和 3GSL</td>
+<td>数据库支持多条件组合过滤和快速检索</td>
+<td>未提供检索耗时数据</td>
+<td>Application 3.3 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文构建的是<strong>结构基序数据库</strong>，而非新的结构预测或识别算法。SAFoldNet 是数据填充工具，其性能验证仅覆盖覆盖率指标。</li>
+<li><strong>oracle/真值输入</strong>：基序类型标注依赖 CATH 4.3 分类，即数据库内容受 CATH 分类体系约束。</li>
+<li><strong>端到端状态</strong>：数据库已上线（https://psskb.org/structural-elements），但论文未提供数据库的完整使用统计或用户反馈。</li>
+<li><strong>算力成本</strong>：未提供 SAFoldNet 训练或推理的计算成本。</li>
+<li><strong>历史数据依赖</strong>：数据库内容基于当前 PDB 快照，随 PDB 更新需重新填充。</li>
+<li><strong>模型依赖</strong>：SAFoldNet 的识别质量直接影响数据库覆盖率和准确性；验证仅在两个数据集（SCOP、CATH）上进行。</li>
+<li><strong>最难情形</strong>：非连续（discontinuous）基序未被纳入当前版本，这是明确的边界。</li>
+<li><strong>群体/领域边界</strong>：数据库面向结构生物信息学、蛋白质工程、抗体模拟物设计等领域；50 种基序类型仅覆盖小蛋白中最普遍的折叠。</li>
+<li><strong>不确定性</strong>：未提供 SAFoldNet 的假阳性率在真实 PDB 搜索中的估计；未提供注释计算的误差分析。</li>
+<li><strong>有边界的复述</strong>：PSSKB 是一个包含 515 万条基序条目、50 种类型、37 维注释的数据库，其识别基于 SAFoldNet 结构字母表方法，在 SCOP 和 CATH 验证集上覆盖率约 92–94%，支持多条件搜索、3D 可视化和模拟工具，但仅覆盖序列连续基序，且数据库内容受 CATH 分类和当前 PDB 版本约束。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅覆盖序列连续基序</td>
+<td>非连续（discontinuous）基序未包含在当前版本</td>
+<td>未明确提及（仅说明当前版本排除）</td>
+<td>Methods 2.1 节（"Non-contiguous (discontinuous) motifs are not included in the current release"）</td>
+</tr>
+<tr>
+<td>基序类型限于 50 种最普遍类型</td>
+<td>仅覆盖小蛋白中出现频率最高的 50 种基序类型</td>
+<td>未明确提及</td>
+<td>Methods 2.1 节（"the 50 most represented motif types"）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：作者在提供的摘要与正文中未系统列出其他局限。上述两条为文中明确陈述的边界条件。</p>
+</blockquote>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAFoldNet 验证仅报告覆盖率，未报告精确率/假阳性率</td>
+<td>高覆盖率可能伴随高假阳性，尤其在 E-value 阈值放宽时</td>
+<td>数据库条目质量取决于识别精度，假阳性基序会污染下游分析</td>
+<td>在 SCOP/CATH 上计算 ROC 曲线或 Precision-Recall 曲线；人工抽样验证基序边界准确性</td>
+<td>Methods 2.4 节仅给出覆盖率</td>
+</tr>
+<tr>
+<td>与 3D-BLAST 等的对比缺乏具体数值</td>
+<td>"至少 2 倍"的表述未给出具体计数或统计显著性</td>
+<td>无法独立评估 SAFoldNet 的实质性优势</td>
+<td>复现对比实验，报告具体 TP/FP 数值和置信区间</td>
+<td>Methods 2.4 节</td>
+</tr>
+<tr>
+<td>37 维注释的计算工具未详细说明参数</td>
+<td>未说明 ProDy、FreeSASA 的具体版本和参数设置</td>
+<td>影响注释的可重复性</td>
+<td>检查代码仓库（GitHub）中的配置文件和环境说明</td>
+<td>Methods 2.2 节</td>
+</tr>
+<tr>
+<td>数据库更新策略未说明</td>
+<td>未说明 PDB 更新后数据库的同步频率和流程</td>
+<td>影响数据库的时效性和长期可用性</td>
+<td>检查网站更新日志或联系作者</td>
+<td>全文未提及</td>
+</tr>
+<tr>
+<td>应用案例（PSD-95）为单一示例</td>
+<td>单一案例不足以证明数据库的广泛适用性</td>
+<td>需要更多不同基序类型和应用场景的验证</td>
+<td>在更多基序类型上测试搜索和模拟工具</td>
+<td>Application 3.3 节</td>
+</tr>
+<tr>
+<td>未提供数据库规模与 PDB 覆盖率的关系</td>
+<td>515 万条目对应多少 PDB 结构、多少冗余级别未说明</td>
+<td>影响对数据库完整性的判断</td>
+<td>统计条目对应的唯一 PDB ID 数和序列冗余水平</td>
+<td>全文未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>结构字母表（structural alphabet）方法</strong>：将 3D 几何离散化为符号序列，将结构比较转化为序列比对问题。可迁移到：MD 模拟轨迹的构象聚类（将每个帧的局部几何编码为字母序列，用序列相似性度量构象相似性）；构象生成中的构象空间探索（用字母序列索引已采样构象，避免重复采样）。</p>
+</li>
+<li>
+<p><strong>基序上下文依赖性分析框架</strong>：PSSKB 通过 burial coefficient、SASA、内外氢键/疏水相互作用计数来量化基序在母蛋白中的环境。可迁移到：蛋白质设计中的基序移植评估——在将基序移植到新支架前，用这些指标预测基序在新环境中的稳定性。</p>
+</li>
+<li>
+<p><strong>多维注释数据库设计模式</strong>：每条目 37 维注释（几何 + 理化 + 生物学）且支持数值范围过滤。可迁移到：构建蛋白质构象数据库时，为每个构象标注能量项分解（静电、范德华、溶剂化）、几何有效性（Ramachandran 合规性）、生物学上下文（结合伙伴、修饰状态），支持多条件筛选。</p>
+</li>
+<li>
+<p><strong>从模板到全库的识别策略</strong>：先在小蛋白中定义基序模板，再搜索全 PDB。可迁移到：在 AlphaFold 预测的结构库（如 AlphaFold DB）中搜索已知功能基序，用于功能注释和突变效应预测。</p>
+</li>
+<li>
+<p><strong>分层分析流程设计</strong>：从 3D 查看 → 替换模拟 → 修饰模拟 → 相似基序搜索的渐进式分析流程。可迁移到：蛋白质设计工具的用户体验设计，让用户从观察出发，逐步进入工程化操作。</p>
+</li>
+<li>
+<p><strong>与外部数据库的同步策略</strong>：PSSKB 与 UniProt、PDB、AlphaFold DB、CATH、Gene Ontology 同步。可迁移到：构建蛋白质结构-功能数据库时，通过外部数据库 ID 建立交叉引用，增强数据的可发现性和互操作性。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>CATH (Sillitoe et al. 2021)</strong>：PSSKB 使用 CATH 4.3 作为基序类型分类依据，两者在分类体系上直接关联。CATH 提供结构域级分类，PSSKB 在其基础上细化到超二级结构基序级。</li>
+<li><strong>SCOP</strong>：SAFoldNet 验证使用 SCOP 数据集（3537 蛋白），SCOP 作为独立的结构分类基准。</li>
+<li><strong>3D-BLAST (Mavridis and Ritchie 2010)、PDBeFold (Krissinel and Henkel 2004)、RCSB PDB Search (Berman et al. 2000)</strong>：作为 SAFoldNet 的对比基线，代表传统结构比对方法。</li>
+<li><strong>AlphaFold DB</strong>：PSSKB 与 AlphaFold DB 同步，可将预测结构中的基序与实验结构中的基序进行交叉检索，用于验证预测结构的功能注释。</li>
+<li><strong>ProDy (Zhang et al. 2021)</strong>：用于相互作用计算的库，属于结构生物信息学常用工具。</li>
+<li><strong>FreeSASA (Mitternach 2016)</strong>：用于溶剂可及表面积计算，是结构分析的标准工具。</li>
+<li><strong>小蛋白折叠研究 (Lee and Blaber 2011, Lai et al. 2015, Culka and Rulíšek 2019)</strong>：PSSKB 的基序模板来源于小蛋白，这些研究证明单基序可自主折叠，为基序作为独立设计单元提供实验依据。</li>
+<li><strong>抗体模拟物设计 (affibody, DARPin)</strong>：PSSKB 明确面向此类设计应用，与蛋白质设计中的支架工程方向直接相关。</li>
+<li><strong>[Analysis] 候选连接</strong>：PSSKB 的基序上下文指标（burial coefficient、内外氢键）可类比于蛋白质设计中的「结构环境」概念（如 Rosetta 的 burial 项），但 PSSKB 将其系统化为数据库注释，这一设计思路可迁移到其他结构数据库。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：基于结构字母表的 MD 轨迹构象聚类方法
+   - <strong>来源局限/观察</strong>：PSSKB 用结构字母表实现高效结构比对，但该方法仅用于静态结构。MD 模拟产生大量构象，传统 RMSD 聚类计算成本高。
+   - <strong>核心假设</strong>：将 MD 轨迹的每个帧编码为结构字母表序列，用序列相似性（如 k-mer 频率或编辑距离）替代 RMSD 进行构象聚类，可显著降低计算成本且保持聚类质量。
+   - <strong>初步方法</strong>：对每个帧提取局部几何特征（如 backbone 二面角、Cα 距离矩阵），训练或使用现有结构字母表编码器（如 SAFoldNet 的编码层），对轨迹进行序列编码，用 MiniBatch KMeans 或层次聚类。
+   - <strong>验证方式</strong>：在标准 MD 数据集（如 villin headpiece、BPTI）上对比字母表聚类与 RMSD 聚类的 Davies-Bouldin 指数和构象多样性覆盖。
+   - <strong>可能的失败模式</strong>：结构字母表可能丢失长程构象差异，导致聚类分辨率不足；需测试不同字母表大小和编码粒度。</p>
+</li>
+<li>
+<p><strong>名称</strong>：基序上下文感知的蛋白质支架设计评分函数
+   - <strong>来源局限/观察</strong>：PSSKB 提供基序的 burial coefficient、SASA、内外氢键等上下文指标，但未将其整合为设计评分函数。现有支架设计工具（如 Rosetta）对基序移植的上下文匹配评估有限。
+   - <strong>核心假设</strong>：将 PSSKB 的上下文指标作为基序移植的约束条件，可提高移植基序在新支架中的稳定性。
+   - <strong>初步方法</strong>：从 PSSKB 提取目标基序的上下文指标分布，在 Rosetta 或类似工具中增加上下文匹配项（如 burial 相似度、氢键模式保留度），对移植候选进行重打分。
+   - <strong>验证方式</strong>：在已知基序移植实验（如 DARPin 设计）中对比新评分函数与 Rosetta 默认评分的实验成功率。
+   - <strong>可能的失败模式</strong>：上下文指标可能过度约束设计空间，导致可设计序列减少；需平衡约束强度。</p>
+</li>
+<li>
+<p><strong>名称</strong>：AlphaFold 预测结构中的基序功能注释管道
+   - <strong>来源局限/观察</strong>：PSSKB 与 AlphaFold DB 同步，但论文未提供在预测结构中搜索基序的系统流程。AlphaFold 预测结构存在局部错误，直接搜索可能产生假阳性。
+   - <strong>核心假设</strong>：结合 PSSKB 的基序模板和 pLDDT 置信度过滤，可在 AlphaFold 预测结构中可靠识别功能基序。
+   - <strong>初步方法</strong>：对 AlphaFold 预测结构运行 SAFoldNet 搜索，过滤 pLDDT &lt; 70 的区域，用 PSSKB 的注释（结合位点、功能）对匹配基序进行功能推断。
+   - <strong>验证方式</strong>：在已知功能蛋白的预测结构上测试，对比与实验结构基序注释的一致性。
+   - <strong>可能的失败模式</strong>：低置信度区域的基序可能被错误识别；需开发针对预测结构的置信度加权搜索策略。</p>
+</li>
+<li>
+<p><strong>名称</strong>：基于 PSSKB 的构象生成基序库构建
+   - <strong>来源局限/观察</strong>：PSSKB 提供 515 万条基序条目，但仅包含实验结构中的天然构象。构象生成任务（如对接前的构象采样）需要多样化的基序构象库。
+   - <strong>核心假设</strong>：从 PSSKB 的基序条目出发，结合 SCPacker 的模拟工具系统生成氨基酸替换和修饰变体，可构建覆盖更大构象空间的基序库。
+   - <strong>初步方法</strong>：选取高频基序类型，对每个条目运行 SCPacker 生成替换变体，用结构字母表编码去重，构建非冗余基序构象库。
+   - <strong>验证方式</strong>：在分子对接基准集上测试基序库对结合构象采样的覆盖率。
+   - <strong>可能的失败模式</strong>：SCPacker 生成的变体可能偏离天然构象分布；需与 MD 模拟结合验证变体的物理合理性。</p>
+</li>
+<li>
+<p><strong>名称</strong>：基序上下文依赖性的系统分析——从 PSSKB 到设计规则
+   - <strong>来源局限/观察</strong>：PSSKB 包含来自不同大小蛋白的基序，但论文未系统分析基序性质如何随母蛋白大小、折叠类型变化。
+   - <strong>核心假设</strong>：通过统计 PSSKB 中 515 万条基序的上下文指标，可提取基序在不同蛋白环境中的稳定性设计规则。
+   - <strong>初步方法</strong>：按母蛋白大小、CATH 分类、基序类型分组，统计 burial coefficient、SASA、内外氢键的分布差异，识别上下文敏感基序类型。
+   - <strong>验证方式</strong>：在独立数据集（如设计蛋白实验数据）上验证提取的规则。
+   - <strong>可能的失败模式</strong>：统计关联可能受 PDB 采样偏差影响；需控制蛋白家族冗余。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text, including abstract, introduction, methods, application, conclusion, and data availability sections.</li>
+<li><strong>Assessment boundary</strong> Scientific content, technical validity, database utility, and alignment with stated claims. Editorial and stylistic issues are noted only where they affect scientific clarity.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present PSSKB, a publicly accessible database of over 5.15 million annotated protein structural motifs (50 motif types) derived from PDB using a neural network structural alphabet approach (SAFoldNet). Each entry is annotated with 37 features including geometric, physicochemical, and biological descriptors. The database offers search, visualization, and in silico modeling tools, and is positioned as a unique resource combining quantitative annotations with interactive analysis.</li>
+<li><strong>Visible evidence base</strong> Full text of the manuscript, including methods descriptions, validation statistics (SCOP/CATH coverage), application example (PDZ domain search), and links to public resources (URLs, GitHub, Zenodo).</li>
+<li><strong>Missing materials affecting confidence</strong> No supplementary figures, tables, or detailed validation datasets were provided. The manuscript references figures (Fig. 1) and prior publications (Petrovskiy et al. 2023a, 2023b, 2025) that are not included. Database schema, API documentation, and detailed annotation pipelines are not fully described. No direct comparison with existing databases (e.g., SCOPe, CATH, PDBeMotif) is provided in the text.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript describes a potentially useful resource for the structural bioinformatics community. The concept of a database specifically dedicated to supersecondary structural motifs with rich physicochemical annotations is timely and relevant. However, the manuscript as presented has significant gaps in technical detail, validation transparency, and comparative benchmarking. The core claims regarding database scale, annotation completeness, and tool integration are plausible but not fully verifiable from the provided text. The application example is illustrative but does not constitute a rigorous validation of the database's utility. The manuscript would benefit from clearer descriptions of the annotation pipeline, error rates, and a more systematic comparison with existing resources.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in structural bioinformatics, protein engineering, and computational drug design would be the primary audience. Those working on protein motif analysis, folding studies, and design of antibody mimetics (affibodies, DARPins) would find the database directly relevant. The integration of modeling tools (substitutions, post-translational modifications) may also appeal to proteomics and protein design communities. The resource could serve as a teaching tool for structural biology courses.</li>
+<li><strong>Major strengths</strong> 1. The database addresses a genuine gap: no existing resource systematically combines geometric, physicochemical, and biological annotations for supersecondary structural motifs. 2. The scale (5.15 million entries, 50 motif types) is substantial and suggests comprehensive coverage. 3. The integration of search, visualization, and modeling tools in a single platform is practical and user-oriented. 4. The inclusion of environment-sensitive metrics (burial coefficient, SASA, internal/external interactions) is conceptually sound and addresses the context-dependency of motif properties. 5. The resource is openly accessible with clear licensing and version archiving.</li>
+<li><strong>Major Concerns</strong> </li>
+<li><strong>R1-M1</strong> (Blocking: Yes): The validation of SAFoldNet is presented with only aggregate coverage numbers. No details on false positive rates, precision-recall curves, or comparison with alternative structural alignment methods are provided. The claim that SAFoldNet "matches PDBeFold performance" is not substantiated with quantitative data in the text.</li>
+<li><strong>R1-M2</strong> (Blocking: Yes): The manuscript does not describe how the 50 motif types were defined or how structural boundaries were determined. Without a clear definition of motif boundaries and the criteria for assigning a protein fragment to a motif type, the biological meaning of the 5.15 million entries is ambiguous.</li>
+<li><strong>R1-M3</strong> (Blocking: No): The annotation pipeline for the 37 features is only partially described. For example, the calculation of "burial coefficient" and "internal/external hydrogen bonds" is mentioned but not defined operationally. Reproducibility is therefore limited.</li>
+<li><strong>R1-M4</strong> (Blocking: No): The application example (PDZ domain search) is presented as a demonstration but lacks quantitative outcomes. The claim that the database enabled the design of a "high-affinity dimeric inhibitor" is not supported by data within this manuscript.</li>
+<li><strong>R1-M5</strong> (Blocking: No): No comparison with existing motif databases (e.g., PDBeMotif, SCOPe, CATH) is provided. The unique value proposition of PSSKB is therefore not quantitatively established.</li>
+<li><strong>Minor Comments</strong> </li>
+<li><strong>R1-m1</strong> (Severity: Minor, Axis: Clarity): The abstract states "over 5.15 million structural entries" but the methods section mentions "≈ 1760 chains" as the source. The relationship between these numbers should be clarified.</li>
+<li><strong>R1-m2</strong> (Severity: Minor, Axis: Reproducibility): The manuscript mentions "custom scripts for metadata extraction from UniProt" but does not provide version information or access to these scripts.</li>
+<li><strong>R1-m3</strong> (Severity: Minor, Axis: Completeness): The "Architecture" section (2.3) is listed but not described in the provided text. This is a significant omission.</li>
+<li><strong>R1-m4</strong> (Severity: Minor, Axis: Usability): The search interface description mentions "dynamic prompts" and "pagination" but does not specify query response times or scalability limits.</li>
+<li><strong>R1-m5</strong> (Severity: Minor, Axis: Accessibility): The manuscript states the database is "freely available" but does not specify whether registration is required or if there are usage quotas.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3. The validation of the core algorithm and the definition of motif boundaries are essential for the scientific credibility of the database. Without these, the database cannot be considered a reliable resource.</li>
+<li><strong>Assessment against Nature-style criteria</strong> </li>
+<li><strong>Originality</strong>: Moderate. The concept of a dedicated supersecondary motif database is not entirely new, but the combination of geometric, physicochemical, and biological annotations with integrated modeling tools is a novel contribution.</li>
+<li><strong>Scientific importance</strong>: Moderate. The database could be valuable for protein design and structural analysis, but its impact depends on the accuracy and completeness of the annotations, which are not fully validated in this manuscript.</li>
+<li><strong>Interdisciplinary readership</strong>: Limited. The manuscript is written for a specialized structural bioinformatics audience. The application example (PDZ domain) is niche and may not attract a broader readership.</li>
+<li><strong>Technical soundness</strong>: Weak. The validation of SAFoldNet is insufficiently detailed, and the annotation pipeline is not fully described. The lack of comparison with existing tools further weakens the technical case.</li>
+<li><strong>Readability for nonspecialists</strong>: Poor. The manuscript assumes familiarity with structural biology concepts and does not provide sufficient background for a general scientific audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript describes a potentially useful resource, but the technical validation and methodological transparency are insufficient to support the core claims. Major revisions are required to address the blocking concerns.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that SAFoldNet "matches PDBeFold performance" is unsupported by quantitative data in the text.</li>
+<li>The claim that the database enables the design of a "high-affinity dimeric inhibitor" is not substantiated with experimental or computational evidence in this manuscript.</li>
+<li>The statement that PSSKB is "the first" or "unique" in combining these annotation types is not verified against existing literature.</li>
+<li>The claim of "over 5.15 million structural entries" is not reconciled with the "≈ 1760 chains" source description.</li>
+<li>The assertion that the database "enables flexible searching, sorting, and statistical analysis of large datasets" is not demonstrated with performance metrics or user studies.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

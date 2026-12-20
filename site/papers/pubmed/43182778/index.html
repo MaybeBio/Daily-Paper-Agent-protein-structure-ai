@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Traceable Workflow Using a Protein Language Model for Prospective Antimicrobial Peptide Optimization and Mechanistic Characterization. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>A Traceable Workflow Using a Protein Language Model for Prospective Antimicrobial Peptide Optimization and Mechanistic Characterization.</h1>
+      <div class="meta">Yin, Lemin; Qian, Linger; Hu, Shengbiao</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of chemical information and modeling</span>
+        · 2026-12-14
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43182778/">原文</a>
+      </div>
+      <p class="one-liner">该文用蛋白语言模型（ESM-2）结合物理化学约束的束搜索优化抗菌肽序列，并预测其结构与作用机制，虽对象为肽而非完整蛋白，但序列优化与结构预测方法可迁移至蛋白质结构计算课题。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Generating antimicrobial peptide (AMP)-like sequences is increasingly tractable, but prospectively converting inactive or weakly active starting sequences into experimentally active peptides through interpretable optimization remains challenging. Here, we establish a prospective, mechanism-aware peptide optimization framework that integrates quantitative activity prediction, biophysically constrained sequence evolution, mechanism prediction and experimental validation. For the 654 held-out AMPs with measurement-derived minimum inhibitory concentration (MIC) targets, the ESM-2 ensemble achieved a Pearson correlation of 0.449 between predicted and reference log10 MIC. The correlation was 0.900 on the full test set of 1,309 peptides, which included 655 non-AMPs each assigned a fixed MIC of 8,192 muM. The model then provided a continuous fitness signal for a beam search that introduced traceable, stepwise amino-acid substitutions under physicochemical constraints. Seven of nine synthesized candidates inhibited at least one tested bacterial strain, two exhibited broad-spectrum activity, and model-guided substitutions restored antibacterial activity to an inactive natural peptide scaffold. A multilabel mechanism model trained on a curated, cluster-aware dataset achieved a microaveraged ROC-AUC of 0.950 and micro-AUPRC of 0.941 on an independent test set. Sequence analyses identified aromatic enrichment and lineage-dependent changes in cationicity, while structure predictions generated testable conformational hypotheses. In Aeromonas veronii, electron microscopy and NPN- and PI-uptake assays supported disruption of both the outer and cytoplasmic membranes, whereas gel retardation demonstrated concentration-dependent genomic DNA binding in vitro, consistent with the predicted dual-action mechanism. Preliminary qualitative safety assessments showed no visible hemolytic halos on sheep-blood agar and no overt morphological damage to HEK293T cells exposed to the lead peptides at 300 mug mL-1 for 12 h. Together, these results move protein-language-model-guided AMP discovery beyond static sequence scoring toward a prospective and experimentally accountable design-evolve-test-explain workflow.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">生成抗菌肽（AMP）样序列日益可行，但通过可解释优化将无活性或弱活性起始序列前瞻性地转化为实验活性肽仍具挑战性。在此，我们建立了一个前瞻性、机制感知的肽优化框架，该框架整合了定量活性预测、生物物理约束的序列进化、机制预测和实验验证。对于654个具有测量衍生最小抑菌浓度（MIC）目标的保留AMP，ESM-2集成模型在预测和参考log10 MIC之间实现了0.449的Pearson相关性。在包含1,309个肽的完整测试集上，相关性为0.900，其中包含655个非AMP，每个被分配固定MIC为8,192 muM。该模型随后为束搜索提供了连续适应度信号，该搜索在物理化学约束下引入了可追踪的逐步氨基酸替换。九个合成候选物中有七个抑制了至少一种测试细菌菌株，两个表现出广谱活性，模型引导的替换恢复了一个无活性天然肽支架的抗菌活性。一个基于精选、簇感知数据集训练的多标签机制模型在独立测试集上实现了微平均ROC-AUC为0.950和微平均AUPRC为0.941。序列分析识别出芳香族富集和阳离子性的谱系依赖性变化，而结构预测生成了可测试的构象假设。在维氏气单胞菌（Aeromonas veronii）中，电子显微镜和NPN-及PI-摄取实验支持外膜和细胞质膜的破坏，而凝胶阻滞实验证明了体外浓度依赖性基因组DNA结合，与预测的双重作用机制一致。初步定性安全评估显示，在300 mug mL-1浓度下暴露12小时，先导肽在羊血琼脂上无可见溶血环，对HEK293T细胞无明显形态损伤。综合这些结果，将蛋白质语言模型引导的AMP发现从静态序列评分推进到前瞻性且实验可问责的设计-进化-测试-解释工作流程。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：A Traceable Workflow Using a Protein Language Model for Prospective Antimicrobial Peptide Optimization and Mechanistic Characterization</li>
+<li><strong>作者与单位</strong>：Yin, Lemin; Qian, Linger; Hu, Shengbiao（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>：Journal of Chemical Information and Modeling</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-14）</li>
+<li><strong>论文类型</strong>：研究论文（含前瞻性实验验证的工作流研究）</li>
+<li><strong>领域</strong>：抗菌肽（AMP）优化 × 蛋白质语言模型（ESM-2）× 机制表征</li>
+<li><strong>关键词</strong>：antimicrobial peptide, protein language model, ESM-2, MIC prediction, beam search, mechanism prediction, dual-action</li>
+<li><strong>DOI/arXiv 号</strong>：10.1021/acs.jcim.6c03318</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：654 held-out AMPs（MIC 目标）、1,309 肽测试集（含 655 非 AMP）、独立机制预测测试集（cluster-aware）</li>
+<li><strong>阅读日期</strong>：2026-12-14（以在线日期计）</li>
+<li><strong>在课题方向中的位置</strong>：该文属于「蛋白质/肽序列设计 × 蛋白语言模型」交叉方向，聚焦于 AMP 的<strong>可解释、可追踪优化</strong>（traceable optimization）与<strong>机制预测</strong>，而非结构预测或 MD 模拟。其可迁移点在于：将 ESM-2 嵌入一个「预测-进化-验证-解释」闭环，为结构相关计算研究（如构象生成、对接后活性优化）提供了「序列-活性-机制」联合建模的范式参考。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>该文用 ESM-2 集成模型预测肽的 log10 MIC 作为连续适应度信号，驱动带理化约束的 beam search 进行逐步可追踪的氨基酸替换，在前瞻性合成中使 7/9 候选肽获得抗菌活性，并通过机制预测与实验（电子显微镜、NPN/PI 摄取、凝胶阻滞）验证了双作用机制（膜破坏 + DNA 结合）。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何将蛋白语言模型从「静态序列打分」推进到「前瞻性、可解释的 AMP 优化」，即从无活性或弱活性起始序列出发，通过可追踪的逐步替换获得实验验证的活性肽，并阐明其作用机制？</li>
+<li><strong>为什么重要</strong>：AMP 发现面临活性预测与实验验证之间的鸿沟；现有生成方法多产生「类 AMP」序列但缺乏前瞻性活性保障，且优化过程不可解释，难以指导机制研究。</li>
+<li><strong>现有方法不足</strong>：多数方法仅做序列生成或静态打分（如分类器），缺乏连续适应度信号用于搜索；优化过程不透明（黑盒），无法追踪哪些替换贡献了活性；缺乏机制层面的预测与验证闭环。</li>
+<li><strong>精确研究问题</strong>：Can an ESM-2-based ensemble provide a continuous fitness signal that, when coupled with biophysically constrained beam search, prospectively convert inactive/weakly active peptides into experimentally active AMPs with interpretable substitution trajectories and testable mechanism hypotheses?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络为「经外部核验」的领域常识，结合本文定位）
+- <strong>阶段 1：传统 AMP 发现</strong>（实验筛选、理化性质启发设计）。代表：模板改造、疏水性/阳离子性调控。优点：直接、可解释；局限：通量低、搜索空间小。
+- <strong>阶段 2：机器学习分类/回归预测</strong>（随机森林、SVM、深度网络预测 MIC/活性）。代表：iAMPpred、AMPScanner 等。优点：可高通量筛选；局限：多为静态打分，不提供优化路径，且对弱活性序列的改进指导有限。
+- <strong>阶段 3：生成模型与语言模型</strong>（GAN、VAE、LSTM、Transformer/PLM 生成 AMP 序列）。代表：AMPGAN、Hydramp、ESM-2 等 PLM 用于序列嵌入。优点：可生成新颖序列；局限：生成后活性无保障，优化过程不可追踪，机制解释缺失。
+- <strong>本文位置</strong>：将 PLM（ESM-2）从「嵌入/生成」升级为「连续适应度信号」，与 beam search 结合实现<strong>可追踪的逐步优化</strong>，并首次将机制预测（多标签分类）与实验验证（膜破坏 + DNA 结合）纳入同一闭环，形成「design-evolve-test-explain」工作流。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态序列打分无法指导优化</td>
+<td>预测高分的序列在实验中常无活性或弱活性</td>
+<td>分类/回归模型仅提供排序，不提供「如何修改」的梯度或搜索方向</td>
+<td>作者主张：现有方法「beyond static sequence scoring」；见摘要</td>
+</tr>
+<tr>
+<td>优化过程不可解释</td>
+<td>生成序列的活性提升无法归因到具体替换</td>
+<td>黑盒生成模型（如 GAN）缺乏逐步轨迹</td>
+<td>作者主张：本文强调「traceable, stepwise amino-acid substitutions」</td>
+</tr>
+<tr>
+<td>活性预测与机制脱节</td>
+<td>有活性但不知作用机制，难以进一步改造</td>
+<td>多数工作流止步于活性确认，不进行机制预测</td>
+<td>作者主张：本文整合「mechanism prediction」与实验验证</td>
+</tr>
+<tr>
+<td>前瞻性验证缺失</td>
+<td>多数生成研究仅做计算评估，不合成测试</td>
+<td>合成与实验成本高，缺乏闭环验证</td>
+<td>作者主张：本文「prospective」合成 9 肽并测试</td>
+</tr>
+<tr>
+<td>机制实验与预测不一致风险</td>
+<td>预测的机制可能与实验不符</td>
+<td>多标签分类模型可能过拟合或数据偏差</td>
+<td>作者通过独立测试集（micro-AUPRC 0.941）与实验（EM、NPN/PI、gel retardation）交叉验证</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：一个四模块工作流——(1) ESM-2 集成模型预测 log10 MIC（回归）；(2) 在理化约束（如疏水性、阳离子性、长度）下用 beam search 进行逐步氨基酸替换；(3) 多标签机制分类器预测作用机制（如膜破坏、DNA 结合）；(4) 实验合成与机制验证（MIC 测定、电子显微镜、NPN/PI 摄取、凝胶阻滞、细胞毒性初步评估）。</li>
+<li><strong>核心洞察</strong>：PLM 的嵌入不仅可用于分类，其<strong>连续输出可作为搜索的适应度信号</strong>，使优化过程可追踪（每一步替换可记录、可归因）；同时，将机制预测纳入闭环，使「活性优化」与「机制假设生成」同步进行，实验验证反过来校正模型。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：在序列-功能优化任务中，<strong>可解释的搜索轨迹比黑盒生成更有利于实验闭环</strong>；将「预测-优化-机制-验证」整合为一个工作流，可显著提升前瞻性成功率（7/9 候选有活性），这一范式可迁移到蛋白质结构相关计算（如用 PLM 预测的稳定性/活性信号引导构象搜索或序列设计）。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：起始肽序列（无活性或弱活性）、训练用 AMP 序列及 MIC 标签、非 AMP 序列。</li>
+<li><strong>输出</strong>：优化后的候选肽序列、预测的 log10 MIC、预测的机制标签、实验验证结果（MIC、机制实验）。</li>
+<li><strong>模块</strong>：
+  1. <strong>ESM-2 集成回归模型</strong>：预测 log10 MIC（连续值）。
+  2. <strong>Beam search 优化器</strong>：在理化约束下逐步替换氨基酸，以预测 MIC 为适应度。
+  3. <strong>多标签机制分类器</strong>：预测肽的作用机制（如膜破坏、DNA 结合等）。
+  4. <strong>实验验证模块</strong>：MIC 测定、电子显微镜、NPN/PI 摄取、凝胶阻滞、细胞毒性初步评估。</li>
+<li><strong>训练</strong>：ESM-2 集成在含 654 held-out AMPs 的数据上评估（Pearson r=0.449）；全测试集 1,309 肽（含 655 非 AMP，固定 MIC=8,192 μM）r=0.900。机制模型在 cluster-aware 数据集上训练，独立测试集 micro-ROC-AUC=0.950，micro-AUPRC=0.941。</li>
+<li><strong>工具</strong>：ESM-2（蛋白语言模型）、beam search（搜索算法）、理化约束（未提供具体参数）。</li>
+<li><strong>反馈回路</strong>：实验验证结果（如 7/9 活性）反馈到模型评估，机制实验（EM、NPN/PI、gel retardation）验证机制预测。</li>
+<li><strong>假设</strong>：PLM 嵌入能捕捉与 MIC 相关的序列特征；理化约束能限制搜索空间到可合成、可成药区域；机制预测标签可被实验验证。</li>
+</ul>
+<p><strong>文字流程</strong>：起始肽序列 → ESM-2 集成预测 log10 MIC → 在理化约束下 beam search 逐步替换氨基酸（每步记录替换）→ 输出候选序列及预测 MIC → 机制分类器预测机制标签 → 合成候选肽 → MIC 测定（7/9 有活性）→ 机制实验（EM、NPN/PI、gel retardation）验证双作用机制 → 初步安全性评估（无溶血、HEK293T 无损伤）。</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESM-2 集成回归模型</td>
+<td>预测 log10 MIC 作为适应度信号</td>
+<td>提供连续、可微的活性信号供搜索</td>
+<td>输入：肽序列；输出：预测 log10 MIC</td>
+<td>held-out 654 肽 r=0.449；全测试集 r=0.900</td>
+<td>移除后无适应度信号，beam search 无法引导；预期活性命中率显著下降</td>
+</tr>
+<tr>
+<td>Beam search 优化器</td>
+<td>在理化约束下逐步替换氨基酸</td>
+<td>实现可追踪、可归因的序列优化</td>
+<td>输入：起始序列、适应度函数、约束；输出：候选序列及替换轨迹</td>
+<td>7/9 候选有活性，2 个广谱</td>
+<td>移除后无优化路径，只能随机生成；预期前瞻性成功率大幅降低</td>
+</tr>
+<tr>
+<td>理化约束</td>
+<td>限制搜索空间到可合成/可成药区域</td>
+<td>避免生成不可合成或毒性过高的序列</td>
+<td>输入：候选序列；输出：约束过滤后的序列</td>
+<td>作者主张「biophysically constrained」</td>
+<td>移除后可能生成理化性质不合理的序列，实验失败率升高</td>
+</tr>
+<tr>
+<td>多标签机制分类器</td>
+<td>预测肽的作用机制</td>
+<td>生成可测试的机制假设，指导实验设计</td>
+<td>输入：肽序列；输出：机制标签（如膜破坏、DNA 结合）</td>
+<td>独立测试集 micro-ROC-AUC=0.950，micro-AUPRC=0.941</td>
+<td>移除后机制假设缺失，实验验证盲目；预期机制解释能力下降</td>
+</tr>
+<tr>
+<td>实验验证模块</td>
+<td>MIC 测定、EM、NPN/PI、gel retardation、毒性评估</td>
+<td>验证预测活性与机制，形成闭环</td>
+<td>输入：候选肽；输出：实验 MIC、机制证据、安全性数据</td>
+<td>7/9 活性、双作用机制验证、无溶血/HEK293T 损伤</td>
+<td>移除后工作流退化为纯计算，无法确认前瞻性有效性</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<ul>
+<li><strong>Pearson 相关系数</strong>：r = cov(X, Y) / (σ_X σ_Y)，用于评估预测 log10 MIC 与实验 log10 MIC 的一致性。用途：衡量回归模型精度。直觉：r=0.449（held-out）与 r=0.900（全测试集）的差异提示非 AMP 固定标签可能虚高相关性。来源：摘要。</li>
+<li><strong>micro-ROC-AUC / micro-AUPRC</strong>：多标签分类的聚合指标，micro 平均将所有标签的预测合并计算。用途：评估机制分类器。直觉：AUC=0.950 表示排序能力良好，AUPRC=0.941 表示正类召回与精度平衡。来源：摘要。</li>
+<li><strong>MIC（最小抑菌浓度）</strong>：以 log10 μM 为单位，非 AMP 固定为 8,192 μM（即 2^13 μM）。用途：活性标签。直觉：固定值可能引入标签偏差。来源：摘要。</li>
+<li><strong>Beam search 适应度</strong>：f(seq) = ESM-2 ensemble 预测的 log10 MIC（未提供具体公式）。用途：搜索方向。直觉：连续值允许排序与逐步改进。来源：方法节（未提供细节）。</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：654 held-out AMPs（MIC 目标）；全测试集 1,309 肽（含 655 非 AMP，固定 MIC=8,192 μM）；机制模型独立测试集（cluster-aware，规模未提供）。</li>
+<li><strong>规模</strong>：9 个候选肽合成；2 个广谱活性；1 个无活性天然肽骨架恢复活性。</li>
+<li><strong>指标</strong>：Pearson r（回归）、micro-ROC-AUC / micro-AUPRC（机制分类）、实验 MIC（活性）、EM/NPN/PI/gel retardation（机制）、溶血/HEK293T 形态（安全性）。</li>
+<li><strong>基线</strong>：未提供（无对比基线模型）。</li>
+<li><strong>预算</strong>：未提供。</li>
+<li><strong>骨干/仪器</strong>：ESM-2（PLM）；实验设备未提供。</li>
+<li><strong>Oracle 输入</strong>：实验 MIC 作为回归目标；机制实验作为机制分类的验证。</li>
+<li><strong>评测协议</strong>：held-out 测试集评估回归；独立测试集评估机制分类；前瞻性合成验证活性与机制。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESM-2 回归评估（held-out 654 肽）</td>
+<td>模型能预测 AMP 的 log10 MIC</td>
+<td>预测 vs 实验 MIC</td>
+<td>r=0.449</td>
+<td>模型提供中等强度的连续适应度信号</td>
+<td>不能证明高精度预测，r 偏低</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>ESM-2 回归评估（全测试集 1,309 肽）</td>
+<td>模型在全测试集上预测良好</td>
+<td>含 655 非 AMP（固定 MIC=8,192）</td>
+<td>r=0.900</td>
+<td>模型区分 AMP/非 AMP 能力强</td>
+<td>r 可能被固定标签虚高，不能证明对真实 AMP 的预测精度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>前瞻性合成（9 肽）</td>
+<td>beam search 优化能产生实验活性肽</td>
+<td>合成候选肽测 MIC</td>
+<td>7/9 抑制至少一种菌株，2 个广谱</td>
+<td>优化工作流前瞻性有效</td>
+<td>样本量小，未与随机生成对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>天然肽骨架恢复活性</td>
+<td>优化能恢复无活性肽的活性</td>
+<td>无活性天然肽经优化后测 MIC</td>
+<td>活性恢复</td>
+<td>工作流能改造弱活性序列</td>
+<td>未提供恢复幅度与具体替换</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>机制分类器评估</td>
+<td>多标签模型能预测机制</td>
+<td>独立测试集</td>
+<td>micro-ROC-AUC=0.950，micro-AUPRC=0.941</td>
+<td>机制预测可靠</td>
+<td>未提供标签类别与混淆矩阵</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>机制实验验证（Aeromonas veronii）</td>
+<td>预测的双作用机制（膜破坏 + DNA 结合）正确</td>
+<td>EM、NPN/PI、gel retardation</td>
+<td>膜破坏 + DNA 结合均被支持</td>
+<td>机制预测与实验一致</td>
+<td>仅一种菌株，未推广</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>安全性初步评估</td>
+<td>候选肽无显著毒性</td>
+<td>羊血琼脂溶血、HEK293T 形态</td>
+<td>无溶血、无形态损伤</td>
+<td>初步安全性良好</td>
+<td>仅定性，无定量 IC50</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：该工作流针对 AMP 优化，不涉及结构预测、MD 模拟或对接；其「机制预测」为序列层面的多标签分类，非结构层面的机制解析。</li>
+<li><strong>Oracle/真值输入</strong>：回归目标为实验 MIC（测量来源）；非 AMP 固定 MIC=8,192 μM 是人为设定，可能虚高全测试集相关性（r=0.900），held-out r=0.449 更反映真实预测精度。</li>
+<li><strong>端到端状态</strong>：工作流是「半端到端」——ESM-2 预测 + beam search 优化 + 机制分类 + 实验验证，但各模块独立训练，未联合优化。</li>
+<li><strong>算力成本</strong>：未提供；ESM-2 推理成本中等，beam search 计算量取决于搜索宽度与深度。</li>
+<li><strong>历史数据依赖</strong>：依赖训练 AMP 数据集的分布；held-out 与全测试集差异提示对非 AMP 的区分可能依赖固定标签。</li>
+<li><strong>模型依赖</strong>：依赖 ESM-2 嵌入质量；机制分类器依赖 cluster-aware 数据集的标签质量。</li>
+<li><strong>最难情形</strong>：弱活性起始序列的优化（仅 1 例恢复活性）；广谱活性（仅 2/9）；机制验证仅限一种菌株。</li>
+<li><strong>不确定性</strong>：r=0.449 表明预测误差较大；机制实验仅定性；安全性评估为初步定性。</li>
+<li><strong>有边界的复述</strong>：该工作流在 9 个合成候选肽中实现了 7 个有活性、2 个广谱，并在一种菌株上验证了双作用机制，但预测精度中等（held-out r=0.449），且未与基线方法对比，不能证明其优于现有 AMP 优化方法。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（摘要）中未发现作者明确承认的局限。作者提及的相关约束（非正式局限）：
+- 全测试集 r=0.900 可能受非 AMP 固定 MIC 标签影响（[Analysis] 推断，作者未明说）。
+- 机制验证仅限一种菌株（Aeromonas veronii），未推广。
+- 安全性评估为定性（无溶血、无形态损伤），未提供定量数据。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全测试集 r=0.900 与 held-out r=0.449 差异巨大</td>
+<td>非 AMP 固定 MIC=8,192 μM 可能人为拉高相关性；模型可能仅学会区分 AMP/非 AMP，而非精确预测 MIC</td>
+<td>影响对模型「连续适应度信号」质量的判断</td>
+<td>在仅含 AMP 的测试集上重新计算 r；或对非 AMP 使用真实 MIC 标签</td>
+<td>摘要中两组 r 值差异</td>
+</tr>
+<tr>
+<td>7/9 活性但无基线对比</td>
+<td>无法判断 beam search 是否优于随机替换或简单启发式</td>
+<td>工作流有效性的核心 claim 缺乏对照</td>
+<td>与随机突变、贪心替换、其他生成模型对比相同合成预算</td>
+<td>摘要未提基线</td>
+</tr>
+<tr>
+<td>机制预测为多标签分类，但实验仅验证一种菌株</td>
+<td>机制标签可能过拟合训练数据，双作用机制可能非普遍</td>
+<td>机制解释的可推广性存疑</td>
+<td>在多种菌株上重复 EM/NPN/PI/gel retardation</td>
+<td>摘要仅提 A. veronii</td>
+</tr>
+<tr>
+<td>理化约束的具体形式未提供</td>
+<td>无法复现或评估约束的合理性</td>
+<td>可复现性受损</td>
+<td>要求作者提供约束参数与实现</td>
+<td>方法节未提供细节</td>
+</tr>
+<tr>
+<td>安全性评估为定性</td>
+<td>无溶血、无形态损伤不足以排除毒性</td>
+<td>影响「可成药性」claim</td>
+<td>定量溶血 IC50、细胞活力 IC50</td>
+<td>摘要仅提「no visible hemolytic halos」</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>PLM 作为连续适应度信号</strong>：ESM-2 集成输出 log10 MIC 回归值，可作为搜索算法的连续目标函数，而非仅做分类。可迁移到蛋白质结构相关计算：用 PLM 预测的稳定性（如 ΔΔG）、活性或结合亲和力作为构象采样或序列设计的适应度信号。
+2. <strong>Beam search 实现可追踪优化</strong>：逐步替换氨基酸并记录轨迹，使优化过程可归因、可解释。可迁移到构象生成或序列设计：用 beam search 或类似搜索在离散序列空间/构象空间中生成可解释的优化路径。
+3. <strong>机制预测与实验验证闭环</strong>：多标签机制分类器生成可测试假设，实验（EM、NPI/PI、gel retardation）验证并反馈。可迁移到结构研究：用预测的机制（如膜破坏 vs 受体结合）指导实验设计，形成「预测-验证-修正」循环。
+4. <strong>理化约束嵌入搜索</strong>：在优化中施加生物物理约束（疏水性、阳离子性），避免生成不可合成或毒性序列。可迁移到蛋白质设计：将理化约束作为硬/软约束嵌入生成或搜索过程。
+5. <strong>评估指标的陷阱</strong>：全测试集 r=0.900 可能受固定标签影响，held-out r=0.449 更真实。可迁移到任何预测任务：注意标签构造对评估指标的影响，区分「区分能力」与「回归精度」。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与 AMP 生成模型（如 AMPGAN、Hydramp）相比，本文强调「前瞻性验证」与「可追踪优化」，而非仅生成类 AMP 序列。与 PLM 用于蛋白质工程（如 ESM 变体预测）类似，但聚焦于 AMP 活性与机制。</li>
+<li><strong>组合方向</strong>：将本文的「PLM 适应度 + beam search」与结构预测（如 AlphaFold 或 ESMFold 预测 AMP 结构）结合，可探索「序列-结构-活性-机制」联合优化。</li>
+<li><strong>冲突点</strong>：本文的机制预测为序列层面多标签分类，与基于结构的机制解析（如 MD 模拟膜插入）互补但不同；若与 MD 结合，可验证预测的膜破坏机制在原子层面是否成立。</li>
+<li><strong>可迁移领域</strong>：本文工作流可迁移到其他肽类或蛋白功能优化任务（如酶活性、结合亲和力），以及结构相关计算中的「序列-构象」联合搜索。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：
+1. <strong>名称</strong>：PLM 引导的构象空间 beam search 用于膜活性肽结构-活性关联
+   - <strong>来源局限/观察</strong>：本文仅做序列层面优化，未利用结构信息；膜活性肽的构象（如两亲性螺旋）对活性至关重要。
+   - <strong>核心假设</strong>：将 ESM-2 预测的活性信号与构象采样（如 MD 或粗粒化）结合，可生成活性更高且构象可解释的膜活性肽。
+   - <strong>初步方法</strong>：用 ESM-2 预测 MIC 作为适应度，在序列空间做 beam search，对候选序列用 MD 模拟膜插入，验证两亲性构象。
+   - <strong>验证方式</strong>：合成候选肽，测 MIC 与膜破坏实验，与本文结果对比。
+   - <strong>创新状态</strong>：unverified（需验证 PLM 信号与构象采样的耦合是否有效）。</p>
+<ol start="2">
+<li>
+<p><strong>名称</strong>：多标签机制预测与 MD 模拟的交叉验证框架
+   - <strong>来源局限/观察</strong>：本文机制预测为序列层面，缺乏原子级证据；MD 可提供膜破坏的分子机制。
+   - <strong>核心假设</strong>：序列层面的机制预测标签（如膜破坏、DNA 结合）与 MD 模拟的膜插入/孔洞形成指标相关。
+   - <strong>初步方法</strong>：对本文候选肽做 MD 模拟（如粗粒化 Martini 或全原子），计算膜插入深度、脂质扰动，与机制预测标签对比。
+   - <strong>验证方式</strong>：统计预测标签与 MD 指标的相关性，构建「序列-机制-结构」联合模型。
+   - <strong>创新状态</strong>：unverified（需验证跨尺度一致性）。</p>
+</li>
+<li>
+<p><strong>名称</strong>：固定标签对 PLM 回归评估的影响分析
+   - <strong>来源局限/观察</strong>：本文全测试集 r=0.900 可能受非 AMP 固定 MIC 影响，held-out r=0.449 更真实。
+   - <strong>核心假设</strong>：固定标签会虚高回归指标，掩盖模型对真实 AMP 的预测精度。
+   - <strong>初步方法</strong>：在多个 AMP 数据集上，对比含/不含固定标签的评估结果，分析 r 值变化。
+   - <strong>验证方式</strong>：系统实验，报告不同标签构造下的指标差异。
+   - <strong>创新状态</strong>：partially checked（本文数据已提示此问题，但未系统验证）。</p>
+</li>
+<li>
+<p><strong>名称</strong>：理化约束嵌入 PLM 微调用于 AMP 可合成性优化
+   - <strong>来源局限/观察</strong>：本文用理化约束作为 beam search 的硬约束，但未微调 PLM 本身。
+   - <strong>核心假设</strong>：将理化约束（疏水性、阳离子性、长度）作为正则项微调 ESM-2，可提升生成序列的可合成性与活性。
+   - <strong>初步方法</strong>：在 AMP 数据集上微调 ESM-2，损失函数加入理化约束惩罚项，评估生成序列的 MIC 预测与实验活性。
+   - <strong>验证方式</strong>：合成微调前后生成的序列，对比活性命中率。
+   - <strong>创新状态</strong>：unverified（需验证微调策略的有效性）。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no access to full manuscript, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a prospective, mechanism-aware workflow for antimicrobial peptide (AMP) optimization that integrates an ESM-2 ensemble for minimum inhibitory concentration (MIC) prediction, a beam search with physicochemical constraints for sequence evolution, a multilabel mechanism prediction model, and experimental validation including antimicrobial activity assays, membrane disruption studies, DNA binding assays, and preliminary safety assessments.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; specific numerical results reported for model performance (Pearson correlations, ROC-AUC, AUPRC), experimental hit rates, and qualitative safety observations</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, model architecture details, training and test set compositions, hyperparameters, statistical analyses, experimental protocols, raw data, figures, tables, and supplementary information</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes an ambitious and potentially valuable workflow that combines protein language model predictions with constrained sequence optimization and experimental validation. The reported results are encouraging, particularly the prospective success rate of seven out of nine synthesized candidates and the restoration of activity to an inactive natural scaffold. However, the abstract alone provides insufficient detail to assess the robustness of the modeling approach, the rigor of the experimental validations, and the statistical significance of the reported differences. Several claims, especially regarding the dual-action mechanism and safety assessments, require substantially more evidence than can be evaluated from the abstract.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in antimicrobial peptide discovery, computational protein engineering, and machine learning applications in drug design would find this work relevant. The emphasis on traceability and mechanistic interpretation may also appeal to those working on explainable AI in biology and to experimentalists seeking practical guidance for peptide optimization.</li>
+<li><strong>Major strengths</strong> The prospective design is a notable strength, as many computational AMP studies rely on retrospective benchmarks. The integration of multiple prediction layers (activity, mechanism) with experimental validation creates a complete design-evolve-test-explain loop. The reported experimental hit rate is promising, and the inclusion of mechanistic assays (electron microscopy, membrane uptake, DNA binding) adds depth beyond simple activity measurements.</li>
+<li><strong>Major Concerns</strong> The discrepancy between the held-out AMP correlation (0.449) and the full test set correlation (0.900) raises questions about the evaluation protocol, particularly the inclusion of 655 non-AMPs with a fixed MIC value. The mechanism model performance is reported without clear context on class balance or the difficulty of the multilabel task. The safety assessment is described as preliminary and qualitative, which is insufficient to support claims of safety. The mechanistic conclusions, while supported by multiple assays, are presented without quantitative details or statistical comparisons.</li>
+<li><strong>Minor Comments</strong> The abstract would benefit from clearer reporting of the number of beam search steps, the nature of the physicochemical constraints, and the criteria for candidate selection. The term "cluster-aware dataset" requires definition. The relationship between the ESM-2 ensemble and the mechanism model is not specified.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The evaluation protocol for the activity model needs clarification, particularly the handling of non-AMPs with fixed MIC values and the implications for the reported correlations. The statistical significance of the experimental results, including the hit rate and the mechanistic assay outcomes, must be established with appropriate replicates and controls.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The workflow is a useful integration of existing components rather than a fundamentally new method, but the prospective and mechanism-aware framing adds value. Scientific importance: The potential to guide AMP optimization with interpretable models is important, though the demonstrated impact is preliminary. Interdisciplinary readership: The work bridges computational biology, microbiology, and drug discovery, which could attract broad interest. Technical soundness: Cannot be fully assessed from the abstract; the evaluation protocol concerns must be resolved. Readability for nonspecialists: The abstract is generally clear, though some technical terms and metrics may require additional context for a general audience.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved, particularly regarding the evaluation protocol and the statistical rigor of the experimental validations.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evaluation methodology</li>
+<li><strong>Claim pointer</strong> The ESM-2 ensemble achieved a Pearson correlation of 0.449 on 654 held-out AMPs and 0.900 on the full test set of 1,309 peptides including 655 non-AMPs with fixed MIC of 8,192 muM.</li>
+<li><strong>Evidence pointer</strong> Abstract, results section</li>
+<li><strong>Concern</strong> The large discrepancy between the held-out AMP correlation (0.449) and the full test set correlation (0.900) suggests that the inclusion of 655 non-AMPs with a fixed MIC value may dominate the correlation calculation. If all non-AMPs are assigned the same MIC, the model could trivially achieve high correlation by correctly classifying these as inactive, while the actual predictive performance on AMPs is substantially lower.</li>
+<li><strong>Why it matters</strong> The reported correlation of 0.900 may overstate the model's practical utility for AMP optimization, where accurate MIC prediction for active peptides is critical. The 0.449 correlation on held-out AMPs is more relevant but still modest, and the abstract does not explain why this value is considered sufficient for guiding optimization.</li>
+<li>
+<p><strong>Resolution test</strong> Provide separate performance metrics for AMPs and non-AMPs, report the correlation excluding the fixed-MIC non-AMPs, and clarify the evaluation protocol. Additionally, show that the model's predictions on the held-out AMPs are sufficiently accurate to guide the beam search toward active candidates.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Experimental validation rigor</li>
+<li><strong>Claim pointer</strong> Seven of nine synthesized candidates inhibited at least one tested bacterial strain, two exhibited broad-spectrum activity, and model-guided substitutions restored antibacterial activity to an inactive natural peptide scaffold.</li>
+<li><strong>Evidence pointer</strong> Abstract, experimental validation section</li>
+<li><strong>Concern</strong> The abstract reports hit rates and qualitative outcomes without providing details on the number of replicates, the statistical significance of the activity measurements, the concentration ranges tested, or the criteria for defining "inhibition" and "broad-spectrum activity." The restoration of activity to an inactive scaffold is a key claim but is presented without quantitative MIC values or comparisons to controls.</li>
+<li><strong>Why it matters</strong> Without statistical rigor and clear definitions, the experimental results cannot be independently evaluated. The claim of successful optimization rests on these outcomes, and the lack of detail prevents assessment of whether the improvements are meaningful and reproducible.</li>
+<li>
+<p><strong>Resolution test</strong> Provide full experimental methods, including replicate numbers, statistical tests, dose-response curves, and MIC values for all candidates and controls. Define the criteria for inhibition and broad-spectrum activity explicitly.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Mechanistic evidence</li>
+<li><strong>Claim pointer</strong> In Aeromonas veronii, electron microscopy and NPN- and PI-uptake assays supported disruption of both the outer and cytoplasmic membranes, whereas gel retardation demonstrated concentration-dependent genomic DNA binding in vitro, consistent with the predicted dual-action mechanism.</li>
+<li><strong>Evidence pointer</strong> Abstract, mechanistic characterization section</li>
+<li><strong>Concern</strong> The mechanistic claims are supported by multiple assay types, but the abstract provides no quantitative data, such as the extent of membrane disruption, the concentrations at which effects were observed, or the binding affinity for DNA. The link between the in vitro DNA binding and the in vivo mechanism is not established.</li>
+<li><strong>Why it matters</strong> The dual-action mechanism is a central claim of the workflow's explanatory power. Without quantitative evidence and a clear connection between the assays and the proposed mechanism, the conclusion remains speculative.</li>
+<li>
+<p><strong>Resolution test</strong> Provide quantitative results for each assay, including appropriate controls and statistical analyses. Discuss how the in vitro DNA binding relates to the observed antimicrobial activity and whether the concentrations used are physiologically relevant.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Safety assessment</li>
+<li><strong>Claim pointer</strong> Preliminary qualitative safety assessments showed no visible hemolytic halos on sheep-blood agar and no overt morphological damage to HEK293T cells exposed to the lead peptides at 300 mug mL-1 for 12 h.</li>
+<li><strong>Evidence pointer</strong> Abstract, safety assessment section</li>
+<li><strong>Concern</strong> The safety assessment is described as preliminary and qualitative, with no quantitative measurements of hemolysis or cytotoxicity. The single concentration and time point tested are insufficient to support claims of safety, and the lack of positive controls or dose-response data limits interpretability.</li>
+<li><strong>Why it matters</strong> Safety is a critical consideration for therapeutic peptide development. The current evidence is too limited to support any conclusion about the safety profile of the lead peptides.</li>
+<li><strong>Resolution test</strong> Provide quantitative hemolysis and cytotoxicity data across a range of concentrations, include appropriate positive and negative controls, and report statistical analyses.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of methods</li>
+<li><strong>Affected element</strong> Beam search description</li>
+<li><strong>Evidence pointer</strong> Abstract, workflow description</li>
+<li><strong>Issue</strong> The abstract states that a beam search introduced "traceable, stepwise amino-acid substitutions under physicochemical constraints" but does not specify the beam width, the number of steps, or the nature of the constraints.</li>
+<li>
+<p><strong>Required correction</strong> Provide these details in the full manuscript and briefly summarize them in the abstract if space permits.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> "Cluster-aware dataset"</li>
+<li><strong>Evidence pointer</strong> Abstract, mechanism model description</li>
+<li><strong>Issue</strong> The term "cluster-aware dataset" is not defined, and it is unclear how clustering was performed or how it affected model training and evaluation.</li>
+<li>
+<p><strong>Required correction</strong> Define the clustering approach and explain its purpose in the methods section.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Model integration</li>
+<li><strong>Affected element</strong> Relationship between activity and mechanism models</li>
+<li><strong>Evidence pointer</strong> Abstract, workflow description</li>
+<li><strong>Issue</strong> The abstract does not clarify whether the mechanism model is used independently or in conjunction with the activity model during the optimization process.</li>
+<li>
+<p><strong>Required correction</strong> Describe how the two models interact in the workflow and whether mechanism predictions influence candidate selection.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Performance metrics</li>
+<li><strong>Evidence pointer</strong> Abstract, model performance section</li>
+<li><strong>Issue</strong> The abstract reports Pearson correlation, ROC-AUC, and AUPRC without confidence intervals or measures of variability, which limits the ability to assess the precision of these estimates.</li>
+<li><strong>Required correction</strong> Report confidence intervals or standard errors for all performance metrics.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the workflow is "prospective and experimentally accountable" is supported by the design but requires the full experimental details to be fully assessed.</li>
+<li>The claim of "dual-action mechanism" is supported by multiple assays but lacks quantitative evidence and a clear mechanistic link.</li>
+<li>The safety assessment is too preliminary to support any claim of safety.</li>
+<li>The performance of the ESM-2 ensemble on the full test set (0.900) is potentially misleading due to the inclusion of fixed-MIC non-AMPs.</li>
+<li>The statement that the workflow moves "beyond static sequence scoring" is a reasonable framing but is not directly evidenced by the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

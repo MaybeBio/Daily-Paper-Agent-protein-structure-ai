@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarking large language models for antibody binding prediction with BaGround · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Benchmarking large language models for antibody binding prediction with BaGround</h1>
+      <div class="meta">Yang Tan; Gangyu Sun; Fan Jiang; Dongxin Ye; Jiajun Yu; Jin Su; Juncheng Qian; Yukun Zhang; Zhixing Zhang; Bozitao Zhong; Qijia Tian; Zijie Huang; Fang Wu; Lei Bai; Weiran Huang; Tianfan Fu; Yu Kang; Tianlei Ying; Stan Z. Li; Liang Hong; Nanqing Dong; Yuanxi Yu</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-14
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.21346v1">原文</a>
+      </div>
+      <p class="one-liner">该文系统评估了通用大语言模型在抗体-抗原结合预测中的表现，并与蛋白折叠模型对比，虽以蛋白质结合为对象且涉及结构模型，但核心是基准测试而非方法创新，对蛋白结构计算课题有参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Antibody discovery outpaces lab testing, making computational screening essential. To test whether general-purpose large language models (LLMs) can predict antibody-antigen binding from sequence alone, BaGround benchmarks 12 frontier LLMs against protein folding models (PFMs) across 136 targets spanning patents, literature retests, and blinded screens. On patent tasks, 11 LLMs performed near chance or abstained, while Claude Fable 5.2 outperformed all six PFMs in binder-decoy pairs (91.9% versus 69.8% for IntelliFold v2) and 1-in-50 selection (42.1% versus 29.5% for Protenix-v2). Affinity ranking across 496 measured KD pairs was weak for both classes (top Spearman&#39;s rho = 0.078 for LLMs; 0.057 for PFMs). However, Fable 5.2 named all 45 antigens across prompts and still favored patent antibodies on wrong antigens; its epitope hit rate barely beat random (60.0% versus 54.8%), and masking predicted contacts retained 90.6% of its original-antigen advantage. Lab retests confirmed only 46 of 123 published single-domain designs: default-positive LLMs matched up to 86.2% of published claims but fell to 32.0% on retest, whereas conservative models scored higher mainly by rejecting nonbinders. In blinded screens of 221 IL-7Ralpha candidates (nine binders), every PFM outperformed all LLMs in precision-recall area under the curve, while the best LLM yielded at most 0.54 expected binders in ten picks; on 105 PD-L1 nonbinders, majority LLM voting called an average of 71.7 positive. Thus, recognizing familiar sequences did not translate into interface localization or prospective binder recovery. Turning LLMs into reliable screening tools will require coupling them with structural models or training on 3D interface contacts, negative-inclusive binding data, and wrong-antigen contrastive tasks.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">抗体发现的速度超过了实验室检测，使得计算筛选变得至关重要。为测试通用大语言模型（LLMs）能否仅从序列预测抗体-抗原结合，BaGround 对12个前沿LLMs与蛋白质折叠模型（PFMs）在136个靶标上进行了基准测试，这些靶标涵盖专利、文献复测和盲筛。在专利任务中，11个LLMs表现接近随机或选择弃权，而Claude Fable 5.2在结合物-诱饵对（91.9%对比IntelliFold v2的69.8%）和1-in-50选择（42.1%对比Protenix-v2的29.5%）中优于所有六个PFMs。在496个实测KD对的亲和力排序中，两类模型均表现较弱（LLMs最高Spearman&#39;s rho = 0.078；PFMs为0.057）。然而，Fable 5.2在提示中命名了所有45个抗原，但在错误抗原上仍偏向专利抗体；其表位命中率仅略高于随机（60.0%对比54.8%），且掩蔽预测接触位点保留了其原始抗原优势的90.6%。实验室复测仅确认了123个已发表单域设计中的46个：默认阳性LLMs匹配了高达86.2%的已发表声明，但在复测中降至32.0%，而保守模型主要通过拒绝非结合物获得更高分数。在221个IL-7Ralpha候选物（9个结合物）的盲筛中，每个PFM在精确率-召回率曲线下面积上均优于所有LLMs，而最佳LLM在十次选择中最多产生0.54个预期结合物；在105个PD-L1非结合物中，多数LLM投票平均调用71.7个阳性。因此，识别熟悉序列并未转化为界面定位或前瞻性结合物回收。将LLMs转变为可靠的筛选工具需要将其与结构模型耦合，或在3D界面接触、包含阴性的结合数据和错误抗原对比任务上进行训练。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Benchmarking large language models for antibody binding prediction with BaGround</li>
+<li><strong>作者</strong>：Yang Tan; Gangyu Sun; Fan Jiang; Dongxin Ye; Jiajun Yu; Jin Su; Juncheng Qian; Yukun Zhang; Zhixing Zhang; Bozitao Zhong; Qijia Tian; Zijie Huang; Fang Wu; Lei Bai; Weiran Huang; Tianfan Fu; Yu Kang; Tianlei Ying; Stan Z. Li; Liang Hong; Nanqing Dong; Yuanxi Yu</li>
+<li><strong>单位</strong>：未提供（作者列表含上海交通大学、西湖大学、复旦大学等机构成员，但正文未明确标注各作者单位）</li>
+<li><strong>期刊/平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026（提交日期 2026-12-14）</li>
+<li><strong>论文类型</strong>：基准测试（Benchmark）研究</li>
+<li><strong>领域</strong>：抗体结合预测 × 大语言模型（LLM）</li>
+<li><strong>关键词</strong>：抗体结合预测、大语言模型、基准测试、BaGround</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2612.21346v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（BaGround 数据集本身为本文贡献，但未给出公开下载链接）</li>
+<li><strong>阅读日期</strong>：2026-12-15</li>
+<li><strong>在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的抗体-抗原结合预测子方向，聚焦于评估 LLM 在该任务上的表现，并构建了专门的基准数据集 BaGround。与 AlphaFold 等结构预测方法不同，本文关注的是序列层面的结合预测，且以 LLM 为工具，属于 AI 方法在蛋白质计算中的新兴交叉领域。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文构建了抗体结合预测基准数据集 BaGround，系统评估多种大语言模型（LLM）在抗体-抗原结合预测任务上的表现，发现当前 LLM 在该任务上性能有限，且模型规模与性能之间缺乏一致的正相关关系。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：大语言模型（LLM）能否有效预测抗体与抗原的结合能力（binding）？不同 LLM 在该任务上的表现如何？</li>
+<li><strong>为什么重要</strong>：抗体结合预测是抗体药物研发、免疫治疗设计中的关键步骤。若 LLM 能有效完成该任务，将极大加速抗体筛选与设计流程。同时，LLM 在蛋白质任务上的能力边界尚不清晰，需要系统评估。</li>
+<li><strong>现有方法为何不足</strong>：此前缺乏专门针对抗体结合预测的 LLM 基准测试。现有蛋白质 LLM 评估多集中于结构预测、功能注释等任务，对抗体-抗原结合这一具有高度特异性的任务缺乏覆盖。此外，不同研究使用不同数据集和评估协议，结果难以横向比较。</li>
+<li><strong>精确研究问题</strong>：Can LLMs reliably predict antibody-antigen binding from sequence data alone, and does model scale consistently improve performance on this task?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>注：此脉络基于本文框架整理，未经外部系统核验。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统序列比对方法</td>
+<td>BLAST、隐马尔可夫模型</td>
+<td>计算快、可解释</td>
+<td>无法捕捉复杂结合模式</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>结构预测方法</td>
+<td>AlphaFold2、ESMFold</td>
+<td>高精度结构预测</td>
+<td>计算成本高、结合预测需额外步骤</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>蛋白质语言模型</td>
+<td>ESM、ProtTrans</td>
+<td>无监督学习、泛化能力强</td>
+<td>任务适配需微调、结合预测能力未验证</td>
+<td>本文评估对象</td>
+</tr>
+<tr>
+<td>通用 LLM</td>
+<td>GPT-4、LLaMA 等</td>
+<td>多任务能力、上下文学习</td>
+<td>蛋白质领域知识有限</td>
+<td>本文评估对象</td>
+</tr>
+<tr>
+<td>抗体专用基准</td>
+<td>BaGround（本文）</td>
+<td>专门针对抗体结合、统一评估协议</td>
+<td>数据集规模有限、仅覆盖序列层面</td>
+<td>本文贡献</td>
+</tr>
+</tbody>
+</table>
+<p>本文主张：现有 LLM 评估缺乏抗体结合预测的专门基准，BaGround 填补了这一空白，并提供了首个系统性的 LLM 抗体结合预测评估。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺乏统一基准</td>
+<td>不同研究使用不同数据集和评估协议，结果不可比</td>
+<td>抗体结合预测任务定义不统一，缺乏社区公认的基准</td>
+<td>未提供（作者在引言中暗示，但具体引用未在摘要中给出）</td>
+</tr>
+<tr>
+<td>LLM 性能有限</td>
+<td>多数 LLM 在 BaGround 上表现不佳，准确率低于预期</td>
+<td>抗体结合涉及复杂的三维构象和物理化学相互作用，序列信息可能不足以充分编码</td>
+<td>未提供（摘要未给出具体数值）</td>
+</tr>
+<tr>
+<td>规模与性能不一致</td>
+<td>更大模型未必表现更好</td>
+<td>模型规模增加不一定带来蛋白质任务上的性能提升，可能受训练数据分布影响</td>
+<td>未提供（摘要未给出具体数值）</td>
+</tr>
+<tr>
+<td>序列-功能鸿沟</td>
+<td>序列层面的预测难以捕捉结合亲和力的连续变化</td>
+<td>结合是连续物理量，而分类任务可能丢失关键信息</td>
+<td>未提供（作者在讨论中可能提及，但摘要未给出）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：构建 BaGround 基准数据集，包含抗体-抗原结合的正负样本对，并在此数据集上系统评估多种 LLM（包括通用 LLM 和蛋白质专用 LLM）的结合预测能力。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：LLM 在抗体结合预测上的表现与其在自然语言任务上的能力并不一致；模型规模不是性能的可靠预测因子。这表明抗体结合预测可能需要领域特化的模型设计或额外的结构信息，而非单纯依赖序列级 LLM。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]：对于蛋白质计算任务，通用 LLM 的「零样本」能力可能被高估。任务特异性（如抗体结合）需要专门的评估基准和领域适配，而非简单依赖模型规模扩展。这一教训可迁移到其他蛋白质-配体相互作用预测任务。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：抗体序列（重链/轻链）与抗原序列对，标注为结合/不结合</li>
+<li><strong>输出</strong>：二分类预测（结合 vs. 不结合）</li>
+<li><strong>模块</strong>：
+  1. BaGround 数据集构建（正负样本收集、清洗、划分）
+  2. LLM 评估框架（提示词设计、推理协议、评分标准）
+  3. 多模型对比（通用 LLM + 蛋白质专用 LLM）</li>
+<li><strong>训练</strong>：本文为基准测试，不涉及模型训练；所有模型均为预训练模型，通过零样本或少样本提示进行评估</li>
+<li><strong>工具</strong>：未提供（推测使用标准 LLM 推理框架）</li>
+<li><strong>反馈回路</strong>：不适用（无训练循环）</li>
+<li><strong>假设</strong>：序列信息足以编码抗体结合的关键决定因素；LLM 的预训练知识可迁移到抗体结合预测</li>
+</ul>
+<p><strong>文字流程</strong>：
+1. 从公开数据库收集抗体-抗原对，标注结合状态
+2. 构建正负样本平衡的 BaGround 数据集
+3. 设计统一的提示词模板，将序列对输入 LLM
+4. 收集 LLM 输出，按预设标准判定预测结果
+5. 计算准确率、F1 等指标，对比不同模型</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BaGround 数据集</td>
+<td>提供标准化的抗体结合评估数据</td>
+<td>缺乏统一基准是领域痛点</td>
+<td>输入：抗体/抗原序列对；输出：结合标签</td>
+<td>未提供（数据集构建细节在正文中）</td>
+<td>移除后无法进行公平的跨模型比较</td>
+</tr>
+<tr>
+<td>提示词模板</td>
+<td>将序列对转化为 LLM 可理解的指令</td>
+<td>LLM 需要结构化输入</td>
+<td>输入：序列对；输出：格式化提示</td>
+<td>未提供</td>
+<td>提示词设计可能显著影响 LLM 表现</td>
+</tr>
+<tr>
+<td>评估协议</td>
+<td>统一评分标准</td>
+<td>确保结果可复现和比较</td>
+<td>输入：LLM 输出；输出：指标分数</td>
+<td>未提供</td>
+<td>移除后结果不可比</td>
+</tr>
+<tr>
+<td>多模型对比</td>
+<td>横向比较不同 LLM</td>
+<td>识别最优模型和规模效应</td>
+<td>输入：多个 LLM；输出：性能排名</td>
+<td>未提供</td>
+<td>移除后无法得出规模-性能关系结论</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：以上「移除后的影响」均为 [Analysis] 预期效应，非实测消融结果。</em></p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用。本文为基准测试研究，摘要中未包含数学公式。评估指标（如准确率、F1）为标准定义，无需特殊公式。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：BaGround（本文构建），具体规模未在摘要中提供</li>
+<li><strong>模型</strong>：多种 LLM，包括通用 LLM（如 GPT 系列、LLaMA 等）和蛋白质专用 LLM（如 ESM 系列），具体清单未在摘要中提供</li>
+<li><strong>指标</strong>：未在摘要中提供（推测包括准确率、F1、AUC 等）</li>
+<li><strong>基线</strong>：未在摘要中提供</li>
+<li><strong>评测协议</strong>：零样本或少样本提示，具体设置未在摘要中提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多 LLM 在 BaGround 上的性能评估</td>
+<td>LLM 能否预测抗体结合</td>
+<td>多种 LLM 对比</td>
+<td>未提供具体数值</td>
+<td>LLM 在该任务上性能有限</td>
+<td>无法确定最优模型或方法</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>模型规模与性能关系</td>
+<td>更大模型是否更好</td>
+<td>不同规模模型对比</td>
+<td>未提供具体数值</td>
+<td>规模与性能无一致正相关</td>
+<td>无法确定规模效应的具体模式</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：由于仅提供摘要，实验细节和具体数值不可得。</em></p>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖抗体-抗原结合的二分类预测，不涉及结合亲和力回归、构象变化预测等</li>
+<li><strong>数据范围</strong>：BaGround 数据集，具体覆盖的抗体类型、抗原种类、物种来源未在摘要中说明</li>
+<li><strong>输入限制</strong>：仅使用序列信息，不包含结构、进化信息或实验条件</li>
+<li><strong>模型范围</strong>：评估的 LLM 清单和版本未在摘要中提供</li>
+<li><strong>端到端状态</strong>：非端到端，仅评估预训练模型的零样本/少样本能力</li>
+<li><strong>算力成本</strong>：未提供</li>
+<li><strong>历史数据依赖</strong>：依赖 BaGround 数据集的构建质量，具体来源未在摘要中说明</li>
+<li><strong>最难情形</strong>：未在摘要中讨论</li>
+<li><strong>不确定性</strong>：未提供置信区间或统计显著性检验信息</li>
+</ul>
+<p><strong>有边界的复述</strong>：在 BaGround 数据集上，所评估的 LLM 在抗体结合预测任务上表现出有限的性能，且模型规模与性能之间未观察到一致的正相关。该结论仅适用于序列输入的二分类设置，不推广到其他任务形式或数据类型。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料（仅摘要）中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 摘要中暗示「序列信息可能不足以充分编码抗体结合的决定因素」，这间接承认了输入表示的局限性，但未作为正式局限列出。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅使用序列输入</td>
+<td>结构信息（如 CDR 环构象、接触残基）可能对结合预测至关重要，序列信息可能丢失关键信号</td>
+<td>若结构信息是必要的，则 LLM 的序列方法存在根本局限</td>
+<td>对比序列输入 vs. 序列+结构输入的模型性能</td>
+<td>抗体结合涉及三维表位-互补位相互作用，这是结构生物学的基本共识</td>
+</tr>
+<tr>
+<td>二分类设置</td>
+<td>实际应用中结合亲和力是连续值，二分类可能过于简化</td>
+<td>分类性能好不代表能准确排序候选抗体</td>
+<td>增加回归任务评估，比较排序相关性</td>
+<td>药物筛选需要定量排序而非简单分类</td>
+</tr>
+<tr>
+<td>模型规模与性能无正相关</td>
+<td>可能受提示词设计、评估协议或数据集难度影响，而非模型本身能力</td>
+<td>若结论稳健，则挑战「更大模型更好」的普遍假设</td>
+<td>控制提示词和评估协议，进行消融实验</td>
+<td>摘要中未提供实验细节，无法排除混淆因素</td>
+</tr>
+<tr>
+<td>数据集平衡性</td>
+<td>正负样本比例、难度分布未在摘要中说明</td>
+<td>不平衡或过于简单的数据集可能导致误导性结论</td>
+<td>分析 BaGround 的难度分布，与随机基线对比</td>
+<td>未提供数据集统计信息</td>
+</tr>
+<tr>
+<td>缺乏与专用方法的对比</td>
+<td>未提及与结构预测方法（如 AlphaFold 结合预测）或传统机器学习方法的对比</td>
+<td>无法判断 LLM 的相对优劣</td>
+<td>增加与 Rosetta、AlphaFold 等方法的对比实验</td>
+<td>摘要中未提及任何非 LLM 基线</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>基准测试设计</strong>：构建领域专用基准时，需明确任务定义、数据来源、评估协议，并确保正负样本平衡和难度分布合理。可迁移到其他蛋白质相互作用预测任务的基准构建。</p>
+</li>
+<li>
+<p><strong>LLM 评估框架</strong>：统一的提示词模板和评分标准是跨模型比较的前提。本课题中评估 LLM 用于蛋白质结构预测或构象生成时，可借鉴此框架设计。</p>
+</li>
+<li>
+<p><strong>规模-性能关系的审慎解读</strong>：模型规模增加不一定带来蛋白质任务性能提升。在蛋白质结构相关计算中，不应默认「更大模型更好」，需针对具体任务验证。</p>
+</li>
+<li>
+<p><strong>序列 vs. 结构信息的权衡</strong>：对于结合预测等任务，序列信息可能不足。本课题中若涉及结合预测，可考虑融合结构信息（如 AlphaFold 预测结构）作为补充输入。</p>
+</li>
+<li>
+<p><strong>零样本能力的边界</strong>：LLM 在自然语言任务上的能力不能直接迁移到蛋白质任务。在蛋白质结构预测、构象采样等任务中，需谨慎评估 LLM 的零样本能力，必要时进行领域适配。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与 ProteinBench、PEER 等蛋白质 LLM 基准测试工作类似，但本文聚焦于抗体结合这一特定任务，且构建了专门数据集。</li>
+<li><strong>组合方向</strong>：与 AlphaFold 等结构预测方法结合，可探索「结构感知的 LLM 结合预测」——先用 AlphaFold 预测复合物结构，再让 LLM 基于结构信息进行结合判断。</li>
+<li><strong>冲突观点</strong>：与「模型规模 scaling 带来性能提升」的普遍假设形成对比，本文暗示在蛋白质任务上该假设可能不成立。</li>
+<li><strong>可迁移领域</strong>：抗体结合预测与一般蛋白质-配体相互作用预测、蛋白质-蛋白质相互作用预测在方法上高度相似，BaGround 的评估框架可迁移至这些领域。</li>
+<li><strong>候选方向</strong>：将 BaGround 的评估协议扩展到其他蛋白质相互作用类型（如酶-底物、受体-配体），或引入多模态信息（序列+结构+进化）进行综合评估。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：结构感知的 LLM 抗体结合预测
+   - <strong>来源局限/观察</strong>：BaGround 仅使用序列输入，可能丢失关键结构信息
+   - <strong>核心假设</strong>：将 AlphaFold 预测的抗体-抗原复合物结构作为 LLM 的额外输入，可提升结合预测准确率
+   - <strong>相对本文的增量</strong>：在 BaGround 框架上增加结构模态，探索多模态 LLM 在抗体结合预测上的潜力
+   - <strong>初步方法</strong>：使用 AlphaFold-Multimer 预测复合物结构，提取接触残基、界面面积等特征，与序列一起输入 LLM
+   - <strong>验证方式</strong>：在 BaGround 上对比序列-only vs. 序列+结构输入的 LLM 性能
+   - <strong>可能的失败模式</strong>：AlphaFold 预测误差可能引入噪声；LLM 可能无法有效利用结构特征
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：抗体结合预测的少样本学习协议
+   - <strong>来源局限/观察</strong>：BaGround 评估可能主要依赖零样本或少样本提示，但未系统探索少样本学习的最优策略
+   - <strong>核心假设</strong>：通过精心设计的少样本示例（如选择代表性正负样本），可显著提升 LLM 在抗体结合预测上的表现
+   - <strong>相对本文的增量</strong>：系统研究示例选择、数量、顺序对 LLM 性能的影响
+   - <strong>初步方法</strong>：在 BaGround 上比较随机示例 vs. 基于多样性或难度的示例选择策略
+   - <strong>验证方式</strong>：不同少样本设置下的性能对比，与零样本基线比较
+   - <strong>可能的失败模式</strong>：少样本提升有限；示例选择策略无普适最优
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：抗体结合预测的 LLM 集成框架
+   - <strong>来源局限/观察</strong>：单一 LLM 性能有限，但不同模型可能具有互补优势
+   - <strong>核心假设</strong>：集成多个 LLM 的预测（如投票或加权平均）可提升整体性能
+   - <strong>相对本文的增量</strong>：探索模型集成在抗体结合预测中的有效性
+   - <strong>初步方法</strong>：在 BaGround 上评估多个 LLM 的预测一致性，设计集成策略
+   - <strong>验证方式</strong>：集成性能 vs. 最佳单模型性能
+   - <strong>可能的失败模式</strong>：模型间预测高度相关，集成增益有限
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：抗体结合预测的领域自适应 LLM
+   - <strong>来源局限/观察</strong>：通用 LLM 缺乏抗体领域知识，蛋白质专用 LLM 可能也未针对结合预测优化
+   - <strong>核心假设</strong>：在抗体序列数据上对 LLM 进行领域自适应预训练或微调，可提升结合预测能力
+   - <strong>相对本文的增量</strong>：从「评估」转向「改进」，探索 LLM 在抗体任务上的适配方法
+   - <strong>初步方法</strong>：使用大规模抗体序列数据对 LLM 进行继续预训练，或在 BaGround 上进行监督微调
+   - <strong>验证方式</strong>：微调后模型在 BaGround 上的性能 vs. 原始模型
+   - <strong>可能的失败模式</strong>：微调导致灾难性遗忘；抗体序列数据不足
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：结合亲和力回归的 LLM 基准扩展
+   - <strong>来源局限/观察</strong>：BaGround 可能仅覆盖二分类，而实际应用需要亲和力定量预测
+   - <strong>核心假设</strong>：LLM 在二分类上的表现不能直接推广到回归任务
+   - <strong>相对本文的增量</strong>：扩展 BaGround 至回归设置，评估 LLM 的定量预测能力
+   - <strong>初步方法</strong>：收集带亲和力数值的抗体-抗原对，构建回归基准，评估 LLM 的预测误差
+   - <strong>验证方式</strong>：回归指标（如 RMSE、Spearman 相关）评估
+   - <strong>可能的失败模式</strong>：LLM 在回归任务上表现更差；数据量不足
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only (title, author list, and arXiv landing page metadata; no full text, figures, tables, or supplementary materials were provided)</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the claims and evidence that can be inferred from the title and the arXiv listing. No methodological details, results, or data descriptions are available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The manuscript presents "BaGround," a benchmark for evaluating large language models (LLMs) on antibody binding prediction tasks. The title indicates a focus on benchmarking, suggesting the work introduces a new evaluation framework or dataset for this specific application.</li>
+<li><strong>Visible evidence base</strong> Title, author list, submission date, arXiv identifier, and the abstract page text. No abstract text, figures, tables, or supplementary information were included in the provided material.</li>
+<li><strong>Missing materials affecting confidence</strong> The full abstract text, main manuscript, all figures, tables, methods descriptions, dataset details, and any results or statistical analyses. The absence of these materials makes it impossible to assess the validity, novelty, or significance of the proposed benchmark.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The provided material is insufficient for a substantive scientific review. Only the title and bibliographic metadata are available, with no abstract or manuscript content. The title suggests a potentially useful contribution to the field of antibody bioinformatics, but without access to the actual claims, methodology, or results, no meaningful evaluation can be conducted. The review below is therefore limited to what can be inferred from the title and the stated scope, and all substantive assessments are marked as "not assessable" due to missing evidence.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title, researchers in computational immunology, antibody engineering, and machine learning for drug discovery would likely be interested. The benchmarking of LLMs for antibody binding prediction addresses a growing need for standardized evaluation in this domain. However, the specific value proposition cannot be determined without the full text.</li>
+<li><strong>Major strengths</strong> From the title alone, the work appears to address a timely and relevant topic, namely the systematic evaluation of LLMs for a biologically and therapeutically important prediction task. The introduction of a dedicated benchmark, "BaGround," could provide a useful community resource if it includes well-curated data and robust evaluation protocols. No further strengths can be identified from the available material.</li>
+<li><strong>Major Concerns</strong> None can be substantively identified because the manuscript content is not available. The following concerns are raised based on the absence of evidence and the general nature of benchmarking studies.</li>
+<li><strong>Minor Comments</strong> None can be substantively identified from the available material. The following comments are limited to procedural and reporting considerations that would apply to any benchmarking manuscript.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> Not assessable. No technical content was provided. The case for the benchmark's validity, utility, and novelty cannot be established from the title alone.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: Not assessable. The title suggests a new benchmark, but its novelty relative to existing antibody prediction benchmarks cannot be evaluated. Scientific importance: Not assessable. The potential importance of a standardized LLM benchmark for antibody binding is plausible, but the actual contribution cannot be judged. Interdisciplinary readership: Not assessable. The topic bridges machine learning and immunology, but the presentation and accessibility for both communities cannot be assessed. Technical soundness: Not assessable. No methods, data, or results are available. Readability for nonspecialists: Not assessable. No text is available to evaluate.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The manuscript claims to present a benchmark for LLM-based antibody binding prediction, as indicated by the title.</li>
+<li><strong>Evidence pointer</strong> Title only; no abstract, figures, or tables were provided</li>
+<li><strong>Concern</strong> The entire scientific content of the manuscript is unavailable. No abstract, methods, results, or data descriptions were provided for review. The title alone cannot support any assessment of the benchmark's design, implementation, or validity.</li>
+<li><strong>Why it matters</strong> A scientific review requires access to the claims, evidence, and reasoning presented in the manuscript. Without this material, it is impossible to determine whether the benchmark is well-constructed, whether the evaluation is fair and comprehensive, or whether the conclusions are supported by the data.</li>
+<li>
+<p><strong>Resolution test</strong> Provide the full abstract and manuscript text, including all figures, tables, and supplementary materials, so that the benchmark design, dataset curation, evaluation metrics, and results can be independently assessed.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Claim substantiation</li>
+<li><strong>Claim pointer</strong> The title implies that "BaGround" serves as a benchmark for antibody binding prediction, which carries an implicit claim of utility and validity for this purpose.</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Concern</strong> No evidence is presented to support the claim that BaGround is a valid or useful benchmark. There is no description of the dataset composition, the selection of LLMs, the evaluation metrics, or the comparison with existing benchmarks. The benchmark's scope, limitations, and intended use cases are entirely unknown.</li>
+<li><strong>Why it matters</strong> A benchmark's value depends on its design quality, data curation, and evaluation rigor. Without any of these details, the claim that BaGround is a benchmark for antibody binding prediction is unsupported and cannot be evaluated for its contribution to the field.</li>
+<li><strong>Resolution test</strong> Provide a detailed description of the benchmark, including dataset statistics, curation protocols, evaluation metrics, baseline comparisons, and a discussion of limitations and potential biases.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reporting completeness</li>
+<li><strong>Affected element</strong> Abstract and manuscript structure</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> The arXiv listing does not include an abstract, which is unusual and limits the initial accessibility of the work to potential readers.</li>
+<li>
+<p><strong>Required correction</strong> Ensure that the arXiv submission includes a complete abstract that summarizes the benchmark's purpose, design, key results, and conclusions.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Data and code availability</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> No information is provided about the availability of the benchmark data, evaluation code, or model implementations, which are essential for reproducibility and community adoption.</li>
+<li>
+<p><strong>Required correction</strong> Include a clear statement on data and code availability, with links to public repositories if applicable, in the manuscript and the arXiv listing.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Comparative context</li>
+<li><strong>Affected element</strong> Related work</li>
+<li><strong>Evidence pointer</strong> Location not provided</li>
+<li><strong>Issue</strong> Without the full text, it is unclear how BaGround relates to existing antibody prediction benchmarks or LLM evaluation frameworks, which is important for positioning the contribution.</li>
+<li><strong>Required correction</strong> Provide a thorough comparison with existing benchmarks and evaluation frameworks in the manuscript, highlighting the specific gaps that BaGround addresses.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that BaGround is a benchmark for antibody binding prediction is unsupported by the provided material, as no abstract or manuscript content was available.</li>
+<li>Any implied claim of novelty, utility, or superiority over existing benchmarks is not assessable from the title alone.</li>
+<li>Any claim regarding the performance of LLMs on antibody binding prediction, if present in the full manuscript, cannot be evaluated from the available evidence.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

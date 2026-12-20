@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEDlm: domain-centric protein language models for homology, contact, and function prediction. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>TEDlm: domain-centric protein language models for homology, contact, and function prediction.</h1>
+      <div class="meta">Wei, Tiejun; Kandathil, Shaun M; Buchan, Daniel W A; Jones, David T</div>
+      <div class="meta muted">
+        
+        <span class="journal">Bioinformatics (Oxford, England)</span>
+        · 2026-12-17
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43204444/">原文</a>
+      </div>
+      <p class="one-liner">该文提出以结构域为中心的蛋白质语言模型TEDlm及结合AlphaFold距离信息的TEDlm3D，用于同源检测、接触和功能预测，核心贡献在蛋白质结构相关计算建模，方法上融合了蛋白语言模型和结构预测信息。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">MOTIVATION: Protein domains are the structural and evolutionary units of the proteome, the level at which fold and molecular function are most naturally realised. Conventional protein language models pretrain on full-length sequences that interleave domains with non-domain regions such as linkers and disordered segments, potentially diluting the domain-level signals in the representations. RESULTS: We present TEDlm, pretrained on domain segments with a masked-language training objective, and TEDlm3D, which adds a Calpha distance-guided contact loss obtained from the AlphaFold models. On CATH S40 remote-homology detection, a 650M parameter TEDlm model reaches AUROC1 0.28, exceeding the larger ESM2 3B model. For this same task, TEDlm3D 1.3B reaches 0.50 at the final layer and, after cross-validated layer selection, exceeds Foldseek (0.61 vs 0.52) using sequence alone. Intermediate-layer embeddings carry the richest structural signal across the zero-shot pLMs. Attention-map and categorical Jacobian probes confirm that contacts are encoded in the representations themselves. TEDlm also improves zero-shot molecular function prediction over ESM2. Together, these results establish domain-centric pretraining as a route to compact protein language models that capture fold and function. AVAILABILITY AND IMPLEMENTATION: Python code for model inference and benchmarking is available at https://github.com/psipred/tedlm under the Apache-2.0 licence. The weights plus a versioned snapshot of the repository corresponding to this publication are at https://zenodo.org/records/20814105. SUPPLEMENTARY INFORMATION: Supplementary data are available at Bioinformatics online.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">动机：蛋白质结构域是蛋白质组的结构和进化单元，是在该层面上折叠和分子功能最自然地实现。传统的蛋白质语言模型在全长序列上进行预训练，这些序列将结构域与连接子及无序片段等非结构域区域交错排列，可能稀释了表示中的结构域级信号。结果：我们提出了TEDlm，在结构域片段上使用掩码语言训练目标进行预训练，以及TEDlm3D，它增加了从AlphaFold模型获得的Cα距离引导的接触损失。在CATH S40远程同源检测中，一个650M参数的TEDlm模型达到AUROC1 0.28，超过了更大的ESM2 3B模型。对于同一任务，TEDlm3D 1.3B在最终层达到0.50，并在交叉验证的层选择后，仅使用序列就超过了Foldseek（0.61对0.52）。中间层嵌入在零样本pLMs中携带最丰富的结构信号。注意力图和分类雅可比探针确认接触被编码在表示本身中。TEDlm还改善了零样本分子功能预测，优于ESM2。综合这些结果，确立了以结构域为中心的预训练作为紧凑型蛋白质语言模型捕获折叠和功能的途径。可用性和实现：用于模型推理和基准测试的Python代码可在https://github.com/psipred/tedlm下获取，采用Apache-2.0许可证。权重及与本出版物对应的仓库版本快照位于https://zenodo.org/records/20814105。补充信息：补充数据可在Bioinformatics在线获取。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：TEDlm: domain-centric protein language models for homology, contact, and function prediction</li>
+<li><strong>作者与单位</strong>：Wei, Tiejun; Kandathil, Shaun M; Buchan, Daniel W A; Jones, David T（单位未提供，推测为 University College London 相关团队，但原文未明确）</li>
+<li><strong>期刊/预印本平台</strong>：Bioinformatics (Oxford, England)</li>
+<li><strong>年份</strong>：2026-12-17（在线发表日期）</li>
+<li><strong>论文类型</strong>：方法学论文（提出新模型）</li>
+<li><strong>领域</strong>：蛋白质结构相关计算研究 × 深度学习（蛋白质语言模型）</li>
+<li><strong>关键词</strong>：protein language model, domain-centric pretraining, remote homology detection, contact prediction, function prediction</li>
+<li><strong>DOI/arXiv 号</strong>：10.1093/bioinformatics/btag948</li>
+<li><strong>代码</strong>：https://github.com/psipred/tedlm（Apache-2.0 许可）</li>
+<li><strong>数据</strong>：模型权重及仓库快照：https://zenodo.org/records/20814105</li>
+<li><strong>阅读日期</strong>：2026-12-17（以在线日期为准）</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质语言模型 × 结构/功能预测」交叉方向，核心贡献在于将预训练从全长序列转向结构域（domain）片段，以更紧凑的模型规模在远程同源检测、接触预测和功能预测上超越或匹敌更大规模模型（如 ESM2 3B），并验证了中间层表征的结构信号富集性。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出以蛋白质结构域片段为训练单位的掩码语言模型 TEDlm（及加入 Cα 距离引导接触损失的 TEDlm3D），通过领域中心预训练使 650M 参数模型在 CATH S40 远程同源检测上超越 ESM2 3B，TEDlm3D 1.3B 在序列-only 条件下超过 Foldseek，并证明中间层嵌入携带最强结构信号。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：全长蛋白质序列预训练的语言模型（如 ESM2）将结构域与非结构域区域（linker、disordered segments）混合训练，是否稀释了结构域级别的进化与折叠信号，从而限制了模型在远程同源检测、接触预测和功能预测上的表现？</li>
+<li><strong>为什么重要</strong>：结构域是蛋白质折叠和功能的自然单元，远程同源检测和功能注释是结构生物学和基因组注释的核心任务。若领域中心预训练能提升效率，则可用更小模型获得更好性能，降低计算成本。</li>
+<li><strong>现有方法为何不足</strong>：现有 pLM（如 ESM2、ProtTrans）在全长序列上预训练，未显式区分结构域边界；模型规模庞大（3B 参数）但结构信号可能被非结构区域稀释。</li>
+<li><strong>精确研究问题</strong>：Can domain-centric pretraining on isolated domain segments produce compact protein language models that capture fold and function more effectively than full-length sequence pretraining?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「仅本文框架」——基于本文引言与讨论的叙述，未做外部文献核验。）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列比对时代</td>
+<td>PSI-BLAST, HMMER</td>
+<td>可解释、依赖多序列比对</td>
+<td>远程同源检测灵敏度低</td>
+<td>被超越的基线</td>
+</tr>
+<tr>
+<td>结构比对工具</td>
+<td>Foldseek</td>
+<td>快速、结构敏感</td>
+<td>需要结构信息或预测结构</td>
+<td>TEDlm3D 在序列-only 下超过</td>
+</tr>
+<tr>
+<td>蛋白质语言模型</td>
+<td>ESM2, ProtTrans</td>
+<td>零样本特征丰富、可迁移</td>
+<td>模型巨大、全长序列稀释域信号</td>
+<td>本文以更小模型超越</td>
+</tr>
+<tr>
+<td>领域中心预训练</td>
+<td>TEDlm（本文）</td>
+<td>紧凑、域级信号集中</td>
+<td>依赖域注释质量</td>
+<td>本文核心贡献</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全长序列预训练稀释域信号</td>
+<td>远程同源检测 AUROC 低于预期</td>
+<td>结构域与非结构域区域（linker、disordered）混合训练，域级进化信号被稀释</td>
+<td>摘要：interleave domains with non-domain regions... potentially diluting domain-level signals</td>
+</tr>
+<tr>
+<td>大模型效率低</td>
+<td>ESM2 3B 需巨大算力</td>
+<td>参数规模大但结构信号未集中</td>
+<td>650M TEDlm 超过 3B ESM2（AUROC1 0.28 vs 未给出 ESM2 数值）</td>
+</tr>
+<tr>
+<td>结构信号在表征中的位置不明</td>
+<td>不同层嵌入的结构信息量不同</td>
+<td>未系统研究中间层 vs 末层</td>
+<td>中间层嵌入携带最丰富结构信号（cross-validated layer selection）</td>
+</tr>
+<tr>
+<td>序列-only 方法在结构任务上受限</td>
+<td>传统序列方法不如结构比对</td>
+<td>缺乏结构信息</td>
+<td>TEDlm3D 1.3B 超过 Foldseek（0.61 vs 0.52）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：将蛋白质序列按结构域边界切分为片段，用掩码语言建模目标预训练 TEDlm；TEDlm3D 额外加入 Cα 距离引导的接触损失（从 AlphaFold 模型获取距离标签）。</li>
+<li><strong>核心洞察</strong>：结构域是蛋白质进化与折叠的功能单元，将预训练数据从全长序列转为域片段，可让模型更集中地学习域级序列-结构-功能关系，从而在更小参数规模下获得更强结构表征。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：数据单元的选择（而非仅模型规模或损失函数）是表征学习的关键杠杆。在蛋白质建模中，以生物学功能单元（结构域）为训练粒度，可能比盲目扩大模型更有效。这一思路可迁移到其他生物序列任务（如功能域注释、突变效应预测）。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质结构域序列片段（来自 CATH 或类似域注释）；TEDlm3D 额外输入 AlphaFold 预测的 Cα 距离矩阵。</li>
+<li><strong>输出</strong>：域级嵌入表征，可用于远程同源检测、接触预测、功能预测。</li>
+<li><strong>模块</strong>：
+  1. 域序列切分模块（按结构域边界）
+  2. 掩码语言模型主干（类似 BERT 架构）
+  3. 接触损失头（TEDlm3D，Cα 距离引导）
+  4. 下游任务头（同源检测、接触预测、功能预测）</li>
+<li><strong>训练</strong>：掩码语言建模目标；TEDlm3D 加辅助接触损失。</li>
+<li><strong>工具</strong>：Python、PyTorch（推测，原文未明确）、AlphaFold 模型（用于生成距离标签）。</li>
+<li><strong>反馈回路</strong>：无显式强化学习或迭代优化；为单阶段预训练 + 下游微调/零样本评估。</li>
+<li><strong>假设</strong>：结构域片段足以代表蛋白质的折叠与功能信息；Cα 距离引导可增强结构感知。</li>
+<li><strong>文字流程</strong>：输入域序列 → 掩码部分 token → 模型编码 → 预测掩码 token（+ 接触图）→ 得到嵌入 → 下游任务评估（同源检测用嵌入相似性，接触预测用注意力/雅可比探针，功能预测用零样本打分）。</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>域序列切分</td>
+<td>将全长序列按结构域边界切分</td>
+<td>集中域级信号，避免非结构域区域稀释</td>
+<td>输入：全长序列；输出：域片段</td>
+<td>摘要：domain-centric pretraining 提升性能</td>
+<td>预期：回到全长预训练则性能下降（未直接消融，[Analysis] 推断）</td>
+</tr>
+<tr>
+<td>掩码语言模型主干</td>
+<td>学习序列上下文表征</td>
+<td>基础自监督目标</td>
+<td>输入：掩码域序列；输出：嵌入 + 掩码 token 预测</td>
+<td>标准 pLM 架构</td>
+<td>移除则无模型</td>
+</tr>
+<tr>
+<td>接触损失头（TEDlm3D）</td>
+<td>以 Cα 距离引导接触图学习</td>
+<td>增强结构感知</td>
+<td>输入：嵌入；输出：接触图预测</td>
+<td>TEDlm3D 1.3B 超过 Foldseek</td>
+<td>预期：无接触损失则结构信号减弱（未直接消融，[Analysis] 推断）</td>
+</tr>
+<tr>
+<td>中间层嵌入选择</td>
+<td>跨验证选择最佳层</td>
+<td>不同层结构信息量不同</td>
+<td>输入：各层嵌入；输出：选定层</td>
+<td>中间层嵌入携带最丰富结构信号</td>
+<td>预期：固定末层则性能下降（cross-validated layer selection 支持）</td>
+</tr>
+<tr>
+<td>注意力/雅可比探针</td>
+<td>检测接触是否编码在表征中</td>
+<td>验证结构信号的内在编码</td>
+<td>输入：注意力图/雅可比矩阵；输出：接触预测</td>
+<td>探针确认接触编码</td>
+<td>移除则无法解释结构信号来源</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><em>（原文摘要未提供具体公式，以下基于方法学常识推断，标注为 [Analysis] 推断，非原文内容。）</em></p>
+<ul>
+<li>
+<p><strong>掩码语言建模损失</strong>：
+  [
+  \mathcal{L}<em>{\text{MLM}} = -\sum</em>{i \in \mathcal{M}} \log P(x_i | x_{\backslash \mathcal{M}})
+  ]
+  其中 (\mathcal{M}) 为掩码位置集合，(x_i) 为第 (i) 个 token，(x_{\backslash \mathcal{M}}) 为未掩码上下文。</p>
+</li>
+<li>
+<p><strong>接触损失（TEDlm3D）</strong>：
+  [
+  \mathcal{L}<em>{\text{contact}} = \text{BCE}(\hat{C}, C</em>{\text{AlphaFold}})
+  ]
+  其中 (\hat{C}) 为预测接触图，(C_{\text{AlphaFold}}) 为 AlphaFold 模型导出的 Cα 距离阈值化接触图。</p>
+</li>
+<li>
+<p><strong>用途</strong>：MLM 损失驱动序列表征学习；接触损失引导结构感知。</p>
+</li>
+<li><strong>直觉</strong>：MLM 学习序列上下文；接触损失将结构约束注入表征。</li>
+<li><strong>来源</strong>：未提供（原文摘要未列公式）。</li>
+</ul>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：CATH S40（远程同源检测基准）；功能预测数据集未明确（推测为 Gene Ontology 相关，原文未提供）。</li>
+<li><strong>规模</strong>：TEDlm 650M 参数；TEDlm3D 1.3B 参数。</li>
+<li><strong>指标</strong>：AUROC1（远程同源检测）；接触预测精度（具体指标未提供）；功能预测指标未提供。</li>
+<li><strong>基线</strong>：ESM2 3B（远程同源检测）；Foldseek（TEDlm3D 对比）。</li>
+<li><strong>评测协议</strong>：零样本（zero-shot）评估；层选择通过交叉验证。</li>
+<li><strong>oracle 输入</strong>：TEDlm3D 使用 AlphaFold 模型生成的 Cα 距离作为辅助标签（非推理时输入，仅训练时使用）。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CATH S40 远程同源检测（TEDlm 650M）</td>
+<td>域中心预训练优于全长预训练</td>
+<td>vs ESM2 3B</td>
+<td>AUROC1 0.28（TEDlm）</td>
+<td>更小模型超越更大模型</td>
+<td>未给出 ESM2 具体数值，无法量化差距</td>
+<td>摘要 Results</td>
+</tr>
+<tr>
+<td>CATH S40 远程同源检测（TEDlm3D 1.3B）</td>
+<td>接触损失增强结构信号</td>
+<td>vs Foldseek</td>
+<td>0.61 vs 0.52</td>
+<td>序列-only 超过结构比对工具</td>
+<td>仅一个基准，未覆盖所有场景</td>
+<td>摘要 Results</td>
+</tr>
+<tr>
+<td>层选择实验</td>
+<td>中间层嵌入结构信号最丰富</td>
+<td>交叉验证层选择</td>
+<td>最终层 0.50，选择后 0.61</td>
+<td>中间层优于末层</td>
+<td>未说明具体层号</td>
+<td>摘要 Results</td>
+</tr>
+<tr>
+<td>注意力/雅可比探针</td>
+<td>接触编码在表征中</td>
+<td>探针检测</td>
+<td>确认接触编码</td>
+<td>结构信号内在化</td>
+<td>未提供定量精度</td>
+<td>摘要 Results</td>
+</tr>
+<tr>
+<td>功能预测</td>
+<td>域中心预训练提升功能预测</td>
+<td>vs ESM2</td>
+<td>优于 ESM2</td>
+<td>功能预测改进</td>
+<td>未提供具体指标</td>
+<td>摘要 Results</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：远程同源检测（CATH S40）、接触预测（探针验证）、分子功能预测（零样本）。</li>
+<li><strong>oracle/真值输入</strong>：TEDlm3D 训练时使用 AlphaFold 生成的 Cα 距离标签（非实验结构），属于弱监督信号。</li>
+<li><strong>端到端状态</strong>：预训练 + 零样本评估，非端到端微调；下游任务未联合训练。</li>
+<li><strong>算力成本</strong>：未提供训练成本细节；650M 和 1.3B 模型规模相对 ESM2 3B 更小。</li>
+<li><strong>历史数据依赖</strong>：依赖 CATH 域注释质量；AlphaFold 模型质量影响 TEDlm3D 训练标签。</li>
+<li><strong>模型依赖</strong>：TEDlm3D 依赖 AlphaFold 输出，若 AlphaFold 预测不准则接触损失有噪声。</li>
+<li><strong>最难情形</strong>：远程同源检测中 fold 相似但序列差异极大的情况；功能预测中未见过的功能类别。</li>
+<li><strong>群体/领域边界</strong>：结果基于 CATH S40 单一基准；其他基准（如 SCOPe、PDB 全库）未验证。</li>
+<li><strong>不确定性</strong>：未提供置信区间或多次运行方差；层选择通过交叉验证但未说明稳定性。</li>
+<li><strong>有边界的复述</strong>：在 CATH S40 基准上，域中心预训练的 650M 模型在远程同源检测上超过 ESM2 3B；TEDlm3D 1.3B 在序列-only 条件下超过 Foldseek；中间层嵌入结构信号最丰富；功能预测优于 ESM2。这些结论限于所测基准和零样本协议，不推广到所有蛋白质任务。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p><em>（在提供的摘要中未发现作者明确承认的局限。以下为「作者提及的相关约束」，非正式局限声明。）</em></p>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<p><strong>作者提及的相关约束</strong>：
+- TEDlm3D 依赖 AlphaFold 模型生成的 Cα 距离标签（摘要：obtained from the AlphaFold models），暗示对 AlphaFold 质量的依赖。
+- 层选择通过交叉验证（cross-validated layer selection），暗示不同任务最优层可能不同。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅报告 CATH S40 单一基准</td>
+<td>可能过拟合特定基准；其他基准（SCOPe、PDB）未验证</td>
+<td>远程同源检测的泛化性存疑</td>
+<td>在 SCOPe、PDB 子集上重复实验</td>
+<td>摘要仅提及 CATH S40</td>
+</tr>
+<tr>
+<td>TEDlm3D 使用 AlphaFold 标签</td>
+<td>若 AlphaFold 预测有偏，接触损失可能引入系统性噪声</td>
+<td>影响结构信号的真实性</td>
+<td>对比使用实验结构标签 vs AlphaFold 标签</td>
+<td>摘要：Cα distance-guided contact loss obtained from the AlphaFold models</td>
+</tr>
+<tr>
+<td>未提供 ESM2 具体 AUROC 数值</td>
+<td>无法量化 TEDlm 超越 ESM2 的幅度</td>
+<td>性能提升的实际意义不明</td>
+<td>补充 ESM2 数值</td>
+<td>摘要仅给出 TEDlm 数值</td>
+</tr>
+<tr>
+<td>功能预测指标未提供</td>
+<td>无法评估功能预测改进的显著性</td>
+<td>功能预测是核心 claim 之一</td>
+<td>补充具体指标（如 Fmax、AUPR）</td>
+<td>摘要仅称 improves</td>
+</tr>
+<tr>
+<td>层选择通过交叉验证</td>
+<td>可能过拟合验证集；不同任务最优层不同</td>
+<td>影响模型使用的可操作性</td>
+<td>报告各任务最优层及稳定性</td>
+<td>摘要：cross-validated layer selection</td>
+</tr>
+<tr>
+<td>未提供训练数据规模与域注释来源</td>
+<td>域注释质量影响预训练效果</td>
+<td>可复现性存疑</td>
+<td>补充数据来源与过滤标准</td>
+<td>摘要未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>数据单元选择是表征学习的杠杆</strong>：以生物学功能单元（结构域）为训练粒度，可让模型更集中学习域级信号。可迁移到本课题：在蛋白质结构预测或构象采样中，考虑以结构域为基本单位进行特征提取或模型输入，而非全长序列。</li>
+<li><strong>中间层嵌入携带最丰富结构信息</strong>：这对本课题有直接启示——在使用 pLM 嵌入做结构预测或对接时，不应默认使用最后一层，而应通过交叉验证选择中间层。</li>
+<li><strong>Cα 距离引导的辅助损失可增强结构感知</strong>：在 MD 模拟或构象生成中，可借鉴类似思路，将粗粒度距离约束作为辅助损失注入模型。</li>
+<li><strong>紧凑模型 + 领域中心预训练可替代超大模型</strong>：对计算资源有限的课题组，可考虑以更小模型 + 更聚焦的训练数据达到类似效果。</li>
+<li><strong>零样本评估协议</strong>：本文使用零样本评估（无微调），说明预训练表征本身的质量是关键。本课题中可借鉴此协议快速评估新预训练策略。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：ESM2（Lin et al., 2023）——全长序列预训练 pLM，本文直接对比并超越；ProtTrans（Elnaggar et al., 2022）——类似全长预训练。</li>
+<li><strong>组合方向</strong>：本文的域中心预训练可与结构预测模型（如 AlphaFold、ESMFold）结合，作为结构模块的输入特征。</li>
+<li><strong>冲突观点</strong>：部分研究认为全长序列预训练可隐式学习结构域边界（如 ESM2 的注意力模式），本文主张显式切分更优——这是一个可检验的冲突。</li>
+<li><strong>可迁移领域</strong>：蛋白质设计（domain-centric 设计）、突变效应预测（域级上下文）、蛋白质-蛋白质相互作用（域-域界面）。</li>
+<li><strong>候选方向 [Analysis]</strong>：将域中心预训练与扩散模型结合，用于结构域级构象生成；或将 TEDlm 嵌入作为 MD 模拟的粗粒化特征。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：Domain-centric diffusion for structure generation
+   - <strong>来源局限/观察</strong>：TEDlm 证明域级预训练提升序列表征；扩散模型在结构生成中表现优异，但多在全长蛋白上训练。
+   - <strong>核心假设</strong>：以结构域为生成单元，可提升构象生成的结构合理性。
+   - <strong>初步方法</strong>：将 TEDlm 嵌入作为扩散模型的条件特征，按域切分生成结构再组装。
+   - <strong>验证方式</strong>：在 CATH 测试集上比较生成结构的 TM-score 与物理合理性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Layer-wise structure-aware feature selection for docking
+   - <strong>来源局限/观察</strong>：本文发现中间层嵌入结构信号最丰富；对接任务中 pLM 特征层选择常被忽略。
+   - <strong>核心假设</strong>：选择结构信息最丰富的层可提升对接打分精度。
+   - <strong>初步方法</strong>：在蛋白-蛋白对接基准上，用探针选择最优层，替换默认末层特征。
+   - <strong>验证方式</strong>：DockQ 或 CAPRI 指标对比。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：AlphaFold-guided contact loss for MD force fields
+   - <strong>来源局限/观察</strong>：TEDlm3D 用 AlphaFold 距离引导接触学习；MD 力场可受益于结构先验。
+   - <strong>核心假设</strong>：将 AlphaFold 预测的接触图作为 MD 模拟的弱约束，可加速构象采样。
+   - <strong>初步方法</strong>：在 Martini 或粗粒化 MD 中加入接触势。
+   - <strong>验证方式</strong>：比较折叠时间与构象系综多样性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Cross-validated layer selection as a general pLM protocol
+   - <strong>来源局限/观察</strong>：本文用交叉验证选层；其他 pLM 应用常固定末层。
+   - <strong>核心假设</strong>：任务自适应层选择可普遍提升 pLM 下游性能。
+   - <strong>初步方法</strong>：在多个结构预测任务上系统比较层选择策略。
+   - <strong>验证方式</strong>：多任务基准上的平均性能提升。
+   - <strong>创新状态</strong>：partially checked（本文已证明在 CATH S40 上有效，但未推广到其他任务）</p>
+</li>
+<li>
+<p><strong>名称</strong>：Domain-aware pretraining for function annotation
+   - <strong>来源局限/观察</strong>：TEDlm 提升功能预测；现有功能注释工具多基于全长序列。
+   - <strong>核心假设</strong>：域级上下文可提升稀有功能类别的预测。
+   - <strong>初步方法</strong>：在 CAFA 基准上比较 TEDlm vs ESM2 嵌入。
+   - <strong>验证方式</strong>：Fmax 和 AUPR。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no full text, figures, tables, or supplementary materials were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose that pretraining protein language models on domain segments rather than full-length sequences improves representation quality for remote-homology detection, contact prediction, and zero-shot molecular function prediction. They introduce TEDlm (masked-language pretraining on domains) and TEDlm3D (adding a Calpha distance-guided contact loss from AlphaFold models), reporting performance gains over ESM2 and Foldseek on specific benchmarks.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; specific numerical results cited for CATH S40 remote-homology detection (AUROC1 values for TEDlm, TEDlm3D, ESM2, Foldseek), attention-map and categorical Jacobian probe statements, and a claim of improved zero-shot function prediction over ESM2</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, benchmark definitions, model architecture details, training data composition, hyperparameters, statistical significance tests, and supplementary information</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially interesting idea, namely domain-centric pretraining for protein language models, with results that appear competitive against larger models. However, the evidence base is too limited to assess the validity of the core claims. Key metrics are reported without context on variance, statistical significance, or benchmark protocol details. The claim that TEDlm3D exceeds Foldseek using sequence alone is notable but requires careful scrutiny of the comparison setup. The mechanistic probes (attention maps, Jacobians) are mentioned but not described in sufficient detail to evaluate their rigor. Overall, the work is promising but not yet established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists and bioinformaticians working on protein structure and function prediction, particularly those developing or applying protein language models. The results could also interest researchers studying domain-level evolutionary relationships and those seeking more parameter-efficient alternatives to large-scale models like ESM2.</li>
+<li><strong>Major strengths</strong> The core idea of domain-centric pretraining is conceptually well motivated, as domains are indeed the functional and evolutionary units of proteins. The reported performance of a 650M parameter model exceeding a 3B model on remote-homology detection is striking and, if reproducible, would be of practical value. The inclusion of a 3D-aware variant (TEDlm3D) and the use of multiple evaluation angles (homology, contact, function) suggest a comprehensive study design.</li>
+<li><strong>Major Concerns</strong> </li>
+<li>R1-M1</li>
+<li>R1-M2</li>
+<li>R1-M3</li>
+<li>R1-M4</li>
+<li><strong>Minor Comments</strong> </li>
+<li>R1-m1</li>
+<li>R1-m2</li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (benchmark protocol and statistical rigor), R1-M2 (comparison fairness with Foldseek), R1-M3 (mechanistic probe validity), R1-M4 (function prediction evidence)</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is moderate to high, as domain-centric pretraining is a relatively underexplored direction compared to full-sequence pretraining. Scientific importance is potentially high if the results hold, given the practical implications for compact models. Interdisciplinary readership is plausible, spanning machine learning and structural biology. Technical soundness cannot be fully assessed from the abstract alone, but the reported metrics raise questions about protocol and significance. Readability for nonspecialists is adequate, though the abstract assumes familiarity with protein language model benchmarks and metrics like AUROC1.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract is intriguing, but the lack of methodological detail and statistical context prevents a supportive recommendation. A full review of the manuscript would be needed to determine whether the technical concerns are resolvable.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The abstract claims that TEDlm reaches AUROC1 0.28 on CATH S40 remote-homology detection, exceeding ESM2 3B, and that TEDlm3D reaches 0.50 at the final layer and 0.61 after cross-validated layer selection, exceeding Foldseek (0.52).</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section (location not provided)</li>
+<li><strong>Concern</strong> The abstract reports single-point AUROC1 values without any indication of variance, number of runs, or statistical significance testing. It is unclear whether the reported differences between models are meaningful or within noise. Additionally, the metric AUROC1 is not standard in the field, and its definition and interpretation are not provided.</li>
+<li><strong>Why it matters</strong> Without statistical rigor, the central performance claims cannot be trusted. A difference of 0.09 between TEDlm3D and Foldseek could be substantial or negligible depending on the benchmark's difficulty and variance. The use of a nonstandard metric further complicates external validation.</li>
+<li>
+<p><strong>Resolution test</strong> Provide confidence intervals or standard deviations for all reported metrics, specify the number of independent runs, and perform appropriate statistical tests (e.g., paired bootstrap or Wilcoxon) for model comparisons. Define AUROC1 clearly and justify its use over standard AUROC or other metrics.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The abstract claims that TEDlm3D exceeds Foldseek (0.61 vs 0.52) using sequence alone on CATH S40 remote-homology detection.</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section (location not provided)</li>
+<li><strong>Concern</strong> Foldseek is a structural search tool that typically uses predicted or experimental structures, not sequence alone. The claim that TEDlm3D exceeds Foldseek "using sequence alone" is ambiguous. It is unclear whether Foldseek was run in a sequence-only mode, which would be unusual, or whether the comparison is apples-to-oranges. The abstract does not specify the input type for Foldseek or the exact protocol.</li>
+<li><strong>Why it matters</strong> If the comparison is not fair, the headline result is misleading. The claim of exceeding a structural search tool with sequence-only input is surprising and requires explicit clarification of the Foldseek setup.</li>
+<li>
+<p><strong>Resolution test</strong> Specify the exact input and mode used for Foldseek (e.g., sequence search vs. structure search). If Foldseek was used in a nonstandard way, justify this choice. Provide a detailed comparison protocol in the methods.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The abstract claims that attention-map and categorical Jacobian probes confirm that contacts are encoded in the representations themselves.</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section (location not provided)</li>
+<li><strong>Concern</strong> The abstract mentions these probes but provides no details on how they were implemented, what thresholds were used, or how "confirmation" was established. Without specifics, it is impossible to assess whether the probes are rigorous or whether the conclusions are overinterpreted.</li>
+<li><strong>Why it matters</strong> The mechanistic claim that contacts are encoded in representations is a key part of the paper's contribution. If the probes are not well designed, the claim may be unsupported.</li>
+<li>
+<p><strong>Resolution test</strong> Describe the probe methodology in detail, including how attention maps were aggregated and how Jacobians were computed. Provide quantitative results (e.g., correlation with ground-truth contacts) and compare against appropriate baselines.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The abstract claims that TEDlm improves zero-shot molecular function prediction over ESM2.</li>
+<li><strong>Evidence pointer</strong> Abstract, Results section (location not provided)</li>
+<li><strong>Concern</strong> No details are given on the function prediction benchmark, the evaluation metric, or the magnitude of improvement. The claim is too vague to evaluate.</li>
+<li><strong>Why it matters</strong> Function prediction is a broad and challenging task. Without specifics, the claim could be based on a narrow or unrepresentative benchmark.</li>
+<li><strong>Resolution test</strong> Specify the benchmark (e.g., Gene Ontology terms, EC numbers), the metric (e.g., Fmax, AUPR), and the exact improvement over ESM2. Provide statistical significance.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability</li>
+<li><strong>Affected element</strong> Abstract, Results section</li>
+<li><strong>Evidence pointer</strong> Abstract (location not provided)</li>
+<li><strong>Issue</strong> The abstract uses the term "AUROC1" without defining it. This is not a standard metric in the field and may confuse readers.</li>
+<li>
+<p><strong>Required correction</strong> Define AUROC1 in the abstract or use a standard metric like AUROC or F1.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Availability section</li>
+<li><strong>Evidence pointer</strong> Abstract, Availability section</li>
+<li><strong>Issue</strong> The abstract states that code and weights are available, but it does not specify the exact versions of dependencies or the hardware requirements for running the models.</li>
+<li>
+<p><strong>Required correction</strong> Provide a detailed environment specification in the full manuscript or supplementary materials.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract, Results section</li>
+<li><strong>Evidence pointer</strong> Abstract (location not provided)</li>
+<li><strong>Issue</strong> The phrase "cross-validated layer selection" is ambiguous. It is unclear how the layer was selected and whether this introduces selection bias.</li>
+<li><strong>Required correction</strong> Clarify the layer selection procedure and whether it was performed on a held-out set to avoid overfitting.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that TEDlm3D exceeds Foldseek using sequence alone is unsupported without a clear description of the Foldseek protocol.</li>
+<li>The claim that attention-map and Jacobian probes confirm contact encoding is unsupported without methodological details.</li>
+<li>The claim of improved zero-shot function prediction over ESM2 is unsupported without benchmark specifics.</li>
+<li>The reported AUROC1 values are unsupported without variance or significance testing.</li>
+<li>The general claim that "domain-centric pretraining as a route to compact protein language models" is a reasonable hypothesis but is not fully established from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

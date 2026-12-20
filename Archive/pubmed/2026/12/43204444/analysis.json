@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43204444",
+  "title": "TEDlm: domain-centric protein language models for homology, contact, and function prediction.",
+  "authors": "Wei, Tiejun; Kandathil, Shaun M; Buchan, Daniel W A; Jones, David T",
+  "journal": "Bioinformatics (Oxford, England)",
+  "published_date": "2026-12-17",
+  "window": {
+    "start": "2026-12-13",
+    "end": "2026-12-19"
+  },
+  "score": 8,
+  "one_liner_zh": "该文提出以结构域为中心的蛋白质语言模型TEDlm及结合AlphaFold距离信息的TEDlm3D，用于同源检测、接触和功能预测，核心贡献在蛋白质结构相关计算建模，方法上融合了蛋白语言模型和结构预测信息。",
+  "abstract": "MOTIVATION: Protein domains are the structural and evolutionary units of the proteome, the level at which fold and molecular function are most naturally realised. Conventional protein language models pretrain on full-length sequences that interleave domains with non-domain regions such as linkers and disordered segments, potentially diluting the domain-level signals in the representations. RESULTS: We present TEDlm, pretrained on domain segments with a masked-language training objective, and TEDlm3D, which adds a Calpha distance-guided contact loss obtained from the AlphaFold models. On CATH S40 remote-homology detection, a 650M parameter TEDlm model reaches AUROC1 0.28, exceeding the larger ESM2 3B model. For this same task, TEDlm3D 1.3B reaches 0.50 at the final layer and, after cross-validated layer selection, exceeds Foldseek (0.61 vs 0.52) using sequence alone. Intermediate-layer embeddings carry the richest structural signal across the zero-shot pLMs. Attention-map and categorical Jacobian probes confirm that contacts are encoded in the representations themselves. TEDlm also improves zero-shot molecular function prediction over ESM2. Together, these results establish domain-centric pretraining as a route to compact protein language models that capture fold and function. AVAILABILITY AND IMPLEMENTATION: Python code for model inference and benchmarking is available at https://github.com/psipred/tedlm under the Apache-2.0 licence. The weights plus a versioned snapshot of the repository corresponding to this publication are at https://zenodo.org/records/20814105. SUPPLEMENTARY INFORMATION: Supplementary data are available at Bioinformatics online.",
+  "abstract_zh": "动机：蛋白质结构域是蛋白质组的结构和进化单元，是在该层面上折叠和分子功能最自然地实现。传统的蛋白质语言模型在全长序列上进行预训练，这些序列将结构域与连接子及无序片段等非结构域区域交错排列，可能稀释了表示中的结构域级信号。结果：我们提出了TEDlm，在结构域片段上使用掩码语言训练目标进行预训练，以及TEDlm3D，它增加了从AlphaFold模型获得的Cα距离引导的接触损失。在CATH S40远程同源检测中，一个650M参数的TEDlm模型达到AUROC1 0.28，超过了更大的ESM2 3B模型。对于同一任务，TEDlm3D 1.3B在最终层达到0.50，并在交叉验证的层选择后，仅使用序列就超过了Foldseek（0.61对0.52）。中间层嵌入在零样本pLMs中携带最丰富的结构信号。注意力图和分类雅可比探针确认接触被编码在表示本身中。TEDlm还改善了零样本分子功能预测，优于ESM2。综合这些结果，确立了以结构域为中心的预训练作为紧凑型蛋白质语言模型捕获折叠和功能的途径。可用性和实现：用于模型推理和基准测试的Python代码可在https://github.com/psipred/tedlm下获取，采用Apache-2.0许可证。权重及与本出版物对应的仓库版本快照位于https://zenodo.org/records/20814105。补充信息：补充数据可在Bioinformatics在线获取。",
+  "has_fulltext": false,
+  "fulltext_source": "abstract",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43204444/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43204444/",
+  "paper_page_path": "papers/pubmed/43204444/index.html"
+}

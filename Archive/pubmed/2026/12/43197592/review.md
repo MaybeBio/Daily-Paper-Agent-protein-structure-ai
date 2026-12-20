@@ -1,0 +1,80 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors report that oxidation-engineered silicon nanopores produce protein-associated staircase blockade morphologies (single-level, two-level, three-level) for BSA, transferrin, and IgG, respectively. They propose sequential pore occupancy as the origin, demonstrate robustness across voltages and concentrations, and show that a new descriptor, StepCount, improves machine learning classification accuracy beyond conventional descriptors.
+- **Visible evidence base** Abstract text only; no experimental details, statistical analyses, simulation parameters, or classifier validation procedures are visible
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, simulation setup and validation, classifier implementation details, raw data, and statistical test results
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting concept, namely the use of staircase blockade morphology as a discriminative feature for label-free protein identification with solid-state nanopores. The reported improvement in classification accuracy with the StepCount descriptor is notable. However, the abstract alone does not provide sufficient evidence to evaluate the robustness of the claims, the validity of the simulation-based interpretation, or the generalizability of the approach. Several technical details are missing, and the current evidence base is too limited to establish the case convincingly.
+- **Who would be interested in the results, and why** Researchers in nanopore sensing, single-molecule biophysics, and label-free biosensing would be interested. The work also has potential relevance for those developing machine learning approaches for biomolecular classification and for engineers working on silicon-based nanofabrication.
+- **Major strengths** The concept of using multilevel blockade morphology as a physically interpretable feature is novel and could address a known limitation of conventional nanopore descriptors. The use of molecular dynamics simulations to propose a mechanistic origin adds a theoretical dimension. The demonstration of robustness across voltages and concentrations, and the inclusion of feature ablation analysis, are positive methodological elements.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that the three proteins are resolved into predominantly single-level, two-level, and three-level staircase events, respectively
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract states that BSA, transferrin, and IgG yield predominantly single-level, two-level, and three-level staircase events, respectively. However, no quantitative data are provided on the distribution of event types, the number of events analyzed, or the criteria used to classify events into these categories. Without such data, it is unclear whether the observed differences are statistically robust or could arise from stochastic variation or experimental artifacts.
+  - **Why it matters** The central claim of the paper rests on the distinctness of staircase morphologies across proteins. If the classification is not robust or the event distributions overlap significantly, the proposed descriptor may not be reliable for protein identification.
+  - **Resolution test** Provide histograms or distributions of StepCount values for each protein, with event counts and statistical tests (e.g., ANOVA or Kruskal-Wallis) demonstrating significant differences. Also specify the classification criteria and any manual or automated curation steps.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that molecular dynamics simulations support sequential pore occupancy as a plausible origin of the multilevel transitions
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract mentions molecular dynamics simulations but provides no details on the simulation system, force field, timescale, or how the simulations were compared to experimental observations. Without this information, the plausibility of the proposed mechanism cannot be assessed.
+  - **Why it matters** The mechanistic interpretation is a key part of the paper's contribution. If the simulations are not appropriately designed or the comparison to experiments is not rigorous, the proposed origin may be speculative.
+  - **Resolution test** Describe the simulation setup, including protein models, pore geometry, and simulation duration. Show how simulation results correlate with experimental staircase patterns, and discuss any limitations or alternative interpretations.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that adding StepCount increases SVM accuracy from 80.15 to 89.55% and RF accuracy from 82.98 to 91.17%
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract reports classification accuracy improvements but does not specify the dataset size, the number of features used, the cross-validation scheme, or the hyperparameter tuning procedure. Without these details, the reported accuracies could be subject to overfitting or optimistic bias.
+  - **Why it matters** The quantitative improvement is a central piece of evidence for the utility of StepCount. If the evaluation is not rigorous, the claimed benefit may not hold in independent datasets.
+  - **Resolution test** Provide details on dataset composition, feature set, cross-validation strategy (e.g., k-fold with stratification), and hyperparameter optimization. Report confidence intervals or standard deviations for accuracy and F1 scores.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Reproducibility
+  - **Claim pointer** The claim that the characteristic morphologies remain identifiable across varied voltages and concentrations
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract states robustness across voltages and concentrations but does not specify the range of conditions tested or the criteria for "identifiable." It is unclear whether the staircase patterns are qualitatively similar or whether the classification performance remains stable across these conditions.
+  - **Why it matters** Robustness is important for practical applications. If the descriptor is sensitive to experimental conditions, its utility is limited.
+  - **Resolution test** Show classification performance or event-type distributions across the tested voltage and concentration ranges, and define the criteria for "identifiable" (e.g., visual inspection or automated classification).
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Definition of StepCount
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The term "StepCount" is introduced but not defined precisely. It is unclear whether it refers to the number of plateaus per event, the number of transitions, or another metric.
+  - **Required correction** Provide a clear operational definition of StepCount, including how it is computed from raw blockade traces.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Nanopore fabrication details
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract mentions Ga+ focused-ion-beam drilling and thermal oxidation but does not specify pore dimensions, oxide thickness, or fabrication reproducibility.
+  - **Required correction** Include key fabrication parameters and any quality control measures in the full manuscript.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Statistical rigor
+  - **Affected element** Feature ablation analysis
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract states that shuffling StepCount removes the gains, but no statistical significance testing is reported for this comparison.
+  - **Required correction** Report statistical tests (e.g., paired t-test or Wilcoxon signed-rank test) comparing performance with and without StepCount.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. These concerns relate to the lack of quantitative evidence for the central claims, the absence of simulation details, and the insufficient description of the classification evaluation. Without addressing these, the case for staircase blockade morphology as a reliable descriptor is not established.
+- **Assessment against Nature-style criteria** Originality is moderate to high, as the use of staircase morphology as a discriminative feature is not common in the nanopore literature. Scientific importance is potentially significant for label-free protein identification, but the current evidence is insufficient to confirm impact. Interdisciplinary readership is plausible, given the combination of nanofabrication, biophysics, and machine learning. Technical soundness cannot be fully assessed from the abstract alone, and the missing details raise concerns. Readability for nonspecialists is acceptable, though the abstract assumes familiarity with nanopore sensing and machine learning terminology.
+- **Recommendation posture** Currently not established from the provided evidence. The concept is promising, but the abstract does not provide sufficient detail to evaluate the robustness of the claims. A revised manuscript with full experimental and simulation details, rigorous statistical analysis, and clear definitions would be needed to support the conclusions.
+
+## Risk / unsupported claims
+- The claim that the three proteins are resolved into predominantly single-level, two-level, and three-level staircase events is unsupported without quantitative event distributions.
+- The claim that molecular dynamics simulations support sequential pore occupancy is unsupported without simulation details.
+- The claim that StepCount improves classification accuracy is unsupported without dataset and validation details.
+- The claim of robustness across voltages and concentrations is unsupported without specified conditions and criteria.
+- The generalizability of the approach to other proteins or pore geometries is not addressed and cannot be assessed.

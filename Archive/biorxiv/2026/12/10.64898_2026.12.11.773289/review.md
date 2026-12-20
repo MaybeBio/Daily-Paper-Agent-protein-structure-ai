@@ -1,0 +1,89 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, results, methods, supplementary figure/table references) as provided.
+- **Assessment boundary** Scientific content, methodological soundness, validity of claims relative to the presented evidence, and clarity of presentation. No assessment of formatting or journal policy.
+- **Shared manuscript claim summary** The authors use alchemical free energy calculations to predict alanine mutations that shift the conformational equilibrium of the metamorphic protein MAD2, validate a subset experimentally, and compare their results to machine-learning predictors, finding that the latter show only modest agreement with the physics-based calculations.
+- **Visible evidence base** Abstract, full main text (Sections 1–7), methods (Section 8), references to supplementary figures/tables (Fig S1–S6, Tables S1–S11), and a data availability statement.
+- **Missing materials affecting confidence** Supplementary figures and tables (S1–S11) are referenced but not provided; no experimental raw data (chromatograms, gels, mass photometry traces) are shown; no statistical details for experimental replicates beyond the text; no convergence or error analysis for the free energy calculations beyond a single standard deviation; no details on the MD simulation parameters for the production runs beyond the methods text.
+
+## Reviewer
+- **Overall assessment** This manuscript presents a systematic and technically sound application of alchemical free energy calculations to predict conformational biasing mutations in a metamorphic protein, with a modest but valuable experimental validation. The comparison with machine-learning predictors is timely and of interest to the protein design community. However, the study is limited by the small experimental sample size, the lack of quantitative experimental equilibrium measurements, and the absence of a direct experimental benchmark for the computational predictions. The claims about the limitations of ML predictors are supported by the data but are framed within a narrow computational comparison. The structural analysis is descriptive and does not provide a mechanistic model for how mutations shift the equilibrium. Overall, the work is a useful contribution but does not yet establish a general framework for engineering conformational switches, as claimed in the abstract.
+- **Who would be interested in the results, and why** Researchers in protein biophysics, computational chemistry, and protein engineering would be interested. Specifically, those working on metamorphic proteins, conformational switches, and the application of free energy calculations to protein design. The comparison with ML predictors is relevant to the growing community using inverse folding models for protein design and would be of interest to method developers and users alike.
+- **Major strengths** The study addresses a challenging and important problem: predicting mutations that bias conformational equilibria in metamorphic proteins. The use of alchemical free energy calculations is appropriate and state-of-the-art. The experimental validation, while limited, is a valuable addition and demonstrates the feasibility of the approach. The comparison with multiple ML predictors is systematic and provides a clear, quantitative assessment of their limitations in this context. The structural analysis, while descriptive, offers a plausible explanation for the observed effects. The manuscript is generally well-written and the methods are described in sufficient detail for reproduction.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract and conclusion state that the work "provides a framework for understanding and engineering conformational switches" and that the approach can "identify mutations that bias conformational equilibria."
+  - **Evidence pointer** Section 2, Figure 1, Section 7
+  - **Concern** The experimental validation is limited to six mutants, and the readout is qualitative (predominant conformer by ion-exchange chromatography) or indirect (CDC20 binding and TRIP13 remodeling). No quantitative measurement of the conformational equilibrium (e.g., population ratios) is provided for any mutant. The claim of a "framework" for engineering switches is therefore overstated, as the predictive power of the method is not quantitatively benchmarked against experiment.
+  - **Why it matters** Without quantitative experimental equilibrium constants or populations, the accuracy of the computational predictions cannot be rigorously assessed. The current data show that the direction of the shift is often correct, but the magnitude of the effect is not validated. This limits the utility of the method for quantitative design.
+  - **Resolution test** Provide quantitative experimental measurements of the conformational equilibrium (e.g., by NMR, FRET, or other methods) for a larger set of mutants, and compare these to the computational predictions. Alternatively, temper the claims to reflect the qualitative nature of the validation.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The free energy calculations are used to predict the effect of mutations on the conformational equilibrium, with a threshold of |ΔΔG| ≥ 10 kJ/mol for a "shift."
+  - **Evidence pointer** Section 2, Section 8.3
+  - **Concern** The methods describe the use of position restraints on all Cα atoms during the alchemical transitions to prevent unfolding. This is a significant perturbation that could bias the computed free energy differences, as it restricts the conformational relaxation of the protein in response to the mutation. The impact of these restraints on the results is not discussed or quantified.
+  - **Why it matters** If the restraints prevent the protein from relaxing into a low-energy conformation after mutation, the computed ΔΔG values could be systematically wrong, affecting the identification of hotspots and the comparison with ML predictors.
+  - **Resolution test** Perform control calculations without restraints (or with weaker restraints) for a subset of mutants to assess the sensitivity of the results. Discuss the potential impact of the restraints on the conclusions.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Interpretive depth
+  - **Claim pointer** The structural analysis concludes that "large effects arise where side chains sit in rigid, densely packed environments of one state" and that there is "no clear evidence for an allosteric role of the hub residues beyond local packing."
+  - **Evidence pointer** Section 6, Figure 6
+  - **Concern** The analysis is purely correlative and descriptive. The comparison of hotspot vs. non-hotspot residues is based on a small number of hotspots (25), and the statistical power is limited. The conclusion that there is no allosteric role is based on a lack of significant correlation with betweenness centrality, but this does not rule out allosteric mechanisms that do not involve hub residues.
+  - **Why it matters** The structural analysis is presented as a key finding, but it does not provide a mechanistic understanding of how mutations shift the equilibrium. A more rigorous analysis, such as perturbation response scanning or energy decomposition, would be needed to support the claims.
+  - **Resolution test** Perform a more detailed energetic analysis of the hotspot mutations, such as decomposing the free energy changes into per-residue contributions, to identify the specific interactions that are disrupted. Use a larger dataset or a more sensitive network analysis to test for allosteric effects.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Section 2, Figure 1
+  - **Evidence pointer** Figure 1, Section 2
+  - **Issue** The text states that "T187A*" and "V131A*" have |ΔΔG| <= 10 kJ/mol, but the asterisk notation is not defined in the text or figure legend.
+  - **Required correction** Define the asterisk notation in the text or figure legend.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Section 8.3
+  - **Evidence pointer** Section 8.3
+  - **Issue** The methods state that "position restraints were applied to all Cα atoms" but do not specify the force constant used for these restraints.
+  - **Required correction** Provide the force constant value for the position restraints.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Section 3, Table 1
+  - **Evidence pointer** Table 1, Section 3
+  - **Issue** The p-values for the binomial tests are reported, but the confidence intervals for the sign agreement percentages are not provided.
+  - **Required correction** Add confidence intervals for the reported percentages.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Section 8.4
+  - **Evidence pointer** Section 8.4
+  - **Issue** The methods section for protein expression and purification is missing the names of the proteins being expressed. The text reads "were expressed as a fusion construct..." without a subject.
+  - **Required correction** Specify which proteins are being expressed in each paragraph.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Data presentation
+  - **Affected element** Section 2, Figure 1
+  - **Evidence pointer** Figure 1
+  - **Issue** The ion-exchange chromatograms are described in the text but not shown in the main figures. It is unclear if they are in the supplementary material.
+  - **Required correction** Clarify the location of the ion-exchange data or include a representative chromatogram in the main text.
+- **Technical failings that need to be addressed before the case is established** The lack of quantitative experimental validation (R1-M1) and the potential bias from position restraints (R1-M2) are the primary technical issues. The descriptive nature of the structural analysis (R1-M3) also weakens the mechanistic claims.
+- **Assessment against Nature-style criteria** 
+  - **Originality** The application of alchemical free energy calculations to predict conformational biasing mutations in a metamorphic protein is not entirely new, but the systematic comparison with multiple ML predictors is a useful and timely contribution.
+  - **Scientific importance** The problem of predicting mutations that control conformational switching is of significant importance for understanding protein function and for protein engineering. The study provides a step forward, but the limited experimental validation prevents it from being a definitive demonstration.
+  - **Interdisciplinary readership** The topic is of interest to computational biologists, biophysicists, and protein engineers. The manuscript is written in a way that is accessible to these groups, but the lack of quantitative experimental data may limit its appeal to a broader biological audience.
+  - **Technical soundness** The computational methods are state-of-the-art, but the potential issue with position restraints and the lack of quantitative experimental validation are significant concerns.
+  - **Readability for nonspecialists** The manuscript is generally well-written and the concepts are explained clearly. However, the methods section is dense and may be challenging for nonspecialists.
+- **Recommendation posture** Supportive if technical concerns are resolved. The study addresses an important problem and the computational approach is sound. However, the lack of quantitative experimental validation and the potential bias from the position restraints need to be addressed before the claims can be fully supported.
+
+## Risk / unsupported claims
+- The claim that the work provides a "framework for understanding and engineering conformational switches" is not fully supported by the limited experimental validation.
+- The claim that "large effects arise where side chains sit in rigid, densely packed environments" is a correlative observation, not a demonstrated mechanism.
+- The claim that there is "no clear evidence for an allosteric role of the hub residues" is based on a lack of correlation, which is not definitive evidence of absence.
+- The comparison with ML predictors is framed as a test of their utility, but it is only a comparison within the computational framework, as the authors acknowledge. The claim that ML predictors are limited is therefore only valid in this specific context.

@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials provided
+- **Shared manuscript claim summary** The authors introduce RiboLoop, a family of RNA foundation models using shared Transformer layers applied repeatedly to increase computational depth without adding parameters. They claim state-of-the-art zero-shot prediction of mutation effects on RNA activity across 31 non-coding RNA assays, outperforming Evo 2 (40B) with far fewer parameters; strong performance in secondary structure prediction, protein-binding prediction, non-coding RNA classification, and splicing-event prediction; and interpretability via sparse autoencoder features and distinct computational trajectories for functional versus structural information.
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark details, model architecture specifications, or analysis outputs are provided
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, benchmark definitions, baseline comparisons, statistical analyses, sparse autoencoder details, and computational cost measurements
+
+## Reviewer
+- **Overall assessment** The abstract presents an ambitious and potentially impactful RNA foundation model with a novel parameter-sharing architecture and interpretability claims. However, the provided material is insufficient to evaluate the validity of the performance claims, the rigor of the benchmarking, or the strength of the interpretability analyses. The core claims are plausible but currently unverifiable from the abstract alone.
+- **Who would be interested in the results, and why** Computational biologists and machine learning researchers working on RNA structure and function prediction, foundation models for genomics, and model interpretability. The parameter efficiency and interpretability angles may also appeal to researchers in drug discovery and therapeutic design who require scalable and explainable models.
+- **Major strengths** The proposed architecture of repeatedly applying shared Transformer layers is conceptually elegant and addresses a real limitation of large foundation models, namely parameter overhead. The claim of outperforming Evo 2 (40B) with 1/260 of the parameters is striking and, if substantiated, would represent a significant practical advance. The inclusion of interpretability analyses via sparse autoencoders and trajectory tracing is a forward-looking addition that goes beyond typical benchmark reporting.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "Across 31 non-coding RNA assays, RiboLoop models ranked first and second overall in zero-shot prediction of mutation effects on RNA activity."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract provides no quantitative details on the zero-shot prediction results, such as the specific metrics used, the magnitude of improvement over baselines, or the statistical significance of the rankings. Without these data, the claim of "first and second overall" cannot be assessed for robustness or practical relevance.
+  - **Why it matters** Zero-shot prediction of mutation effects is a central claim of the paper. If the performance margin is marginal or the evaluation protocol is flawed, the headline result would be misleading. The lack of any numbers prevents the reader from judging whether the improvement is meaningful.
+  - **Resolution test** Provide the full benchmark results, including metric values, baseline comparisons, and confidence intervals or significance tests, in the main text or supplementary materials.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "The top-ranked RiboLoop model outperformed Evo 2 (40B) using approximately 1/260 as many parameters while maintaining high inference throughput."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The comparison with Evo 2 is presented without specifying the evaluation tasks, the exact parameter counts, the hardware used, or the throughput measurements. It is unclear whether the comparison is apples-to-apples in terms of training data, task difficulty, and computational setup.
+  - **Why it matters** Parameter efficiency claims are only meaningful when the comparison is fair and the measurement conditions are controlled. Without these details, the claim could be an artifact of different training regimes or evaluation protocols.
+  - **Resolution test** Disclose the full experimental setup for the Evo 2 comparison, including model sizes, training data, evaluation tasks, and throughput measurement methodology.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "With identical small predictors trained on each model's frozen representations, RiboLoop predicted secondary structure best on three of four standard test sets, and led in protein-binding prediction (22 data sets), non-coding RNA classification, and splicing-event prediction."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The abstract lists multiple benchmark results but provides no numerical outcomes, no baseline names, and no statistical assessment. The phrase "led in" is vague and does not indicate the margin of improvement or whether the differences are significant.
+  - **Why it matters** The breadth of claimed superiority across diverse tasks is a key selling point. Without quantitative support, the reader cannot determine whether RiboLoop is genuinely state-of-the-art or merely competitive within noise.
+  - **Resolution test** Include a summary table of all benchmark results with metric values, baseline comparisons, and significance tests, and reference it explicitly in the abstract or main text.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "Sparse autoencoder analyses identified features associated with RNA function, structure, and molecular interactions. Tracing representations across loops further revealed distinct computational trajectories."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The interpretability claims are described qualitatively with no examples of identified features, no validation of their biological relevance, and no quantitative measure of the distinctness of the computational trajectories. The claim that "function predictions approached final performance within the first few loops" is not supported by any data.
+  - **Why it matters** Interpretability is a major stated contribution. If the features are not validated against known biology or the trajectories are not statistically distinct, the interpretability section would be anecdotal rather than rigorous.
+  - **Resolution test** Provide concrete examples of identified features with biological annotations, quantitative comparisons of trajectory convergence, and statistical tests for the distinctness of functional versus structural processing.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The phrase "how these different types of biological information emerge during computation" is broad and could be interpreted as a claim about biological mechanisms rather than model representations.
+  - **Required correction** Clarify that the emergence refers to model-internal representations, not biological processes.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Model family description
+  - **Evidence pointer** Abstract, "a family of RNA foundation models"
+  - **Issue** The abstract does not specify the number of models in the family, their size range, or how they differ.
+  - **Required correction** Briefly state the model size range and the number of variants evaluated.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Training data description
+  - **Evidence pointer** Abstract, "learn from unlabeled sequences"
+  - **Issue** No information is given on the training data source, size, or diversity, which is critical for assessing generalizability.
+  - **Required correction** Mention the training data source and scale in the abstract or refer to a methods section.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Precision
+  - **Affected element** Performance claim
+  - **Evidence pointer** Abstract, "ranked first and second overall"
+  - **Issue** The ranking is stated without specifying the number of competing models or the evaluation metric.
+  - **Required correction** Specify the number of baselines and the primary metric used for ranking.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. All four major concerns relate to the absence of quantitative evidence and experimental details. Without these, the core claims of state-of-the-art performance and interpretability are not established.
+- **Assessment against Nature-style criteria** 
+  - Originality: The shared-layer iterative architecture is a novel contribution, and the interpretability approach is distinctive. However, the abstract does not demonstrate how this differs from prior recurrent or weight-sharing models in a way that yields new biological insights.
+  - Scientific importance: If the performance claims hold, the work would be important for RNA biology and model efficiency. The potential for drug discovery adds translational relevance.
+  - Interdisciplinary readership: The work bridges machine learning and RNA biology, which could attract a broad audience. However, the abstract assumes familiarity with both fields and does not explain key concepts for nonspecialists.
+  - Technical soundness: Cannot be assessed from the abstract. The lack of any methodological detail or quantitative result precludes evaluation of the experimental rigor.
+  - Readability for nonspecialists: The abstract is dense and uses jargon such as "sparse autoencoder" and "zero-shot prediction" without definition. A clearer explanation of the core idea and its significance would improve accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents promising ideas and claims, but the absence of any quantitative results, methodological details, or validation of interpretability analyses means the case is not made. A full manuscript with comprehensive benchmarking and rigorous statistical analysis would be required to assess the claims.
+
+## Risk / unsupported claims
+- The claim of outperforming Evo 2 (40B) with 1/260 of the parameters is unsupported without specifying the evaluation tasks, hardware, and throughput measurement.
+- The claim of "first and second overall" in zero-shot prediction is unsupported without metric values and baseline counts.
+- The claim of leading in protein-binding prediction, non-coding RNA classification, and splicing-event prediction is unsupported without numerical results.
+- The interpretability claims regarding sparse autoencoder features and computational trajectories are unsupported without examples, validation, or statistical tests.
+- The potential for drug discovery and therapeutic design is stated as a possibility but is not substantiated by any evidence in the abstract.

@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toward an AI-enabled multi-omics-to-design framework for livestock Science. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Toward an AI-enabled multi-omics-to-design framework for livestock Science.</h1>
+      <div class="meta">Gong, Huanfa; Jiang, Zihao; Zheng, Liangzhen</div>
+      <div class="meta muted">
+        
+        <span class="journal">Frontiers in pharmacology</span>
+        · 2026-12-15
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43189394/">原文</a>
+      </div>
+      <p class="one-liner">该文提出一个AI驱动的多组学到分子设计（MoD）框架，将多组学发现、因果优先排序、结构解释和生成性分子设计串联起来，用于畜牧科学中的分子干预开发，虽非直接以蛋白质结构为核心，但其结构解释和生成设计模块可迁移至蛋白质结构计算研究。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Multi-omics has enabled livestock scientists to map associations among genetic variation, gene expression, microbial functions, metabolites, and economically important traits. However, most multi-omics discoveries remain difficult to translate into molecular interventions because association signals rarely specify causal and designable targets. Here, we propose an AI-enabled Multi-Omics-to-Design (MoD) framework that links multi-omics discovery, causal prioritization, structural interpretation, generative molecular design, and staged experimental validation. MoD is presented as a conceptual and engineering roadmap rather than evidence that an end-to-end livestock pipeline already exists. Its central requirement is an explicit translation chain from association signal to causal target, sequence-defined molecule, designable functional site, candidate intervention, and measurable phenotype. By standardizing these hand-offs, MoD may provide a shared logic for precision breeding, disease control, microbiome engineering, intelligent nutrition, and low-emission livestock production. Because its endpoint is a candidate molecular intervention whose efficacy and safety must be established through staged, drug-development-style assays, MoD is positioned here as a decision-support framework for veterinary pharmacology and food-animal intervention development, not for animal breeding alone. Two independent qualification gates (causal qualification and designability qualification) separate a statistical association from a designable molecular target, and explicit decision gates, uncertainty checkpoints and feedback arcs make every module hand-off auditable.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">多组学技术使畜牧科学家能够绘制遗传变异、基因表达、微生物功能、代谢物与经济重要性状之间的关联图谱。然而，大多数多组学发现仍难以转化为分子干预措施，因为关联信号很少指明因果性和可设计的目标。在此，我们提出一个AI驱动的多组学到设计（Multi-Omics-to-Design, MoD）框架，该框架将多组学发现、因果优先级排序、结构解析、生成性分子设计以及分阶段实验验证联系起来。MoD作为概念性和工程性路线图呈现，而非证明端到端畜牧管道已存在的证据。其核心要求是一条从关联信号到因果靶标、序列定义分子、可设计功能位点、候选干预措施及可测量表型的明确转化链。通过标准化这些交接环节，MoD可能为精准育种、疾病控制、微生物组工程、智能营养和低碳畜牧生产提供共享逻辑。由于其终点是候选分子干预措施，其有效性和安全性必须通过分阶段、药物开发式检测来确立，因此MoD在此定位为兽医药理学和食用动物干预开发的决策支持框架，而非仅用于动物育种。两个独立的资格门控（因果资格和可设计性资格）将统计关联与可设计分子靶标区分开来，明确的决策门控、不确定性检查点和反馈回路使每个模块的交接均可审计。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Toward an AI-enabled multi-omics-to-design framework for livestock Science</li>
+<li><strong>作者与单位</strong>: Gong, Huanfa; Jiang, Zihao; Zheng, Liangzhen（单位未提供；作者 LZ 受雇于上海 Zelixir Biotech Co. Ltd.）</li>
+<li><strong>期刊/预印本平台</strong>: Frontiers in Pharmacology</li>
+<li><strong>年份</strong>: 2026（在线日期 2026-12-15）</li>
+<li><strong>论文类型</strong>: Perspective（观点/框架性综述）</li>
+<li><strong>领域</strong>: 计算生物学 × 多组学 × AI 分子设计 × 畜牧科学</li>
+<li><strong>关键词</strong>: multi-omics, causal inference, protein structure prediction, generative molecular design, livestock, veterinary pharmacology</li>
+<li><strong>DOI/arXiv 号</strong>: 10.3389/fphar.2026.1946658</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 未提供（无原始数据，为框架性观点文章）</li>
+<li><strong>阅读日期</strong>: 未提供</li>
+<li><strong>在该方向中的位置</strong>: 本文提出一个将多组学发现、因果推断、蛋白质结构预测与生成式分子设计串联的端到端框架（MoD），面向畜牧兽医干预开发。其核心贡献不在单一算法，而在将已有工具（AlphaFold、RFdiffusion、ProteinMPNN、MR 等）组织为可审计的决策管线，并明确区分"结构假设"与"验证靶点"。对本课题（蛋白质结构相关计算研究 × AI/物理模拟）而言，其可迁移价值在于：双门控靶点筛选逻辑、结构假设纪律、以及分阶段验证阶梯的设计模式。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出一个概念性框架 MoD（Multi-Omics-to-Design），通过两个独立门控（因果门控与可设计性门控）将多组学关联信号转化为可进入 AI 分子设计流程的因果靶点，并以 3-NOP/MCR 甲烷抑制案例作为成熟度锚点，说明该框架的每个模块如何衔接，但明确声明尚无端到端畜牧管线被验证。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 多组学关联发现（GWAS、宏基因组、代谢组等）如何被系统性地转化为可设计的分子干预靶点？关联信号与因果靶点之间的"翻译断裂"如何弥合？</li>
+<li><strong>为什么重要</strong>: 畜牧科学中大量组学数据积累但干预开发效率低；关联信号不等于因果靶点，因果靶点也不等于可设计靶点；缺乏统一框架导致各环节脱节、负结果被丢弃。</li>
+<li><strong>现有方法为何不足</strong>: 现有多组学整合框架止步于关联列表；因果推断方法（MR、网络方法）输出概率性结论但未与结构设计衔接；AI 分子设计工具（AlphaFold、RFdiffusion 等）需要明确靶点输入，但缺乏从组学数据到靶点的系统筛选逻辑；DBTL 循环假设设计假设已存在，缺乏上游因果发现机制。</li>
+<li><strong>精确研究问题</strong>: Can a two-gate (causal + designability) decision architecture systematically convert livestock multi-omics association signals into designable molecular targets that enter AI-driven generative design pipelines?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「仅本文框架」，基于本文引文与论述整理，未经外部系统核验）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关联发现</td>
+<td>GWAS、宏基因组关联、eQTL 图谱（PigGTEx 等）</td>
+<td>大规模、无偏</td>
+<td>输出统计关联而非因果；非编码区变异难以解释</td>
+</tr>
+<tr>
+<td>因果推断</td>
+<td>MR、共定位、网络因果推断</td>
+<td>利用遗传变异作为自然随机化工具</td>
+<td>假设难以验证；水平多效性风险；输出概率性结论</td>
+</tr>
+<tr>
+<td>结构解析</td>
+<td>AlphaFold 系列、RoseTTAFold、ESMFold</td>
+<td>高精度结构预测</td>
+<td>预测结构≠实验结构；缺乏配体/辅因子/构象上下文</td>
+</tr>
+<tr>
+<td>生成设计</td>
+<td>RFdiffusion、ProteinMPNN、AMP 生成模型</td>
+<td>可从结构约束生成候选分子</td>
+<td>需要明确靶点与设计约束；输出仍需实验验证</td>
+</tr>
+<tr>
+<td>闭环优化</td>
+<td>DBTL 循环</td>
+<td>迭代改进</td>
+<td>通常假设设计假设已存在，缺乏上游因果发现</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>: MoD 在 DBTL 上游插入"因果-结构翻译层"，将关联发现与生成设计之间的断裂显式化，并用双门控机制使每个环节的决策可审计。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关联-因果断裂</td>
+<td>GWAS 位点大多位于非编码区，因果基因/机制不明</td>
+<td>关联信号不指定因果方向；LD 结构使因果变异难以分离</td>
+<td>Section 1: "most significantly associated loci reside in non-coding regions, and their causal genes, regulatory mechanisms... often remain obscure"</td>
+</tr>
+<tr>
+<td>因果-设计断裂</td>
+<td>即使确认因果基因，也未必有可干预的结构位点</td>
+<td>蛋白质可能缺乏可成药口袋、催化残基或可及表位</td>
+<td>Section 2.2: 区分"结构假设"与"验证靶点"</td>
+</tr>
+<tr>
+<td>结构预测过度信任</td>
+<td>高置信度预测被当作实验结构使用</td>
+<td>pLDDT/PAE 高≠功能正确；预测结构常缺失配体/辅因子/构象状态</td>
+<td>Section 2.2: "Even very high-confidence AlphaFold predictions can deviate from experimental structures and systematically omit the ligand, cofactor and conformational context"</td>
+</tr>
+<tr>
+<td>负结果丢失</td>
+<td>失败的设计或靶点被丢弃而非记录</td>
+<td>缺乏标准化负结果记录机制</td>
+<td>Section 4.6: "Negative results produced at any gate are recorded in the target and design dossiers"</td>
+</tr>
+<tr>
+<td>畜牧特异性异质性</td>
+<td>品种、环境、日粮、管理差异导致靶点不稳定</td>
+<td>群体结构、品种分层 LD、环境互作</td>
+<td>Section 7: "breed and population heterogeneity... environmental stratification... data sparsity"</td>
+</tr>
+<tr>
+<td>端到端验证缺失</td>
+<td>无任何畜牧物种完成全流程验证</td>
+<td>框架新、各模块成熟度不一</td>
+<td>Section 4.1: "no end-to-end MoD loop has yet linked multi-omics evidence to a causal gene, a designed editing reagent, and an animal phenotype in livestock"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>: 提出一个四模块闭环框架——(1) 多组学靶点发现；(2) 因果-结构翻译层（双门控）；(3) AI 分子设计；(4) 分阶段实验验证与反馈。每个模块间有显式决策门控和不确定性评分。</p>
+<p><strong>2) 核心洞察</strong>: 
+- 关联信号→因果靶点→可设计靶点是三个不同层次，需要独立门控而非一次性判断。
+- 结构预测的价值在于生成"结构假设"而非"验证靶点"；二者必须明确区分，防止预测误差静默传播到下游设计。
+- 负结果是有价值的知识资产，应被记录和复用，而非丢弃。
+- 框架的价值是组织性的（organizational），而非声称各模块已集成完毕。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>:
+- 对蛋白质结构相关计算研究而言，本文的"双门控"思想可迁移为：结构预测结果（如 AlphaFold 输出）不应直接作为设计靶点，而应经过"可设计性评估"（是否有可成药口袋、催化残基、表位等）和"因果验证"（该位点是否真正驱动表型）双重筛选。
+- "结构假设 vs 验证靶点"的区分对任何使用预测结构的管线都适用——预测结构是起点而非终点。
+- 分阶段验证阶梯（分子→细胞→离体→活体）与决策门控结合，可减少无效下游实验。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: 多组学数据（基因组、宏基因组、转录组、代谢组、表型数据）</li>
+<li><strong>输出</strong>: 候选分子干预（抑制剂、抗菌肽、工程酶、编辑试剂等），附带靶点档案（target card）和不确定性评分</li>
+<li><strong>模块</strong>:
+  1. <strong>多组学靶点发现模块</strong>: GWAS、宏基因组关联、单细胞组学 → 输出序列定义的候选靶点实体
+  2. <strong>因果-结构翻译层</strong>: 因果门控（Gate 1）+ 可设计性门控（Gate 2）
+  3. <strong>AI 分子设计模块</strong>: AlphaFold 系列、RFdiffusion、ProteinMPNN、AMP 生成模型
+  4. <strong>实验验证与闭环优化模块</strong>: 三级验证阶梯（分子/细胞 → 离体 → 活体），反馈至靶点重排序或再设计</li>
+<li><strong>工具</strong>: AlphaFold 系列、RoseTTAFold、ESMFold、RFdiffusion、ProteinMPNN、AMP-Designer、MR 方法、共定位分析</li>
+<li><strong>反馈回路</strong>: 验证失败 → 反馈至 Gate 1 重排序或设计模块再生成</li>
+<li><strong>关键假设</strong>: 因果靶点可通过多线证据三角化确认；结构假设可通过实验验证升级为验证靶点；负结果可记录并复用</li>
+</ul>
+<p><strong>文字流程</strong>: 多组学数据 → 模块1 输出候选靶点（序列定义）→ Gate 1 因果门控（≥2 条收敛因果证据）→ Gate 2 可设计性门控（结构可解释位点 + 实验可及性）→ 模块3 AI 分子设计生成候选 → 模块4 三级验证 → 通过则进入干预开发；失败则反馈至 Gate 1 或设计模块。</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多组学靶点发现</td>
+<td>从组学数据中挖掘候选靶点</td>
+<td>提供上游候选池</td>
+<td>输入：多组学数据；输出：序列定义靶点列表</td>
+<td>Section 4.2: 引用 GWAS、单细胞图谱、宏基因组目录</td>
+<td>预期：无上游候选，后续模块无输入 [预期效应]</td>
+</tr>
+<tr>
+<td>因果门控（Gate 1）</td>
+<td>筛选有因果支持的靶点</td>
+<td>关联≠因果，需多线证据三角化</td>
+<td>输入：候选靶点；输出：通过/未通过因果门控</td>
+<td>Section 4.3: "at least two convergent lines of causal evidence"</td>
+<td>预期：移除后大量假阳性靶点进入设计阶段 [预期效应]</td>
+</tr>
+<tr>
+<td>可设计性门控（Gate 2）</td>
+<td>评估靶点是否具备可干预的结构位点</td>
+<td>有因果支持但可能不可设计</td>
+<td>输入：因果靶点+结构模型；输出：通过/未通过可设计性门控</td>
+<td>Section 4.3: "a druggable pocket, catalytic residue, protein–protein interface, antigenic epitope, or engineerable active site"</td>
+<td>预期：移除后设计模块在不可设计靶点上浪费算力 [预期效应]</td>
+</tr>
+<tr>
+<td>AI 分子设计</td>
+<td>生成候选分子</td>
+<td>将靶点转化为候选干预</td>
+<td>输入：验证靶点+结构约束；输出：候选分子集</td>
+<td>Section 3: 引用 AlphaFold、RFdiffusion、ProteinMPNN、AMP 生成模型</td>
+<td>预期：移除后无候选分子产生 [预期效应]</td>
+</tr>
+<tr>
+<td>三级验证阶梯</td>
+<td>渐进式实验验证</td>
+<td>计算候选需实验确认</td>
+<td>输入：候选分子；输出：验证通过/失败</td>
+<td>Section 4.4: Tier 1 分子/细胞 → Tier 2 离体 → Tier 3 活体</td>
+<td>预期：移除后无法确认候选有效性 [预期效应]</td>
+</tr>
+<tr>
+<td>反馈闭环</td>
+<td>负结果反馈至上游</td>
+<td>负结果是有价值的知识</td>
+<td>输入：验证失败数据；输出：靶点重排序或再设计</td>
+<td>Section 4.6: "Negative results produced at any gate are recorded"</td>
+<td>预期：移除后无法迭代优化 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。本文为 Perspective 框架性文章，未包含数学公式或算法伪代码。核心概念（因果门控、可设计性门控、三级验证）以文字和逻辑流程描述，无量化公式。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>: 无原始实验数据。本文为观点/框架文章，基于文献综述与案例重构。</li>
+<li><strong>规模</strong>: 不适用（无实验）。</li>
+<li><strong>指标</strong>: 不适用（无定量指标）。</li>
+<li><strong>基线</strong>: 不适用。</li>
+<li><strong>预算</strong>: 不适用。</li>
+<li><strong>骨干/仪器</strong>: 不适用。</li>
+<li><strong>Oracle 输入</strong>: 不适用。</li>
+<li><strong>评测协议</strong>: 不适用（作者明确声明 MoD 为概念框架，非已验证管线）。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3-NOP/MCR 案例重构</td>
+<td>MoD 框架可形式化已知生物学</td>
+<td>回顾性重构，非前瞻性验证</td>
+<td>3-NOP 的发现→机制解析→验证路径可映射到 MoD 各模块</td>
+<td>MoD 能组织已知干预的完整链条</td>
+<td>不能证明 MoD 能前瞻性发现新干预</td>
+<td>Section 6</td>
+</tr>
+<tr>
+<td>证据等级矩阵（Table 1）</td>
+<td>各模块技术成熟度不同</td>
+<td>按"已建立/已验证/未验证"分类</td>
+<td>组学与结构预测成熟度高，端到端集成未验证</td>
+<td>MoD 的模块可独立验证</td>
+<td>不能证明模块间衔接已自动化</td>
+<td>Section 4.1, Table 1</td>
+</tr>
+<tr>
+<td>基因编辑场景分析</td>
+<td>MoD 适用于编辑试剂设计</td>
+<td>文献综述</td>
+<td>现有管线从基因阶段开始，缺乏上游关联整合</td>
+<td>MoD 可补充上游因果发现</td>
+<td>无实证数据支持</td>
+<td>Section 5.1</td>
+</tr>
+<tr>
+<td>抗菌肽/疫苗场景分析</td>
+<td>MoD 适用于抗菌肽设计</td>
+<td>文献综述</td>
+<td>生成模型已有体外/啮齿动物证据</td>
+<td>生成模块有独立验证</td>
+<td>无畜牧物种端到端证据</td>
+<td>Section 5.2</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文是 Perspective（观点文章），提出框架而非验证框架。作者明确声明"no end-to-end MoD pipeline has yet been demonstrated for any livestock trait"。</li>
+<li><strong>Oracle/真值输入</strong>: 3-NOP/MCR 案例为回顾性重构，非前瞻性预测。作者用已知干预来展示框架的映射能力，而非证明框架的预测能力。</li>
+<li><strong>端到端状态</strong>: 各模块（GWAS、结构预测、分子设计）在各自领域有独立验证，但模块间衔接无实证。</li>
+<li><strong>算力成本</strong>: 未讨论。</li>
+<li><strong>历史数据依赖</strong>: 依赖多组学数据质量与覆盖度；作者指出畜牧物种数据稀疏性。</li>
+<li><strong>模型依赖</strong>: 依赖 AlphaFold 等结构预测工具的准确性；作者明确警告预测结构≠实验结构。</li>
+<li><strong>最难情形</strong>: 作者承认目标动物验证（Tier 3）是成本最高、伦理约束最强的环节，也是框架中不确定性最大的环节。</li>
+<li><strong>群体/领域边界</strong>: 框架面向畜牧物种（猪、牛、反刍动物），但作者指出其逻辑可迁移至其他物种；不适用于纯遗传评估（如多性状指数选择），明确排除在 MoD 范围之外。</li>
+<li><strong>不确定性</strong>: 每个门控处有显式不确定性评分，但评分标准未量化，为定性描述。</li>
+<li><strong>有边界的复述</strong>: MoD 是一个将多组学关联、因果推断、结构预测与生成式分子设计串联的概念性决策框架，其价值在于组织性和可审计性，而非已验证的端到端管线。任何模块的独立成熟度不等于框架整体的成熟度。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无端到端验证</td>
+<td>"no end-to-end MoD pipeline has yet been demonstrated for any livestock trait"</td>
+<td>建议从单一性状、单一物种开始逐步验证</td>
+<td>Section 4.1, Section 7</td>
+</tr>
+<tr>
+<td>结构预测误差风险</td>
+<td>高置信度预测可能偏离实验结构，缺失配体/辅因子上下文</td>
+<td>报告 pLDDT/PAE 并批判性评估；实验确认关键位点</td>
+<td>Section 2.2</td>
+</tr>
+<tr>
+<td>因果推断假设难以验证</td>
+<td>MR 等方法的工具变量假设在畜牧群体中难以完全满足</td>
+<td>多线证据三角化；记录不确定性评分</td>
+<td>Section 2.1</td>
+</tr>
+<tr>
+<td>畜牧数据稀疏性</td>
+<td>多组织、多时间点、多品种数据有限</td>
+<td>利用 PigGTEx 等公共资源；鼓励数据共享</td>
+<td>Section 7</td>
+</tr>
+<tr>
+<td>目标动物验证成本高</td>
+<td>Tier 3 实验成本、伦理、监管约束大</td>
+<td>以离体模型（类器官、发酵系统）作为中间筛选</td>
+<td>Section 4.4, Section 7</td>
+</tr>
+<tr>
+<td>框架为概念性</td>
+<td>各模块衔接标准未量化，阈值需按项目设定</td>
+<td>明确每个门控的通过标准，使其可审计</td>
+<td>Section 4.6</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>框架的"可审计性"主张缺乏具体操作化定义</td>
+<td>"可审计"未定义审计主体、审计标准、审计频率</td>
+<td>可审计性是 MoD 的核心卖点，若无操作化定义则无法落实</td>
+<td>要求作者提供具体审计协议或案例</td>
+<td>Section 4.6: "MoD's role is to force the criterion to be explicit and auditable"</td>
+</tr>
+<tr>
+<td>3-NOP/MCR 案例为回顾性重构，存在选择偏差</td>
+<td>选择已知成功的案例来映射框架，可能高估框架的适用性</td>
+<td>回顾性案例不能证明前瞻性预测能力</td>
+<td>用 MoD 框架前瞻性设计一个未报道的 MCR 抑制剂并验证</td>
+<td>Section 6</td>
+</tr>
+<tr>
+<td>双门控的"独立性"可能不成立</td>
+<td>因果证据与可设计性证据可能共享数据源（如同一组学数据），并非真正独立</td>
+<td>若门控不独立，则"双门控"的筛选增益可能被高估</td>
+<td>分析两个门控的输入数据重叠度</td>
+<td>Section 4.3</td>
+</tr>
+<tr>
+<td>未讨论计算成本与可扩展性</td>
+<td>全流程涉及 GWAS、结构预测、分子设计，计算资源需求未评估</td>
+<td>实际部署时成本可能成为瓶颈</td>
+<td>对单一性状进行端到端成本估算</td>
+<td>全文未提及</td>
+</tr>
+<tr>
+<td>畜牧特异性异质性被列举但未提出量化处理方案</td>
+<td>品种、环境、日粮差异如何量化并纳入门控决策未说明</td>
+<td>异质性可能使靶点在不同群体间不稳定</td>
+<td>设计跨品种、跨环境的验证实验</td>
+<td>Section 7</td>
+</tr>
+<tr>
+<td>负结果记录机制缺乏数据标准</td>
+<td>"记录在案"未说明记录格式、数据模型、共享方式</td>
+<td>若无标准化，负结果无法被复用</td>
+<td>提出负结果数据标准草案</td>
+<td>Section 4.6</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>双门控靶点筛选逻辑</strong>：将"关联→因果→可设计"拆分为独立门控，每个门控有明确通过标准。可迁移至蛋白质结构预测管线：AlphaFold 输出不应直接作为设计靶点，需先经"结构可解释性"和"功能可验证性"双重筛选。</p>
+</li>
+<li>
+<p><strong>结构假设 vs 验证靶点的纪律</strong>：预测结构是"假设"而非"事实"，必须报告置信度（pLDDT/PAE）并批判性评估。可迁移至任何使用预测结构的计算研究——下游设计必须知道上游预测的不确定性。</p>
+</li>
+<li>
+<p><strong>三级验证阶梯设计</strong>：分子/细胞 → 离体 → 活体的渐进验证模式，每级有明确 go/no-go 标准。可迁移至蛋白质设计实验验证：先体外生化，再细胞，再动物，避免跳过中间层级。</p>
+</li>
+<li>
+<p><strong>负结果作为知识资产</strong>：失败的设计和靶点应被记录而非丢弃。可迁移至计算-实验闭环：建立负结果数据库，避免重复无效尝试。</p>
+</li>
+<li>
+<p><strong>框架的组织价值优先于模块创新</strong>：MoD 的价值不在新算法，而在将已有工具组织为可审计的决策流程。对计算研究启示：管线设计（pipeline architecture）本身可以是贡献，不必每个模块都是新方法。</p>
+</li>
+<li>
+<p><strong>证据等级显式化</strong>：区分"已建立/已验证/未验证"技术，避免过度声称。可迁移至任何计算-实验结合的研究：明确每个环节的证据等级。</p>
+</li>
+<li>
+<p><strong>案例锚定法</strong>：用已知成功案例（3-NOP/MCR）作为框架的"成熟度锚点"，展示框架如何组织已知知识，同时明确区分回顾性重构与前瞻性预测。可迁移至框架类论文的写作策略。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold 系列</strong>（Jumper et al., 2021; Abramson et al., 2024）：本文将其定位为"结构假设生成器"，强调预测结构需实验确认。与蛋白质结构预测研究中"预测≠验证"的共识一致。</li>
+<li><strong>RFdiffusion</strong>（Watson et al., 2023）与 <strong>ProteinMPNN</strong>（Dauparas et al., 2022）：本文将其作为设计模块工具，强调其输出为"候选假设"而非"最终产品"。</li>
+<li><strong>DBTL 循环</strong>（合成生物学/微生物工程）：本文明确将 MoD 定位为 DBTL 的扩展，在"Design"之前插入因果发现层。</li>
+<li><strong>孟德尔随机化</strong>（Davey Smith &amp; Hemani, 2014）：作为因果门控的核心方法，与遗传流行病学中的工具变量方法一致。</li>
+<li><strong>PigGTEx</strong>（Teng et al., 2024）：作为畜牧多组学资源代表，与人类 GTEx 项目对应。</li>
+<li><strong>3-NOP/MCR</strong>（Duin et al., 2016; Hristov et al., 2015）：作为已验证的畜牧干预案例，是 MoD 框架的成熟度锚点。</li>
+<li><strong>结构宏基因组学</strong>（Pavlopoulos et al., 2023）：与"功能暗物质"概念相关，提示未注释蛋白家族是潜在靶点库。</li>
+<li><strong>反向疫苗学</strong>（Rappuoli et al., 2016）：与疫苗设计场景中的结构辅助抗原筛选相关。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 结构可设计性评分（Structure-based Designability Score, SDS）
+   - <strong>来源局限/观察</strong>: MoD 的 Gate 2 为定性描述，缺乏量化标准；结构预测置信度（pLDDT/PAE）与可设计性（是否有可成药口袋、催化残基、表位）未建立映射。
+   - <strong>核心假设</strong>: 可从预测结构中提取可量化特征（口袋体积、保守残基、表面可及性、配体结合位点预测），构建可设计性评分，用于自动筛选靶点。
+   - <strong>初步方法</strong>: 基于 AlphaFold 预测结构 + 口袋检测（如 fpocket）+ 保守性分析（EVcouplings），在已知可设计靶点（如 3-NOP/MCR）与不可设计蛋白上训练分类器。
+   - <strong>验证方式</strong>: 在已知干预靶点集上评估 SDS 的区分度；前瞻性应用于未表征的瘤胃宏基因组酶。
+   - <strong>可能的失败模式</strong>: 可设计性可能依赖动态构象而非静态结构，静态评分可能误判。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 因果-结构联合排序框架（Causal-Structural Co-ranking）
+   - <strong>来源局限/观察</strong>: MoD 将因果门控与可设计性门控设为顺序关系，但实际中因果证据强度与结构可设计性可能相互影响（强因果但弱可设计 vs 弱因果但强可设计）。
+   - <strong>核心假设</strong>: 联合排序（而非顺序门控）能更高效地筛选靶点。
+   - <strong>初步方法</strong>: 构建多目标优化框架，将因果证据（MR p 值、共定位概率）与结构可设计性（SDS）加权组合，在模拟数据上比较顺序门控与联合排序的筛选效率。
+   - <strong>验证方式</strong>: 使用已知干预靶点作为正例，随机基因/蛋白作为负例，比较两种策略的 precision-recall。
+   - <strong>可能的失败模式</strong>: 因果与可设计性权重难以客观设定，可能引入主观偏差。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 负结果数据库（Negative Results Registry for Protein Design）
+   - <strong>来源局限/观察</strong>: MoD 强调负结果记录，但未提出数据标准；计算蛋白质设计领域缺乏系统性负结果共享。
+   - <strong>核心假设</strong>: 结构化记录失败设计（序列、结构、实验条件、失败模式）可减少重复尝试，加速管线迭代。
+   - <strong>初步方法</strong>: 设计负结果数据模式（JSON Schema），包含靶点、设计方法、预测指标、实验条件、失败类型；建立社区数据库。
+   - <strong>验证方式</strong>: 在 3-5 个已发表设计案例上测试数据模式的完备性；邀请 2-3 个实验室试点提交。
+   - <strong>可能的失败模式</strong>: 负结果可能因发表偏见而难以收集；数据标准化成本高。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 畜牧蛋白靶点结构-功能图谱（Livestock Protein Target Atlas）
+   - <strong>来源局限/观察</strong>: MoD 指出畜牧物种蛋白注释不完整，但未提出系统化解决方案；AlphaFold 已覆盖大部分蛋白但功能注释滞后。
+   - <strong>核心假设</strong>: 将 AlphaFold 预测结构 + 宏基因组功能注释 + 因果证据整合为图谱，可加速畜牧靶点发现。
+   - <strong>初步方法</strong>: 对猪、牛参考蛋白组运行 AlphaFold 批量预测，结合 Pfam/CAZy 注释和 GWAS 位点映射，构建可搜索图谱。
+   - <strong>验证方式</strong>: 以已知干预靶点（如 MCR）为基准，评估图谱的覆盖率和注释准确率。
+   - <strong>可能的失败模式</strong>: 预测结构质量在低复杂度/跨膜区域可能不足；功能注释依赖同源转移，对新型蛋白可能失效。</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 多组学-结构翻译基准测试集（Multi-omics-to-Structure Benchmark, MoSB）
+   - <strong>来源局限/观察</strong>: MoD 框架无量化验证，各模块衔接无基准；领域缺乏从组学关联到结构靶点的标准测试集。
+   - <strong>核心假设</strong>: 构建包含已知因果靶点、组学关联信号、结构信息、干预结果的标准测试集，可量化评估不同翻译策略的性能。
+   - <strong>初步方法</strong>: 从已发表畜牧 GWAS/宏基因组研究中收集 50-100 个有干预验证的靶点，标注组学信号、结构特征、验证结果。
+   - <strong>验证方式</strong>: 在 MoSB 上比较不同靶点筛选策略（纯统计 vs 统计+结构 vs 统计+结构+因果）的端到端成功率。
+   - <strong>可能的失败模式</strong>: 已发表靶点存在发表偏倚；干预验证标准不统一。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, main text, section headings, references cited within text, data availability, author contributions, conflict of interest, generative AI statement, publisher's note). No figures or tables were provided.</li>
+<li><strong>Assessment boundary</strong> Conceptual and engineering framework proposal for an AI-enabled multi-omics-to-design (MoD) pipeline in livestock science, positioned for veterinary pharmacology and food-animal intervention research. The manuscript is presented as a Perspective, not as an experimental study.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose that a standardized, decision-gated framework linking multi-omics discovery, causal prioritization, structural interpretation, generative molecular design, and staged experimental validation can improve the translation of association signals into candidate molecular interventions for livestock. They argue that two explicit qualification gates (causal and designability) and an auditable feedback architecture are necessary and sufficient organizing principles for this translation, and they use the 3-nitrooxypropanol (3-NOP)/methyl-coenzyme M reductase (MCR) case as a retrospective worked example.</li>
+<li><strong>Visible evidence base</strong> The manuscript cites published literature across human and livestock genetics, causal inference, structural biology, and AI-based design tools. It includes one worked example (3-NOP/MCR) with cited experimental evidence. It references Table 1 (evidence-level matrix) and Figure 1 (framework diagram), but neither was provided in the submitted material.</li>
+<li><strong>Missing materials affecting confidence</strong> Table 1 and Figure 1 are referenced but not supplied. No supplementary material was provided. The manuscript does not include original experimental data, benchmarking results, or a prospective case study with quantitative outcomes. The absence of these materials limits assessment of the framework's operational specificity and the accuracy of the evidence-level matrix.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This is a well-structured and clearly written Perspective that addresses a genuine and important problem: the gap between multi-omics association discovery and actionable molecular interventions in livestock science. The authors are appropriately cautious about the epistemic status of their framework, repeatedly stating that no end-to-end MoD pipeline has been demonstrated. The two-gate logic (causal and designability) is a sensible organizing principle, and the worked example of 3-NOP/MCR is a useful anchor. However, the manuscript is largely a synthesis of existing ideas and tools rather than a novel contribution. The framework's operational value depends on details that are not fully specified, and the absence of Table 1 and Figure 1 weakens the assessment. The paper would be of interest to researchers working at the interface of livestock genomics, microbiome science, and AI-driven molecular design, but its impact will depend on whether the authors can move from conceptual architecture to concrete, testable implementations.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in livestock genomics and breeding, veterinary pharmacology, microbiome engineering, and AI-driven protein design would find this framework relevant. The paper offers a shared vocabulary and decision architecture for groups that currently work in relative isolation. The explicit treatment of causal inference assumptions and failure modes in livestock, and the emphasis on negative result recording, may appeal to methodologists. The 3-NOP/MCR worked example provides a concrete reference point for methane-mitigation researchers.</li>
+<li><strong>Major strengths</strong> The manuscript is clearly organized and well written. The authors are explicit about the framework's limitations and avoid overclaiming. The two-gate logic is a useful conceptual contribution. The treatment of causal inference assumptions and failure modes in livestock is thoughtful and grounded in the literature. The worked example is well chosen and effectively illustrates the framework's components. The emphasis on decision-gated hand-offs and negative result recording is a practical and valuable perspective.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The manuscript claims that the MoD framework provides "an explicit translation chain from association signal to causal target, sequence-defined molecule, designable functional site, candidate intervention, and measurable phenotype" and that its decision gates make "every module hand-off auditable."</li>
+<li><strong>Evidence pointer</strong> Section 4 (MoD engineering closed loop), Section 4.3 (Causal gate), Section 4.6 (Decision-gated hand-offs). Figure 1 is referenced but not provided.</li>
+<li><strong>Concern</strong> The operational specificity of the framework is insufficiently demonstrated. The "preliminary advancement criteria" in Section 4.6 are qualitative (e.g., "reproducible association," "interpretable site with a stated confidence threshold") and the authors state that "exact thresholds are application-specific and must be set per project." This is a reasonable stance for a Perspective, but it means the framework, as presented, cannot be evaluated for whether it would actually improve translation outcomes. The absence of Figure 1, which presumably diagrams the decision gates and feedback arcs, is a significant gap. Without a concrete example of how thresholds would be set, or a retrospective analysis showing that the framework would have changed decisions in a real case, the claim of auditability remains aspirational.</li>
+<li><strong>Why it matters</strong> The paper's central value proposition is that the MoD framework provides a systematic and auditable path from association to intervention. If the criteria for passing gates are not specified beyond qualitative descriptors, the framework risks being a restatement of good scientific practice rather than an operational tool. The 3-NOP/MCR example is retrospective and does not test the framework's decision rules.</li>
+<li><strong>Resolution test</strong> The authors should provide a more detailed specification of at least one gate, including example thresholds or decision rules, and demonstrate how they would be applied in a prospective scenario. Alternatively, they could present a retrospective analysis of a case where the framework's gates would have changed a decision. Provision of Figure 1 is essential.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Originality</li>
+<li><strong>Claim pointer</strong> The manuscript positions MoD as extending the Design-Build-Test-Learn (DBTL) cycle by "inserting a dedicated causal-structural translation layer upstream of the design step."</li>
+<li><strong>Evidence pointer</strong> Section 1.1 (Scope of MoD and its relevance to pharmacology), Section 4 (MoD engineering closed loop).</li>
+<li><strong>Concern</strong> The novelty of the framework relative to existing proposals is not clearly established. The authors cite DBTL cycles and causal inference pipelines, but they do not systematically compare MoD to other integrative frameworks, such as those proposed in human precision medicine or systems biology, that also combine multi-omics, causal reasoning, and AI-based design. The specific contribution of MoD, beyond combining existing components, is not articulated with sufficient precision.</li>
+<li><strong>Why it matters</strong> For a Perspective, the conceptual contribution is the primary value. If the framework is primarily a synthesis of existing ideas, the authors need to state more clearly what is new about the architecture, the gate logic, or the application to livestock. Without this, the paper risks being seen as a useful but not novel review.</li>
+<li><strong>Resolution test</strong> The authors should add a section or paragraph that explicitly differentiates MoD from at least two or three existing integrative frameworks, stating what MoD adds conceptually or operationally. This could be framed as a comparison table or a focused discussion.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> The manuscript states that "MoD may provide a shared logic for precision breeding, disease control, microbiome engineering, intelligent nutrition, and low-emission livestock production."</li>
+<li><strong>Evidence pointer</strong> Abstract, Section 5 (Representative application scenarios).</li>
+<li><strong>Concern</strong> The breadth of claimed applicability is not matched by depth of analysis in the application scenarios. Each scenario (breeding, antimicrobial peptides, microbiome engineering, methane mitigation) is treated briefly, and the authors acknowledge that none has been executed end-to-end. The methane scenario is developed in more detail, but the others remain sketches. The paper would be stronger if it either focused on one or two scenarios in depth or provided a more systematic comparison of how the framework would need to be adapted across scenarios.</li>
+<li><strong>Why it matters</strong> The claim of broad applicability is central to the paper's significance. If the framework is only demonstrated in one retrospective case, the claim that it provides a "shared logic" across multiple domains is not well supported.</li>
+<li><strong>Resolution test</strong> The authors should either expand the application scenarios to include more specific discussion of how the gates and decision criteria would differ across domains, or narrow the claims of generality. A table comparing the framework's components across scenarios would be helpful.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The manuscript states that "a target advances toward design only when causal support is triangulated with at least one additional convergent line (functional annotation, perturbation evidence, or pathway coherence), and each target card carries an explicit uncertainty score that is revisable as new data arrive."</li>
+<li><strong>Evidence pointer</strong> Section 2.1 (Assumptions and failure modes of causal inference in livestock).</li>
+<li><strong>Concern</strong> The concept of an "uncertainty score" is introduced but not defined. It is unclear what form this score would take, how it would be computed, or how it would be updated. The authors do not cite any existing framework for uncertainty quantification in causal inference that they would build upon. This is a critical detail for the framework's auditability claim.</li>
+<li><strong>Why it matters</strong> The uncertainty score is a key mechanism for making the framework auditable and for preventing overconfidence in causal claims. Without a definition or example, this remains a vague aspiration.</li>
+<li><strong>Resolution test</strong> The authors should provide a concrete definition or example of an uncertainty score, even if illustrative. They could cite relevant literature on uncertainty quantification in causal inference or propose a simple scoring scheme.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Section 2.1 (Assumptions and failure modes of causal inference in livestock)</li>
+<li><strong>Evidence pointer</strong> Section 2.1</li>
+<li><strong>Issue</strong> The discussion of Mendelian randomization assumptions and failure modes is dense and assumes familiarity with the terminology. A brief introductory sentence or a glossary term for readers outside the causal inference field would improve accessibility.</li>
+<li><strong>Required correction</strong> Add a sentence defining Mendelian randomization and its purpose in this context, or provide a footnote explaining key terms.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Section 4.3 (Causal gate)</li>
+<li><strong>Evidence pointer</strong> Section 4.3</li>
+<li><strong>Issue</strong> The three convergent lines of evidence for causal qualification are listed, but the authors do not discuss how conflicts between lines would be resolved. For example, if MR supports a causal role but perturbation evidence does not, how should the gate be adjudicated?</li>
+<li><strong>Required correction</strong> Add a brief discussion of how conflicting evidence would be handled, or state that this is a matter for project-specific protocols.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interdisciplinary readership</li>
+<li><strong>Affected element</strong> Section 5 (Representative application scenarios)</li>
+<li><strong>Evidence pointer</strong> Section 5</li>
+<li><strong>Issue</strong> The scenarios are written at different levels of detail, and the transition between them is abrupt. The reader is not told why these four scenarios were chosen or whether they are meant to be exhaustive.</li>
+<li><strong>Required correction</strong> Add a brief introductory paragraph to Section 5 explaining the selection criteria for the scenarios and how they illustrate different aspects of the framework.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Section 6 (Worked example)</li>
+<li><strong>Evidence pointer</strong> Section 6</li>
+<li><strong>Issue</strong> The worked example assumes familiarity with rumen methanogenesis biochemistry. A brief explanation of why MCR is a key enzyme and what 3-NOP does would help readers outside the methane-mitigation field.</li>
+<li><strong>Required correction</strong> Add one or two sentences explaining the role of MCR in methanogenesis and the mechanism of 3-NOP inhibition.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Section 7 (Challenges and future action guide)</li>
+<li><strong>Evidence pointer</strong> Section 7</li>
+<li><strong>Issue</strong> The list of challenges is comprehensive but does not prioritize them. The reader is left without a sense of which challenges are most critical or tractable in the near term.</li>
+<li><strong>Required correction</strong> Add a sentence or two prioritizing the challenges, or organize them into categories (e.g., data, methods, validation, regulatory).</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The absence of Figure 1 and Table 1 is a significant technical gap. The framework's decision gates and evidence-level matrix are central to the argument, and their visual representation is necessary for evaluation. The undefined "uncertainty score" is a second technical gap. The lack of any quantitative or semi-quantitative illustration of how the gates would operate in practice is a third.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li><strong>Originality</strong> Moderate. The combination of causal inference, structural biology, and generative design into a single decision-gated framework for livestock is a useful synthesis, but the individual components are well established. The two-gate logic is a reasonable organizing principle but is not conceptually novel.  </li>
+<li><strong>Scientific importance</strong> Moderate to high. The problem addressed is important and growing in relevance. The framework could help structure research in a fragmented field. However, the lack of any prospective demonstration limits the current importance.  </li>
+<li><strong>Interdisciplinary readership</strong> Moderate. The paper bridges livestock genomics, microbiome science, AI-based design, and veterinary pharmacology. It is likely to appeal to readers in these fields, but the density of the causal inference section may limit accessibility.  </li>
+<li><strong>Technical soundness</strong> Moderate. The discussion of causal inference assumptions and failure modes is sound. The framework's operational details are underspecified, and the missing figures and tables weaken the technical presentation.  </li>
+<li><strong>Readability for nonspecialists</strong> Moderate. The writing is clear, but the paper assumes familiarity with a wide range of methods. A nonspecialist would struggle with the causal inference and structural biology sections.  </li>
+<li><strong>Overall</strong> The paper is a competent and thoughtful Perspective, but it does not yet meet the bar for a high-impact general journal. The framework is plausible but not demonstrated, and the missing materials prevent full evaluation.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The manuscript presents a useful conceptual framework with appropriate caution. However, the missing figures and tables must be provided, the uncertainty score must be defined, and the authors should strengthen the case for the framework's operational value, either through a more detailed specification of the gates or a retrospective analysis. The paper would be more suitable for a specialized journal in its current form, but could be appropriate for a broader audience if the authors address the concerns above.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that MoD "links multi-omics discovery, causal prioritization, structural interpretation, generative molecular design, and staged experimental validation" is a description of the framework, not a demonstrated result. This is appropriately framed as a proposal.</li>
+<li>The claim that the 3-NOP/MCR case demonstrates "every stage that MoD aims to connect" is supported by cited literature, but the retrospective reconstruction does not test the framework's decision rules.</li>
+<li>The claim that "MoD may provide a shared logic" across multiple application domains is plausible but not demonstrated. The scenarios are sketches, not analyses.</li>
+<li>The claim that "negative results are recorded in the target and design dossiers" is a design principle, not an observed practice. No evidence of such record-keeping is provided.</li>
+<li>The "uncertainty score" is mentioned but not defined. This is an unsupported concept as presented.</li>
+<li>The manuscript's statement that "MoD is positioned here as a decision-support framework for veterinary pharmacology and food-animal intervention development, not for animal breeding alone" is a scoping statement, not a claim requiring evidence.</li>
+<li>The forward-looking vignette (pig disease-resistance/feed-efficiency) is explicitly labeled as illustrative and not claimed to have been executed. This is appropriately framed.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

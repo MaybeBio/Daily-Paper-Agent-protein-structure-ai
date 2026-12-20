@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.21346v1",
+  "title": "Benchmarking large language models for antibody binding prediction with BaGround",
+  "authors": "Yang Tan; Gangyu Sun; Fan Jiang; Dongxin Ye; Jiajun Yu; Jin Su; Juncheng Qian; Yukun Zhang; Zhixing Zhang; Bozitao Zhong; Qijia Tian; Zijie Huang; Fang Wu; Lei Bai; Weiran Huang; Tianfan Fu; Yu Kang; Tianlei Ying; Stan Z. Li; Liang Hong; Nanqing Dong; Yuanxi Yu",
+  "journal": "",
+  "published_date": "2026-12-14",
+  "window": {
+    "start": "2026-12-13",
+    "end": "2026-12-19"
+  },
+  "score": 6,
+  "one_liner_zh": "该文系统评估了通用大语言模型在抗体-抗原结合预测中的表现，并与蛋白折叠模型对比，虽以蛋白质结合为对象且涉及结构模型，但核心是基准测试而非方法创新，对蛋白结构计算课题有参考价值。",
+  "abstract": "Antibody discovery outpaces lab testing, making computational screening essential. To test whether general-purpose large language models (LLMs) can predict antibody-antigen binding from sequence alone, BaGround benchmarks 12 frontier LLMs against protein folding models (PFMs) across 136 targets spanning patents, literature retests, and blinded screens. On patent tasks, 11 LLMs performed near chance or abstained, while Claude Fable 5.2 outperformed all six PFMs in binder-decoy pairs (91.9% versus 69.8% for IntelliFold v2) and 1-in-50 selection (42.1% versus 29.5% for Protenix-v2). Affinity ranking across 496 measured KD pairs was weak for both classes (top Spearman's rho = 0.078 for LLMs; 0.057 for PFMs). However, Fable 5.2 named all 45 antigens across prompts and still favored patent antibodies on wrong antigens; its epitope hit rate barely beat random (60.0% versus 54.8%), and masking predicted contacts retained 90.6% of its original-antigen advantage. Lab retests confirmed only 46 of 123 published single-domain designs: default-positive LLMs matched up to 86.2% of published claims but fell to 32.0% on retest, whereas conservative models scored higher mainly by rejecting nonbinders. In blinded screens of 221 IL-7Ralpha candidates (nine binders), every PFM outperformed all LLMs in precision-recall area under the curve, while the best LLM yielded at most 0.54 expected binders in ten picks; on 105 PD-L1 nonbinders, majority LLM voting called an average of 71.7 positive. Thus, recognizing familiar sequences did not translate into interface localization or prospective binder recovery. Turning LLMs into reliable screening tools will require coupling them with structural models or training on 3D interface contacts, negative-inclusive binding data, and wrong-antigen contrastive tasks.",
+  "abstract_zh": "抗体发现的速度超过了实验室检测，使得计算筛选变得至关重要。为测试通用大语言模型（LLMs）能否仅从序列预测抗体-抗原结合，BaGround 对12个前沿LLMs与蛋白质折叠模型（PFMs）在136个靶标上进行了基准测试，这些靶标涵盖专利、文献复测和盲筛。在专利任务中，11个LLMs表现接近随机或选择弃权，而Claude Fable 5.2在结合物-诱饵对（91.9%对比IntelliFold v2的69.8%）和1-in-50选择（42.1%对比Protenix-v2的29.5%）中优于所有六个PFMs。在496个实测KD对的亲和力排序中，两类模型均表现较弱（LLMs最高Spearman's rho = 0.078；PFMs为0.057）。然而，Fable 5.2在提示中命名了所有45个抗原，但在错误抗原上仍偏向专利抗体；其表位命中率仅略高于随机（60.0%对比54.8%），且掩蔽预测接触位点保留了其原始抗原优势的90.6%。实验室复测仅确认了123个已发表单域设计中的46个：默认阳性LLMs匹配了高达86.2%的已发表声明，但在复测中降至32.0%，而保守模型主要通过拒绝非结合物获得更高分数。在221个IL-7Ralpha候选物（9个结合物）的盲筛中，每个PFM在精确率-召回率曲线下面积上均优于所有LLMs，而最佳LLM在十次选择中最多产生0.54个预期结合物；在105个PD-L1非结合物中，多数LLM投票平均调用71.7个阳性。因此，识别熟悉序列并未转化为界面定位或前瞻性结合物回收。将LLMs转变为可靠的筛选工具需要将其与结构模型耦合，或在3D界面接触、包含阴性的结合数据和错误抗原对比任务上进行训练。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2612.21346v1",
+  "source_url": "https://arxiv.org/abs/2612.21346v1",
+  "paper_page_path": "papers/arxiv/2612.21346v1/index.html"
+}

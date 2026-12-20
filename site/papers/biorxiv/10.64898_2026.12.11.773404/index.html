@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interpretable determinants of protein thermostability in protein design and foundation models · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Interpretable determinants of protein thermostability in protein design and foundation models</h1>
+      <div class="meta">Mikhail A. Hameedi; Zachary A. Martinez; Lucas Schaus; Matt Thomson; Stephen L. Mayo</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-14
+         · 全文(europepmc)
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773404">原文</a>
+      </div>
+      <p class="one-liner">该文利用稀疏自编码器解析蛋白质设计模型和基础模型的潜在表征，识别可解释的热稳定性决定因素，并用于预测稳定残基，属于蛋白质结构相关计算建模与AI方法结合的研究。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein thermostability is determined by favourable and unfavourable structural and sequence interactions. Protein machine-learning models have demonstrably learned these thermostabilizing interactions, as they can generate stable proteins. Such interactions may be superimposed with other, unrelated protein concepts within the latent representations of these models and are hard to directly interpret. In this work, we show that protein design and foundation model latent representations are predictive of thermophilic adaptation. Sparse Autoencoders trained on these latent representations discover interpretable, established thermostability determinants. A dictionary assembled from these thermostability determinants is competitive with state-of-the-art supervised learning models at identifying stabilizing residues within protein structures and sequences. This represents a novel method for identifying known thermostability determinants within proteins.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质热稳定性由有利和不利的结构与序列相互作用决定。蛋白质机器学习模型已被证明学习了这些热稳定化相互作用，因为它们能够生成稳定的蛋白质。这些相互作用可能在这些模型的潜在表示中与其它无关的蛋白质概念叠加，且难以直接解释。在本工作中，我们展示了蛋白质设计和基础模型潜在表示可预测嗜热适应性。在这些潜在表示上训练的稀疏自编码器（Sparse Autoencoders）发现了可解释的、已确立的热稳定性决定因素。由这些热稳定性决定因素构建的词典在识别蛋白质结构和序列中的稳定残基方面，与最先进的监督学习模型具有竞争力。这代表了一种识别蛋白质内已知热稳定性决定因素的新方法。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Interpretable determinants of protein thermostability in protein design and foundation models</li>
+<li><strong>作者</strong>：Mikhail A. Hameedi; Zachary A. Martinez; Lucas Schaus; Matt Thomson; Stephen L. Mayo</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测与加州理工学院/Mayo实验室相关，但原文未明确标注）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 应用研究）</li>
+<li><strong>领域</strong>：蛋白质热稳定性 × 可解释性（Sparse Autoencoders）× 蛋白质设计/基础模型</li>
+<li><strong>关键词</strong>：thermostability, sparse autoencoders, interpretability, protein design, foundation models, latent representations</li>
+<li><strong>DOI/arXiv</strong>：10.64898/2026.12.11.773404</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：基于ProteinMPNN训练/验证集的约156,000个CATH结构；筛选后2,154个嗜热/2,154个非嗜热蛋白对；GB1和CD4 D1-D2实验数据集（外部来源）</li>
+<li><strong>阅读日期</strong>：2026年12月14日（预印本发布日）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI方法」中的<strong>可解释性</strong>分支，首次将Sparse Autoencoders（SAEs）系统应用于蛋白质设计模型（ProteinMPNN, LigandMPNN, ESM-IF1）和基础模型（ESM2, SaProt, RINAMI）的潜在表示，以提取热稳定性的可解释决定因素。与直接预测热稳定性（如ThermoMPNN）或生成稳定蛋白（如ProteinMPNN）的方法不同，本文聚焦于<strong>逆向工程</strong>已训练模型内部表征中的热稳定性概念。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过训练Sparse Autoencoders（SAEs）对8种蛋白质设计/基础模型的逐残基嵌入进行稀疏分解，发现这些模型虽未以热稳定性为训练目标，但其潜在表示中编码了层级化的热稳定性决定因素（残基、二级结构、全局折叠层面），并构建了一个跨模型的SAE特征字典，该字典在GB1和CD4 D1-D2实验数据集上能以与监督学习模型相当的准确率识别已知的稳定化突变起始位点。</p>
+<hr />
+<h2>03 研究问题</h2>
+<p><strong>具体问题</strong>：蛋白质设计模型和基础模型（如ProteinMPNN、ESM2、SaProt等）虽能生成稳定蛋白，但其内部表示中是否编码了可解释的热稳定性决定因素？这些因素能否被提取并用于指导实验突变设计？</p>
+<p><strong>为什么重要</strong>：
+- 热稳定性数据稀缺（中通量DSF或高通量但依赖代理指标如cDNA展示蛋白酶解），难以直接用于监督学习。
+- 已训练模型（如ESM2、ProteinMPNN）在海量序列/结构数据上训练，可能已隐式学习热稳定性，但表示是<strong>多语义的（polysemantic）</strong>，难以直接解释。
+- 若能提取这些隐式知识，可绕过标签数据瓶颈，为热稳定性工程提供可解释的突变起始点。</p>
+<p><strong>现有方法为何不足</strong>：
+- 监督学习方法（如ThermoMPNN、RINAMI）需要标记的热稳定性数据（如蛋白酶解敏感性），数据稀缺且覆盖有限。
+- 传统序列/结构特征方法（如基于经验的稳定性评分）缺乏对全局、多尺度相互作用的捕捉。
+- 直接分析PLM嵌入维度不可行，因为每个维度叠加了多个概念（polysemanticity）。</p>
+<p><strong>精确研究问题（Can...?）</strong>：Can Sparse Autoencoders trained on protein design and foundation model latent representations discover interpretable, established determinants of protein thermostability that are competitive with supervised learning models at identifying stabilizing residues?</p>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文Introduction及引用文献整理，标注为「经外部核验」的部分基于文中引用的已发表工作。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>经验/物理方法</strong></td>
+<td>基于序列组成（如[I,V,Y,W,R,E,L]分数）、疏水性、盐桥、二硫键分析（Szilágyi &amp; Závodszky 2000; Berezovsky &amp; Shakhnovich 2005）</td>
+<td>可解释、物理可溯</td>
+<td>缺乏全局协同效应，预测精度有限</td>
+<td>本文用这些已知因素作为SAE特征的验证基准</td>
+</tr>
+<tr>
+<td><strong>中通量实验方法</strong></td>
+<td>差示扫描荧光法（DSF）、cDNA展示蛋白酶解（Tsuboyama et al. 2023）</td>
+<td>直接测量稳定性</td>
+<td>数据量有限，难以覆盖序列空间</td>
+<td>本文避免依赖此类标签数据</td>
+</tr>
+<tr>
+<td><strong>监督学习预测</strong></td>
+<td>ThermoMPNN（Dieckhaus et al. 2025）、RINAMI（Tomita &amp; Chikenji 2026）</td>
+<td>精度高，端到端</td>
+<td>需要标记数据，泛化受限</td>
+<td>本文作为对比基线</td>
+</tr>
+<tr>
+<td><strong>蛋白质语言模型</strong></td>
+<td>ESM2（Lin et al. 2023）— 仅序列训练，涌现结构知识</td>
+<td>大规模预训练，表示丰富</td>
+<td>表示多语义，不可直接解释</td>
+<td>本文分析其嵌入</td>
+</tr>
+<tr>
+<td><strong>结构条件设计模型</strong></td>
+<td>ProteinMPNN（Dauparas et al. 2022）、LigandMPNN（Dauparas et al. 2025）、ESM-IF1（Hsu et al. 2022）</td>
+<td>逆折叠，生成稳定序列</td>
+<td>训练目标非热稳定性，内部机制不明</td>
+<td>本文分析其结构编码器嵌入</td>
+</tr>
+<tr>
+<td><strong>联合序列-结构模型</strong></td>
+<td>SaProt（Su et al. 2023）、RINAMI</td>
+<td>融合多模态信息</td>
+<td>同上</td>
+<td>本文分析其嵌入</td>
+</tr>
+<tr>
+<td><strong>可解释性工具（LLM领域）</strong></td>
+<td>Sparse Autoencoders（Cunningham et al. 2023; Gao et al. 2025; Rajamanoharan et al. 2024）</td>
+<td>分解多语义表示为稀疏、可解释特征</td>
+<td>在蛋白质领域应用极少</td>
+<td><strong>本文核心创新：首次系统应用于蛋白质模型</strong></td>
+</tr>
+<tr>
+<td><strong>SAE应用于蛋白质模型</strong></td>
+<td>Gujral et al. 2025（ESM2）；Simon &amp; Zou 2025（ESM2）；Murakami et al. 2026；Mukkavilli et al. 2026（ProteinMPNN结构编码器）</td>
+<td>初步证明可行性</td>
+<td>未系统跨模型比较，未构建字典</td>
+<td>本文扩展至8个模型，构建跨模型字典</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>：在「SAE用于蛋白质模型可解释性」这一新兴方向上，本文是首个<strong>跨模型系统比较</strong>（8个模型）、<strong>构建跨模型特征字典</strong>、并<strong>在实验数据集上验证字典实用性</strong>的工作。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>热稳定性标签数据稀缺</strong></td>
+<td>难以训练监督学习模型预测热稳定性</td>
+<td>测量方法要么中通量（DSF）要么依赖代理指标（蛋白酶解）；数据量不足以覆盖序列空间</td>
+<td>Introduction: "Thermostability data is therefore scarce, and so intractable for machine-learning (ML)."</td>
+</tr>
+<tr>
+<td><strong>模型表示多语义（polysemantic）</strong></td>
+<td>嵌入维度同时编码多个概念（热稳定性、结构域身份、活性位点等），无法直接解释</td>
+<td>模型维度数远小于概念数，导致概念叠加</td>
+<td>Introduction: "they store more concepts... than the representations have dimensions"</td>
+</tr>
+<tr>
+<td><strong>现有监督模型依赖标签</strong></td>
+<td>ThermoMPNN和RINAMI需要标记的蛋白酶解数据</td>
+<td>标签数据收集耗时且覆盖有限</td>
+<td>Discussion: "RINAMI and ThermoMPNN require labelled protease susceptibility data"</td>
+</tr>
+<tr>
+<td><strong>监督模型泛化受限</strong></td>
+<td>在特定蛋白子集上训练，难以推广到任意蛋白</td>
+<td>标签数据覆盖的蛋白空间有限</td>
+<td>Discussion: "the SAE only requires upstream protein embeddings and so scales easily"</td>
+</tr>
+<tr>
+<td><strong>结构模型分类性能差</strong></td>
+<td>ProteinMPNN等纯结构条件模型在嗜热分类中表现不佳</td>
+<td>逆折叠训练目标与热稳定性预测不对齐，丢失序列组成信号</td>
+<td>Discussion: "the inverse folding training objective is poorly aligned to the task of thermostability prediction"</td>
+</tr>
+<tr>
+<td><strong>SAE训练过拟合</strong></td>
+<td>ESM2 650M嵌入上训练的SAE过拟合</td>
+<td>嵌入信息密度高，训练数据量相对不足</td>
+<td>Discussion: "The best hyperparameters for the SAE trained on ESM2 650M embeddings remained overfit"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>训练8种蛋白质模型（ProteinMPNN, LigandMPNN, LigandMPNN_SC, ESM-IF1, ESM-IF1 GVP-only, ESM2 35M/650M/3B, SaProt, RINAMI）的逐残基嵌入，对每个模型训练一个TopK Sparse Autoencoder（SAE），将密集嵌入分解为稀疏、可解释的特征。然后通过两种方式构建特征字典：(a) 与已知热稳定性连续变量（如[I,V,Y,W,R,E,L]分数、二硫键、脯氨酸含量等）的相关性分析；(b) 对未通过相关性分析找到的特征，使用规则（rubric）方法验证。最后在GB1和CD4 D1-D2实验数据集上验证字典的实用性。</p>
+<h3>2) 核心洞察</h3>
+<ul>
+<li><strong>热稳定性是层级化的</strong>：从残基层面（特定氨基酸偏好）到二级结构层面（螺旋/折叠/环）再到全局折叠层面（接触序、紧密度），不同模型在不同尺度上编码了热稳定性信息。</li>
+<li><strong>训练目标决定编码方式</strong>：序列模型（ESM2）倾向于编码残基层面的热稳定性决定因素（如特定氨基酸），而结构模型（ProteinMPNN）倾向于编码全局结构特征（如环比例），联合模型（SaProt, RINAMI）则两者兼顾。</li>
+<li><strong>SAE能解耦多语义表示</strong>：尽管原始嵌入维度是多语义的，SAE的稀疏约束迫使每个特征只编码一个概念，从而实现了热稳定性决定因素的提取。</li>
+<li><strong>无监督提取可替代监督学习</strong>：仅通过训练SAE于未标记的嵌入，就能达到与监督模型（RINAMI、ThermoMPNN）相当的突变起始点识别准确率。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li><strong>「逆向工程」预训练模型是标签稀缺问题的通用解法</strong>：当目标属性（如热稳定性）标签数据稀缺，但相关数据（序列、结构）丰富时，可先在大规模无标签数据上训练模型，再用可解释性工具（如SAE）提取目标属性，而非直接训练监督模型。</li>
+<li><strong>模型架构与可提取知识的对齐</strong>：不同训练目标导致模型编码不同尺度的物理化学知识。选择哪个模型做可解释性分析，取决于目标属性所在的尺度（残基 vs. 全局）。</li>
+<li><strong>跨模型字典的鲁棒性</strong>：不同模型收敛到相同的热稳定性决定因素（如脯氨酸刚性化、二硫键），说明这些因素是蛋白质热稳定性的普适物理化学规律，而非单一模型的伪影。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>：2,154个嗜热/2,154个非嗜热蛋白的序列-结构对（来自CATH，经ProteinMPNN训练/验证集筛选，TMalign结构比对，100%序列同一性去重，30%同一性聚类后80/20划分）</p>
+<p><strong>输出</strong>：跨模型SAE特征字典（每个特征对应一个可解释的热稳定性决定因素），以及在GB1和CD4 D1-D2上的突变起始点预测</p>
+<p><strong>模块流程</strong>：</p>
+<ol>
+<li>
+<p><strong>数据集构建</strong>：从CATH获取约156,000个结构 → 通过物种名筛选嗜热菌（含"therm"/"cald"等词源）→ BacDive数据库验证最适生长温度&gt;45°C → 家族匹配（UniProt家族）→ TMalign结构比对 → 去冗余（100%同一性）→ 30%同一性聚类 → 80/20训练/测试划分</p>
+</li>
+<li>
+<p><strong>嵌入计算</strong>：对8个模型分别计算逐残基嵌入：
+   - 序列模型：ESM2 (35M, 650M, 3B)
+   - 结构模型：ProteinMPNN, LigandMPNN, LigandMPNN_SC, ESM-IF1（全编码器及GVP-only）
+   - 联合模型：SaProt, RINAMI
+   - 基线：one-hot编码、Georgiev物理化学描述符</p>
+</li>
+<li>
+<p><strong>分类与特征重要性分析</strong>：5折聚类交叉验证，集成5种分类器（XGBoost, RF, MLP, LR, SVM-RBF）；对每个嵌入维度计算Shapley值、置换重要性、消融重要性</p>
+</li>
+<li>
+<p><strong>SAE训练</strong>：对每个模型训练TopK SAE（K=32），超参数网格搜索（扩展因子、K、aux_k、学习率、batch size、seed），Pareto前沿选择（MSE gap vs. 死特征比例）</p>
+</li>
+<li>
+<p><strong>特征解释</strong>：
+   - 相关性分析：SAE特征激活与已知热稳定性连续变量（[I,V,Y,W,R,E,L]分数、平均接触分离、SASA、接触密度、回旋半径、二级结构比例、脯氨酸分数、带电分数、芳香族分数、疏水分数、等电点、不稳定指数等）的Spearman相关
+   - 规则方法：对未通过相关性分析的特征，构建测试规则（如特定氨基酸富集、特定二级结构背景偏好）</p>
+</li>
+<li>
+<p><strong>字典构建</strong>：合并所有模型的特征，形成跨模型热稳定性决定因素字典</p>
+</li>
+<li>
+<p><strong>实验验证</strong>：
+   - GB1：与化学变性C_m数据集（Nisthal et al. 2019）对比，计算每个位置的平均ΔΔG
+   - CD4 D1-D2：与T_m数据集（Bahn-Suh et al. 2026）对比</p>
+</li>
+<li>
+<p><strong>可视化</strong>：SAE特征激活映射到PDB结构（替换B-factor），PyMol渲染</p>
+</li>
+</ol>
+<p><strong>关键工具</strong>：TopK SAE（受Gujral et al. 2025启发）、XGBoost/RF/MLP/LR/SVM-RBF分类器、SHAP包、MMSeqs2聚类、TMalign比对、BacDive数据库、DSSP二级结构分配</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>家族匹配数据集</strong></td>
+<td>构建嗜热/非嗜热配对蛋白集</td>
+<td>控制系统发育混淆，确保热稳定性差异来自物理化学因素而非家族差异</td>
+<td>输入：CATH结构+物种信息；输出：2,154对配对蛋白</td>
+<td>Methods: "TMalign was used to find and keep the top structural alignment"</td>
+<td>移除后分类性能可能被家族信号污染，无法归因于热稳定性</td>
+</tr>
+<tr>
+<td><strong>多模型嵌入计算</strong></td>
+<td>获取8种模型的逐残基表示</td>
+<td>比较不同训练目标（序列/结构/联合）对热稳定性编码的差异</td>
+<td>输入：序列/结构；输出：逐残基嵌入向量</td>
+<td>Results: "PLM embeddings performed the best"</td>
+<td>移除后无法比较模型间差异，字典覆盖度下降</td>
+</tr>
+<tr>
+<td><strong>聚类交叉验证分类</strong></td>
+<td>评估嵌入中热稳定性信号强度</td>
+<td>避免同源蛋白泄漏，确保泛化性</td>
+<td>输入：嵌入+标签；输出：5折分类指标</td>
+<td>Results: "ESM2 3B embeddings lead in ROC AUC (93%)"</td>
+<td>移除后性能被高估，结论不可靠</td>
+</tr>
+<tr>
+<td><strong>TopK SAE训练</strong></td>
+<td>将密集嵌入分解为稀疏可解释特征</td>
+<td>原始维度多语义，无法直接解释</td>
+<td>输入：逐残基嵌入；输出：稀疏特征激活+解码器权重</td>
+<td>Methods: "A TopK SAE was selected owing to its successful prior deployment"</td>
+<td>移除后无法获得可解释特征，退回黑箱分析</td>
+</tr>
+<tr>
+<td><strong>特征-变量相关性分析</strong></td>
+<td>将SAE特征与已知热稳定性决定因素关联</td>
+<td>建立特征的可解释性</td>
+<td>输入：特征激活+蛋白连续变量；输出：Spearman ρ矩阵</td>
+<td>Results: "F753 is biased towards α-helices"</td>
+<td>移除后特征无法被赋予物理化学意义</td>
+</tr>
+<tr>
+<td><strong>规则验证方法</strong></td>
+<td>对未通过相关性分析的特征进行验证</td>
+<td>覆盖相关性分析遗漏的特征</td>
+<td>输入：候选特征+结构/序列上下文；输出：通过/不通过</td>
+<td>Results: "A rubric was used to find these features specifically"</td>
+<td>移除后字典覆盖度降低，部分决定因素遗漏</td>
+</tr>
+<tr>
+<td><strong>跨模型字典构建</strong></td>
+<td>合并所有模型的特征</td>
+<td>单一模型可能遗漏某些尺度的决定因素</td>
+<td>输入：各模型SAE特征；输出：统一字典</td>
+<td>Results: "dictionary of SAE features that captured known stabilizing and destabilizing protein motifs"</td>
+<td>移除后字典不完整，应用场景受限</td>
+</tr>
+<tr>
+<td><strong>GB1/CD4实验验证</strong></td>
+<td>检验字典在真实突变数据上的预测能力</td>
+<td>证明字典的实用价值</td>
+<td>输入：字典+目标蛋白；输出：稳定/不稳定位置预测</td>
+<td>Results: "SAE achieves 65% overall accuracy"</td>
+<td>移除后字典仅停留在描述性分析，缺乏实验支撑</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>1. SAE特征对嵌入维度的贡献</strong>（Methods, "SAE dimensional decomposition"）：</p>
+<p>贡献(i, j) = āᵢ × W_dec[i, j]</p>
+<ul>
+<li>āᵢ：稀疏特征i在所有残基上的平均激活幅度</li>
+<li>W_dec[i, j]：解码器权重矩阵中特征i对嵌入维度j的带符号权重</li>
+</ul>
+<p><strong>直觉</strong>：一个特征对某个嵌入维度的贡献 = 该特征的平均激活强度 × 该特征在该维度上的解码权重。这衡量了特征i在多大程度上驱动了维度j的值。</p>
+<p><strong>2. 氨基酸富集（log2 fold-change）</strong>（Methods, "SAE dimensional decomposition"）：</p>
+<p>log₂(f_freq / b_freq + ε)</p>
+<ul>
+<li>f_freq：特征i激活残基中某氨基酸的比例</li>
+<li>b_freq：所有非激活残基中该氨基酸的比例</li>
+<li>ε = 1e-4（伪计数，避免除零）</li>
+</ul>
+<p><strong>直觉</strong>：正值表示该氨基酸在激活残基中富集，负值表示贫乏。用于判断特征是否编码特定氨基酸偏好。</p>
+<p><strong>3. 二级结构偏好</strong>（Methods, "SAE dimensional decomposition"）：</p>
+<p>ρ_ss = mean_activation(f, SS) / mean_activation(f, all)</p>
+<ul>
+<li>mean_activation(f, SS)：特征f在特定DSSP二级结构背景中的平均激活</li>
+<li>mean_activation(f, all)：特征f在所有残基上的平均激活</li>
+</ul>
+<p><strong>直觉</strong>：比值&gt;1表示特征偏好该二级结构背景，&lt;1表示回避。</p>
+<p><strong>4. Spearman秩相关</strong>（Methods, "Correlations between dimensions..."）：</p>
+<p>用于计算嵌入维度/SAE特征与蛋白连续变量（如[I,V,Y,W,R,E,L]分数、接触序等）之间的单调关联。</p>
+<p><strong>5. 分类评估指标</strong>（Methods, "Classification"）：</p>
+<p>Accuracy, Precision, Recall, F1, ROC AUC（标准定义，未提供额外公式）</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>：
+- 2,154个嗜热 + 2,154个非嗜热蛋白（家族匹配、结构比对、去冗余后）
+- 30%同一性聚类，80/20训练/测试划分（聚类级别划分，避免泄漏）
+- GB1：化学变性C_m数据集（Nisthal et al. 2019），55/56个位置饱和突变
+- CD4 D1-D2：T_m数据集（Bahn-Suh et al. 2026）</p>
+<p><strong>基线</strong>：
+- 随机猜测（50%准确率）
+- RINAMI（监督ΔG预测模型）
+- ThermoMPNN（监督热稳定性预测模型）
+- One-hot编码、Georgiev物理化学描述符</p>
+<p><strong>评测协议</strong>：
+- 5折聚类交叉验证，5种分类器集成
+- 23种维度重要性指标（Shapley × 3分类器 + 置换 × 5分类器 + 消融 × 5分类器）
+- SAE特征通过Spearman相关与已知热稳定性变量关联
+- 字典预测与实验ΔΔG/T_m数据对比</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>嵌入分类实验</strong></td>
+<td>嵌入包含热稳定性预测信号</td>
+<td>8种嵌入 + 2种基线，5折聚类交叉验证，5分类器集成</td>
+<td>ESM2 3B最优：ROC AUC 93%，Accuracy 85%；结构模型最差（55-65%）</td>
+<td>序列条件模型编码了热稳定性信号</td>
+<td>不能证明模型「理解」热稳定性，仅证明统计关联</td>
+<td>Results 图1, 表S1</td>
+</tr>
+<tr>
+<td><strong>维度重要性分析</strong></td>
+<td>重要维度与已知热稳定性决定因素相关</td>
+<td>23种重要性指标，Spearman相关</td>
+<td>ESM2 35M D20与[I,V,Y,W,R,E,L]分数ρ=-0.51</td>
+<td>嵌入维度编码了已知热稳定性物理化学因素</td>
+<td>相关性不等于因果，D20可能编码其他混淆因素</td>
+<td>Results 表4</td>
+</tr>
+<tr>
+<td><strong>SAE特征重建</strong></td>
+<td>SAE能重建重要嵌入维度</td>
+<td>稀疏特征加权求和 vs. 真实维度值</td>
+<td>D20重建ρ=+0.79</td>
+<td>SAE成功捕捉了该维度的主要变异</td>
+<td>重建质量因维度而异，非所有维度都同样可重建</td>
+<td>Results 图2a</td>
+</tr>
+<tr>
+<td><strong>特征解释（相关性法）</strong></td>
+<td>SAE特征对应已知热稳定性基序</td>
+<td>19个已知基序的Spearman相关</td>
+<td>15/19基序被成功识别（如二硫键、脯氨酸）</td>
+<td>SAE特征编码了已知热稳定性决定因素</td>
+<td>相关法可能遗漏非线性或组合性基序</td>
+<td>Results 图3a</td>
+</tr>
+<tr>
+<td><strong>特征解释（规则法）</strong></td>
+<td>剩余基序可通过规则识别</td>
+<td>构建测试规则（氨基酸富集+二级结构背景）</td>
+<td>剩余4个基序被规则法识别（如暴露疏水残基）</td>
+<td>规则法补充了相关法的盲区</td>
+<td>规则法依赖人工设计，可能不全面</td>
+<td>Results 图S2</td>
+</tr>
+<tr>
+<td><strong>GB1验证</strong></td>
+<td>字典识别实验验证的稳定化位置</td>
+<td>与55个位置的平均ΔΔG对比</td>
+<td>总体准确率65%；稳定位置76%；不稳定位置55%</td>
+<td>字典能识别稳定化起始点</td>
+<td>不稳定位置识别准确率较低；E15因RINAMI特征被排除</td>
+<td>Results 图4, Discussion</td>
+</tr>
+<tr>
+<td><strong>CD4 D1-D2验证</strong></td>
+<td>字典识别已知稳定化突变</td>
+<td>与T_m数据集对比</td>
+<td>识别出A55（+8°C）、I24（+10.5°C）、G6/A55/V128/V168四联体（+26°C）</td>
+<td>字典可迁移到未训练蛋白</td>
+<td>样本量小（仅2个蛋白），需更大规模验证</td>
+<td>Results 图4</td>
+</tr>
+<tr>
+<td><strong>跨模型一致性</strong></td>
+<td>不同模型收敛到相同决定因素</td>
+<td>各模型SAE特征对比</td>
+<td>脯氨酸、二硫键等基序在多个模型中被独立发现</td>
+<td>热稳定性决定因素是普适的，非模型伪影</td>
+<td>模型间特征不完全重叠，存在互补性</td>
+<td>Results 图5, Discussion</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>：本文解决的是<strong>热稳定性决定因素的识别</strong>（即「哪些残基/基序对热稳定性重要」），而非热稳定性的定量预测或蛋白设计生成。SAE字典输出的是「起始点」建议，而非最终设计。</p>
+<p><strong>oracle/真值输入</strong>：
+- 分类标签：物种来源（嗜热/非嗜热），经BacDive最适生长温度验证（&gt;45°C阈值）
+- 特征验证：GB1的化学变性C_m和m-值（Nisthal et al. 2019），CD4的T_m（Bahn-Suh et al. 2026）
+- 注意：GB1和CD4数据是<strong>外部实验数据</strong>，非本文作者产生</p>
+<p><strong>端到端状态</strong>：<strong>非端到端</strong>。SAE字典的构建需要：(1) 预训练模型嵌入；(2) 已知热稳定性变量的相关性分析；(3) 人工规则验证。字典本身不直接输出ΔΔG或T_m预测，而是输出「该位置是否被热稳定性相关特征激活」。</p>
+<p><strong>算力成本</strong>：未提供具体训练时间/GPU信息。SAE训练为无监督，无标注数据需求，但需要预计算嵌入（8个模型 × 4,308个蛋白）。</p>
+<p><strong>历史数据依赖</strong>：嵌入来自在UniRef50（ESM2）、CATH/PDB（ProteinMPNN等）上预训练的模型，这些模型已见过大量序列/结构。SAE训练数据（4,308个蛋白）与预训练数据有重叠，可能高估性能。</p>
+<p><strong>模型依赖</strong>：结果高度依赖所选8个模型的嵌入质量。SAE只能提取嵌入中已编码的信息，无法发现模型未学习的决定因素。</p>
+<p><strong>最难情形</strong>：
+- 不稳定（去稳定化）位置的识别准确率仅55%，接近随机
+- 纯结构模型（ProteinMPNN等）在分类任务中表现差（55-65%），说明结构嵌入中热稳定性信号较弱
+- ESM2 650M的SAE过拟合，影响特征可解释性</p>
+<p><strong>群体/领域边界</strong>：
+- 训练数据来自CATH结构域，主要覆盖球状蛋白域
+- 验证仅限GB1（56残基小蛋白）和CD4 D1-D2（约180残基）
+- 未验证：膜蛋白、 intrinsically disordered proteins、多结构域蛋白、蛋白复合物界面
+- 嗜热菌定义基于物种最适生长温度，可能遗漏嗜热适应但来自中温菌的蛋白</p>
+<p><strong>有边界复述</strong>：本文证明，在特定蛋白质数据集（CATH域、球状蛋白）上，SAEs能够从多种蛋白质模型的嵌入中提取与已知热稳定性决定因素一致的可解释特征，且这些特征在GB1和CD4 D1-D2上能以65%的总体准确率识别实验验证的稳定化位置。该方法的有效性受限于嵌入质量、训练数据覆盖和验证集规模，不能推广为普适的热稳定性预测器。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ProteinMPNN分类性能差</strong></td>
+<td>ProteinMPNN在嗜热适应分类中表现最差（55-65%），尽管其SAE特征包含已知热稳定性基序</td>
+<td>在后续解码器层训练SAE可能重新引入残基特异性；结合序列嵌入可能改善</td>
+<td>Discussion: "Training an SAE on a later ProteinMPNN decoder layer could re-introduce residue specificities and improve performance"</td>
+</tr>
+<tr>
+<td><strong>数据重叠</strong></td>
+<td>数据集来自ProteinMPNN训练/验证集，嵌入可能部分是对已见数据的查找而非泛化</td>
+<td>组装更大的、模型未见过的序列-结构数据集</td>
+<td>Discussion: "The embeddings computed are consequently in part a lookup of what the model has already seen"</td>
+</tr>
+<tr>
+<td><strong>二元分类局限</strong></td>
+<td>仅区分嗜热/非嗜热，未使用连续最适生长温度标签</td>
+<td>使用最适生长温度作为回归目标</td>
+<td>Discussion: "the label should be the optimum growth temperature of the organism of origin"</td>
+</tr>
+<tr>
+<td><strong>SAE过拟合</strong></td>
+<td>ESM2 650M的SAE最佳超参数仍过拟合，影响特征可解释性</td>
+<td>使用更多训练数据（更多蛋白嵌入）</td>
+<td>Discussion: "Previous studies have used orders of magnitude more protein sequences than were used in this study"</td>
+</tr>
+<tr>
+<td><strong>不稳定位置识别差</strong></td>
+<td>在GB1上，不稳定位置的识别准确率仅55%</td>
+<td>未明确说明</td>
+<td>Results: "At destabilizing positions, SAE accuracy is 55%"</td>
+</tr>
+<tr>
+<td><strong>E15排除</strong></td>
+<td>GB1验证中E15因由RINAMI嵌入中的稀疏特征产生而被排除</td>
+<td>未明确说明</td>
+<td>Results: "E15 was excluded because it was produced by sparse features found within RINAMI embeddings"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分类性能与可解释性的脱节</strong></td>
+<td>ProteinMPNN分类性能最差，但其SAE特征仍能识别已知基序。可能意味着分类性能受嵌入平均池化方式影响，而非嵌入本身缺乏信息</td>
+<td>如果分类性能不能反映嵌入质量，则「性能排名」不能作为嵌入信息量的指标</td>
+<td>比较不同池化策略（均值 vs. 注意力加权 vs. CLS token）下的分类性能</td>
+<td>Results 表S1: 结构模型55-65% vs. 序列模型85-93%</td>
+</tr>
+<tr>
+<td><strong>相关性分析的多重比较问题</strong></td>
+<td>对数千个SAE特征 × 数十个连续变量做Spearman相关，未提及多重比较校正</td>
+<td>可能产生假阳性特征-变量关联</td>
+<td>检查是否进行了FDR校正（文中仅提及Benjamini-Hochberg用于基序分析，未明确用于此）</td>
+<td>Methods: "followed by Benjamini-Hochberg FDR correction"（仅提及于基序分析）</td>
+</tr>
+<tr>
+<td><strong>GB1验证的循环性风险</strong></td>
+<td>GB1是蛋白质设计领域的标准基准，可能已间接影响模型训练或特征选择</td>
+<td>如果模型已见过GB1同源物，则「未见蛋白」的声称不成立</td>
+<td>检查GB1及其同源物是否在训练集中；使用严格同源性排除的验证集</td>
+<td>Results: "Neither structure is found in our 4308-structure dataset"（但未检查预训练数据）</td>
+</tr>
+<tr>
+<td><strong>「竞争性」比较的公平性</strong></td>
+<td>与RINAMI和ThermoMPNN的比较中，后两者在GB1数据上训练过，而SAE未在GB1上训练。这看似不公平，但作者指出这反而说明SAE的泛化性</td>
+<td>训练/未训练的比较混淆了「泛化能力」和「绝对性能」</td>
+<td>在相同训练条件下比较（即也允许SAE在GB1数据上微调）</td>
+<td>Discussion: "RINAMI and ThermoMPNN were trained on labelled GB1 protease susceptibility data"</td>
+</tr>
+<tr>
+<td><strong>特征-基序关联的因果方向</strong></td>
+<td>SAE特征与基序相关，但无法区分「特征驱动基序」还是「基序驱动特征」</td>
+<td>影响对特征作为「决定因素」的解释</td>
+<td>进行干预实验：修改特征激活并观察基序预测变化</td>
+<td>Results: 仅报告相关性，无因果推断</td>
+</tr>
+<tr>
+<td><strong>二硫键特征的混淆</strong></td>
+<td>二硫键在嗜热蛋白中富集，但SAE特征可能只是编码了半胱氨酸残基本身，而非二硫键形成</td>
+<td>如果特征只是氨基酸身份检测器，则「热稳定性决定因素」的解释过度</td>
+<td>检查特征是否区分形成二硫键的半胱氨酸与自由半胱氨酸</td>
+<td>Results: "SaProt F2068 successfully identifies disulfide bridges"（但未报告对自由Cys的响应）</td>
+</tr>
+<tr>
+<td><strong>验证集规模</strong></td>
+<td>仅2个蛋白（GB1和CD4 D1-D2）的实验验证</td>
+<td>样本量小，无法评估字典的泛化性能</td>
+<td>在更多蛋白上测试，特别是不同折叠类型和不同热稳定性范围的蛋白</td>
+<td>Results: 仅报告2个蛋白的结果</td>
+</tr>
+<tr>
+<td><strong>「竞争性」的量化标准</strong></td>
+<td>65% vs. 50%随机基线的提升是否具有实际意义？</td>
+<td>对于突变起始点筛选，65%的准确率意味着35%的假阳性</td>
+<td>计算更严格的指标（如精确率-召回率曲线下面积）</td>
+<td>Results: 仅报告准确率</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 思考与启发</h2>
+<h3>对本课题（蛋白质结构相关计算研究 × AI/物理模拟）的可迁移点：</h3>
+<ol>
+<li>
+<p><strong>SAE作为通用可解释性工具</strong>：本文展示了SAE可应用于多种蛋白质模型（序列、结构、联合）的嵌入。本课题中，SAE同样可用于分析AlphaFold的MSA嵌入、扩散模型的潜空间、或MD模拟的降维表示，以提取可解释的物理化学决定因素。</p>
+</li>
+<li>
+<p><strong>「无标签」提取物理化学知识</strong>：本文的核心方法论启示是——即使没有热稳定性标签，通过SAE分解预训练嵌入也能恢复已知的物理化学规律。这为其他稀缺标签属性（如结合亲和力、溶解度、免疫原性）提供了方法论模板。</p>
+</li>
+<li>
+<p><strong>跨模型字典的构建策略</strong>：本文通过「相关性分析 + 规则验证」两步法构建特征字典。这种策略可迁移到其他属性（如结合位点、变构通路），且规则验证部分可被LLM辅助的自动化分析替代。</p>
+</li>
+<li>
+<p><strong>层级化决定因素的框架</strong>：本文将热稳定性分解为残基、二级结构、全局折叠三个尺度。类似地，其他蛋白质属性（如折叠速率、结合特异性）也可按此层级分解，指导特征提取和模型选择。</p>
+</li>
+<li>
+<p><strong>模型-属性对齐假设</strong>：本文提出「模型架构需与目标属性尺度对齐」的假设（结构模型捕捉结构基序，序列模型捕捉残基层次）。这为选择哪个模型做下游分析提供了原则性指导。</p>
+</li>
+</ol>
+<h3>对蛋白质设计/工程的具体启发：</h3>
+<ol start="6">
+<li>
+<p><strong>突变起始点筛选的新工具</strong>：SAE字典可作为设计管线的前置过滤器，在实验或计算筛选前缩小候选残基范围，尤其适用于无标签数据的新蛋白。</p>
+</li>
+<li>
+<p><strong>生成模型的可控性</strong>：SAE特征可作为扩散模型或语言模型的条件向量，实现「热稳定性感知」的序列生成，而非仅依赖隐式学习。</p>
+</li>
+<li>
+<p><strong>与物理模拟的互补</strong>：SAE识别的热稳定性决定因素可与MD模拟的残基级能量分解（如MM/GBSA）交叉验证，提供统计与物理两种视角的一致性检验。</p>
+</li>
+</ol>
+<hr />
+<h2>15 关键概念与术语</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>定义</th>
+<th>本文语境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sparse Autoencoder (SAE)</strong></td>
+<td>一种自编码器变体，通过稀疏性约束将输入表示分解为过完备的稀疏特征集</td>
+<td>用于将蛋白质模型的密集嵌入分解为可解释的稀疏特征</td>
+</tr>
+<tr>
+<td><strong>TopK SAE</strong></td>
+<td>一种SAE变体，在激活函数中仅保留K个最大激活值，强制稀疏性</td>
+<td>本文选择的SAE架构，K=32</td>
+</tr>
+<tr>
+<td><strong>Polysemanticity（多语义性）</strong></td>
+<td>单个嵌入维度同时编码多个不相关概念的现象</td>
+<td>解释了为何直接分析嵌入维度不可行，需要SAE解耦</td>
+</tr>
+<tr>
+<td><strong>Thermophilic adaptation</strong></td>
+<td>嗜热生物蛋白质中有利于高温折叠/稳定的序列和结构特征</td>
+<td>本文的分类标签（嗜热 vs 非嗜热）</td>
+</tr>
+<tr>
+<td><strong>Inverse folding</strong></td>
+<td>给定蛋白质结构预测其氨基酸序列的任务</td>
+<td>ProteinMPNN、ESM-IF1、LigandMPNN的训练目标</td>
+</tr>
+<tr>
+<td><strong>ΔΔG</strong></td>
+<td>突变前后蛋白质折叠自由能变化</td>
+<td>GB1验证中的实验测量值</td>
+</tr>
+<tr>
+<td><strong>C_m</strong></td>
+<td>化学变性中点（变性剂浓度）</td>
+<td>GB1数据集的稳定性指标</td>
+</tr>
+<tr>
+<td><strong>T_m</strong></td>
+<td>热变性中点（温度）</td>
+<td>CD4 D1-2数据集的稳定性指标</td>
+</tr>
+<tr>
+<td><strong>Feature dictionary（特征字典）</strong></td>
+<td>一组已注释的SAE特征，每个特征对应一个可解释的生物学概念</td>
+<td>本文的核心产出</td>
+</tr>
+<tr>
+<td><strong>Rubric（规则）</strong></td>
+<td>一组预定义的测试，用于验证特征是否代表特定基序</td>
+<td>用于补充相关性分析未覆盖的特征</td>
+</tr>
+<tr>
+<td><strong>DSSP</strong></td>
+<td>蛋白质二级结构分配算法</td>
+<td>用于计算特征在不同二级结构背景中的激活偏好</td>
+</tr>
+<tr>
+<td><strong>MMSeqs2</strong></td>
+<td>序列聚类工具</td>
+<td>用于30%同一性聚类，划分训练/测试集</td>
+</tr>
+<tr>
+<td><strong>BacDive</strong></td>
+<td>细菌多样性元数据库</td>
+<td>用于验证嗜热菌最适生长温度</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>16 潜在实验设计</h2>
+<h3>实验1：SAE特征引导的蛋白质热稳定性设计</h3>
+<p><strong>假设</strong>：SAE字典中识别出的稳定化特征（如脯氨酸刚性化、二硫键、盐桥）可作为设计约束，在保持蛋白质功能的前提下系统性引入这些特征，提高热稳定性。</p>
+<p><strong>设计</strong>：
+- 目标蛋白：选择一个中温酶（如来自大肠杆菌的β-葡萄糖苷酶）
+- 方法：将目标蛋白的嵌入通过预训练SAE，识别激活稳定化特征的残基位置；在这些位置引入对应突变（如脯氨酸、精氨酸、二硫键）
+- 对照：随机突变、基于Rosetta/AlphaFold的稳定性预测突变
+- 验证：DSF测量T_m、圆二色谱、酶活性保留
+- 预期结果：SAE引导突变组的T_m提升显著高于随机突变组，且活性保留率可接受</p>
+<h3>实验2：跨模型SAE特征的一致性与互补性</h3>
+<p><strong>假设</strong>：不同模型（ESM2 vs. ProteinMPNN vs. SaProt）的SAE特征捕捉了热稳定性的不同方面，组合使用可提高预测覆盖率。</p>
+<p><strong>设计</strong>：
+- 对同一蛋白集，分别计算各模型的SAE特征激活
+- 分析特征重叠度（Jaccard指数）和互补性（条件互信息）
+- 构建组合预测器（如逻辑回归），输入为多模型特征激活
+- 与单模型预测器比较在GB1/CD4上的性能
+- 预期结果：组合预测器的覆盖率高于任何单模型，且能识别单模型遗漏的基序</p>
+<h3>实验3：SAE特征与MD模拟的交叉验证</h3>
+<p><strong>假设</strong>：SAE识别出的稳定化特征对应的残基在MD模拟中表现出更低的均方根涨落（RMSF）或更稳定的非共价相互作用网络。</p>
+<p><strong>设计</strong>：
+- 选择SAE特征激活最高的残基集合（稳定化）和激活最低的残基集合（去稳定化）
+- 对目标蛋白进行微秒级MD模拟（如GROMACS/OpenMM）
+- 比较两组残基的RMSF、氢键占有率、疏水接触稳定性
+- 预期结果：稳定化特征残基的RMSF显著低于去稳定化残基，且氢键/疏水接触更持久</p>
+<h3>实验4：SAE特征引导的生成模型条件控制</h3>
+<p><strong>假设</strong>：将SAE特征作为扩散模型（如FrameFlow、RFdiffusion）的条件向量，可实现对生成蛋白热稳定性的可控调节。</p>
+<p><strong>设计</strong>：
+- 在生成模型的去噪过程中，将SAE稳定化特征的激活作为额外条件输入
+- 生成两组蛋白：条件组（高稳定化特征激活）和对照组（无条件）
+- 计算生成蛋白的预测T_m（如用AlphaFold预测结构后计算热稳定性指标）
+- 选择部分蛋白进行实验验证
+- 预期结果：条件组生成蛋白的预测T_m显著高于对照组，且结构多样性保持</p>
+<h3>实验5：SAE特征在无结构蛋白上的泛化</h3>
+<p><strong>假设</strong>：SAE特征不仅适用于有结构蛋白，也能在无结构蛋白（IDPs）或部分折叠蛋白上识别热稳定性相关残基。</p>
+<p><strong>设计</strong>：
+- 选择一组已知热稳定性数据的IDP或部分折叠蛋白
+- 仅使用序列模型（ESM2）嵌入计算SAE特征
+- 检验特征激活与实验热稳定性数据的相关性
+- 与基于序列的预测器（如I-Mutant）比较
+- 预期结果：SAE特征在IDP上仍有预测能力，但准确率低于有结构蛋白</p>
+<hr />
+<h2>17 关键图表解读</h2>
+<blockquote>
+<p>注：由于本文为预印本，部分图表编号以原文为准。以下解读基于文中描述。</p>
+</blockquote>
+<h3>图1：嵌入分类性能</h3>
+<ul>
+<li><strong>内容</strong>：8种模型嵌入 + 2种基线（one-hot, Georgiev）在嗜热/非嗜热分类中的ROC AUC、Accuracy、Precision、Recall、F1</li>
+<li><strong>关键发现</strong>：ESM2 3B最优（ROC AUC 93%），结构模型最差（55-65%）</li>
+<li><strong>解读</strong>：序列模型（ESM2）在热稳定性预测中优于结构模型，可能因为序列包含更多组成性信号（氨基酸频率），而结构嵌入更关注几何特征</li>
+</ul>
+<h3>图2：ESM2 35M维度20的SAE重建</h3>
+<ul>
+<li><strong>内容</strong>：维度20的SAE重建质量（ρ=+0.79），以及两个关键特征（f753、f413）的残基分布</li>
+<li><strong>关键发现</strong>：f753偏好螺旋中的精氨酸（溶剂暴露），f413偏好环中的甲硫氨酸</li>
+<li><strong>解读</strong>：精氨酸在螺旋中的溶剂暴露和盐桥/氢键网络是已知的热稳定性决定因素；甲硫氨酸在环中的暴露则可能是去稳定化因素</li>
+</ul>
+<h3>图3：跨模型特征-基序相关性热图</h3>
+<ul>
+<li><strong>内容</strong>：19个已知热稳定性基序与各模型SAE特征的相关性矩阵</li>
+<li><strong>关键发现</strong>：15/19基序被成功识别；二硫键（SaProt F2068）、脯氨酸（多个模型）等强相关</li>
+<li><strong>解读</strong>：不同模型对同一基序的编码方式不同，联合使用可提高覆盖率</li>
+</ul>
+<h3>图4：GB1和CD4 D1-D2的突变验证</h3>
+<ul>
+<li><strong>内容</strong>：SAE字典预测的稳定化/去稳定化位置与实验ΔΔG/T_m数据的对比</li>
+<li><strong>关键发现</strong>：GB1上稳定化位置识别准确率76%，总体65%；CD4上识别出A55（+8°C）、I24（+10.5°C）等</li>
+<li><strong>解读</strong>：SAE字典能识别实验验证的稳定化突变起始点，但去稳定化位置识别较弱</li>
+</ul>
+<h3>图5：跨模型特征一致性</h3>
+<ul>
+<li><strong>内容</strong>：不同模型SAE特征在脯氨酸、二硫键等基序上的激活模式对比</li>
+<li><strong>关键发现</strong>：多个模型独立收敛到相同的热稳定性决定因素</li>
+<li><strong>解读</strong>：支持「热稳定性决定因素是普适的」这一结论，增强了对SAE方法可靠性的信心</li>
+</ul>
+<h3>表1：SAE超参数</h3>
+<ul>
+<li><strong>内容</strong>：各模型SAE的扩展因子、K值、学习率等</li>
+<li><strong>关键发现</strong>：不同模型需要不同的超参数设置，ESM2 650M最佳超参数仍过拟合</li>
+<li><strong>解读</strong>：SAE训练对嵌入维度敏感，高维嵌入（如ESM2 650M）需要更多数据或正则化</li>
+</ul>
+<h3>表4：ESM2 35M维度20的重要性排名</h3>
+<ul>
+<li><strong>内容</strong>：维度20在23种分类指标中的排名</li>
+<li><strong>关键发现</strong>：维度20在15/23指标中排名前10</li>
+<li><strong>解读</strong>：维度20是ESM2 35M中热稳定性信号的主要载体</li>
+</ul>
+<hr />
+<h2>18 研究想法</h2>
+<h3>想法1：SAE引导的蛋白质热稳定性设计平台</h3>
+<ul>
+<li><strong>来源</strong>：本文SAE字典在GB1/CD4上识别稳定化突变起始点的能力</li>
+<li><strong>核心假设</strong>：SAE特征可作为「可解释的稳定性评分」，直接用于突变设计</li>
+<li><strong>方法</strong>：构建端到端管线——(1) 目标蛋白嵌入 → (2) SAE特征激活 → (3) 识别稳定化/去稳定化残基 → (4) 设计突变（引入稳定化特征、去除去稳定化特征）→ (5) 实验验证</li>
+<li><strong>创新点</strong>：无需标签数据，仅依赖预训练模型嵌入；可解释性使设计决策可追溯</li>
+<li><strong>验证</strong>：在多个不同折叠类型的蛋白上测试，与ThermoMPNN/Rosetta比较</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>想法2：多模型SAE特征融合的稳定性预测器</h3>
+<ul>
+<li><strong>来源</strong>：本文发现不同模型编码热稳定性的不同方面（序列 vs. 结构 vs. 联合）</li>
+<li><strong>核心假设</strong>：多模型特征融合可提高预测覆盖率和准确率</li>
+<li><strong>方法</strong>：将各模型SAE特征作为输入，训练轻量级融合模型（如逻辑回归或浅层MLP），预测残基级稳定性贡献</li>
+<li><strong>创新点</strong>：利用模型间的互补性，而非依赖单一模型</li>
+<li><strong>验证</strong>：在更大的突变数据库（如ProTherm）上评估</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>想法3：SAE特征与MD模拟的交叉验证框架</h3>
+<ul>
+<li><strong>来源</strong>：本文SAE特征识别的是「统计关联」而非「物理机制」</li>
+<li><strong>核心假设</strong>：SAE识别出的稳定化残基在MD模拟中应表现出更低的构象灵活性</li>
+<li><strong>方法</strong>：对SAE高激活残基和低激活残基分别进行MD模拟，比较RMSF、氢键占有率、疏水接触稳定性</li>
+<li><strong>创新点</strong>：将统计可解释性与物理模拟结合，提供机制层面的验证</li>
+<li><strong>验证</strong>：选择3-5个蛋白，进行微秒级MD模拟</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>想法4：SAE特征作为扩散模型的条件控制信号</h3>
+<ul>
+<li><strong>来源</strong>：本文发现SAE特征可解释且跨模型一致</li>
+<li><strong>核心假设</strong>：将SAE稳定化特征作为扩散模型的条件向量，可生成热稳定性增强的蛋白</li>
+<li><strong>方法</strong>：在RFdiffusion或FrameFlow的去噪过程中注入SAE特征条件；生成后通过AlphaFold预测结构并计算稳定性指标</li>
+<li><strong>创新点</strong>：将可解释性工具与生成模型结合，实现「可解释的生成」</li>
+<li><strong>验证</strong>：生成蛋白的预测T_m与实验验证</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>想法5：SAE特征在无结构蛋白上的泛化测试</h3>
+<ul>
+<li><strong>来源</strong>：本文仅验证了有结构蛋白（GB1、CD4）</li>
+<li><strong>核心假设</strong>：SAE特征在IDP或部分折叠蛋白上仍能识别热稳定性相关残基</li>
+<li><strong>方法</strong>：选择已知热稳定性数据的IDP，仅使用序列模型嵌入计算SAE特征，检验与实验数据的相关性</li>
+<li><strong>创新点</strong>：扩展SAE方法的适用范围到无结构蛋白</li>
+<li><strong>验证</strong>：与基于序列的预测器比较</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<h3>想法6：SAE特征引导的共进化分析</h3>
+<ul>
+<li><strong>来源</strong>：本文SAE特征识别的是「静态」热稳定性决定因素</li>
+<li><strong>核心假设</strong>：SAE高激活残基在共进化分析中应表现出更强的协同进化信号</li>
+<li><strong>方法</strong>：对SAE识别的稳定化残基进行共进化分析（如EVcouplings、DeepSequence），比较与随机残基的共进化强度</li>
+<li><strong>创新点</strong>：将可解释性特征与进化信息结合，揭示热稳定性的进化约束</li>
+<li><strong>验证</strong>：在多个蛋白家族上测试</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, materials and methods, results, discussion, conclusion) as provided in the preprint.</li>
+<li><strong>Assessment boundary</strong> Scientific soundness, methodological rigor, validity of claims relative to the presented evidence, and clarity of presentation. No assessment of editorial fit or publication venue.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors claim that latent representations from protein design and foundation models contain interpretable, hierarchical determinants of protein thermostability, that Sparse Autoencoders (SAEs) trained on these representations can discover established thermostability determinants, and that a dictionary of such SAE features can identify experimentally validated stabilizing residues in test proteins (GB1, CD4 D1-D2) with accuracy competitive to supervised baselines.</li>
+<li><strong>Visible evidence base</strong> Abstract, Introduction, Materials and Methods (dataset assembly, embedding computation, classification, SAE training and analysis, dictionary construction, application to GB1 and CD4), Results (classification performance, dimension-level interpretability, SAE feature analysis, dictionary application), Discussion, Conclusion. References to Supplementary Figures 1-3, Supplementary Table 1, and Tables 1-6 are made but their contents are not provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary figures and tables (including Table 1 hyperparameters, Table 2-3 motif definitions and rubric criteria, Table 4 dimension ranking, Table 6 dictionary contents) are referenced but not supplied. Full methodological details for several steps (e.g., exact SAE architecture, training hyperparameters, dictionary construction thresholds) are incomplete. The GB1 and CD4 datasets are described but not fully characterized. Statistical details for classification and correlation analyses are partially reported.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript addresses a timely and important problem: interpreting the basis of protein thermostability in the latent spaces of modern protein ML models. The central idea, that SAEs can disentangle polysemantic representations to reveal interpretable thermostability determinants, is novel and potentially impactful. The authors demonstrate that embeddings from several models are predictive of thermophilic origin, and that SAE-derived features can identify known stabilizing motifs and experimentally validated stabilizing mutations. However, the manuscript as presented has several significant gaps. The most critical concerns are: (1) the lack of a rigorous, quantitative comparison of the SAE dictionary against a broader set of baselines, including simple sequence-based predictors; (2) the absence of a clear, falsifiable definition of what constitutes a "thermostability determinant" in the SAE features, and how the dictionary was validated beyond visual inspection; (3) the potential for data leakage inflating classification and dictionary performance, which the authors acknowledge but do not quantify; and (4) the incomplete reporting of methods and results, particularly for the SAE training and the GB1/CD4 application, which limits reproducibility. The core claims are plausible and interesting, but the evidence provided is insufficient to fully establish them. The manuscript would benefit from a more rigorous, quantitative evaluation framework and a clearer articulation of the novelty and limitations of the approach.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in protein engineering, computational protein design, and machine learning for biology. The work is relevant to those interested in interpretability of deep learning models for proteins, and to experimentalists seeking rational starting points for thermostability engineering. The finding that SAEs can extract interpretable biophysical features from model embeddings could have broad implications for understanding what protein ML models learn.</li>
+<li><strong>Major strengths</strong> 1. The problem is important and the proposed approach (SAEs for interpreting protein model embeddings) is novel and timely. 2. The use of multiple, diverse models (sequence, structure, and joint) is a strength, allowing for a comparative analysis. 3. The validation on experimental datasets (GB1, CD4) is a significant step beyond purely computational analysis. 4. The authors identify and discuss several important limitations, including data leakage and model-specific performance differences.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Validity of claims</li>
+<li><strong>Claim pointer</strong> The authors claim that the SAE dictionary is "competitive with state-of-the-art supervised learning models at identifying stabilizing residues within protein structures and sequences."</li>
+<li><strong>Evidence pointer</strong> Results section "The sparse feature dictionary finds known starting residues for thermostability optimization"; Discussion section.</li>
+<li><strong>Concern</strong> The comparison against "state-of-the-art supervised learning models" (RINAMI, ThermoMPNN) is not a fair or complete benchmark. These models are trained on labelled stability data (protease susceptibility), whereas the SAE method is unsupervised. A more appropriate comparison would include simple, unsupervised or sequence-based baselines (e.g., conservation scores, amino acid propensity scales, or a random forest trained on easily computable features). The reported accuracy numbers (65% vs. 70% for RINAMI) are close, and the claim of "competitiveness" is not strongly supported without a more comprehensive benchmark. Furthermore, the authors note that RINAMI and ThermoMPNN were trained on GB1 data, which inflates their performance, but this also means the comparison is not on equal footing. The claim as stated is therefore not established by the provided evidence.</li>
+<li><strong>Why it matters</strong> The central practical claim of the paper is that this unsupervised method can compete with supervised methods. If this claim is not rigorously demonstrated, the impact of the work is significantly diminished.</li>
+<li><strong>Resolution test</strong> Provide a more comprehensive benchmark, including at least one simple sequence-based baseline (e.g., a logistic regression on amino acid identity or a conservation-based method). Report performance on a held-out set of proteins not used in any training or validation. Clearly state the statistical significance of any performance differences. If the SAE method is not competitive with a simple baseline, the claim should be revised.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological rigor</li>
+<li><strong>Claim pointer</strong> The authors claim that SAE features "discover interpretable, established thermostability determinants" and that a "dictionary" of these features can be applied to proteins.</li>
+<li><strong>Evidence pointer</strong> Methods section "SAE feature dictionary construction"; Results section "Construction of a cross-model SAE feature thermostability dictionary".</li>
+<li><strong>Concern</strong> The process of identifying and validating "thermostability determinants" in the SAE features is not described with sufficient rigor. The authors state that features were identified by "correlation to known thermostability propensities" and by a "rubric" (Table 3), but the details of these correlations, the rubric criteria, and the thresholds for inclusion in the dictionary are not provided. The validation of the dictionary features appears to rely heavily on visual inspection in PyMOL, which is subjective and not a quantitative validation. The authors need to provide a clear, quantitative, and falsifiable definition of what constitutes a "thermostability determinant" in their framework, and a systematic method for validating that a given SAE feature truly represents that determinant.</li>
+<li><strong>Why it matters</strong> The interpretability of the SAE features is the core scientific contribution of the paper. If the identification and validation of these features is not rigorous, the central claim of the paper is weakened.</li>
+<li><strong>Resolution test</strong> Provide a detailed, step-by-step description of the dictionary construction process, including the exact correlation metric, the threshold for significance, and the rubric criteria. Provide a quantitative validation of the dictionary features, e.g., by showing that the features are significantly enriched for known stabilizing/destabilizing residues in a large, independent dataset, rather than just visual inspection of a few examples.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> The authors claim that the method is "scalable, generalizable and faster than comparable state-of-the-art methods."</li>
+<li><strong>Evidence pointer</strong> Methods section "SAE data and training"; Discussion section.</li>
+<li><strong>Concern</strong> The manuscript lacks sufficient detail to reproduce the work. The exact architecture of the SAE (e.g., number of layers, width, sparsity penalty, activation function) is not specified. The hyperparameter tuning process is described only as an "exhaustive grid search" without listing the search space. The training details (e.g., optimizer, learning rate schedule, number of epochs, batch size) are not provided. The exact composition of the dataset (e.g., how the 2,154 thermophile/non-thermophile pairs were selected, the distribution of protein families) is not fully described. The code and trained models are not mentioned as being available. Without these details, the work cannot be reproduced or built upon.</li>
+<li><strong>Why it matters</strong> Reproducibility is a cornerstone of scientific progress. The lack of methodological detail prevents other researchers from validating or extending this work.</li>
+<li><strong>Resolution test</strong> Provide a complete description of the SAE architecture and training procedure, either in the main text or a supplement. Make the code and trained models publicly available. Provide a detailed description of the dataset construction, including the full list of organisms and the criteria for inclusion.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Validity of claims</li>
+<li><strong>Claim pointer</strong> The authors claim that "the intrinsic property of thermostability is contained in structure-based, sequence-based and joint sequence-structure embeddings to varying degrees of interpretability on the dimensional level."</li>
+<li><strong>Evidence pointer</strong> Results section "Embeddings contain signal predictive of thermostable protein adaptations"; "Embeddings with strong predictive performance have an interpretable relationship with biophysical thermostability determinants".</li>
+<li><strong>Concern</strong> The classification task is a binary classification of thermophile vs. non-thermophile origin. This is a proxy for thermostability, but it is not a direct measure. The authors acknowledge this in the Discussion, but the claim that the embeddings contain "the intrinsic property of thermostability" is too strong. The classification performance could be driven by other phylogenetic or ecological factors correlated with thermophily, not thermostability per se. The authors should temper this claim and more clearly distinguish between predicting thermophilic origin and predicting thermostability.</li>
+<li><strong>Why it matters</strong> Overstating the findings could mislead readers about the nature of the signal in the embeddings.</li>
+<li><strong>Resolution test</strong> Revise the claim to state that the embeddings are predictive of thermophilic origin, which is a proxy for thermostability. If possible, validate the findings on a dataset with direct thermostability measurements (e.g., melting temperatures) to strengthen the claim.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The abstract states that the dictionary is "competitive with state-of-the-art supervised learning models" without specifying the benchmark or the metric. This is an overstatement given the limited comparison.</li>
+<li><strong>Required correction</strong> Specify the benchmark and the metric in the abstract, or soften the claim to "competitive with a supervised baseline on a specific test set."</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Methods section "SAE dimensional decomposition and analysis"</li>
+<li><strong>Evidence pointer</strong> Methods section</li>
+<li><strong>Issue</strong> The formula for amino acid residue enrichment is incomplete. The text reads "calculated using log , where f freq is..." The base of the logarithm and the full formula are missing.</li>
+<li><strong>Required correction</strong> Provide the complete formula, including the base of the logarithm and the full expression.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Results section "The sparse feature dictionary finds known starting residues for thermostability optimization"</li>
+<li><strong>Evidence pointer</strong> Results section</li>
+<li><strong>Issue</strong> The description of the GB1 comparison is confusing. The authors state that RINAMI and ThermoMPNN were "trained on labelled GB1 protease susceptibility data," which is a potential conflict of interest for the comparison. This is mentioned in the Discussion but should be stated more prominently in the Results.</li>
+<li><strong>Required correction</strong> Move the statement about RINAMI and ThermoMPNN training data to the Results section where the comparison is first made.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Methods section "SAE data and training"</li>
+<li><strong>Evidence pointer</strong> Methods section</li>
+<li><strong>Issue</strong> The number of SAE features per model is not reported. This is important for understanding the size and complexity of the dictionary.</li>
+<li><strong>Required correction</strong> Report the number of features for each SAE model.</li>
+<li><strong>Concern ID</strong> R1-m5</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Discussion</li>
+<li><strong>Evidence pointer</strong> Discussion</li>
+<li><strong>Issue</strong> The Discussion mentions "generative steering" as a potential application, but this is not elaborated upon. It is unclear how the SAE features would be used for steering.</li>
+<li><strong>Required correction</strong> Provide a brief explanation of how the SAE features could be used for generative steering, or remove the mention.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> 1. Incomplete reporting of SAE architecture and training details (R1-M3). 2. Lack of a rigorous, quantitative validation of the SAE dictionary features (R1-M2). 3. Insufficient benchmarking against appropriate baselines (R1-M1). 4. Incomplete formula in the Methods section (R1-m2).</li>
+<li><strong>Assessment against Nature-style criteria</strong> <em>Originality</em>: The application of SAEs to interpret protein model embeddings for thermostability is novel and represents a creative use of recent interpretability techniques. <em>Scientific importance</em>: The problem of understanding what protein ML models learn is of high importance. The potential to extract interpretable biophysical determinants from these models could have broad implications. However, the importance is tempered by the lack of rigorous validation. <em>Interdisciplinary readership</em>: The work bridges machine learning, structural biology, and protein engineering, and would be of interest to a broad audience. <em>Technical soundness</em>: The core idea is sound, but the technical execution is incomplete. The lack of methodological detail and the limited benchmarking prevent a full assessment of technical soundness. <em>Readability for nonspecialists</em>: The manuscript is generally well-written and accessible, but some sections (e.g., the SAE methods) may be challenging for non-experts. The authors do a good job of explaining the biological context.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The core idea is promising and the preliminary results are interesting, but the manuscript requires substantial revisions to provide a rigorous, reproducible, and fully validated case for the claims. The authors must address the major concerns regarding benchmarking, validation, and methodological detail before the claims can be considered established.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the SAE dictionary is "competitive with state-of-the-art supervised learning models" is not supported by the limited comparison presented.</li>
+<li>The claim that the embeddings contain "the intrinsic property of thermostability" is too strong, as the classification task is a proxy (thermophile vs. non-thermophile origin).</li>
+<li>The claim that the method is "scalable, generalizable and faster" is not quantitatively supported.</li>
+<li>The claim that the SAE features "discover interpretable, established thermostability determinants" is not rigorously validated, as the identification and validation process is not fully described and relies on subjective visual inspection.</li>
+<li>The performance of the SAE dictionary on the CD4 D1-D2 dataset is presented as a series of anecdotal examples (A55, I24, G6, etc.) without a systematic, quantitative assessment of sensitivity or specificity.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

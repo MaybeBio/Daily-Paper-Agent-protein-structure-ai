@@ -1,0 +1,87 @@
+## Review setup
+- **Input scope** Full manuscript text including abstract, introduction, methods, results, discussion, and supplementary references.
+- **Assessment boundary** Scientific and technical evaluation of the proposed ensemble docking protocol, its validation, and its claims relative to existing methods. No assessment of editorial fit or journal policy.
+- **Shared manuscript claim summary** The authors present a three-phase protocol for modeling TCR–pMHC-II complexes: homology modeling of pMHC-II, simulated annealing-based conformational sampling of peptide flanking regions, and HADDOCK3-based ensemble docking. They claim this protocol outperforms static docking, achieves accuracy comparable to a domain-specific deep learning method, and propose a reference-free heuristic for selecting near-native models.
+- **Visible evidence base** Full methods, results, figures referenced (Figures 1–5), supplementary sections and tables referenced, data availability link.
+- **Missing materials affecting confidence** Supplementary figures and tables (S.1–S.5) are referenced but not provided. The GitHub repository link is not verified. No structural coordinates or model files are provided for independent assessment.
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a genuine gap in TCR–pMHC-II structural modeling by explicitly accounting for peptide flanking region flexibility. The experimental design is thoughtful, with appropriate baselines and a clear evaluation framework. However, several technical details and validations are incomplete, and the comparison to deep learning methods is weakened by dataset overlap and selection strategy. The core claims are plausible but not fully established from the provided material.
+- **Who would be interested in the results, and why** Immunologists studying TCR recognition of MHC-II-presented antigens, computational structural biologists developing docking or conformational sampling methods, and researchers generating training data for structure prediction deep learning models. The protocol's explicit handling of flanking region flexibility is relevant to understanding antigen presentation and TCR cross-reactivity.
+- **Major strengths** The problem is well-motivated and the gap in TCR–pMHC-II modeling is clearly articulated. The protocol is modular and uses established tools (PANDORA 2.0, HADDOCK3, Rosetta). The evaluation on 49 structures is comprehensive. The reference-free heuristic addresses a practical need. The comparison to MD simulations for validating conformational sampling is a strong methodological choice.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that the simulated annealing-based sampling generates "realistic ensembles" of flanking region conformations, validated by comparison to MD simulations.
+  - **Evidence pointer** Section 3.1, Figure 3, Supplementary Section S.2
+  - **Concern** The comparison between simulated annealing ensembles and MD ensembles uses a Chamfer distance in a reduced Isomap space. The manuscript does not report the variance of this distance across independent MD runs or the sensitivity of the comparison to the Isomap embedding parameters. Without this, it is unclear whether the observed similarity is meaningful or an artifact of the dimensionality reduction. Additionally, only six complexes are used for this validation, and the selection criteria for these six are not stated.
+  - **Why it matters** The claim that the sampling produces realistic ensembles is foundational to the protocol's value. If the validation is not robust, the entire approach is undermined.
+  - **Resolution test** Provide a quantitative analysis of the Chamfer distance distribution under null conditions (e.g., comparing MD ensembles to randomly sampled conformations), report the stability of the Isomap embedding, and justify the choice of the six validation complexes.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that the reference-free heuristic can identify near-native models, with performance summarized in Figure 5.
+  - **Evidence pointer** Section 3.3, Figure 5, Supplementary Section S.5
+  - **Concern** The heuristic is a random forest regressor trained on three geometric features. The manuscript does not report the feature importance, the range of predicted scores, or the correlation between predicted and true scores. The cross-validation scheme excludes complexes with identical MHC and TCR alleles, but the rationale for this grouping is not explained. The performance metrics (e.g., how often the top-ranked model is acceptable or better) are not fully quantified.
+  - **Why it matters** The heuristic is a key contribution for practical use. Without a clear characterization of its performance and limitations, users cannot assess its reliability.
+  - **Resolution test** Report feature importances, a scatter plot of predicted vs. true DockQ scores, and a confusion matrix or ROC-style analysis for the task of identifying acceptable-or-better models. Justify the allele-based grouping in cross-validation.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** The claim that the protocol achieves "accuracy comparable to a domain-specific deep learning method" (tFold).
+  - **Evidence pointer** Section 3.4, Supplementary Table S.4
+  - **Concern** The comparison to tFold is based on a single model per complex, while the docking protocol generates 100 models and the best is selected. This is an unfair comparison. Additionally, the manuscript notes that most of the benchmarking dataset is likely in the training sets of the deep learning methods, which biases the comparison. The claim of "comparable" accuracy is therefore not well-supported.
+  - **Why it matters** The comparison to state-of-the-art methods is central to positioning the protocol's value. An unfair or biased comparison weakens the scientific claim.
+  - **Resolution test** Compare the docking protocol's best-of-100 performance to tFold's best-of-N performance (if applicable), or use a consistent selection strategy. Report results on the subset of complexes deposited after the deep learning training cutoff, and discuss the implications of dataset overlap.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that the protocol is "efficient," requiring ~5 minutes for sampling and ~10 minutes for docking on 16 CPUs.
+  - **Evidence pointer** Section 4 (Discussion)
+  - **Concern** The runtime is reported without specifying the hardware, the size of the input structures, or the number of docking models generated. It is unclear if this is representative or a best-case scenario.
+  - **Why it matters** Efficiency is a stated advantage of the protocol. Without context, the claim is not reproducible.
+  - **Resolution test** Report hardware specifications, structure sizes, and the number of models generated. Provide a breakdown of runtime by stage.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Introduction, Figure 1
+  - **Evidence pointer** Figure 1
+  - **Issue** The figure is described as illustrating a typical TCR–pMHC-II complex, but the caption does not explain the structural features or the color scheme. Nonspecialist readers may not be able to interpret it.
+  - **Required correction** Expand the figure caption to describe the structural elements and color coding.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Section 2.1, anchor residue heuristic
+  - **Evidence pointer** Supplementary Section S.1
+  - **Issue** The heuristic for identifying anchor residues is described as minimizing total SASA, but the manuscript does not report how sensitive the docking results are to the choice of anchor residues.
+  - **Required correction** Add a sensitivity analysis or discuss the potential impact of anchor residue misidentification.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Section 2.3, AIR definition
+  - **Evidence pointer** Section 2.3
+  - **Issue** The AIRs are defined between CDR3 loops and the peptide binding core, but the manuscript does not specify how CDR3 residues are identified beyond "canonical indices of an ANARCI numbering." It is unclear if this is robust across TCRs with unusual CDR3 lengths.
+  - **Required correction** Clarify the CDR3 identification procedure and discuss potential limitations.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Interdisciplinary readership
+  - **Affected element** Section 3.1, MD simulation comparison
+  - **Evidence pointer** Section 3.1
+  - **Issue** The MD simulation parameters are described briefly, but the convergence analysis is only referenced in Supplementary Table S.2. The main text should summarize the convergence criteria.
+  - **Required correction** Add a brief summary of the convergence analysis in the main text.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (validation of conformational sampling), R1-M2 (characterization of heuristic), R1-M3 (fair comparison to deep learning).
+- **Assessment against Nature-style criteria** Originality: The protocol is a novel combination of existing tools, with the explicit focus on flanking region flexibility being a genuine contribution. Scientific importance: The problem is relevant, but the impact is incremental rather than transformative. Interdisciplinary readership: The manuscript is accessible to computational biologists and immunologists, but some sections require domain expertise. Technical soundness: The core methodology is sound, but the validation is incomplete in key areas. Readability for nonspecialists: The abstract and introduction are clear, but the methods and results sections assume familiarity with docking and structural biology terminology.
+- **Recommendation posture** Supportive if technical concerns are resolved. The protocol addresses a real gap and the results are promising, but the validation of the conformational sampling, the characterization of the heuristic, and the fairness of the deep learning comparison must be strengthened before the claims are fully established.
+
+## Risk / unsupported claims
+- The claim that the simulated annealing sampling produces "realistic ensembles" is not fully supported due to the limited validation (six complexes) and the lack of a null comparison.
+- The claim of "comparable" accuracy to tFold is not supported due to the inconsistent selection strategy and likely dataset overlap.
+- The claim that the heuristic can identify near-native models is not fully quantified; the performance metrics are incomplete.
+- The claim of efficiency is not reproducible without hardware and input specifications.
+- The generalizability of the protocol to TCR–pMHC-II complexes with non-canonical anchor spacing or unusual CDR3 lengths is not assessed.

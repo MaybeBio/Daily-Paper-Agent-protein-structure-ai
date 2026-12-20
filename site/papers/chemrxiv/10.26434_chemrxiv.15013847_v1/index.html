@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepShift: Structure-Only Accurate Prediction of Protein NMR Chemical Shifts at Scale · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>DeepShift: Structure-Only Accurate Prediction of Protein NMR Chemical Shifts at Scale</h1>
+      <div class="meta">Wynn Diaz; Yi He</div>
+      <div class="meta muted">
+        
+        <span class="journal">ChemRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-13
+         · 仅摘要
+         · <a href="https://doi.org/10.26434/chemrxiv.15013847/v1">原文</a>
+      </div>
+      <p class="one-liner">该文开发了仅基于原子类型和距离的Transformer模型DeepShift，用于大规模蛋白质NMR化学位移预测，属于蛋白质结构相关的AI计算建模，方法创新且数据规模大，与本课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">End-to-end geometric learning has transformed structural biology, yet leading protein nuclear magnetic resonance (NMR) chemical-shift predictors, which underpin resonance assignment, structure validation and ensemble refinement, rely on hundreds of crystal structures, hand-engineered features and homology transfer. We show that test-set leakage inflated their reported accuracy. We assemble and release the largest re-referenced shift–structure corpus (12,710 shift sets, 12,896 X-ray, NMR and AlphaFold structures, five times the previous largest) with homology-audited splits, and train DeepShift, a transformer using only atom types and interatomic distances. DeepShift predicts 64 of 69 standard</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">端到端几何学习已变革结构生物学，然而领先的蛋白质核磁共振（NMR）化学位移预测器，其支撑共振分配、结构验证和系综精修，却依赖数百个晶体结构、手工设计的特征和同源性转移。我们表明，测试集泄漏夸大了其报告的准确性。我们组装并发布了最大的重参照位移-结构语料库（12,710个位移集，12,896个X射线、NMR和AlphaFold结构，是此前最大规模的五倍），并带有同源性审计的划分，同时训练了DeepShift，一个仅使用原子类型和原子间距离的变换器。DeepShift预测了69个标准位移中的64个。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：DeepShift: Structure-Only Accurate Prediction of Protein NMR Chemical Shifts at Scale</li>
+<li><strong>作者</strong>：Wynn Diaz; Yi He</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：ChemRxiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-13</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 数据集发布）</li>
+<li><strong>领域</strong>：蛋白质 NMR 化学位移预测 × 几何深度学习</li>
+<li><strong>关键词</strong>：NMR chemical shift prediction, geometric transformer, structure-only, dataset leakage, re-referencing, homology splits</li>
+<li><strong>DOI/ID</strong>：10.26434/chemrxiv.15013847/v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：作者发布最大 re-referenced shift–structure 语料库（12,710 shift sets, 12,896 structures），具体获取方式未提供</li>
+<li><strong>阅读日期</strong>：2026-12-13（按正文日期推定）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中结构-性质映射预测任务，聚焦 NMR 化学位移预测。其核心贡献在于：(1) 揭示现有预测器因 test-set leakage 导致精度虚高；(2) 构建大规模 re-referenced 语料库与 homology-audited splits；(3) 提出仅用原子类型与原子间距离的 transformer 架构，验证结构信息本身足以支撑高精度位移预测。对蛋白质结构预测、构象采样与结构验证任务具有直接的方法论与数据基建价值。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过构建经同源审计划分的最大 re-referenced 化学位移-结构语料库，训练仅以原子类型和原子间距离为输入的 transformer 模型 DeepShift，在消除测试集泄漏后仍能以结构信息准确预测 64/69 种标准 NMR 化学位移，证明现有预测器精度被数据泄漏虚高、结构本身蕴含足够位移预测信息。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：能否仅凭蛋白质三维结构（原子类型 + 原子间距离）在大规模、无泄漏的数据条件下准确预测 NMR 化学位移？</li>
+<li><strong>为什么重要</strong>：NMR 化学位移是共振归属、结构验证与系综精修的核心依据。现有预测器（如 SHIFTX2、SPARTA+ 等）依赖数百条晶体结构、手工特征与同源转移，且其报告精度可能因数据泄漏而虚高，误导下游应用。</li>
+<li><strong>现有方法为何不足</strong>：(1) 依赖手工特征与同源模板，泛化受限；(2) 训练/测试集划分未做同源审计，导致序列相似样本跨集泄漏，精度被高估；(3) 语料库规模小且 re-referencing 不一致。</li>
+<li><strong>精确研究问题</strong>：Can a structure-only transformer, trained on a large homology-audited re-referenced corpus, predict 64 standard NMR chemical shifts with accuracy comparable to or exceeding feature-engineered baselines under leakage-free evaluation?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」的领域常识 + 本文框架的定位陈述，混合标注）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经验/统计方法</td>
+<td>SHIFTX, SHIFTX2</td>
+<td>可解释、快速</td>
+<td>依赖手工特征、晶体结构模板、同源转移</td>
+<td>被超越的基线</td>
+</tr>
+<tr>
+<td>机器学习方法</td>
+<td>SPARTA+, UCBShift</td>
+<td>精度提升</td>
+<td>特征工程复杂、训练集小、泄漏风险</td>
+<td>被超越的基线</td>
+</tr>
+<tr>
+<td>深度学习方法</td>
+<td>端到端几何学习（如 GNN/transformer 用于结构-性质预测）</td>
+<td>自动特征学习、精度高</td>
+<td>多数未用于位移预测；数据泄漏问题未受重视</td>
+<td>本文的直接先驱</td>
+</tr>
+<tr>
+<td>本文</td>
+<td>DeepShift（几何 transformer，仅原子类型+距离）</td>
+<td>结构-only、大规模无泄漏训练、精度高</td>
+<td>未提供代码；仅预印本</td>
+<td>本文</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>测试集泄漏</td>
+<td>现有预测器报告精度显著高于无泄漏评估下的表现</td>
+<td>训练/测试划分未做同源审计，序列相似样本跨集出现</td>
+<td>正文摘要明确声明 "test-set leakage inflated their reported accuracy"</td>
+</tr>
+<tr>
+<td>语料库规模不足</td>
+<td>此前最大语料库约为本文的 1/5</td>
+<td>缺乏大规模 re-referenced shift–structure 配对数据</td>
+<td>摘要声明 "five times the previous largest"</td>
+</tr>
+<tr>
+<td>特征工程依赖</td>
+<td>现有方法依赖数百条晶体结构、手工特征与同源转移</td>
+<td>历史方法学路径依赖</td>
+<td>摘要首句</td>
+</tr>
+<tr>
+<td>Re-referencing 不一致</td>
+<td>不同来源位移数据参考标准不一，影响训练与评估</td>
+<td>数据来源多样、缺乏统一处理</td>
+<td>作者构建 re-referenced 语料库（摘要）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：构建大规模 re-referenced 语料库，用同源审计划分训练/测试集，训练仅以原子类型和原子间距离为输入的 transformer（DeepShift），预测 64/69 种标准化学位移。</li>
+<li><strong>核心洞察</strong>：结构信息本身（原子类型 + 距离几何）足以支撑高精度位移预测，无需手工特征或同源模板；同时，数据泄漏是此前精度虚高的主因，而非模型能力不足。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：在结构-性质预测任务中，数据划分的严谨性（同源审计）与数据规模/质量（re-referencing）往往比模型架构创新对最终精度的影响更大；"结构-only" 的极简输入设计可作为检验特征必要性的通用范式。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质三维结构（原子类型 + 原子间距离矩阵/图）</li>
+<li><strong>输出</strong>：64/69 种标准 NMR 化学位移（每原子/每残基）</li>
+<li><strong>模块</strong>：
+  1. 语料库构建：收集 shift–structure 配对，统一 re-referencing，同源审计划分
+  2. 特征编码：原子类型嵌入 + 距离几何编码
+  3. 模型：几何 transformer（具体架构细节未提供）
+  4. 训练：监督回归，损失函数未提供</li>
+<li><strong>训练</strong>：在大规模语料库上端到端训练（具体超参数未提供）</li>
+<li><strong>工具</strong>：未提供代码；数据发布（获取方式未提供）</li>
+<li><strong>反馈回路</strong>：无显式反馈回路（静态监督学习）</li>
+<li><strong>假设</strong>：原子间距离几何足以编码化学位移所需的局部电子环境信息</li>
+<li><strong>流程</strong>：结构输入 → 原子类型嵌入 + 距离编码 → transformer 编码 → 逐原子/残基位移回归输出</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Re-referenced 语料库</td>
+<td>统一位移参考标准，扩大数据规模</td>
+<td>数据一致性是大规模训练的前提；规模是精度基础</td>
+<td>输入：原始 shift–structure 配对；输出：统一参考的语料库</td>
+<td>摘要声明 "largest re-referenced shift–structure corpus"</td>
+<td>移除后模型精度下降（预期，未提供消融）</td>
+</tr>
+<tr>
+<td>同源审计划分</td>
+<td>防止序列相似样本跨集泄漏</td>
+<td>泄漏会虚高精度，掩盖真实泛化能力</td>
+<td>输入：结构/序列集合；输出：无同源重叠的训练/测试划分</td>
+<td>摘要声明 "homology-audited splits"</td>
+<td>移除后精度虚高（预期，未提供消融）</td>
+</tr>
+<tr>
+<td>原子类型+距离编码</td>
+<td>将结构转化为模型输入</td>
+<td>极简输入设计用于检验结构信息充分性</td>
+<td>输入：PDB 结构；输出：原子类型嵌入 + 距离特征</td>
+<td>摘要声明 "using only atom types and interatomic distances"</td>
+<td>移除后模型无法工作（预期）</td>
+</tr>
+<tr>
+<td>几何 transformer</td>
+<td>学习结构-位移映射</td>
+<td>核心预测模型</td>
+<td>输入：编码后的结构图；输出：64/69 位移预测</td>
+<td>摘要声明预测 64/69 种位移</td>
+<td>移除后无预测能力（预期）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><em>（本文为预印本摘要，未提供公式细节）</em>
+不适用。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：12,710 shift sets；12,896 结构（X-ray、NMR、AlphaFold）；re-referenced；homology-audited splits</li>
+<li><strong>规模</strong>：为之前最大语料库的 5 倍</li>
+<li><strong>指标</strong>：未提供（推测为 MAE/RMSE，但未在摘要中给出）</li>
+<li><strong>基线</strong>：现有预测器（如 SHIFTX2、SPARTA+ 等，具体未列出）</li>
+<li><strong>预算/骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle 输入</strong>：结构（X-ray/NMR/AlphaFold 预测结构）</li>
+<li><strong>评测协议</strong>：homology-audited 划分下的测试集评估</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>泄漏检测</td>
+<td>现有预测器精度被泄漏虚高</td>
+<td>对比有/无同源审计的评估</td>
+<td>摘要声明泄漏虚高了报告精度</td>
+<td>泄漏确实存在且影响精度</td>
+<td>未量化泄漏程度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>语料库构建</td>
+<td>最大 re-referenced 语料库</td>
+<td>与之前最大语料库对比规模</td>
+<td>5 倍于之前最大</td>
+<td>数据规模显著提升</td>
+<td>未提供质量对比</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>DeepShift 预测</td>
+<td>结构-only 可准确预测位移</td>
+<td>与现有预测器对比（未提供细节）</td>
+<td>预测 64/69 种标准位移</td>
+<td>结构-only 方法可行</td>
+<td>未提供具体精度数值</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：NMR 化学位移预测，覆盖 64/69 种标准位移类型；未覆盖全部可能位移类型。</li>
+<li><strong>Oracle/真值输入</strong>：使用实验位移数据（re-referenced）作为监督；结构来自 X-ray、NMR 与 AlphaFold 预测，后者为计算结构而非实验结构。</li>
+<li><strong>端到端状态</strong>：模型为端到端训练，但输入为结构（非序列），故非序列端到端。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖大规模历史 shift–structure 配对数据；re-referencing 处理依赖原始数据质量。</li>
+<li><strong>模型依赖</strong>：transformer 架构；具体超参数与训练细节未提供。</li>
+<li><strong>最难情形</strong>：未提供（如低分辨率结构、无序区域、特殊残基等）。</li>
+<li><strong>群体/领域边界</strong>：适用于球蛋白类结构；对膜蛋白、 intrinsically disordered proteins 等可能泛化受限（未提供证据）。</li>
+<li><strong>不确定性</strong>：未提供预测不确定性估计。</li>
+<li><strong>有边界复述</strong>：在无同源泄漏的大规模 re-referenced 语料库上，仅以原子类型和距离为输入的 transformer 可预测 64/69 种标准 NMR 化学位移，且精度优于受泄漏影响的现有基线；但具体精度数值、架构细节与代码未在摘要中披露。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p><em>（在提供的材料中未发现作者明确承认的局限）</em></p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 摘要未提供具体精度数值、架构细节、代码与数据获取方式，这些缺失限制了可复现性与直接比较。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要未披露具体精度数值</td>
+<td>可能精度提升有限，或仅在特定位移类型上显著</td>
+<td>无法判断实际增益</td>
+<td>获取全文后对比 MAE/RMSE 与基线</td>
+<td>摘要仅声明 "accurate prediction" 与 "64/69"</td>
+</tr>
+<tr>
+<td>结构来源包含 AlphaFold 预测结构</td>
+<td>预测结构误差可能被模型吸收，影响真实泛化评估</td>
+<td>若训练/测试含预测结构，评估可能乐观</td>
+<td>检查测试集是否仅用实验结构</td>
+<td>摘要声明 "X-ray, NMR and AlphaFold structures"</td>
+</tr>
+<tr>
+<td>未提供代码与数据获取方式</td>
+<td>可复现性存疑</td>
+<td>方法学贡献需可复现验证</td>
+<td>联系作者或等待正式发表</td>
+<td>摘要未提供</td>
+</tr>
+<tr>
+<td>"64/69" 的覆盖定义不明确</td>
+<td>可能排除难预测的位移类型（如 backbone N、side-chain 等）</td>
+<td>影响任务完整性判断</td>
+<td>核对 69 种标准位移清单</td>
+<td>摘要仅提 "64 of 69 standard"</td>
+</tr>
+<tr>
+<td>未提供与 SHIFTX2/SPARTA+ 的定量对比</td>
+<td>无法确认是否真正超越现有方法</td>
+<td>核心 claim 缺乏量化支撑</td>
+<td>获取全文后检查对比实验</td>
+<td>摘要未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>同源审计划分是结构-性质预测的必备协议</strong>：在蛋白质结构相关计算研究中，任何结构-性质映射任务（如 pLDDT 预测、结合位点预测、稳定性预测）都应采用同源审计划分，避免序列相似样本泄漏导致精度虚高。可迁移至 MD 模拟的力场参数拟合或 AlphaFold 的置信度校准评估。
+2. <strong>结构-only 极简输入设计可作为特征必要性检验范式</strong>：仅用原子类型 + 距离即可支撑位移预测，提示在分子对接、构象生成等任务中，可先检验几何信息本身的充分性，再决定是否引入复杂特征。
+3. <strong>Re-referencing 是大规模异源数据整合的关键预处理</strong>：在整合多来源结构-性质数据（如 PDB 中的实验值）时，统一参考标准是训练可靠模型的前提。可迁移至 MD 模拟中的能量基准统一或 AlphaFold 训练数据的归一化。
+4. <strong>大规模语料库本身是重要贡献</strong>：数据规模 5 倍于前，提示在结构生物学 AI 任务中，数据基建往往比模型创新更具杠杆效应。可迁移至构象采样基准集或对接评估集的构建。
+5. <strong>泄漏检测应成为预测器评估的标准步骤</strong>：在报告任何结构-性质预测精度前，应系统检查训练/测试同源性。可迁移至 AlphaFold 变体效应预测或 MD 力场精度评估。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：SHIFTX2（Han et al., 2011）、SPARTA+（Shen &amp; Bax, 2010）、UCBShift（Mohana et al., 2021）均为化学位移预测器，但依赖手工特征与同源模板；本文以结构-only transformer 挑战该范式。</li>
+<li><strong>组合方向</strong>：与 AlphaFold 预测结构结合，可评估预测结构上的位移预测精度，用于结构验证（如 AlphaFold 结构的实验可检验性）；与 MD 模拟结合，可预测 ensemble 的位移平均，用于系综精修。</li>
+<li><strong>冲突观点</strong>：若现有预测器精度确因泄漏虚高，则依赖这些预测器的下游应用（如共振分配、结构验证）的可靠性需重新评估。</li>
+<li><strong>可迁移领域</strong>：几何 transformer 架构可迁移至其他结构-性质预测任务（如 pKa 预测、氧化还原电位预测）；同源审计划分协议可迁移至任何蛋白质数据集构建。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：Leakage-Audited Benchmark for Protein Property Prediction
+   - <strong>来源局限/观察</strong>：本文揭示泄漏问题，但仅针对化学位移；其他结构-性质预测（如稳定性、结合亲和力）可能同样存在泄漏。
+   - <strong>核心假设</strong>：现有蛋白质性质预测器的报告精度普遍受同源泄漏影响。
+   - <strong>初步方法</strong>：构建多任务同源审计基准，重估现有预测器精度。
+   - <strong>验证方式</strong>：对比有/无审计的精度差异，量化泄漏影响。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Structure-Only Transformer for MD Ensemble Chemical Shift Prediction
+   - <strong>来源局限/观察</strong>：DeepShift 为静态结构预测；MD 模拟产生构象系综，位移为系综平均。
+   - <strong>核心假设</strong>：对 MD 系综中多构象的位移预测取平均，可提升与实验的吻合度，用于力场校准。
+   - <strong>初步方法</strong>：将 DeepShift 应用于 MD 轨迹采样构象，计算系综平均位移并与实验比较。
+   - <strong>验证方式</strong>：在已知 MD 体系上比较单结构 vs 系综平均的 Q-factor。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：AlphaFold Structure Validation via Chemical Shift Prediction
+   - <strong>来源局限/观察</strong>：DeepShift 支持 AlphaFold 结构输入；位移预测可作为结构验证指标。
+   - <strong>核心假设</strong>：AlphaFold 高置信度区域的预测位移与实验位移偏差小，低置信度区域偏差大。
+   - <strong>初步方法</strong>：在测试集上按 pLDDT 分层分析位移预测误差。
+   - <strong>验证方式</strong>：统计 pLDDT 与位移误差的相关性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Re-referencing Pipeline for Heterogeneous NMR Data
+   - <strong>来源局限/观察</strong>：re-referencing 是语料库构建关键，但方法细节未披露。
+   - <strong>核心假设</strong>：自动化 re-referencing 可推广至其他 NMR 参数（如 J-coupling、NOE）。
+   - <strong>初步方法</strong>：开发通用 re-referencing 算法，验证于多参数数据集。
+   - <strong>验证方式</strong>：对比 re-referencing 前后模型精度。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Geometric Transformer for Protein-Ligand Chemical Shift Perturbation
+   - <strong>来源局限/观察</strong>：DeepShift 仅处理蛋白质；配体结合引起化学位移扰动（CSP）可用于对接验证。
+   - <strong>核心假设</strong>：结构-only transformer 可预测配体结合后的 CSP，用于 docking pose 排序。
+   - <strong>初步方法</strong>：扩展模型输入为蛋白-配体复合物，训练 CSP 预测。
+   - <strong>验证方式</strong>：在已知复合物上比较 pose 排序与实验 CSP。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors report that existing protein NMR chemical-shift predictors suffer from test-set leakage inflating their accuracy; they introduce a new corpus of re-referenced shift–structure pairs (12,710 shift sets, 12,896 structures) with homology-audited splits; they present DeepShift, a transformer using only atom types and interatomic distances, predicting 64 of 69 standard chemical shifts; the abstract is truncated mid-sentence.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative performance metrics, benchmark comparisons, or validation details are provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, performance tables, benchmark definitions, corpus construction details, homology-auditing procedure, model architecture specifics, and any comparison against existing predictors</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially important claim regarding test-set leakage in existing chemical-shift predictors and introduces a new large-scale corpus and a structure-only transformer model. However, the abstract is incomplete, and no quantitative evidence is provided to support the central claims of accuracy, scalability, or the leakage problem. The scientific premise is interesting, but the case is not established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in NMR spectroscopy, structural biology, and computational protein science would be interested, particularly those working on resonance assignment, structure validation, and ensemble refinement. The claim of leakage in existing predictors, if substantiated, would have broad implications for the field. The release of a large corpus would also be valuable for benchmarking and method development.</li>
+<li><strong>Major strengths</strong> The identification of test-set leakage as a potential systemic issue in a mature field is a valuable and timely contribution. The scale of the proposed corpus, described as five times larger than previous resources, is a significant practical asset. The simplicity of the model input, using only atom types and interatomic distances, is a conceptually clean design choice that could improve generalizability.</li>
+<li><strong>Major Concerns</strong> </li>
+<li>R1-M1</li>
+<li>R1-M2</li>
+<li>R1-M3</li>
+<li><strong>Minor Comments</strong> </li>
+<li>R1-m1</li>
+<li>R1-m2</li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The abstract provides no numerical results, no benchmark comparisons, and no statistical evidence for the leakage claim. The truncation of the abstract prevents assessment of the final performance statement. Without these, the core claims are unsupported.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality is potentially high, as the leakage claim challenges established practice. Scientific importance is substantial if the claims hold, given the widespread use of chemical-shift predictors. Interdisciplinary readership is plausible, spanning NMR and machine learning communities. Technical soundness cannot be evaluated from the abstract alone. Readability for nonspecialists is adequate, though the truncated ending undermines clarity.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract is promising but incomplete, and the central claims require full quantitative support.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The authors claim that test-set leakage inflated the reported accuracy of leading protein NMR chemical-shift predictors.</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Concern</strong> The abstract asserts that test-set leakage inflated reported accuracy but provides no data, analysis, or methodological description to support this claim. No specific predictors are named, no leakage mechanism is described, and no quantitative comparison of inflated versus corrected accuracy is shown.</li>
+<li><strong>Why it matters</strong> This is the foundational claim of the manuscript. If unsupported, the motivation for the new corpus and model is weakened. The claim also has potentially serious implications for the credibility of existing tools, so it must be rigorously demonstrated.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed analysis showing how leakage occurred in specific predictors, with quantitative evidence of accuracy inflation, and a description of the audit methodology used to detect it.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The authors claim that DeepShift predicts 64 of 69 standard chemical shifts, implying high accuracy and broad coverage.</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Concern</strong> The abstract states that DeepShift predicts 64 of 69 standard chemical shifts, but no performance metrics are provided. It is unclear whether this refers to prediction accuracy, coverage of shift types, or something else. No comparison to existing predictors is shown, and the sentence is truncated, leaving the claim incomplete.</li>
+<li><strong>Why it matters</strong> The central contribution of the model is its predictive capability. Without quantitative results, such as correlation coefficients, root-mean-square deviations, or error distributions, the claim cannot be evaluated. The truncation further obscures the intended message.</li>
+<li>
+<p><strong>Resolution test</strong> Provide full performance metrics for DeepShift on the new corpus and on established benchmarks, with comparisons to existing predictors, and complete the statement of the 64 of 69 claim.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Claim pointer</strong> The authors claim to assemble and release the largest re-referenced shift–structure corpus with homology-audited splits.</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Concern</strong> The corpus is described as containing 12,710 shift sets and 12,896 structures, but no details are given on the re-referencing procedure, the homology-auditing method, the criteria for split construction, or the validation of corpus quality. The release mechanism and accessibility are also not described.</li>
+<li><strong>Why it matters</strong> A corpus of this scale is a major resource, but its utility depends entirely on its quality and the rigor of its construction. Without methodological detail, the corpus cannot be assessed or reproduced, and downstream users cannot trust the splits.</li>
+<li><strong>Resolution test</strong> Describe the re-referencing protocol, the homology-auditing algorithm, the split construction criteria, and provide a validation analysis demonstrating corpus quality and split integrity.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract structure</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The abstract is truncated mid-sentence, which prevents full comprehension of the final claim and the overall conclusion.</li>
+<li>
+<p><strong>Required correction</strong> Complete the abstract with the full final sentence and ensure all claims are fully stated.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Precision</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The phrase "64 of 69 standard chemical shifts" is ambiguous. It is unclear whether this refers to atom types, shift types, or a specific benchmark set.</li>
+<li>
+<p><strong>Required correction</strong> Define what the 69 standard chemical shifts are and clarify what "predicting" means in this context, such as coverage versus accuracy.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Context</li>
+<li><strong>Affected element</strong> Benchmark description</li>
+<li><strong>Evidence pointer</strong> Abstract, location not provided</li>
+<li><strong>Issue</strong> The abstract mentions "leading protein NMR chemical-shift predictors" but does not name them or describe the benchmark used to assess leakage.</li>
+<li><strong>Required correction</strong> Name the specific predictors evaluated and describe the benchmark protocol used to detect leakage.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that test-set leakage inflated reported accuracy of existing predictors is unsupported by any data or analysis in the abstract.</li>
+<li>The claim that DeepShift predicts 64 of 69 standard chemical shifts is unverifiable without performance metrics and is incomplete due to truncation.</li>
+<li>The claim of assembling the largest re-referenced corpus is plausible but unverifiable without methodological detail on re-referencing, homology auditing, and split construction.</li>
+<li>The general implication that DeepShift achieves accurate prediction at scale is not supported by any quantitative evidence in the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

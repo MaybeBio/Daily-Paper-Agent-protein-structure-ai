@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to methods, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors propose MVP-DBP, an alignment-free multi-view protein language model framework for DNA-binding protein identification, integrating ESM-2, ProtBert, and ProtT5 representations via a learnable fusion module and a Transformer encoder. They report an MCC of 0.6894 on a homology-reduced independent test set and state that attention analysis and structural mapping show modest alignment with known DNA-binding features.
+- **Visible evidence base** Abstract text only; no quantitative comparisons, dataset descriptions, or methodological details are provided beyond those summarized above
+- **Missing materials affecting confidence** Full methods, dataset construction and split details, baseline comparisons, hyperparameter settings, attention analysis methodology, structural mapping procedure, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and timely approach to DNA-binding protein prediction using protein language models, an area of active interest. However, the evidence provided is insufficient to evaluate the technical soundness, the validity of the performance claims, or the novelty relative to existing multi-view and language model-based predictors. The reported MCC of 0.6894 is presented without context such as baseline performance, dataset size, or variance, and the attention analysis claim is qualitative and lacks supporting detail. The case for the method's effectiveness is not established from the supplied material.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein function prediction, particularly those developing alignment-free predictors for nucleic acid-binding proteins. Researchers applying protein language models to downstream prediction tasks would also find the multi-view fusion approach relevant. The potential for fast inference without MSA or structure dependence may appeal to those seeking scalable genome-scale annotation tools.
+- **Major strengths** The motivation is clear and addresses a genuine limitation of existing methods, namely the computational cost of MSA-based approaches and the dependency of structure-based methods on structure availability. The multi-view fusion of three established protein language models is a reasonable design choice that leverages complementary representation levels. The alignment-free inference property is a practical advantage worth highlighting.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "MVP-DBP reaches an MCC of 0.6894 and delivers competitive performance across most metrics without explicit evolutionary profile generation"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The performance claim is presented as a single MCC value with no comparison to baseline methods, no indication of dataset composition or size, and no measure of variability or statistical significance. The phrase "competitive performance across most metrics" is vague and does not specify which metrics, against which methods, or under what conditions.
+  - **Why it matters** Without a clear comparative context, the reported MCC cannot be interpreted as evidence of superiority or even parity with existing predictors. The absence of baseline numbers and dataset details prevents any assessment of whether the method is genuinely competitive or whether the result is an artifact of dataset construction or evaluation protocol.
+  - **Resolution test** Provide a table comparing MVP-DBP against at least three established DBP predictors on the same homology-reduced test set, including MCC, AUC, sensitivity, specificity, and precision. Report dataset size, sequence identity threshold used for homology reduction, and standard deviations or confidence intervals across multiple runs or cross-validation folds.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "quantitative attention analysis and structural mapping indicate that high-attention regions show modest alignment with known DNA-binding features"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The claim of "modest alignment" is qualitative and unsupported by any quantitative measure. No details are given on how attention was aggregated, how DNA-binding features were defined, how structural mapping was performed, or what statistical test was used to assess alignment.
+  - **Why it matters** This claim is presented as supporting evidence for the model's interpretability and biological relevance. Without a defined metric and statistical framework, "modest alignment" could range from trivially above chance to substantively meaningful, and the reader cannot judge which. The claim as stated is not falsifiable from the provided information.
+  - **Resolution test** Define a quantitative alignment score, such as the area under the ROC curve for attention weights versus annotated DNA-binding residues, and report the value with a null distribution or permutation-based p-value. Describe the structural mapping procedure and the source of DNA-binding feature annotations.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Originality
+  - **Claim pointer** "we propose a multi-view protein language model-based predictor for DNA-binding proteins (MVP-DBP), an alignment-free framework"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not situate the proposed method within the existing literature on protein language model-based DBP predictors. Multiple such methods have been published in recent years, and the specific contribution of MVP-DBP, beyond combining three models with a Transformer encoder, is not articulated.
+  - **Why it matters** The novelty claim is central to the manuscript's contribution. If similar multi-view or ensemble language model approaches have already been reported for DBP prediction, the incremental value of this work may be limited. The abstract does not provide enough information to assess this.
+  - **Resolution test** In the full manuscript, include a comparative discussion of at least five recent language model-based DBP predictors, explicitly stating what architectural or methodological elements are new in MVP-DBP and demonstrating an advantage over these methods in the experimental section.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract background section
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "conventional sequence-based predictors frequently suffer from limited representation capacity" is not defined. A nonspecialist reader may not understand what "representation capacity" means in this context.
+  - **Required correction** Briefly clarify that this refers to the limited ability of one-hot or handcrafted feature encodings to capture evolutionary and structural information from sequence alone.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Model architecture description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that the fusion module is "learnable" but does not describe its form, such as whether it is attention-based, a weighted sum, or a more complex network. The Transformer encoder's role is stated but not its size or configuration.
+  - **Required correction** Provide one sentence in the abstract or methods specifying the fusion module architecture and the Transformer encoder dimensions, such as number of layers, hidden size, and number of attention heads.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interdisciplinary readership
+  - **Affected element** Abstract results section
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The MCC value is reported without explaining what MCC measures or why it is an appropriate metric for this task. Readers from outside machine learning may not know the scale or interpretation of MCC.
+  - **Required correction** Add a brief parenthetical explanation, such as "Matthews correlation coefficient, a balanced measure ranging from -1 to 1, where 1 indicates perfect prediction."
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The performance claim lacks comparative context and statistical grounding, and the interpretability claim is not quantitatively supported. Both must be resolved with concrete data and analysis before the method's effectiveness can be assessed.
+- **Assessment against Nature-style criteria** Originality: Not assessable from the abstract alone; the multi-view fusion concept is plausible but its novelty relative to existing language model-based DBP predictors is unclear. Scientific importance: The problem is relevant, and an alignment-free, fast predictor would be useful, but the abstract does not demonstrate that MVP-DBP achieves this in a way that advances the field. Interdisciplinary readership: The topic bridges machine learning and molecular biology, and the abstract is largely accessible, though some terms need clarification. Technical soundness: Not established; the reported results lack comparative baselines, dataset details, and statistical measures. Readability for nonspecialists: Generally clear, but the abstract assumes familiarity with protein language models and evaluation metrics.
+- **Recommendation posture** Currently not established from the provided evidence. The approach is promising in principle, but the abstract does not provide sufficient information to evaluate the method's validity or contribution. A supportive recommendation would require the full manuscript to address the blocking concerns regarding comparative performance and quantitative interpretability analysis.
+
+## Risk / unsupported claims
+- The claim that MVP-DBP "delivers competitive performance across most metrics" is unsupported because no baseline comparisons or metric-specific values are provided.
+- The claim that high-attention regions show "modest alignment with known DNA-binding features" is unsupported because no quantitative measure or statistical test is described.
+- The implicit claim that the multi-view fusion of ESM-2, ProtBert, and ProtT5 is beneficial is not assessable without an ablation study.
+- The claim that the method is "efficient" during inference is plausible but not quantified; no runtime or resource comparison is provided.

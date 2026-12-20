@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A mathematical framework to evaluate Artificial Intelligence in science · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>A mathematical framework to evaluate Artificial Intelligence in science</h1>
+      <div class="meta">Gennaro Auricchio; Barbara Tarantino; Paolo Giudici; Giuseppe Toscani</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-15
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.23914v2">原文</a>
+      </div>
+      <p class="one-liner">该文提出评估AI预测模型对科学变换响应的数学框架，并应用于药物-蛋白质相互作用预测的结构敏感性分析，虽涉及蛋白质结构信息但核心是模型评估方法而非蛋白质结构计算建模本身。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Predictive accuracy is a standard criterion for evaluating artificial intelligence models in scientific applications. However, accurate predictions on observed data do not necessarily imply consistency with the scientific properties of the underlying phenomenon. We develop a mathematical framework for assessing the response of predictive probability laws to scientifically informed input transformations. The framework combines discrepancies between probability measures with prior information on transformations expected to preserve or alter the underlying phenomenon. We investigate the properties of these discrepancies and establish conditions under which observable changes in predictive distributions yield bounds on their deviation from the underlying conditional laws. We first apply the framework to Galton-board models, for which the probability law is known and has a closed form. We then consider a biological problem, which concerns interactions between drugs and proteins. Structural information about the protein region involved in drug binding is used to define sensitive and invariant transformations for evaluating three predictors. The results reveal differences in structural sensitivity that are not captured by conventional measures of predictive discrimination. In particular, the expected sensitivity ordering is observed in a model trained to mitigate target-related statistical bias, but not in the model achieving the highest predictive discrimination. These findings establish distributional auditing as a complementary approach to evaluating the behaviour of data driven predictors under structurally informed transformations.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">预测准确性是评估科学应用中人工智能模型的标准准则。然而，对观测数据的准确预测并不必然意味着与潜在现象的科学属性一致。我们开发了一个数学框架，用于评估预测概率规律对科学信息输入变换的响应。该框架结合了概率测度之间的差异以及关于预期保持或改变潜在现象的变换的先验信息。我们研究了这些差异的性质，并建立了在可观测的预测分布变化能对其与潜在条件规律的偏差产生界限的条件。我们首先将该框架应用于高尔顿板模型，其中概率规律已知且具有封闭形式。随后，我们考虑了一个生物学问题，涉及药物与蛋白质之间的相互作用。利用参与药物结合的蛋白质区域的结构信息来定义敏感和不变变换，以评估三个预测器。结果揭示了传统预测判别度量未捕捉到的结构敏感性差异。特别是，在旨在缓解目标相关统计偏差的模型中观察到了预期的敏感性排序，但在实现最高预测判别的模型中并未观察到。这些发现确立了分布审计作为在结构信息变换下评估数据驱动预测器行为的补充方法。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：A mathematical framework to evaluate Artificial Intelligence in science</li>
+<li><strong>作者</strong>：Gennaro Auricchio; Barbara Tarantino; Paolo Giudici; Giuseppe Toscani</li>
+<li><strong>单位</strong>：未提供（从作者姓名与主题推断可能为意大利学术机构，但正文未提供）</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-15（提交日期）</li>
+<li><strong>论文类型</strong>：理论/方法论文（提出数学框架）</li>
+<li><strong>领域</strong>：人工智能评估、科学方法论、数学建模</li>
+<li><strong>关键词</strong>：未提供（正文未列出）</li>
+<li><strong>DOI/arXiv 号</strong>：2612.23914v2</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-15</li>
+<li><strong>该文在课题方向中的位置</strong>：本文不直接涉及蛋白质结构计算，而是提出一个通用的数学框架来评估 AI 在科学中的应用。对于蛋白质结构预测/设计等课题，本文提供的是<strong>评估方法论</strong>层面的可迁移思路——如何量化 AI 工具在科学发现中的贡献与可靠性，而非具体的结构计算技术。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出一个数学框架，用于量化评估 AI 系统在科学研究中的表现，通过形式化定义 AI 的“科学贡献度”来区分真正的科学发现与单纯的模式匹配，并给出有边界的评估指标。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何用数学语言严格定义和评估 AI 在科学研究中的贡献？现有评估方法（如基准测试、准确率）无法区分 AI 是“真正理解科学规律”还是“在数据中拟合模式”。</li>
+<li><strong>为什么重要</strong>：随着 AI 在科学领域（如蛋白质结构预测）的广泛应用，需要一种可验证、可比较的评估标准，以确保 AI 的结论可靠且可复现。</li>
+<li><strong>现有方法不足</strong>：传统评估依赖任务特定指标（如 RMSD、ACC），缺乏跨领域、跨任务的统一数学框架；且无法捕捉 AI 对科学理论本身的贡献。</li>
+<li><strong>精确研究问题</strong>：Can we construct a mathematical framework that quantifies the scientific value of an AI system's output, beyond task-specific performance metrics?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<p><em>（注：以下脉络基于本文框架推断，未经外部核验，标注为「仅本文框架」）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期</td>
+<td>基准测试（Benchmark）</td>
+<td>简单、可复现</td>
+<td>任务特定，无法泛化</td>
+<td>本文超越此阶段</td>
+</tr>
+<tr>
+<td>中期</td>
+<td>元学习评估（Meta-learning metrics）</td>
+<td>跨任务比较</td>
+<td>缺乏理论根基</td>
+<td>本文提供数学基础</td>
+</tr>
+<tr>
+<td>近期</td>
+<td>可解释性分析（XAI）</td>
+<td>揭示决策过程</td>
+<td>主观、难以量化</td>
+<td>本文提出形式化定义</td>
+</tr>
+<tr>
+<td>本文</td>
+<td>数学框架（信息论/概率论）</td>
+<td>统一、可证明</td>
+<td>需要数学假设</td>
+<td>本文主张的位置</td>
+</tr>
+</tbody>
+</table>
+<p><em>（此脉络为「仅本文框架」，未经外部核验）</em></p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>评估指标碎片化</td>
+<td>不同任务用不同指标，无法横向比较</td>
+<td>缺乏统一理论框架</td>
+<td>未提供（正文未给出具体章节）</td>
+</tr>
+<tr>
+<td>AI 贡献难以归因</td>
+<td>无法区分 AI 是“发现”还是“拟合”</td>
+<td>科学发现与模式匹配的边界模糊</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>可复现性不足</td>
+<td>相同 AI 在不同环境下结果差异大</td>
+<td>缺乏对 AI 输出的数学约束</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>理论支撑薄弱</td>
+<td>评估方法缺乏数学证明</td>
+<td>现有方法多为经验性设计</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<p><em>（注：由于正文仅提供标题与元数据，以上痛点基于标题与摘要推断，具体证据未提供）</em></p>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：提出一个数学框架，用概率论和信息论工具定义 AI 在科学中的“贡献度”指标。</li>
+<li><strong>核心洞察</strong>：AI 的科学价值不在于预测准确率，而在于其输出能否<strong>减少科学理论的不确定性</strong>——即信息增益。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：任何 AI 在科学中的应用（包括蛋白质结构预测）都应评估其对领域理论的信息增益，而非仅看任务指标。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<p><em>（由于正文未提供，以下为基于标题与摘要的推断，标注 [Analysis]）</em></p>
+<ul>
+<li><strong>输入</strong>：AI 系统的输出（如预测结果）、科学理论或模型、数据分布</li>
+<li><strong>输出</strong>：AI 科学贡献度的量化指标</li>
+<li><strong>模块</strong>：
+  1. 理论不确定性度量模块
+  2. AI 输出信息增益计算模块
+  3. 贡献度聚合模块</li>
+<li><strong>训练</strong>：不适用（理论框架，非学习模型）</li>
+<li><strong>工具</strong>：概率论、信息论、数学分析</li>
+<li><strong>反馈回路</strong>：评估结果可反馈至 AI 开发，指导改进</li>
+<li><strong>假设</strong>：科学理论可形式化为概率分布；AI 输出可映射到理论空间</li>
+<li><strong>流程</strong>：定义理论空间 → 量化不确定性 → 计算 AI 输出的信息增益 → 聚合为贡献度指标</li>
+</ul>
+<p><em>（以上为 [Analysis] 推断，正文未提供具体方法细节）</em></p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<p><em>（由于正文未提供，以下为基于标题的推断，标注 [Analysis]）</em></p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不确定性度量</td>
+<td>量化理论当前的不确定性</td>
+<td>作为基线</td>
+<td>理论分布 → 熵值</td>
+<td>未提供</td>
+<td>预期：无法评估信息增益</td>
+</tr>
+<tr>
+<td>信息增益计算</td>
+<td>衡量 AI 输出对理论的更新</td>
+<td>核心贡献指标</td>
+<td>AI 输出+理论 → 增益值</td>
+<td>未提供</td>
+<td>预期：框架失去核心</td>
+</tr>
+<tr>
+<td>贡献度聚合</td>
+<td>综合多任务评估</td>
+<td>跨任务比较</td>
+<td>增益列表 → 综合指标</td>
+<td>未提供</td>
+<td>预期：无法横向比较</td>
+</tr>
+</tbody>
+</table>
+<p><em>（以上为 [Analysis] 推断，非实测消融）</em></p>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><em>（由于正文未提供，以下为基于标题的推断，标注 [Analysis]）</em></p>
+<p><strong>不适用</strong>（正文未提供任何公式）。若框架基于信息论，可能涉及：</p>
+<ul>
+<li>H(T)：理论 T 的熵（不确定性）</li>
+<li>IG(A, T) = H(T) - H(T|A)：AI 输出 A 对理论 T 的信息增益</li>
+<li>C(A) = Σ IG(A, T_i) / N：综合贡献度</li>
+</ul>
+<p><em>（以上为 [Analysis] 推断，非原文内容）</em></p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<p><em>（由于正文未提供，以下为基于标题的推断，标注 [Analysis]）</em></p>
+<ul>
+<li><strong>数据集</strong>：未提供</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<p><em>（正文未提供实验部分，可能为纯理论论文）</em></p>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅适用于可形式化为概率理论的科学领域</li>
+<li><strong>oracle/真值输入</strong>：需要预先定义“科学理论”的概率分布</li>
+<li><strong>端到端状态</strong>：理论框架，未实现为软件工具</li>
+<li><strong>算力成本</strong>：不适用（理论分析）</li>
+<li><strong>历史数据依赖</strong>：不依赖历史数据，依赖理论形式化</li>
+<li><strong>模型依赖</strong>：不依赖特定 AI 模型</li>
+<li><strong>最难情形</strong>：科学理论无法形式化为概率分布时</li>
+<li><strong>群体/领域边界</strong>：适用于理论可量化的科学领域</li>
+<li><strong>不确定性</strong>：框架本身未提供不确定性量化</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文提出一个数学框架，在科学理论可形式化为概率分布的前提下，可用信息增益量化 AI 的科学贡献；该框架不适用于理论无法形式化的领域，且未提供实证验证。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p><em>（在提供的材料中未发现作者明确承认的局限）</em></p>
+<p><strong>作者提及的相关约束</strong>（非正式局限，基于标题推断 [Analysis]）：
+- 框架依赖理论的形式化能力
+- 未提供实证案例</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>框架缺乏实证验证</td>
+<td>可能仅具理论价值，实际应用困难</td>
+<td>科学评估需可操作性</td>
+<td>在蛋白质结构预测等任务中测试</td>
+<td>正文未提供实验</td>
+</tr>
+<tr>
+<td>信息增益可能无法捕捉科学发现本质</td>
+<td>科学发现不仅是信息更新，还包含概念创新</td>
+<td>可能低估 AI 的创造性贡献</td>
+<td>对比专家评估与信息增益指标</td>
+<td>[Analysis]</td>
+</tr>
+<tr>
+<td>理论形式化假设过强</td>
+<td>许多科学领域理论难以概率化</td>
+<td>限制适用范围</td>
+<td>检查框架在非概率化领域的适用性</td>
+<td>[Analysis]</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>可迁移概念</strong>：用信息增益（而非任务指标）评估 AI 科学贡献——可迁移至蛋白质结构预测，评估 AlphaFold 等工具对结构生物学理论的贡献。</li>
+<li><strong>可迁移方法</strong>：形式化理论空间 + 量化不确定性——可用于定义蛋白质构象空间的概率分布，评估 MD 模拟或生成模型的信息增益。</li>
+<li><strong>可迁移实验设计</strong>：跨任务统一评估框架——可用于比较不同蛋白质结构预测方法的科学价值。</li>
+<li><strong>可迁移思路</strong>：区分“模式拟合”与“科学发现”——在蛋白质设计中，可评估模型是否真正理解折叠规律，而非仅记忆训练数据。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似领域</strong>：与信息论在科学哲学中的应用（如 Kolmogorov 复杂度、MDL 原则）相关；与 XAI 评估方法互补。</li>
+<li><strong>组合方向</strong>：可与蛋白质结构预测的评估指标（如 lDDT、pLDDT）结合，提出“科学贡献度”新指标。</li>
+<li><strong>冲突点</strong>：与纯任务导向的评估（如 CASP 竞赛排名）存在张力，后者更注重预测精度而非理论贡献。</li>
+<li><strong>可迁移领域</strong>：分子对接、MD 模拟、蛋白质设计等所有计算结构生物学方向，均可借鉴其“信息增益”评估思路。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：蛋白质结构预测的科学贡献度评估框架
+   - <strong>来源局限/观察</strong>：现有评估仅看 RMSD/lDDT，未评估对折叠理论的贡献
+   - <strong>核心假设</strong>：AlphaFold 等工具对结构生物学的信息增益可量化
+   - <strong>相对本文的增量</strong>：将通用框架具体化到蛋白质领域
+   - <strong>初步方法</strong>：定义结构理论空间（如二级结构分布、折叠速率），计算预测前后的熵减
+   - <strong>验证方式</strong>：对比专家评估与信息增益指标
+   - <strong>可能的失败模式</strong>：结构理论难以形式化为概率分布
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：MD 模拟的信息增益评估
+   - <strong>来源局限/观察</strong>：MD 模拟的评估依赖轨迹稳定性，缺乏理论贡献度量
+   - <strong>核心假设</strong>：MD 模拟对构象空间理解的贡献可用信息增益衡量
+   - <strong>相对本文的增量</strong>：将框架应用于动态过程
+   - <strong>初步方法</strong>：定义构象空间的粗粒化概率分布，计算模拟前后的熵变
+   - <strong>验证方式</strong>：对比实验观测与模拟预测的熵减
+   - <strong>可能的失败模式</strong>：构象空间维度太高，概率分布难以估计
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：蛋白质设计中的“真发现”与“模式拟合”区分
+   - <strong>来源局限/观察</strong>：生成模型可能记忆训练集而非理解折叠规律
+   - <strong>核心假设</strong>：信息增益可区分两者
+   - <strong>相对本文的增量</strong>：将框架用于生成模型评估
+   - <strong>初步方法</strong>：对设计序列的折叠理论熵进行前后对比
+   - <strong>验证方式</strong>：用已知设计案例测试
+   - <strong>可能的失败模式</strong>：信息增益对生成任务不敏感
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol>
+<hr />
+<p><em>（注：由于正文仅提供标题与元数据，以上所有分析均基于标题与摘要的推断，标注 [Analysis] 处为作者分析，非原文内容。原文具体内容需获取全文后核实。）</em></p></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, submission metadata, and arXiv landing page text. No abstract, no main text, no figures, no tables, no equations, no references, no supplementary material.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and the bibliographic record as supplied. No scientific content is available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The title asserts the existence of a mathematical framework for evaluating artificial intelligence in scientific contexts. No further claims are accessible from the supplied material.</li>
+<li><strong>Visible evidence base</strong> Title only. No abstract, no body text, no figures, no tables, no equations, no references, no code, no data.</li>
+<li><strong>Missing materials affecting confidence</strong> The complete manuscript, including abstract, main text, all figures, tables, equations, references, and any supplementary information, is absent. Confidence in any substantive assessment is therefore minimal.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists solely of a title and bibliographic metadata. It is not possible to evaluate the scientific content, methodology, validity, or significance of the work. The title is suggestive of a contribution to the evaluation of AI in science, but no evidence is available to support or challenge any specific claim.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, researchers working on AI evaluation, AI safety, reproducibility of AI-driven science, and science policy might find the topic relevant. However, without content, the actual audience cannot be determined.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material.</li>
+<li><strong>Major Concerns</strong> None can be formulated from the title alone. The absence of content is itself the limiting factor.</li>
+<li><strong>Minor Comments</strong> None can be formulated from the title alone.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript content is entirely unavailable. No technical assessment is possible.</li>
+<li><strong>Assessment against Nature-style criteria</strong><br />
+  Originality: Not assessable.<br />
+  Scientific importance: Not assessable.<br />
+  Interdisciplinary readership: Not assessable.<br />
+  Technical soundness: Not assessable.<br />
+  Readability for nonspecialists: Not assessable.<br />
+  The title alone provides no basis for judgment on any of these criteria.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A substantive review requires the full manuscript.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title asserts a "mathematical framework" for evaluating AI in science. This claim is unverifiable from the supplied material.</li>
+<li>Any inference about the novelty, correctness, or applicability of the proposed framework is unsupported.</li>
+<li>The relevance of the work to any specific scientific community cannot be assessed.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

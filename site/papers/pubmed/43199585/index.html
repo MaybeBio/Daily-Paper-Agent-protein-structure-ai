@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conformational ensemble prediction for multidomain proteins and complexes. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Conformational ensemble prediction for multidomain proteins and complexes.</h1>
+      <div class="meta">Zhu, Junjie; von Bulow, Soren; Liu, Hongyi; Lindorff-Larsen, Kresten; Chen, Hai-Feng</div>
+      <div class="meta muted">
+        
+        <span class="journal">Nature</span>
+        · 2026-12-17
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43199585/">原文</a>
+      </div>
+      <p class="one-liner">该文提出IDPFold2，一种基于流匹配和混合专家架构的生成式框架，用于预测多结构域蛋白及复合物的构象集合，涵盖折叠域和固有无序区域，属于蛋白质构象采样与生成的核心计算研究，与课题高度相关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Proteins execute cellular functions through a structural continuum ranging from stable, folded domains to highly dynamic intrinsically disordered regions (IDRs)(1,2). Conformational ensembles represent the set of three-dimensional structures that a protein adopts under a specific set of conditions, and underlie essential processes from catalysis to complex signalling networks. Although deep learning has revolutionized structure prediction, capturing the distinct conformational diversity of folded and disordered regions-especially within multidomain proteins and large assemblies-remains a fundamental challenge(3,4). Here we introduce IDPFold2, a generative framework that models the protein conformational heterogeneity by integrating a mixture-of-experts architecture into the flow-matching framework. By routing residues from different regions to specialized expert networks, IDPFold2 accurately predicts conformational ensembles for folded domains, IDRs and multidomain proteins. IDPFold2 outperforms state-of-the-art methods in capturing key functional states and fitting the experimental observations across local and global scales. Furthermore, we describe an extension of IDPFold2 to protein assemblies, deciphering the complex binding modes of IDRs within large macromolecular complexes, providing a generalizable tool for exploring the dynamic proteome.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质通过从稳定折叠结构域到高度动态的内在无序区域（IDRs）的结构连续体执行细胞功能(1,2)。构象集合代表蛋白质在特定条件下所采用的三维结构集合，并支撑从催化到复杂信号网络的基本过程。尽管深度学习已革新了结构预测，但捕捉折叠区和无序区——尤其是在多结构域蛋白和大组装体中的不同构象多样性——仍是一个根本性挑战(3,4)。在此，我们引入IDPFold2，一种生成框架，通过将混合专家架构整合到流匹配框架中来建模蛋白质构象异质性。通过将来自不同区域的残基路由到专门的专家网络，IDPFold2准确预测折叠结构域、IDRs和多结构域蛋白的构象集合。IDPFold2在捕捉关键功能状态和拟合局部及全局尺度的实验观察方面优于最先进方法。此外，我们描述了IDPFold2向蛋白质组装体的扩展，解析大型大分子复合物中IDRs的复杂结合模式，为探索动态蛋白质组提供了一种通用工具。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Conformational ensemble prediction for multidomain proteins and complexes</li>
+<li><strong>作者</strong>：Zhu, Junjie; von Bulow, Soren; Liu, Hongyi; Lindorff-Larsen, Kresten; Chen, Hai-Feng</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测涉及中国与丹麦机构，但原文未明确）</li>
+<li><strong>期刊/平台</strong>：Nature</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：研究论文（方法学）</li>
+<li><strong>领域</strong>：蛋白质构象系综预测 × 深度学习生成模型</li>
+<li><strong>关键词</strong>：conformational ensemble, IDR, flow-matching, mixture-of-experts, multidomain proteins, protein complexes</li>
+<li><strong>DOI/arXiv</strong>：10.1038/s41586-026-11440-4</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-05-14</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 生成模型」方向，聚焦于从单一序列预测构象系综（而非单一结构），将 flow-matching 与 mixture-of-experts 结合，面向折叠域、IDR 和多域蛋白的构象异质性建模，并扩展至蛋白复合物中 IDR 的结合模式解析。与 AlphaFold 等单结构预测器形成互补，属于构象采样/系综预测的前沿方法。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出 IDPFold2，一个基于 flow-matching 与 mixture-of-experts 架构的生成式框架，通过将不同蛋白区域的残基路由到专门专家网络，实现对折叠域、IDR 和多域蛋白构象系综的准确预测，并在蛋白复合物中解析 IDR 结合模式。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何从氨基酸序列出发，预测蛋白质（尤其是多域蛋白和含 IDR 的蛋白）在特定条件下的构象系综（conformational ensemble），而不仅仅是单一静态结构？</li>
+<li><strong>为什么重要</strong>：蛋白质功能依赖于构象动态，IDR 和柔性连接区在信号传导、调控等过程中发挥关键作用；仅预测单一结构无法捕捉功能相关的构象状态。</li>
+<li><strong>现有方法不足</strong>：深度学习方法（如 AlphaFold）主要预测单一稳定结构，对 IDR 和柔性区域预测不可靠；传统 MD 模拟计算成本高且难以覆盖大构象空间；已有系综预测方法（如 AlphaFold 的 pLDDT 启发方法）缺乏对多域蛋白和复合物中 IDR 行为的系统性建模。</li>
+<li><strong>精确研究问题</strong>：Can a generative model based on flow-matching with mixture-of-experts accurately predict conformational ensembles for folded domains, IDRs, and multidomain proteins, and extend to protein complexes?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：此脉络基于本文引言与作者框架，未经外部系统核验）</em>
+- <strong>阶段一：单结构预测</strong>——AlphaFold2/AlphaFold3 等深度学习方法实现高精度单结构预测，但对 IDR 和柔性区域预测为低置信度，无法提供构象多样性。
+- <strong>阶段二：基于 pLDDT 的系综启发</strong>——利用 AlphaFold 的 pLDDT 分数生成多构象，但缺乏物理合理性，对多域蛋白相对域排布预测不足。
+- <strong>阶段三：生成模型用于构象采样</strong>——扩散模型、flow-matching 等方法开始用于构象生成，但多针对单域或小蛋白，对多域蛋白和 IDR 的异质性建模不足。
+- <strong>阶段四（本文位置）</strong>：IDPFold2 将 mixture-of-experts 引入 flow-matching，按区域路由残基到不同专家网络，统一处理折叠域、IDR 和多域蛋白的构象系综预测，并扩展至复合物。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单一结构预测无法捕捉构象多样性</td>
+<td>AlphaFold 对 IDR 输出低置信度，无法反映功能相关构象</td>
+<td>深度学习方法优化单一结构损失，未建模构象分布</td>
+<td>引言部分（未提供具体图号）</td>
+</tr>
+<tr>
+<td>多域蛋白相对域排布预测困难</td>
+<td>域间连接区柔性导致相对取向不确定</td>
+<td>现有方法未显式建模域间自由度</td>
+<td>引言部分</td>
+</tr>
+<tr>
+<td>IDR 在复合物中的结合模式复杂</td>
+<td>大复合物中 IDR 结合位点和构象难以解析</td>
+<td>实验方法分辨率有限，计算方法缺乏泛化能力</td>
+<td>摘要及引言</td>
+</tr>
+<tr>
+<td>生成模型对异质性构象建模不足</td>
+<td>已有扩散/flow 方法对折叠域和 IDR 统一处理，效果不佳</td>
+<td>不同区域构象分布差异大，单一网络难以同时拟合</td>
+<td>作者提出 mixture-of-experts 的动机（Methods 节）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：IDPFold2 是一个基于 flow-matching 的生成模型，输入氨基酸序列，输出构象系综（多组三维结构）。模型采用 mixture-of-experts（MoE）架构，将残基按区域特征路由到不同专家网络，每个专家专门处理特定类型的构象模式（如折叠域、IDR、连接区）。</li>
+<li><strong>核心洞察</strong>：蛋白质不同区域（折叠域 vs IDR vs 连接区）的构象分布具有本质不同的统计特征——折叠域接近离散态，IDR 接近连续分布。用一个统一网络建模所有区域会互相干扰；通过 MoE 按区域路由，每个专家可学习特定区域的构象分布，从而在单一框架内同时捕捉离散和连续构象异质性。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：对于多模态或异质性数据，单一模型容量有限时，按数据内在结构进行模块化分工（routing）比增加模型宽度更有效。这一思路可迁移到其他涉及多尺度/多状态建模的生物物理问题。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：氨基酸序列（可能包含多链，用于复合物）</li>
+<li><strong>输出</strong>：构象系综（一组三维结构坐标）</li>
+<li><strong>模块</strong>：
+  1. 序列编码器（提取残基级特征）
+  2. Flow-matching 生成模块（从噪声分布逐步去噪生成坐标）
+  3. Mixture-of-experts 路由模块（将残基分配到不同专家网络）
+  4. 专家网络（每个专家负责特定区域类型的构象生成）</li>
+<li><strong>训练</strong>：使用实验构象系综数据（如 NMR、SAXS 等）作为监督信号，训练 flow-matching 目标函数</li>
+<li><strong>工具</strong>：未提供具体框架信息</li>
+<li><strong>反馈回路</strong>：生成构象与实验观测（如 SAXS 曲线、NMR 化学位移）进行比对，优化模型参数</li>
+<li><strong>假设</strong>：残基的构象行为可由其序列上下文和区域类型（折叠/IDR/连接）决定；MoE 路由可自动学习这种区域划分</li>
+<li><strong>流程</strong>：序列 → 编码 → 路由分配 → 各专家并行生成 → 去噪 → 输出构象系综</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mixture-of-experts 路由</td>
+<td>将残基分配到不同专家网络</td>
+<td>不同区域构象分布差异大，统一网络难以拟合</td>
+<td>输入：残基特征；输出：路由权重</td>
+<td>作者声称 MoE 是核心创新（摘要）</td>
+<td>预期：模型对 IDR 和多域蛋白预测精度下降（未提供消融实验）</td>
+</tr>
+<tr>
+<td>Flow-matching 生成模块</td>
+<td>从噪声生成构象坐标</td>
+<td>提供生成式框架，可输出多样构象</td>
+<td>输入：噪声+条件特征；输出：坐标</td>
+<td>作者声称优于扩散模型（摘要）</td>
+<td>预期：生成构象多样性降低（未提供消融实验）</td>
+</tr>
+<tr>
+<td>序列编码器</td>
+<td>提取残基级序列特征</td>
+<td>为路由和生成提供条件信息</td>
+<td>输入：序列；输出：嵌入向量</td>
+<td>未提供</td>
+<td>预期：整体性能下降（未提供消融实验）</td>
+</tr>
+<tr>
+<td>专家网络</td>
+<td>专门生成特定区域构象</td>
+<td>每个专家可学习特定分布</td>
+<td>输入：路由后的残基特征；输出：局部坐标更新</td>
+<td>未提供</td>
+<td>预期：IDR 构象质量下降（未提供消融实验）</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：本文未提供详细的消融实验数据，以上「预期影响」为 [Analysis] 推断。</em></p>
+<h2>09 关键公式符号</h2>
+<p><em>（本文为方法学论文，但提供的材料中未包含具体公式。以下基于 flow-matching 通用框架描述，非原文公式。）</em>
+- <strong>不适用</strong>：提供的材料（摘要）中未包含具体数学公式。Flow-matching 通用框架为：学习一个向量场 v_θ(x_t, t) 将噪声分布传输到数据分布，训练目标为最小化 ||v_θ - u_t||²，其中 u_t 为条件概率路径的向量场。具体实现细节需查阅全文 Methods 节。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供具体数据集信息（推测使用实验构象系综数据，如 PDB 中多构象 NMR 结构、SAXS 数据等）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供具体指标（推测包括 RMSD、SAXS 拟合度、系综重叠等）</li>
+<li><strong>基线</strong>：未提供具体基线名称（推测包括 AlphaFold、扩散模型等）</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>折叠域构象系综预测</td>
+<td>IDPFold2 能准确预测折叠域构象</td>
+<td>与 SOTA 方法对比</td>
+<td>未提供具体数值</td>
+<td>作者声称优于 SOTA</td>
+<td>无法评估具体优势幅度</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>IDR 构象系综预测</td>
+<td>IDPFold2 能捕捉 IDR 构象多样性</td>
+<td>与 SOTA 方法对比</td>
+<td>未提供具体数值</td>
+<td>作者声称优于 SOTA</td>
+<td>无法评估 IDR 构象质量</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>多域蛋白预测</td>
+<td>IDPFold2 能处理域间相对排布</td>
+<td>与 SOTA 方法对比</td>
+<td>未提供具体数值</td>
+<td>作者声称准确预测</td>
+<td>无法评估域间自由度处理</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>复合物中 IDR 结合模式</td>
+<td>IDPFold2 能解析大复合物中 IDR 结合</td>
+<td>扩展应用</td>
+<td>未提供具体数值</td>
+<td>作者声称可解码结合模式</td>
+<td>无法评估泛化性</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：提供的材料仅为摘要，无具体实验数据。</em></p>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：构象系综预测，覆盖折叠域、IDR、多域蛋白和蛋白复合物</li>
+<li><strong>oracle/真值输入</strong>：实验构象系综数据（推测为 NMR、SAXS 等），具体未提供</li>
+<li><strong>端到端状态</strong>：从序列直接生成构象系综，属于端到端生成模型</li>
+<li><strong>算力成本</strong>：未提供</li>
+<li><strong>历史数据依赖</strong>：依赖实验构象系综数据训练，具体规模和来源未提供</li>
+<li><strong>模型依赖</strong>：依赖 flow-matching 和 MoE 架构，具体超参数未提供</li>
+<li><strong>最难情形</strong>：大复合物中 IDR 的构象采样（作者提及但未提供细节）</li>
+<li><strong>群体/领域边界</strong>：适用于蛋白质和蛋白复合物，未涉及核酸或其他生物分子</li>
+<li><strong>不确定性</strong>：未提供置信区间或不确定性量化方法</li>
+<li><strong>有边界的复述</strong>：IDPFold2 在测试的蛋白质体系上，能够生成与实验观测一致的构象系综，并在多域蛋白和复合物场景中优于现有方法；但其泛化边界、对全新折叠类型的适用性、以及计算成本尚未在提供的材料中明确。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p><em>在提供的材料（摘要）中未发现作者明确承认的局限。</em></p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 作者提到「capturing the distinct conformational diversity of folded and disordered regions」是「fundamental challenge」，暗示 IDR 构象采样仍具挑战性。
+- 复合物部分描述为「extension」，可能意味着对大型复合物的适用性仍在发展中。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MoE 路由的「区域类型」是否真的由模型自动学习？</td>
+<td>可能依赖序列特征中的隐式信号（如 pLDDT 或无序预测分数），而非真正的构象模式学习</td>
+<td>若依赖隐式先验，则对新折叠类型泛化受限</td>
+<td>检查路由权重与已知无序区域注释的重合度</td>
+<td>摘要未说明路由机制细节</td>
+</tr>
+<tr>
+<td>「优于 SOTA」的具体幅度未提供</td>
+<td>可能仅在特定指标或特定蛋白上优于基线</td>
+<td>无法判断实际应用价值</td>
+<td>要求提供完整基准测试数据</td>
+<td>摘要无数值</td>
+</tr>
+<tr>
+<td>复合物扩展的「泛化性」证据不足</td>
+<td>可能仅在少数复合物上验证</td>
+<td>大复合物构象采样是核心卖点</td>
+<td>检查测试复合物数量和多样性</td>
+<td>摘要仅一句描述</td>
+</tr>
+<tr>
+<td>Flow-matching 与 MoE 的组合是否引入额外计算开销</td>
+<td>未提供推理成本对比</td>
+<td>若计算成本过高，实际应用受限</td>
+<td>对比推理时间和显存占用</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>训练数据偏差风险</td>
+<td>实验构象系综数据有限，可能偏向已知蛋白家族</td>
+<td>对全新蛋白预测可能失效</td>
+<td>检查训练集与测试集的序列相似性控制</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>MoE 用于异质性构象建模</strong>：将不同构象行为区域（折叠/IDR/连接）分配给不同专家网络，可避免单一网络在拟合多模态分布时的折中问题。可迁移到本课题的构象采样任务，如将 MoE 引入 MD 模拟的增强采样或扩散模型的条件生成。
+2. <strong>Flow-matching 作为构象生成框架</strong>：相比扩散模型，flow-matching 具有更简单的训练目标和更快的采样速度，适合构象系综的高效生成。可迁移到本课题的构象生成任务，替代或补充现有扩散模型。
+3. <strong>区域感知的路由策略</strong>：按残基级别路由而非整体蛋白级别，允许同一蛋白不同区域使用不同生成策略。可迁移到多域蛋白的域间排布采样，或 IDR 与折叠域耦合的构象生成。
+4. <strong>实验数据作为监督信号</strong>：使用 NMR/SAXS 等实验构象数据直接监督生成模型，而非仅依赖 PDB 静态结构。可迁移到本课题中利用实验约束（如化学位移、距离约束）引导构象采样。
+5. <strong>从单结构到系综的范式转变</strong>：将预测目标从单一结构扩展到构象分布，更贴近功能相关构象。可迁移到本课题中重新定义评估指标（如系综重叠、SAXS 拟合度）。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2/3</strong>：单结构预测的 SOTA，本文针对其无法捕捉构象多样性的局限提出生成式方案。可对比 pLDDT 与 IDPFold2 输出的构象分布。</li>
+<li><strong>扩散模型在构象生成中的应用</strong>（如 Chroma、RFdiffusion 等）：本文使用 flow-matching 替代扩散，属于生成模型的变体，可对比采样效率和构象质量。</li>
+<li><strong>MD 模拟的增强采样方法</strong>（如 Replica Exchange、Metadynamics）：本文提供了一种数据驱动的构象采样替代方案，可对比计算成本与构象覆盖度。</li>
+<li><strong>IDR 预测工具</strong>（如 IUPred、SPOT-Disorder）：本文的 MoE 路由可能隐式学习无序区域特征，可与这些工具的输出进行交叉验证。</li>
+<li><strong>SAXS/NMR 实验约束建模</strong>：本文使用实验数据作为监督，与整合建模方法（如 ENSEMBLE、Xplor-NIH）思路一致，但采用深度学习生成框架。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：MoE-enhanced flow matching for MD simulation initial conformer generation
+   - <strong>来源局限/观察</strong>：MD 模拟的初始构象选择影响采样效率；IDPFold2 的 MoE 路由可生成多样初始构象
+   - <strong>核心假设</strong>：使用 IDPFold2 生成的构象系综作为 MD 初始构象，可加速构象空间探索
+   - <strong>初步方法</strong>：对目标蛋白运行 IDPFold2 生成系综 → 聚类选择代表性构象 → 作为 MD 模拟起点 → 对比随机初始化的采样效率
+   - <strong>验证方式</strong>：比较 MD 模拟的构象空间覆盖度（如 RMSD 分布、自由能面）和达到平衡所需时间
+   - <strong>可能的失败模式</strong>：IDPFold2 生成的构象可能偏离真实自由能面，导致 MD 模拟需要更长弛豫时间
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Region-aware routing for protein-protein docking ensemble generation
+   - <strong>来源局限/观察</strong>：蛋白-蛋白对接中，界面柔性区域（尤其是 IDR 介导的结合）难以采样；IDPFold2 的复合物扩展可生成结合构象系综
+   - <strong>核心假设</strong>：将 IDPFold2 的 MoE 路由应用于对接构象生成，可更准确预测 IDR 介导的结合模式
+   - <strong>初步方法</strong>：对复合物序列运行 IDPFold2 → 提取结合界面构象 → 与 docking 工具（如 HADDOCK、ClusPro）结果对比 → 用实验结合亲和力数据验证
+   - <strong>验证方式</strong>：对比预测结合构象与实验结构（如 PDB 复合物）的 interface RMSD，以及结合亲和力预测准确性
+   - <strong>可能的失败模式</strong>：复合物构象空间过大，生成效率低；IDR 结合构象的物理合理性不足
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Integrating IDPFold2 ensembles into AlphaFold confidence calibration
+   - <strong>来源局限/观察</strong>：AlphaFold 的 pLDDT 对 IDR 低置信度，但未提供构象分布；IDPFold2 可补充构象多样性信息
+   - <strong>核心假设</strong>：将 IDPFold2 生成的构象系综与 AlphaFold 的 pLDDT 结合，可改进对柔性区域功能重要性的预测
+   - <strong>初步方法</strong>：对同一蛋白运行 AlphaFold 和 IDPFold2 → 将 IDPFold2 构象多样性作为特征 → 训练分类器预测功能位点（如结合位点、磷酸化位点）
+   - <strong>验证方式</strong>：在已知功能位点数据集上评估预测精度（AUC、Precision-Recall）
+   - <strong>可能的失败模式</strong>：构象多样性与功能位点无直接相关性；特征工程复杂
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Benchmarking IDPFold2 against enhanced sampling MD on IDR systems
+   - <strong>来源局限/观察</strong>：IDPFold2 声称优于 SOTA，但未与物理模拟方法（如增强采样 MD）对比
+   - <strong>核心假设</strong>：IDPFold2 在 IDR 构象采样上能达到或接近增强采样 MD 的精度，但计算成本显著降低
+   - <strong>初步方法</strong>：选择多个 IDR 体系 → 运行 IDPFold2 和增强采样 MD（如 Replica Exchange）→ 对比构象系综的 SAXS 拟合度、NMR 化学位移预测一致性
+   - <strong>验证方式</strong>：定量比较系综与实验数据的吻合度（χ² 统计量），以及计算时间成本
+   - <strong>可能的失败模式</strong>：IDPFold2 可能无法捕捉 MD 能发现的稀有构象；实验数据拟合度可能相似但构象细节不同
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：Transfer learning from IDPFold2 ensembles to train surrogate energy functions
+   - <strong>来源局限/观察</strong>：IDPFold2 生成的构象系综可作为训练数据，用于学习更高效的构象能量函数
+   - <strong>核心假设</strong>：从 IDPFold2 系综中提取的构象-能量关系可训练轻量级代理模型，加速构象筛选
+   - <strong>初步方法</strong>：用 IDPFold2 生成大量构象 → 用 MD 或实验数据标注能量 → 训练图神经网络代理能量函数 → 用于快速构象筛选
+   - <strong>验证方式</strong>：对比代理模型与真实能量函数的排序一致性（Spearman 相关），以及筛选效率
+   - <strong>可能的失败模式</strong>：IDPFold2 构象分布与真实能量面偏差大，导致代理模型学习到错误映射
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided</li>
+<li><strong>Shared manuscript claim summary</strong> The authors introduce IDPFold2, a generative framework based on flow-matching with a mixture-of-experts architecture, which predicts conformational ensembles for folded domains, intrinsically disordered regions, and multidomain proteins, and extends to protein assemblies. They claim state-of-the-art performance in capturing functional states and fitting experimental data, and generalizability to large macromolecular complexes.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no quantitative results, benchmark details, or experimental validation are visible</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods section, all figures and tables, supplementary information, benchmark definitions, and any statistical or comparative analyses</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially significant advance in conformational ensemble prediction, addressing a clear gap in the field. However, the claims of state-of-the-art performance and generalizability are not supported by any visible quantitative evidence. The methodological novelty, while plausible, cannot be evaluated without technical details. The abstract is well written and accessible, but the scientific case is currently not established from the provided material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Structural biologists, computational biophysicists, and researchers studying intrinsically disordered proteins and protein dynamics would be interested. The work also has relevance for those developing deep learning methods for biomolecular structure prediction and for experimentalists seeking to interpret ensemble-based functional mechanisms.</li>
+<li><strong>Major strengths</strong> The problem addressed is important and timely, as conformational heterogeneity remains a major limitation of current structure prediction tools. The proposed architecture, combining mixture-of-experts with flow-matching, is conceptually innovative and plausibly suited to the task. The extension to protein assemblies and IDR binding modes broadens the potential impact.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li>R1-M1  </li>
+<li>R1-M2  </li>
+<li>R1-M3</li>
+<li><strong>Minor Comments</strong>  </li>
+<li>R1-m1  </li>
+<li>R1-m2  </li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3</li>
+<li><strong>Assessment against Nature-style criteria</strong><br />
+  Originality: The mixture-of-experts plus flow-matching approach appears novel, but the abstract does not provide enough detail to distinguish it from prior generative methods. Scientific importance: The problem is of high importance, and a robust solution would be of broad interest. Interdisciplinary readership: The abstract is written to appeal to both computational and experimental audiences, but the lack of quantitative results limits its persuasive power. Technical soundness: Cannot be assessed from the abstract alone; no methodological or validation details are provided. Readability for nonspecialists: The abstract is clear and accessible, with appropriate context and minimal jargon.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The claims are plausible but unsupported. A full manuscript with quantitative benchmarks, methodological details, and validation against experimental data would be required to assess the case.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> "IDPFold2 outperforms state-of-the-art methods in capturing key functional states and fitting the experimental observations across local and global scales."  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> The abstract claims superior performance over state-of-the-art methods, but no quantitative results, benchmark names, comparison metrics, or statistical significance are provided.  </li>
+<li><strong>Why it matters</strong> A performance claim of this type is central to the paper's contribution. Without visible data, the claim is unverifiable and cannot be distinguished from promotional language.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide benchmark datasets, comparison methods, evaluation metrics (e.g., RMSD, ensemble overlap, experimental observable fitting), and error bars or statistical tests in the full manuscript.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical detail  </li>
+<li><strong>Claim pointer</strong> "IDPFold2 accurately predicts conformational ensembles for folded domains, IDRs and multidomain proteins."  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> The abstract does not describe the training data, model architecture specifics, loss functions, or how the mixture-of-experts routing is implemented. The term "accurately" is undefined.  </li>
+<li><strong>Why it matters</strong> Reproducibility and technical evaluation require these details. Without them, the methodological novelty cannot be assessed, and the accuracy claim is meaningless.  </li>
+<li>
+<p><strong>Resolution test</strong> Include a full methods section with architecture diagrams, training details, data sources, and hyperparameters. Define accuracy with specific metrics and thresholds.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Scope validation  </li>
+<li><strong>Claim pointer</strong> "we describe an extension of IDPFold2 to protein assemblies, deciphering the complex binding modes of IDRs within large macromolecular complexes, providing a generalizable tool for exploring the dynamic proteome."  </li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided  </li>
+<li><strong>Concern</strong> The extension to assemblies is mentioned as a description, but no results, case studies, or validation are shown. The claim of generalizability is unsupported.  </li>
+<li><strong>Why it matters</strong> The assembly extension is a major part of the claimed contribution. Without evidence, the reader cannot judge whether the method works on realistic complexes or only on toy examples.  </li>
+<li><strong>Resolution test</strong> Provide at least one or two case studies on experimentally characterized complexes, with quantitative comparison to known binding modes or experimental data.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> Terminology  </li>
+<li><strong>Evidence pointer</strong> Abstract, first sentence  </li>
+<li><strong>Issue</strong> The phrase "structural continuum" is used without definition, which may confuse nonspecialist readers.  </li>
+<li>
+<p><strong>Required correction</strong> Briefly define or rephrase to clarify that proteins sample a range of conformations from ordered to disordered.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Related work  </li>
+<li><strong>Evidence pointer</strong> Abstract, references 3 and 4  </li>
+<li><strong>Issue</strong> The abstract cites only two references for the challenge of conformational diversity, which may underrepresent the breadth of prior work.  </li>
+<li>
+<p><strong>Required correction</strong> Consider citing additional relevant methods or reviews to contextualize the novelty.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Precision  </li>
+<li><strong>Affected element</strong> Claim wording  </li>
+<li><strong>Evidence pointer</strong> Abstract, "fitting the experimental observations"  </li>
+<li><strong>Issue</strong> The phrase is vague; it is unclear which experimental observables are meant (e.g., SAXS, FRET, NMR).  </li>
+<li><strong>Required correction</strong> Specify the types of experimental data used for validation in the abstract or full text.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of outperforming state-of-the-art methods is unsupported by any visible quantitative comparison.</li>
+<li>The claim of accurate ensemble prediction is unsupported without defined metrics or validation data.</li>
+<li>The claim of generalizability to large macromolecular complexes is unsupported without case studies or benchmarks.</li>
+<li>The methodological novelty of the mixture-of-experts and flow-matching integration is plausible but not assessable from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose a commutative algebra-based learning framework (CAL) for protein B-factor prediction. They report a mean Pearson correlation coefficient (PCC) of 0.786 on a benchmark set of 364 proteins under per-protein least-squares fitting, a relative improvement of approximately 39.1% over the Gaussian network model (GNM). They further claim robust performance across diverse datasets, competitiveness with state-of-the-art methods, and the development of a blind prediction model for cross-protein B-factor prediction via integration with machine learning.
+- **Visible evidence base** Abstract text only; no numerical tables, figures, methodological details, or dataset descriptions were provided
+- **Missing materials affecting confidence** Full manuscript, methods section, benchmark dataset specifications, comparison protocols, statistical details, and any supplementary information
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting application of commutative algebra to a well-studied biophysical problem. However, the evidence provided is insufficient to evaluate the validity, novelty, or robustness of the proposed framework. The reported performance metrics lack essential context, including baseline definitions, statistical variability, and dataset characteristics. The mathematical connection between commutative algebra and protein flexibility is asserted but not explained. The claim of a blind prediction model is not supported by any described validation procedure. The abstract alone does not establish the case for the manuscript's central claims.
+- **Who would be interested in the results, and why** Computational biophysicists and structural biologists working on protein dynamics and flexibility prediction would be the primary audience. Researchers developing machine learning approaches for biomolecular property prediction may also find the algebraic descriptor construction of interest. The potential for cross-protein generalization could appeal to those seeking transferable models in structural bioinformatics.
+- **Major strengths** The problem addressed, B-factor prediction, is of practical importance in structural biology. The proposed approach of using localized algebraic descriptors at multiple spatial scales is conceptually distinct from purely global structural representations. The reported improvement over GNM, a classical baseline, suggests some empirical promise. The stated goal of developing a blind prediction model addresses a real need in the field.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "CAL employs commutative algebra theory to construct localized algebraic descriptors at multiple spatial scales"
+  - **Evidence pointer** Methods section not provided; location not provided
+  - **Concern** The abstract does not explain how commutative algebra is used to construct descriptors, what algebraic objects are involved, or how they relate to protein geometry and flexibility. Without this information, the core methodological contribution cannot be assessed.
+  - **Why it matters** The central novelty of the work rests on the algebraic construction. If the connection to commutative algebra is superficial or redundant with existing geometric descriptors, the contribution may be incremental rather than fundamental.
+  - **Resolution test** Provide a clear mathematical description of the algebraic descriptors, including definitions, computational procedures, and a rationale for why commutative algebra specifically is suited to capturing local geometric environments relevant to B-factors.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical rigor
+  - **Claim pointer** "CAL achieves a mean PCC of 0.786, representing a relative improvement of approximately 39.1% over the classical Gaussian network model (GNM)"
+  - **Evidence pointer** Benchmark results not provided; location not provided
+  - **Concern** The reported mean PCC is presented without standard deviation, confidence intervals, or per-protein distribution. The relative improvement over GNM is stated without specifying the GNM baseline value or the fitting protocol details. It is unclear whether the improvement is statistically significant across the 364 proteins.
+  - **Why it matters** B-factor prediction performance can vary substantially across proteins. A single mean value without variability measures does not demonstrate consistent improvement. The claim of robustness requires distributional evidence.
+  - **Resolution test** Report the full distribution of PCC values, include standard errors or confidence intervals, specify the exact GNM implementation and fitting procedure, and provide a statistical test comparing CAL and GNM performance.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim substantiation
+  - **Claim pointer** "Extensive experiments demonstrate that CAL achieves robust and consistent performance across diverse data sets and is competitive with existing state-of-the-art methods"
+  - **Evidence pointer** Experimental results not provided; location not provided
+  - **Concern** No datasets, comparison methods, or performance metrics are described. The terms "diverse" and "state-of-the-art" are undefined. Without specific information about which datasets were used, which methods were compared, and under what protocols, this claim is unverifiable.
+  - **Why it matters** Generalizability claims require explicit specification of test conditions. The absence of comparative details prevents assessment of whether the reported performance is meaningful relative to current best practices.
+  - **Resolution test** List all datasets used, describe their characteristics, specify all comparison methods and their implementations, and present full comparative results with appropriate statistical analysis.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validation adequacy
+  - **Claim pointer** "By integrating CAL with machine learning, we develop a blind prediction model capable of cross-protein B-factor prediction"
+  - **Evidence pointer** Model description not provided; location not provided
+  - **Concern** The abstract does not describe the machine learning integration, the training and test split strategy, or the evaluation protocol for cross-protein prediction. "Blind prediction" is not defined. No performance metrics for this model are reported.
+  - **Why it matters** Cross-protein generalization is a strong claim that requires careful validation to rule out data leakage or overfitting. Without details on how the model was trained and tested, the claim cannot be evaluated.
+  - **Resolution test** Describe the machine learning model, the feature representation, the training and test protocols, and report cross-protein prediction performance with appropriate metrics and error analysis.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract, first paragraph
+  - **Issue** The term "commutative algebra-based learning framework" is introduced without defining what "learning" refers to in this context. It is unclear whether CAL itself is a learning method or whether it generates features for downstream learning.
+  - **Required correction** Clarify whether CAL is a standalone predictor or a feature engineering approach, and define the role of learning within the framework.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Benchmark description
+  - **Evidence pointer** Abstract, results sentence
+  - **Issue** The benchmark set of 364 proteins is mentioned without specifying its composition, source, or selection criteria. This limits reproducibility.
+  - **Required correction** Provide details on the benchmark dataset, including protein types, resolution ranges, and how it was obtained or curated.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Performance comparison
+  - **Evidence pointer** Abstract, results sentence
+  - **Issue** The comparison is limited to GNM. The claim of competitiveness with state-of-the-art methods is not supported by any specific comparative data in the abstract.
+  - **Required correction** Either present specific comparative results in the abstract or clearly state that such results are detailed in the full manuscript.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Efficiency claim
+  - **Affected element** "efficient" descriptor
+  - **Evidence pointer** Abstract, final sentence
+  - **Issue** The framework is described as "efficient" but no computational complexity or runtime information is provided.
+  - **Required correction** Provide computational cost analysis or runtime comparisons in the full manuscript to substantiate the efficiency claim.
+
+## Risk / unsupported claims
+- The claim that CAL achieves a mean PCC of 0.786 with a 39.1% relative improvement over GNM is unsupported without distributional statistics and baseline details.
+- The claim of robust and consistent performance across diverse datasets is unsupported without dataset specifications and comparative results.
+- The claim of competitiveness with state-of-the-art methods is unsupported without named methods and comparative metrics.
+- The claim of a blind prediction model for cross-protein B-factor prediction is unsupported without model description and validation protocol.
+- The claim that commutative algebra provides a "mathematically principled framework" for flexibility prediction is asserted but not demonstrated in the abstract.
+- The efficiency claim is unsupported without computational complexity analysis.

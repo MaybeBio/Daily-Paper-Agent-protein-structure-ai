@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A low-complexity, tissue-function-guided engineering workflow for AlphaFold 3-assisted affinity maturation of a CD21 diagnostic nanobody. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>A low-complexity, tissue-function-guided engineering workflow for AlphaFold 3-assisted affinity maturation of a CD21 diagnostic nanobody.</h1>
+      <div class="meta">Qiu, Chuyu; Gao, Bo; Zhu, Liangyu; Lu, Yunyi; Hu, Yu; Liu, Xiaopan; Zhang, Wei; Zhao, Zhanpeng; Su, Xiang; Zheng, Yue; Wang, Meiniang</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of biological engineering</span>
+        · 2026-12-17
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43200063/">原文</a>
+      </div>
+      <p class="one-liner">该文开发了AlphaFold 3辅助、组织染色引导的纳米抗体亲和力成熟工作流，结合结构预测、定点突变和IHC筛选优化CD21诊断纳米抗体，属于蛋白质结构计算与设计在抗体工程中的应用，方法创新且对象、问题、方法三者齐备。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">BACKGROUND: High-affinity antibodies with reliable tissue-staining performance are needed for reproducible immunohistochemistry (IHC), yet affinity maturation workflows often optimize recombinant-antigen binding and treat staining in formalin-fixed, paraffin-embedded tissue as a downstream validation step rather than as a selection criterion. We developed an AlphaFold 3-assisted, IHC-guided engineering workflow and applied it to an anti-CD21 nanobody, VHH4, whose parental VHH4-Fc format showed insufficient staining intensity for diagnostic use. RESULTS: Domain-resolved AlphaFold 3 modeling localized the VHH4 epitope to the short consensus repeat 8-9 region of CD21 and nominated nine residues in or near complementarity-determining regions for mutational analysis. Combined alanine-scanning and IHC analyses identified five positions at which alanine substitutions reduced tissue staining. Notably, G101A improved apparent recombinant-CD21 binding affinity but reduced IHC staining. A focused mutagenesis workflow then identified Y32 and G101 as plastic engineering hotspots after experimental testing of 64 single-mutant variants, providing a compact alternative to large display-library screening for this proof-of-concept case. Combining beneficial substitutions at these positions yielded the Y32V/G101W dual mutant, which improved binding affinity by 10.72-fold and increased staining intensity in formalin-fixed, paraffin-embedded tissue by 2.45-fold relative to parental VHH4-Fc and by 2.26-fold relative to the commercial anti-CD21 antibody control. Across the characterized variants, recombinant CD21 binding affinity correlated positively but incompletely with tissue staining intensity (Pearson&#39;s r = 0.49, P &lt; 0.0001), supporting direct tissue-staining assessment alongside binding measurements when selecting variants in this CD21/VHH4 engineering campaign. AlphaFold 3-based structural comparison and molecular mechanics-Poisson-Boltzmann surface area calculations suggested that Y32V improves intramolecular hydrophobic packing, whereas G101W strengthens hydrophobic and backbone contacts at the CD21 interface. CONCLUSIONS: This study provides a focused engineering workflow that integrates structure prediction, low-complexity mutagenesis, quantitative binding assays, and direct IHC screening of formalin-fixed, paraffin-embedded tissue for diagnostic nanobody maturation. This proof-of-concept case showed that computationally prioritized affinity maturation can reduce experimental burden and improve IHC performance while preserving tissue specificity, but it also highlights the need to select diagnostic antibodies in their intended tissue context rather than on recombinant-antigen affinity alone.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">背景：可重复的免疫组织化学（immunohistochemistry, IHC）需要具有可靠组织染色性能的高亲和力抗体，然而亲和力成熟流程通常优化重组抗原结合，并将福尔马林固定、石蜡包埋组织中的染色视为下游验证步骤，而非选择标准。我们开发了一种AlphaFold 3辅助、IHC引导的工程化流程，并将其应用于抗CD21纳米抗体VHH4，其亲本VHH4-Fc格式的染色强度不足以满足诊断用途。结果：域分辨AlphaFold 3建模将VHH4表位定位至CD21的短共有重复序列8-9区域，并提名互补决定区内部或附近的九个残基进行突变分析。结合丙氨酸扫描和IHC分析，确定了五个丙氨酸取代减少组织染色的位置。值得注意的是，G101A提高了表观重组CD21结合亲和力，但降低了IHC染色。随后，一个聚焦突变流程在实验测试64个单突变变体后，将Y32和G101识别为可塑性工程热点，为这一概念验证案例提供了一种紧凑的替代方案，以替代大型展示文库筛选。在这些位置组合有益取代产生了Y32V/G101W双突变体，其结合亲和力提高了10.72倍，福尔马林固定、石蜡包埋组织中的染色强度相对于亲本VHH4-Fc提高了2.45倍，相对于商业抗CD21抗体对照提高了2.26倍。在表征的变体中，重组CD21结合亲和力与组织染色强度呈正相关但不完全相关（Pearson&#39;s r = 0.49, P &lt; 0.0001），支持在此CD21/VHH4工程化活动中选择变体时，将直接组织染色评估与结合测量相结合。基于AlphaFold 3的结构比较和分子力学-泊松-玻尔兹曼表面积计算表明，Y32V改善了分子内疏水堆积，而G101W增强了CD21界面的疏水和主链接触。结论：本研究提供了一种聚焦工程化流程，整合了结构预测、低复杂度突变、定量结合测定和福尔马林固定、石蜡包埋组织的直接IHC筛选，用于诊断性纳米抗体成熟。这一概念验证案例表明，计算优先的亲和力成熟可以减少实验负担并改善IHC性能，同时保持组织特异性，但也强调了在预期组织环境中选择诊断抗体，而非仅依赖重组抗原亲和力的必要性。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: A low-complexity, tissue-function-guided engineering workflow for AlphaFold 3-assisted affinity maturation of a CD21 diagnostic nanobody</li>
+<li><strong>作者与单位</strong>: Qiu, Chuyu; Gao, Bo; Zhu, Liangyu; Lu, Yunyi; Hu, Yu; Liu, Xiaopan; Zhang, Wei; Zhao, Zhanpeng; Su, Xiang; Zheng, Yue; Wang, Meiniang（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: Journal of Biological Engineering</li>
+<li><strong>年份</strong>: 2026（在线日期 2026-12-17）</li>
+<li><strong>论文类型</strong>: 研究论文（proof-of-concept engineering workflow）</li>
+<li><strong>领域</strong>: 蛋白质工程 × 深度学习结构预测（AlphaFold 3）× 诊断抗体（nanobody）亲和力成熟 × 免疫组化（IHC）</li>
+<li><strong>关键词</strong>: AlphaFold 3; Nanobody; Affinity maturation; Immunohistochemistry; CD21; Tissue-function-guided engineering</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1186/s13036-026-00772-4</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 未提供（补充材料 Supplementary Material 1 存在，但内容未在正文中列出）</li>
+<li><strong>阅读日期</strong>: 2026-05-13（按当前日期）</li>
+<li><strong>在课题方向中的位置</strong>: 该文属于「AI 辅助抗体/纳米抗体亲和力成熟」方向，核心创新在于将 FFPE-IHC 组织染色性能作为筛选标准（而非仅作为下游验证），与 AlphaFold 3 结构预测结合，形成低复杂度（仅 64 个突变体）的定向工程流程。对蛋白质结构预测 × 实验验证闭环、以及「重组抗原亲和力 ≠ 组织染色性能」这一关键解耦问题提供了可迁移的案例。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>针对 CD21 诊断纳米抗体 VHH4 染色强度不足的问题，作者用 AlphaFold 3 预测抗原-抗体复合物结构并定位 SCR8-9 表位，经 9 位点丙氨酸扫描 + 5 位点精简突变 + 2 位点饱和突变（共 64 个突变体），结合 BLI 亲和力与 FFPE-IHC 染色双重筛选，获得 Y32V/G101W 双突变体，亲和力提升 10.72 倍、染色强度提升 2.45 倍，且发现重组抗原亲和力与组织染色仅中等相关（r = 0.49）。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 如何在不依赖大规模噬菌体/酵母展示文库筛选的前提下，高效获得既提升重组抗原亲和力又增强 FFPE 组织染色性能的诊断纳米抗体突变体？</li>
+<li><strong>为什么重要</strong>: 诊断性 IHC 抗体的性能取决于组织染色效果，而传统亲和力成熟流程以重组抗原结合为优化目标，常导致亲和力提升但组织染色无改善甚至下降。CD21 是滤泡树突细胞（FDC）的关键标志物，现有 VHH4-Fc 染色强度不足以满足诊断需求。</li>
+<li><strong>现有方法为何不足</strong>: (1) 传统展示文库筛选需要大库容、多轮淘选，耗时耗力；(2) 亲和力优化与组织染色性能脱节，缺乏中间筛选标准；(3) CD21 全长结构未知，柔性 SCR 结构域难以结晶，缺乏实验结构指导；(4) AlphaFold 3 虽可预测复合物结构，但预测界面正确性需实验验证。</li>
+<li><strong>精确研究问题</strong>: Can an AlphaFold 3-assisted, FFPE-IHC-guided focused mutagenesis workflow (≤ 64 variants) identify a CD21 nanobody variant with both improved recombinant-antigen affinity and enhanced tissue staining intensity, compared to parental VHH4-Fc?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p>（标注：以下脉络为「经外部核验」——基于正文引用与领域常识，但具体分期框架为本文作者视角）</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统杂交瘤/免疫动物</td>
+<td>天然免疫应答产生抗体</td>
+<td>特异性好、天然配对</td>
+<td>周期长、无法定向优化</td>
+</tr>
+<tr>
+<td>展示文库筛选（噬菌体/酵母）</td>
+<td>大库容随机突变 + 多轮淘选</td>
+<td>高通量、可筛选 10⁶–10⁹ 库</td>
+<td>耗时耗力、以重组抗原为靶标、与组织染色脱节</td>
+</tr>
+<tr>
+<td>结构导向理性设计</td>
+<td>晶体结构/分子模拟指导定点突变</td>
+<td>精准、突变数量少</td>
+<td>依赖实验结构，膜蛋白/柔性抗原难结晶</td>
+</tr>
+<tr>
+<td>深度学习结构预测（AlphaFold 2/3）</td>
+<td>端到端预测单体/复合物结构</td>
+<td>无需实验结构、可处理柔性抗原</td>
+<td>预测界面置信度需验证，无法模拟 FFPE 化学修饰</td>
+</tr>
+<tr>
+<td>本工作（AF3 + IHC-guided focused mutagenesis）</td>
+<td>AF3 定位表位 → 丙氨酸扫描 → 精简突变 → 饱和突变 → BLI + IHC 双筛选</td>
+<td>仅 64 突变体、组织染色作为筛选标准</td>
+<td>单抗原-抗体对验证，需更多案例确认普适性</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文位置</strong>: 将 AlphaFold 3 从「结构预测工具」提升为「突变体优先级排序工具」，并将组织染色从「终点验证」前置为「中间筛选标准」，填补了结构预测与组织功能之间的鸿沟。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>亲和力与组织染色脱节</td>
+<td>重组抗原亲和力提升的突变体未必改善 FFPE-IHC 染色</td>
+<td>FFPE 处理（甲醛交联、抗原修复）改变表位构象，重组抗原无法模拟组织中的表位状态</td>
+<td>Results 图 2B/C：G101A 亲和力提升（14.9 vs 31.4 nM）但染色下降 &gt;30%；图 3D：r = 0.49 的中等相关</td>
+</tr>
+<tr>
+<td>传统展示文库筛选负担重</td>
+<td>需要大库容、多轮淘选</td>
+<td>随机突变组合空间巨大，筛选成本高</td>
+<td>Discussion: "Classical approaches rely on saturation mutagenesis of CDRs and the generation of large combinatorial libraries for display-based screening, which can be time-intensive, laborious"</td>
+</tr>
+<tr>
+<td>CD21 结构信息缺乏</td>
+<td>全长 CD21 柔性大、难以结晶</td>
+<td>15–16 个 SCR 结构域，膜蛋白表达困难</td>
+<td>Introduction: "The conformational plasticity of CD21 has hindered high-resolution structural determination of the full-length antigen-nanobody complex"</td>
+</tr>
+<tr>
+<td>AlphaFold 3 预测界面不可直接采信</td>
+<td>预测的复合物界面可能不正确</td>
+<td>AF3 对抗体-抗原复合物预测仍有误差，需实验验证</td>
+<td>Results: "AF3 prioritized the SCR8-10 region, while ELISA and pull-down assays supported localization"——预测需实验确认</td>
+</tr>
+<tr>
+<td>亲和力与染色性能的权衡</td>
+<td>部分突变体亲和力提升但染色下降</td>
+<td>重组抗原与 FFPE 组织中的表位状态不同</td>
+<td>G101A 案例（亲和力提升、染色下降）；Discussion: "affinity-enhancement strategies may introduce trade-offs in specificity, stability, or tissue-staining behavior"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>:
+- 用 AlphaFold 3 预测 CD21 与 VHH4 的复合物结构，定位表位到 SCR8-9 区域
+- 从预测界面中选出 9 个 VHH4 残基（覆盖 CDR 及邻近框架区），分为四类功能角色（helix-loop 优化、核心堆积、界面冲突、β-折叠稳定）
+- 三轮突变：丙氨酸扫描（9 个单突变）→ 5 个关键位点的精简突变（7 种代表性氨基酸，32 个突变体）→ Y32 和 G101 的饱和突变（23 个突变体）
+- 每轮均用 BLI 测重组 CD21 亲和力 + FFPE 扁桃体组织 IHC 染色双重筛选
+- 最终组合 Y32V/G101W 双突变，验证于多种淋巴组织</p>
+<p><strong>2) 核心洞察</strong>:
+- <strong>组织染色性能可以作为筛选标准而非仅验证终点</strong>：将 FFPE-IHC 纳入每轮筛选，使组织功能直接驱动突变体选择，而非事后检验
+- <strong>低复杂度定向突变可替代大库筛选</strong>：AF3 结构预测将搜索空间从组合爆炸压缩到 9 个位点，64 个突变体即足以找到显著改进的变体
+- <strong>亲和力与染色性能部分解耦</strong>：r = 0.49 表明两者相关但不等价，单独优化亲和力可能错过染色性能更优的突变体
+- <strong>AF3 预测 + 实验验证的闭环</strong>：AF3 提供假设（表位定位、残基优先级），实验（ELISA、pull-down、BLI、IHC）验证并修正假设</p>
+<p><strong>3) 可能的普适教训</strong> [Analysis]:
+- 对「结构预测 → 实验验证」类工作流，预测的价值在于<strong>缩小搜索空间</strong>而非提供最终答案；实验筛选标准应贴近最终应用场景
+- 当目标功能（如组织染色）无法被简化指标（如重组蛋白亲和力）完全替代时，应将该功能纳入筛选流程而非仅作验证
+- 丙氨酸扫描 + 代表性氨基酸精简突变 + 饱和突变的「漏斗式」策略，可在突变体数量与信息量之间取得平衡</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: VHH4 序列、CD21 全长序列（UniProt P20023-1）、FFPE 人淋巴组织切片（扁桃体、阑尾、淋巴结、脾）</li>
+<li><strong>输出</strong>: 优化的 VHH4-Fc 突变体（Y32V/G101W），具有增强的亲和力与 IHC 染色性能</li>
+<li><strong>模块</strong>:
+  1. <strong>AF3 结构预测模块</strong>: 预测 CD21-VHH4 复合物结构，计算 ipScore 定位表位区域，识别 9 个候选残基
+  2. <strong>重组抗原制备模块</strong>: 表达纯化 CD21 胞外域及 6 个截短构建体（SCR1-4, SCR5-7, SCR8-9, SCR9-10, SCR8-10, SCR11-15）
+  3. <strong>表位验证模块</strong>: ELISA + pull-down 确认 VHH4 结合 SCR8-9
+  4. <strong>三轮突变模块</strong>: 丙氨酸扫描（9 突变）→ 精简突变（32 突变）→ 饱和突变（23 突变）
+  5. <strong>BLI 亲和力测定模块</strong>: 抗小鼠 IgG Fc 生物传感器，1:1 结合模型全局拟合
+  6. <strong>FFPE-IHC 筛选模块</strong>: 扁桃体切片染色，DAB 显色，ImageJ/Fiji 定量 IOD
+  7. <strong>组合与验证模块</strong>: 双突变构建、表达、BLI + IHC 全面验证、TMA 特异性评估</li>
+<li><strong>工具</strong>: AlphaFold 3 server、GROMACS（AMBER99SB 力场、TIP3P 水模型、100 ns MD）、gmx_MMPBSA、GraphPad Prism 8.0.2、Python（NumPy、Matplotlib）、ImageJ 2.16.0/Fiji</li>
+<li><strong>流程</strong>: AF3 预测 → 表位实验验证 → 丙氨酸扫描（BLI + IHC）→ 精简突变（BLI + IHC）→ 饱和突变（BLI + IHC）→ 组合双突变 → 多组织验证 + TMA 特异性</li>
+<li><strong>假设</strong>: (1) AF3 预测的界面残基与真实结合相关；(2) 重组 CD21 结合与 FFPE 组织染色部分相关但不等价；(3) 双突变效应可叠加</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AF3 结构预测与残基优先级排序</td>
+<td>定位 VHH4 表位、提名 9 个候选残基</td>
+<td>无实验结构，需计算指导缩小突变空间</td>
+<td>输入: VHH4 + CD21 序列；输出: 预测复合物结构、9 个残基及功能分类</td>
+<td>Results 图 1A/D；ipScore 最高分配给 SCR8-10</td>
+<td>预期影响：失去结构指导将退回随机突变或大库筛选，突变体数量需增加 1–2 个数量级 [Analysis]</td>
+</tr>
+<tr>
+<td>表位实验验证（ELISA + pull-down）</td>
+<td>确认 AF3 预测的 SCR8-9 表位</td>
+<td>AF3 预测需实验确认，避免基于错误界面设计突变</td>
+<td>输入: 6 个 CD21 截短构建体 + VHH4-Fc；输出: 结合区域定位</td>
+<td>Results 图 1B/C</td>
+<td>预期影响：若跳过验证，可能基于错误表位设计突变，浪费后续筛选 [Analysis]</td>
+</tr>
+<tr>
+<td>丙氨酸扫描（9 突变）</td>
+<td>评估每个候选残基对结合与染色的贡献</td>
+<td>识别关键残基，为后续饱和突变缩小范围</td>
+<td>输入: 9 个 Ala 突变体；输出: BLI KD + IHC r-IOD</td>
+<td>Results 图 2B/C；5 个残基（Y32, G101, S105, Y107, R113）染色下降 &gt;30%</td>
+<td>实测影响：筛选出 5 个关键位点，将后续突变体数量从 9×19 压缩到 5×7 + 2×19</td>
+</tr>
+<tr>
+<td>精简突变（5 位点 × 7 氨基酸，32 突变）</td>
+<td>用代表性氨基酸探索每个位点的化学空间</td>
+<td>丙氨酸扫描只能判断「是否需要该残基」，不能判断「何种替换最优」</td>
+<td>输入: 5 个位点 × 7 种氨基酸；输出: 32 个突变体的 BLI + IHC 数据</td>
+<td>Results 图 2B/C；Y32S、G101Y 等显示亲和力提升</td>
+<td>预期影响：若跳过此步直接饱和突变，需筛选 5×19=95 个突变体 [Analysis]</td>
+</tr>
+<tr>
+<td>饱和突变（Y32, G101，23 突变）</td>
+<td>对两个热点位点进行全氨基酸扫描</td>
+<td>精简突变显示 Y32 和 G101 最具可塑性，需穷尽所有替换</td>
+<td>输入: Y32X, G101X（X = 19 种氨基酸）；输出: 23 个突变体的 BLI + IHC 数据</td>
+<td>Results 图 2B/C；Y32V、G101W 为最优单突变</td>
+<td>实测影响：识别出 Y32V 和 G101W 为最佳单点替换</td>
+</tr>
+<tr>
+<td>组合突变（Y32V/G101W）</td>
+<td>叠加两个有益突变，测试协同效应</td>
+<td>单突变效果可能叠加或冲突，需实验验证</td>
+<td>输入: Y32V + G101W 双突变；输出: BLI KD + IHC r-IOD</td>
+<td>Results 图 3B/C；KD 2.93 nM（10.72 倍提升），r-IOD 2.45 倍提升</td>
+<td>实测影响：双突变效果优于任一单突变，验证协同性</td>
+</tr>
+<tr>
+<td>MD + MM-PBSA 分析</td>
+<td>提供结构层面的机制解释</td>
+<td>解释双突变为何协同提升结合</td>
+<td>输入: AF3 预测复合物结构；输出: 结合自由能、堆积/接触分析</td>
+<td>Results 图 4；MM-PBSA -57.63 vs -36.84 kcal/mol</td>
+<td>预期影响：仅提供机制假设，不构成实验验证 [Analysis]</td>
+</tr>
+<tr>
+<td>TMA 多组织特异性验证</td>
+<td>确认双突变体在多种组织中的特异性</td>
+<td>单组织验证不足以支持诊断用途</td>
+<td>输入: 12 种 FFPE 组织 + Y32V/G101W；输出: 染色特异性图谱</td>
+<td>Results 图 3F；仅 CD21⁺ 组织阳性</td>
+<td>实测影响：支持特异性保留</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>（本文为实验驱动型工程研究，无核心数学公式；定量分析使用标准统计方法——Pearson 相关、线性回归、t 检验，未提供具体公式）</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>:
+- 1 个亲本纳米抗体（VHH4）+ 69 个突变体（9 Ala + 32 精简 + 23 饱和 + 4 双突变 + 1 WT）
+- 重组 CD21 抗原：全长胞外域 + 6 个截短构建体
+- FFPE 人组织：扁桃体（主要筛选）、阑尾、淋巴结、脾（验证）、12 种组织 TMA（特异性）
+- 商业对照：抗 CD21 兔单抗（Abcam ab315160）</p>
+<p><strong>指标</strong>:
+- BLI 结合动力学：KD（nM），Kon，Koff
+- IHC 染色强度：r-IOD（相对积分光密度，以 WT 为基准）
+- 特异性：TMA 阳性/阴性组织分布</p>
+<p><strong>基线</strong>:
+- WT VHH4-Fc：KD = 31.4 nM，r-IOD = 1.0（归一化）
+- 商业抗 CD21 抗体：r-IOD 作为对照</p>
+<p><strong>评测协议</strong>:
+- 每轮突变体均同时进行 BLI 和 IHC 双筛选
+- IHC 定量：DAB 通道去卷积 → 光密度校准 → 自动阈值 → IOD 测量
+- 统计：未配对双尾 t 检验（WT vs 突变体），Pearson 相关（pKD vs r-IOD）</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AF3 表位预测 + ELISA/pull-down 验证</td>
+<td>AF3 可定位 VHH4 表位到 SCR8-9</td>
+<td>6 个 CD21 截短构建体 vs VHH4-Fc</td>
+<td>ELISA 和 pull-down 均确认 SCR8-9 为结合区域</td>
+<td>AF3 预测的 SCR8-10 区域与实验一致</td>
+<td>未证明 AF3 对所有抗原均准确</td>
+<td>Results 图 1A-C</td>
+</tr>
+<tr>
+<td>丙氨酸扫描（9 突变）</td>
+<td>9 个预测残基均影响结合/染色</td>
+<td>9 Ala 突变体 vs WT，BLI + IHC</td>
+<td>5 个残基（Y32, G101, S105, Y107, R113）染色下降 &gt;30%；G101A 亲和力提升但染色下降</td>
+<td>预测残基中多数为功能关键；亲和力与染色可解耦</td>
+<td>未做丙氨酸扫描的组合效应</td>
+<td>Results 图 2B/C</td>
+</tr>
+<tr>
+<td>精简突变（32 突变）</td>
+<td>代表性氨基酸可识别有益替换</td>
+<td>5 位点 × 7 氨基酸 vs WT</td>
+<td>Y32S、G101Y 等亲和力提升 3.41–5.67 倍</td>
+<td>精简突变可有效筛选有益替换</td>
+<td>未覆盖全部 19 种氨基酸</td>
+<td>Results 图 2B</td>
+</tr>
+<tr>
+<td>饱和突变（23 突变）</td>
+<td>Y32 和 G101 为可塑性热点</td>
+<td>Y32X, G101X（19 种氨基酸）vs WT</td>
+<td>Y32V、G101W 为最优单突变</td>
+<td>两个位点均高度可塑</td>
+<td>未测试其他位点的饱和突变</td>
+<td>Results 图 2B/C</td>
+</tr>
+<tr>
+<td>双突变 Y32V/G101W</td>
+<td>双突变协同提升亲和力与染色</td>
+<td>双突变 vs WT vs 单突变</td>
+<td>KD 2.93 nM（10.72 倍提升），r-IOD 2.45 倍提升</td>
+<td>双突变协同有效</td>
+<td>未测试其他组合</td>
+<td>Results 图 3B/C</td>
+</tr>
+<tr>
+<td>多组织验证 + TMA</td>
+<td>双突变保留组织特异性</td>
+<td>阑尾、淋巴结、脾 + 12 组织 TMA</td>
+<td>仅 CD21⁺ 组织阳性，无脱靶</td>
+<td>特异性保留</td>
+<td>TMA 组织类型有限（12 种）</td>
+<td>Results 图 3E/F</td>
+</tr>
+<tr>
+<td>pKD vs r-IOD 相关性</td>
+<td>亲和力可预测染色性能</td>
+<td>65 个克隆线性回归</td>
+<td>r = 0.49，P &lt; 0.0001</td>
+<td>两者正相关但仅中等强度</td>
+<td>不能以亲和力替代染色筛选</td>
+<td>Results 图 3D</td>
+</tr>
+<tr>
+<td>MD + MM-PBSA</td>
+<td>双突变通过堆积/接触改善结合</td>
+<td>WT vs 双突变复合物</td>
+<td>结合自由能 -57.63 vs -36.84 kcal/mol</td>
+<td>结构机制与实验一致</td>
+<td>计算为假设，未实验验证</td>
+<td>Results 图 4，Table S1</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 仅针对 CD21/VHH4 单一抗原-纳米抗体对；结论不构成跨靶点普适性声明</li>
+<li><strong>oracle/真值输入</strong>: AF3 预测结构未经晶体学验证；表位定位经 ELISA/pull-down 确认，但原子级界面准确性未证实</li>
+<li><strong>端到端状态</strong>: 工作流为 proof-of-concept，未达到临床诊断试剂标准；作者明确声明需更大病理队列验证</li>
+<li><strong>算力成本</strong>: 未报告 AF3 预测和 MD 模拟的具体计算成本；100 ns MD × 3 重复为中等规模</li>
+<li><strong>历史数据依赖</strong>: 依赖 AF3 训练数据中抗体-抗原复合物结构；CD21 为柔性多结构域蛋白，预测可靠性依赖同源信息</li>
+<li><strong>模型依赖</strong>: 结果依赖 AF3 版本（未指定具体版本号）；不同版本预测可能不同</li>
+<li><strong>最难情形</strong>: 未测试低表达抗原、难修复表位、非淋巴组织等挑战场景</li>
+<li><strong>群体/领域边界</strong>: 仅人源 FFPE 组织；未测试冷冻切片、细胞涂片等其他样本类型</li>
+<li><strong>不确定性</strong>: KD 值 n=2 重复；IHC r-IOD n=5 视野；统计功效有限</li>
+<li><strong>有边界的复述</strong>: 在 CD21/VHH4 体系中，AF3 辅助的 64 突变体聚焦筛选成功获得亲和力提升 10.72 倍、染色强度提升 2.45 倍的双突变体，且重组抗原亲和力与 FFPE-IHC 染色仅中等相关（r=0.49），支持将组织染色纳入筛选标准；但该结论的普适性需跨靶点验证。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单抗原-抗体对验证</td>
+<td>工作流仅在 CD21/VHH4 体系中验证</td>
+<td>需在结构多样的抗原和独立纳米抗体/抗体支架上验证可迁移性</td>
+<td>Discussion: "the workflow was evaluated using a single antigen-nanobody pair, limiting conclusions about its broader applicability"</td>
+</tr>
+<tr>
+<td>缺乏临床验证</td>
+<td>TMA 结果不构成临床诊断准确性证据</td>
+<td>需更大规模独立病理队列、与已建立诊断试剂比较、染色稳健性和批次间重复性评估</td>
+<td>Discussion: "these findings do not establish clinical diagnostic accuracy. Further evaluation should include larger independent pathological cohorts..."</td>
+</tr>
+<tr>
+<td>计算机制为假设</td>
+<td>MD/MM-PBSA 解释未经实验验证</td>
+<td>未来结构或生物物理验证以强化机制解释</td>
+<td>Discussion: "The models and simulations used here did not reproduce these tissue-processing conditions. Future structural or biophysical validation would strengthen the mechanistic interpretation"</td>
+</tr>
+<tr>
+<td>AF3 不模拟 FFPE 处理</td>
+<td>预测基于天然蛋白结构，未考虑甲醛交联、抗原修复等化学修饰</td>
+<td>直接 FFPE-IHC 筛选弥补此缺口</td>
+<td>Discussion: "AF3 modeling does not simulate the chemical and thermal processing involved in FFPE-IHC"</td>
+</tr>
+<tr>
+<td>相关性为数据集特定</td>
+<td>r=0.49 的亲和力-染色相关性仅限本 panel</td>
+<td>不应推广至其他抗体-抗原系统</td>
+<td>Discussion: "the observed correlation should not be generalized to other antibody-antigen systems"</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AF3 预测的 9 个残基中仅 5 个经丙氨酸扫描显示功能重要性</td>
+<td>预测精度约 56%，可能反映 AF3 界面预测误差，或丙氨酸扫描灵敏度有限</td>
+<td>若 AF3 预测精度不高，工作流的「计算优先」策略可能不适用于其他体系</td>
+<td>在多个抗原-抗体对上重复该流程，统计 AF3 提名残基的实验命中率</td>
+<td>Results 图 2B/C：5/9 残基染色下降 &gt;30%</td>
+</tr>
+<tr>
+<td>双突变 Y32V/G101W 的协同效应仅在一个组合中验证</td>
+<td>未测试 Y32V 与其他 G101 突变（或 G101W 与其他 Y32 突变）的组合</td>
+<td>协同效应可能依赖特定氨基酸组合，而非位点本身</td>
+<td>构建 Y32V/G101X 和 Y32X/G101W 的组合矩阵</td>
+<td>Results 图 3B：仅测试了 4 个双突变</td>
+</tr>
+<tr>
+<td>KD 测量 n=2，IHC n=5 视野</td>
+<td>统计功效有限，KD 差异可能被测量误差影响</td>
+<td>10.72 倍提升的置信区间未知</td>
+<td>增加重复次数，报告 95% CI</td>
+<td>Methods: "n = 2 independent replicates"（BLI）</td>
+</tr>
+<tr>
+<td>亲和力-染色相关性 r=0.49 基于 65 个克隆，但包含大量中性/负面突变</td>
+<td>相关性可能由少数极端值驱动</td>
+<td>若相关性主要由离群值驱动，则「亲和力可部分预测染色」的结论脆弱</td>
+<td>进行留一交叉验证或稳健回归</td>
+<td>Results 图 3D</td>
+</tr>
+<tr>
+<td>MD 模拟仅 100 ns，3 重复</td>
+<td>可能未充分采样构象变化，MM-PBSA 结果可能不稳定</td>
+<td>计算机制解释的可靠性存疑</td>
+<td>延长模拟时间、增加重复、使用不同力场验证</td>
+<td>Methods: "100 ns with a 2-fs time step... Three independent simulations"</td>
+</tr>
+<tr>
+<td>未报告 AF3 预测的置信度指标（ipTM/pLDDT 具体值）</td>
+<td>无法评估预测结构质量</td>
+<td>若预测质量低，工作流的可复制性受影响</td>
+<td>报告 ipTM/pLDDT 分数及残基级置信度</td>
+<td>Results 仅提及 "highest ipTM scores"（Table S1 未提供具体值）</td>
+</tr>
+<tr>
+<td>商业对照抗体仅用于 IHC 比较，未做亲和力平行比较</td>
+<td>无法判断双突变体是否优于现有诊断试剂</td>
+<td>实际诊断价值未充分论证</td>
+<td>与商业抗体进行平行 KD 和 IHC 比较</td>
+<td>Results 图 3C：仅 IHC 比较</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:</p>
+<ol>
+<li>
+<p><strong>「功能终点前置」策略</strong>：将最终应用场景的评估（如 FFPE-IHC 染色）从验证阶段提前到筛选阶段，可避免「亲和力提升但功能未改善」的陷阱。可迁移至其他诊断/治疗抗体工程，尤其是靶抗原存在构象异质性或化学修饰的场景。</p>
+</li>
+<li>
+<p><strong>「漏斗式」突变策略</strong>：丙氨酸扫描（判断必要性）→ 精简突变（探索化学空间）→ 饱和突变（穷举最优）→ 组合突变（测试协同），以最少突变体数获取最大信息量。对计算资源有限或筛选通量受限的实验室尤为适用。</p>
+</li>
+<li>
+<p><strong>AF3 作为「搜索空间压缩器」而非「答案提供者」</strong>：AF3 预测的价值在于将突变候选从全序列空间压缩到个位数残基，而非直接给出最优突变。预测结果必须经实验验证（ELISA/pull-down 确认表位），且预测精度需在应用中评估。</p>
+</li>
+<li>
+<p><strong>双指标筛选的必要性</strong>：单一亲和力指标可能误导选择（G101A 案例），当目标功能无法被简化指标完全替代时，应建立多指标平行筛选体系。</p>
+</li>
+<li>
+<p><strong>计算机制解释的定位</strong>：MD + MM-PBSA 提供「可能机制」而非「证明」，应明确标注为假设，与实验数据区分呈现。</p>
+</li>
+<li>
+<p><strong>相关性分析的边界意识</strong>：亲和力-功能相关性（r=0.49）是数据集特定的，不应默认推广；在类似分析中应报告相关性强度并讨论其局限性。</p>
+</li>
+<li>
+<p><strong>低复杂度工作流的可复制性</strong>：64 个突变体 + 标准 BLI/IHC 设备即可完成一轮完整的亲和力成熟，无需噬菌体展示文库等专业设施，降低了纳米抗体工程的技术门槛。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold 3 抗体-抗原复合物预测</strong>: 与 Abramson et al. (2024, Nature) 的 AF3 方法论文对接；本文展示了 AF3 在 nanobody-antigen 复合物预测中的实际应用，但未报告具体置信度指标，与强调「预测需实验验证」的共识一致。</li>
+<li><strong>纳米抗体亲和力成熟</strong>: 与 Muyldermans (2013, Annu Rev Biochem) 纳米抗体综述、以及 McMahon et al. (2018) 等结构导向纳米抗体工程工作对比；本文的「低复杂度」策略是对传统展示文库筛选的补充而非替代。</li>
+<li><strong>IHC 诊断抗体工程</strong>: 与 CD21 检测相关文献（如 Maeda et al. 报道的克隆依赖性差异）对接；本文直接回应了「重组抗原亲和力 ≠ 组织染色性能」这一诊断抗体领域的已知问题。</li>
+<li><strong>计算引导的蛋白工程</strong>: 与「结构预测 + 实验验证」闭环范式一致（如 AlphaFold 辅助的酶工程、抗体人源化等）；本文的独特贡献在于将「组织功能」纳入筛选标准。</li>
+<li><strong>MM-PBSA 结合自由能计算</strong>: 与 Genheden &amp; Ryde (2015, Expert Opin Drug Discov) 综述对接；本文使用 gmx_MMPBSA 工具，但未讨论该方法在抗体-抗原体系中的已知误差范围。</li>
+<li><strong>[Analysis] 候选连接方向</strong>: 本文的「功能终点前置」思想与「机器学习势函数 + 实验闭环」的主动学习工作流有潜在协同；可探索将 IHC 染色强度作为多目标优化中的一个目标函数，与亲和力预测模型联合优化。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: 跨靶点验证的「IHC-guided 聚焦突变」通用工作流
+   - <strong>来源局限/观察</strong>: 本文仅在 CD21/VHH4 单一体系验证，作者自认需跨靶点确认
+   - <strong>核心假设</strong>: AF3 辅助聚焦突变 + IHC 筛选的策略在结构多样的抗原（如膜蛋白、糖蛋白、构象柔性抗原）上均能有效识别染色增强突变
+   - <strong>初步方法</strong>: 选择 3–5 个不同结构类别的诊断靶抗原（如 HER2、PD-L1、CD20），重复本文三轮突变流程，比较 AF3 预测精度与突变体命中率
+   - <strong>验证方式</strong>: 统计各靶点的亲和力提升倍数、染色增强倍数、AF3 预测残基命中率；建立「AF3 预测精度」与「抗原结构特征」的相关性
+   - <strong>可能的失败模式</strong>: AF3 对某些抗原类别预测精度低，导致突变体命中率下降；IHC 染色增强可能依赖特定表位化学性质而非通用机制
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 亲和力-染色性能多目标优化框架
+   - <strong>来源局限/观察</strong>: r=0.49 表明亲和力与染色仅中等相关，单目标优化可能次优
+   - <strong>核心假设</strong>: 将亲和力与 IHC 染色作为两个目标函数进行帕累托优化，可系统识别「亲和力中等但染色优异」的突变体，避免 G101A 类陷阱
+   - <strong>初步方法</strong>: 基于本文 65 个克隆的数据，构建亲和力（KD）与染色（r-IOD）的双目标代理模型；用高斯过程或随机森林预测未探索的突变组合；推荐帕累托前沿上的候选
+   - <strong>验证方式</strong>: 预测 10–20 个前沿候选并实验验证，比较与单目标优化的命中率差异
+   - <strong>可能的失败模式</strong>: 数据量（65 个点）不足以训练可靠的双目标模型；染色定量噪声大导致代理模型过拟合
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: FFPE 处理对抗体识别影响的分子模拟研究
+   - <strong>来源局限/观察</strong>: 作者指出 AF3 无法模拟 FFPE 化学修饰，但未深入探讨
+   - <strong>核心假设</strong>: 甲醛交联和抗原修复导致的表位化学修饰（如赖氨酸甲基化、天冬酰胺脱酰胺）可通过分子模拟预测，从而在计算阶段预筛「FFPE 稳健」突变体
+   - <strong>初步方法</strong>: 对 CD21 SCR8-9 区域进行甲醛修饰模拟（如赖氨酸与精氨酸交联），用 MD 评估修饰对 VHH4 结合的影响；将模拟预测与本文实验数据对比
+   - <strong>验证方式</strong>: 若模拟能预测 G101A（亲和力升但染色降）的行为，则说明 FFPE 效应可计算建模
+   - <strong>可能的失败模式</strong>: FFPE 化学修饰的分子细节过于复杂，简化模型无法捕捉真实效应
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: AF3 预测置信度与突变体命中率的系统评估
+   - <strong>来源局限/观察</strong>: 本文未报告 AF3 预测的 ipTM/pLDDT 具体值，无法评估预测质量与命中率的关系
+   - <strong>核心假设</strong>: AF3 预测的局部置信度（如界面残基的 pLDDT）与实验突变体命中率正相关，可作为「是否值得实验验证」的筛选阈值
+   - <strong>初步方法</strong>: 回顾性分析本文 9 个丙氨酸扫描残基的 AF3 置信度分数与实验效应大小；建立置信度-命中率曲线；确定最优阈值
+   - <strong>验证方式</strong>: 在新靶点上应用阈值，比较高于/低于阈值的残基的突变体命中率
+   - <strong>可能的失败模式</strong>: AF3 置信度与功能重要性无单调关系；阈值过度拟合单一体系
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 纳米抗体框架区突变对 FFPE 染色稳健性的影响
+   - <strong>来源局限/观察</strong>: 本文提名残基包含框架区 S25，且丙氨酸扫描显示其影响染色，但未深入探讨框架区角色
+   - <strong>核心假设</strong>: 框架区突变通过改变纳米抗体整体稳定性或表面疏水性影响 FFPE 组织中的结合行为，而非直接参与抗原接触
+   - <strong>初步方法</strong>: 对 S25 及邻近框架残基进行系统突变，测量热稳定性（DSF）、聚集倾向（SEC）与 IHC 染色；关联生物物理性质与染色性能
+   - <strong>验证方式</strong>: 若框架区突变体的染色变化与稳定性指标相关，则支持「框架区通过生物物理性质影响染色」假说
+   - <strong>可能的失败模式</strong>: 框架区效应为抗原特异性，无法推广；稳定性与染色无因果关系
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text, including abstract, background, methods, results, discussion, and conclusions. Figures are referenced but not provided in full detail; supplementary materials are mentioned but not accessible.</li>
+<li><strong>Assessment boundary</strong> Scientific soundness, methodological rigor, validity of claims relative to provided evidence, and alignment with Nature-style criteria. No assessment of editorial fit or publication decision.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a workflow integrating AlphaFold 3 structure prediction, focused mutagenesis, biolayer interferometry, and FFPE-IHC screening to engineer an anti-CD21 nanobody (VHH4) for improved diagnostic staining. They report identification of a Y32V/G101W dual mutant with 10.72-fold improved binding affinity and 2.45-fold increased IHC staining intensity versus parental VHH4-Fc, with retained tissue specificity.</li>
+<li><strong>Visible evidence base</strong> Methods descriptions for structure prediction, MD simulations, protein expression, BLI, IHC, and statistical analysis. Results sections describing epitope mapping, alanine scanning, focused mutagenesis, combinatorial mutagenesis, and structural analysis. Figures 1–4 are referenced with descriptive captions. Supplementary tables and figures are mentioned but not provided.</li>
+<li><strong>Missing materials affecting confidence</strong> Full figures and figure panels, supplementary tables (Table S1, S2), supplementary figures (Fig. S1–S5), raw data for BLI and IHC quantifications, statistical details beyond p-values, and any validation datasets. These omissions limit independent verification of quantitative claims.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This manuscript describes a pragmatic workflow for nanobody affinity maturation that explicitly incorporates tissue-level functional screening as a selection criterion. The core concept, that recombinant antigen binding alone may not predict FFPE-IHC performance, is well motivated and supported by the observed moderate correlation. The experimental design is logical and the reduction in screening burden (64 variants) is a practical advantage. However, the evidence base is incomplete in several critical areas: quantitative data are presented without full statistical reporting, the structural interpretations rely on computational predictions without experimental validation, and the generalizability claims extend beyond the single antigen-antibody pair tested. The manuscript is technically sound in its described methods but the strength of the conclusions is not fully established from the provided material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in antibody engineering, diagnostic assay development, and structural biology would find the workflow relevant. Those working on nanobody-based reagents for immunohistochemistry or other tissue-based assays would benefit from the demonstration that tissue-level screening can be integrated early in the engineering pipeline. Computational biologists interested in the practical application of AlphaFold 3 for paratope prediction may also find value, though the lack of experimental structural validation tempers this interest.</li>
+<li><strong>Major strengths</strong> The workflow addresses a genuine gap in antibody engineering by treating tissue staining as a primary selection criterion rather than a post-hoc validation step. The use of AlphaFold 3 to prioritize a small set of residues is a sensible strategy to reduce experimental burden. The paired BLI and IHC measurements across the variant panel provide a useful dataset for examining the relationship between these two readouts. The identification of Y32 and G101 as plastic hotspots is a concrete, testable outcome.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency for quantitative claims</li>
+<li><strong>Claim pointer</strong> The manuscript reports specific fold-improvements in binding affinity (10.72-fold) and IHC staining intensity (2.45-fold) for the Y32V/G101W dual mutant relative to parental VHH4-Fc.</li>
+<li><strong>Evidence pointer</strong> Results sections "Alanine-scanning mutagenesis identifies critical paratope residues" and "Combinatorial mutagenesis yields a dual mutant with enhanced affinity and superior IHC performance"; Figures 2B, 2C, 3B, 3C; Table S2 (not provided)</li>
+<li><strong>Concern</strong> The quantitative claims rely on BLI-derived KD values and IHC densitometry measurements, but the manuscript does not report error bars, replicate numbers for the final dual mutant measurements, or statistical comparisons beyond the p-values shown in Figure 3C. The BLI measurements are stated as n=2 independent replicates, which is insufficient to establish reliability. The IHC quantification methodology is described but the variability across tissue sections and fields is not fully characterized.</li>
+<li><strong>Why it matters</strong> The central conclusion, that the dual mutant is superior to the parental antibody, depends on the robustness of these measurements. Without adequate replication and statistical reporting, the fold-improvements cannot be distinguished from experimental noise.</li>
+<li><strong>Resolution test</strong> Provide full datasets for BLI and IHC measurements, including all replicates, with appropriate measures of dispersion and statistical tests. Report the number of independent experiments, tissue sections, and fields analyzed. If the fold-improvements remain significant with proper statistical analysis, the claim is supported.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Structural interpretation validity</li>
+<li><strong>Claim pointer</strong> The manuscript states that "Y32V improves intramolecular hydrophobic packing, whereas G101W strengthens hydrophobic and backbone contacts at the CD21 interface" based on AF3-predicted structures and MM-PBSA calculations.</li>
+<li><strong>Evidence pointer</strong> Results section "Structural basis of cooperativity between Y32V and G101W for binding improvement"; Figure 4; Table S1 (not provided)</li>
+<li><strong>Concern</strong> The structural interpretations are derived entirely from computational predictions. AlphaFold 3 models are not experimentally validated for this system, and MM-PBSA calculations are known to be sensitive to force field parameters and sampling. The manuscript acknowledges these are hypotheses, but the language in the results section presents them as explanatory mechanisms. No experimental validation (e.g., mutagenesis designed to test the proposed contacts, hydrogen-deuterium exchange, or co-crystal structure) is provided.</li>
+<li><strong>Why it matters</strong> The proposed mechanism for the improved binding is a key part of the narrative. If the structural basis is incorrect, the conclusions about how the mutations work are unsupported, which weakens the generalizability of the workflow.</li>
+<li><strong>Resolution test</strong> Either provide experimental validation of the predicted structural changes (e.g., X-ray crystallography, cryo-EM, or targeted mutagenesis that disrupts the proposed contacts) or explicitly reframe the structural analysis as purely speculative and remove mechanistic claims from the conclusions.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Generalizability of workflow</li>
+<li><strong>Claim pointer</strong> The manuscript concludes that "this proof-of-concept case showed that computationally prioritized affinity maturation can reduce experimental burden and improve IHC performance while preserving tissue specificity."</li>
+<li><strong>Evidence pointer</strong> Discussion section; Conclusions</li>
+<li><strong>Concern</strong> The workflow is demonstrated on a single nanobody-antigen pair. The authors acknowledge this limitation, but the conclusion implies broader applicability. The choice of CD21, a large multidomain membrane protein, may present unique challenges and opportunities that do not translate to other targets. The success of the workflow likely depends on the quality of the AlphaFold 3 model, which may vary substantially across antigens.</li>
+<li><strong>Why it matters</strong> The value of the workflow lies in its potential transferability. Without testing on additional systems, the claim that it is a general strategy is not established.</li>
+<li><strong>Resolution test</strong> Either temper the conclusions to be explicitly system-specific, or provide preliminary data on a second antigen-antibody pair to demonstrate transferability.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Methodological clarity</li>
+<li><strong>Affected element</strong> BLI assay description</li>
+<li><strong>Evidence pointer</strong> Methods section "BLI analysis"</li>
+<li><strong>Issue</strong> The BLI assay uses anti-mouse IgG Fc biosensors to capture VHH4-Fc variants, but the manuscript does not specify whether the captured protein is oriented consistently across variants or whether the bivalent format affects the measured KD values. The use of a 1:1 binding model for a bivalent analyte may not be appropriate.</li>
+<li><strong>Required correction</strong> Clarify the valency of the interaction and justify the use of a 1:1 binding model. If the bivalent format is expected to cause avidity effects, discuss how this affects the interpretation of KD values.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> IHC quantification</li>
+<li><strong>Evidence pointer</strong> Methods section "Immunohistochemical (IHC) staining"; Figure 3C</li>
+<li><strong>Issue</strong> The IHC quantification uses integrated optical density, but the manuscript does not describe how background staining was subtracted, whether the analysis was blinded, or how the five fields per section were selected. The p-values in Figure 3C are reported but the test used is not stated.</li>
+<li><strong>Required correction</strong> Provide a detailed description of the IHC quantification pipeline, including background correction, field selection criteria, and the specific statistical test used.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology precision</li>
+<li><strong>Affected element</strong> Use of "affinity maturation"</li>
+<li><strong>Evidence pointer</strong> Title; Abstract; throughout</li>
+<li><strong>Issue</strong> The term "affinity maturation" typically implies an iterative process of diversification and selection. Here, the workflow involves targeted mutagenesis based on structural predictions, which is more accurately described as "structure-guided affinity engineering" or "rational affinity optimization."</li>
+<li><strong>Required correction</strong> Consider revising the terminology to more precisely reflect the methodology, or justify the use of "affinity maturation" in this context.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Data availability</li>
+<li><strong>Affected element</strong> Supplementary materials</li>
+<li><strong>Evidence pointer</strong> Supplementary Information section</li>
+<li><strong>Issue</strong> The supplementary materials are referenced but not provided for review. Key data, including Table S1 (MM-PBSA values) and Table S2 (full variant list with KD and r-IOD values), are essential for evaluating the claims.</li>
+<li><strong>Required correction</strong> Ensure all supplementary materials are available for review and include the referenced tables and figures.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (quantitative evidence sufficiency) and R1-M2 (structural interpretation validity) are the primary technical issues. The lack of full statistical reporting and the absence of experimental validation for the structural model prevent the core claims from being fully established.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The integration of tissue-level functional screening with AlphaFold 3-guided mutagenesis is a novel combination, though each component is established. Scientific importance: The work addresses a practical problem in diagnostic antibody development, but the single-system demonstration limits its immediate impact. Interdisciplinary readership: The workflow spans structural biology, protein engineering, and pathology, which could attract a broad audience. Technical soundness: The described methods are appropriate, but the incomplete reporting of quantitative data and lack of structural validation are significant weaknesses. Readability for nonspecialists: The manuscript is generally clear, though the structural analysis section assumes familiarity with computational methods. Overall, the work has potential but does not yet meet the standard for a high-impact general journal.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The core concept is valuable and the workflow is practical, but the quantitative evidence must be strengthened and the structural interpretations either validated or appropriately qualified.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the Y32V/G101W dual mutant achieves a 10.72-fold improvement in binding affinity is not fully supported due to insufficient replicate reporting and lack of statistical analysis.</li>
+<li>The claim that the dual mutant shows a 2.45-fold increase in IHC staining intensity is similarly under-supported without full quantification details.</li>
+<li>The proposed structural mechanism (Y32V improving hydrophobic packing, G101W strengthening interfacial contacts) is unsupported by experimental evidence and should be presented as speculative.</li>
+<li>The conclusion that the workflow "can reduce experimental burden" is supported by the 64-variant design, but the claim that it "improve[s] IHC performance while preserving tissue specificity" is only demonstrated for a single system and should not be generalized.</li>
+<li>The correlation between pKD and r-IOD (Pearson's r=0.49) is reported, but the manuscript does not provide the confidence interval or the number of data points beyond stating 65 clones, which limits interpretation.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

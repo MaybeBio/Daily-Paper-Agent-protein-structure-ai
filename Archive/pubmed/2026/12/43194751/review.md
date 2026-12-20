@@ -1,0 +1,77 @@
+## Review setup
+- **Input scope** Full manuscript text including abstract, introduction, results, discussion, methods, and supplementary figure/table references
+- **Assessment boundary** Scientific content, methodological rigor, interpretation of results, and alignment with stated conclusions
+- **Shared manuscript claim summary** The authors investigate the conformational shape and oligomeric state of human pre-haptoglobin-2 (pre-Hp2) using SEC-SAXS-MALS, DLS, nanoDSF, ITC, and AlphaFold modeling. They report that pre-Hp2 forms domain-swapped oligomers via N-terminal Sushi domains, that oligomerization is intrinsic and independent of intermolecular disulfide bonds, and that the pre-protein retains weak hemoglobin binding.
+- **Visible evidence base** SAXS data with Guinier and P(r) analysis, ab initio envelope reconstructions (DAMMIN, GASBOR), AlphaFold 2/3 predictions, SEC-MALS, DLS, nanoDSF, ITC, mass photometry, SDS-PAGE, and MD simulations
+- **Missing materials affecting confidence** Raw SAXS curves and fit residuals are not shown in the main text; supplementary figures referenced but not fully described; no explicit error bars or replicate information for several biophysical measurements; ITC data shown for only one condition; MD simulation details (force field validation, simulation length, convergence criteria) are incomplete
+
+## Reviewer
+- **Overall assessment** The manuscript addresses a relevant question regarding the structure and oligomeric behavior of pre-Hp2, a protein implicated in celiac disease. The combination of solution scattering with computational modeling is appropriate, and the data support the existence of domain-swapped oligomers. However, several technical aspects require clarification, particularly regarding sample heterogeneity, model validation, and the interpretation of binding data. The conclusions are partially supported but would benefit from additional controls and more rigorous quantitative analysis.
+- **Who would be interested in the results, and why** Researchers studying haptoglobin biology, celiac disease pathogenesis, intestinal permeability regulation, and protein oligomerization mechanisms. The work may also interest structural biologists using integrative approaches combining SAXS with AlphaFold predictions.
+- **Major strengths** The study addresses a gap in structural knowledge of pre-Hp2, which has been functionally implicated but structurally uncharacterized. The use of multiple complementary biophysical techniques is commendable. The integration of AlphaFold predictions with experimental SAXS data represents a modern approach to structural characterization. The authors appropriately acknowledge limitations of SAXS resolution regarding glycan structure.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that SEC-SAXS-MALS data support specific oligomeric states (monomer, dimer, trimer, tetramer) for the mutants, with molecular weights derived from SAXS.
+  - **Evidence pointer** Figure 2, Tables 1 and S6
+  - **Concern** The SAXS-derived molecular weights deviate substantially from SEC-MALS values (e.g., 85.7 vs 60.3 kDa for monomer; 130.8 vs 113.5 kDa for dimer). The authors attribute this to glycosylation and limitations of SAXS-based MW estimation, but the discrepancy is large and could indicate the presence of additional species or incorrect oligomeric assignment. The manuscript does not provide a quantitative assessment of how well the proposed oligomeric models fit the experimental SAXS data beyond chi-square values, and no error analysis or confidence intervals are provided for the MW estimates.
+  - **Why it matters** Accurate determination of oligomeric state is central to the manuscript's conclusions. If the oligomeric assignments are incorrect, the proposed domain-swapping model and its biological implications would be compromised.
+  - **Resolution test** Provide a detailed comparison of experimental SAXS profiles with theoretical curves computed from the proposed oligomeric models, including residual plots and reduced chi-square values. Report MW estimates with uncertainties and discuss the influence of glycosylation on SAXS-based MW determination. Consider performing sedimentation equilibrium analytical ultracentrifugation as an orthogonal method to confirm oligomeric states.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors state that AlphaFold 3 predictions of domain-swapped oligomers are consistent with experimental SAXS data and that the domain-swapping interface is stable.
+  - **Evidence pointer** Figures 3, 4, S14, S15; Table S5
+  - **Concern** The validation of AlphaFold 3 oligomeric models against SAXS data is described qualitatively. The manuscript states that models "exhibited a high degree of congruence" with ab initio shapes, but no quantitative comparison (e.g., normalized spatial discrepancy, correlation coefficients) is provided. Additionally, the binding energy calculations (Table S5) are presented without methodological details or statistical analysis, making it difficult to assess the claimed stability of the domain-swapped interface.
+  - **Why it matters** The domain-swapping mechanism is a central conclusion. Without rigorous quantitative validation, the proposed structural model remains speculative.
+  - **Resolution test** Provide quantitative measures of fit between AlphaFold models and SAXS data (e.g., chi-square, correlation with ab initio envelopes). Include details of binding energy calculations, such as the software parameters, definitions of interface residues, and estimates of uncertainty. Consider performing additional MD simulations with longer timescales and multiple replicates to assess the stability of the proposed interfaces.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The authors suggest that their findings "could provide more structural information on the therapeutic and diagnostic potential of pre-Hp2, especially in CD."
+  - **Evidence pointer** Discussion section
+  - **Concern** The manuscript does not directly test or demonstrate any therapeutic or diagnostic implications. The connection between the structural findings and clinical relevance is speculative and not supported by functional experiments. The authors also state that "pre-Hp2 is simply a precursor protein to Hp2, without observations of major structural differences that could lead to functional differences," which appears to contradict the framing of pre-Hp2 as having independent biological function.
+  - **Why it matters** The clinical relevance framing may overstate the implications of the structural data. The apparent contradiction between the stated independent function of pre-Hp2 and the conclusion that it is "simply a precursor" needs resolution.
+  - **Resolution test** Either remove or substantially temper the clinical implications statements, or provide functional data linking the structural findings to pre-Hp2's role in intestinal permeability. Clarify the relationship between pre-Hp2 and Hp2 in terms of structural and functional differences.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Introduction
+  - **Evidence pointer** Introduction section
+  - **Issue** The introduction assumes familiarity with haptoglobin biology and celiac disease mechanisms. The connection between pre-Hp2, zonulin, and intestinal permeability could be explained more clearly for a broader readership.
+  - **Required correction** Provide a brief, accessible explanation of the pre-Hp2/zonulin relationship and its relevance to intestinal permeability and celiac disease.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** ITC experiment
+  - **Evidence pointer** Figure 5e, Methods section
+  - **Issue** The ITC experiment is described with limited detail. The stoichiometry of binding, the number of replicates, and the fitting model are not specified. The KD value of 233.5 nM is reported without an uncertainty estimate.
+  - **Required correction** Provide full ITC fitting details, including the binding model used, stoichiometry, number of replicates, and standard errors. Discuss why the affinity is weaker than that of mature haptoglobin.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** MD simulations
+  - **Evidence pointer** Methods section, Figure S18
+  - **Issue** The MD simulation parameters are incompletely described. The manuscript states simulations were performed for 0-1000 ps but does not specify the number of replicates, the system size, or the equilibration protocol in sufficient detail.
+  - **Required correction** Provide complete MD simulation parameters, including the number of replicates, simulation box dimensions, water model, and ion concentration. Justify the short simulation timescale and discuss potential limitations.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Interdisciplinary readership
+  - **Affected element** Results section
+  - **Evidence pointer** Figure 2, Tables 1 and S6
+  - **Issue** The SAXS data presentation is dense and may be difficult to follow for readers not specialized in small-angle scattering. Key parameters (Rg, Dmax, MW) are presented in tables but not clearly explained in the text.
+  - **Required correction** Add a brief explanation of SAXS-derived parameters and their significance. Consider presenting a summary figure that clearly shows the relationship between oligomeric state and scattering profiles.
+
+## Risk / unsupported claims
+- The claim that oligomerization is "an intrinsic property" of pre-Hp2 is not fully supported, as the authors did not systematically vary conditions (e.g., concentration, buffer, temperature) to demonstrate intrinsic behavior.
+- The statement that the domain-swapping mechanism is "similar to that observed in the crystallographic and cryo-EM structure of Hp1" is based on qualitative comparison and lacks detailed structural alignment.
+- The conclusion that "pre-Hp2 is simply a precursor protein to Hp2, without observations of major structural differences that could lead to functional differences" is not directly tested and appears to contradict the manuscript's framing of pre-Hp2's independent function.
+- The claim that the findings "could provide more structural information on the therapeutic and diagnostic potential of pre-Hp2" is speculative and not supported by functional or clinical data.
+- The manuscript states that "the possibility of an intramolecular pairing of the two Sushi domains to form a swapped domain in the monomer, as well as linked by an internal disulfide bond of C33-C92 was not supported by our data," but the evidence for this negative conclusion is not clearly presented.
+- The ITC binding data are presented for a single condition without replicates, making the KD value of 233.5 nM insufficiently supported.
+- The MD simulation results are described as serving to "eliminate structural collapse or unreasonable 3D-building," but the criteria for assessing structural stability are not defined.

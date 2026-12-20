@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to methods, figures, tables, or supplementary material
+- **Shared manuscript claim summary** The authors report determination of dynamic solution ensembles of Fab(2), a two-domain antibody fragment from NISTmAb, by combined fitting of double electron-electron resonance (DEER) and small-angle X-ray scattering (SAXS) data for Fab(2) and its complex with two copies of protein L. They claim complete experimental cross-validation throughout model refinement, identification of multiple structural states clustering into asymmetric extended and compact conformations, and the ability to characterize long-ranged (11-13 nm) and broad (2-3 nm r.m.s.) inter-label distance distributions.
+- **Visible evidence base** Abstract text only; no figures, tables, methods details, or numerical results provided
+- **Missing materials affecting confidence** Full methods, DEER distance distributions, SAXS profiles, ensemble refinement protocols, cross-validation details, structural models, and any statistical or uncertainty analyses
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and potentially valuable approach for characterizing conformational ensembles of flexible multi-domain proteins by integrating site-specific DEER restraints with global SAXS information. The biological system, Fab(2) from NISTmAb, is of practical relevance given the importance of monoclonal antibodies as therapeutics. However, the abstract provides insufficient methodological detail to assess the validity of the ensemble refinement, the adequacy of the cross-validation scheme, or the robustness of the claimed conformational clustering. The quantitative claims regarding distance ranges and distribution widths are stated without supporting evidence. The work may be of interest to the structural biology and biophysics communities, but the current evidence base is too limited to establish the case.
+- **Who would be interested in the results, and why** Structural biologists studying multi-domain proteins and antibody flexibility; biophysicists using pulsed EPR methods such as DEER; computational scientists developing ensemble refinement approaches; researchers in the biopharmaceutical industry interested in antibody structure-function relationships and formulation behavior.
+- **Major strengths** The combination of two complementary experimental techniques, DEER providing site-specific long-range distance information and SAXS providing global shape information, is a sound and increasingly recognized strategy for characterizing conformational heterogeneity. The use of complete experimental cross-validation during refinement is a commendable practice that strengthens confidence in the resulting ensembles. The focus on a therapeutically relevant antibody fragment enhances the practical significance of the work.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that the ensembles were determined via combined direct fits of DEER and SAXS data and were underpinned by complete experimental cross-validation throughout model refinement.
+  - **Evidence pointer** Abstract only; methods and validation details not provided
+  - **Concern** The abstract states that ensembles were obtained by combined fitting and cross-validation, but provides no information on the refinement algorithm, the number of ensemble members, the treatment of DEER distance distributions versus raw time-domain data, the weighting scheme between DEER and SAXS restraints, or the specific cross-validation strategy employed. Without these details, the reliability of the ensemble models cannot be evaluated.
+  - **Why it matters** Ensemble refinement is notoriously prone to overfitting, and the balance between data restraints and model flexibility determines whether the resulting ensembles are physically meaningful or merely numerical artifacts. The claim of complete cross-validation is central to the paper's credibility, but the abstract does not describe how cross-validation was implemented, for example whether it involved leave-one-out procedures on individual DEER traces or SAXS profiles, or held-out datasets.
+  - **Resolution test** The full manuscript must describe the refinement protocol in sufficient detail, including the objective function, regularization or entropy terms, number of ensemble members and how this was determined, and a clear description of the cross-validation scheme with results demonstrating that held-out data are predicted within experimental uncertainty.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that the fitted ensembles include multiple structural states that cluster into asymmetric extended and compact conformations, highlighting the interplay between linker conformational preferences and inter-domain interactions.
+  - **Evidence pointer** Abstract only; no structural models or clustering analysis provided
+  - **Concern** The abstract reports the existence of distinct conformational clusters but provides no quantitative description of these states, such as their relative populations, inter-domain angles or distances, or the criteria used to define the clusters. The claim about the interplay between linker preferences and inter-domain interactions is interpretive and not supported by any presented data.
+  - **Why it matters** The biological insight claimed in the abstract depends on the robustness of the clustering and the interpretation of the underlying conformational preferences. Without population estimates, structural descriptors, or an analysis of how the clusters relate to the linker sequence and inter-domain contacts, the reader cannot assess whether the clustering is statistically meaningful or an artifact of the ensemble refinement.
+  - **Resolution test** The manuscript should provide a quantitative characterization of the identified conformational states, including populations, structural descriptors, and a statistical analysis supporting the clustering. The interpretation of linker preferences and inter-domain interactions should be tied to specific structural features or energetic arguments.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that their approach enables investigation of long-ranged (11-13 nm inter-label mean distance) and broad (2-3 nm r.m.s.) distributions that define flexible arrangements in multi-domain proteins.
+  - **Evidence pointer** Abstract only; no DEER data or distance distributions shown
+  - **Concern** The quantitative ranges for inter-label distances and distribution widths are stated as facts, but no data are presented to support these numbers. It is unclear whether these values refer to the measured DEER data, the fitted ensemble distributions, or a combination. The precision of these estimates and the associated uncertainties are not reported.
+  - **Why it matters** The stated distance ranges and widths are central to the claim that the method can characterize highly flexible systems. If these values are derived from the fitted ensembles, they depend on the refinement assumptions and should be validated against the raw data. If they are experimental observables, the quality of the DEER data, including signal-to-noise and background correction, must be demonstrated.
+  - **Resolution test** The manuscript should present the experimental DEER distance distributions with uncertainties, the corresponding fitted ensemble distributions, and a quantitative comparison demonstrating agreement. The reported ranges should be accompanied by error estimates.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract terminology
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The abstract opens with a general statement about conformational flexibility and allosteric regulation, which is appropriate, but the term "Fab(2)" is used without defining whether this refers to an F(ab')2 fragment or a different construct. The distinction matters for readers unfamiliar with antibody nomenclature.
+  - **Required correction** Define the Fab(2) construct explicitly, for example as a fragment comprising two linked antigen-binding domains, and clarify the relationship to the standard F(ab')2 nomenclature.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness of reporting
+  - **Affected element** Experimental system description
+  - **Evidence pointer** Abstract, mention of NISTmAb and protein L
+  - **Issue** The abstract mentions the NISTmAb monoclonal antibody and protein L but does not explain why protein L was used or what information its binding provides. The rationale for studying the complex is not stated.
+  - **Required correction** Add a brief statement explaining the purpose of the protein L complex, for example whether it serves to lock specific conformations or to probe the effect of ligand binding on the ensemble.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Cross-validation claim
+  - **Evidence pointer** Abstract, "complete experimental cross-validation"
+  - **Issue** The phrase "complete experimental cross-validation" is ambiguous. It is unclear whether this means all data were used for validation in a leave-one-out scheme, or that separate datasets were reserved for validation.
+  - **Required correction** Clarify the cross-validation procedure in the abstract or indicate that details are provided in the main text.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (refinement and cross-validation details missing), R1-M2 (conformational clustering claims unsupported by quantitative data), R1-M3 (quantitative distance and width claims without supporting data or uncertainties)
+- **Assessment against Nature-style criteria** Originality: The combination of DEER and SAXS for ensemble refinement of an antibody fragment is not entirely novel, as similar integrative approaches have been applied to other multi-domain systems, but the specific application to Fab(2) with protein L binding may offer new biological insight. Scientific importance: The work addresses a relevant problem in antibody biophysics, but the abstract does not establish a major conceptual advance. Interdisciplinary readership: The topic will appeal to structural biologists, EPR spectroscopists, and antibody engineers, but the abstract is written in a way that is accessible to these groups. Technical soundness: Cannot be assessed from the abstract alone; the lack of methodological detail is a significant limitation. Readability for nonspecialists: The abstract is generally clear but uses field-specific terms without sufficient definition.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a reasonable research direction and the combination of techniques is sensible, but the absence of methodological detail, quantitative results, and validation information prevents assessment of whether the claims are supported. A decision would require the full manuscript.
+
+## Risk / unsupported claims
+- The claim of "complete experimental cross-validation" is unsupported without a description of the validation scheme and results.
+- The claim of multiple structural states clustering into asymmetric extended and compact conformations is unsupported without population estimates, structural descriptors, or clustering statistics.
+- The quantitative claims of 11-13 nm inter-label mean distances and 2-3 nm r.m.s. distribution widths are unsupported without presentation of the underlying data and uncertainties.
+- The interpretive claim about the interplay between linker conformational preferences and inter-domain interactions is unsupported without structural or energetic analysis.
+- The general statement that the approach "enables investigation" of such distributions is a reasonable aspiration but is not demonstrated as a general capability from the abstract alone.

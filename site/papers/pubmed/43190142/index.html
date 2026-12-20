@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artificial Intelligence in Drug Discovery and Virtual Screening: A Critical Review of the Evolution from Classical Computer-Aided Drug Design to Deep Learning. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Artificial Intelligence in Drug Discovery and Virtual Screening: A Critical Review of the Evolution from Classical Computer-Aided Drug Design to Deep Learning.</h1>
+      <div class="meta">Tayeb, Saeed M; Alfattani, Abdulelah A</div>
+      <div class="meta muted">
+        
+        <span class="journal">Drug design, development and therapy</span>
+        · 2026-12-15
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43190142/">原文</a>
+      </div>
+      <p class="one-liner">该综述回顾了AI在药物发现和虚拟筛选中的演变，涵盖从经典CADD到深度学习及AlphaFold等蛋白结构预测工具，虽涉及蛋白质结构计算但以药物发现应用为主，缺乏方法创新，故评6分。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">BACKGROUND: Artificial intelligence (AI) has become central to drug discovery, with publications, regulatory guidance, investment, and clinical validation accelerating sharply since 2020. OBJECTIVE: This review critically examines the transition from classical machine learning and computer-aided drug design (CADD) to deep learning-driven methods and evaluates evidence for AI&#39;s impact on timelines, cost, and clinical success. METHODS: A structured narrative review drew on searches of PubMed and the Web of Science Core Collection (supplemented by Google Scholar), together with regulatory documents, trial registries, and industry case studies (1990-2025), using predefined search terms and inclusion criteria, and covering target identification, molecular design, virtual screening, and lead optimization. RESULTS: Classical quantitative structure-activity relationship (QSAR) models, molecular docking, and pharmacophore screening have been supplemented by graph neural networks, transformers, diffusion models, and protein structure predictors such as AlphaFold. Case studies (eg, DSP-1181, INS018_055/rentosertib) report compression of early discovery (target identification to preclinical candidate) from 4-5 years to 12-18 months, and reviews report 20-40% cost reductions (largely secondary or company-reported estimates, mainly for discovery and preclinical stages). The first randomized, placebo-controlled clinical proof-of-concept for an AI-designed drug was published in 2025. Nevertheless, clinical evidence remains limited to a few candidates, Phase II success rates resemble historical averages, and benchmark data leakage, activity cliffs, publication bias, and discontinuations such as DSP-1181 limit how far retrospective performance predicts clinical utility. CONCLUSION: AI has reshaped early-stage drug discovery as an enabling technology complementing, rather than replacing, classical CADD and experimental validation; its potential depends less on algorithmic sophistication than on rigorous prospective validation, transparent reporting, and international regulatory harmonization.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">背景：人工智能（AI）已成为药物发现的核心，自2020年以来，相关出版物、监管指南、投资和临床验证急剧加速。目的：本综述批判性地审视了从经典机器学习和计算机辅助药物设计（CADD）向深度学习驱动方法的转变，并评估了AI在时间线、成本和临床成功率方面影响的证据。方法：采用结构化叙述性综述，检索了PubMed和Web of Science核心合集（辅以Google Scholar），以及监管文件、试验注册库和行业案例研究（1990-2025年），使用预定义检索词和纳入标准，涵盖靶点识别、分子设计、虚拟筛选和先导化合物优化。结果：经典定量构效关系（QSAR）模型、分子对接和药效团筛选已由图神经网络、变换器、扩散模型以及AlphaFold等蛋白质结构预测工具补充。案例研究（如DSP-1181、INS018_055/rentosertib）报告早期发现（从靶点识别到临床前候选）从4-5年压缩至12-18个月，综述报告成本降低20-40%（主要为次要或公司报告估计，主要针对发现和临床前阶段）。首个针对AI设计药物的随机、安慰剂对照临床概念验证于2025年发表。然而，临床证据仍限于少数候选药物，II期成功率接近历史平均水平，基准数据泄漏、活性悬崖、发表偏倚以及DSP-1181等终止项目限制了回顾性性能对临床实用性的预测程度。结论：AI已重塑早期药物发现，作为赋能技术补充而非取代经典CADD和实验验证；其潜力更多取决于严格的前瞻性验证、透明报告和国际监管协调，而非算法复杂性。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Artificial Intelligence in Drug Discovery and Virtual Screening: A Critical Review of the Evolution from Classical Computer-Aided Drug Design to Deep Learning</li>
+<li><strong>作者</strong>：Tayeb, Saeed M; Alfattani, Abdulelah A</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/平台</strong>：Drug Design, Development and Therapy</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：结构化叙述性综述（Structured Narrative Review）</li>
+<li><strong>领域</strong>：AI 驱动的药物发现与虚拟筛选</li>
+<li><strong>关键词</strong>：AI、虚拟筛选、CADD、深度学习、QSAR、AlphaFold、生成模型、药物发现</li>
+<li><strong>DOI/arXiv</strong>：10.2147/DDDT.S655569</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（综述，无新数据）</li>
+<li><strong>阅读日期</strong>：2026-05-13</li>
+<li><strong>在课题方向中的位置</strong>：本文以虚拟筛选为组织轴心，系统梳理了从经典 CADD（QSAR、分子对接、药效团）到深度学习（GNN、Transformer、扩散模型、AlphaFold）的演进脉络，并批判性评估了 AI 在时间线压缩、成本降低和临床成功率方面的证据边界。对本课题（蛋白质结构相关计算研究 × AI/物理模拟）而言，本文提供了方法谱系的宏观定位、虚拟筛选流程中 AI 与物理模拟方法的互补框架，以及关于基准评估、数据泄漏和发表偏倚的方法论警示。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过结构化叙述性综述，以虚拟筛选为轴心梳理了从经典 CADD 到深度学习的演进，指出 AI 可将早期发现阶段（靶点识别到临床前候选）从 4–5 年压缩至 12–18 个月，但临床阶段无证据支持同等压缩，且基准数据泄漏和发表偏倚限制了回顾性性能对临床效用的预测力。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：AI 从经典 CADD 到深度学习的演进如何重塑虚拟筛选与药物发现？AI 对时间线、成本和临床成功率的实际影响证据有多强？</li>
+<li><strong>为什么重要</strong>：AI 在药物发现领域的投入和监管关注自 2020 年以来急剧增长，但对其真实效用的评估常被炒作和选择性报道所混淆。明确 AI 在哪些阶段有实证支持、哪些阶段缺乏证据，对资源分配和监管决策至关重要。</li>
+<li><strong>现有方法不足</strong>：已有综述多聚焦单一方法族（如生成模型或 AlphaFold），或对时间线/成本/临床成功率的主张缺乏来源分级和批判性审视。本文以虚拟筛选为轴心，将方法演进与证据质量评估结合，并明确区分早期发现阶段与临床阶段的证据差异。</li>
+<li><strong>精确研究问题</strong>：Can AI-driven virtual screening and drug discovery methods demonstrably compress discovery timelines and reduce costs without compromising clinical-stage success rates, relative to classical CADD approaches?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：此脉络基于本文框架，未经外部独立核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典 CADD（~2015 前）</td>
+<td>QSAR（MLR、kNN、RF、SVM）、药效团/CoMFA、分子对接（AutoDock Vina、Glide）、MD 模拟</td>
+<td>可解释性较高、计算成本低、经验证有效</td>
+<td>依赖手工描述符、外推能力差、活动悬崖处退化、结构覆盖有限</td>
+<td>作为 AI 方法的比较基准</td>
+</tr>
+<tr>
+<td>深度学习早期（2017–2020）</td>
+<td>GNN、Transformer、VAE、GAN</td>
+<td>学习表示、非线性关系捕捉、无需手工特征</td>
+<td>数据需求大、可解释性下降、基准存在泄漏</td>
+<td>过渡阶段，确立深度学习在虚拟筛选中的可行性</td>
+</tr>
+<tr>
+<td>结构预测突破（2020–2021）</td>
+<td>AlphaFold2/3、ESMFold</td>
+<td>近实验精度结构覆盖、使结构基方法适用于无实验结构靶点</td>
+<td>动态构象、辅因子、翻译后修饰处理有限</td>
+<td>扩展结构基虚拟筛选的靶点空间</td>
+</tr>
+<tr>
+<td>生成式 AI（2021–）</td>
+<td>扩散模型、RFdiffusion、ProteinMPNN、LLM（ChemCrow、DrugAssist）</td>
+<td>新化学实体生成、靶点条件化设计、蛋白从头设计</td>
+<td>合成可及性低、评估协议不统一</td>
+<td>生成与筛选形成闭环</td>
+</tr>
+<tr>
+<td>临床转化（2020–2025）</td>
+<td>DSP-1181、INS018_055/rentosertib</td>
+<td>首个随机对照 PoC 发表于 2025</td>
+<td>样本极小、II 期成功率与历史持平</td>
+<td>证据边界的关键检验</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准数据泄漏</td>
+<td>DUD-E 等基准中 decoy 可被简单理化性质区分，模型看似高性能实为记忆</td>
+<td>数据集中 analog bias 和 trivially separable decoys</td>
+<td>Discussion 节 "Statistical Evaluation" 段，引用 [113,114]</td>
+</tr>
+<tr>
+<td>发表偏倚</td>
+<td>公司高调宣传进入临床的 AI 候选，但终止项目鲜有同等详细披露</td>
+<td>商业激励和发表偏好 favoring 正面结果</td>
+<td>Discussion 节 "Publication Bias" 段，引用 [23,142]</td>
+</tr>
+<tr>
+<td>活动悬崖</td>
+<td>小结构变化导致大活性变化，平滑结构-活性假设失效</td>
+<td>经典 QSAR 和部分深度学习模型无法捕捉不连续 SAR</td>
+<td>Background 节，引用 [48]</td>
+</tr>
+<tr>
+<td>临床阶段证据缺失</td>
+<td>AI 对 II 期以后的成功率无显著提升证据</td>
+<td>临床失败由靶点有效性和生物学驱动，非分子发现质量</td>
+<td>Results 表 3，引用 [23,124]</td>
+</tr>
+<tr>
+<td>可解释性不足</td>
+<td>深度学习模型难以提供机制性解释</td>
+<td>非线性表示缺乏化学直觉映射</td>
+<td>Discussion 节 "Technical Constraints" 段，引用 [77,87]</td>
+</tr>
+<tr>
+<td>合成可及性</td>
+<td>生成模型产出大量难以合成的分子</td>
+<td>生成目标与合成可行性解耦</td>
+<td>Discussion 节 "Future Priorities" 段，引用 [140]</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：以虚拟筛选为组织轴心，按方法族（经典 QSAR/对接 → GNN/Transformer → 扩散模型/AlphaFold → LLM）和证据类型（时间线、成本、临床成功率）双维度组织综述，对每类主张标注来源分级（同行评审 vs. 公司报告 vs. 综述转引）。</li>
+<li><strong>核心洞察</strong>：AI 与经典 CADD 并非替代关系，而是在虚拟筛选漏斗的不同阶段互补——AI 擅长从超大规模库中快速预筛和生成新化学实体，物理方法（对接、MD、FEP）负责对 AI 输出进行机制验证和精排。真正的瓶颈不在算法复杂度，而在证据质量：回顾性基准的泄漏和发表偏倚使 AI 的临床效用被系统性高估。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：对蛋白质结构相关计算研究而言，本文最重要的可迁移教训是「证据分级」思维——任何新方法（无论是 AI 结构预测、构象采样还是生成模型）的宣称效能都必须区分「回顾性基准表现」与「前瞻性验证结果」，且基准本身需经 bias 审计。此外，「互补而非替代」的框架可直接迁移到 AI 与 MD/对接的集成设计中。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：PubMed、Web of Science Core Collection（1990–2025）、Google Scholar 补充、FDA/EMA 监管文件、临床试验注册库、行业案例。</li>
+<li><strong>检索策略</strong>：预定义检索词组合（AI/ML/DL × 药物发现/虚拟筛选/QSAR/对接/ADMET 等），纳入标准为同行评审原创研究、系统综述、监管指南、注册试验记录。</li>
+<li><strong>筛选与综合</strong>：结构化叙述性综述，无正式 meta 分析或风险偏倚评分；按主题（靶点识别、分子设计、虚拟筛选、先导优化）和证据类型（时间线、成本、临床）组织。</li>
+<li><strong>输出</strong>：方法谱系对比（表 1）、AI 主导地位指标（表 2）、时间线/成本压缩证据（表 3）、挑战与缓解策略（表 4）。</li>
+<li><strong>分析框架</strong>：以虚拟筛选漏斗为轴，将方法按「所需先验知识」（配体 vs 结构）和「计算成本」定位，评估其在集成工作流中的互补角色。</li>
+<li><strong>假设</strong>：综述依赖已发表文献和公司披露，未独立验证原始数据；作者明确标注非同行评审来源。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典 CADB 基线（QSAR/对接/药效团）</td>
+<td>提供 AI 方法的比较基准</td>
+<td>无基线则无法判断 AI 增益</td>
+<td>输入：分子描述符/结构；输出：活性预测/结合模式</td>
+<td>表 1；Background 节</td>
+<td>无法量化 AI 的相对优势</td>
+</tr>
+<tr>
+<td>深度学习表示（GNN/Transformer）</td>
+<td>从原始结构学习任务相关表示</td>
+<td>手工描述符丢失拓扑信息</td>
+<td>输入：分子图/SMILES；输出：属性预测</td>
+<td>表 1；引用 [55,77,79]</td>
+<td>丧失非线性关系捕捉能力</td>
+</tr>
+<tr>
+<td>生成模型（VAE/GAN/扩散）</td>
+<td>产生新化学实体</td>
+<td>扩展化学空间搜索</td>
+<td>输入：靶点条件/噪声；输出：新分子</td>
+<td>表 1；引用 [26,80,116]</td>
+<td>无法产出库外化学型</td>
+</tr>
+<tr>
+<td>结构预测（AlphaFold2/3）</td>
+<td>提供无实验结构靶点的结构</td>
+<td>结构基虚拟筛选的前提</td>
+<td>输入：序列；输出：预测结构</td>
+<td>引用 [50,51]</td>
+<td>结构基方法限于已知结构靶点</td>
+</tr>
+<tr>
+<td>虚拟筛选漏斗集成</td>
+<td>分层组合预筛→对接→精排</td>
+<td>平衡通量与精度</td>
+<td>输入：超大规模库；输出：候选列表</td>
+<td>引用 [30,31,58,59]</td>
+<td>通量与精度不可兼得</td>
+</tr>
+<tr>
+<td>证据分级框架</td>
+<td>区分来源类型和证据强度</td>
+<td>防止炒作和过度解读</td>
+<td>输入：文献主张；输出：分级结论</td>
+<td>表 3；Discussion 节</td>
+<td>无法识别炒作与真实增益</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（综述论文，无新公式或算法推导）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/语料</strong>：PubMed + Web of Science（1990–2025），补充 Google Scholar、FDA/EMA 文件、临床试验注册库（如 ClinicalTrials.gov）。</li>
+<li><strong>规模</strong>：未提供精确文献计数。</li>
+<li><strong>指标</strong>：时间线压缩（月数）、成本降低（百分比）、临床成功率（II 期 PoC 达成率）。</li>
+<li><strong>基线</strong>：经典 CADD 历史数据（4–5 年靶点到临床前候选；II 期成功率约 40–65%）。</li>
+<li><strong>评测协议</strong>：叙述性综合，无正式 meta 分析；对每项主张标注来源类型（同行评审 vs. 公司报告 vs. 综述转引）。</li>
+<li><strong>oracle/真值输入</strong>：不适用（综述）。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验/证据</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSP-1181 案例</td>
+<td>AI 可压缩发现时间线</td>
+<td>传统 4–5 年 vs. AI 12 个月</td>
+<td>12 个月进入 I 期</td>
+<td>AI 可显著压缩早期发现</td>
+<td>该药已终止，不证明临床成功</td>
+<td>表 3；引用 [69,70]</td>
+</tr>
+<tr>
+<td>INS018_055/rentosertib 案例</td>
+<td>AI 可端到端发现并进入临床</td>
+<td>靶点发现到 I 期约 18 个月</td>
+<td>2025 年发表首个随机安慰剂对照 IIa PoC</td>
+<td>AI 发现药物可达临床 PoC</td>
+<td>单一案例，样本极小</td>
+<td>表 3；引用 [68,71]</td>
+</tr>
+<tr>
+<td>DUD-E 基准审计</td>
+<td>基准性能可预测真实筛选性能</td>
+<td>审计发现 decoy 可被理化性质区分</td>
+<td>性能被系统性高估</td>
+<td>基准泄漏使回顾性性能不可靠</td>
+<td>不否定所有 AI 筛选方法</td>
+<td>引用 [113,114]</td>
+</tr>
+<tr>
+<td>II 期成功率对比</td>
+<td>AI 提高临床成功率</td>
+<td>AI 候选约 40% vs. 历史约 40–65%</td>
+<td>无显著差异</td>
+<td>AI 未解决临床阶段失败</td>
+<td>样本小，需更大队列</td>
+<td>引用 [23,124]</td>
+</tr>
+<tr>
+<td>时间线/成本综述</td>
+<td>AI 降低整体研发成本</td>
+<td>主要来自发现阶段压缩</td>
+<td>20–40% 成本降低（发现+临床前）</td>
+<td>早期阶段成本可降低</td>
+<td>临床阶段成本无证据</td>
+<td>引用 [95,124]</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖早期发现（靶点识别、分子设计、虚拟筛选、先导优化）和临床前阶段；不涉及临床开发、生产或监管审批的 AI 应用。</li>
+<li><strong>oracle/真值输入</strong>：综述依赖已发表文献和公司披露，未独立验证原始数据；时间线/成本数据多来自公司报告，非独立审计。</li>
+<li><strong>端到端状态</strong>：AI 在发现阶段（靶点到临床前候选）的压缩有多个案例支持，但端到端（到上市）无证据。</li>
+<li><strong>算力成本</strong>：未系统评估 AI 方法的计算成本或环境足迹，仅提及大型模型训练能耗（引用 [128,129]）。</li>
+<li><strong>历史数据依赖</strong>：时间线对比依赖历史基线，但历史基线本身存在年代偏差（实验技术、监管环境变化）。</li>
+<li><strong>模型依赖</strong>：结论不依赖单一模型架构，而是跨方法族的综合判断。</li>
+<li><strong>最难情形</strong>：活动悬崖、低数据靶点、临床阶段失败（靶点有效性）是 AI 方法最难处理的场景。</li>
+<li><strong>群体/领域边界</strong>：证据主要来自制药公司高调项目，学术界的阴性结果和终止项目系统性报道不足。</li>
+<li><strong>有边界的复述</strong>：AI 在早期发现阶段可压缩时间线至 12–18 个月并降低 20–40% 成本，但临床阶段成功率无提升证据；回顾性基准因泄漏和偏倚不可作为临床效用的预测指标；AI 与经典 CADD 在虚拟筛选漏斗中互补而非替代。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>叙述性综述，非系统性</td>
+<td>无正式 meta 分析或风险偏倚评分</td>
+<td>未来可进行系统性综述和定量综合</td>
+<td>Methods 节</td>
+</tr>
+<tr>
+<td>证据来源分级有限</td>
+<td>时间线/成本数据多来自公司报告，非独立审计</td>
+<td>需要独立验证和标准化报告</td>
+<td>Discussion 节 "Publication Bias" 段</td>
+</tr>
+<tr>
+<td>临床证据稀缺</td>
+<td>仅少数 AI 候选进入 II 期，样本极小</td>
+<td>建立注册表跟踪 AI 候选至晚期临床</td>
+<td>Discussion 节 "Future Priorities" 段</td>
+</tr>
+<tr>
+<td>未评估计算成本</td>
+<td>未系统比较 AI 方法的算力需求和环境足迹</td>
+<td>需纳入可持续性指标</td>
+<td>Discussion 节 "Technical Constraints" 段</td>
+</tr>
+<tr>
+<td>发表偏倚未量化</td>
+<td>终止项目披露不足，无法估计真实成功率</td>
+<td>鼓励阴性结果和终止项目的透明报告</td>
+<td>Discussion 节 "Publication Bias" 段</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间线压缩数据主要来自公司自我报告</td>
+<td>公司有动机选择性披露成功案例；12–18 个月可能仅反映最顺利的项目</td>
+<td>若真实分布更宽，AI 的「平均」增益可能远低于宣传值</td>
+<td>对比公司报告与独立学术复现的时间线；收集终止项目数据</td>
+<td>表 3 数据来源标注</td>
+</tr>
+<tr>
+<td>DUD-E 泄漏的批评可能过度外推</td>
+<td>泄漏存在于特定基准，不代表所有 AI 筛选方法均受影响；部分方法已在 LIT-PCBA 等改进基准上验证</td>
+<td>若过度外推，可能低估 AI 在无偏基准上的真实表现</td>
+<td>系统比较 AI 方法在 DUD-E vs LIT-PCBA 上的性能差异</td>
+<td>引用 [113,114,135]</td>
+</tr>
+<tr>
+<td>「互补而非替代」框架缺乏定量证据</td>
+<td>作者主张 AI 与物理方法互补，但未提供集成工作流相对纯 AI 或纯物理方法的定量增益数据</td>
+<td>若互补增益有限，资源分配建议缺乏依据</td>
+<td>设计消融实验：同一靶点分别用纯 AI、纯对接、AI+对接集成，比较命中率</td>
+<td>表 1 框架</td>
+</tr>
+<tr>
+<td>II 期成功率对比的基线选择可能不公</td>
+<td>历史基线包含所有机制药物，而 AI 候选集中于难治靶点</td>
+<td>若靶点难度不同，成功率对比无意义</td>
+<td>匹配靶点难度和适应症后重新对比</td>
+<td>引用 [23,124]</td>
+</tr>
+<tr>
+<td>未讨论 AI 在构象采样和 MD 增强中的具体作用</td>
+<td>综述聚焦虚拟筛选，对 AI-MD 集成（如增强采样、自由能计算）着墨有限</td>
+<td>对本课题（蛋白质结构计算 × AI/物理模拟）而言，AI-MD 集成是核心可迁移方向</td>
+<td>补充 AI 增强 MD 的案例和证据</td>
+<td>Discussion 节 "Integration" 段</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>证据分级方法论</strong>：对任何 AI 方法（结构预测、构象生成、虚拟筛选）的宣称性能，应区分「回顾性基准表现」与「前瞻性验证结果」，并对基准本身进行 bias 审计（如 DUD-E 的 decoy 可分离性问题）。可迁移到本课题：评估 AlphaFold 或扩散模型生成的构象时，应使用时间分割、 scaffold 分割等严格协议，并报告置信区间。</p>
+</li>
+<li>
+<p><strong>互补而非替代框架</strong>：AI 与物理模拟（对接、MD、FEP）在虚拟筛选漏斗中分层协作——AI 负责超大规模预筛和生成，物理方法负责精排和机制验证。可迁移到本课题：设计 AI 构象生成 + MD 精修的级联流程，而非用 AI 完全替代物理采样。</p>
+</li>
+<li>
+<p><strong>活动悬崖作为评估试金石</strong>：平滑结构-活性假设的失效是经典 QSAR 和部分深度学习的共同盲点。可迁移到本课题：在构象生成和对接评估中，显式测试模型在活动悬崖附近的表现，而非仅报告平均精度。</p>
+</li>
+<li>
+<p><strong>发表偏倚的量化意识</strong>：AI 药物发现的成功叙事受选择性报道影响。可迁移到本课题：在文献调研和自身实验设计中，主动收集阴性结果和终止项目数据，避免过度解读回顾性基准。</p>
+</li>
+<li>
+<p><strong>时间线压缩的边界</strong>：AI 压缩的是发现阶段（靶点到临床前候选），而非临床阶段。可迁移到本课题：在评估 AI 结构预测或设计方法的「端到端」价值时，明确其作用边界在计算阶段，而非替代实验验证。</p>
+</li>
+<li>
+<p><strong>不确定性量化作为决策要件</strong>：作者强调校准的不确定性估计是决策级应用的前提。可迁移到本课题：在 AI 构象采样或结合亲和力预测中，集成深度集成或 conformal prediction，为每个预测附带可靠的不确定性区间。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2/3 与结构预测</strong>：本文引用 AlphaFold2 的 CASP14 突破和 AlphaFold3 的复合物预测扩展（引用 [50,51]），与本课题中「AI 结构预测作为虚拟筛选结构来源」直接相关。可连接至 Jumper et al. (2021) Nature 和 Abramson et al. (2024) Nature 的原始论文。</li>
+<li><strong>生成模型与构象采样</strong>：本文讨论的扩散模型（引用 [26,80,116]）与 RFdiffusion、ProteinMPNN（引用 [84,85]）直接对应本课题的构象生成和蛋白设计方向。可连接至 Watson et al. (2023) Nature 和 Dauparas et al. (2022) Science。</li>
+<li><strong>虚拟筛选基准与泄漏</strong>：DUD-E 和 LIT-PCBA 的讨论（引用 [113,114,135]）与本课题中「对接打分函数评估」的方法论关切一致。可连接至 Huang et al. (2006) J Med Chem 和 Tran-Nguyen et al. (2020) J Chem Inf Model。</li>
+<li><strong>MD 与自由能计算</strong>：作者提及物理方法在精排中的角色（引用 [47,59]），与本课题中「MD 模拟验证 AI 生成构象」的方向一致。可连接至 Wang et al. (2015) JACS 的 FEP+ 工作。</li>
+<li><strong>临床 PoC 案例</strong>：rentosertib 的 IIa 期结果（引用 [68]）是本课题中「AI 发现药物临床验证」的标志性案例，可连接至 Insilico Medicine 的原始发表。</li>
+<li><strong>候选方向（未验证）</strong>：作者提到的「closed-loop」工作流（AI 预测 → 实验验证 → 模型更新）与主动学习在构象采样中的应用可能相关，但本文未提供具体案例，需进一步文献调研。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：AI 构象生成 + MD 精修的级联虚拟筛选协议
+   - <strong>来源局限/观察</strong>：本文指出 AI 与物理方法互补但缺乏定量证据（[Analysis] 表 1 框架）。
+   - <strong>核心假设</strong>：在超大规模库筛选中，AI 预筛 + 分子对接精排 + MD/MM-GBSA 终选的级联流程，其命中率显著高于任一单方法。
+   - <strong>初步方法</strong>：选取 3–5 个靶点（含活动悬崖案例），分别用纯 AI、纯对接、级联流程筛选同一库，比较实验确认的命中率和富集因子。
+   - <strong>验证方式</strong>：前瞻性实验确认 + 与 DUD-E/LIT-PCBA 基准对比。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：活动悬崖感知的构象生成评估框架
+   - <strong>来源局限/观察</strong>：本文强调活动悬崖是 AI 方法失效的关键场景（引用 [48]）。
+   - <strong>核心假设</strong>：现有构象生成评估指标（如 RMSD 分布）无法捕捉活动悬崖附近的性能退化，需引入 SAR 不连续性感知的评估协议。
+   - <strong>初步方法</strong>：构建含活动悬崖标注的构象测试集，对比扩散模型、MD 采样、经典对接在悬崖附近 vs. 平滑区域的性能差异。
+   - <strong>验证方式</strong>：与现有基准（如 CACHE 挑战）对比，检验新指标是否能预测前瞻性筛选表现。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：AI 结构预测的不确定性校准与虚拟筛选决策集成
+   - <strong>来源局限/观察</strong>：本文强调不确定性量化和校准是决策级应用的前提（引用 [133,134]）。
+   - <strong>核心假设</strong>：AlphaFold 的 pLDDT/PAE 与深度集成不确定性可联合校准，形成「结构可信度门控」的虚拟筛选流程，减少假阳性。
+   - <strong>初步方法</strong>：在 2–3 个靶点上，对比有无不确定性门控的筛选流程的命中率和假阳性率。
+   - <strong>验证方式</strong>：前瞻性实验 + 与无门控基线对比。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：AI 药物发现发表偏倚的量化元分析
+   - <strong>来源局限/观察</strong>：本文指出发表偏倚使 AI 成功率被高估（Discussion 节 "Publication Bias" 段）。
+   - <strong>核心假设</strong>：通过系统收集 AI 药物发现项目的终止/失败数据，可量化发表偏倚的幅度，并校正 AI 成功率的估计。
+   - <strong>初步方法</strong>：检索临床试验注册库和公司管线，构建 AI 候选药物队列，对比发表状态与临床结果。
+   - <strong>验证方式</strong>：与本文引用的成功率数据对比，检验校正后估计是否显著低于报告值。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+<li>
+<p><strong>名称</strong>：closed-loop 主动学习在构象采样中的应用
+   - <strong>来源局限/观察</strong>：本文提出 closed-loop 工作流但未提供案例（Discussion 节 "Integration" 段）。
+   - <strong>核心假设</strong>：在 MD 模拟中嵌入主动学习（AI 预测高不确定性区域 → 引导增强采样），可加速构象空间探索并提高自由能计算精度。
+   - <strong>初步方法</strong>：在 2–3 个构象变化显著的靶点上，对比主动学习增强 MD 与常规增强采样（如 metadynamics）的构象覆盖和自由能精度。
+   - <strong>验证方式</strong>：与实验构象（如 NMR/晶体结构）对比。
+   - <strong>创新状态</strong>：unverified。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (review article), including abstract, main text, tables, and references as provided.</li>
+<li><strong>Assessment boundary</strong> Scientific content, methodological rigor, evidence quality, internal consistency, and alignment with stated objectives. Editorial and stylistic issues are noted only where they affect scientific clarity.</li>
+<li><strong>Shared manuscript claim summary</strong> The manuscript argues that AI has become central to drug discovery, that deep learning methods have evolved from and now complement classical CADD rather than replacing it, and that while AI has demonstrably compressed early discovery timelines and costs, evidence for improved clinical success remains limited and requires prospective validation.</li>
+<li><strong>Visible evidence base</strong> Bibliometric analyses, regulatory documents (FDA, EMA), clinical trial registries, peer-reviewed case studies (DSP-1181, INS018_055/rentosertib, DSP-0038, EXS-21546), benchmark studies, and review articles cited in the reference list. Four tables summarizing comparative indicators.</li>
+<li><strong>Missing materials affecting confidence</strong> Reference list not provided in full; specific numerical values for some claims (e.g., exact cost reduction percentages) are cited from secondary sources without primary data; no supplementary materials or search strategy documentation beyond the Methods description.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> This is a well-structured, thoughtfully argued critical review that makes a useful distinction between algorithmic capability and demonstrated clinical impact. The manuscript is strongest when it applies critical scrutiny to its own evidence base, particularly in the discussion of publication bias, benchmark artifacts, and the limited clinical evidence. The central thesis, that AI complements rather than replaces classical CADD and that the bottleneck is evidential rather than algorithmic, is coherent and well supported by the assembled evidence. However, the manuscript has several weaknesses that need addressing: the Methods section lacks sufficient detail for reproducibility, some claims in the Introduction and Background are stated without adequate citation support, and the tables contain entries that are either unsupported or presented without sufficient nuance. The case study section is informative but would benefit from more balanced treatment of failures and limitations. Overall, the manuscript makes a valuable contribution to the critical literature on AI in drug discovery, but requires revisions to strengthen methodological transparency and evidence rigor.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Computational chemists and cheminformaticians seeking a critical overview of AI methods in drug discovery; medicinal chemists and drug discovery scientists evaluating whether to adopt AI tools; researchers in machine learning applied to chemistry and biology; regulators and policymakers developing frameworks for AI in pharmaceutical development; and graduate students or early-career researchers seeking a balanced introduction to the field. The critical perspective on evidence quality and validation practices will be of particular interest to methodologists and those designing prospective benchmarking studies.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong> 1) The manuscript provides a genuinely critical assessment of AI in drug discovery, explicitly distinguishing between early-stage efficiency gains and clinical success, which is rare in this literature. 2) The conceptual framework of complementary rather than competing technologies is well articulated and provides a useful organizing principle. 3) The discussion of statistical evaluation, benchmark artifacts, and publication bias is rigorous and actionable. 4) The case studies are well chosen and include both successes and discontinuations, providing a balanced perspective. 5) The tables are informative and well organized, though they require some corrections as noted below.</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong> </p>
+</li>
+<li><strong>Minor Comments</strong> </li>
+<li>
+<p><strong>Technical failings that need to be addressed before the case is established</strong> The Methods section lacks sufficient detail on search strategy, inclusion criteria, and screening process to be reproducible. Several claims in the Introduction and Background lack citation support. Table 2 contains entries that are either unsupported or presented without sufficient nuance. The case study section would benefit from more balanced treatment of failures and limitations. The Discussion section on ethical considerations is somewhat generic and could be more tightly connected to the specific evidence reviewed.</p>
+</li>
+<li>
+<p><strong>Assessment against Nature-style criteria</strong> <strong>Originality:</strong> The manuscript offers a distinctive critical perspective that distinguishes it from the many descriptive reviews in this space. The emphasis on evidence quality and the distinction between early-stage and clinical impact is a valuable contribution. <strong>Scientific importance:</strong> The topic is of high importance given the rapid adoption of AI in pharmaceutical R&amp;D and the need for critical assessment of its actual impact. The manuscript addresses a significant gap in the literature by providing a balanced, evidence-focused review. <strong>Interdisciplinary readership:</strong> The manuscript is likely to appeal to a broad readership spanning computational chemistry, medicinal chemistry, machine learning, and pharmaceutical policy. The writing is accessible to nonspecialists, though some sections assume familiarity with cheminformatics concepts. <strong>Technical soundness:</strong> The manuscript is generally technically sound, but the Methods section lacks sufficient detail for reproducibility, and some claims are made without adequate citation support. The statistical evaluation section is a strength. <strong>Readability for nonspecialists:</strong> The manuscript is well written and largely accessible, with clear explanations of technical concepts. The tables are helpful, though some entries require clarification. The length is appropriate for the scope.</p>
+</li>
+<li>
+<p><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The manuscript makes a valuable contribution to the critical literature on AI in drug discovery, but requires revisions to strengthen methodological transparency, citation support, and table accuracy before the case is fully established.</p>
+</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methods transparency and reproducibility</li>
+<li><strong>Claim pointer</strong> The Methods section states that "a structured narrative review drew on searches of PubMed and the Web of Science Core Collection (supplemented by Google Scholar), together with regulatory documents, trial registries, and industry case studies (1990–2025), using predefined search terms and inclusion criteria."</li>
+<li><strong>Evidence pointer</strong> Methods section, location not provided</li>
+<li><strong>Concern</strong> The Methods section lacks sufficient detail to be reproducible. The specific search strings are partially provided, but the inclusion and exclusion criteria are not described in detail. The screening process (title/abstract vs. full-text), the number of records identified and screened, and the process for selecting case studies are not described. The statement "using predefined search terms and inclusion criteria" is asserted but the criteria themselves are not enumerated.</li>
+<li><strong>Why it matters</strong> For a review that explicitly emphasizes "rigorous prospective validation, transparent reporting," the Methods section must itself be transparent and reproducible. Without a detailed description of the search and selection process, readers cannot assess the completeness or potential bias of the evidence base. This is particularly important given the manuscript's critical stance on evidence quality in the field.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed description of the search strategy, including the full search strings, databases searched, date of searches, inclusion and exclusion criteria, the number of records identified, screened, and included, and the process for selecting case studies. A PRISMA-style flow diagram would be appropriate.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence support for claims</li>
+<li><strong>Claim pointer</strong> The Introduction states: "estimated capitalized research and development (R&amp;D) costs per approved medicine range from approximately US$1 billion to more than US$2.5 billion, timelines commonly run past a decade, and only 10–14% of candidates entering Phase I trials ultimately gain regulatory approval."</li>
+<li><strong>Evidence pointer</strong> Introduction, location not provided</li>
+<li><strong>Concern</strong> This claim is presented with citation markers (1–6) but the reference list is not provided in the manuscript text. More critically, the claim about R&amp;D costs is presented as a settled range when the literature contains substantial debate about these estimates, with some studies suggesting figures well above US$2.5 billion and others questioning the methodology behind such estimates. The claim about Phase I to approval success rates also varies substantially across therapeutic areas and over time.</li>
+<li><strong>Why it matters</strong> The manuscript's critical stance depends on accurate and nuanced presentation of baseline metrics. If the reader cannot verify the cited sources, and if the claims themselves are presented without acknowledging the range of estimates in the literature, the manuscript's credibility is undermined.</li>
+<li>
+<p><strong>Resolution test</strong> Provide the full reference list and ensure that the cited sources support the specific figures. Consider adding a brief acknowledgment of the range of estimates in the literature and the methodological challenges in calculating R&amp;D costs.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Table accuracy and support</li>
+<li><strong>Claim pointer</strong> Table 2 states: "Screening throughput: 10^3–10^6 compounds per campaign, constrained by assay and compute cost" for classical approaches and "10^9–10^12 virtual compounds can be screened via generative and ML-accelerated pipelines" for modern approaches.</li>
+<li><strong>Evidence pointer</strong> Table 2, location not provided</li>
+<li><strong>Concern</strong> The throughput figures in Table 2 are presented without citation support within the table itself, and the source column refers to the general reference list. The claim that classical approaches screen only 10^3–10^6 compounds per campaign is an oversimplification; high-throughput screening (HTS) campaigns have routinely screened millions of compounds for decades, and virtual screening campaigns with classical docking have screened libraries of 10^6–10^7 compounds. The upper bound of 10^12 for modern approaches is also presented without specific citation.</li>
+<li><strong>Why it matters</strong> Tables in a review article should be accurate and well-supported. If the throughput figures are inaccurate or misleading, they undermine the manuscript's credibility and the comparative argument being made.</li>
+<li>
+<p><strong>Resolution test</strong> Revise the throughput figures to be more accurate, or provide specific citations for each figure. Consider adding a note to the table clarifying the basis for the estimates and the range of values reported in the literature.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Balance of case study presentation</li>
+<li><strong>Claim pointer</strong> The case study section states: "DSP-1181... entered Phase 1 clinical studies in January 2020... Development of DSP-1181 has since been discontinued and the compound did not advance beyond Phase 1."</li>
+<li><strong>Evidence pointer</strong> Case Studies section, DSP-1181 subsection, location not provided</li>
+<li><strong>Concern</strong> The DSP-1181 case study is presented with appropriate acknowledgment of its discontinuation, which is commendable. However, the manuscript does not provide a similarly balanced treatment of the other case studies. The INS018_055/rentosertib case is presented with emphasis on the positive Phase 2a results, but the manuscript does not discuss the limitations of this single trial, such as sample size, duration, or the fact that the primary endpoint was safety and tolerability rather than efficacy. The EXS-21546 discontinuation is mentioned only in passing in Table 1.</li>
+<li><strong>Why it matters</strong> The manuscript's critical stance is one of its main strengths. To maintain this stance consistently, all case studies should be presented with equal attention to both successes and limitations. Inconsistent treatment of case studies could be seen as selective reporting, which the manuscript itself criticizes in the field.</li>
+<li>
+<p><strong>Resolution test</strong> Expand the case study section to provide more balanced treatment of each case, including limitations and potential sources of bias. For INS018_055, discuss the limitations of the Phase 2a trial design and the need for larger, confirmatory trials.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M5</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Ethical discussion depth</li>
+<li><strong>Claim pointer</strong> The Ethical, Governance, and Reproducibility Considerations section states: "Privacy concerns can arise when models incorporate sensitive biomedical information or proprietary datasets, while fairness concerns become relevant when training data reflect systematic gaps that may translate into uneven predictive performance across populations or disease contexts."</li>
+<li><strong>Evidence pointer</strong> Ethical, Governance, and Reproducibility Considerations section, location not provided</li>
+<li><strong>Concern</strong> The ethical discussion is largely generic and does not engage with the specific ethical challenges raised by AI in drug discovery. For example, the manuscript does not discuss the potential for AI to exacerbate health inequities through biased training data, the ethical implications of AI-generated intellectual property, the accountability for AI-driven decisions in clinical trials, or the potential for AI to concentrate drug development resources in wealthy countries. The discussion of reproducibility is also brief and does not address the specific challenges of reproducing AI models in drug discovery, such as the need for standardized benchmarks, the difficulty of comparing models across different datasets, and the lack of common evaluation protocols.</li>
+<li><strong>Why it matters</strong> The manuscript's stated objective is to critically examine the evidence for AI's impact on drug discovery. A more substantive engagement with ethical and governance issues would strengthen the manuscript's contribution and distinguish it further from other reviews in the field.</li>
+<li><strong>Resolution test</strong> Expand the ethical discussion to address specific challenges relevant to AI in drug discovery, such as data bias, health equity, accountability, and the need for standardized evaluation protocols. Consider adding a subsection on the specific reproducibility challenges of AI models in this domain.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Citation completeness</li>
+<li><strong>Affected element</strong> Introduction and Background sections</li>
+<li><strong>Evidence pointer</strong> Introduction, location not provided</li>
+<li><strong>Issue</strong> Several claims in the Introduction and Background sections are presented without citation markers, including: "AI has become central to drug discovery, with publications, regulatory guidance, investment, and clinical validation accelerating sharply since 2020" and "These pressures have pushed computational techniques, and artificial intelligence (AI) in particular, to the center of modern pharmaceutical research."</li>
+<li>
+<p><strong>Required correction</strong> Add citation markers to all factual claims, particularly those in the Introduction and Background sections. If the claims are based on the authors' general knowledge rather than specific sources, consider rephrasing to indicate this.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology consistency</li>
+<li><strong>Affected element</strong> Throughout the manuscript</li>
+<li><strong>Evidence pointer</strong> Multiple sections, location not provided</li>
+<li><strong>Issue</strong> The manuscript uses "AI," "machine learning," and "deep learning" somewhat interchangeably in places. For example, the Background section states "Machine learning, deep learning, and natural language processing have since introduced a data-driven alternative" while the Conclusion refers to "AI-enabled discovery." This could be confusing for nonspecialist readers.</li>
+<li>
+<p><strong>Required correction</strong> Define the relationship between these terms early in the manuscript and use them consistently throughout. Consider adding a brief terminology note in the Introduction.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Table presentation</li>
+<li><strong>Affected element</strong> Table 1</li>
+<li><strong>Evidence pointer</strong> Table 1, location not provided</li>
+<li><strong>Issue</strong> Table 1 is described as contrasting "complementary tools used at different funnel stages," but the table itself does not clearly indicate the funnel stage for each tool. The reader must infer this from the tool descriptions.</li>
+<li>
+<p><strong>Required correction</strong> Add a column to Table 1 indicating the typical funnel stage (e.g., target identification, hit finding, lead optimization) for each tool or approach.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reference list</li>
+<li><strong>Affected element</strong> Reference list</li>
+<li><strong>Evidence pointer</strong> Reference list, location not provided</li>
+<li><strong>Issue</strong> The reference list is not provided in the manuscript text. While this may be a formatting issue, it prevents the reviewer from verifying the accuracy and completeness of the cited sources.</li>
+<li>
+<p><strong>Required correction</strong> Ensure the full reference list is included in the final submission and that all citations in the text correspond to entries in the list.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Figure/table cross-referencing</li>
+<li><strong>Affected element</strong> Table 2 and Table 3</li>
+<li><strong>Evidence pointer</strong> Tables 2 and 3, location not provided</li>
+<li><strong>Issue</strong> The manuscript text refers to "Table 1" and "Table 2" in the section on "The Rising Dominance of AI in Drug Discovery Research," but the text does not explicitly reference Table 3 in the body of the manuscript. The table appears to be referenced only in the Case Studies section.</li>
+<li>
+<p><strong>Required correction</strong> Ensure all tables are explicitly referenced in the text at the appropriate points and that the numbering is consistent.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m6</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Language and style</li>
+<li><strong>Affected element</strong> Throughout the manuscript</li>
+<li><strong>Evidence pointer</strong> Multiple sections, location not provided</li>
+<li><strong>Issue</strong> The manuscript is generally well written, but there are occasional instances of informal language that could be tightened for a more formal academic tone. For example, "the field's most-cited contributors, institutions, and funders concentrated overwhelmingly in the post-2015 period" could be more precise.</li>
+<li><strong>Required correction</strong> Review the manuscript for informal language and tighten phrasing where appropriate. Consider having a native English speaker review the final version.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "AI could shorten the traditional 10–15-year development timeline by 30–50% and reduce typical development costs by 20–40%" is presented as a general finding but is based on review-level and industry sources rather than controlled comparisons. The manuscript acknowledges this limitation, but the claim is still presented in the Introduction without sufficient caveat.</li>
+<li>The claim that "AI-discovered drugs have reported Phase 1 success rates of 80–90%, well above the historical industry average of roughly 40–65%" is based on a small number of molecules and is susceptible to survivorship and reporting bias. The manuscript acknowledges this, but the claim is presented in the Case Studies section without immediate qualification.</li>
+<li>The claim that "AlphaFold2 achieved near-experimental backbone accuracy at CASP14 in 2020" is well-established, but the statement that this "removed a decades-old structural-coverage ceiling on structure-based screening" is an interpretation that goes beyond the cited evidence.</li>
+<li>The claim that "the first randomized, placebo-controlled Phase IIa trial of a drug candidate discovered and designed end-to-end using generative AI" was published in 2025 is presented as a definitive statement. The manuscript should acknowledge that this is based on the authors' assessment of the literature and that other candidates may have similar claims.</li>
+<li>The cost and timeline figures in Table 3 are described as "modeled projections" in the text, but the table itself does not clearly indicate this. The table should be revised to clearly distinguish between observed data and modeled projections.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

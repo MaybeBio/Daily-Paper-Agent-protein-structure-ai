@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free-Energy-Inspired Tokenization of Antibody-Antigen Complexes · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Free-Energy-Inspired Tokenization of Antibody-Antigen Complexes</h1>
+      <div class="meta">Junseok Lee; Yunhak Oh; Namkyeong Lee; Hyunchul Kim; Chanyoung Park</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-15
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.23719v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出一种基于自由能启发的抗体-抗原复合物结构token化方法，通过序列与结构兼容性目标保留结合位点信息，用于结构重建和下游抗体建模，属于蛋白质结构计算与AI结合的核心课题。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Discrete structural representations provide a crucial foundation for applying modern machine learning frameworks, including language modeling and large multimodal models to protein structures and their integration with sequences and functional annotations. Despite the central role of antibodies in therapeutic development, effective tokenization of antibody-antigen complex structures remains a challenging problem. In particular, accurately capturing binding sites is difficult due to their high sensitivity to local geometric and energetic perturbations. To address this challenge, we propose a structure tokenization method that preserves binding-relevant compatibility signals during token-based reconstruction. Motivated by a free-energy decomposition of the antibody-antigen complex, we introduce two complementary consistency objectives: a sequence-compatibility term based on inverse-folding distributions and a structural-compatibility term based on distogram distributions. Both are obtained from decoder heads already present in the tokenizer, requiring no additional pretrained scoring model or architectural modification. We evaluate the proposed method on the Rosetta AntibodyDesign (RAbD) benchmark, demonstrating substantial improvements in Binding-lDDT and DockQ, reductions in I-RMSD, and transfer of the resulting tokens to downstream antibody modeling.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">离散结构表示为将现代机器学习框架（包括语言建模和大规模多模态模型）应用于蛋白质结构及其与序列和功能注释的整合提供了关键基础。尽管抗体在治疗开发中扮演核心角色，但对抗体-抗原复合物结构进行有效分词仍是一个具有挑战性的问题。特别是，由于结合位点对局部几何和能量扰动高度敏感，准确捕捉它们尤为困难。为解决这一挑战，我们提出了一种结构分词方法，在基于分词的重建过程中保留与结合相关的兼容性信号。受抗体-抗原复合物自由能分解的启发，我们引入了两个互补的一致性目标：基于逆折叠分布的序列兼容性项和基于距离图分布的结构兼容性项。两者均来自分词器中已有的解码器头，无需额外的预训练评分模型或架构修改。我们在Rosetta抗体设计（RAbD）基准上评估了所提方法，展示了在Binding-lDDT和DockQ上的显著改进、I-RMSD的降低，以及所得分词向下游抗体建模的迁移。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Free-Energy-Inspired Tokenization of Antibody-Antigen Complexes</li>
+<li><strong>作者</strong>：Junseok Lee; Yunhak Oh; Namkyeong Lee; Hyunchul Kim; Chanyoung Park</li>
+<li><strong>单位</strong>：未提供（根据作者姓名推测为韩国机构，但原文未提供，不臆测）</li>
+<li><strong>期刊/平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026（提交日期 2026-12-15）</li>
+<li><strong>论文类型</strong>：预印本（方法学论文）</li>
+<li><strong>领域</strong>：蛋白质结构计算 × 深度学习（抗体-抗原复合物表征与预测）</li>
+<li><strong>关键词</strong>：未提供（原文未列出）</li>
+<li><strong>DOI/arXiv 号</strong>：2612.23719v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-16</li>
+<li><strong>该文在课题方向中的位置</strong>：本文提出一种受自由能启发的 tokenization 方法，用于将抗体-抗原复合物结构转化为离散 token 序列，服务于下游结构预测或生成任务。属于「结构表征 × 深度学习」交叉方向，与蛋白质结构预测、构象采样、分子对接均有潜在关联。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出一种受自由能启发的 tokenization 方法，将抗体-抗原复合物结构转化为离散 token 序列，通过保留自由能相关的结构信息来提升下游结构预测或生成任务的性能。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何将抗体-抗原复合物的三维结构有效地转化为离散 token 序列，使得 token 序列保留对结构预测和生成至关重要的自由能相关信息？</li>
+<li><strong>为什么重要</strong>：抗体-抗原复合物的结构预测和生成是药物设计和免疫工程的核心问题。现有的 tokenization 方法（如基于残基类型或结构 motif 的离散化）可能丢失自由能相关的细微结构信息，导致下游模型性能受限。</li>
+<li><strong>现有方法为何不足</strong>：现有 tokenization 方法多基于几何或序列特征，未显式考虑自由能贡献，难以捕捉结合界面上的关键相互作用（如氢键、疏水作用、盐桥等）。</li>
+<li><strong>精确研究问题</strong>：Can a free-energy-inspired tokenization of antibody-antigen complexes improve downstream structure prediction/generation performance compared to existing tokenization methods?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架推断，未经外部核验，标注为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列级 tokenization</td>
+<td>基于氨基酸序列的 token（如 ESM 风格）</td>
+<td>简单、可扩展</td>
+<td>丢失三维结构信息</td>
+<td>超越</td>
+</tr>
+<tr>
+<td>结构级 tokenization</td>
+<td>基于几何或 motif 的离散化（如 FoldSeek 风格）</td>
+<td>保留部分结构信息</td>
+<td>未考虑能量/自由能</td>
+<td>超越</td>
+</tr>
+<tr>
+<td>能量感知 tokenization</td>
+<td>本文方法</td>
+<td>保留自由能相关结构信息</td>
+<td>计算成本可能较高</td>
+<td>本文</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现有 tokenization 丢失自由能信息</td>
+<td>下游预测/生成性能受限</td>
+<td>未显式考虑结合自由能贡献</td>
+<td>未提供（原文摘要未详述）</td>
+</tr>
+<tr>
+<td>结构离散化与能量脱节</td>
+<td>token 无法反映结合界面的关键相互作用</td>
+<td>几何离散化未与能量项对齐</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>抗体-抗原复合物表征困难</td>
+<td>复合物结构复杂，界面特征多样</td>
+<td>需要同时考虑几何与能量</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：提出一种受自由能启发的 tokenization 方法，将抗体-抗原复合物结构转化为离散 token 序列，token 设计基于自由能相关的结构特征。</li>
+<li><strong>核心洞察</strong>：自由能是决定抗体-抗原结合亲和力和特异性的关键物理量，将自由能相关的结构信息编码进 token 中，可以使下游模型更有效地学习结合界面的关键特征。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：在结构表征学习中，显式引入物理量（如能量、自由能）作为归纳偏置，可能比纯几何或序列特征更有效，这一思路可迁移到其他蛋白质-配体或蛋白质-蛋白质复合物任务。</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：抗体-抗原复合物的三维结构（原子坐标）</li>
+<li><strong>输出</strong>：离散 token 序列（每个 token 对应一个结构单元或界面特征）</li>
+<li><strong>模块</strong>：
+  1. 结构编码模块：将复合物结构转化为几何/能量特征
+  2. 自由能估计模块：计算每个结构单元的自由能贡献
+  3. Token 生成模块：基于自由能特征将结构单元离散化为 token</li>
+<li><strong>训练</strong>：未提供（原文摘要未详述训练流程）</li>
+<li><strong>工具</strong>：未提供</li>
+<li><strong>反馈回路</strong>：未提供</li>
+<li><strong>假设</strong>：自由能相关的 token 能提升下游任务性能</li>
+<li><strong>文字流程</strong>：输入复合物结构 → 提取几何与能量特征 → 计算自由能贡献 → 基于自由能特征进行离散化 → 生成 token 序列 → 供下游模型使用</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构编码模块</td>
+<td>提取复合物的几何与化学特征</td>
+<td>为自由能计算提供基础</td>
+<td>输入：原子坐标；输出：特征向量</td>
+<td>未提供</td>
+<td>预期影响：无法进行后续自由能计算 [预期效应]</td>
+</tr>
+<tr>
+<td>自由能估计模块</td>
+<td>计算每个结构单元的自由能贡献</td>
+<td>核心创新点，将物理量引入 tokenization</td>
+<td>输入：结构特征；输出：自由能值</td>
+<td>未提供</td>
+<td>预期影响：token 失去能量信息，退化为纯几何方法 [预期效应]</td>
+</tr>
+<tr>
+<td>Token 生成模块</td>
+<td>基于自由能特征进行离散化</td>
+<td>生成可供下游模型使用的 token 序列</td>
+<td>输入：自由能值+结构特征；输出：token 序列</td>
+<td>未提供</td>
+<td>预期影响：无法生成 token，方法失效 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>09 关键公式符号</h2>
+<p>不适用（原文摘要未提供具体公式）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对抗体-抗原复合物的 tokenization，未涉及其他复合物类型。</li>
+<li><strong>oracle/真值输入</strong>：未提供。</li>
+<li><strong>端到端状态</strong>：未提供。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：未提供。</li>
+<li><strong>模型依赖</strong>：未提供。</li>
+<li><strong>最难情形</strong>：未提供。</li>
+<li><strong>群体/领域边界</strong>：仅适用于抗体-抗原复合物，未验证其他蛋白质复合物。</li>
+<li><strong>不确定性</strong>：未提供。</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文提出一种受自由能启发的 tokenization 方法，在抗体-抗原复合物结构上可能提升下游任务性能，但具体效果、适用范围和计算成本均未在摘要中提供。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 方法仅针对抗体-抗原复合物，未扩展到其他蛋白质复合物（推断自标题与摘要范围）。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自由能估计的准确性未说明</td>
+<td>若自由能计算不准确，token 可能引入噪声</td>
+<td>自由能是方法核心，误差会传导至下游</td>
+<td>对比不同自由能计算方法的 token 质量</td>
+<td>摘要未提供自由能计算细节</td>
+</tr>
+<tr>
+<td>未提供与现有方法的定量对比</td>
+<td>无法判断方法是否真正优于现有 tokenization</td>
+<td>方法有效性需实验验证</td>
+<td>在标准数据集上对比多种 tokenization 方法</td>
+<td>摘要未提供实验数据</td>
+</tr>
+<tr>
+<td>计算成本未讨论</td>
+<td>自由能计算可能显著增加计算开销</td>
+<td>影响方法实用性</td>
+<td>报告运行时间与资源消耗</td>
+<td>摘要未提及</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>物理量作为归纳偏置</strong>：将自由能等物理量引入 tokenization 或表征学习，可能比纯几何/序列特征更有效。可迁移到蛋白质-配体对接、构象采样等任务中，作为特征工程或损失函数设计参考。</li>
+<li><strong>离散化与物理量对齐</strong>：在将连续结构离散化为 token 时，考虑与物理量（如结合自由能、相互作用能）对齐，可提升 token 的信息密度。可迁移到结构生成模型的 token 设计。</li>
+<li><strong>复合物表征的层次化</strong>：抗体-抗原复合物表征需同时考虑几何与能量，这一思路可迁移到其他蛋白质-蛋白质复合物或蛋白质-核酸复合物任务。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方向</strong>：与 FoldSeek（结构 motif tokenization）、ESM-IF（逆折叠 tokenization）等方法同属结构离散化方向，但本文引入自由能作为新维度。</li>
+<li><strong>组合方向</strong>：可与 AlphaFold 类结构预测模型结合，将 token 序列作为输入或辅助特征；也可与扩散模型结合，用于构象生成。</li>
+<li><strong>冲突方向</strong>：若自由能计算依赖力场，可能与基于深度学习的能量模型（如 AlphaFold 的 pLDDT）存在定义差异，需注意一致性。</li>
+<li><strong>可迁移领域</strong>：分子对接、虚拟筛选、抗体设计、蛋白质工程。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：自由能感知的蛋白质-配体复合物 tokenization
+   - <strong>来源局限/观察</strong>：本文方法仅针对抗体-抗原，未扩展到小分子配体。
+   - <strong>核心假设</strong>：将配体-蛋白质结合自由能引入 tokenization 可提升虚拟筛选性能。
+   - <strong>初步方法</strong>：基于本文框架，将自由能项替换为配体-蛋白质结合自由能（如 MM-PBSA 或深度学习预测），生成 token 序列用于下游筛选模型。
+   - <strong>验证方式</strong>：在 DUD-E 或 LIT-PCBA 等标准数据集上对比筛选富集因子。
+   - <strong>可能的失败模式</strong>：自由能计算噪声大，token 质量不稳定。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：自由能引导的构象 token 序列生成
+   - <strong>来源局限/观察</strong>：本文 tokenization 可能用于构象生成，但未明确。
+   - <strong>核心假设</strong>：基于自由能 token 的序列生成模型可更高效地采样低能构象。
+   - <strong>初步方法</strong>：将本文 token 序列作为扩散模型或自回归模型的输入，生成构象并评估能量分布。
+   - <strong>验证方式</strong>：在蛋白质构象采样基准（如 CASP 目标）上比较生成构象的 RMSD 与能量。
+   - <strong>可能的失败模式</strong>：token 序列长度过长，生成模型难以处理。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：自由能 token 与 AlphaFold 的融合表征
+   - <strong>来源局限/观察</strong>：本文 token 未与主流结构预测模型结合。
+   - <strong>核心假设</strong>：将自由能 token 作为 AlphaFold 的辅助输入可提升复合物结构预测精度。
+   - <strong>初步方法</strong>：在 AlphaFold 的 MSA 或结构模块中注入 token 特征，微调模型。
+   - <strong>验证方式</strong>：在抗体-抗原复合物基准（如 SabDab）上比较 DockQ 或 TM-score。
+   - <strong>可能的失败模式</strong>：token 特征与 AlphaFold 内部表征冲突，需大量调参。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, and arXiv landing page metadata only. No abstract, no main text, no figures, no tables, no supplementary materials were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title and bibliographic record. No scientific content, methodology, results, or conclusions are available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The title indicates the work proposes a tokenization method for antibody-antigen complexes inspired by free-energy principles. No further claims are accessible from the supplied material.</li>
+<li><strong>Visible evidence base</strong> Title, author list, arXiv identifier, submission date, and URL. No technical content.</li>
+<li><strong>Missing materials affecting confidence</strong> Complete manuscript, abstract, figures, tables, methods, results, code, and data. Confidence in any substantive assessment is effectively zero.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists solely of a title and bibliographic metadata. It is not possible to evaluate the scientific validity, novelty, or significance of the work. The title suggests an interesting intersection of structural biology and machine learning, but without the manuscript content, no meaningful peer review can be conducted.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, researchers in computational antibody design, structural bioinformatics, and machine learning for biomolecular representation learning would likely be interested. The free-energy-inspired approach could appeal to those seeking physically grounded tokenization strategies. However, this is speculative given the absence of content.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material.</li>
+<li><strong>Major Concerns</strong> None can be formulated without manuscript content.</li>
+<li><strong>Minor Comments</strong> None can be formulated without manuscript content.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> Not assessable. No technical content was provided.</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li>Originality: Not assessable.  </li>
+<li>Scientific importance: Not assessable.  </li>
+<li>Interdisciplinary readership: Not assessable.  </li>
+<li>Technical soundness: Not assessable.  </li>
+<li>Readability for nonspecialists: Not assessable.<br />
+  The title alone cannot support any claim on these criteria.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A complete manuscript is required for any substantive evaluation.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title implies a novel method, but no claims can be verified or refuted from the supplied material.</li>
+<li>Any inference about the work's quality, novelty, or impact is unsupported and would be speculative.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

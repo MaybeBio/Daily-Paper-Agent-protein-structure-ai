@@ -1,0 +1,77 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors report NMR-derived per-residue electrostatic potentials for the intrinsically disordered H3 tail in nucleosome core particles, and use these data with molecular dynamics simulations to generate conformational ensembles for wild-type and arginine/lysine swap variants. They claim that K2R tails preferentially occupy the most negatively charged region between DNA gyres, that lysine-enriched tails prefer less negative regions near DNA entry/exit points, and that these ensemble differences explain variant-dependent changes in diffusion and phase separation.
+- **Visible evidence base** Abstract text only; no experimental details, simulation parameters, validation metrics, or quantitative results are visible
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, simulation validation, NMR assignment and potential calculation details, statistical analyses, and any supporting information
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting application of NMR-derived electrostatic potentials to characterize disordered histone tail ensembles in a biologically relevant context. The conceptual link between per-residue electrostatic measurements and conformational preferences is appealing, and the variant comparison strategy is logical. However, the abstract alone provides insufficient detail to evaluate the technical validity of the electrostatic potential measurements, the robustness of the ensemble calculations, or the strength of the link between ensemble differences and the reported functional consequences. The claims regarding diffusion and phase separation are particularly under-supported in the visible material.
+- **Who would be interested in the results, and why** Researchers in chromatin biology, particularly those studying nucleosome dynamics, histone tail function, and phase separation; biophysicists and NMR spectroscopists interested in disordered proteins and electrostatic interactions; computational chemists developing or applying enhanced sampling methods for intrinsically disordered proteins.
+- **Major strengths** The approach addresses a genuinely understudied aspect of nucleosome biology, namely the conformational behavior of disordered tails in the context of the intact particle. The use of per-residue electrostatic potentials as experimental restraints for ensemble calculation is conceptually novel. The variant design (R2K and K2R) provides a clean systematic perturbation of charge identity that could yield mechanistic insight.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim to measure electrostatic potentials at each amide proton position in isolated NCPs via solution NMR spectroscopy.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract provides no information on how electrostatic potentials were derived from NMR data. No details are given on the isotope labeling strategy, the NMR experiments used, the assignment completeness, or the method by which chemical shifts or other observables were converted to electrostatic potentials. The feasibility of per-residue electrostatic potential measurement in a large nucleosome complex is not self-evident and requires substantial methodological justification.
+  - **Why it matters** The entire study rests on the reliability of these electrostatic potential measurements. If the conversion from NMR observables to potentials is not rigorously validated, all downstream ensemble calculations and biological interpretations are compromised.
+  - **Resolution test** The full manuscript must provide a detailed description of the NMR methodology, including validation against known electrostatic features, error estimates, and demonstration that the measured potentials are sensitive to the local electrostatic environment rather than other factors such as dynamics or hydrogen bonding.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that using the measured potentials in concert with molecular dynamics simulations, an ensemble of structures is calculated for WT and variant H3 tails.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No information is provided about the simulation methodology, force field, sampling approach, or how the NMR-derived potentials were integrated into the ensemble calculation. The abstract does not state whether the potentials were used as restraints, as validation, or in some other capacity. The convergence of the ensembles and the statistical significance of the differences between variants are not addressed.
+  - **Why it matters** Ensemble calculations for disordered proteins are notoriously sensitive to methodological choices. Without details on sampling convergence, force field selection, and the weighting of experimental versus computational information, the reported ensemble differences cannot be assessed for robustness.
+  - **Resolution test** The full manuscript must provide complete simulation details, convergence metrics, and a demonstration that the observed variant differences are reproducible across independent simulations and robust to reasonable methodological variations.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Support for functional claims
+  - **Claim pointer** The authors claim that the structural ensembles provide insight into differences in interactions between neighboring particles that lead to changes in diffusion and phase separation propensities between the NCP variants.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract asserts a causal chain from ensemble differences to changes in inter-particle interactions to altered diffusion and phase separation, but no experimental data on diffusion or phase separation are presented in the abstract. No quantitative relationship is established between the ensemble properties and the functional outcomes.
+  - **Why it matters** This is the most biologically significant claim in the abstract, yet it is presented as a conclusion without visible supporting evidence. If the functional measurements are not directly linked to the ensemble differences through a mechanistic model, the claim is speculative.
+  - **Resolution test** The full manuscript must present the diffusion and phase separation data, demonstrate that the observed differences are statistically significant, and provide a quantitative or at least structurally grounded argument connecting the ensemble preferences to the functional outcomes.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "electrostatic potentials at each of its amide proton positions" is ambiguous. It is unclear whether this refers to the electrostatic potential experienced by each amide proton, the electrostatic potential at the proton's spatial location, or a derived quantity from chemical shift perturbations.
+  - **Required correction** Clarify the physical meaning of the measured quantity and how it relates to the local electrostatic environment.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Variant description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that all arginines are replaced by lysines (R2K) or vice versa (K2R), but does not specify how many residues are involved or whether the substitutions are conservative in terms of charge distribution and side chain length.
+  - **Required Correction** Provide the number of substituted residues and a brief justification for the choice of these specific substitutions.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Quantitative support
+  - **Affected element** Ensemble differences
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that K2R tails have "a higher propensity" and lysine-enriched tails have "an increased relative preference" but provides no quantitative measures such as occupancy ratios, free energy differences, or statistical uncertainties.
+  - **Required Correction** Include quantitative metrics with associated uncertainties to support the comparative statements.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the technical validity of the central measurements and calculations cannot be assessed from the provided material. R1-M3 is blocking because the functional claims are presented without visible evidence.
+- **Assessment against Nature-style criteria** 
+  - Originality: The concept of using per-residue electrostatic potentials from NMR to characterize disordered histone tail ensembles appears novel and potentially original. However, the abstract does not establish how this differs from existing approaches using chemical shift perturbations or residual dipolar couplings.
+  - Scientific importance: The biological questions regarding histone tail behavior in nucleosomes are important for chromatin biology. The potential to connect electrostatic properties to phase separation is timely. However, the importance is not fully established without the functional data.
+  - Interdisciplinary readership: The work bridges NMR spectroscopy, computational biophysics, and chromatin biology, which could appeal to a broad readership. The abstract is written in a way that is largely accessible, though some specialized terminology is used without definition.
+  - Technical soundness: Cannot be assessed from the abstract. The methodological details are entirely absent, and the feasibility of the central measurement is not demonstrated.
+  - Readability for nonspecialists: The abstract is reasonably clear in its narrative arc, but the key methodological innovation is described in a single sentence without sufficient context for nonspecialists to understand what was actually measured and how.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framework is promising, and the biological questions are of interest, but the abstract alone does not provide sufficient technical detail to assess the validity of the central measurements or the strength of the functional claims. A full review of the complete manuscript would be required to determine whether the technical concerns can be resolved.
+
+## Risk / unsupported claims
+- The claim that electrostatic potentials were measured at each amide proton position is unsupported in the abstract; the methodology is not described.
+- The claim that ensembles were calculated using these potentials in concert with MD simulations is unsupported; no methodological details are provided.
+- The claim that K2R tails have higher propensity to occupy the most negatively charged region between DNA gyres is unverifiable without quantitative data.
+- The claim that lysine-enriched tails have increased preference for less negative regions near DNA entry and exit points is unverifiable without quantitative data.
+- The claim that ensemble differences lead to changes in diffusion and phase separation propensities is unsupported; no functional data are presented in the abstract.
+- The overall conclusion that the results reveal the importance of arginine-lysine balance on conformational ensembles is not assessable without the underlying data.

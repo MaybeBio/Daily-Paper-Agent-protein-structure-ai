@@ -1,0 +1,87 @@
+## Review setup
+
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided for evaluation
+- **Shared manuscript claim summary** The authors present Nucleic2smol, a Bayesian flow-based framework for structure-based small-molecule generation targeting nucleic-acid pockets. The method transfers supervision from protein-ligand complexes using shared physicochemical descriptors and cross-modal distillation of simulated electron-density maps. On curated RNA benchmarks, the method reportedly outperforms six baseline generators across multiple metrics. Experimental validation is reported for two targets: a Clivia RNA aptamer (2,4-diphenylquinoline scaffold, DC50 3.3 μM) and the KRAS promoter DNA G-quadruplex (DC50 22.4 μM, reduced transcription in cells).
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary data provided
+- **Missing materials affecting confidence** Full manuscript, methods description, benchmark details, baseline definitions, docking protocols, experimental procedures, raw data, statistical analyses, compound characterization data, and code/software validation details
+
+## Reviewer
+
+- **Overall assessment** The abstract describes a potentially interesting approach to a genuine gap in structure-based ligand generation, namely the relative neglect of nucleic-acid targets. The core idea of transferring protein-derived supervision to nucleic-acid pockets through shared physicochemical descriptors is plausible and could be of interest to the computational drug-design community. However, the abstract alone provides insufficient detail to assess the technical soundness of the method, the validity of the benchmark comparisons, or the robustness of the experimental claims. The experimental results, while encouraging, are presented with minimal context and no statistical or methodological detail. The case for the central claim, that protein knowledge can be effectively transferred to support nucleic-acid ligand generation, is not fully established from the supplied material.
+- **Who would be interested in the results, and why** Computational chemists and medicinal chemists working on structure-based drug design, particularly those interested in RNA-targeting small molecules, G-quadruplex ligands, and the application of generative models to non-protein targets. Researchers developing deep learning methods for molecular generation would also be interested in the methodological contribution, especially the cross-modal distillation approach and the use of shared physicochemical descriptors.
+- **Major strengths** The problem addressed is genuine and timely, as nucleic-acid targets are underrepresented in structure-based generative modeling. The proposed solution, transferring supervision from protein-ligand complexes, is conceptually appealing and potentially generalizable. The inclusion of experimental validation for two distinct nucleic-acid targets, including a cellular assay, strengthens the practical relevance of the work beyond purely computational benchmarks.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Nucleic2smol outperformed six baseline generators in retrospective reference-ligand recovery, docking performance, drug-likeness, and synthetic accessibility"
+  - **Evidence pointer** "curated RNA benchmarks" (location not provided)
+  - **Concern** The abstract reports superior performance over six baselines across four metrics but provides no information on the benchmark composition, the identity of the baselines, the evaluation protocols, or the statistical significance of the reported improvements. Without this information, the claim of outperformance cannot be evaluated.
+  - **Why it matters** Benchmark claims in generative modeling are highly sensitive to dataset selection, baseline implementation, and evaluation metrics. If the baselines are weak or the benchmarks are narrow, the reported improvements may not reflect genuine advances.
+  - **Resolution test** Provide full benchmark details, including dataset composition, baseline versions and hyperparameters, evaluation protocols, and measures of variance or statistical significance.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Experimental evidence
+  - **Claim pointer** "the predominant generated scaffold, 2,4-diphenylquinoline, bound the aptamer pocket and reduced cognate dye fluorescence in solution and in cells, with a measured DC50 of 3.3 μM"
+  - **Evidence pointer** "Clivia RNA aptamer" (location not provided)
+  - **Concern** The abstract reports a DC50 of 3.3 μM for the aptamer binder but provides no experimental details, such as the binding assay used, the nature of the fluorescence readout, the controls employed, or the number of replicates. The cellular data are mentioned without any description of the cell system or the assay conditions.
+  - **Why it matters** Without experimental detail, it is impossible to assess whether the observed fluorescence reduction reflects specific binding to the intended pocket or could arise from non-specific effects, aggregation, or assay artifacts. The DC50 value is meaningless without knowledge of the assay conditions and error estimates.
+  - **Resolution test** Provide full experimental methods, including assay protocols, controls, replicate numbers, error estimates, and, where applicable, orthogonal binding validation such as ITC, NMR, or crystallography.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Experimental evidence
+  - **Claim pointer** "a prioritised candidate reduced thioflavin T fluorescence in a competition assay (DC50, 22.4 μM) and reduced transcription in cells"
+  - **Evidence pointer** "KRAS promoter DNA G-quadruplex" (location not provided)
+  - **Concern** The G-quadruplex data are presented with even less detail than the aptamer data. The competition assay is not described, the identity of the prioritised candidate is not given, and the cellular transcription assay is mentioned without any context. The DC50 of 22.4 μM is reported without error estimates.
+  - **Why it matters** G-quadruplex ligands are prone to non-specific DNA binding and aggregation artifacts. Without detailed assay descriptions and appropriate controls, the claim of specific G-quadruplex binding and functional activity cannot be assessed.
+  - **Resolution test** Provide full experimental details, including compound identity, assay protocols, controls, replicate numbers, and statistical analysis. Ideally, include orthogonal validation of G-quadruplex binding.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological description
+  - **Claim pointer** "a Bayesian flow-based framework that transfers supervision from protein-ligand complexes to nucleic-acid binding pockets using shared physicochemical descriptors and learns priors for pocket-conditioned generation through cross-modal distillation of simulated electron-density maps"
+  - **Evidence pointer** Abstract only (location not provided)
+  - **Concern** The methodological description is too brief to understand what is actually being proposed. The terms "Bayesian flow-based framework," "shared physicochemical descriptors," and "cross-modal distillation of simulated electron-density maps" are introduced without definition or context. It is unclear how the transfer of supervision is implemented, what the priors are, or how the electron-density maps are simulated and used.
+  - **Why it matters** The methodological novelty is a central part of the claimed contribution. If the method cannot be understood from the abstract, and the full manuscript is not available for review, the technical contribution cannot be evaluated.
+  - **Resolution test** Provide a detailed methods section that explains the framework architecture, the training procedure, the nature of the shared descriptors, and the role of the simulated electron-density maps.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Benchmark description
+  - **Evidence pointer** "curated RNA benchmarks" (location not provided)
+  - **Issue** The term "curated RNA benchmarks" is vague. It is unclear whether these are existing public benchmarks or newly created datasets, and what types of RNA targets are included.
+  - **Required correction** Specify the benchmark datasets, their sources, and the criteria used for curation.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Code and data availability
+  - **Evidence pointer** Zenodo DOI and GitHub URL in footnotes
+  - **Issue** The abstract mentions a GitHub repository and a Zenodo DOI, but it is not stated whether the code, data, and trained models are fully accessible and documented.
+  - **Required correction** State explicitly what is available in the repository, including code, data, and model checkpoints, and confirm that the Zenodo record contains the full supporting data.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Metric selection
+  - **Affected element** Evaluation metrics
+  - **Evidence pointer** "reference-ligand recovery, docking performance, drug-likeness, and synthetic accessibility" (location not provided)
+  - **Issue** The choice of metrics is reasonable but the abstract does not explain why these particular metrics were chosen or whether additional metrics, such as binding affinity prediction or 3D similarity, were considered.
+  - **Required correction** Justify the metric selection and consider reporting additional metrics that are relevant to nucleic-acid ligand design.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Compound characterization
+  - **Affected element** Experimental compounds
+  - **Evidence pointer** "2,4-diphenylquinoline" and "a prioritised candidate" (location not provided)
+  - **Issue** The abstract does not state whether the tested compounds were synthesized and characterized, or whether they were obtained from commercial sources. Purity and identity data are not mentioned.
+  - **Required correction** Provide compound source, purity, and characterization data for all experimentally tested compounds.
+
+## Risk / unsupported claims
+
+- The claim of outperforming six baselines across four metrics is unsupported without benchmark details and statistical analysis.
+- The experimental claims for both the aptamer and the G-quadruplex are unsupported without assay descriptions, controls, and replicate data.
+- The methodological claims regarding the Bayesian flow framework and cross-modal distillation are not assessable from the abstract alone.
+- The claim that "knowledge from protein pockets and ligands can be transferred" is a reasonable hypothesis but is not established as a general principle from the two examples presented.
+- The DC50 values are reported without error estimates or context, making them uninterpretable as presented.

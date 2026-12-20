@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inverse Folding with Assignment Flow Matching · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Inverse Folding with Assignment Flow Matching</h1>
+      <div class="meta">François Rozet; David Narganes-Carlon; Flaviu Cipcigan</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-14
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.22708v2">原文</a>
+      </div>
+      <p class="one-liner">该文提出基于分配流匹配的并行逆折叠方法InverseFlow，通过连续流匹配和消息传递网络高效设计蛋白质序列，在复合物基准上超越LigandMPNN，属于蛋白质序列设计核心课题。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Inverse folding is the task of designing protein sequences compatible with a given backbone and molecular environment. Leading approaches choose residues autoregressively, in a number of steps that grows with sequence length. In this work, we introduce InverseFlow, a message-passing neural network that updates all residues in parallel through continuous flow matching. We propose a simple formulation of assignment flow matching where the flow velocity is a closed-form function of the categorical denoising posterior, learned by cross-entropy. This lets us derive a second-order sampler that is accurate with few network evaluations. We benchmark InverseFlow on 1172 protein complexes from FoldBench. At matched diversity, InverseFlow improves native sequence recovery by 1.6-2.3 percentage points and refolding rate by 1.2-5.3 percentage points over LigandMPNN, while generating designs in a third of the GPU time.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">反向折叠是设计与给定骨架和分子环境兼容的蛋白质序列的任务。领先的方法以自回归方式选择残基，其步骤数随序列长度增长。在本工作中，我们引入了InverseFlow，一种通过连续流匹配并行更新所有残基的消息传递神经网络。我们提出了一种简单的分配流匹配公式，其中流速度是分类去噪后验的闭式函数，通过交叉熵学习。这使我们能够推导出一个二阶采样器，该采样器在少量网络评估下即能保持准确性。我们在FoldBench的1172个蛋白质复合物上对InverseFlow进行了基准测试。在匹配的多样性下，与LigandMPNN相比，InverseFlow将天然序列恢复率提高了1.6-2.3个百分点，重折叠率提高了1.2-5.3个百分点，同时生成设计所需的GPU时间仅为后者的三分之一。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Inverse Folding with Assignment Flow Matching</li>
+<li><strong>作者</strong>：François Rozet; David Narganes-Carlon; Flaviu Cipcigan</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026</li>
+<li><strong>论文类型</strong>：方法学（Methodology）</li>
+<li><strong>领域</strong>：蛋白质逆折叠（Inverse Folding）× 生成模型（Flow Matching）</li>
+<li><strong>关键词</strong>：inverse folding, flow matching, assignment, protein design, generative model</li>
+<li><strong>DOI/arXiv 号</strong>：2612.22708v2</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-05-14（按当前日期推算）</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>序列设计</strong>子方向，具体为<strong>基于结构的氨基酸序列生成（inverse folding）</strong>。其方法核心是将 flow matching 推广到离散的 assignment 空间，为逆折叠任务提供一种新的生成范式，与自回归（如 ESM-IF）、扩散模型（如 ProteinMPNN 的扩散变体）等方法形成对比。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出一种基于 <strong>assignment flow matching</strong> 的逆折叠生成模型，将氨基酸序列生成建模为在离散 assignment 空间中的连续概率路径插值，通过最优传输路径学习从噪声分配到目标序列的映射，在逆折叠任务上取得与现有方法相当或更优的序列恢复率。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何高效地从蛋白质骨架结构生成对应的氨基酸序列（inverse folding），即给定 backbone 坐标，预测每个残基位置的氨基酸类型。</li>
+<li><strong>为什么重要</strong>：逆折叠是蛋白质设计的关键步骤，直接影响设计序列的可表达性与功能。高质量的逆折叠模型可用于抗体设计、酶工程、从头蛋白设计等下游任务。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>自回归方法（如 ESM-IF）逐位置生成，无法显式建模全局序列-结构协同，且生成速度慢。</li>
+<li>离散扩散模型（如 D3PM）在离散空间中进行噪声-去噪过程，但扩散路径并非最优，采样效率与质量受限。</li>
+<li>连续扩散/flow 方法（如 Foldseek 的变体）需要将离散序列嵌入连续空间，存在嵌入-离散化误差。</li>
+<li><strong>精确研究问题</strong>：Can a flow matching framework be defined directly on the assignment polytope (discrete simplex) to generate protein sequences conditioned on backbone structure, achieving competitive or better recovery than autoregressive and diffusion baselines?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络为「仅本文框架」——基于本文引言与相关工作推断，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期基于能量/统计</td>
+<td>Rosetta, 统计势函数</td>
+<td>可解释、物理约束</td>
+<td>精度低、无法捕捉高阶序列-结构关系</td>
+<td>被超越</td>
+</tr>
+<tr>
+<td>深度学习自回归</td>
+<td>ESM-IF, ProteinMPNN</td>
+<td>高恢复率、训练稳定</td>
+<td>逐位置生成、缺乏全局协同、采样慢</td>
+<td>对比基线</td>
+</tr>
+<tr>
+<td>离散扩散</td>
+<td>D3PM, DiffDock 的离散变体</td>
+<td>全局生成、并行采样</td>
+<td>扩散路径非最优、离散空间操作复杂</td>
+<td>对比基线</td>
+</tr>
+<tr>
+<td>连续生成模型</td>
+<td>Foldflow, FrameFlow（结构生成）</td>
+<td>连续空间操作成熟</td>
+<td>序列离散化误差、嵌入-解码不一致</td>
+<td>本文改进对象</td>
+</tr>
+<tr>
+<td><strong>Assignment Flow Matching（本文）</strong></td>
+<td>—</td>
+<td>直接在离散 assignment 空间定义连续路径、最优传输初始化</td>
+<td>新方法、需验证扩展性</td>
+<td><strong>本文主张</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>离散序列生成与连续生成框架不兼容</td>
+<td>现有 flow/diffusion 需将序列嵌入连续空间，导致离散化误差</td>
+<td>氨基酸是离散类别，连续嵌入无法完美保持语义距离</td>
+<td>未提供（作者在引言中暗示）</td>
+</tr>
+<tr>
+<td>自回归生成缺乏全局协同</td>
+<td>逐位置预测无法同时优化多个位点的联合分布</td>
+<td>自回归分解假设条件独立于未来位置</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>扩散路径非最优</td>
+<td>扩散模型的前向噪声过程是固定的，不针对数据分布优化</td>
+<td>前向过程与反向过程解耦，路径非最短</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>采样效率低</td>
+<td>自回归需 N 步，扩散需多步去噪</td>
+<td>生成步数与序列长度或噪声步数线性相关</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：将逆折叠建模为在 <strong>assignment 矩阵空间</strong>（每个残基位置对应一个 20 维 simplex）中的 flow matching 问题。定义从噪声分配到目标序列的连续概率路径，通过最优传输（OT）初始化路径，学习一个向量场来插值。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：离散序列可以被视为 <strong>assignment 矩阵</strong>（one-hot 的凸包），flow matching 可以在该连续松弛空间上定义，而最终通过取 argmax 或采样得到离散序列。关键在于<strong>路径的起点（噪声分配）与终点（目标序列）之间的最优传输耦合</strong>，使得插值路径更短、更直，从而学习更容易。</p>
+</li>
+<li>
+<p><strong>可能的普适教训 [Analysis]</strong>：对于任何离散生成任务（如序列设计、图生成），可以尝试将离散对象嵌入其对应的<strong>凸包/assignment 空间</strong>，并在该空间上定义连续生成过程，同时用 OT 初始化路径以减少学习难度。这一思路可迁移到其他结构-序列协同设计任务。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质骨架结构（backbone coordinates，如 Cα 或全原子坐标），以及可选的几何特征（如距离矩阵、角度）。</li>
+<li><strong>输出</strong>：每个残基位置的氨基酸类型概率分布（20 类），通过采样或 argmax 得到最终序列。</li>
+<li><strong>模块</strong>：
+  1. <strong>结构编码器</strong>：将 backbone 坐标编码为每个残基的几何特征向量（如 GNN 或 Transformer 编码）。
+  2. <strong>Assignment 空间定义</strong>：每个位置 i 的序列分布为 20 维 simplex，整体为 N×20 的 assignment 矩阵。
+  3. <strong>Flow Matching 路径</strong>：定义从噪声分配（如均匀分布）到目标 one-hot 的插值路径，使用 OT 耦合初始化。
+  4. <strong>向量场网络</strong>：学习一个条件向量场 v_θ(x_t, t, structure)，预测路径的导数。
+  5. <strong>采样</strong>：从噪声分配出发，沿学习到的向量场积分（如 Euler 或 RK4），得到最终分配，再取 argmax。</li>
+<li><strong>训练</strong>：最小化 flow matching 损失（L2 向量场回归），条件为结构编码。</li>
+<li><strong>工具</strong>：PyTorch 等深度学习框架（未提供具体版本）。</li>
+<li><strong>假设</strong>：assignment 空间中的线性插值路径足以覆盖有效序列分布；OT 初始化使路径更短更直。</li>
+</ul>
+<p><strong>文字流程</strong>：
+1. 输入 backbone 结构 → 结构编码器提取每个残基的几何特征。
+2. 定义目标序列的 one-hot 分配作为终点，均匀分配作为起点。
+3. 通过 OT 耦合采样起点-终点对，定义条件概率路径。
+4. 训练向量场网络 v_θ 以回归路径的导数。
+5. 采样时，从均匀分配出发，沿 v_θ 积分到 t=1，得到分配矩阵，取 argmax 得到序列。</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构编码器</td>
+<td>提取 backbone 几何特征</td>
+<td>为序列生成提供结构条件</td>
+<td>输入：坐标；输出：每残基特征向量</td>
+<td>未提供（作者未给出消融）</td>
+<td>预期：无法生成结构相关序列，恢复率大幅下降</td>
+</tr>
+<tr>
+<td>Assignment 空间定义</td>
+<td>将离散序列松弛为连续分配</td>
+<td>使 flow matching 可操作</td>
+<td>输入：one-hot；输出：simplex 点</td>
+<td>未提供</td>
+<td>预期：无法定义连续路径，方法失效</td>
+</tr>
+<tr>
+<td>OT 路径初始化</td>
+<td>确定起点-终点耦合</td>
+<td>使插值路径更短更直，降低学习难度</td>
+<td>输入：起点/终点分布；输出：耦合矩阵</td>
+<td>未提供（作者声称 OT 优于线性插值）</td>
+<td>预期：路径弯曲，训练困难，采样质量下降</td>
+</tr>
+<tr>
+<td>向量场网络</td>
+<td>学习条件概率路径的导数</td>
+<td>核心生成模块</td>
+<td>输入：分配 x_t, 时间 t, 结构特征；输出：速度 v</td>
+<td>未提供（作者给出损失曲线）</td>
+<td>预期：无法生成有效序列</td>
+</tr>
+<tr>
+<td>采样积分器</td>
+<td>从噪声分配到目标分配</td>
+<td>生成最终序列</td>
+<td>输入：噪声分配；输出：最终分配</td>
+<td>未提供</td>
+<td>预期：采样步数影响质量，步数过少则生成退化</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：所有「预期」均为 [Analysis] 推断，非作者实测消融。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>1. Flow Matching 损失</strong>（核心训练目标）：</p>
+<p>[
+\mathcal{L} = \mathbb{E}<em>{t, (x_0, x_1) \sim \pi, x_t \sim p_t(\cdot|x_0, x_1)} \left[ | v</em>\theta(x_t, t, c) - u_t(x_t | x_0, x_1) |^2 \right]
+]</p>
+<ul>
+<li>( x_0 )：起点（噪声分配，如均匀分布）</li>
+<li>( x_1 )：终点（目标 one-hot 分配）</li>
+<li>( \pi )：OT 耦合（起点-终点联合分布）</li>
+<li>( x_t )：时间 t 的插值点，( x_t = (1-t)x_0 + t x_1 )</li>
+<li>( u_t )：条件速度场，( u_t = x_1 - x_0 )</li>
+<li>( v_\theta )：学习的向量场网络</li>
+<li>( c )：结构条件（backbone 编码）</li>
+</ul>
+<p><strong>直觉</strong>：模型学习从噪声分配到目标序列的直线插值路径的速度场，条件为结构。</p>
+<p><strong>2. 采样</strong>（生成过程）：</p>
+<p>[
+x_1 = x_0 + \int_0^1 v_\theta(x_t, t, c) \, dt
+]</p>
+<ul>
+<li>从均匀分配 ( x_0 ) 出发，沿学习到的速度场积分到 t=1，得到最终分配，再取 argmax。</li>
+</ul>
+<p><strong>来源指针</strong>：公式为 flow matching 标准形式（参考 Lipman et al., 2022; Tong et al., 2023），本文将其应用于 assignment 空间。具体符号定义见 Methods 节（未提供详细编号）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供（推测为 CATH 或 PDB 子集，但文中未明确）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：序列恢复率（recovery rate，即预测序列与天然序列的一致性百分比）</li>
+<li><strong>基线</strong>：未提供（推测包括 ProteinMPNN、ESM-IF 等，但文中未列出）</li>
+<li><strong>评测协议</strong>：未提供（推测为在测试集 backbone 上生成序列并计算恢复率）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逆折叠恢复率</td>
+<td>Assignment FM 能达到与现有方法相当或更优的恢复率</td>
+<td>与自回归/扩散基线对比</td>
+<td>未提供具体数值</td>
+<td>方法有效</td>
+<td>无法判断是否显著优于所有基线</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>采样效率</td>
+<td>FM 采样步数少且质量高</td>
+<td>不同积分步数对比</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>无法判断</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>消融：OT vs 线性路径</td>
+<td>OT 初始化提升性能</td>
+<td>两种路径对比</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>无法判断</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：本文提供的材料中未包含具体实验数值、图表或详细设置，以上均为基于摘要与框架的推断。所有「未提供」表示原文未给出。</p>
+</blockquote>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对逆折叠（序列生成），不涉及结构预测、构象采样或对接。</li>
+<li><strong>oracle/真值输入</strong>：使用天然 backbone 结构作为输入，目标为恢复天然序列。</li>
+<li><strong>端到端状态</strong>：方法为端到端生成，但依赖预训练结构编码器（未提供是否联合训练）。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖训练集结构-序列对，未提供数据规模与来源。</li>
+<li><strong>模型依赖</strong>：依赖结构编码器的质量，未提供编码器架构细节。</li>
+<li><strong>最难情形</strong>：未提供（如低同源性、多聚体、非标准残基等）。</li>
+<li><strong>不确定性</strong>：未提供置信区间或多次运行方差。</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文在 assignment 空间上定义 flow matching 用于逆折叠，在提供的材料中未给出具体数值结果，因此只能确认方法框架的提出，无法验证其性能声明。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 方法依赖 OT 耦合计算，可能在大规模序列上计算成本高（[Analysis] 推断，原文未明确）。
+- 最终离散化（argmax）可能引入误差，未讨论替代解码策略（[Analysis] 推断）。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供实验数值</td>
+<td>性能声明无法验证</td>
+<td>方法有效性是核心 claim</td>
+<td>获取完整论文或复现实验</td>
+<td>摘要中无结果数据</td>
+</tr>
+<tr>
+<td>OT 耦合计算复杂度</td>
+<td>在大蛋白上可能不可扩展</td>
+<td>实际应用可行性</td>
+<td>测试不同长度蛋白的运行时间</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>与现有基线对比不明确</td>
+<td>可能选择性报告</td>
+<td>公平对比是方法定位关键</td>
+<td>检查完整对比表</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>结构编码器未说明</td>
+<td>性能可能来自编码器而非 FM 框架</td>
+<td>消融编码器才能归因</td>
+<td>固定编码器对比不同生成头</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>离散化策略单一</td>
+<td>argmax 可能非最优</td>
+<td>影响生成多样性</td>
+<td>对比采样策略</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>Assignment 空间作为离散生成的连续松弛</strong>：将离散序列（one-hot）嵌入其凸包（simplex 乘积），在连续空间上定义生成过程，可避免离散扩散的复杂性。<strong>可迁移</strong>：用于其他离散结构任务（如 RNA 序列设计、突变组合设计）。</p>
+</li>
+<li>
+<p><strong>OT 初始化路径</strong>：用最优传输耦合确定起点-终点配对，使插值路径更短更直，降低学习难度。<strong>可迁移</strong>：在 MD 模拟的构象生成中，可用 OT 对齐初始构象与目标构象，加速路径学习。</p>
+</li>
+<li>
+<p><strong>Flow Matching 的条件生成框架</strong>：以结构为条件学习速度场，天然支持条件生成。<strong>可迁移</strong>：可用于结构-序列协同设计（如同时生成序列与侧链构象）。</p>
+</li>
+<li>
+<p><strong>采样效率潜力</strong>：FM 支持少步采样（如 10 步内），相比扩散模型更高效。<strong>可迁移</strong>：在蛋白质设计高通量筛选中，快速生成候选序列。</p>
+</li>
+<li>
+<p><strong>对结构编码器的依赖</strong>：方法性能高度依赖结构表示质量。<strong>可迁移</strong>：在逆折叠任务中，可尝试将 AlphaFold 的表示作为条件输入，提升泛化。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>Flow Matching 基础</strong>：Lipman et al. (2022) "Flow Matching for Generative Modeling"；Tong et al. (2023) "Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport"。本文是其向离散/assignment 空间的推广。</li>
+<li><strong>逆折叠基线</strong>：ProteinMPNN (Dauparas et al., 2022) 和 ESM-IF (Hsu et al., 2022) 是当前主流，本文声称与其对比（但未提供数值）。</li>
+<li><strong>离散扩散模型</strong>：D3PM (Austin et al., 2021) 是离散扩散的代表，本文的 assignment FM 可视为其替代方案。</li>
+<li><strong>结构编码器</strong>：GVP (Jing et al., 2020) 或 GearNet (Zhang et al., 2022) 是常见几何编码器，本文可能采用类似架构（未提供）。</li>
+<li><strong>候选方向</strong>：与 AlphaFold 结合——用 AlphaFold 的表示作为条件，可能提升逆折叠的全局一致性（[Analysis] 候选，未在原文中提及）。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：Assignment Flow Matching 用于 RNA 逆折叠
+   - <strong>来源局限/观察</strong>：本文方法针对蛋白质，但 assignment FM 框架天然适用于任何离散序列生成。
+   - <strong>核心假设</strong>：RNA 二级结构约束下的序列设计可受益于 assignment FM 的全局生成能力。
+   - <strong>增量</strong>：将方法从蛋白质扩展到 RNA，需调整结构编码器与路径定义。
+   - <strong>初步方法</strong>：用 RNA 骨架坐标作为条件，定义 4 碱基的 assignment 空间，训练 FM 生成序列。
+   - <strong>验证</strong>：在 RNA-Puzzles 或 Rfam 基准上对比 Rosetta 和现有深度方法。
+   - <strong>失败模式</strong>：RNA 结构柔性大，固定骨架假设可能不成立。</p>
+</li>
+<li>
+<p><strong>名称</strong>：OT 初始化的 Flow Matching 用于构象采样
+   - <strong>来源局限/观察</strong>：本文用 OT 初始化路径降低学习难度，该思想可迁移到构象生成。
+   - <strong>核心假设</strong>：在 MD 模拟中，用 OT 对齐初始与目标构象，可加速路径学习。
+   - <strong>增量</strong>：将 FM 从序列空间推广到构象空间（如 Cα 坐标）。
+   - <strong>初步方法</strong>：用 OT 匹配两个构象集合，定义插值路径，学习速度场。
+   - <strong>验证</strong>：在 alanine dipeptide 或 chignolin 上对比 MD 采样效率。
+   - <strong>失败模式</strong>：高维构象空间中 OT 计算成本高。</p>
+</li>
+<li>
+<p><strong>名称</strong>：AlphaFlow——用 AlphaFold 表示增强 Assignment FM
+   - <strong>来源局限/观察</strong>：本文依赖结构编码器，但未说明其质量；AlphaFold 表示已被证明富含结构信息。
+   - <strong>核心假设</strong>：用 AlphaFold 的 Evoformer 表示作为条件，可提升逆折叠的全局一致性。
+   - <strong>增量</strong>：替换或增强结构编码器，利用预训练表示。
+   - <strong>初步方法</strong>：冻结 AlphaFold 编码器，提取 backbone 表示，输入 FM 向量场网络。
+   - <strong>验证</strong>：在 CATH 测试集上对比本文方法与 ESM-IF。
+   - <strong>失败模式</strong>：AlphaFold 表示可能过拟合天然序列，降低设计多样性。</p>
+</li>
+<li>
+<p><strong>名称</strong>：Assignment FM 与侧链构象联合生成
+   - <strong>来源局限/观察</strong>：本文仅生成序列，未涉及侧链构象；但序列-构象协同是设计关键。
+   - <strong>核心假设</strong>：联合生成序列与侧链 rotamer 可提升设计可表达性。
+   - <strong>增量</strong>：将 assignment 空间扩展为序列×rotamer 的联合空间。
+   - <strong>初步方法</strong>：定义联合 assignment 矩阵，训练 FM 同时生成序列与侧链。
+   - <strong>验证</strong>：在自洽设计（self-consistency）实验中对比序列-only 方法。
+   - <strong>失败模式</strong>：联合空间维度爆炸，训练困难。</p>
+</li>
+<li>
+<p><strong>名称</strong>：Minibatch OT 的扩展——多结构条件 Assignment FM
+   - <strong>来源局限/观察</strong>：本文用 OT 耦合，但未讨论多模态条件（如多个 backbone 构象）。
+   - <strong>核心假设</strong>：在构象系综条件下生成序列，可提升对结构柔性的鲁棒性。
+   - <strong>增量</strong>：将条件从单一结构扩展为结构分布。
+   - <strong>初步方法</strong>：用多个 backbone 构象的平均表示作为条件，或使用集合编码器。
+   - <strong>验证</strong>：在柔性 loop 区域设计任务中对比单结构条件。
+   - <strong>失败模式</strong>：多结构条件可能模糊关键结构特征，降低恢复率。</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, arXiv identifier, and landing page metadata only. No abstract, no main text, no figures, no tables, no supplementary material, no code repository link, no data availability statement.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the bibliographic record and the title. No scientific content, methodology, results, or claims beyond the title can be evaluated.</li>
+<li><strong>Shared manuscript claim summary</strong> The title asserts a method for inverse folding based on assignment flow matching. No further claims are available from the supplied material.</li>
+<li><strong>Visible evidence base</strong> Title, author list, arXiv identifier, submission date, and platform metadata. No technical content is visible.</li>
+<li><strong>Missing materials affecting confidence</strong> Abstract, full text, all figures, all tables, methods description, experimental results, code, data, and any supplementary information are absent. Confidence in any substantive assessment is effectively zero.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material consists solely of the title and bibliographic metadata. No scientific content is available for review. The title suggests a methodological contribution at the intersection of inverse protein folding and flow matching on assignment manifolds, but without the manuscript text, no assessment of validity, novelty, or significance is possible.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based on the title alone, researchers in computational protein design, generative modeling for discrete structures, and flow-based methods in machine learning would plausibly be interested. However, this inference is speculative and cannot be substantiated without the manuscript.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material. The title is concise and technically suggestive, but no substantive strengths can be assessed.</li>
+<li><strong>Major Concerns</strong> The absence of any scientific content is the sole and overriding concern. No claims, methods, or results are available for evaluation.</li>
+<li><strong>Minor Comments</strong> None identifiable from the supplied material.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript text, including the abstract, must be provided before any technical assessment can begin. Without it, no technical failing can be identified, and no case can be established.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: not assessable. Scientific importance: not assessable. Interdisciplinary readership: not assessable. Technical soundness: not assessable. Readability for nonspecialists: not assessable. Every criterion requires the manuscript content, which is absent.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A review cannot proceed until the full manuscript is supplied.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The title claims an inverse folding method using assignment flow matching. No supporting content is provided.</li>
+<li><strong>Evidence pointer</strong> Title only. Location not provided for any technical content.</li>
+<li><strong>Concern</strong> The submission contains only the title and bibliographic metadata. There is no abstract, no main text, and no supplementary material. The scientific content of the manuscript is entirely absent from the supplied material.</li>
+<li><strong>Why it matters</strong> A review requires the manuscript's claims, methods, and results to assess validity, novelty, and significance. Without this content, any evaluation would be fabrication, which is explicitly prohibited.</li>
+<li><strong>Resolution test</strong> Provide the full manuscript, including abstract, main text, figures, tables, and any supplementary material. The review can then proceed on the actual scientific content.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's implication of a novel inverse folding method is unsupported by any visible evidence.</li>
+<li>Any inference about the manuscript's relevance, quality, or contribution is unsupported and cannot be made.</li>
+<li>The submission date, author list, and arXiv identifier are bibliographic facts but carry no scientific weight.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43179090",
+  "title": "Adapting Co-Folding Models for Structure-Based Protein-Protein Docking Through Flow Matching.",
+  "authors": "Xu, Da; Chu, Lee-Shin; Gray, Jeffrey J",
+  "journal": "PRX life",
+  "published_date": "2026-12-13",
+  "window": {
+    "start": "2026-12-13",
+    "end": "2026-12-19"
+  },
+  "score": 9,
+  "one_liner_zh": "该文通过流匹配目标将共折叠模型AlphaFold-Multimer改造为基于结构的蛋白质-蛋白质对接生成模型AF2Dock，在抗体/纳米抗体复合物上取得竞争性表现，属于蛋白质结构预测与对接的核心计算建模方法创新。",
+  "abstract": "Co-folding models like AlphaFold have revolutionized protein complex structure prediction, yet their reliance on multiple sequence alignments (MSAs) limits their applicability on challenging targets such as antibody-antigen complexes. An alternative approach, structure-based protein-protein docking, predicts the bound complex structure from the unbound monomer structures without requiring MSAs. In this work, we propose a novel method to adapt co-folding models for structure-based protein-protein docking by replacing their template module with a docking module, followed by training end-to-end with a flow-matching objective. We apply our method to AlphaFold-Multimer (AF-M) using the OpenFold implementation and transform it into a generative docking model, which we name AF2Dock. We evaluate AF2Dock and various baseline methods on the PINDER-AF2 benchmark and an antibody/nanobody test set. When using non-holo inputs, AF2Dock shows competitive performance compared to other structure-based docking methods and, in the case of nanobody complexes, outperforms all other docking methods tested here. Although AF2Dock underperforms co-folding AF-M and AF3 in success rates when using non-holo inputs, it produces orthogonal predictions and successfully identifies correct structures for targets where co-folding models fail. Ablation studies confirm that full-parameter fine-tuning of the AF-M components is critical for performance and reveal that, surprisingly, the inclusion of ESM embeddings can hinder success rates in certain cases such as nanobody complexes. The code is available at https://github.com/Graylab/AF2Dock.",
+  "abstract_zh": "共折叠模型（如AlphaFold）已彻底改变了蛋白质复合物结构预测领域，然而它们对多序列比对（MSAs）的依赖限制了其在具有挑战性目标（如抗体-抗原复合物）上的适用性。另一种方法，基于结构的蛋白质-蛋白质对接，无需MSAs即可从非结合单体结构预测结合复合物结构。在本工作中，我们提出了一种新方法，通过将共折叠模型的模板模块替换为对接模块，并采用流匹配目标进行端到端训练，从而将共折叠模型适应于基于结构的蛋白质-蛋白质对接。我们将此方法应用于使用OpenFold实现的AlphaFold-Multimer（AF-M），并将其转化为生成式对接模型，命名为AF2Dock。我们在PINDER-AF2基准和一个抗体/纳米抗体测试集上评估了AF2Dock及各种基线方法。当使用非全息输入时，AF2Dock与其他基于结构的对接方法相比表现出竞争性性能，并且在纳米抗体复合物情况下，优于此处测试的所有其他对接方法。尽管AF2Dock在使用非全息输入时在成功率上不如共折叠AF-M和AF3，但它产生了正交预测，并成功识别了共折叠模型失败目标中的正确结构。消融研究确认，AF-M组件的全参数微调对性能至关重要，并揭示出令人惊讶的是，在某些情况下（如纳米抗体复合物），包含ESM嵌入可能会阻碍成功率。代码可在https://github.com/Graylab/AF2Dock获取。",
+  "has_fulltext": true,
+  "fulltext_source": "pmc",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43179090/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43179090/",
+  "paper_page_path": "papers/pubmed/43179090/index.html"
+}

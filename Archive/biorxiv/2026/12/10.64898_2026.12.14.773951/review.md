@@ -1,0 +1,95 @@
+## Review setup
+
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no full-text methods, figures, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors report the de novo design of miniproteins that inhibit α-synuclein fibril formation, achieved through β-strand augmentation using a biologically informed conformational template. They describe a pipeline combining generative design, cell-free expression, biolayer interferometry, phage display, and multiple biophysical validation methods, culminating in lead binders BB-6 and HS-31 with nanomolar affinities, thermal robustness, and substoichiometric inhibition of aggregation.
+- **Visible evidence base** Abstract text only; no figures, tables, methods sections, or supplementary data were supplied
+- **Missing materials affecting confidence** Full methods, all experimental figures and tables, sequence information for designed miniproteins, NMR assignment details, negative control data, statistical analyses, and any raw or processed datasets
+
+## Reviewer
+
+- **Overall assessment** The abstract presents a compelling and technically ambitious approach to a difficult problem, namely the design of high-affinity binders to an intrinsically disordered protein. The combination of generative design with multiple orthogonal validation methods is commendable, and the reported affinities and functional outcomes are striking. However, the abstract alone provides insufficient detail to assess the robustness of the central claims. Key questions regarding the structural basis of binding, the specificity of the designed miniproteins, the reproducibility of the aggregation assays, and the statistical treatment of the data remain unanswered. The work is potentially significant, but the evidence base provided here is too limited to establish the case.
+- **Who would be interested in the results, and why** Researchers in protein design and engineering, particularly those working on disordered protein targets; investigators studying α-synuclein biology and Parkinson's disease pathogenesis; and scientists developing therapeutic strategies against amyloid aggregation. The methodological framework combining generative design with high-throughput experimental screening would also interest the broader computational protein design community.
+- **Major strengths** The use of a biologically informed conformational template derived from the AS69-bound β-hairpin core is a thoughtful design rationale that addresses the challenge of targeting disordered proteins. The integration of multiple orthogonal biophysical methods, including BLI, FIDA, NMR, CD, and ELISA, provides a multi-pronged validation strategy. The reported thermal stability of the miniproteins and their substoichiometric inhibition of aggregation are notable functional outcomes. The inclusion of disease-associated variants A53T and E46K in the binding assessment adds translational relevance.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that "chemical protein footprinting and residue-resolved NMR measurements supported recognition of the intended αSyn region."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract states that footprinting and NMR "supported" recognition of the intended region, but no data are shown. The degree of correspondence between the designed binding interface and the actual binding site on αSyn is not quantified. It is unclear whether the NMR measurements were performed on full-length αSyn or fragments, whether chemical shift perturbations were mapped to specific residues, and whether the observed binding site matches the AS69-bound β-hairpin template with high fidelity or only partially overlaps.
+  - **Why it matters** The central design principle is that the miniproteins recognize a specific conformational state of αSyn. If the actual binding site deviates substantially from the intended template, the mechanistic narrative of the paper would need revision, and the generalizability of the design approach to other IDP targets would be weakened.
+  - **Resolution test** Provide residue-resolved chemical shift perturbation data mapped onto the αSyn sequence, with clear annotation of the designed binding interface. Show that the observed binding site overlaps with the AS69-bound β-hairpin core to a defined and statistically supported degree. If full-length αSyn NMR is not feasible, provide a clear justification and complementary data from other structural methods.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Functional validation
+  - **Claim pointer** The authors claim that "both miniproteins inhibited spontaneous aggregation at substoichiometric concentrations, reduced elongation-dominated seeded growth by more than 90% at equimolar concentrations relative to αSyn monomer."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The aggregation inhibition data are presented without any indication of the assay conditions, the concentration range tested, the stoichiometric ratios examined, or the reproducibility of the measurements. The claim of "more than 90%" reduction in seeded growth is a strong quantitative statement that requires error bars, replicate numbers, and appropriate controls. It is also unclear whether the inhibition is specific to the designed miniproteins or could be a general effect of any protein added to the aggregation reaction.
+  - **Why it matters** The functional claim of aggregation inhibition is the most translationally relevant outcome of the study. If the effect is not robust, dose-dependent, and specific, the therapeutic potential of the miniproteins would be substantially diminished. The substoichiometric inhibition claim is particularly important because it suggests a catalytic or nucleation-based mechanism rather than simple monomer sequestration.
+  - **Resolution test** Provide full dose-response curves for both spontaneous and seeded aggregation assays, with replicate numbers and statistical analysis. Include negative control proteins of similar size and charge to demonstrate specificity. Show that the substoichiometric inhibition is reproducible across independent preparations of the miniproteins and αSyn. Clarify the mechanism of substoichiometric inhibition, for example through seeding assays with pre-formed fibrils or through kinetic analysis of the aggregation curves.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Specificity assessment
+  - **Claim pointer** The authors claim that "BB-6 exhibited low nonspecific binding in a baculovirus-particle enzyme-linked immunosorbent assay (BVP ELISA) in both His-tagged and Fc-fused formats."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** A single ELISA format against baculovirus particles is a limited assessment of specificity. The abstract does not report testing against other amyloidogenic proteins, other intrinsically disordered proteins, or a panel of unrelated folded proteins. The claim of "low nonspecific binding" is therefore narrow in scope and may not reflect the broader specificity profile of the miniproteins.
+  - **Why it matters** For a therapeutic or diagnostic application, off-target binding is a critical concern. The abstract's specificity claim, as stated, is too limited to support the broader implication that the miniproteins are selective for αSyn. Without a more comprehensive specificity panel, the risk of off-target effects remains uncharacterized.
+  - **Resolution test** Provide a specificity panel including other amyloidogenic proteins, unrelated disordered proteins, and a set of folded globular proteins. Include both positive and negative controls in the ELISA. If the BVP ELISA is intended as a proxy for general nonspecific binding, justify this choice and provide additional orthogonal specificity data.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Biophysical characterization
+  - **Claim pointer** The authors claim that "BB-6 and HS-31 retained nanomolar binding to the familial Parkinson's disease-associated A53T and E46K variants."
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The binding affinity to disease-associated variants is reported as "nanomolar" without specific values. It is unclear whether the affinities are comparable to the wild-type binding, modestly reduced, or significantly weakened. The abstract does not report whether the binding to these variants was measured by the same methods used for wild-type αSyn, nor whether the binding site on the variants is the same as on the wild-type protein.
+  - **Why it matters** The A53T and E46K variants are associated with early-onset Parkinson's disease, and differential binding to these variants could have implications for therapeutic efficacy in different patient populations. The lack of quantitative comparison to wild-type binding limits the interpretability of this claim.
+  - **Resolution test** Provide KD values for wild-type, A53T, and E46K αSyn measured by the same method under identical conditions, with statistical comparison. If binding to the variants is reduced, discuss the structural basis for the reduction. If binding is equivalent, state this explicitly with the supporting data.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Reporting clarity
+  - **Affected element** Binding affinity values
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract reports a KD of 60.1 nM for BB-6 by BLI and an apparent KD of 31 nM by FIDA. The discrepancy between these two values is not discussed. Additionally, the "apparent single-digit nanomolar binding affinities" for Fc fusions are not quantified.
+  - **Required correction** Provide a brief discussion of the discrepancy between BLI and FIDA values, including potential reasons such as avidity effects, immobilization artifacts, or differences in solution conditions. Report the specific KD values for the Fc fusions rather than a qualitative range.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology precision
+  - **Affected element** "Incompletely unfolded" description
+  - **Evidence pointer** Abstract text
+  - **Issue** The statement that "BB-6 remained incompletely unfolded at 90 °C" is ambiguous. It is unclear whether this indicates partial unfolding, residual secondary structure, or aggregation resistance at high temperature.
+  - **Required correction** Clarify the biophysical basis for this statement, for example by reporting the CD signal at 90 °C relative to the folded and fully unfolded states, or by providing thermal denaturation curves with clear definitions of the folded and unfolded baselines.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Experimental design description
+  - **Affected element** Phage display screening
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract states that "phage display screening of 1,000 computationally designed miniproteins expanded the sequence and predicted scaffold diversity of the binder panel," but does not describe the selection strategy, the number of rounds, or the enrichment criteria used to identify hits.
+  - **Required correction** Provide a brief description of the phage display selection strategy, including the number of rounds, the stringency of selection, and the criteria for defining a hit. This information is essential for assessing the quality of the screening campaign.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Data presentation
+  - **Affected element** Thermal stability data
+  - **Evidence pointer** Abstract text
+  - **Issue** The melting temperature of 76 °C for HS-31 is reported, but no comparison is made to the thermal stability of BB-6 beyond the qualitative statement that it "remained incompletely unfolded at 90 °C."
+  - **Required correction** Report the melting temperature of BB-6 if it was measured, or provide a rationale for why it could not be determined. A direct comparison of the thermal stabilities of the two lead miniproteins would strengthen the characterization.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Statistical reporting
+  - **Affected element** Aggregation inhibition data
+  - **Evidence pointer** Abstract text
+  - **Issue** No statistical measures are reported for the aggregation inhibition data. It is unclear how many independent experiments were performed and whether the reported reductions are statistically significant.
+  - **Required correction** Report the number of independent replicates, the error bars, and the statistical tests used to establish significance for the aggregation inhibition claims.
+
+## Risk / unsupported claims
+
+- The claim that the miniproteins recognize the "intended αSyn region" is not supported by the abstract alone; the footprinting and NMR data are described only qualitatively.
+- The claim of "more than 90%" reduction in seeded growth is not supported without quantitative data, error analysis, and experimental details.
+- The claim of "low nonspecific binding" is not supported beyond a single assay format against a single non-αSyn target.
+- The claim that the miniproteins "retained nanomolar binding" to disease-associated variants is not supported without specific KD values and statistical comparison to wild-type binding.
+- The overall claim that this approach provides "a framework for targeting pathological protein aggregation" is a reasonable aspiration but is not established from the abstract alone, as the generalizability to other IDP targets has not been demonstrated.
+- The discrepancy between BLI and FIDA KD values is not addressed, leaving uncertainty about the true solution affinity of BB-6.

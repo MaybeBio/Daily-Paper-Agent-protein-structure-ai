@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors report a new web server feature, Phyre2.2 Ligand, that predicts ligand poses within Phyre2.2 modelled protein structures using two approaches: template-based coordinate transplanting and AutoDock Vina docking. They claim accuracy assessment in 12 case studies, with comparisons to Boltz-2 and AlphaFill, and state free availability of the tool.
+- **Visible evidence base** Abstract text only; no quantitative results, case study details, or benchmark methodology are provided
+- **Missing materials affecting confidence** Full manuscript, methods section, case study descriptions, accuracy metrics, statistical analyses, and any figures or tables
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful extension to a widely used protein structure prediction server. The two proposed approaches are conceptually straightforward and the comparison to existing tools is relevant. However, the abstract provides no quantitative evidence of accuracy, no description of the case study selection criteria, and no methodological detail on how the docking or transplanting was validated. The claims of accuracy and comparison to Boltz-2 and AlphaFill are therefore not assessable from the supplied material. The work may be of interest to the structural biology community, but the current evidence base is insufficient to evaluate its technical soundness or scientific contribution.
+- **Who would be interested in the results, and why** Structural biologists and bioinformaticians who use Phyre2 for protein structure prediction and need to model ligand binding, particularly for interpreting missense variants or preliminary drug docking studies. The free availability and integration into an established server would appeal to a broad user base, including those without advanced docking expertise.
+- **Major strengths** The tool addresses a practical need by extending a widely used server with ligand pose prediction. The dual approach, combining template transplanting and docking, offers flexibility. The comparison to Boltz-2 and AlphaFill is timely given the rise of diffusion-based methods. Free access including for commercial users is a notable strength.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim "We report the accuracy of modelling the protein/ligand complex in 12 case studies using both approaches and compare the results to using Boltz-2, a diffusion-based approach, and to AlphaFill, a transplanting approach."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No accuracy metrics, case study details, or comparison results are presented in the abstract. The reader cannot assess how well the methods performed, what metric was used (e.g., RMSD, docking score), or whether the comparison to Boltz-2 and AlphaFill was favorable.
+  - **Why it matters** The central claim of the work is the accuracy of the new tool. Without quantitative results, the scientific contribution cannot be evaluated, and the claim is unsupported.
+  - **Resolution test** Provide accuracy metrics for all 12 case studies, define the evaluation metric, and present the comparison results to Boltz-2 and AlphaFill in a table or figure.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The abstract states "The first is transplanting the coordinates of the ligand from the template into the Phyre2.2 predicted structure. The second is to run AutoDock Vina and dock the ligand into the predicted structure."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No details are given on how the ligand is selected, how the template is chosen, how the docking search space is defined, or how the predicted structure is prepared for docking. These parameters critically affect the outcome and reproducibility.
+  - **Why it matters** Without methodological detail, the results cannot be reproduced or compared fairly with other tools. The scientific validity of the approach depends on these choices.
+  - **Resolution test** Describe the full protocol for both approaches, including input preparation, parameter settings, and any filtering or scoring steps.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scope of validation
+  - **Claim pointer** The abstract implies the tool is generally applicable for ligand pose prediction in Phyre2.2 modelled structures.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** Only 12 case studies are mentioned, with no indication of diversity in protein families, ligand types, or difficulty levels. The generalizability of the approach is unclear.
+  - **Why it matters** A small and potentially biased case study set may not represent the range of real-world applications, limiting confidence in the tool's broad utility.
+  - **Resolution test** Describe the selection criteria for the 12 case studies and discuss their diversity. If possible, include additional validation on a larger or more varied benchmark.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "predict the location of a ligand" is vague. It is unclear whether this refers to the binding site, the exact pose, or both.
+  - **Required correction** Clarify the output of the tool, for example, whether it predicts the binding pocket, the full atomic pose, or a ranked list of poses.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Accessibility
+  - **Affected element** Web server description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states the web site is freely available but does not mention any usage limits, input size restrictions, or required user registration.
+  - **Required correction** Add a brief note on any practical constraints for users, such as maximum protein size or number of jobs.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Comparison fairness
+  - **Affected element** Comparison to Boltz-2 and AlphaFill
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** It is not stated whether the same 12 case studies were used for all methods, or whether the comparison was performed under identical conditions.
+  - **Required correction** State explicitly that the same benchmark and evaluation protocol were applied to all methods.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The absence of quantitative results and methodological detail means the core claims of accuracy and utility are not established from the provided evidence.
+- **Assessment against Nature-style criteria** Originality: The combination of transplanting and docking within an established server is a modest incremental contribution, not a conceptual breakthrough. Scientific importance: Potentially useful for the structural biology community, but the importance depends on demonstrated accuracy, which is not shown. Interdisciplinary readership: The tool would interest structural biologists, bioinformaticians, and possibly medicinal chemists, but the abstract does not convey a broad interdisciplinary impact. Technical soundness: Not assessable from the abstract; the lack of methodological detail and quantitative results prevents evaluation. Readability for nonspecialists: The abstract is clear and accessible, but the absence of results limits its informative value for a general audience.
+- **Recommendation posture** Currently not established from the provided evidence. The work may be supportable if the full manuscript provides quantitative accuracy data, methodological transparency, and a fair comparison to existing tools. The abstract alone does not justify publication in a high-impact venue.
+
+## Risk / unsupported claims
+- The claim of "accuracy of modelling the protein/ligand complex in 12 case studies" is unsupported because no accuracy data are provided.
+- The implied superiority or equivalence of the approach compared to Boltz-2 and AlphaFill is not assessable.
+- The general applicability of the tool to diverse ligand-protein systems is not supported by the described case study set.
+- The statement that the tool "enables a user to predict the location of a ligand" is not validated by any example or performance metric.

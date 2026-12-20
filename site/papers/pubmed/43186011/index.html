@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replica-aware validation of machine learning for reliable interpretation of molecular dynamics trajectories: A case study of the Cav3.1 channel. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Replica-aware validation of machine learning for reliable interpretation of molecular dynamics trajectories: A case study of the Cav3.1 channel.</h1>
+      <div class="meta">Khoushab, Theodore Feisal; Luthfi, Muhammad; Boonamnaj, Panisak; Lerttanakij, Pisit; Pandey, Ras B; Sompornpisut, Pornthep</div>
+      <div class="meta muted">
+        
+        <span class="journal">PloS one</span>
+        · 2026-12-14
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43186011/">原文</a>
+      </div>
+      <p class="one-liner">该文用副本感知框架验证机器学习在Cav3.1通道MD轨迹分析中的可靠性，虽聚焦离子通道蛋白，但方法对蛋白质构象采样与ML泛化评估有借鉴意义。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Molecular dynamics (MD) simulations combined with machine learning can reveal complex conformational patterns, but finite sampling can make trajectory-specific patterns appear transferable. We applied a replica-aware analysis framework to three separate historical simulation runs per condition for apo, Z944-bound, and mZ944-bound Cav3.1. The investigated classification pipelines did not generalize across the available runs, and candidate structural clusters did not demonstrate cross-run recurrence. These findings do not establish that the underlying conformational ensembles are indistinguishable. Pairing-invariant Calpha-Calpha distance features retained their effect directions across trailing analysis windows of 100-300 ns, although some effect magnitudes remained window-dependent. Unpaired Welch confidence intervals excluded zero for 14, 8, and 10 of the 25 leading features in the Z944-apo, mZ944-apo, and mZ944-Z944 contrasts, respectively. Autocorrelation and block-length sensitivity analyses revealed heterogeneous temporal dependence, particularly for Z944-apo, and did not establish convergence. The identified structural features are therefore exploratory, and the broader mZ944-associated response remains provisional. These results demonstrate the value of replica-aware analysis for identifying sampling limitations, evaluating model generalization, and calibrating molecular interpretations derived from MD trajectories.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">分子动力学（molecular dynamics, MD）模拟结合机器学习可以揭示复杂的构象模式，但有限采样可能使轨迹特异性模式看似具有可转移性。我们对apo、Z944结合和mZ944结合的Cav3.1在每种条件下分别进行了三次独立的历史模拟运行，并应用了副本感知分析框架。所研究的分类流程在可用运行间未能泛化，候选结构簇也未表现出跨运行的重复性。这些发现并未证明潜在构象集合是不可区分的。配对不变的Cα-Cα距离特征在100-300 ns的尾随分析窗口中保持了其效应方向，尽管部分效应大小仍依赖于窗口。未配对的Welch置信区间在Z944-apo、mZ944-apo和mZ944-Z944对比中分别排除了25个主要特征中的14、8和10个的零值。自相关和块长度敏感性分析揭示了异质的时间依赖性，尤其是对Z944-apo，且未确立收敛性。因此，所识别的结构特征属于探索性的，更广泛的mZ944相关响应仍是初步的。这些结果展示了副本感知分析在识别采样限制、评估模型泛化以及校准源自MD轨迹的分子解释方面的价值。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Replica-aware validation of machine learning for reliable interpretation of molecular dynamics trajectories: A case study of the Cav3.1 channel</li>
+<li><strong>作者</strong>: Khoushab, Theodore Feisal; Luthfi, Muhammad; Boonamnaj, Panisak; Lerttanakij, Pisit; Pandey, Ras B; Sompornpisut, Pornthep</li>
+<li><strong>单位</strong>: 未提供（作者所属机构未在提供的材料中列出）</li>
+<li><strong>期刊/平台</strong>: PloS one</li>
+<li><strong>年份</strong>: 2026（在线日期 2026-12-14）</li>
+<li><strong>论文类型</strong>: 研究论文（方法学验证 + 案例研究）</li>
+<li><strong>领域</strong>: 计算生物物理 / MD 模拟轨迹的机器学习解释与验证</li>
+<li><strong>关键词</strong>: replica-aware validation, molecular dynamics, machine learning, Cav3.1, T-type calcium channel, Z944, conformational analysis</li>
+<li><strong>DOI/arXiv</strong>: 10.1371/journal.pone.0358213</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 未提供（使用的 MD 轨迹来自先前研究 [28]，PDB 结构 6KZ0 和 6KZP）</li>
+<li><strong>阅读日期</strong>: 2026-12-14（按在线日期）</li>
+<li><strong>在课题方向中的位置</strong>: 本文属于「MD 模拟 × 机器学习」交叉方向，聚焦于<strong>验证框架</strong>而非新模型开发。其核心贡献在于提出一种层级化的 replica-aware 验证策略，用于区分 MD 轨迹中可复现的分子特征与轨迹特异的采样假象。该工作对蛋白质-配体结合的结构解释（Cav3.1 通道与 Z944/mZ944 阻断剂）具有直接参考价值，其方法论可迁移至其他蛋白质结构预测/构象采样任务的验证环节。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文针对 MD 轨迹的机器学习解释中常见的过拟合问题，提出一种 replica-aware 验证框架（整轨迹留出、跨 replica 配对不变性、双重不确定性评估），应用于 Cav3.1 通道的 apo/Z944/mZ944 三种体系各三条历史轨迹，发现全局分类和构象聚类均无法跨 replica 复现，但局部 Cα–Cα 距离特征中有一部分表现出配对不变的效应方向，可作为探索性结构假设。</p>
+<h2>03 研究问题</h2>
+<p><strong>具体问题</strong>: 在 MD 轨迹的机器学习分析中，如何区分可复现的分子特征与轨迹特异的采样假象？具体而言：(1) 不同体系（apo、Z944 结合、mZ944 结合）的构象是否可被机器学习分类器跨独立轨迹区分？(2) 各轨迹内识别出的候选构象状态是否在不同 replica 间结构上复现？(3) 哪些局部结构特征（Cα–Cα 距离）在不同 replica 配对方式下保持一致的效应方向？</p>
+<p><strong>为什么重要</strong>: MD 模拟产生的连续帧高度时间相关，若将同一轨迹的帧随机分割为训练/测试集，模型可能仅学习到轨迹特异的模式而非体系本质差异。这在蛋白质-配体结合的结构解释中尤为关键——错误的"结构特征"会被推广为分子机制，误导后续实验设计。</p>
+<p><strong>现有方法不足</strong>: 多数 MD+ML 研究使用随机帧分割或单轨迹分析，未考虑轨迹间采样差异；聚类结果常被直接解释为"亚稳态"，但未验证其跨 replica 的结构复现性；特征筛选未考虑配对方式（replica 编号对应）对结论的影响。</p>
+<p><strong>精确研究问题</strong>: Can machine learning classifiers trained on MD trajectories from some replicas generalize to held-out replicas of the same molecular system, and do candidate conformational states and structural features identified in individual trajectories recur across separate simulation runs?</p>
+<h2>04 背景与发展脉络</h2>
+<p><em>注：此脉络基于本文引用的文献框架，未经外部核验，标注为「仅本文框架」。</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统 MD 分析</td>
+<td>RMSD、PCA、氢键/接触分析</td>
+<td>物理可解释、计算简单</td>
+<td>高维、难以捕捉非线性模式</td>
+<td>本文使用 RMSD 作为基线描述符</td>
+</tr>
+<tr>
+<td>无监督降维/聚类</td>
+<td>PCA、t-SNE、k-means</td>
+<td>可视化直观、无需标签</td>
+<td>聚类结果可能为轨迹特异，缺乏跨 replica 验证</td>
+<td>本文对 k-means 聚类进行跨 replica 结构复现检验</td>
+</tr>
+<tr>
+<td>监督分类</td>
+<td>SVM、随机森林</td>
+<td>可量化体系间可分性</td>
+<td>帧间相关性导致乐观偏差</td>
+<td>本文使用整轨迹留出（replica-held-out）评估</td>
+</tr>
+<tr>
+<td>动力学/慢变量方法</td>
+<td>tICA、MSM、VAMP</td>
+<td>捕捉时间尺度信息</td>
+<td>需要充分采样、状态划分敏感</td>
+<td>本文用 tICA 作为 PCA 的敏感性替代</td>
+</tr>
+<tr>
+<td>机器学习集体变量</td>
+<td>Covalent (LDA/HLDA)、CV-FEST、mlcolvar、committor-based</td>
+<td>可学习非线性 CV</td>
+<td>判别方向可能不代表真实物理坐标</td>
+<td>本文指出这些方法需 replica 验证补充</td>
+</tr>
+<tr>
+<td><strong>Replica-aware 验证（本文）</strong></td>
+<td>整轨迹留出 + 配对不变性 + 双重不确定性</td>
+<td>区分可复现特征与采样假象</td>
+<td>需要多条独立轨迹、保守</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>: 在「ML 方法用于 MD 解释」的链条中，本文不提出新模型，而是提供一种<strong>验证层</strong>——任何 ML 方法（分类、聚类、CV 学习）的输出都应经过 replica-aware 检验后才能赋予分子解释。这一主张与集体变量学习方法互补而非竞争。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>帧间时间相关性导致评估乐观</td>
+<td>随机帧分割时分类准确率高，但整轨迹留出时大幅下降</td>
+<td>相邻帧高度相似，随机分割使训练/测试集包含几乎相同的构象</td>
+<td>Results 3.1 节；S5 Fig；S6 Table</td>
+</tr>
+<tr>
+<td>单轨迹聚类不可复现</td>
+<td>每条轨迹内 k-means 均能找到 2 个聚类，但跨 replica 的聚类中心距离远大于轨迹内聚类间距</td>
+<td>聚类反映的是轨迹特异的采样路径而非体系本质状态</td>
+<td>Results 3.2 节；Table 1（R 值 1.97–2.91）</td>
+</tr>
+<tr>
+<td>配对方式影响特征筛选</td>
+<td>同 index 配对与全交叉配对得到的显著特征集合不同</td>
+<td>replica 编号是任意的，同 index 配对可能引入虚假的一致性</td>
+<td>Results 3.3 节；S2 Fig；S1 Table</td>
+</tr>
+<tr>
+<td>时间自相关被忽略</td>
+<td>部分特征的积分自相关时间超过 50 ns，远超 10 ns 块长</td>
+<td>构象弛豫时间尺度长，短块长低估不确定性</td>
+<td>Results 3.4 节；S4 Fig；S5 Table</td>
+</tr>
+<tr>
+<td>特征选择与不确定性评估使用同一数据</td>
+<td>从 2016 个特征中筛选后，再用同一轨迹估计置信区间</td>
+<td>选择偏差使区间过窄</td>
+<td>Discussion 节（作者明确承认）</td>
+</tr>
+<tr>
+<td>历史轨迹无法验证独立初始化</td>
+<td>原始随机种子、速度初始化记录未保留</td>
+<td>数据管理不完整</td>
+<td>Methods 2.1 节；Discussion 节</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>:
+本文提出一个三层验证框架：(a) <strong>整轨迹留出</strong>——训练集包含某体系的 2 条轨迹，测试集为第 3 条，避免帧级信息泄漏；(b) <strong>配对不变性</strong>——对特征效应方向，要求在所有 9 种跨体系轨迹组合（3×3）中方向一致，而非仅在同 index 配对下一致；(c) <strong>双重不确定性</strong>——同时评估轨迹内时间自相关（积分自相关时间、块自助法）和轨迹间变异（Welch 置信区间）。</p>
+<p><strong>2) 核心洞察</strong>:
+[Analysis] 本文最深刻的洞察在于：<strong>"可分离"与"可复现"是两种不同的性质</strong>。单轨迹 PCA 中明显的体系间分离可能完全由轨迹特异的采样漂移驱动。作者通过三个互补的检验（分类泛化、聚类复现、特征方向不变性）将"视觉上的分离"分解为可独立评估的成分。另一个关键洞察是：<strong>配对方式（replica 编号对应）本身是一种分析选择，而非物理事实</strong>——同 index 配对隐含假设两条轨迹的起始条件对应，这在历史轨迹中无法验证，因此全交叉配对是更保守的选择。</p>
+<p><strong>3) 可能的普适教训</strong>:
+[Analysis] (a) 在 MD+ML 研究中，<strong>验证策略应与模型复杂度同等重要</strong>——一个简单的线性分类器加上严格的 replica 验证，比一个复杂的深度模型加上随机帧分割更有科学价值。(b) <strong>负面结果也是结果</strong>：本文未能证明全局构象可区分，但识别出局部特征的方向一致性，这种"降级"的结论比过度声称的"全局构象差异"更可靠。(c) 对蛋白质-配体体系，<strong>局部结构特征（如特定残基对距离）可能比全局构象更能捕捉配体结合的 reproducible 信号</strong>，这为构象采样/结构预测任务提供了特征工程思路。</p>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>: 9 条 MD 轨迹（3 体系 × 3 replica），每条 500–600 ns，取最后 300 ns 分析；帧间隔 0.2 ns，每轨迹 1,501 帧。结构来自 Cav3.1 孔道结构域（PDB 6KZ0/6KZP），CHARMM36m 力场，NAMD 模拟。</p>
+<p><strong>输出</strong>: (1) 分类器跨 replica 泛化性能；(2) 聚类复现性比率；(3) 配对不变特征列表及不确定性估计；(4) 结构网络图（Fig 7）。</p>
+<p><strong>模块</strong>:
+1. <strong>特征构建</strong>: 64 个 Cα 原子（配体结合口袋 + 选择性过滤器区域）→ 2,016 个 Cα–Cα 距离特征。配体坐标排除，确保 apo 与结合体系使用相同特征。
+2. <strong>降维与聚类</strong>: 标准化后 PCA（随机化 SVD），k-means（k=2，轮廓系数选择）。
+3. <strong>监督分类</strong>: SVM（RBF，C=1，gamma='scale'）和随机森林（500 树），整轨迹留出 3 折。
+4. <strong>配对不变性筛选</strong>: 对每个特征，计算 9 种跨体系轨迹均值差；要求 9 个差值同号。
+5. <strong>不确定性估计</strong>: 积分自相关时间（用于块长选择）；块自助法（5/10/20/30/50 ns 块长，2,000 次重采样）估计轨迹内变异；Welch 置信区间（基于 3 条轨迹均值）估计轨迹间变异。
+6. <strong>机制整合</strong>: ProLIF 接触占有率、MM/GBSA 残基能量、水桥占有率（仅 Z944 体系）。</p>
+<p><strong>工具</strong>: scikit-learn（SVM、RF、PCA、k-means）；未提供其他软件版本信息。</p>
+<p><strong>流程</strong>: 特征提取 → PCA 可视化 → 聚类 → 分类（整轨迹留出）→ 特征方向不变性 → 不确定性过滤 → 网络构建 → 机制整合。</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整轨迹留出评估</td>
+<td>测试分类器对未见轨迹的泛化</td>
+<td>帧级随机分割会因时间相关性产生乐观偏差</td>
+<td>输入：6 条训练轨迹；输出：3 条测试轨迹的预测准确率</td>
+<td>Results 3.1 节；S5 Fig；S6 Table</td>
+<td>若改为随机帧分割，准确率会虚高，得出"体系可区分"的错误结论</td>
+</tr>
+<tr>
+<td>配对不变性筛选</td>
+<td>消除 replica 编号任意性对特征选择的影响</td>
+<td>同 index 配对隐含不可验证的起始条件对应假设</td>
+<td>输入：3×3 跨体系轨迹均值差；输出：方向一致的特征子集</td>
+<td>Results 3.3 节；S2 Fig；S1 Table</td>
+<td>若仅用同 index 配对，会保留更多假阳性特征（如 Z944 vs apo 的 Phe384 收缩）</td>
+</tr>
+<tr>
+<td>双重不确定性估计</td>
+<td>同时量化轨迹内时间相关与轨迹间变异</td>
+<td>单一不确定性来源不足以支持结构解释</td>
+<td>输入：特征时间序列；输出：块自助区间 + Welch 区间</td>
+<td>Results 3.4 节；Fig 8；S3 Table</td>
+<td>若仅用 Welch 区间，会忽略时间相关导致的方差低估</td>
+</tr>
+<tr>
+<td>聚类复现性检验</td>
+<td>验证候选构象状态是否跨 replica 存在</td>
+<td>单轨迹聚类可能反映采样路径而非状态</td>
+<td>输入：各轨迹 k-means 聚类中心；输出：跨 replica 中心距离/轨迹内距离比</td>
+<td>Results 3.2 节；Table 1</td>
+<td>若不做此检验，聚类会被直接解释为"亚稳态"</td>
+</tr>
+<tr>
+<td>机制整合层</td>
+<td>将结构特征与配体接触/能量/水桥证据关联</td>
+<td>区分"结构变化"与"配体相关功能变化"</td>
+<td>输入：配对不变特征 + ProLIF/MMGBSA/水桥数据；输出：多证据层对比图</td>
+<td>Results 3.5 节；Fig 5B</td>
+<td>若移除，结构特征缺乏化学解释，无法区分直接接触与远程效应</td>
+</tr>
+<tr>
+<td>负对照（RMSD 描述符）</td>
+<td>检验简单描述符是否也能捕捉体系差异</td>
+<td>验证 2,016 维特征的增量价值</td>
+<td>输入：5 个 RMSD 描述符；输出：分类准确率对比</td>
+<td>Results 3.1 节；Table 1</td>
+<td>若移除，无法判断复杂特征是否优于简单基线</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1. Cα–Cα 距离特征</strong>:
+$$d_{ij}(t) = | \mathbf{r}_i(t) - \mathbf{r}_j(t) |<em>2$$
+- $d</em>{ij}(t)$: 残基 $i$ 和 $j$ 的 Cα 原子在时间 $t$ 的欧氏距离
+- $\mathbf{r}_i(t)$, $\mathbf{r}_j(t)$: 残基 $i$, $j$ 的 Cα 原子在时间 $t$ 的笛卡尔坐标
+- 用途: 构建 2,016 维平移/旋转不变的结构描述符</p>
+<p><strong>2. 特征标准化</strong>:
+$$z_{if} = \frac{x_{if} - \mu_f}{s_f}$$
+- $x_{if}$: 帧 $i$ 中特征 $f$ 的原始值
+- $\mu_f$, $s_f$: 特征 $f$ 在训练轨迹中的均值和标准差
+- 用途: PCA 前的标准化；注意 $\mu_f$, $s_f$ 仅从训练轨迹估计</p>
+<p><strong>3. 跨体系轨迹均值差</strong>:
+$$\Delta_{f}^{ij} = \bar{x}<em>{A_i, f} - \bar{x}</em>{B_j, f}$$
+- $\bar{x}_{A_i, f}$: 体系 A 第 $i$ 条轨迹中特征 $f$ 的均值
+- 用途: 配对不变性检验——要求所有 9 个 $\Delta$ 同号</p>
+<p><strong>4. 标准化效应量</strong>:
+$$\Delta_{f}^{ij} / \sqrt{s_{A_i,f}^2 + s_{B_j,f}^2}$$
+- $s_{A_i,f}^2$, $s_{B_j,f}^2$: 轨迹内方差
+- 用途: 跨轨迹比较效应大小（Fig 5A 的排序依据）</p>
+<p><strong>5. Welch 置信区间</strong>:
+$$\bar{x}_A - \bar{x}<em>B \pm t</em>{\nu, 0.975} \sqrt{\frac{s_A^2}{n_A} + \frac{s_B^2}{n_B}}$$
+- $n_A = n_B = 3$（轨迹数）
+- $\nu$: Welch–Satterthwaite 自由度
+- 用途: 轨迹间不确定性估计（Results 3.4 节）</p>
+<p><strong>6. 积分自相关时间</strong>:
+$$\tau_{\text{int}} = \sum_{k=1}^{K} \rho_k$$
+- $\rho_k$: 滞后 $k$ 的自相关系数
+- 用途: 评估时间相关性，指导块长选择</p>
+<p><strong>7. 复现率</strong>:
+$$R = \frac{d(\text{matched centroid})}{d(\text{within-run cluster separation})}$$
+- $R &lt; 1$: 跨 replica 匹配的聚类中心比轨迹内两个聚类更接近，满足复现标准
+- 用途: 聚类复现性检验（Results 3.2 节）</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集</strong>: 9 条 MD 轨迹（3 体系 × 3 replica），来自先前研究 [28]。体系: apo Cav3.1、Z944 结合、mZ944 结合。每条轨迹 500–600 ns，分析最后 300 ns，帧间隔 0.2 ns，每轨迹 1,501 帧。体系构建基于 PDB 6KZ0（apo）和 6KZP（Z944 结合），CHARMM36m 力场，显式 POPC 膜 + 0.15 M NaCl，NAMD 模拟，2 fs 步长。</p>
+<p><strong>基线</strong>: (1) 随机帧分割分类（作为对照，预期乐观）；(2) 5 个 RMSD 描述符（作为简单特征基线）；(3) 同 index 配对分析（作为宽松标准）。</p>
+<p><strong>指标</strong>: 平衡准确率（分类）；轮廓系数（聚类数选择）；复现率 R（聚类复现）；配对不变特征数；Welch 区间是否排除零；块自助区间是否排除零。</p>
+<p><strong>评测协议</strong>: 整轨迹留出 3 折（每折训练 2 条/体系，测试 1 条/体系）；特征标准化仅在训练轨迹上拟合；聚类在 PCA 空间（30 维）进行；配对不变性要求 9 个跨体系差值同号。</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单轨迹 PCA 可视化</td>
+<td>体系间存在明显构象分离</td>
+<td>每体系取 1 条轨迹，PCA 投影</td>
+<td>视觉上分离明显</td>
+<td>单轨迹分析可产生"体系可区分"的表象</td>
+<td>分离是否跨 replica 复现未知</td>
+<td>Fig 3A</td>
+</tr>
+<tr>
+<td>整轨迹留出分类（Cα 距离）</td>
+<td>体系间构象差异可跨 replica 泛化</td>
+<td>SVM/RF，训练 2 条/体系，测试第 3 条</td>
+<td>平衡准确率接近随机水平（均值 0.283/0.270）</td>
+<td>全局构象差异不可跨轨迹泛化</td>
+<td>不能排除更长采样或更多 replica 下可区分</td>
+<td>Results 3.1 节；S5 Fig；S6 Table</td>
+</tr>
+<tr>
+<td>整轨迹留出分类（RMSD）</td>
+<td>简单描述符可捕捉体系差异</td>
+<td>5 个 RMSD 描述符，逻辑回归</td>
+<td>平衡准确率 0.381</td>
+<td>简单描述符同样无法泛化</td>
+<td>—</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>随机帧分割分类</td>
+<td>帧级随机分割产生乐观偏差</td>
+<td>同特征，随机分割帧</td>
+<td>准确率显著高于整轨迹留出</td>
+<td>帧间相关性导致评估乐观</td>
+<td>—</td>
+<td>S5 Fig（对照）</td>
+</tr>
+<tr>
+<td>聚类复现性检验</td>
+<td>各轨迹内识别的 2 个聚类跨 replica 复现</td>
+<td>k-means（k=2），PCA 30 维，R 值计算</td>
+<td>全部 12 个 R &gt; 1（1.97–2.91）</td>
+<td>候选聚类不满足复现标准</td>
+<td>不排除其他聚类数或特征集下复现</td>
+<td>Results 3.2 节；Table 1</td>
+</tr>
+<tr>
+<td>tICA 敏感性分析</td>
+<td>PCA 结论依赖方差而非动力学</td>
+<td>tICA（滞后 1/5/10 ns），同复现检验</td>
+<td>0/36 满足 R &lt; 1</td>
+<td>结论不依赖降维方法</td>
+<td>—</td>
+<td>Results 3.2 节；S1 Fig</td>
+</tr>
+<tr>
+<td>配对不变特征筛选</td>
+<td>存在跨 replica 方向一致的结构特征</td>
+<td>3×3 跨体系差值同号检验</td>
+<td>Z944-apo: 70/2016；mZ944-apo: 208/2016；mZ944-Z944: 166/2016</td>
+<td>局部特征比全局构象更稳健</td>
+<td>特征数未超过随机期望（~202）</td>
+<td>Results 3.3 节；S2 Table</td>
+</tr>
+<tr>
+<td>Welch 区间检验</td>
+<td>配对不变特征具有统计支持</td>
+<td>3 轨迹均值 Welch 区间</td>
+<td>Z944-apo: 14/25；mZ944-apo: 8/25；mZ944-Z944: 10/25 排除零</td>
+<td>部分特征有轨迹间统计支持</td>
+<td>区间基于 3 条轨迹，功效有限</td>
+<td>Results 3.4 节；Fig 8</td>
+</tr>
+<tr>
+<td>块长敏感性分析</td>
+<td>时间相关性影响不确定性估计</td>
+<td>块长 5–50 ns，2,000 次重采样</td>
+<td>块长增加使区间变宽，部分特征失去支持</td>
+<td>时间相关性不可忽略</td>
+<td>未确定最优块长</td>
+<td>Results 3.4 节；S4 Fig；S5 Table</td>
+</tr>
+<tr>
+<td>机制整合（ProLIF/MMGBSA/水桥）</td>
+<td>结构特征与配体相互作用证据关联</td>
+<td>配对不变特征 vs 接触/能量/水桥</td>
+<td>Thr921、Lys1462 多证据支持；部分结构特征无配体直接接触</td>
+<td>区分直接锚点与网络传导残基</td>
+<td>关联为描述性，非因果</td>
+<td>Results 3.5 节；Fig 5B</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>: 本文仅针对 Cav3.1 孔道结构域（配体结合口袋 + 选择性过滤器区域）的 Cα–Cα 距离特征。结论不适用于全蛋白构象、侧链构象、或膜环境中的其他区域。</p>
+<p><strong>真值/输入</strong>: 体系标签（apo/Z944/mZ944）来自实验设定而非独立验证。MD 轨迹为历史数据，初始速度、随机种子等未保留，无法验证 replica 独立性。</p>
+<p><strong>端到端状态</strong>: 本文是<strong>验证框架</strong>而非端到端预测管线。分类器、聚类、特征筛选均在同一数据集上完成，无独立验证集。作者明确承认特征选择与不确定性估计使用相同轨迹，存在选择偏差。</p>
+<p><strong>算力成本</strong>: 未提供具体算力信息。MD 模拟来自先前研究，本文仅做后处理分析（PCA、分类、聚类、自助法），计算成本相对较低。</p>
+<p><strong>历史数据依赖</strong>: 所有结论基于 3 条/体系的轨迹。轨迹数少导致 Welch 区间宽、功效低。作者明确说明这些轨迹是"historical"而非为本文设计的独立重复。</p>
+<p><strong>最难情形</strong>: Z944 vs apo 对比中，原识别出的 Phe384 收缩特征在配对不变性检验下大部分被排除，仅保留局部特征。mZ944 相关特征更稳健，但整体上全局构象差异均未通过验证。</p>
+<p><strong>群体/领域边界</strong>: 结论适用于 Cα 距离描述符、k-means 聚类、SVM/RF 分类器。不适用于其他描述符（如接触图、溶剂可及性）或其他 ML 架构（如 GNN、Transformer）。Cav3.1 为膜蛋白孔道结构域，结论外推至其他蛋白需谨慎。</p>
+<p><strong>不确定性</strong>: 作者将识别出的特征明确标记为"探索性候选"而非"已验证的分子机制"。所有统计推断均基于 3 条轨迹，且未进行多重比较校正。</p>
+<p><strong>有边界的复述</strong>: 在 Cav3.1 孔道结构域的 9 条历史 MD 轨迹中，使用 Cα–Cα 距离描述符的机器学习分类器无法跨整轨迹留出泛化，候选构象聚类不满足跨 replica 复现标准；但部分局部距离特征在全部 9 种跨体系轨迹组合中方向一致，其中少数通过 Welch 区间检验，可作为探索性结构假设，而非已验证的配体结合机制。</p>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>轨迹数有限</td>
+<td>每体系仅 3 条轨迹，统计功效不足</td>
+<td>需要更多独立初始化的模拟</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>无法验证独立初始化</td>
+<td>历史轨迹的随机种子、速度初始化记录未保留</td>
+<td>前瞻性设计独立重复实验</td>
+<td>Methods 2.1 节；Discussion 节</td>
+</tr>
+<tr>
+<td>特征选择与评估数据重叠</td>
+<td>从 2016 个特征中筛选后，用同一数据估计不确定性</td>
+<td>需要独立数据集验证</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>未控制多重比较</td>
+<td>对 2016 个特征进行筛选和检验，未进行多重比较校正</td>
+<td>未明确提及</td>
+<td>Discussion 节（隐含）</td>
+</tr>
+<tr>
+<td>采样不足</td>
+<td>积分自相关时间部分超过 50 ns，300 ns 窗口可能不足以充分采样</td>
+<td>更长模拟或增强采样</td>
+<td>Results 3.4 节；Discussion 节</td>
+</tr>
+<tr>
+<td>描述符局限</td>
+<td>仅使用 Cα–Cα 距离，未包含侧链、水分子、配体构象</td>
+<td>扩展描述符空间</td>
+<td>Discussion 节</td>
+</tr>
+<tr>
+<td>无独立验证</td>
+<td>未进行新模拟或实验验证识别出的结构特征</td>
+<td>需要独立验证</td>
+<td>Discussion 节</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 条轨迹/体系的统计功效极低</td>
+<td>Welch 区间基于 3 个数据点，功效不足以排除中等效应量；"排除零"的 14/25 特征可能仍有大量假阳性</td>
+<td>作者将部分特征标记为"有统计支持"，但 3 条轨迹的区间极宽，且未校正多重比较</td>
+<td>模拟研究：从已知分布生成 3 条轨迹，检验 Welch 区间的覆盖率和功效</td>
+<td>Results 3.4 节；Fig 8</td>
+</tr>
+<tr>
+<td>配对不变性标准可能过于宽松或过于严格</td>
+<td>要求 9 个差值同号，但未考虑差值大小；一个微小但一致的差值即可通过。同时，该标准排除了真实但方向随 replica 波动的效应</td>
+<td>标准的选取直接影响特征筛选结果，但作者未提供敏感性分析</td>
+<td>改变标准（如要求最小效应量、或使用符号检验的 p 值）并比较筛选结果</td>
+<td>Results 3.3 节</td>
+</tr>
+<tr>
+<td>历史轨迹的"replica"定义模糊</td>
+<td>作者承认无法验证独立初始化，但"replica"概念隐含独立性。若 3 条轨迹共享初始构象或力场参数，则"跨 replica 验证"的实际效力有限</td>
+<td>验证框架的核心假设是 replica 间独立，若此假设不成立，整个框架的结论需重新解释</td>
+<td>检查轨迹的初始构象、速度分布、随机数种子等元数据（如可获取）</td>
+<td>Methods 2.1 节</td>
+</tr>
+<tr>
+<td>特征选择与不确定性估计的数据重叠</td>
+<td>从 2016 个特征中筛选出 25 个后，再用同一数据估计其不确定性，存在选择偏差</td>
+<td>筛选过程本身会倾向于选择方差小、方向稳定的特征，使后续检验偏乐观</td>
+<td>使用分割样本或交叉验证进行特征选择，再在独立数据上估计不确定性</td>
+<td>Discussion 节（作者承认）</td>
+</tr>
+<tr>
+<td>负结果被正面框架包装</td>
+<td>核心发现是"全局不可分、聚类不复现"，但论文标题和摘要强调"replica-aware validation"的方法论贡献</td>
+<td>对读者而言，需要明确区分"方法贡献"与"科学发现"——本文的科学发现主要是负面的</td>
+<td>重读 Results 3.1–3.2 节，评估负面结果是否被充分讨论</td>
+<td>全文结构</td>
+</tr>
+<tr>
+<td>机制整合的选择性</td>
+<td>Fig 5B 展示了多证据层整合，但选择哪些特征进行整合、如何定义"支持"标准，未提供明确规则</td>
+<td>整合过程可能引入主观性，使部分特征被过度解读</td>
+<td>提供整合规则的预注册或敏感性分析</td>
+<td>Results 3.5 节</td>
+</tr>
+<tr>
+<td>未报告效应量的实际大小</td>
+<td>文中报告了方向一致性和统计检验，但未系统报告 Cα–Cα 距离差异的实际大小（Å）</td>
+<td>1–2 Å 的变化在 MD 中可能具有物理意义，但作者未讨论效应量的生物学相关性</td>
+<td>补充效应量分布图，与热波动幅度比较</td>
+<td>Results 3.3–3.4 节</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:</p>
+<ol>
+<li>
+<p><strong>整轨迹留出（trajectory-level holdout）应成为 MD+ML 分类任务的标准评估协议</strong>。帧级随机分割因时间相关性产生严重的信息泄漏，导致准确率虚高。可迁移至任何基于 MD 轨迹的蛋白质状态分类/预测任务。</p>
+</li>
+<li>
+<p><strong>配对不变性（pairing invariance）是处理多 replica 数据的通用原则</strong>。当分析涉及多个轨迹且 replica 间无自然对应关系时，应使用全交叉比较而非同 index 配对，以避免人为引入一致性。可迁移至 MD 增强采样（如 REST2、GaMD）的多副本分析。</p>
+</li>
+<li>
+<p><strong>"可分离"与"可复现"的区分</strong>：单轨迹 PCA 的视觉分离可能完全由采样漂移驱动。在构象采样/构象生成任务中，评估生成构象的多样性时应使用多独立轨迹验证，而非单轨迹内的多样性指标。</p>
+</li>
+<li>
+<p><strong>局部特征比全局构象更稳健</strong>：在全局构象不可分的情况下，局部 Cα–Cα 距离仍可表现出方向一致性。对蛋白质-配体结合研究，优先关注结合口袋内的局部距离特征，而非全局 RMSD 或 PCA 投影。</p>
+</li>
+<li>
+<p><strong>双重不确定性框架</strong>：同时评估时间自相关（块自助法）和轨迹间变异（Welch 区间），可避免单一不确定性来源的误导。可迁移至任何基于时间序列的分子模拟分析。</p>
+</li>
+<li>
+<p><strong>负面结果的方法论价值</strong>：本文的核心发现（全局不可分、聚类不复现）本身是重要的科学贡献——它防止了基于单轨迹分析的过度解释。在结构预测/构象采样研究中，报告"什么不可复现"与报告"什么可复现"同样重要。</p>
+</li>
+<li>
+<p><strong>特征选择与评估数据分离</strong>：从高维特征中筛选后，必须用独立数据评估筛选出的特征，否则选择偏差使所有后续统计检验失效。可迁移至蛋白质结构预测中的特征重要性分析。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li>
+<p><strong>MD 轨迹分析中的统计陷阱</strong>: 本文与 Lyman &amp; Zuckerman (2006) 关于轨迹相关性的讨论一致，但将其扩展至机器学习评估协议。可连接至《Statistical Mechanics: Theory and Molecular Simulation》(Tuckerman) 中关于时间相关函数与有效样本量的论述。</p>
+</li>
+<li>
+<p><strong>机器学习评估中的信息泄漏</strong>: 本文的整轨迹留出与机器学习中"group-wise cross-validation"（如按受试者分组）原则一致，可连接至 scikit-learn 文档中的 GroupKFold 概念。</p>
+</li>
+<li>
+<p><strong>集体变量学习方法</strong>: 本文讨论的 LDA/HLDA 方法（Covalent, CV-FEST）与 mlcolvar 框架（Bonati et al., 2023）相关。本文的验证框架可视为对这些方法的补充——判别坐标需经 replica 验证才能赋予物理意义。</p>
+</li>
+<li>
+<p><strong>T 型钙通道研究</strong>: Cav3.1 结构与 Z944 结合已有实验表征（Zhao et al., 2022, Nature 相关结构）。本文的 MD 轨迹来自先前研究 [28]，该研究报道了 Z944 与 mZ944 的差异结合行为。</p>
+</li>
+<li>
+<p><strong>构象亚稳态识别</strong>: 本文对 k-means 聚类跨 replica 复现的检验，与 MSM 构建中"状态可转移性"验证（Pande et al., 2010）有概念联系，但本文更强调结构复现而非动力学可转移性。</p>
+</li>
+<li>
+<p><strong>不确定性量化</strong>: 块自助法与 Welch 区间的组合，可连接至 Efron &amp; Tibshirani (1993) 的自助法框架，以及 Anderson (2017) 关于 MD 轨迹不确定性的讨论。</p>
+</li>
+<li>
+<p><strong>蛋白质-配体结合的结构特征</strong>: 本文的 Cα–Cα 距离特征与动态网络分析（Luthey-Schulten 组）和残基协同运动分析（如 dynamic cross-correlation）有方法上的重叠，但本文强调特征选择的验证而非新特征设计。</p>
+</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: Replica-aware 验证框架扩展到增强采样轨迹
+   - <strong>来源局限/观察</strong>: 本文仅分析常规 MD 轨迹，未涉及增强采样（如 metadynamics、REMD）。增强采样轨迹的时间相关性更强，且 bias 可能引入人为的"状态分离"。
+   - <strong>核心假设</strong>: 增强采样轨迹中识别的构象状态和结构特征，在跨 replica 验证下可能比常规 MD 更不可复现。
+   - <strong>初步方法</strong>: 对同一体系运行多条独立增强采样轨迹，应用本文的整轨迹留出 + 配对不变性框架，比较增强采样与常规 MD 的可复现性差异。
+   - <strong>验证方式</strong>: 使用已知构象状态的模型体系（如 alanine dipeptide、chignolin）作为 ground truth，量化验证框架的敏感性和特异性。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 深度学习结构预测模型的 replica-aware 不确定性评估
+   - <strong>来源局限/观察</strong>: AlphaFold 等结构预测模型输出单一结构，未提供跨"replica"（如不同 MSA 采样、不同随机种子）的稳定性评估。本文的框架可迁移至结构预测的不确定性量化。
+   - <strong>核心假设</strong>: 跨 MSA 采样或模型种子复现的结构特征比单次预测更可靠，可作为置信度指标。
+   - <strong>初步方法</strong>: 对同一靶标运行多次 AlphaFold 预测（不同 MSA 深度、不同随机种子），提取局部结构特征（如残基对距离），应用配对不变性检验识别跨预测稳定的特征。
+   - <strong>验证方式</strong>: 与实验结构比较，评估"跨预测稳定特征"是否比"高 pLDDT 区域"更好地预测结构准确性。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 构象生成模型的跨轨迹多样性验证
+   - <strong>来源局限/观察</strong>: 生成模型（如扩散模型、GAN）生成的构象集合可能缺乏真实多样性，仅反映训练数据的模式。本文的跨 replica 复现检验可评估生成构象是否覆盖真实状态空间。
+   - <strong>核心假设</strong>: 生成模型产生的构象在跨独立生成轨迹（不同种子）下不满足复现标准，表明生成多样性是虚假的。
+   - <strong>初步方法</strong>: 对同一蛋白质运行多次构象生成（不同随机种子），对生成构象进行聚类，检验聚类中心是否跨生成轨迹复现。
+   - <strong>验证方式</strong>: 与增强采样 MD 的构象集合比较，评估生成模型的覆盖度。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 配体结合结构特征的跨体系泛化预测
+   - <strong>来源局限/观察</strong>: 本文发现局部 Cα–Cα 距离特征比全局构象更稳健，但未测试这些特征是否可预测未知体系的配体结合。
+   - <strong>核心假设</strong>: 在 Cav3.1 中识别的配对不变结构特征，可迁移至其他 T 型钙通道亚型（Cav3.2、Cav3.3）的配体结合预测。
+   - <strong>初步方法</strong>: 使用本文识别的特征训练分类器，在 Cav3.2/Cav3.3 的 MD 轨迹上测试泛化性能。
+   - <strong>验证方式</strong>: 与实验突变数据比较，评估特征预测的突变效应是否与实验一致。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 时间自相关感知的 MD 轨迹分类评估协议
+   - <strong>来源局限/观察</strong>: 本文使用积分自相关时间指导块长选择，但未系统研究自相关时间对分类评估的影响。
+   - <strong>核心假设</strong>: 考虑时间自相关的有效样本量校正，可显著改变 MD+ML 分类的性能评估结论。
+   - <strong>初步方法</strong>: 在不同自相关强度下（通过轨迹长度、采样间隔控制），比较有效样本量校正前后的分类性能评估。
+   - <strong>验证方式</strong>: 使用已知可分离性的模拟体系，量化评估偏差与自相关强度的关系。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods, results, discussion, conclusion, supporting information references)</li>
+<li><strong>Assessment boundary</strong> Methodological validity of the replica-aware validation framework; interpretation of molecular dynamics simulation data for the Cav3.1 channel; statistical and machine-learning practices</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose a replica-aware validation framework for machine-learning-assisted analysis of MD trajectories, using Cav3.1 channel simulations (apo, Z944-bound, mZ944-bound) as a case study. They report that global classification does not generalize across separate simulation runs, candidate structural clusters do not recur across replicas, and only a subset of local Cα–Cα distance features show pairing-invariant directional changes with partial uncertainty support. The broader mZ944-associated structural response is described as provisional.</li>
+<li><strong>Visible evidence base</strong> Full text including methods, results, figures (referenced as Fig 2–9), tables (Table 1, S1–S6), and supporting information references</li>
+<li><strong>Missing materials affecting confidence</strong> Actual figure images, supplementary tables (S1–S6), supplementary figures (S1–S5), code/analysis scripts, raw trajectory data, and detailed parameter files were not provided. The manuscript references these materials but they are not accessible for independent verification.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This manuscript addresses an important and timely methodological issue: the risk of overinterpreting machine-learning results from molecular dynamics simulations when trajectory-specific sampling is not properly accounted for. The authors propose a hierarchical validation framework and apply it to a biologically relevant system (Cav3.1 calcium channel with two ligands). The writing is clear and the conceptual framing is sound. However, the study is primarily negative in its findings (classification does not generalize, clusters do not recur), and the positive findings (pairing-invariant features) are presented as exploratory without strong statistical support. The limited number of replicas (three per condition) and the inability to verify independent initialization substantially weaken the strength of the conclusions. The manuscript would benefit from additional validation, more rigorous statistical treatment, and clearer guidance on how the framework should be applied in practice.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers using machine learning and dimensionality reduction for MD trajectory analysis, particularly those studying membrane proteins and ligand binding. The methodological cautionary message is relevant to the broader computational biophysics and cheminformatics communities. The specific Cav3.1 findings may interest ion-channel researchers, though the provisional nature of the structural conclusions limits their immediate utility.</li>
+<li><strong>Major strengths</strong> 1) The manuscript addresses a genuine and underappreciated problem in MD analysis: the conflation of trajectory-specific patterns with system-level properties. 2) The hierarchical validation framework is well-structured and clearly described. 3) The use of whole-replica holdout is methodologically appropriate and more rigorous than random frame splitting. 4) The authors are appropriately cautious in their interpretations and explicitly acknowledge limitations. 5) The pairing-invariant analysis is a useful contribution to the methodological toolkit.</li>
+<li><strong>Major Concerns</strong> See detailed items below.</li>
+<li><strong>Minor Comments</strong> See detailed items below.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (replica independence), R1-M2 (statistical power), R1-M3 (feature selection bias), R1-M4 (negative results as primary evidence)</li>
+<li><strong>Assessment against Nature-style criteria</strong> <strong>Originality</strong>: Moderate. The concept of replica-aware validation is not entirely new, but the specific hierarchical framework and its application to a ligand-binding system are original contributions. <strong>Scientific importance</strong>: Moderate. The cautionary message is valuable, but the study does not establish new biological findings or a definitive methodological advance. <strong>Interdisciplinary readership</strong>: Limited. The manuscript is primarily of interest to computational biophysicists and method developers. <strong>Technical soundness</strong>: Adequate but with significant limitations. The statistical treatment is incomplete, and the inability to verify replica independence is a major weakness. <strong>Readability for nonspecialists</strong>: Good. The writing is clear and the conceptual issues are explained well, though some technical details may be challenging for non-experts.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The manuscript addresses an important issue and the framework has merit, but the current evidence base is insufficient to establish the conclusions with confidence. Major revisions are required.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Experimental design / data provenance</li>
+<li><strong>Claim pointer</strong> The authors state that "three separate historical MD simulation runs per condition" were analyzed and that the framework assesses "reproducibility across demonstrably independently initialized simulations."</li>
+<li><strong>Evidence pointer</strong> Section 2.1, Section 4, Discussion</li>
+<li><strong>Concern</strong> The authors explicitly acknowledge that "the original random seeds, initial velocity assignments, complete restart-file provenance, and run-specific equilibration histories were not available for retrospective verification of independent initialization." This is a critical limitation. If the three runs per condition were not independently initialized, then the entire premise of the replica-aware analysis is undermined. The manuscript cannot claim to assess reproducibility across independent simulations if independence cannot be verified. This affects all downstream conclusions, including the classification failure, cluster non-recurrence, and pairing-invariant feature identification.</li>
+<li><strong>Why it matters</strong> The central methodological contribution of this work is the demonstration that trajectory-specific patterns do not generalize. If the runs are not independent, the observed variability could be underestimated, and the failure to generalize could be an artifact of correlated sampling rather than a genuine property of the system. Conversely, if the runs are independent, the conclusions are strengthened. Without this information, the primary claim is unverifiable.</li>
+<li>
+<p><strong>Resolution test</strong> The authors must provide evidence of independent initialization, such as documentation of distinct random seeds, velocity assignments, and equilibration protocols for each run. If this information cannot be recovered, the manuscript should be reframed as a demonstration of the framework's application to available data, with explicit acknowledgment that the independence assumption is untested. The conclusions should be correspondingly weakened.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Statistical power / inference</li>
+<li><strong>Claim pointer</strong> The authors report that "Unpaired Welch confidence intervals excluded zero for 14, 8, and 10 of the 25 leading features in the Z944–apo, mZ944–apo, and mZ944–Z944 contrasts, respectively" and that "all 12 cluster-specific recurrence ratios exceeded 1."</li>
+<li><strong>Evidence pointer</strong> Section 3.3, Section 3.8, Table 1, S2 Table</li>
+<li><strong>Concern</strong> With only three replicas per condition, the statistical power to detect genuine differences is extremely limited. The Welch confidence intervals are based on three trajectory-level means per system, which provides very few degrees of freedom. The authors acknowledge that "the pairing-invariance criterion alone cannot establish statistical significance at conventional levels," but the manuscript does not provide a clear assessment of what the observed confidence intervals actually mean given the sample size. Additionally, the feature selection process (ranking by weakest standardized effect) is performed on the same data used for uncertainty estimation, creating a circularity that is acknowledged but not addressed. The reported "support" for features is therefore difficult to interpret.</li>
+<li><strong>Why it matters</strong> The manuscript's positive findings (the pairing-invariant features) are the basis for the proposed structural interpretations. If the statistical support for these features is weak or biased, the biological conclusions are not justified. The reader cannot distinguish between features that are genuinely robust and those that pass the filtering criteria by chance.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should provide a more rigorous statistical treatment, including: (1) a power analysis showing what effect sizes could be detected with three replicas per condition; (2) a permutation-based approach that accounts for the feature selection process; (3) a clear statement of the false discovery rate associated with the filtering criteria. If the statistical support is insufficient, the structural interpretations should be explicitly labeled as hypotheses requiring independent validation.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodology / feature selection</li>
+<li><strong>Claim pointer</strong> The authors state that "the investigated classification pipelines did not generalize across the available runs, and candidate structural clusters did not demonstrate cross-run recurrence."</li>
+<li><strong>Evidence pointer</strong> Section 3.1, Section 3.2, Section 2.3</li>
+<li><strong>Concern</strong> The manuscript does not provide sufficient detail on the classification pipeline and feature selection process. The PCA is performed on 2,016 Cα–Cα distance features, but the number of principal components retained for classification is not clearly specified (only "100 components" is mentioned for the tICA preprocessing). The hyperparameters for SVM and random forest are fixed, but no justification is provided for these choices. More importantly, the manuscript does not report the classification performance on the training data, which would help the reader understand whether the poor generalization is due to overfitting or to genuine lack of separable structure. The cluster analysis is similarly under-specified: the k-means algorithm is mentioned, but the initialization procedure, convergence criteria, and number of replicates are not described.</li>
+<li><strong>Why it matters</strong> The negative results (poor classification generalization, cluster non-recurrence) are central to the manuscript's message. If the classification pipeline is poorly designed or the clustering is unstable, the negative results could be methodological artifacts rather than genuine properties of the system. The reader needs sufficient detail to assess whether the negative results are meaningful.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should provide: (1) a complete description of the classification pipeline, including the number of principal components retained, the rationale for this choice, and the training performance; (2) details on the k-means clustering procedure, including initialization and convergence criteria; (3) a sensitivity analysis showing that the negative results are robust to reasonable variations in the pipeline parameters.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Interpretation / framing</li>
+<li><strong>Claim pointer</strong> The authors conclude that "the identified structural features are therefore exploratory, and the broader mZ944-associated response remains provisional."</li>
+<li><strong>Evidence pointer</strong> Section 4, Section 5</li>
+<li><strong>Concern</strong> The manuscript's primary positive finding is the identification of pairing-invariant structural features, particularly for the mZ944-versus-apo and mZ944-versus-Z144 contrasts. However, the biological interpretation of these features is limited. The authors note that "residues associated with the selected structural candidates only partly overlapped with residues contributing directly to ligand interactions," but the discussion does not explore the potential functional significance of the identified network in sufficient depth. The manuscript would benefit from a more detailed discussion of what the identified structural changes might mean for channel function, and how they relate to the known pharmacology of T-type calcium channels.</li>
+<li><strong>Why it matters</strong> The manuscript is positioned as a case study of the Cav3.1 channel, and readers interested in this system will want to understand the potential functional implications of the findings. Without this context, the study reads primarily as a methodological demonstration, and the biological relevance is underdeveloped.</li>
+<li><strong>Resolution test</strong> The authors should expand the discussion to address the potential functional significance of the identified structural features, relating them to known aspects of Cav3.1 structure-function relationships and T-type channel pharmacology. If the data are insufficient to support such interpretation, this should be stated explicitly.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity / reproducibility</li>
+<li><strong>Affected element</strong> Methods section 2.2</li>
+<li><strong>Evidence pointer</strong> Section 2.2</li>
+<li><strong>Issue</strong> The equation for the Cα–Cα distance is presented without a number and appears to be incomplete in the text provided. The equation itself is standard, but the presentation is unclear.</li>
+<li>
+<p><strong>Required correction</strong> Number the equation and ensure it is fully displayed. Consider adding a brief explanation of why the Euclidean distance in Cartesian coordinates is appropriate for this analysis.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Section 3.3, Table 1</li>
+<li><strong>Evidence pointer</strong> Section 3.3, Table 1</li>
+<li><strong>Issue</strong> The manuscript reports balanced accuracies for the classification analysis but does not provide confidence intervals or any measure of variability for these estimates. Given the small number of test trajectories (three per fold), the uncertainty in these accuracy estimates is likely substantial.</li>
+<li>
+<p><strong>Required correction</strong> Report confidence intervals or a range of accuracy values across the three folds. Consider using a more appropriate performance metric for small sample sizes.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interpretation / overstatement</li>
+<li><strong>Affected element</strong> Abstract, Section 5</li>
+<li><strong>Evidence pointer</strong> Abstract, Section 5</li>
+<li><strong>Issue</strong> The abstract states that the framework "demonstrate[s] the value of replica-aware analysis for identifying sampling limitations, evaluating model generalization, and calibrating molecular interpretations." This is a reasonable summary, but the word "demonstrate" may overstate the strength of the evidence given the acknowledged limitations in verifying independent initialization.</li>
+<li>
+<p><strong>Required correction</strong> Consider softening the language to "illustrate" or "exemplify" to better match the exploratory nature of the findings.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Section 2.1</li>
+<li><strong>Evidence pointer</strong> Section 2.1</li>
+<li><strong>Issue</strong> The manuscript states that "the final 300 ns of each trajectory were used for the common structural analyses" but does not provide a rationale for this choice. The sensitivity of the results to the choice of analysis window is partially addressed in Section 3.3, but a more explicit justification would be helpful.</li>
+<li>
+<p><strong>Required correction</strong> Add a brief justification for the 300-ns window, and consider reporting results for at least one alternative window length to demonstrate robustness.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Section 2.3</li>
+<li><strong>Evidence pointer</strong> Section 2.3</li>
+<li><strong>Issue</strong> The manuscript does not state the software versions or random seeds used for the machine learning analyses. This makes it difficult for others to reproduce the exact results.</li>
+<li><strong>Required correction</strong> Provide software versions and random seeds in the methods or supporting information.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that the three runs per condition are independent replicas is unsupported, as the authors acknowledge that independent initialization cannot be verified from retained records.</li>
+<li>The claim that the identified structural features are "pairing-invariant" is supported by the analysis, but the biological significance of these features is not established.</li>
+<li>The claim that the framework "demonstrates" the value of replica-aware analysis is somewhat overstated given the limitations in verifying independence and the small number of replicas.</li>
+<li>The statement that "the broader mZ944-associated response remains provisional" is appropriately cautious, but the manuscript does not provide a clear path toward strengthening this claim.</li>
+<li>The classification results (balanced accuracies) are reported without uncertainty estimates, making it difficult to assess the reliability of the negative findings.</li>
+<li>The tICA analysis is described as a sensitivity test, but the results are not presented in sufficient detail to evaluate whether the conclusions are robust to the choice of lag time.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

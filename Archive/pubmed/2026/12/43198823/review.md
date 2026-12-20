@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no figures, tables, methods, or supplementary material were provided
+- **Shared manuscript claim summary** The authors report a computational study of the tardigrade protein Dsup, arguing that it is predominantly disordered and that all-atom molecular dynamics (MD) simulations of 100 ns, using a fully unstructured 3D model, reveal multivalent interactions between Dsup and the human nucleosome, specifically with histone tails, DNA, and the acidic patch, thereby complementing prior experimental studies (a genomic study and a cryoEM report) by providing dynamic structural details of the full 445-residue Dsup.
+- **Visible evidence base** Abstract text only; no quantitative results, simulation parameters, validation metrics, or structural analyses are presented
+- **Missing materials affecting confidence** Full manuscript, methods section, simulation setup details, force field parameters, convergence criteria, structural figures, trajectory analyses, and any comparison with experimental data
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and potentially interesting computational exploration of Dsup-nucleosome interactions, but the evidence provided is insufficient to evaluate the technical soundness of the simulations or the validity of the central claims. The claim that Dsup is "predominantly disordered" is asserted without supporting data, and the MD results are described only qualitatively. The connection to prior experimental work is reasonable in principle, but the abstract does not demonstrate that the simulations meaningfully reproduce or extend those findings. The work may be of interest to the structural biology and radiobiology communities, but the case is not established from the supplied material.
+- **Who would be interested in the results, and why** Researchers studying intrinsically disordered proteins, nucleosome structure and dynamics, DNA damage repair mechanisms, and radioprotective biomolecules would be interested. The potential biomedical applications of Dsup, particularly in protecting DNA from radiation damage, make the work relevant to translational radiobiology and protein engineering audiences.
+- **Major strengths** The study addresses a biologically important and timely question, namely how a disordered protein recognizes the nucleosome. The use of all-atom MD to explore the full-length Dsup, rather than only the solved binding motif, is a valuable complement to existing structural data. The explicit attempt to connect computational results with two prior experimental studies (genomic and cryoEM) is commendable and frames the work in a useful context.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that Dsup is "predominantly disordered" and that a "fully unstructured 3D model" was used for MD simulations.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract asserts the disordered status of Dsup and the use of a fully unstructured model without presenting any data on disorder prediction, structural validation, or model construction. No metrics such as secondary structure content, radius of gyration, or order parameter are given to support the "predominantly disordered" claim.
+  - **Why it matters** The validity of the entire simulation study depends on the accuracy and appropriateness of the starting model. If the model is not representative of the native conformational ensemble, the resulting interactions may be artifacts. The claim of disorder is foundational and must be substantiated with quantitative evidence.
+  - **Resolution test** Provide disorder prediction scores (e.g., IUPred, PONDR), a description of how the unstructured model was generated, and validation of the model against known biophysical properties of Dsup. Show that the simulation reaches a stable ensemble with expected disorder characteristics.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that 100-ns MD simulations of five Dsup-nucleosome complexes "provide a picture" of interactions with histone tails, DNA, and the acidic patch.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports only qualitative outcomes from the simulations. No data are presented on simulation convergence, sampling adequacy, interaction energies, contact frequencies, or stability of the complexes. For a highly flexible 445-residue disordered protein, 100 ns is likely insufficient to sample representative conformations, and the abstract does not address this limitation.
+  - **Why it matters** Without quantitative measures of interaction specificity and stability, the claim that Dsup "allows it to interact" with the three nucleosome elements is not supported. The exploratory nature of the simulations is acknowledged, but the abstract does not provide evidence that the observed interactions are statistically meaningful rather than transient artifacts.
+  - **Resolution test** Present contact maps, interaction energy profiles, and time series of key distances. Show that the interactions are reproducible across multiple independent simulations and that the 100-ns timescale is justified by convergence analysis or by comparison with known binding kinetics.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The authors claim that their results "complement a cryoEM report" and "supplement previous experimental research" by adding structural information on nucleosome recognition by Dsup.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not specify how the MD results relate to the cryoEM structure or the genomic study. It is unclear whether the simulations reproduce the known 9-residue binding motif interaction, whether they predict additional contacts, or whether they contradict any experimental observations. The claim of complementarity is therefore not verifiable.
+  - **Why it matters** The value of the study hinges on its ability to extend experimental knowledge. Without a clear comparison to the cryoEM structure and the genomic interaction data, the novelty and significance of the computational findings cannot be assessed.
+  - **Resolution test** Include a direct comparison of simulated contact interfaces with the cryoEM binding motif and the genomic interaction sites. Show whether the simulations recapitulate the known motif and identify new, testable predictions.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract uses terms such as "acidic patch" and "HMGN-like nucleosome binding motif" without brief explanation, which may limit accessibility for readers outside structural biology.
+  - **Required correction** Add a short parenthetical definition of the acidic patch and the HMGN-like motif, or rephrase to make the concepts self-contained.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Simulation description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states that Dsup molecules were placed "at arbitrary positions" but does not specify how many independent starting configurations were used per complex or whether replicates were performed.
+  - **Required correction** Clarify the number of replicates and starting configurations, and state whether the five complexes represent distinct initial placements or repeated runs.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Contextual framing
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract references "our previous computational study" but does not summarize its key findings, making it difficult to understand the incremental contribution of this work.
+  - **Required correction** Briefly state the main conclusion of the prior study and how the current work extends it.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The disorder claim and the simulation outcomes must be supported with quantitative data. The lack of convergence analysis and the absence of any validation of the starting model are critical gaps.
+- **Assessment against Nature-style criteria** Originality: The topic is timely and the use of full-length Dsup in MD is a reasonable extension of prior work, but the abstract does not demonstrate a conceptually novel approach. Scientific importance: Potentially high for radiobiology and disordered protein research, but the significance is not established without clear links to experimental data. Interdisciplinary readership: The work could appeal to structural biologists, biophysicists, and radiobiologists, but the abstract is too specialized in places. Technical soundness: Not assessable from the abstract; the simulation methodology and analysis are not described in sufficient detail. Readability for nonspecialists: The abstract is generally clear but uses field-specific jargon without explanation.
+- **Recommendation posture** Currently not established from the provided evidence. The study may be valuable, but the abstract alone does not provide sufficient quantitative support for the central claims. I would be supportive if the technical concerns regarding disorder validation, simulation convergence, and comparison with experimental data are resolved in the full manuscript.
+
+## Risk / unsupported claims
+- The claim that Dsup is "predominantly disordered" is unsupported by any data in the abstract.
+- The claim that MD simulations reveal interactions with histone tails, DNA, and the acidic patch is unsupported by quantitative results.
+- The claim that the simulations "complement" the cryoEM and genomic studies is not verifiable without a direct comparison.
+- The adequacy of 100-ns simulations for sampling a 445-residue disordered protein is not justified.

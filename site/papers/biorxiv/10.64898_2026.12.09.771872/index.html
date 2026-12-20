@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reconciling AI and X-ray with FoldX Pro , repair it first · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>Reconciling AI and X-ray with FoldX Pro , repair it first</h1>
+      <div class="meta">de la Nuez Veulens A; van der Kant R; Rousseau F; Schymkowitz J; Delgado J; Serrano L</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-14
+         · 全文(europepmc)
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.09.771872">原文</a>
+      </div>
+      <p class="one-liner">该文开发FoldX Pro，通过引入X射线结构片段修复AI预测蛋白结构的几何变异性，提升结构真实感及突变稳定性预测精度，核心聚焦蛋白质结构计算建模与AI结构优化。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Artificial intelligence has revolutionized protein structure prediction, generating models with accuracy approaching that of experimentally determined structures. Here, we show that these models are, paradoxically, too perfect when compared with X-ray structures determined at atomic resolution (≤1 Å). AlphaFold-3 and Boltz-2 models accurately reproduce average backbone geometries but exhibit substantially reduced variability in bond lengths and angles, a feature not captured by confidence scores or global accuracy measures. To overcome this limitation, we developed FoldX Pro , a new version of the FoldX suite that incorporates local backbone movements using fragments derived from X-ray protein structures, with the regions to be repaired detected by a sequence-context-dependent torsional energy term (TorX). By combining backbone relaxation with side-chain optimization, FoldX Pro partially restores the geometric variability observed in experimental structures, increasing their structural realism. It also improves predictions of mutation-induced stability changes (ΔΔG) for both experimental and AI-generated structures, in a manually curated benchmark of 2,427 mutations in 122 proteins with X-ray structures and reliable experimental ΔΔG values. Importantly, repairing AI-generated structures reduced prediction errors approaching the accuracy achieved using experimental structures. Our results demonstrate that structural repair with experimentally derived backbone flexibility improves the suitability of both experimental and AI-generated structures for energetic calculations and protein engineering, narrowing the gap between AI predictions and X-ray data. The algorithm is publicly available for academics under the name of FoldX Pro at https://foldxsuite.crg.eu/ .</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">人工智能已彻底改变了蛋白质结构预测领域，生成的模型精度接近实验测定结构。在此，我们表明，这些模型与原子分辨率（≤1 Å）下测定的X射线结构相比，反而过于完美。AlphaFold-3和Boltz-2模型能准确重现平均骨架几何结构，但在键长和键角上的变异性显著降低，这一特征未被置信度分数或全局精度指标所捕捉。为克服此局限，我们开发了FoldX Pro，这是FoldX套件的新版本，它利用源自X射线蛋白质结构的片段引入局部骨架运动，并通过序列上下文相关的扭转能项（TorX）检测需修复的区域。通过将骨架松弛与侧链优化相结合，FoldX Pro部分恢复了实验结构中观察到的几何变异性，增强了其结构真实性。它还在一个手工整理的基准测试中（包含122种具有X射线结构和可靠实验ΔΔG值的蛋白质中的2,427个突变）改善了对突变诱导稳定性变化（ΔΔG）的预测，适用于实验和AI生成结构。重要的是，修复AI生成结构将预测误差降低至接近使用实验结构所达到的精度。我们的结果表明，利用实验衍生的骨架灵活性进行结构修复，提高了实验和AI生成结构在能量计算和蛋白质工程中的适用性，缩小了AI预测与X射线数据之间的差距。该算法以FoldX Pro之名对学术界公开，可在https://foldxsuite.crg.eu/获取。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Reconciling AI and X-ray with FoldX Pro, repair it first</li>
+<li><strong>作者与单位</strong>：de la Nuez Veulens A; van der Kant R; Rousseau F; Schymkowitz J; Delgado J; Serrano L（单位未提供，推测涉及 CRG 与 VIB）</li>
+<li><strong>期刊/预印本平台</strong>：bioRxiv</li>
+<li><strong>年份</strong>：2026-12-14</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 基准评估）</li>
+<li><strong>领域</strong>：蛋白质结构预测 × 经验力场（FoldX）交叉；结构修复与突变稳定性预测</li>
+<li><strong>关键词</strong>：AlphaFold-3, Boltz-2, FoldX Pro, 结构修复, ΔΔG 预测, 骨架柔性, TorX</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.12.09.771872</li>
+<li><strong>代码</strong>：FoldX Pro 可执行文件公开下载（https://foldxsuite.crg.eu/），专有许可</li>
+<li><strong>数据</strong>：FSDv2 数据集（2,427 突变，122 蛋白）；PepXDB_5k 片段库（SQLite）；TorX 三肽密度图（补充材料 .h 文件）；SH3/T4 溶菌酶结构集（DOI: 10.5281/zenodo.24115674）；FSDv2 结构（DOI: 10.5281/zenodo.23338724）</li>
+<li><strong>阅读日期</strong>：未提供</li>
+<li><strong>在该方向中的位置</strong>：本文处于「AI 结构预测 × 经验力场」交叉点，核心贡献是给 FoldX 增加基于实验片段的骨架柔性（Bridging + TorX），使 AI 生成结构经修复后可用于 ΔΔG 计算，弥合 AI 结构几何过度理想化与力场计算需求之间的鸿沟。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>针对 AI 预测结构（AF3、Boltz-2）骨架键长键角变异性系统性低于原子分辨率 X 射线结构的问题，作者开发了 FoldX Pro，通过基于实验片段库的局部骨架替换（Bridging）和序列依赖扭转能项（TorX）修复结构，在 2,427 突变基准上将 ΔΔG 预测 RMSE 从 1.29 降至 1.25 kcal/mol（X 射线结构），并将 AI 结构修复后的预测误差逼近实验结构水平。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：AI 预测的蛋白质结构在全局精度上接近实验结构，但其局部骨架几何（键长、键角）变异性显著低于原子分辨率 X 射线结构。这种过度理想化的几何是否影响基于力场的突变稳定性（ΔΔG）预测？能否通过引入实验观测的几何变异性来修复 AI 结构，使其更适合能量计算？</li>
+<li><strong>为什么重要</strong>：AI 结构预测已被广泛用于蛋白质工程、突变解读和药物设计，但这些应用依赖力场计算（如 FoldX）。如果 AI 结构的局部几何存在系统性偏差，基于这些结构的能量计算可能产生误导性结果。修复 AI 结构使其兼容力场计算，是连接 AI 预测与实验应用的桥梁。</li>
+<li><strong>现有方法为何不足</strong>：FoldX5.1 等力场方法固定骨架，仅优化侧链，无法处理 AI 结构中存在的骨架应变；AlphaFold 等 AI 方法本身不产生实验级别的几何变异性；MD 模拟虽可引入柔性但计算成本高且可能偏离实验分布。</li>
+<li><strong>精确研究问题</strong>：Can introducing experimentally derived backbone fragments (via FoldX Pro) restore the missing local geometric variability in AI-generated protein structures and improve the accuracy of mutation-induced stability (ΔΔG) predictions to a level comparable to that achieved with experimental structures?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」——基于文中引用与领域常识，但具体阶段划分与定位为本文框架）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验结构时代</td>
+<td>X 射线晶体学（≤1 Å 原子分辨率）</td>
+<td>真实几何变异性，力场计算的黄金标准</td>
+<td>通量低，覆盖有限</td>
+<td>作为几何变异性的参考标准</td>
+</tr>
+<tr>
+<td>同源建模/从头预测</td>
+<td>Rosetta, I-TASSER</td>
+<td>可生成缺失结构</td>
+<td>精度有限，局部几何不真实</td>
+<td>未直接涉及</td>
+</tr>
+<tr>
+<td>深度学习预测</td>
+<td>AlphaFold-2/3, Boltz-2</td>
+<td>全局精度接近实验</td>
+<td>局部几何过度理想化（键长键角变异性仅实验的 24-88%），置信度分数不反映此问题</td>
+<td>本文诊断的对象</td>
+</tr>
+<tr>
+<td>力场修复</td>
+<td>FoldX5.1 RepairPDB</td>
+<td>快速侧链优化</td>
+<td>骨架固定，无法修复 AI 结构的骨架应变</td>
+<td>本文的改进基础</td>
+</tr>
+<tr>
+<td>骨架柔性力场</td>
+<td>FoldX + MD, 其他柔性力场</td>
+<td>可引入骨架运动</td>
+<td>计算成本高，或偏离实验分布</td>
+<td>本文的替代方案</td>
+</tr>
+<tr>
+<td><strong>本文</strong></td>
+<td><strong>FoldX Pro（Bridging + TorX）</strong></td>
+<td><strong>实验片段驱动的局部骨架替换，保留力场框架，计算高效</strong></td>
+<td>片段长度有限（3-6 残基），依赖片段库覆盖</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 结构几何过度理想化</td>
+<td>AF3/Boltz-2 骨架键长键角变异性仅为原子分辨率 X 射线结构的 24-88%</td>
+<td>AI 训练目标为全局坐标精度（如 LDDT），未显式建模局部几何分布；生成过程倾向于平均化</td>
+<td>Results 图 1A、SuppTable 1</td>
+</tr>
+<tr>
+<td>置信度分数不反映几何缺陷</td>
+<td>pLDDT/ranking score 高，但局部几何仍不真实</td>
+<td>置信度分数基于坐标误差估计，不评估键长键角等物理化学几何</td>
+<td>Introduction 第 2 段</td>
+</tr>
+<tr>
+<td>固定骨架力场无法修复 AI 结构</td>
+<td>FoldX5.1 仅优化侧链，对骨架应变无能为力</td>
+<td>FoldX 原始设计假设输入为实验结构，骨架已处于合理构象</td>
+<td>Introduction 第 3 段</td>
+</tr>
+<tr>
+<td>突变引入的位阻冲突需骨架运动</td>
+<td>A109V 等突变引入 β-分支侧链冲突，固定骨架预测误差大</td>
+<td>侧链重排不足以缓解主链应变，需要局部骨架调整</td>
+<td>Results 图 5D-F</td>
+</tr>
+<tr>
+<td>实验结构与 AI 结构预测误差来源不同</td>
+<td>未修复时两者 RMSE 相近（1.42 vs 1.38-1.44），但误差分布不同</td>
+<td>X 射线结构误差集中在少数难预测突变；AI 结构误差均匀分布</td>
+<td>Results 图 6D、SuppFigure 2</td>
+</tr>
+<tr>
+<td>结构修复后 AI 结构仍略逊于实验结构</td>
+<td>修复后 AI 结构 RMSE 1.30-1.32 vs 实验结构 1.25 kcal/mol</td>
+<td>修复无法完全恢复所有几何变异性；AI 结构可能存在非局部误差</td>
+<td>Results 图 6D-E</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+FoldX Pro 是一个扩展的 FoldX 版本，包含两个新组件：(a) <strong>Bridging</strong>——从实验结构片段库（PepXDB_5k，约 170 万三肽）中检索与目标区域几何兼容的片段，替换局部骨架构象；(b) <strong>TorX</strong>——基于 8,000 种三肽序列的 φ/ψ 密度图计算序列依赖的扭转能，用于检测需要修复的骨架区域。工作流为：先用 TorX 识别高能骨架窗口，再用 Bridging 替换为实验观测构象，最后用 FoldX 能量函数评估并选择最优构象。</p>
+<p><strong>2) 核心洞察</strong>：
+- AI 结构的全局精度（Cα RMSD）与局部几何真实性是<strong>两个正交维度</strong>——前者可接近实验，后者系统性缺失。
+- 实验结构中的几何变异性<strong>不是噪声而是信号</strong>：它反映了序列上下文对局部构象的约束，且与力场能量计算直接相关。
+- 修复 AI 结构的关键不是全局重折叠，而是<strong>局部骨架微调</strong>——只需恢复键长键角的自然分布，即可显著改善力场计算。
+- 序列上下文（三肽）是决定局部骨架偏好的最小充分单元，8,000 种三肽的密度图足以编码这种偏好。</p>
+<p><strong>3) 可能的普适教训</strong> [Analysis]：
+- 任何基于 AI 生成结构的下游计算（对接、设计、突变分析）都应先检查局部几何真实性，而非仅依赖全局精度指标。
+- 实验数据（如高分辨率晶体结构）中的统计分布可作为 AI 生成结构的「物理正则化」约束。
+- 力场与 AI 的结合不一定是端到端重训练，也可以是<strong>后处理修复</strong>——用实验先验校正 AI 输出的系统性偏差。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：蛋白质结构文件（PDB 格式），可为实验结构或 AI 预测结构（AF3/Boltz-2 输出）</li>
+<li><strong>输出</strong>：修复后的结构（骨架 + 侧链优化），以及 ΔΔG 预测值（突变稳定性变化）</li>
+<li><strong>模块</strong>：
+  1. <strong>TorX 能量计算</strong>（QualityControl 命令）：基于三肽序列上下文的 φ/ψ 密度图，计算每个残基的局部扭转能
+  2. <strong>BackboneMove</strong>：识别 TorX 高能窗口（3 残基），从 PepDB_5k 检索几何兼容片段，替换骨架构象
+  3. <strong>Bridging 片段替换</strong>：几何描述符匹配（Cα-Cα 距离、N-C 距离、两个键角、一个二面角），容差 0.25 Å / 5°
+  4. <strong>RepairPDB</strong>：传统 FoldX 侧链优化
+  5. <strong>BuildModelBBMove</strong>：突变建模，允许骨架运动（3-6 残基片段）</li>
+<li><strong>训练</strong>：无监督训练——TorX 从 PepDB_120k（约 7,000 万三肽）中提取经验分布；Bridging 使用 PepDB_5k 的预计算几何描述符</li>
+<li><strong>工具</strong>：FoldX Pro 可执行文件（专有），SQLite 片段库，Python 脚本（AI 结构生成与格式转换）</li>
+<li><strong>流程</strong>：
+  1. 输入结构 → 2. QualityControl 计算 TorX 能量 → 3. BackboneMove 识别并替换高能窗口 → 4. RepairPDB 侧链优化 → 5. BuildBBMove 突变建模 → 6. 输出 ΔΔG 预测</li>
+<li><strong>假设</strong>：</li>
+<li>三肽是局部骨架构象的最小充分上下文</li>
+<li>实验结构片段库覆盖目标蛋白的构象空间</li>
+<li>FoldX 能量函数能正确评估替换后的构象</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TorX 能量项</strong></td>
+<td>序列依赖的局部扭转能，检测骨架应变</td>
+<td>提供「哪里需要修复」的判据；替代原 FoldX 主链熵项</td>
+<td>输入：PDB 结构 + 序列；输出：每残基 TorX 能量</td>
+<td>Results 图 3A-B：TorX 与晶体学分辨率正相关（r=0.48-0.58）</td>
+<td>预期影响：失去修复区域定位能力，BackboneMove 变为盲目搜索（[Analysis] 预期）</td>
+</tr>
+<tr>
+<td><strong>PepDB_5k 片段库</strong></td>
+<td>约 170 万实验三肽片段，含预计算几何描述符</td>
+<td>提供「用什么替换」的实验先验</td>
+<td>输入：查询几何描述符；输出：匹配片段列表</td>
+<td>Methods「Construction of peptide fragment databases」</td>
+<td>预期影响：无实验片段来源，Bridging 无法工作（[Analysis] 预期）</td>
+</tr>
+<tr>
+<td><strong>Bridging 替换算法</strong></td>
+<td>将匹配片段叠加到目标区域，替换骨架构象</td>
+<td>实现局部骨架运动的核心机制</td>
+<td>输入：目标区域 + 匹配片段；输出：替换后构象</td>
+<td>Results 图 4A-B：几何描述符匹配示意</td>
+<td>预期影响：骨架无法运动，突变建模退化为固定骨架（[Analysis] 预期）</td>
+</tr>
+<tr>
+<td><strong>BackboneMove 命令</strong></td>
+<td>整合 TorX 检测 + Bridging 替换的修复流程</td>
+<td>自动化结构修复</td>
+<td>输入：原始结构；输出：骨架修复后结构</td>
+<td>Results 图 7A：修复后键长键角变异性恢复至实验水平 96-137%</td>
+<td>实测影响：移除后 AI 结构变异性无法恢复（图 7A 对比）</td>
+</tr>
+<tr>
+<td><strong>BuildModelBBMove 命令</strong></td>
+<td>突变建模时允许骨架运动</td>
+<td>处理需要骨架重排的突变</td>
+<td>输入：修复后结构 + 突变列表；输出：ΔΔG 预测</td>
+<td>Results 图 6B：284 个需骨架运动突变 RMSE 降 0.27 kcal/mol</td>
+<td>实测影响：移除后这些突变预测误差回到 1.64 kcal/mol</td>
+</tr>
+<tr>
+<td><strong>RepairPDB（侧链优化）</strong></td>
+<td>传统 FoldX 侧链修复</td>
+<td>骨架修复后的侧链重排</td>
+<td>输入：骨架修复结构；输出：完整修复结构</td>
+<td>Results 图 6F：侧链优化贡献 6-44% RMSE 降低</td>
+<td>实测影响：单独使用仅小幅改善（图 6F）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>TorX 能量公式</strong>（Methods「Sequence-dependent backbone torsional energy」节）：</p>
+<p>$$\Delta G_{TorX} = -RT \ln \left[ \text{Density}(\text{Triplet}, \phi, \psi) \right]$$</p>
+<ul>
+<li>$\Delta G_{TorX}$：残基的局部扭转自由能（kcal/mol）</li>
+<li>$R$：气体常数（1.987 × 10⁻³ kcal mol⁻¹ K⁻¹）</li>
+<li>$T$：温度（298 K）</li>
+<li>$\text{Density}(\text{Triplet}, \phi, \psi)$：给定三肽序列（Triplet）下，中心残基处于 (φ, ψ) 构象的归一化概率密度</li>
+<li>密度图构建：8,000 种三肽 × 36×36 网格（10° 间隔），每个观测构象通过双线性权重贡献到四个邻近网格点，每个观测权重为 1/N（N 为该三肽的总观测数），基线伪计数为 1/(1,296N)</li>
+</ul>
+<p><strong>ΔΔG 计算</strong>（标准 FoldX 协议）：
+$$\Delta\Delta G = \Delta G_{mutant} - \Delta G_{wild-type}$$
+- 正值表示去稳定化突变（FoldX 约定）</p>
+<p><strong>几何变异性归一化</strong>（Results 图 7A）：
+$$\text{Normalized Variability} = \frac{\sigma_{model}}{\sigma_{reference}}$$
+- $\sigma_{model}$：AI 结构或修复后结构的键长/键角标准差
+- $\sigma_{reference}$：原子分辨率（≤1 Å）X 射线参考集的标准差
+- 归一化值 = 1 表示与参考变异性一致</p>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>：
+- FSDv2：2,427 个实验表征的单点突变，122 个野生型蛋白（X 射线结构 ≤2.5 Å）
+- 原子分辨率参考集：1,511 条 X 射线链（≤1.0 Å），用于几何变异性分析
+- SH3 域：30 个结构；T4 溶菌酶：482 个结构（分辨率 ≤3 Å），用于 TorX 验证
+- AI 结构：AF3 v3.0.0 和 Boltz-2 v2.2.1，每蛋白 5 个模型</p>
+<p><strong>评测指标</strong>：ΔΔG 预测的 RMSE、MAE、Pearson 相关系数；几何变异性（键长键角标准差归一化值）；WhatRes 真实性评分（0-100）</p>
+<p><strong>基线</strong>：FoldX 5.1（固定骨架 RepairPDB + BuildModel）</p>
+<p><strong>评测协议</strong>：每个结构集（实验/AF3-RS/AF3-Model0/AF3-RMSD/Boltz-CS/Boltz-RMSD）× 3 个修复水平（raw/BM/BM+Rep），2,427 突变逐一建模，与实验 ΔΔG 比较</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI vs X-ray 几何变异性</td>
+<td>AI 结构键长键角变异性低于实验</td>
+<td>AF3-RS、Boltz-CS vs 1,511 条 ≤1 Å 参考结构</td>
+<td>键长变异性 24-57%，键角 41-88%；Boltz-2 均值更接近但变异性仍窄</td>
+<td>AI 结构局部几何过度理想化</td>
+<td>不能说明 AI 结构全局折叠错误</td>
+<td>Results 图 1A、SuppTable 1</td>
+</tr>
+<tr>
+<td>TorX vs 分辨率</td>
+<td>TorX 能反映结构质量</td>
+<td>30 SH3 + 482 T4 溶菌酶，分辨率 ≤3 Å</td>
+<td>全局 TorX 与分辨率正相关（r=0.48/0.58）</td>
+<td>TorX 可检测骨架应变</td>
+<td>相关性中等，不能单独作为质量指标</td>
+<td>Results 图 3A-B</td>
+</tr>
+<tr>
+<td>FoldX Pro vs FoldX5.1（X-ray 结构）</td>
+<td>骨架运动改善 ΔΔG 预测</td>
+<td>2,427 突变，实验结构，BM+Rep vs RepairPDB</td>
+<td>RMSE 1.29→1.25 kcal/mol（p=0.023）</td>
+<td>骨架运动对实验结构也有益</td>
+<td>改善幅度小，主要惠及特定突变子集</td>
+<td>Results 图 6A</td>
+</tr>
+<tr>
+<td>骨架运动突变子集</td>
+<td>需骨架重排的突变改善更大</td>
+<td>284 个引入骨架运动的突变 vs 2,143 个无需运动突变</td>
+<td>284 子集 RMSE 1.64→1.37 kcal/mol（Δ=0.27，p=0.0004）；其余子集无显著差异</td>
+<td>骨架运动针对性地修复了固定骨架的缺陷</td>
+<td>不能推广到所有突变类型</td>
+<td>Results 图 6B-C</td>
+</tr>
+<tr>
+<td>AI 结构修复前后 ΔΔG</td>
+<td>修复使 AI 结构逼近实验结构表现</td>
+<td>5 个 AI 结构集 × 3 修复水平</td>
+<td>修复后 RMSE 1.30-1.32，接近实验结构 1.25；未修复 1.38-1.44</td>
+<td>修复显著提升 AI 结构适用性</td>
+<td>修复后仍与实验结构有 0.05-0.07 kcal/mol 差距</td>
+<td>Results 图 6D-E</td>
+</tr>
+<tr>
+<td>修复对几何变异性的恢复</td>
+<td>BackboneMove 恢复键长键角分布</td>
+<td>修复前后对比，仅统计被移动残基</td>
+<td>键长变异性恢复至 96-107%，键角 95-137%，φ/ψ 92-100%</td>
+<td>实验片段可恢复 AI 结构缺失的几何变异性</td>
+<td>仅限被移动残基，非全蛋白</td>
+<td>Results 图 7A</td>
+</tr>
+<tr>
+<td>WhatRes 真实性评分</td>
+<td>修复提升整体结构真实性</td>
+<td>5 AI 集 × 3 修复水平，WhatRes 评分</td>
+<td>修复后中位评分 79-81 vs 未修复 26-35；实验结构 98</td>
+<td>修复显著提升结构真实性</td>
+<td>评分仍低于实验结构</td>
+<td>Results 图 7B</td>
+</tr>
+<tr>
+<td>选择标准对比</td>
+<td>修复效果不依赖选择标准</td>
+<td>AF3-RS vs AF3-RMSD vs AF3-Model0</td>
+<td>三组修复后 RMSE 无显著差异（p≥0.68）</td>
+<td>修复对结构选择不敏感</td>
+<td>不能说明所有 AI 结构等价</td>
+<td>Results 图 6D、SuppTable 4</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对单点氨基酸替换的 ΔΔG 预测；仅测试了 AF3 和 Boltz-2 两种预测器；仅使用 FoldX 力场框架。</li>
+<li><strong>oracle/真值输入</strong>：ΔΔG 实验值来自文献/数据库（ThermoMutDB 交叉验证 1,758 个突变，98% 一致）；AI 结构生成时未使用实验模板（但 AF3 可能隐式使用 MSA 中的同源信息）。</li>
+<li><strong>端到端状态</strong>：非端到端——AI 结构生成、TorX 检测、Bridging 修复、RepairPDB 侧链优化、BuildModelBBMove 突变建模是串联流程，各步骤独立。</li>
+<li><strong>算力成本</strong>：未提供详细基准；Bridging 为数据库检索 + 局部优化，远低于 MD 模拟成本；AI 结构生成成本未讨论。</li>
+<li><strong>历史数据依赖</strong>：TorX 和片段库完全依赖 PDB 中已有实验结构；对全新折叠或非天然序列的覆盖可能不足。</li>
+<li><strong>模型依赖</strong>：所有结论基于 FoldX 力场；其他力场（Rosetta, CHARMM 等）未必有相同改善。</li>
+<li><strong>最难情形</strong>：284 个需骨架运动的突变（占 11.7%）是改善的主要来源；其余突变无显著改善；稳定化突变（ΔΔG &lt; 0）在修复后无改善（SuppFigure 2）。</li>
+<li><strong>群体/领域边界</strong>：测试蛋白为球状蛋白（122 个），未覆盖膜蛋白、 intrinsically disordered regions、多结构域蛋白的域间界面。</li>
+<li><strong>不确定性</strong>：RMSE 改善 0.04 kcal/mol 虽统计显著（p=0.023），但效应量小；中位数配对差异 &lt;0.001 kcal/mol，意味着多数突变预测几乎不变，改善集中在尾部。</li>
+<li><strong>有边界的复述</strong>：FoldX Pro 通过实验片段驱动的局部骨架修复，在 FoldX 力场框架内恢复了 AI 预测结构缺失的几何变异性，使 ΔΔG 预测误差从 1.38-1.44 降至 1.30-1.32 kcal/mol，接近但未达到实验结构的 1.25 kcal/mol；改善主要来自约 12% 需要骨架重排的突变。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>片段长度限制</td>
+<td>本研究使用 3-6 残基片段，可能不足以处理大范围构象重排</td>
+<td>可探索更长片段或与 MD 结合</td>
+<td>Methods「Fragment-based backbone modelling」节</td>
+</tr>
+<tr>
+<td>片段库覆盖度</td>
+<td>PepDB_5k 依赖 PDB 现有结构，对稀有序列上下文覆盖可能不足</td>
+<td>未明确提及</td>
+<td>Methods「Construction of peptide fragment databases」节</td>
+</tr>
+<tr>
+<td>力场框架依赖</td>
+<td>所有评估基于 FoldX 力场，不保证其他力场有相同改善</td>
+<td>未明确提及</td>
+<td>Discussion 第 2 段（隐含）</td>
+</tr>
+<tr>
+<td>基准范围</td>
+<td>FSDv2 限于球状蛋白单点突变，未覆盖其他突变类型和蛋白类别</td>
+<td>未明确提及</td>
+<td>Methods「FoldX Stability Dataset version 2」节</td>
+</tr>
+<tr>
+<td>计算成本未系统评估</td>
+<td>未提供 Bridging 与 MD 等方法的详细计算成本对比</td>
+<td>未明确提及</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<p><em>（注：作者在 Discussion 中承认「AI 结构修复后仍与实验结构有差距」，但未将其列为正式局限。）</em></p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改善幅度小（RMSE 0.04 kcal/mol）</td>
+<td>统计显著但实际效应可能有限；中位数配对差异 &lt;0.001 kcal/mol 表明多数突变无变化</td>
+<td>若改善仅来自少数极端误差，实际应用价值可能被高估</td>
+<td>分析误差分布的分位数；报告改善突变的百分比而非仅均值</td>
+<td>Results 图 6A、SuppTable 4</td>
+</tr>
+<tr>
+<td>284 个「需骨架运动」突变的判定标准</td>
+<td>该分类由 BuildModelBBMove 是否选择骨架运动决定，可能引入循环论证</td>
+<td>若分类标准与评估指标相关，子集分析可能高估效果</td>
+<td>用独立标准（如 TorX 能量、B-factor）预分类突变</td>
+<td>Results 图 6B-C</td>
+</tr>
+<tr>
+<td>片段库与测试集重叠</td>
+<td>PepDB_5k 含约 5,000 结构，FSDv2 的 122 个蛋白可能部分在库中（作者承认 8 个结构在库中）</td>
+<td>若测试蛋白的天然构象在片段库中，修复可能偏向正确结果</td>
+<td>排除库中蛋白重新评估；报告排除后的性能</td>
+<td>Methods「Construction of peptide fragment databases」节、Results 图 6</td>
+</tr>
+<tr>
+<td>未与 MD 或柔性对接基线比较</td>
+<td>仅与 FoldX5.1 固定骨架比较；MD 预采样 + FoldX 可能效果更好</td>
+<td>无法判断 Bridging 是否是最优的骨架柔性引入方式</td>
+<td>增加 MD 预采样、Rosetta 柔性骨架等基线</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>WhatRes 评分的独立性</td>
+<td>WhatRes 与 FoldX 力场可能共享某些几何偏好，修复后评分提升可能部分反映力场偏差而非真实结构改善</td>
+<td>若评估指标与修复目标相关，改善可能被放大</td>
+<td>用独立指标（如 MolProbity、Ramachandran 异常比例）交叉验证</td>
+<td>Results 图 7B</td>
+</tr>
+<tr>
+<td>AI 结构选择标准影响未充分讨论</td>
+<td>仅测试了 top-1 和 RMSD 选择，未测试 ensemble 平均或 MSA 不确定性</td>
+<td>不同选择策略可能影响修复效果</td>
+<td>对 5 个模型逐一测试，报告选择策略的影响</td>
+<td>Methods「Generation and selection of AI-predicted protein structures」节</td>
+</tr>
+<tr>
+<td>未报告失败案例</td>
+<td>未分析修复后预测变差的突变</td>
+<td>理解失败模式对实际应用至关重要</td>
+<td>按突变类型、位置、二级结构分类分析误差变化</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>几何变异性作为 AI 结构质量的新维度</strong>：AI 结构预测的评估不应仅依赖全局 RMSD 或 pLDDT，还应检查键长键角等局部几何的分布是否与实验一致。可迁移到本课题：在评估任何 AI 生成结构（AF3、Boltz-2、ESMFold）时，增加几何变异性分析作为常规 QC 步骤。</p>
+</li>
+<li>
+<p><strong>实验片段库作为「物理正则化」</strong>：用高分辨率实验结构的局部构象分布来修复 AI 结构的系统性偏差，比从头优化或 MD 模拟更高效。可迁移到本课题：构建特定蛋白家族或特定序列上下文的片段库，用于结构修复或构象采样初始化。</p>
+</li>
+<li>
+<p><strong>序列上下文（三肽）是局部骨架偏好的最小单元</strong>：8,000 种三肽的 φ/ψ 密度图足以编码局部构象偏好。可迁移到本课题：在构象生成或采样中，用三肽密度图作为先验约束，而非仅用 Ramachandran 图（二肽水平）。</p>
+</li>
+<li>
+<p><strong>修复优于重新预测</strong>：对 AI 结构做局部修复（而非重新折叠）即可显著改善力场计算适用性。可迁移到本课题：在分子对接或 MD 模拟前，先对 AI 结构做局部几何修复，可能比直接使用原始结构更有效。</p>
+</li>
+<li>
+<p><strong>「修复起始结构」优于「在突变步骤中引入柔性」</strong>：在突变建模前先修复野生型结构，比在突变建模时允许骨架运动更有效（修复后需骨架运动的突变数从 494 降至 284）。可迁移到本课题：在蛋白质设计或突变扫描流程中，将结构修复作为独立前置步骤。</p>
+</li>
+<li>
+<p><strong>ΔΔG 预测误差来源分解</strong>：未修复时 AI 结构与实验结构 RMSE 相近但误差分布不同——实验结构误差集中在少数难预测突变，AI 结构误差均匀分布。可迁移到本课题：在评估预测方法时，不仅要看总体 RMSE，还要分析误差分布形态。</p>
+</li>
+<li>
+<p><strong>经验力场 + 实验片段的混合策略</strong>：不改变力场本身，而是通过改变输入结构来改善预测，是一种低成本的力场升级路径。可迁移到本课题：在力场开发中，考虑「输入结构修复」作为与「力场参数优化」正交的改进维度。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li>
+<p><strong>FoldX 系列</strong>：本文是 FoldX 力场（Guerois et al., 2002; Schymkowitz et al., 2005）的最新扩展。FoldX5.1 的 ΔΔG 预测基准（Pires et al., 2014）是本文的直接基线。本文的 BuildModelBBMove 扩展了 FoldX 的突变建模协议，使其从固定骨架变为允许局部骨架运动。</p>
+</li>
+<li>
+<p><strong>AI 结构预测</strong>：AF3（Abramson et al., 2024）和 Boltz-2（Wohlwend et al., 2024）是当前最先进的结构预测器。本文的发现——AI 结构局部几何过度理想化——与先前关于 AlphaFold2 结构能量学不适配的报道一致（Pak et al., 2023; Roney &amp; Ovchinnikov, 2022），但本文首次系统量化了键长键角变异性的缺失。</p>
+</li>
+<li>
+<p><strong>结构修复与力场兼容性</strong>：与「结构弛豫」（relaxation）文献相关，如 Rosetta relax（Conway et al., 2014）和 OpenMM 的弛豫协议。本文的 Bridging 方法提供了一种替代方案：用实验片段而非能量最小化来修复结构。</p>
+</li>
+<li>
+<p><strong>扭转能函数</strong>：TorX 与统计势函数（如 DFIRE, Zhou &amp; Zhou, 2002）和 backbone 扭转势（如 Rosetta 的 Rama 项）相关，但 TorX 的独特之处在于显式考虑三肽序列上下文。</p>
+</li>
+<li>
+<p><strong>ΔΔG 预测基准</strong>：本文的 FSDv2 是 FoldX5.1 验证集（2,427 突变）的更新版本，与 ThermoMutDB（Xavier et al., 2021）交叉验证。与最近的其他 ΔΔG 预测器（如 RaSP, Blaabjerg et al., 2024）相比，本文聚焦于输入结构质量的影响而非模型架构。</p>
+</li>
+<li>
+<p><strong>结构真实性评估</strong>：WhatRes（van der Kant et al., 2025，companion paper）是本文的姊妹工作，提供独立于力场的结构真实性评分。与 MolProbity（Chen et al., 2010）等传统几何验证工具互补。</p>
+</li>
+<li>
+<p><strong>可迁移领域</strong>：本文的「修复优先」策略可迁移到分子对接（先修复受体结构再对接）、MD 模拟（用修复后结构作为起点）、蛋白质设计（在设计循环中加入结构修复步骤）等方向。</p>
+</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：几何变异性感知的 AI 结构选择策略
+   - <strong>来源局限/观察</strong>：本文发现 AI 结构键长键角变异性缺失，但未提出在生成时或选择时如何利用这一信号。AF3 的 ranking score 和 Boltz-2 的 confidence score 均不反映此问题。
+   - <strong>核心假设</strong>：在多个 AI 生成模型中，选择几何变异性最接近实验分布的结构，可改善下游 ΔΔG 预测，且优于基于置信度分数的选择。
+   - <strong>初步方法</strong>：对同一蛋白生成多个模型（不同 seed/不同预测器），计算各模型的键长键角变异性归一化值，与 pLDDT/置信度分数结合作为选择标准；在 FSDv2 上评估 ΔΔG 预测误差。
+   - <strong>验证方式</strong>：与本文的 RMSD 选择、置信度选择对比；报告 RMSE、MAE、相关性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：序列上下文感知的骨架修复——从三肽到五肽
+   - <strong>来源局限/观察</strong>：TorX 使用三肽上下文，作者承认片段长度限制（3-6 残基）。更长片段可能捕捉更远距离的构象耦合。
+   - <strong>核心假设</strong>：五肽或七肽上下文能更准确预测局部骨架偏好，特别是对 β-发夹和转角区域。
+   - <strong>初步方法</strong>：从 PDB 提取五肽/七肽密度图，比较三肽 vs 五肽 TorX 在检测高能区域和修复效果上的差异；在 FSDv2 和独立测试集上评估。
+   - <strong>验证方式</strong>：ΔΔG 预测 RMSE 对比；WhatRes 评分对比；计算成本对比。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：AI 结构修复对分子对接的影响
+   - <strong>来源局限/观察</strong>：本文仅评估了 ΔΔG 预测；但 AI 结构被广泛用于分子对接，局部几何变异性缺失可能影响结合位点的物理化学性质。
+   - <strong>核心假设</strong>：经 FoldX Pro 修复的 AI 结构在分子对接（如 AutoDock Vina, DiffDock）中的表现优于未修复结构，特别是对涉及骨架运动的结合构象。
+   - <strong>初步方法</strong>：选取已知复合物，用 AF3/Boltz-2 预测单体结构，修复后对接，与实验结合构象比较 RMSD 和结合亲和力预测。
+   - <strong>验证方式</strong>：对接成功率（top-1 RMSD &lt; 2Å）、结合亲和力预测与实验值的相关性。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：将 TorX 集成到 AI 结构预测的训练/采样过程
+   - <strong>来源局限/观察</strong>：本文用 TorX 做后处理修复，但 TorX 的序列上下文密度图本质上是可微的统计势，可嵌入生成过程。
+   - <strong>核心假设</strong>：在扩散模型（如 RFdiffusion）或流匹配模型的采样过程中加入 TorX 作为引导项，可生成几何变异性更接近实验的结构。
+   - <strong>初步方法</strong>：将 TorX 作为额外能量项加入采样过程的 score 函数，比较有无 TorX 引导的生成结构在几何变异性和下游任务上的差异。
+   - <strong>验证方式</strong>：生成结构的键长键角变异性、WhatRes 评分、突变稳定性预测精度。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：修复策略的泛化——从 FoldX 到其他力场
+   - <strong>来源局限/观察</strong>：本文的修复策略绑定 FoldX 力场；但「实验片段修复 AI 结构」的思想可迁移到其他力场（Rosetta, CHARMM）或 ML 势函数。
+   - <strong>核心假设</strong>：用 Bridging 生成的骨架构象作为 Rosetta 或 ML 力场的起始结构，比直接从 AI 结构优化获得更好的能量景观采样。
+   - <strong>初步方法</strong>：对同一组 AI 结构，分别用 FoldX Pro、Rosetta relax、ML 力场（如 AIMNet）修复，比较修复后结构的能量分布和下游任务表现。
+   - <strong>验证方式</strong>：ΔΔG 预测精度、结构真实性评分、计算成本。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：几何变异性作为 AI 结构预测器的通用评估指标
+   - <strong>来源局限/观察</strong>：本文仅比较了 AF3 和 Boltz-2，但几何变异性缺失可能是所有回归型结构预测器的通病。
+   - <strong>核心假设</strong>：多种 AI 结构预测器（ESMFold, OmegaFold, RoseTTAFold）均存在不同程度的几何变异性缺失，且与训练目标函数相关。
+   - <strong>初步方法</strong>：在 CASP 或 CAMEO 目标上系统评估多种预测器的键长键角变异性，与实验结构对比；分析变异性缺失与下游任务（对接、设计）表现的相关性。
+   - <strong>验证方式</strong>：变异性归一化值、下游任务性能、与预测器架构的关联分析。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text, including abstract, introduction, results, discussion, methods, and supplementary figure/table references</li>
+<li><strong>Assessment boundary</strong> Scientific validity, methodological soundness, claims versus evidence, and suitability for a high-impact general journal</li>
+<li><strong>Shared manuscript claim summary</strong> The authors claim that AI-generated protein structures (AF3, Boltz-2) exhibit reduced local geometric variability compared to atomic-resolution X-ray structures; they introduce FoldX Pro, a tool that incorporates backbone flexibility via fragment-based repair, and show improved ΔΔG prediction accuracy and geometric realism after repair</li>
+<li><strong>Visible evidence base</strong> Abstract, full introduction, full results narrative, full discussion, full methods, references to Figures 1-7, SuppTables 1-4, SuppFigure 1, and companion study citation</li>
+<li><strong>Missing materials affecting confidence</strong> Figures 1-7 and all supplementary tables/figures were not provided; numerical values for key results (RMSE, MAE, correlations, p-values) are reported in text but cannot be independently verified; benchmark dataset (FSDv2) details are partially described but the dataset itself is not accessible; software code is not provided for inspection</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li>
+<p><strong>Overall assessment</strong> This manuscript addresses a timely and important question: whether AI-predicted protein structures are suitable for energy-based calculations such as ΔΔG prediction. The observation that AI models produce over-idealized local geometries is potentially significant, and the development of a backbone-flexible version of FoldX is a logical and useful contribution. However, the manuscript as presented has several critical weaknesses. The central claims are supported by results that are described narratively but cannot be fully evaluated without the figures and supplementary data. The improvement in overall ΔΔG prediction accuracy is modest (RMSE 1.29 to 1.25 kcal/mol), and the statistical significance of this improvement is marginal. The authors' interpretation that the improvement is driven by a subset of mutations requiring backbone movement is plausible but the evidence for this is not fully presented. The claim that FoldX Pro "reconciles" AI and X-ray structures is overstated given the partial restoration of geometric variability and the small overall accuracy gains. The manuscript would benefit from clearer presentation of the benchmark design, more rigorous statistical comparisons, and a more cautious interpretation of the results.</p>
+</li>
+<li>
+<p><strong>Who would be interested in the results, and why</strong> Computational protein engineers, structural biologists using AI-predicted models for downstream applications, and developers of protein stability prediction tools. The finding that AI models have over-idealized local geometry is relevant to anyone using these models for energy calculations, docking, or design. The FoldX Pro tool itself, if validated, would be of practical use to this community.</p>
+</li>
+<li>
+<p><strong>Major strengths</strong> The manuscript addresses a relevant and underappreciated problem: the physical validity of AI-generated structures for energy calculations. The development of a fragment-based backbone relaxation method within the widely used FoldX framework is a practical and potentially valuable contribution. The use of a manually curated benchmark with experimental ΔΔG values is appropriate. The comparison across multiple AI models and selection criteria is thorough. The observation that repair improves predictions for both experimental and AI-generated structures is interesting and suggests a general benefit of backbone relaxation.</p>
+</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence quality</li>
+<li><strong>Claim pointer</strong> The manuscript claims that FoldX Pro significantly improves ΔΔG prediction accuracy compared to FoldX5.1, with RMSE reduced from 1.29 to 1.25 kcal/mol.</li>
+<li><strong>Evidence pointer</strong> Results section "FSDv2 ΔΔG predictions on X-ray and AI generated structures", Figure 6A</li>
+<li><strong>Concern</strong> The reported improvement in overall RMSE is small (0.04 kcal/mol) and the statistical significance is marginal (bootstrap p = 0.023; paired t-test p = 0.032; Wilcoxon p = 0.041). The median paired difference is below 0.001 kcal/mol, indicating that the improvement is driven by a small subset of mutations. The authors do not report effect sizes or confidence intervals for the overall comparison, and the practical significance of this improvement is unclear.</li>
+<li><strong>Why it matters</strong> The central claim of the manuscript is that FoldX Pro improves ΔΔG prediction. If the overall improvement is marginal and driven by a small subset, the general utility of the method is questionable. A more rigorous statistical analysis, including effect sizes and a clear demonstration of which mutations benefit and why, is needed to support the claim.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a more detailed statistical analysis, including confidence intervals for the RMSE difference, a breakdown of improvement by mutation type or structural context, and a demonstration that the improvement is robust across different subsets of the data.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Claim support</li>
+<li><strong>Claim pointer</strong> The manuscript claims that FoldX Pro "partially restores the geometric variability observed in experimental structures" and that this "increases their structural realism."</li>
+<li><strong>Evidence pointer</strong> Results section "FoldX Pro partially restores the local geometric variability missing from AI-generated protein structures", Figure 7A-B</li>
+<li><strong>Concern</strong> The claim of partial restoration is based on normalized standard deviations of bond lengths and angles before and after repair. However, the manuscript does not report the absolute values of these metrics, the number of residues analyzed, or the statistical significance of the changes. The WhatRes scores improve from 26-35 to 79-81, but the scale and meaning of these scores are not fully explained. It is unclear whether the remaining gap to experimental structures (score 98) is biologically or practically significant.</li>
+<li><strong>Why it matters</strong> The claim that FoldX Pro improves geometric realism is a key part of the manuscript's narrative. Without a clear and quantitative demonstration of the improvement, and an assessment of its significance, the claim is not fully supported.</li>
+<li>
+<p><strong>Resolution test</strong> Report the actual distributions of bond lengths and angles before and after repair, with statistical comparisons. Provide a more detailed explanation of the WhatRes score and its relationship to structural quality. Discuss whether the remaining gap to experimental structures is likely to affect downstream applications.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodology</li>
+<li><strong>Claim pointer</strong> The manuscript claims that the TorX energy function, based on tripeptide conformational preferences, is used to detect regions for backbone repair.</li>
+<li><strong>Evidence pointer</strong> Methods section "Sequence-dependent backbone torsional energy (TorX)", Results section "TorX tracks crystallographic resolution"</li>
+<li><strong>Concern</strong> The validation of TorX is limited. The correlation with crystallographic resolution is reported (r = 0.48 for SH3, r = 0.58 for T4 lysozyme), but the manuscript does not demonstrate that TorX is superior to simpler metrics (e.g., Ramachandran outliers, clash scores) for identifying regions that need repair. The threshold for considering a region "unfavourable" (7.0 or 9.5 kcal/mol) appears arbitrary and is not justified. The manuscript also does not show how sensitive the results are to these thresholds.</li>
+<li><strong>Why it matters</strong> TorX is a central component of the FoldX Pro method. If its ability to identify regions for repair is not clearly demonstrated, the value of the overall approach is diminished.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a more thorough validation of TorX, including comparison to existing metrics, a sensitivity analysis of the thresholds, and a demonstration that TorX-selected regions are indeed those where repair improves the structure.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Benchmark design</li>
+<li><strong>Claim pointer</strong> The manuscript claims that the FSDv2 benchmark is suitable for evaluating ΔΔG prediction, with 2,427 mutations in 122 proteins.</li>
+<li><strong>Evidence pointer</strong> Methods section "FoldX Stability Dataset version 2 (FSDv2)"</li>
+<li><strong>Concern</strong> The benchmark is described as an "updated version" of a previous dataset, but the details of the update are not provided. The conversion of multimeric entries to monomers is a significant modification that could affect the results, and the manuscript does not discuss the potential impact. The overlap between the FSDv2 proteins and the training data of AF3 and Boltz-2 is not addressed, which could bias the comparison between experimental and AI-generated structures.</li>
+<li><strong>Why it matters</strong> The validity of the benchmark is critical to the conclusions. If the dataset is not well-characterized or if there is potential for bias, the results may not be generalizable.</li>
+<li>
+<p><strong>Resolution test</strong> Provide a detailed description of how FSDv2 was constructed, including the source of the mutations and ΔΔG values, and a discussion of potential biases, including training data overlap.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M5</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Interpretation</li>
+<li><strong>Claim pointer</strong> The manuscript claims that "repairing AI-generated structures reduced prediction errors approaching the accuracy achieved using experimental structures."</li>
+<li><strong>Evidence pointer</strong> Results section "FSDv2 ΔΔG predictions on X-ray and AI generated structures", Figure 6D-E</li>
+<li><strong>Concern</strong> The manuscript reports that repaired AI models achieve RMSE of 1.30-1.32 kcal/mol compared to 1.25 kcal/mol for repaired experimental structures. While the difference is small, the manuscript does not report whether this difference is statistically significant. The claim of "approaching" is subjective and should be supported by a formal statistical comparison.</li>
+<li><strong>Why it matters</strong> The manuscript's central message is that AI models can be made nearly as good as experimental structures for ΔΔG prediction. This claim needs to be supported by a rigorous statistical demonstration that the remaining gap is not significant.</li>
+<li>
+<p><strong>Resolution test</strong> Perform a formal statistical test comparing the RMSE values for repaired AI models and repaired experimental structures, and report the result.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Abstract</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The abstract states that AI models are "paradoxically, too perfect" but this phrasing is vague and could be misinterpreted. The term "too perfect" is not defined.</li>
+<li>
+<p><strong>Required correction</strong> Rephrase to be more precise, e.g., "exhibit reduced local geometric variability compared to experimental structures."</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Methods</li>
+<li><strong>Evidence pointer</strong> Methods section "Sequence-dependent backbone torsional energy (TorX)"</li>
+<li><strong>Issue</strong> The equation for ΔGTorX is mentioned but not shown. The syntax for the QualityControl command is described but the actual command is not provided.</li>
+<li>
+<p><strong>Required correction</strong> Include the equation and the full command syntax in the methods or supplementary material.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Statistical reporting</li>
+<li><strong>Affected element</strong> Results</li>
+<li><strong>Evidence pointer</strong> Results section "FSDv2 ΔΔG predictions on X-ray and AI generated structures"</li>
+<li><strong>Issue</strong> The manuscript reports p-values for some comparisons but not for others. For example, the difference in RMSE between repaired AI models and repaired experimental structures is not tested for significance.</li>
+<li>
+<p><strong>Required correction</strong> Report p-values and confidence intervals for all key comparisons.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Completeness</li>
+<li><strong>Affected element</strong> Results</li>
+<li><strong>Evidence pointer</strong> Results section "TorX tracks crystallographic resolution"</li>
+<li><strong>Issue</strong> The manuscript states that the correlation between TorX energy and resolution was maintained for T4 lysozyme when restricted to ≤2.5 Å but decreased for SH3 domains. The reason for this difference is not discussed.</li>
+<li>
+<p><strong>Required correction</strong> Add a brief discussion of why the correlation differs between the two protein families.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Discussion</li>
+<li><strong>Evidence pointer</strong> Discussion</li>
+<li><strong>Issue</strong> The final sentence of the discussion, "The final message is simple: repair it first," is informal and not appropriate for a scientific manuscript.</li>
+<li>
+<p><strong>Required correction</strong> Replace with a more formal concluding statement.</p>
+</li>
+<li>
+<p><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript does not provide the actual figures or supplementary tables, which are essential for evaluating the claims. The statistical analysis is incomplete, with some comparisons lacking p-values or confidence intervals. The validation of TorX is insufficient. The benchmark construction is not fully described. These issues must be addressed before the case for FoldX Pro is established.</p>
+</li>
+<li>
+<p><strong>Assessment against Nature-style criteria</strong> </p>
+</li>
+<li>Originality: The observation that AI models have reduced local geometric variability is novel and potentially important. The development of a backbone-flexible FoldX is a new contribution. However, the concept of using fragment-based approaches for structure refinement is not entirely new.</li>
+<li>Scientific importance: The question of whether AI models are suitable for energy calculations is of high importance to the structural biology community. The results, if validated, could have practical implications for protein engineering and design.</li>
+<li>Interdisciplinary readership: The topic is of interest to computational biologists, structural biologists, and protein engineers. The manuscript is written in a way that is largely accessible to these groups, though some methods details are dense.</li>
+<li>Technical soundness: The technical approach is reasonable, but the validation is incomplete. The lack of figures and supplementary data prevents a full assessment. The statistical analysis is not rigorous enough.</li>
+<li>
+<p>Readability for nonspecialists: The abstract and introduction are clear, but the results and methods sections are technical and may be challenging for nonspecialists. The manuscript would benefit from a more accessible summary of the key findings.</p>
+</li>
+<li>
+<p><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The manuscript addresses an important problem and presents a potentially useful tool, but the current evidence is insufficient to fully support the claims. The authors must provide the missing figures and data, strengthen the statistical analysis, and provide a more thorough validation of TorX and the benchmark before the case is established.</p>
+</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

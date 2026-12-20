@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bridging protein and nucleic-acid pockets for structure-based small-molecule design · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Bridging protein and nucleic-acid pockets for structure-based small-molecule design</h1>
+      <div class="meta">Letian Gao; Yi Li; Wenbiao Zhou; Jiahao Chen; Wenjin Wan; Yuxuan Mo; Bing Su; Xing Li; Zhi John Lu</div>
+      <div class="meta muted">
+        
+        <span class="journal">bioRxiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-17
+         · 全文(europepmc)
+         · <a href="https://www.biorxiv.org/content/10.64898/2026.12.16.774698">原文</a>
+      </div>
+      <p class="one-liner">该文提出Nucleic2smol，利用贝叶斯流框架将蛋白质-配体复合物知识迁移到核酸口袋的配体生成，虽对象为核酸，但其结构生成与跨模态蒸馏方法可迁移至蛋白质结构计算，具有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Deep learning methods for structure-based ligand generation are less developed for nucleic acids than for proteins. The scarcity of nucleic-acid-ligand complex structures limits model training, and protein-specific representations hinder the direct application of existing methods to nucleic-acid targets. Here, we present Nucleic2smol, a Bayesian flow-based framework that transfers supervision from protein-ligand complexes to nucleic-acid binding pockets using shared physicochemical descriptors and learns priors for pocket-conditioned generation through cross-modal distillation of simulated electron-density maps. On curated RNA benchmarks, Nucleic2smol outperformed six baseline generators in retrospective reference-ligand recovery, docking performance, drug-likeness, and synthetic accessibility. We then evaluated generated candidates experimentally against two targets. For the Clivia RNA aptamer, the predominant generated scaffold, 2,4-diphenylquinoline, bound the aptamer pocket and reduced cognate dye fluorescence in solution and in cells, with a measured DC50 of 3.3 μM. For the KRAS promoter DNA G-quadruplex, a prioritised candidate reduced thioflavin T fluorescence in a competition assay (DC50, 22.4 μM) and reduced transcription in cells. These results demonstrate that knowledge from protein pockets and ligands can be transferred to support structure-based ligand generation for nucleic acids.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">基于结构的配体生成的深度学习方法在核酸方面的进展不如蛋白质。核酸-配体复合物结构的稀缺限制了模型训练，而蛋白质特异性表示阻碍了现有方法直接应用于核酸靶标。在此，我们提出Nucleic2smol，一种基于贝叶斯流的框架，通过共享物理化学描述符将蛋白质-配体复合物的监督转移到核酸结合口袋，并通过模拟电子密度图的跨模态蒸馏学习口袋条件生成先验。在精选的RNA基准测试中，Nucleic2smol在回顾性参考配体恢复、对接性能、药物相似性和合成可及性方面优于六种基线生成器。随后，我们针对两个靶标对生成的候选物进行了实验评估。对于Clivia RNA适体，主要生成的骨架2,4-二苯基喹啉结合适体口袋，并在溶液和细胞中减少同源染料荧光，测得DC50为3.3 μM。对于KRAS启动子DNA G-四链体，一个优先候选物在竞争实验中减少硫黄素T荧光（DC50，22.4 μM），并在细胞中减少转录。这些结果表明，蛋白质口袋和配体的知识可以转移以支持核酸的结构性配体生成。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Bridging protein and nucleic-acid pockets for structure-based small-molecule design</li>
+<li><strong>作者</strong>：Letian Gao; Yi Li; Wenbiao Zhou; Jiahao Chen; Wenjin Wan; Yuxuan Mo; Bing Su; Xing Li; Zhi John Lu</li>
+<li><strong>单位</strong>：未提供（作者所属机构未在摘要中列出）</li>
+<li><strong>期刊/平台</strong>：bioRxiv（预印本）</li>
+<li><strong>年份</strong>：2026（预印本日期 2026-12-17）</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 实验验证）</li>
+<li><strong>领域</strong>：结构生物学 × 深度学习 × 小分子设计（蛋白质-配体 → 核酸-配体迁移）</li>
+<li><strong>关键词</strong>：structure-based drug design, nucleic acid pockets, Bayesian flow, cross-modal distillation, ligand generation, RNA aptamer, G-quadruplex</li>
+<li><strong>DOI/arXiv 号</strong>：10.64898/2026.12.16.774698</li>
+<li><strong>代码</strong>：https://github.com/Gallo13th/Nucleic2smol</li>
+<li><strong>数据</strong>：https://doi.org/10.5281/zenodo.25277000</li>
+<li><strong>阅读日期</strong>：2026-12-17（预印本发布当日）</li>
+<li><strong>在课题方向中的位置</strong>：该文属于「蛋白质结构相关计算研究 × AI 方法」中<strong>跨靶标迁移</strong>子方向——将蛋白质-配体复合物中学习到的结构-配体关系迁移到核酸靶标（RNA 适配体、DNA G-四链体）的小分子生成。与 AlphaFold 类结构预测不同，本文聚焦<strong>口袋条件的小分子生成</strong>，且通过<strong>跨模态蒸馏（电子密度图）</strong> 实现蛋白质→核酸的知识迁移，是该方向中少见的「蛋白质知识迁移至核酸」工作。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出 Nucleic2smol——一个基于 Bayesian flow 的框架，通过共享理化描述符将蛋白质-配体复合物的监督信号迁移至核酸结合口袋，并利用模拟电子密度图的跨模态蒸馏学习口袋条件生成先验，在 RNA 基准上超越六个基线生成器，且生成分子在 RNA 适配体和 DNA G-四链体两个靶标上经实验验证具有结合与功能活性。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何将蛋白质口袋上成熟的 structure-based ligand generation 方法迁移到核酸靶标（RNA、DNA 非经典结构）？</li>
+<li><strong>为什么重要</strong>：核酸是重要的药物靶标（RNA 适配体、G-四链体、核酶等），但核酸-配体复合物结构数据稀缺，直接训练生成模型不可行；而蛋白质-配体复合物数据丰富，若能迁移知识，可大幅扩展核酸靶标的可药性空间。</li>
+<li><strong>现有方法为何不足</strong>：
+  1. 核酸-配体复合物结构数量远少于蛋白质-配体复合物，监督数据不足；
+  2. 现有蛋白质口袋表示（如原子类型、残基特征）不适用于核酸（磷酸二酯骨架、碱基、糖环的化学特征不同）；
+  3. 直接迁移蛋白质模型到核酸靶标，因表示不匹配而失效。</li>
+<li><strong>精确研究问题（Can ... ?）</strong>：Can a Bayesian flow-based generative model, trained on protein-ligand complexes and distilled through simulated electron-density maps, transfer sufficient physicochemical knowledge to generate valid, drug-like, and experimentally bindable small molecules for nucleic-acid pockets?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文摘要及该领域公开知识构建，标注「经外部核验」的部分为领域公认事实，其余为「仅本文框架」。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 蛋白质口袋条件生成（早期）</td>
+<td>基于片段的对接生长（如 FlexX）、药效团模型</td>
+<td>可解释、计算快</td>
+<td>依赖打分函数、搜索空间有限</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>2. 深度学习生成（蛋白质）</td>
+<td>Pocket-based VAE、GNN-based（如 Pocket2Mol、TargetDiff）、Flow-based（如 FlowMol）</td>
+<td>生成新颖结构、条件可控</td>
+<td>表示依赖蛋白质残基类型，难以迁移至核酸</td>
+<td>本文的起点</td>
+</tr>
+<tr>
+<td>3. 跨靶标迁移尝试</td>
+<td>迁移学习、域自适应</td>
+<td>利用蛋白质数据</td>
+<td>表示不匹配、数据稀缺仍限制</td>
+<td>本文要解决的问题</td>
+</tr>
+<tr>
+<td>4. 本文方法</td>
+<td>Nucleic2smol：Bayesian flow + 共享理化描述符 + 电子密度图跨模态蒸馏</td>
+<td>蛋白质→核酸知识迁移、无需核酸-配体复合物训练数据</td>
+<td>依赖模拟电子密度图质量、实验验证范围有限</td>
+<td><strong>本文位置</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>该脉络中阶段 1-2 为「经外部核验」的领域公认发展；阶段 3-4 为「仅本文框架」的定位描述。</p>
+</blockquote>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核酸-配体复合物结构数据稀缺</td>
+<td>无法直接训练核酸靶标的生成模型</td>
+<td>实验测定核酸-配体共晶结构难度高、数量少</td>
+<td>Abstract：「The scarcity of nucleic-acid-ligand complex structures limits model training」</td>
+</tr>
+<tr>
+<td>蛋白质表示不适用于核酸</td>
+<td>现有模型无法直接应用于核酸靶标</td>
+<td>蛋白质残基类型、原子特征与核酸（碱基、糖、磷酸）不同</td>
+<td>Abstract：「protein-specific representations hinder the direct application of existing methods to nucleic-acid targets」</td>
+</tr>
+<tr>
+<td>跨靶标知识迁移困难</td>
+<td>蛋白质模型在核酸上失效</td>
+<td>缺乏共享的表示桥梁</td>
+<td>Abstract：「shared physicochemical descriptors」作为解决方案提出</td>
+</tr>
+<tr>
+<td>生成分子缺乏实验验证</td>
+<td>多数生成模型仅做计算评估</td>
+<td>实验成本高、周期长</td>
+<td>本文对两个靶标做了实验验证（Clivia RNA aptamer、KRAS G-quadruplex），见 Abstract</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>Nucleic2smol 是一个 Bayesian flow-based 生成框架，包含两个关键设计：
+- <strong>共享理化描述符</strong>：将蛋白质和核酸口袋统一表示为物理化学描述符（而非残基类型），使蛋白质-配体复合物的监督信号可以迁移到核酸口袋；
+- <strong>跨模态蒸馏</strong>：通过模拟电子密度图（simulated electron-density maps）学习口袋条件生成的先验，将蛋白质口袋的结构信息以电子密度形式蒸馏到生成模型中。</p>
+<h3>2) 核心洞察</h3>
+<p>[Analysis] 本文的核心洞察在于：<strong>蛋白质和核酸口袋虽然化学组成不同，但在物理化学层面（静电、疏水、氢键供受体、形状互补性）是共享的</strong>。因此，与其强行统一残基表示，不如退回到更底层的理化描述符，让模型在「物理化学空间」中学习口袋-配体互补性，从而天然地跨越蛋白质→核酸的靶标类型鸿沟。电子密度图作为跨模态蒸馏的媒介，进一步将三维结构信息转化为模型可学习的连续表示，弥补了核酸数据稀缺的问题。</p>
+<h3>3) 可能的普适教训</h3>
+<p>[Analysis] 一个可迁移的普适教训是：<strong>当目标域数据稀缺时，不要试图在「表示层」强行统一，而应在「物理层」寻找共享的底层描述</strong>。对于蛋白质结构相关计算研究，这意味着：当面对新靶标类型（如核酸、脂质、糖类）时，优先考虑物理化学描述符（静电、疏水、形状）而非生物聚合物的残基类型，可以最大化利用已有蛋白质数据的监督信号。</p>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：核酸口袋的三维结构（如 RNA 适配体、DNA G-四链体的实验或预测结构）；蛋白质-配体复合物结构（训练阶段）</li>
+<li><strong>输出</strong>：口袋条件的小分子 3D 结构（生成分子）</li>
+<li><strong>模块</strong>：
+  1. <strong>共享理化描述符编码器</strong>：将蛋白质/核酸口袋统一编码为理化特征
+  2. <strong>Bayesian flow 生成模型</strong>：在口袋条件下生成小分子原子坐标和类型
+  3. <strong>跨模态蒸馏模块</strong>：利用模拟电子密度图将蛋白质结构知识蒸馏到生成先验</li>
+<li><strong>训练</strong>：在蛋白质-配体复合物上训练，通过共享描述符和电子密度蒸馏迁移至核酸口袋</li>
+<li><strong>工具</strong>：未提供（推测使用 PyTorch 等深度学习框架，但摘要未说明）</li>
+<li><strong>反馈回路</strong>：未提供（摘要未描述生成-评估-再训练的闭环）</li>
+<li><strong>假设</strong>：
+  1. 蛋白质和核酸口袋在理化描述符层面共享足够信息；
+  2. 模拟电子密度图能有效编码口袋-配体互补性；
+  3. 蛋白质-配体复合物中学习的理化互补性可迁移至核酸-配体相互作用。</li>
+</ul>
+<p><strong>文字流程</strong>：
+1. 收集蛋白质-配体复合物结构，提取口袋并计算共享理化描述符；
+2. 对每个复合物模拟电子密度图，作为跨模态蒸馏的监督信号；
+3. 训练 Bayesian flow 模型：以口袋理化描述符 + 电子密度图为条件，生成配体原子坐标和类型；
+4. 推理阶段：输入核酸口袋结构 → 计算理化描述符 → 生成候选小分子；
+5. 对生成分子进行 docking、drug-likeness、synthetic accessibility 评估；
+6. 对优先候选进行实验验证（RNA 适配体、G-四链体）。</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共享理化描述符编码器</td>
+<td>将蛋白质/核酸口袋统一编码为理化特征</td>
+<td>蛋白质残基表示不适用于核酸，需统一表示桥梁</td>
+<td>输入：口袋原子坐标+类型；输出：理化特征向量</td>
+<td>Abstract：「shared physicochemical descriptors」</td>
+<td>[预期] 移除后模型无法处理核酸口袋，迁移失败</td>
+</tr>
+<tr>
+<td>Bayesian flow 生成模型</td>
+<td>在口袋条件下生成小分子 3D 结构</td>
+<td>生成模型需处理连续坐标和离散类型的联合分布</td>
+<td>输入：口袋条件特征；输出：小分子原子坐标+类型</td>
+<td>Abstract：「Bayesian flow-based framework」</td>
+<td>[预期] 移除后无生成能力</td>
+</tr>
+<tr>
+<td>跨模态蒸馏模块</td>
+<td>通过模拟电子密度图学习口袋条件生成先验</td>
+<td>弥补核酸数据稀缺，将蛋白质结构知识迁移</td>
+<td>输入：模拟电子密度图；输出：生成先验参数</td>
+<td>Abstract：「cross-modal distillation of simulated electron-density maps」</td>
+<td>[预期] 移除后生成质量下降，核酸靶标性能可能显著降低</td>
+</tr>
+<tr>
+<td>评估管线（docking、drug-likeness、SA）</td>
+<td>筛选生成分子</td>
+<td>生成分子需满足可成药性和可合成性</td>
+<td>输入：生成分子；输出：评估分数</td>
+<td>Abstract：「docking performance, drug-likeness, and synthetic accessibility」</td>
+<td>[预期] 移除后无法筛选优先候选，实验验证效率降低</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：摘要未提供消融实验数据，所有「移除后影响」均为 [预期] 而非实测。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<blockquote>
+<p>摘要未提供具体公式。以下基于 Bayesian flow 和跨模态蒸馏的通用框架给出理解性说明，标注为 [Analysis]。</p>
+</blockquote>
+<p><strong>不适用</strong>（基于提供的摘要文本，未包含任何数学公式或符号定义）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<h3>数据集/群体、规模、指标、基线、预算、评测协议</h3>
+<ul>
+<li><strong>数据集</strong>：未提供具体规模（摘要仅提及「curated RNA benchmarks」）</li>
+<li><strong>靶标</strong>：Clivia RNA aptamer；KRAS promoter DNA G-quadruplex</li>
+<li><strong>指标</strong>：reference-ligand recovery、docking performance、drug-likeness、synthetic accessibility</li>
+<li><strong>基线</strong>：6 个 baseline generators（具体名称未提供）</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>oracle 输入</strong>：未提供（推测为口袋结构）</li>
+<li><strong>评测协议</strong>：回顾性 reference-ligand recovery + docking + 实验验证（荧光竞争实验、细胞实验）</li>
+</ul>
+<h3>实验列表</h3>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>回顾性基准评估</td>
+<td>Nucleic2smol 在 RNA 基准上优于基线</td>
+<td>与 6 个 baseline generators 对比</td>
+<td>在 reference-ligand recovery、docking、drug-likeness、SA 上均优于基线</td>
+<td>方法在计算指标上有效</td>
+<td>未说明统计显著性、未提供具体数值</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>Clivia RNA aptamer 结合实验</td>
+<td>生成分子能结合 RNA 适配体</td>
+<td>2,4-diphenylquinoline 为主要生成骨架</td>
+<td>结合适配体口袋，降低染料荧光（DC50 = 3.3 μM）</td>
+<td>生成分子具有实验可验证的结合活性</td>
+<td>仅验证了一个骨架，未验证其他生成分子</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>KRAS G-四链体竞争实验</td>
+<td>生成分子能结合 DNA G-四链体</td>
+<td>优先候选分子</td>
+<td>降低 thioflavin T 荧光（DC50 = 22.4 μM），降低细胞转录</td>
+<td>生成分子对 G-四链体有功能活性</td>
+<td>仅一个候选，未做正交验证</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>细胞实验</td>
+<td>生成分子在细胞内有效</td>
+<td>Clivia aptamer 细胞实验</td>
+<td>降低染料荧光</td>
+<td>细胞内活性</td>
+<td>未提供细胞系、浓度范围等细节</td>
+<td>Abstract</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文解决的是<strong>核酸口袋条件的小分子生成</strong>，而非蛋白质靶标；方法训练依赖蛋白质-配体复合物，但应用目标是核酸。</li>
+<li><strong>oracle/真值输入</strong>：训练阶段使用蛋白质-配体复合物结构；推理阶段使用核酸口袋结构。未说明核酸口袋结构来源（实验或预测）。</li>
+<li><strong>端到端状态</strong>：从口袋结构到生成分子是端到端的，但生成分子需经过 docking 和实验验证，并非直接可用药物。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：依赖蛋白质-配体复合物数据库（具体来源未说明）。</li>
+<li><strong>模型依赖</strong>：依赖 Bayesian flow 框架和模拟电子密度图的质量。</li>
+<li><strong>最难情形</strong>：仅验证了两个靶标（一个 RNA 适配体、一个 DNA G-四链体），且各验证了一个分子；未覆盖更广泛的核酸靶标类型（如核酶、RNA 调控元件等）。</li>
+<li><strong>群体/领域边界</strong>：结论仅适用于核酸口袋的小分子生成，不能外推至其他靶标类型；实验验证仅限体外和细胞水平，无动物实验。</li>
+<li><strong>不确定性</strong>：DC50 值（3.3 μM、22.4 μM）为单一实验条件下的测量值，未提供重复次数和误差范围。</li>
+</ul>
+<p><strong>有边界的复述</strong>：Nucleic2smol 在 curated RNA benchmarks 上优于 6 个基线生成器，并在两个核酸靶标（Clivia RNA aptamer、KRAS G-quadruplex）上通过实验验证了生成分子的结合和功能活性，但验证范围限于两个靶标各一个分子，且未提供统计细节和泛化性证据。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<blockquote>
+<p>基于提供的摘要文本，作者未明确列出局限性。以下为摘要中可推断的约束，标注为「作者提及的相关约束」而非正式局限。</p>
+</blockquote>
+<p><strong>在提供的材料中未发现作者明确承认的局限。</strong></p>
+<h3>作者提及的相关约束（非正式局限）</h3>
+<table>
+<thead>
+<tr>
+<th>约束</th>
+<th>具体表现</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据稀缺</td>
+<td>摘要明确提到核酸-配体复合物结构稀缺是问题背景</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>表示不匹配</td>
+<td>蛋白质特定表示阻碍直接迁移</td>
+<td>Abstract</td>
+</tr>
+<tr>
+<td>实验验证范围有限</td>
+<td>仅验证了两个靶标各一个分子</td>
+<td>Abstract</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准评估仅报告「优于 6 个基线」而未提供具体数值</td>
+<td>可能选择性报告；基线选择可能偏向于弱基线</td>
+<td>无法判断实际提升幅度和统计显著性</td>
+<td>要求提供完整基准表、效应量和置信区间</td>
+<td>Abstract 未提供数值</td>
+</tr>
+<tr>
+<td>实验验证仅各一个分子</td>
+<td>可能为「cherry-picking」最成功案例</td>
+<td>无法评估生成分子的整体成功率</td>
+<td>要求提供所有测试分子的通过率</td>
+<td>Abstract 仅提及「predominant scaffold」和「prioritised candidate」</td>
+</tr>
+<tr>
+<td>模拟电子密度图的质量未讨论</td>
+<td>模拟图与实验图的差异可能影响迁移效果</td>
+<td>电子密度图是跨模态蒸馏的核心媒介</td>
+<td>对比模拟图与实验图的生成性能</td>
+<td>Abstract 仅提及「simulated」</td>
+</tr>
+<tr>
+<td>未报告消融实验</td>
+<td>无法判断共享理化描述符和电子密度蒸馏各自的贡献</td>
+<td>方法设计的核心 claim 缺乏消融支撑</td>
+<td>要求提供消融实验（去除描述符/蒸馏模块）</td>
+<td>Abstract 未提及消融</td>
+</tr>
+<tr>
+<td>核酸靶标类型有限</td>
+<td>仅 RNA 适配体和 DNA G-四链体，未覆盖其他核酸结构</td>
+<td>泛化性存疑</td>
+<td>在更多核酸靶标类型上测试</td>
+<td>Abstract 仅提及两个靶标</td>
+</tr>
+<tr>
+<td>未报告计算成本</td>
+<td>生成效率未知</td>
+<td>实际应用可行性存疑</td>
+<td>要求提供推理时间和硬件配置</td>
+<td>Abstract 未提及</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<table>
+<thead>
+<tr>
+<th>可迁移知识</th>
+<th>类型</th>
+<th>如何迁移至本课题（蛋白质结构相关计算研究 × AI/物理模拟）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>共享理化描述符作为跨靶标桥梁</strong></td>
+<td>概念/方法</td>
+<td>在处理非标准靶标（如核酸、修饰氨基酸、脂质）时，放弃残基类型表示，改用静电、疏水、氢键等理化描述符，可最大化利用蛋白质数据</td>
+</tr>
+<tr>
+<td><strong>跨模态蒸馏（电子密度图）弥补数据稀缺</strong></td>
+<td>方法</td>
+<td>当目标域数据不足时，可通过模拟物理量（电子密度、静电势、溶剂可及性）作为中间表示，将源域知识蒸馏到目标域</td>
+</tr>
+<tr>
+<td><strong>Bayesian flow 用于口袋条件生成</strong></td>
+<td>方法</td>
+<td>Bayesian flow 可处理连续坐标+离散类型的联合分布，适用于小分子 3D 生成；可迁移至蛋白质口袋的构象生成或侧链打包</td>
+</tr>
+<tr>
+<td><strong>回顾性 reference-ligand recovery 作为评估协议</strong></td>
+<td>实验设计</td>
+<td>在缺乏实验数据时，可用已知配体的恢复率作为生成模型的代理指标</td>
+</tr>
+<tr>
+<td><strong>实验验证的「先计算筛选、后实验验证」流程</strong></td>
+<td>实验设计</td>
+<td>从生成分子中优先选择可合成、类药的候选进行实验验证，降低实验成本</td>
+</tr>
+<tr>
+<td><strong>蛋白质→核酸的知识迁移范式</strong></td>
+<td>概念</td>
+<td>反向迁移（核酸→蛋白质）或扩展到其他靶标类型（糖类、脂质）时，可借鉴此范式</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：Pocket2Mol、TargetDiff、FlowMol 等蛋白质口袋条件生成方法（本文的蛋白质侧基线）；这些方法均依赖蛋白质残基表示，本文通过理化描述符扩展至核酸。</li>
+<li><strong>组合方向</strong>：与 AlphaFold 3 的核酸-配体复合物预测能力结合——AlphaFold 3 可预测核酸-小分子复合物结构，为 Nucleic2smol 提供更多核酸口袋结构作为训练/推理输入。</li>
+<li><strong>冲突/差异</strong>：与直接使用蛋白质-配体数据训练后「硬迁移」到核酸的方法不同，本文通过理化描述符和电子密度蒸馏实现「软迁移」，避免表示不匹配问题。</li>
+<li><strong>可迁移领域</strong>：分子对接（AutoDock Vina、Glide）的打分函数可受益于理化描述符的统一表示；MD 模拟的力场参数化可借鉴「共享理化描述符」思想处理非标准残基。</li>
+<li><strong>候选方向（未验证）</strong>：将本文的跨模态蒸馏思想应用于「蛋白质构象采样」——用电子密度图作为中间表示，将实验结构知识蒸馏到构象生成模型中。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>名称</th>
+<th>来源局限/观察</th>
+<th>核心假设</th>
+<th>相对本文的增量</th>
+<th>初步方法</th>
+<th>验证方式</th>
+<th>可能的失败模式</th>
+<th>创新状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>反向迁移：核酸→蛋白质口袋生成</strong></td>
+<td>本文仅验证蛋白质→核酸迁移</td>
+<td>理化描述符的共享性是对称的，核酸数据也可增强蛋白质口袋生成</td>
+<td>验证迁移方向的可逆性</td>
+<td>在核酸-配体复合物上训练，在蛋白质口袋上测试</td>
+<td>与蛋白质专用生成器对比 reference-ligand recovery</td>
+<td>核酸数据量过少，迁移增益有限</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>电子密度图蒸馏用于蛋白质构象采样</strong></td>
+<td>本文用电子密度图蒸馏口袋-配体互补性</td>
+<td>电子密度图可编码蛋白质构象状态，蒸馏后可增强构象采样</td>
+<td>将跨模态蒸馏从配体生成扩展到构象采样</td>
+<td>用模拟电子密度图作为中间表示，训练构象生成模型</td>
+<td>与 MD 模拟采样的构象分布对比</td>
+<td>电子密度图分辨率不足以区分近邻构象</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>理化描述符统一的对接打分函数</strong></td>
+<td>本文用理化描述符统一口袋表示</td>
+<td>统一描述符可提升跨靶标对接打分精度</td>
+<td>将生成模型的表示思想迁移至打分函数</td>
+<td>用理化描述符替代残基类型作为打分函数输入</td>
+<td>在蛋白质和核酸对接基准上对比</td>
+<td>描述符信息量不足，打分精度下降</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>G-四链体选择性生成</strong></td>
+<td>本文仅验证了一个 G-四链体候选</td>
+<td>理化描述符可编码 G-四链体特有的静电特征，实现选择性生成</td>
+<td>从「生成可结合分子」到「生成选择性分子」</td>
+<td>在描述符中加入 G-四链体拓扑特征</td>
+<td>对比不同 G-四链体和非 G-4 靶标的选择性</td>
+<td>选择性特征难以用描述符编码</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>实验验证扩展：更多核酸靶标类型</strong></td>
+<td>本文仅验证 RNA 适配体和 DNA G-四链体</td>
+<td>方法可泛化至核酶、RNA 调控元件等</td>
+<td>扩展实验验证范围</td>
+<td>在 3-5 种新核酸靶标上测试生成分子</td>
+<td>结合实验 + 功能实验</td>
+<td>泛化失败，仅对特定核酸类型有效</td>
+<td>unverified</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p><strong>证据与来源规则说明</strong>：本 Card 所有「作者主张」均基于提供的 Abstract 文本；标注 [Analysis] 的内容为基于摘要的推理分析，不视为作者主张。摘要未提供的信息（如具体数值、消融实验、统计细节）均标注为「未提供」或「Not assessable」。</p>
+</blockquote></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided for evaluation</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present Nucleic2smol, a Bayesian flow-based framework for structure-based small-molecule generation targeting nucleic-acid pockets. The method transfers supervision from protein-ligand complexes using shared physicochemical descriptors and cross-modal distillation of simulated electron-density maps. On curated RNA benchmarks, the method reportedly outperforms six baseline generators across multiple metrics. Experimental validation is reported for two targets: a Clivia RNA aptamer (2,4-diphenylquinoline scaffold, DC50 3.3 μM) and the KRAS promoter DNA G-quadruplex (DC50 22.4 μM, reduced transcription in cells).</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods, or supplementary data provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, methods description, benchmark details, baseline definitions, docking protocols, experimental procedures, raw data, statistical analyses, compound characterization data, and code/software validation details</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract describes a potentially interesting approach to a genuine gap in structure-based ligand generation, namely the relative neglect of nucleic-acid targets. The core idea of transferring protein-derived supervision to nucleic-acid pockets through shared physicochemical descriptors is plausible and could be of interest to the computational drug-design community. However, the abstract alone provides insufficient detail to assess the technical soundness of the method, the validity of the benchmark comparisons, or the robustness of the experimental claims. The experimental results, while encouraging, are presented with minimal context and no statistical or methodological detail. The case for the central claim, that protein knowledge can be effectively transferred to support nucleic-acid ligand generation, is not fully established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational chemists and medicinal chemists working on structure-based drug design, particularly those interested in RNA-targeting small molecules, G-quadruplex ligands, and the application of generative models to non-protein targets. Researchers developing deep learning methods for molecular generation would also be interested in the methodological contribution, especially the cross-modal distillation approach and the use of shared physicochemical descriptors.</li>
+<li><strong>Major strengths</strong> The problem addressed is genuine and timely, as nucleic-acid targets are underrepresented in structure-based generative modeling. The proposed solution, transferring supervision from protein-ligand complexes, is conceptually appealing and potentially generalizable. The inclusion of experimental validation for two distinct nucleic-acid targets, including a cellular assay, strengthens the practical relevance of the work beyond purely computational benchmarks.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> "Nucleic2smol outperformed six baseline generators in retrospective reference-ligand recovery, docking performance, drug-likeness, and synthetic accessibility"</li>
+<li><strong>Evidence pointer</strong> "curated RNA benchmarks" (location not provided)</li>
+<li><strong>Concern</strong> The abstract reports superior performance over six baselines across four metrics but provides no information on the benchmark composition, the identity of the baselines, the evaluation protocols, or the statistical significance of the reported improvements. Without this information, the claim of outperformance cannot be evaluated.</li>
+<li><strong>Why it matters</strong> Benchmark claims in generative modeling are highly sensitive to dataset selection, baseline implementation, and evaluation metrics. If the baselines are weak or the benchmarks are narrow, the reported improvements may not reflect genuine advances.</li>
+<li><strong>Resolution test</strong> Provide full benchmark details, including dataset composition, baseline versions and hyperparameters, evaluation protocols, and measures of variance or statistical significance.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Experimental evidence</li>
+<li><strong>Claim pointer</strong> "the predominant generated scaffold, 2,4-diphenylquinoline, bound the aptamer pocket and reduced cognate dye fluorescence in solution and in cells, with a measured DC50 of 3.3 μM"</li>
+<li><strong>Evidence pointer</strong> "Clivia RNA aptamer" (location not provided)</li>
+<li><strong>Concern</strong> The abstract reports a DC50 of 3.3 μM for the aptamer binder but provides no experimental details, such as the binding assay used, the nature of the fluorescence readout, the controls employed, or the number of replicates. The cellular data are mentioned without any description of the cell system or the assay conditions.</li>
+<li><strong>Why it matters</strong> Without experimental detail, it is impossible to assess whether the observed fluorescence reduction reflects specific binding to the intended pocket or could arise from non-specific effects, aggregation, or assay artifacts. The DC50 value is meaningless without knowledge of the assay conditions and error estimates.</li>
+<li><strong>Resolution test</strong> Provide full experimental methods, including assay protocols, controls, replicate numbers, error estimates, and, where applicable, orthogonal binding validation such as ITC, NMR, or crystallography.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Experimental evidence</li>
+<li><strong>Claim pointer</strong> "a prioritised candidate reduced thioflavin T fluorescence in a competition assay (DC50, 22.4 μM) and reduced transcription in cells"</li>
+<li><strong>Evidence pointer</strong> "KRAS promoter DNA G-quadruplex" (location not provided)</li>
+<li><strong>Concern</strong> The G-quadruplex data are presented with even less detail than the aptamer data. The competition assay is not described, the identity of the prioritised candidate is not given, and the cellular transcription assay is mentioned without any context. The DC50 of 22.4 μM is reported without error estimates.</li>
+<li><strong>Why it matters</strong> G-quadruplex ligands are prone to non-specific DNA binding and aggregation artifacts. Without detailed assay descriptions and appropriate controls, the claim of specific G-quadruplex binding and functional activity cannot be assessed.</li>
+<li><strong>Resolution test</strong> Provide full experimental details, including compound identity, assay protocols, controls, replicate numbers, and statistical analysis. Ideally, include orthogonal validation of G-quadruplex binding.</li>
+<li><strong>Concern ID</strong> R1-M4</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological description</li>
+<li><strong>Claim pointer</strong> "a Bayesian flow-based framework that transfers supervision from protein-ligand complexes to nucleic-acid binding pockets using shared physicochemical descriptors and learns priors for pocket-conditioned generation through cross-modal distillation of simulated electron-density maps"</li>
+<li><strong>Evidence pointer</strong> Abstract only (location not provided)</li>
+<li><strong>Concern</strong> The methodological description is too brief to understand what is actually being proposed. The terms "Bayesian flow-based framework," "shared physicochemical descriptors," and "cross-modal distillation of simulated electron-density maps" are introduced without definition or context. It is unclear how the transfer of supervision is implemented, what the priors are, or how the electron-density maps are simulated and used.</li>
+<li><strong>Why it matters</strong> The methodological novelty is a central part of the claimed contribution. If the method cannot be understood from the abstract, and the full manuscript is not available for review, the technical contribution cannot be evaluated.</li>
+<li><strong>Resolution test</strong> Provide a detailed methods section that explains the framework architecture, the training procedure, the nature of the shared descriptors, and the role of the simulated electron-density maps.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Benchmark description</li>
+<li><strong>Evidence pointer</strong> "curated RNA benchmarks" (location not provided)</li>
+<li><strong>Issue</strong> The term "curated RNA benchmarks" is vague. It is unclear whether these are existing public benchmarks or newly created datasets, and what types of RNA targets are included.</li>
+<li><strong>Required correction</strong> Specify the benchmark datasets, their sources, and the criteria used for curation.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Code and data availability</li>
+<li><strong>Evidence pointer</strong> Zenodo DOI and GitHub URL in footnotes</li>
+<li><strong>Issue</strong> The abstract mentions a GitHub repository and a Zenodo DOI, but it is not stated whether the code, data, and trained models are fully accessible and documented.</li>
+<li><strong>Required correction</strong> State explicitly what is available in the repository, including code, data, and model checkpoints, and confirm that the Zenodo record contains the full supporting data.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Metric selection</li>
+<li><strong>Affected element</strong> Evaluation metrics</li>
+<li><strong>Evidence pointer</strong> "reference-ligand recovery, docking performance, drug-likeness, and synthetic accessibility" (location not provided)</li>
+<li><strong>Issue</strong> The choice of metrics is reasonable but the abstract does not explain why these particular metrics were chosen or whether additional metrics, such as binding affinity prediction or 3D similarity, were considered.</li>
+<li><strong>Required correction</strong> Justify the metric selection and consider reporting additional metrics that are relevant to nucleic-acid ligand design.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Compound characterization</li>
+<li><strong>Affected element</strong> Experimental compounds</li>
+<li><strong>Evidence pointer</strong> "2,4-diphenylquinoline" and "a prioritised candidate" (location not provided)</li>
+<li><strong>Issue</strong> The abstract does not state whether the tested compounds were synthesized and characterized, or whether they were obtained from commercial sources. Purity and identity data are not mentioned.</li>
+<li><strong>Required correction</strong> Provide compound source, purity, and characterization data for all experimentally tested compounds.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of outperforming six baselines across four metrics is unsupported without benchmark details and statistical analysis.</li>
+<li>The experimental claims for both the aptamer and the G-quadruplex are unsupported without assay descriptions, controls, and replicate data.</li>
+<li>The methodological claims regarding the Bayesian flow framework and cross-modal distillation are not assessable from the abstract alone.</li>
+<li>The claim that "knowledge from protein pockets and ligands can be transferred" is a reasonable hypothesis but is not established as a general principle from the two examples presented.</li>
+<li>The DC50 values are reported without error estimates or context, making them uninterpretable as presented.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

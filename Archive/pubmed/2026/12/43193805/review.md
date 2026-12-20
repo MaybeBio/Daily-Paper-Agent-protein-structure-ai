@@ -1,0 +1,75 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no full manuscript, figures, tables, or code repository were provided for verification
+- **Shared manuscript claim summary** The authors present TrajMapQuick, a lightweight Python tool for molecular dynamics trajectory map analysis and visualization, claiming a >5x improvement in speed, usability, and throughput over the existing TrajMap.py tool, with a global CLI (tmq) and four subcommands (shift, hotspot, diff, average), an interactive Python API, and automated detection of peak fluctuation regions.
+- **Visible evidence base** Abstract text only; no performance benchmarks, code, documentation, or comparative data are included
+- **Missing materials affecting confidence** Full manuscript, benchmark datasets, code repository contents, installation instructions, usage examples, and any quantitative comparison with TrajMap.py
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful tool that addresses a real limitation in MD trajectory analysis, but the evidence provided is insufficient to evaluate the core claims of performance improvement, usability, and functionality. The >5x speed claim is presented without any supporting data, and the abstract does not include enough detail to assess the tool's design, correctness, or practical value.
+- **Who would be interested in the results, and why** Computational biophysicists, molecular dynamics practitioners, and bioinformatics tool developers who routinely analyze protein conformational dynamics and seek faster, more user-friendly alternatives to existing trajectory map tools. The tool's focus on automated hotspot detection and CLI-based workflow would appeal to researchers handling large MD datasets.
+- **Major strengths** The tool addresses a clearly identified gap in the existing TrajMap.py workflow, specifically slow parsing, manual file editing, and lack of a CLI. The proposed design with a global command and subcommands is sensible and likely to improve user experience. The open-source MIT license and public repository availability are positive for community adoption.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims a ">5x improvement in speed, usability, and throughput of TrajMapQuick compared to TrajMap.py."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The performance claim is stated without any quantitative data, benchmark methodology, or comparison details. No metrics such as wall-clock time, memory usage, or dataset sizes are provided.
+  - **Why it matters** A quantitative performance claim is the central selling point of the tool. Without reproducible benchmarks, the claim cannot be verified, and the scientific community cannot assess whether the tool delivers its promised advantage.
+  - **Resolution test** Provide a benchmark section in the full manuscript with clear methodology, including dataset specifications, hardware, software versions, and raw timing data for both TrajMap.py and TrajMapQuick across multiple test cases.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The abstract states that the hotspot subcommand "allows the user to detect regions of peak fluctuations in their proteins in an automated way."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The algorithm or criteria used to define "peak fluctuations" is not described. It is unclear whether this is a threshold-based method, a statistical approach, or a heuristic, and how it compares to established methods.
+  - **Why it matters** Automated detection of biologically relevant regions is a key feature. Without a clear definition of the detection algorithm and its validation, users cannot interpret the output or trust its biological relevance.
+  - **Resolution test** Describe the hotspot detection algorithm in detail, including any parameters, thresholds, and validation against known protein functional regions or experimental data.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Reproducibility
+  - **Claim pointer** The abstract states that TrajMapQuick "operates via a global command (tmq), passed to subcommands on the CLI, to control the whole pipeline from trajectory loading to visualization of plots."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No usage examples, command syntax, or input/output specifications are provided. The abstract does not clarify the required input formats, dependencies, or system requirements.
+  - **Why it matters** Reproducibility and adoption depend on clear documentation. Without concrete usage details, potential users cannot evaluate whether the tool fits their workflow or attempt to run it.
+  - **Resolution test** Include a usage section in the full manuscript with example commands, input file formats, output descriptions, and a minimal working example with expected results.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The phrase "postmolecular dynamics (MD) analyses" is awkward and potentially confusing, as "postmolecular" is not a standard term.
+  - **Required correction** Replace with "post-molecular dynamics (MD) analyses" or rephrase to "analyses following molecular dynamics simulations."
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Tool availability
+  - **Evidence pointer** Abstract, last sentence
+  - **Issue** The repository URL is provided, but there is no mention of versioning, release status, or whether the code has been tested on multiple platforms.
+  - **Required correction** Add a statement about the software version, supported operating systems, and any known limitations or dependencies.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Comparison rigor
+  - **Affected element** Performance claim
+  - **Evidence pointer** Abstract, ">5x improvement" statement
+  - **Issue** The comparison is only against TrajMap.py, but no context is given for how representative this baseline is or whether other tools exist that could serve as additional benchmarks.
+  - **Required correction** Acknowledge the scope of comparison and, if applicable, mention other trajectory analysis tools in the full manuscript for broader context.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (performance claim without data), R1-M2 (hotspot detection algorithm undefined), R1-M3 (lack of usage documentation)
+- **Assessment against Nature-style criteria** 
+  - Originality: Moderate. The tool addresses a practical gap but does not introduce a fundamentally new analytical concept; it improves an existing method.
+  - Scientific importance: Moderate. Faster and more user-friendly tools for MD analysis are valuable, but the abstract does not demonstrate a new scientific capability or insight.
+  - Interdisciplinary readership: Limited. The tool is specific to computational biophysics and MD practitioners; broader appeal is not evident from the abstract.
+  - Technical soundness: Not assessable from the abstract. The core algorithm and performance claims lack supporting evidence.
+  - Readability for nonspecialists: The abstract is generally clear but uses domain-specific terms without sufficient context for a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a promising tool concept, but the central performance claim and key functional features are unsubstantiated. A full manuscript with benchmarks, algorithm details, and usage documentation is required before the case can be assessed.
+
+## Risk / unsupported claims
+- The >5x improvement in speed, usability, and throughput is unsupported by any quantitative data.
+- The automated hotspot detection capability is described but not defined or validated.
+- The claim of "lightweight" and "interactive interface" is not substantiated with technical details.
+- The overall utility and practical benefit to the MD community cannot be evaluated without the full manuscript and code repository.
