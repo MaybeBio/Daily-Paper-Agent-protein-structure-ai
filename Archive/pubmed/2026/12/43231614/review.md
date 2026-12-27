@@ -1,0 +1,85 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no figures, tables, methods, or supplementary material were provided
+- **Shared manuscript claim summary** The authors compare AlphaFold 3 single-structure predictions, AlphaFold 2 subsampling, discrete molecular dynamics (DMD), and explicit-solvent MD for the 96-residue N-terminal RNA recognition motif of human U1A and its I83K variant. They report that static deep-learning predictions are nearly identical for WT and I83K, whereas DMD and explicit-solvent MD reveal mutation-sensitive local structural responses, including energetic destabilization, conformational diversity, secondary-structure redistribution, and altered solvent access.
+- **Visible evidence base** Abstract text only; no figures, tables, methods details, or statistical analyses are available
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods descriptions, force field parameters, simulation protocols, convergence criteria, statistical analyses, and any supporting information
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting comparison between static deep-learning structure prediction and dynamics-based approaches for detecting mutation-induced perturbations. The central observation that AlphaFold 3 and AlphaFold 2 produce nearly identical WT and I83K models while DMD and explicit-solvent MD reveal differential responses is conceptually valuable. However, the abstract alone provides insufficient detail to evaluate the robustness of the simulations, the statistical significance of the reported differences, or the generalizability of the conclusions. The claim that static predictions are "insensitive" to the mutation is plausible but requires more rigorous demonstration than the abstract can provide.
+- **Who would be interested in the results, and why** Researchers in computational biophysics, protein engineering, and structural biology would be interested in this comparison because it addresses a practical limitation of deep-learning structure predictors. Those who use AlphaFold for variant effect prediction or protein design would benefit from understanding when static predictions may miss mutation-induced conformational or energetic changes. The work also speaks to the broader community interested in benchmarking AI-based structure prediction against physics-based simulation methods.
+- **Major strengths** The study addresses a timely and practically important question about the limits of deep-learning structure prediction. The comparison across multiple methods (AlphaFold 3, AlphaFold 2 subsampling, DMD, explicit-solvent MD) is comprehensive in scope. The use of a well-defined model system (U1A RRM domain) with a specific buried ionizable mutation (I83K) provides a clear test case. The observation that dynamics-based methods capture mutation-sensitive responses that static predictions miss is potentially impactful.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract claims that "the Medusa force field assigns the predicted I83K model a potential energy significantly higher than that of WT" after identical short DMD relaxations.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The abstract reports a "significantly higher" potential energy for I83K but provides no statistical details, no error estimates, no information on the number of independent relaxations, and no description of how significance was assessed. A single energy comparison between two structures without replicates or uncertainty quantification cannot support the claim of significance.  
+  - **Why it matters** The energetic comparison is a central piece of evidence that static predictions are insensitive to the mutation. If this comparison is not statistically robust, the core conclusion is weakened.  
+  - **Resolution test** Provide the number of independent DMD relaxations, the mean and standard deviation of potential energies for WT and I83K, and a statistical test (e.g., t-test or Mann-Whitney U) with the resulting p-value.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract claims that "replica-permutation DMD initiated from extended chains produces a broader sampled I83K landscape with three minima, redistributed secondary-structure propensities, and local beta-sheet loss accompanied by increased coil propensity near residue 83."  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The abstract reports a free-energy landscape with "three minima" and changes in secondary-structure propensities, but provides no information on how the landscape was constructed, how convergence was assessed, what the statistical uncertainty in the minima is, or how the secondary-structure propensities were quantified. Without these details, the claim of a "broader sampled" landscape cannot be evaluated.  
+  - **Why it matters** The landscape comparison is a key piece of evidence for mutation-induced conformational diversity. If the sampling is insufficient or the landscape construction is flawed, the conclusion that I83K has a broader landscape is unsupported.  
+  - **Resolution test** Provide the simulation length, number of replicas, convergence metrics (e.g., block analysis or autocorrelation times), the method for constructing the free-energy landscape, and error bars on the secondary-structure propensities.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The abstract claims that "in 20 independent 200 ns explicit-solvent MD trajectories, I83K exhibits reduced native contacts and beta-strand content and increased water access to protonated Lys83."  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The abstract reports differences in native contacts, beta-strand content, and water access between WT and I83K from 20 independent trajectories, but provides no statistical analysis, no error bars, no information on the force field used, and no description of how these quantities were computed. The claim of "reduced" and "increased" requires quantitative comparison with uncertainty estimates.  
+  - **Why it matters** The explicit-solvent MD results are the most direct evidence for mutation-induced structural and solvation changes. Without statistical rigor, these claims cannot be distinguished from noise.  
+  - **Resolution test** Provide mean values with standard errors for each quantity for WT and I83K, the statistical test used, and the p-values. Also specify the MD force field and water model.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Originality and scientific importance  
+  - **Claim pointer** The abstract claims that "we identify mutation-sensitive local structural responses and conformational diversity that the nearly identical static predictions do not resolve."  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The abstract does not discuss how this finding relates to prior work on the limitations of AlphaFold for variant effect prediction or on the use of DMD for exploring conformational ensembles. Without a comparison to existing literature, the novelty of the observation is unclear.  
+  - **Why it matters** The scientific importance of the work depends on whether it provides new insight beyond what is already known about the limitations of static structure prediction.  
+  - **Resolution test** In the full manuscript, explicitly compare the findings to prior studies on AlphaFold sensitivity to mutations and on DMD-based ensemble sampling, and articulate what new understanding is gained.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Readability for nonspecialists  
+  - **Affected element** Abstract  
+  - **Evidence pointer** Abstract text  
+  - **Issue** The abstract uses terms such as "replica-permutation DMD" and "Medusa force field" without brief explanation, which may be opaque to readers outside computational biophysics.  
+  - **Required correction** Add a brief parenthetical explanation of these methods or define them in a way that nonspecialists can follow.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Completeness of reporting  
+  - **Affected element** Abstract  
+  - **Evidence pointer** Abstract text  
+  - **Issue** The abstract does not state the simulation temperature, salt conditions, or protonation state of Lys83 in the DMD simulations, which are relevant for interpreting the results.  
+  - **Required correction** Include these conditions in the abstract or refer to the methods section for these details.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Technical soundness  
+  - **Affected element** Abstract  
+  - **Evidence pointer** Abstract text  
+  - **Issue** The abstract states that AlphaFold 2 subsampling yields "400 compact, structurally similar predictions" but does not specify how "compact" and "structurally similar" were quantified.  
+  - **Required correction** Define the metrics used to assess compactness and structural similarity, or refer to the methods section.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of statistical details and convergence assessments for the DMD and MD simulations means that the central claims of mutation-sensitive responses are not yet quantitatively established from the provided material.
+- **Assessment against Nature-style criteria**  
+  - **Originality** The comparison of AlphaFold 3, AlphaFold 2 subsampling, DMD, and explicit-solvent MD on a single mutation-sensitive system is somewhat novel, but the abstract does not demonstrate how this extends beyond prior benchmarking studies.  
+  - **Scientific importance** The question of whether static deep-learning predictions miss mutation-induced perturbations is important for the practical use of these tools, but the abstract does not establish the broader impact or generalizability of the findings.  
+  - **Interdisciplinary readership** The topic bridges AI-based structure prediction and physics-based simulation, which could appeal to a broad readership, but the abstract is written in a way that may be most accessible to computational biophysicists.  
+  - **Technical soundness** The technical soundness cannot be fully assessed from the abstract alone. The lack of statistical details and convergence metrics is a significant concern.  
+  - **Readability for nonspecialists** The abstract is reasonably clear but uses specialized terminology without explanation, which may limit accessibility.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting hypothesis and preliminary observations, but the lack of statistical details, convergence assessments, and methodological transparency prevents a definitive evaluation. The authors should provide the full manuscript with complete methods and quantitative analyses before the claims can be assessed.
+
+## Risk / unsupported claims
+- The claim that the I83K model has "significantly higher" potential energy than WT is unsupported without statistical details.
+- The claim of a "broader sampled I83K landscape with three minima" is unsupported without convergence and uncertainty analysis.
+- The claim of "reduced native contacts and beta-strand content and increased water access" in explicit-solvent MD is unsupported without error bars and statistical tests.
+- The general claim that static predictions are "insensitive" to the mutation is only weakly supported by the abstract, as it relies on the unsupported energetic and sampling comparisons.
+- The abstract does not provide any information on the reproducibility of the AlphaFold 3 and AlphaFold 2 predictions, so the claim that they are "nearly superposable" and "structurally similar" cannot be independently verified.

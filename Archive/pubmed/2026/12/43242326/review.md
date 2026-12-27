@@ -1,0 +1,80 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors report computational design of a de novo 85-residue protein that binds doxorubicin with a dissociation constant of 85 nM, using a minimal aromatic pi-stacking motif. They report experimental characterization of twelve designed proteins, two additional design cycles, an X-ray crystal structure confirming designed pi-pi interactions, and a cellular protection assay showing reduced doxorubicin-induced cytotoxicity. They claim the protein adopts a previously unobserved five-helix globular fold and that motif-guided generative design can discover compact de novo folds for small-molecule recognition.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary data
+- **Missing materials affecting confidence** Full methods, all experimental data (binding curves, stability measurements, crystallographic statistics, cellular assay details), sequence and structural coordinates, design pipeline description, and any statistical analyses
+
+## Reviewer
+- **Overall assessment** The abstract presents a compelling and potentially significant result in de novo protein design. The progression from computational design to experimental validation, affinity maturation, structural confirmation, and functional cellular activity is a strong narrative. However, the abstract alone provides insufficient detail to assess the technical soundness of the claims. The key claims of binding affinity, structural accuracy, fold novelty, and cellular protection cannot be independently evaluated without the underlying data. The work is likely of high interest to the protein design and chemical biology communities, but the evidence base visible here is too limited to establish the case.
+- **Who would be interested in the results, and why** Protein engineers and computational designers would be interested in the demonstration of a new compact fold and the motif-guided generative approach. Chemical biologists and medicinal chemists would be interested in a designed protein that can sequester an anthracycline drug and protect cells from its cytotoxicity, with potential applications in drug delivery or toxicity mitigation. Structural biologists would be interested in the atomic-level confirmation of designed pi-pi interactions.
+- **Major strengths** The design-to-validation pipeline is logically structured and includes multiple independent validation layers. The reported affinity improvement from micromolar to 85 nM across design cycles suggests a functional iterative design process. The crystal structure of the complex provides direct evidence for the designed interaction geometry. The cellular protection assay extends the relevance beyond in vitro binding. The claim of a previously unobserved fold for a sub-100-residue protein is potentially significant for the field.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The protein binds doxorubicin with a dissociation constant of 85 nM.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports a single dissociation constant value without any indication of the measurement method, number of replicates, error estimates, or whether the binding isotherm was consistent with a single-site model. No comparison is provided to the initial micromolar binder in terms of assay conditions or binding stoichiometry.
+  - **Why it matters** The central claim of high-affinity binding underpins the entire study. Without details on the binding assay, the reliability of the 85 nM value cannot be assessed. If the assay conditions differ between the initial and final designs, the reported improvement may not be directly comparable.
+  - **Resolution test** Provide the binding assay method, representative titration curves, replicate numbers, and error estimates. State whether the binding stoichiometry is 1:1 and whether the affinity was confirmed by an orthogonal method such as isothermal titration calorimetry or surface plasmon resonance.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The X-ray crystal structure confirmed the accuracy of the designed pi-pi stacking interactions.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** No crystallographic statistics are provided, including resolution, R-factor, R-free, or the quality of the electron density around the ligand. The abstract does not state whether the structure was determined for the final 85 nM binder or an earlier variant, nor whether the ligand occupancy and B-factors support a well-defined binding mode.
+  - **Why it matters** The structural confirmation is a key differentiator for this work, as it validates the design hypothesis at atomic resolution. Without quality metrics, the reader cannot judge whether the observed pi-pi interactions are genuine or an artifact of model building or low-resolution data.
+  - **Resolution test** Provide crystallographic data collection and refinement statistics, omit-map density for the ligand, and a comparison of the designed model to the experimental structure in terms of backbone and side-chain RMSD.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The designed protein adopts a previously unobserved five-helix globular fold.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The claim of fold novelty requires a systematic structural comparison against known protein folds. The abstract provides no information on how this comparison was performed, what databases were searched, or what criteria were used to define "previously unobserved."
+  - **Why it matters** The novelty of the fold is a major claim that elevates the significance of the work. If the fold is actually a variation of a known topology, the claim would be overstated. The structural comparison must be rigorous and transparent.
+  - **Resolution test** Provide a structural similarity search against the Protein Data Bank using established tools such as DALI or Foldseek, with Z-scores and top hits listed. State the criteria for declaring the fold novel.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The designed protein could act to protect cultured cells from doxorubicin-induced cytotoxicity.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract reports a cellular protection effect without any quantitative details. No information is provided on the cell line, the concentration range of doxorubicin and protein tested, the assay used to measure viability, or the magnitude and statistical significance of the protective effect.
+  - **Why it matters** The cellular data suggest a potential therapeutic application, but without quantitative results the claim is anecdotal. The effect could be modest, non-specific, or dependent on particular experimental conditions.
+  - **Resolution test** Provide dose-response curves for doxorubicin with and without the designed protein, the cell line and viability assay used, replicate numbers, and statistical analysis. Include a control protein with similar biophysical properties but no doxorubicin binding to demonstrate specificity.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Design cycle description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states "two additional design cycles improved scaffold stability and binding affinity" but does not specify what changes were made in each cycle or how stability was measured.
+  - **Required correction** Briefly describe the design modifications in each cycle and the stability assay used, or refer to the methods section for these details.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Initial screening results
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions "twelve proteins revealed a muM doxorubicin binder" but does not state the affinities of the other eleven proteins or whether any were non-binders.
+  - **Required correction** Provide a summary of the screening results, such as a range of affinities or a classification of binders versus non-binders.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "muM" notation
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract uses "muM" which is non-standard notation; the correct symbol is micromolar or uM.
+  - **Required correction** Use the standard abbreviation "uM" or spell out "micromolar."
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4. The abstract does not provide sufficient quantitative or methodological detail to verify the central claims of binding affinity, structural accuracy, fold novelty, and cellular protection.
+- **Assessment against Nature-style criteria** Originality: The work appears original in its use of a minimal pi-stacking motif to design a new fold for small-molecule binding, but the abstract does not provide enough context to fully assess novelty relative to prior de novo design efforts. Scientific importance: The potential to design compact proteins for drug binding is significant, but the importance is contingent on the robustness of the binding and structural data. Interdisciplinary readership: The topic bridges protein design, structural biology, and chemical biology, and the abstract is written in a way that is broadly accessible. Technical soundness: Cannot be assessed from the abstract alone; the lack of methods and data is a major limitation. Readability for nonspecialists: The abstract is clear and well-structured, with technical terms used appropriately.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a promising study, but the absence of methods, quantitative data, and structural statistics prevents verification of the central claims. The authors should provide the full manuscript and supporting data for a complete assessment.
+
+## Risk / unsupported claims
+- The 85 nM dissociation constant is reported without assay details, error estimates, or replicate information; the value is not independently verifiable from the abstract.
+- The claim that the crystal structure confirmed the designed pi-pi interactions is unsupported without crystallographic statistics or electron density maps.
+- The claim of a "previously unobserved" fold is unsupported without a structural similarity search against known folds.
+- The cellular protection claim is unsupported without quantitative viability data, cell line information, or statistical analysis.
+- The statement that the design strategy "can discover compact de novo protein folds" is a general conclusion that cannot be evaluated from a single example presented in the abstract.

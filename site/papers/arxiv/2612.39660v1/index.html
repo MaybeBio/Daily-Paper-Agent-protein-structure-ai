@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interpretable Speaker Verification via a Structured Speaker World Model · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-low">0</span>
+    <div>
+      <h1>Interpretable Speaker Verification via a Structured Speaker World Model</h1>
+      <div class="meta">Yang Liu; Florian Pinel; Li Wan; Ming Sun; Ankur Bansal; Surya Appini; Yiteng Huang; Yong Xu; Yangyang Shi; Saurabh Adya; Florian Metze; Ahmed Aly</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-23
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.39660v1">原文</a>
+      </div>
+      <p class="one-liner">该文研究说话人验证中的结构化说话人世界模型，属于语音处理领域，不涉及蛋白质结构或相关计算建模，与本课题无关。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Speaker verification (SV) typically compresses an utterance into a discriminative embedding, providing limited access to the speech factors and temporal structure underlying the representation. We instead formulate SV through a structured speaker world model, where frozen self-supervised speech observations are mapped to speaker-, content-, and environment-oriented latent states whose temporal evolution is explicitly predicted. To promote factor selectivity without directly supervising latent semantics, we introduce a controlled-pair objective that varies speaker, linguistic content, or acoustic condition while holding the other factors fixed. A layer-wise analysis of WavLM-large first reveals substantial variation in speaker discriminability, with layer 2 yielding 4.04% EER compared with 13.50% at the final layer. Post-hoc probes show particularly strong speaker separation: the speaker state achieves 99.9% speaker-probe accuracy with nearly zero probe-accessible phonetic and environment information, while content and environment remain partially entangled. Controlled-pair regularization reduces LibriSpeech EER from 1.18% to 0.55%. Moreover, the learned speaker-state prediction residual transfers to zero-shot speaker change detection (SCD), achieving 0.451 F1 on the AMI test set with a 0.5 s collar, compared with 0.340 for a matched embedding-based signal. These results show that structured predictive modeling with controlled factor variation can expose differentiated latent structure, improve speaker verification, and provide reusable speaker dynamics.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">说话人验证（SV）通常将一段话语压缩为判别性嵌入，从而对表征背后的语音因素和时间结构访问有限。我们转而通过结构化说话人世界模型来构建SV，其中冻结的自监督语音观测被映射到面向说话人、内容和环境的潜在状态，并显式预测其时间演化。为在不直接监督潜在语义的情况下促进因素选择性，我们引入了一种受控配对目标，该目标在保持其他因素固定的同时，变化说话人、语言内容或声学条件。对WavLM-large的逐层分析首先揭示了说话人判别性的显著变化，其中第2层的等错误率（EER）为4.04%，而最后一层为13.50%。事后探针显示出特别强的说话人分离：说话人状态实现了99.9%的说话人探针准确率，且探针可访问的语音和环境信息几乎为零，而内容和环境仍部分纠缠。受控配对正则化将LibriSpeech的EER从1.18%降至0.55%。此外，学习到的说话人状态预测残差可迁移至零样本说话人变化检测（SCD），在AMI测试集上以0.5秒容差实现0.451的F1分数，而匹配的基于嵌入的信号为0.340。这些结果表明，具有受控因素变化的结构化预测建模能够揭示差异化的潜在结构，提升说话人验证性能，并提供可复用的说话人动态。</div>
+  </section>
+  
+  
+  
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors argue that Fourth Industrial Revolution (4IR) technologies, particularly artificial intelligence, are transforming molecular oncology through integration across structural bioinformatics, cancer metabolism, and precision therapeutics. They curate evidence for multiple AI-driven methods and conclude that the principal value of 4IR lies in cross-scale integration, with validation requirements varying by evidence level.
+- **Visible evidence base** Abstract text only; no specific data, figures, tables, or methodological details provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, reference list, methodological descriptions, case examples, and any quantitative or qualitative evidence supporting the curated claims
+
+## Reviewer
+- **Overall assessment** The abstract presents a broad, forward-looking perspective on the role of 4IR technologies in molecular oncology. The conceptual framing is coherent and the emphasis on cross-scale integration is timely. However, the abstract is largely programmatic and descriptive, with no specific evidence, case studies, or critical analysis visible. The scientific case for the central claim, that integration across structural, metabolic, and clinical layers is the principal value of 4IR, is asserted rather than demonstrated. The abstract reads as an overview of a review rather than a review with a discernible evidence base. The discussion of limitations is generic and does not indicate depth of engagement with the primary literature.
+- **Who would be interested in the results, and why** Researchers and clinicians in computational oncology, structural biology, cancer metabolism, and precision medicine would find the synthesis of these fields relevant. Those interested in the application of AI to biomedical data integration, digital pathology, and clinical decision support may also find the perspective useful. The abstract could serve as an entry point for readers seeking a high-level map of how 4IR technologies intersect with cancer research.
+- **Major strengths** The abstract identifies a genuinely important and timely intersection of fields. The emphasis on validation appropriate to evidence level is a responsible and nuanced position. The recognition of data heterogeneity, bias, and governance issues shows awareness of practical barriers. The framing of 4IR value as integration rather than speed is a useful corrective to hype.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The abstract claims that evidence is curated in favour of a wide range of AI-driven methods and that the principal value of 4IR technologies lies in cross-scale integration.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The abstract provides no specific evidence, examples, or data to support the claim that these technologies are converging or that integration is the principal value. No figures, tables, or references are visible. The claim is asserted as a conclusion without demonstration.  
+  - **Why it matters** A review's value depends on the quality and specificity of the evidence it synthesises. Without visible evidence, the reader cannot assess whether the conclusions are justified or whether the curation is selective or biased.  
+  - **Resolution test** The full manuscript must provide specific examples, case studies, or comparative analyses that demonstrate how integration across structural, metabolic, and clinical layers yields insights that isolated approaches do not.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Scope and focus  
+  - **Claim pointer** The abstract claims to consider three interlinked realms and to discuss parallel shortcomings.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** The abstract lists many topics (protein structure prediction, docking, dynamics, virtual screening, metabolomics, bioenergetics, digital pathology, decision support, digital twins) but does not indicate how these are prioritised, how deeply each is treated, or what the organising principle is beyond a general claim of interlinkage. The scope may be too broad for a coherent review.  
+  - **Why it matters** A review that attempts to cover too many topics risks superficiality. The reader cannot tell from the abstract whether the treatment is balanced or whether some areas are given disproportionate weight.  
+  - **Resolution test** The full manuscript must demonstrate a clear structure, with each realm given adequate depth and with explicit connections drawn between them. The abstract should indicate the review's organising framework.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Validation of conclusions  
+  - **Claim pointer** The abstract concludes that the potential of 4IR technologies will only be realised if each component is subjected to validation appropriate to its evidence level.  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Concern** This conclusion is reasonable but is presented as a final statement without any visible analysis of how such validation has been applied in the literature or what the current gaps are. The abstract does not indicate whether the authors have assessed the state of validation in each area.  
+  - **Why it matters** The conclusion is actionable only if the review provides a critical assessment of current validation practices. Without this, the conclusion is a recommendation rather than a finding.  
+  - **Resolution test** The full manuscript must include a critical evaluation of validation practices in each domain, with examples of successes and failures, and a synthesis of what is needed going forward.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Terminology  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Issue** The term "4IR technologies" is used as a collective category, but the abstract does not define which technologies are included beyond AI, machine learning, big data, automation, and interconnected systems. The boundaries of the term are unclear.  
+  - **Required correction** Provide a brief definition or scope statement for 4IR technologies as used in the review.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Precision  
+  - **Affected element** Claim about validation types  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Issue** The abstract states that validation should be "experimental, functional, external and prospective" for structural predictions, metabolic signatures, digital-pathology models, and clinical-decision systems, respectively. The mapping is not argued and may be overly rigid.  
+  - **Required correction** Justify the mapping or soften it to indicate that these are typical or primary validation types rather than exclusive ones.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Readability  
+  - **Affected element** Abstract structure  
+  - **Evidence pointer** Abstract text; location not provided  
+  - **Issue** The abstract is dense and lists many topics in a single sentence, which may reduce readability for nonspecialists.  
+  - **Required correction** Consider breaking the list into clearer components or using a more structured abstract format.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract does not provide sufficient evidence to establish the central claims. The full manuscript must supply the evidence base, structure, and critical analysis that the abstract promises.
+- **Assessment against Nature-style criteria**  
+  - **Originality** The conceptual framing of 4IR as integration across structural, metabolic, and clinical layers is not entirely novel but is presented in a coherent way. The originality cannot be fully assessed from the abstract alone.  
+  - **Scientific importance** The topic is important and timely. The emphasis on validation and data governance is responsible. However, the abstract does not demonstrate that the review offers new insights beyond existing perspectives.  
+  - **Interdisciplinary readership** The abstract has the potential to appeal to a broad readership across computational biology, oncology, and clinical medicine. The language is accessible but dense.  
+  - **Technical soundness** Cannot be assessed from the abstract. No methods, data, or analyses are visible.  
+  - **Readability for nonspecialists** The abstract is moderately readable but uses technical terms without definition. The density of the topic list may hinder comprehension for nonspecialists.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract outlines a promising review but does not provide sufficient evidence to assess the quality of the synthesis, the depth of coverage, or the validity of the conclusions. A decision would require the full manuscript.
+
+## Risk / unsupported claims
+- The claim that evidence is curated in favour of the listed methods is unsupported in the abstract.
+- The claim that the principal value of 4IR technologies lies in cross-scale integration is asserted without demonstration.
+- The claim that validation requirements map specifically to each component type is unsupported.
+- The claim that data heterogeneity, bias, and governance issues are discussed cannot be verified from the abstract.
+- The overall conclusion about the future of precision oncology is programmatic and not evidence-based within the visible material.

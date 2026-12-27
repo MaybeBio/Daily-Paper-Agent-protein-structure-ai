@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.38435v1",
+  "title": "Post-hoc detection of AI-generated proteins from sequence alone",
+  "authors": "Jonathan R. Ouyang",
+  "journal": "",
+  "published_date": "2026-12-23",
+  "window": {
+    "start": "2026-12-20",
+    "end": "2026-12-26"
+  },
+  "score": 7,
+  "one_liner_zh": "该文提出ALIBI模型，从序列层面检测AI生成的蛋白质，虽非直接的结构预测或生成，但以蛋白质序列为对象、用AI方法解决与蛋白质设计相关的溯源问题，对蛋白质结构计算领域有间接启发。",
+  "abstract": "Artificial intelligence tools for de novo protein design are revolutionizing biology. As generation of proteins with diverse functions continues to advance, dual-use concerns of this technology for bypassing biosecurity screening become increasingly relevant. These concerns motivate methods for assessing the provenance of protein sequences. Statistical watermarking, the main approach to provenance, requires cooperation during development of the generator model and is ineffective against the widespread open source ecosystem of design tools. Therefore, we present ALIBI, a post-hoc screening ensemble model which detects AI-generated proteins from sequence alone. ALIBI exhibits cross-model generalization. Trained against a set of ProteinMPNN, ESM-IF, ProtGPT2 and EvoDiff sequences, it flags 98.8% and 97.5% of held-out ProteinMPNN and ESM-IF designs respectively at a 1% False Positive Rate (FPR), and 90.5% and 76.0% at a 0.1% FPR. We achieve AUROC > 0.998 across all model families except EvoDiff (0.959 and 0.968). ALIBI then generalizes without further training to other MPNN-family models (100% of SolubleMPNN designs, 100% of LigandMPNN designs), de novo backbone generation (100% of ProteinMPNN-redesigned RFdiffusion3 backbones and 98.2% of RFdiffusion3's default sequences) and to Frame2seq (96.5% of designs). At a 0.1% FPR, ALIBI flags 95% of post-2022 PDB proteins marked as designed without annotated design method (63 of 66) and none of 225 natural controls. Candidate sequences that evade ALIBI are less designable: 23.5% of unflagged candidates on de novo backbones keep the designed fold, against 66.4% of flagged ones. We anticipate that post-hoc detection will become an increasingly important complement to existing biosecurity screening methods.",
+  "abstract_zh": "用于从头蛋白质设计的人工智能工具正在彻底改变生物学。随着具有多种功能的蛋白质生成持续进步，该技术绕过生物安全筛查的双重用途问题日益凸显。这些担忧促使开发评估蛋白质序列来源的方法。统计水印作为溯源的主要方法，需要在生成器模型开发过程中进行合作，并且对广泛开源的设计工具生态系统无效。因此，我们提出ALIBI，一种事后筛选集成模型，仅从序列即可检测AI生成的蛋白质。ALIBI展现出跨模型泛化能力。针对一组ProteinMPNN、ESM-IF、ProtGPT2和EvoDiff序列进行训练后，在1%假阳性率（FPR）下，它分别标记出98.8%和97.5%的保留ProteinMPNN和ESM-IF设计，在0.1% FPR下则标记出90.5%和76.0%。除EvoDiff（0.959和0.968）外，我们在所有模型家族中实现AUROC > 0.998。ALIBI随后无需进一步训练即可泛化到其他MPNN家族模型（100%的SolubleMPNN设计、100%的LigandMPNN设计）、从头骨架生成（100%的ProteinMPNN重设计的RFdiffusion3骨架和98.2%的RFdiffusion3默认序列）以及Frame2seq（96.5%的设计）。在0.1% FPR下，ALIBI标记出95%的2022年后PDB中标记为设计但未注明设计方法的蛋白质（66个中的63个），且未标记任何225个天然对照。逃避ALIBI的候选序列可设计性较低：在从头骨架上，未标记候选序列中23.5%保持设计折叠，而标记序列中这一比例为66.4%。我们预计，事后检测将成为现有生物安全筛查方法日益重要的补充。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://arxiv.org/abs/2612.38435v1",
+  "source_url": "https://arxiv.org/abs/2612.38435v1",
+  "paper_page_path": "papers/arxiv/2612.38435v1/index.html"
+}

@@ -1,0 +1,101 @@
+## Review setup
+- **Input scope** Full manuscript text, including abstract, introduction, results, discussion, materials and methods, and supplementary figure references.
+- **Assessment boundary** The scientific claims, methodology, data interpretation, and internal consistency of the presented work. No assessment of editorial fit or publication venue suitability.
+- **Shared manuscript claim summary** The authors characterize the structural properties of MYC Box II (MBII) within the c-MYC transactivation domain, showing that it adopts transient helical conformations, that the small molecule cariporide engages MBII primarily through W135, and that this interaction stabilizes local helical elements. They propose W135 as a critical determinant of MBII molecular recognition.
+- **Visible evidence base** MD simulations (triplicate, 5 µs each) of coreMYC alone, with EGCG, with cariporide, and W135A mutant; NMR chemical shift assignments and CSP titrations with EGCG and cariporide; diffusion NMR; native mass spectrometry and ion mobility mass spectrometry of wild-type and W135A coreMYC with and without cariporide.
+- **Missing materials affecting confidence** Supplementary figures (S1-S10) are referenced but not provided. The BMRB deposition (accession 52063) is not accessible for verification. No raw titration data, no replicate-level statistics for nMS, no explicit error analysis for diffusion measurements, and no details on the convergence assessment of MD trajectories beyond a general statement.
+
+## Reviewer
+- **Overall assessment** This manuscript presents a systematic and multi-technique investigation of ligand recognition within a disordered region of c-MYC. The combination of MD, NMR, and nMS is appropriate and complementary. The identification of W135 as a key interaction hotspot is plausible and supported by convergent evidence from simulations and experiments. However, several technical concerns regarding the interpretation of weak binding data, the specificity of the W135 effect, and the quantitative rigor of the MD analysis need to be addressed before the central claims can be fully accepted.
+- **Who would be interested in the results, and why** Researchers working on intrinsically disordered proteins, transcription factor targeting, and drug discovery against MYC family members. The work provides a structural rationale for targeting a specific motif within a disordered oncoprotein, which is of interest to the IDP biophysics community and to medicinal chemists focused on MYC inhibition.
+- **Major strengths** The study uses a well-integrated multi-method approach. The probe-based MD strategy is a thoughtful way to identify interaction hotspots in a disordered system. The combination of NMR CSPs, diffusion measurements, and nMS provides complementary views of binding. The W135A mutant serves as a logical test of the proposed hotspot. The discussion is well-contextualized within the broader IDP targeting literature.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence strength for W135 as critical determinant
+  - **Claim pointer** "mutation of this tryptophan residue to alanine abolishes ligand interaction, demonstrating it as a critical determinant of MBII molecular recognition"
+  - **Evidence pointer** Figure 5c, nMS data; location not provided
+  - **Concern** The claim that W135A "abolishes" ligand interaction is based on nMS data. However, the manuscript does not report the detection limit of the nMS assay, the concentration range tested, or any quantitative binding affinity. The absence of a detectable adduct under one or two conditions does not establish that binding is abolished; it may simply be below the detection threshold. Furthermore, the manuscript does not report whether the W135A mutant was tested at the same concentrations as the wild-type, nor whether the mutant protein's overall conformational properties (e.g., helicity) are similar to wild-type in the absence of ligand. Without these controls, the conclusion that W135 is critical, rather than merely contributory, is not fully supported.
+  - **Why it matters** The central claim of the paper is that W135 is a critical determinant of MBII recognition. If the nMS data cannot distinguish between "no binding" and "weak binding below detection," the strength of this claim is overstated. This distinction is important for future drug design efforts targeting this site.
+  - **Resolution test** Provide a quantitative binding measurement (e.g., ITC, MST, or NMR-based Kd determination) for both wild-type and W135A coreMYC with cariporide. Report the detection limit of the nMS assay and demonstrate that the mutant protein is folded and behaves similarly to wild-type in the absence of ligand. If quantitative binding is not feasible, temper the claim to state that W135 contributes to, rather than is critical for, ligand interaction.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Specificity of cariporide interaction
+  - **Claim pointer** "cariporide, a small molecule combining these chemical features, associates with the central region of MBII through favorable interactions with tryptophan 135 residue"
+  - **Evidence pointer** Figures 4c, 4d, 5a, 5b; location not provided
+  - **Concern** The manuscript shows that cariporide induces CSPs across many residues, with the largest effects near residue 130. However, the average CSP is very small (0.01 ppm), and only eight residues exceed the average plus one standard deviation. The manuscript does not report whether these CSPs are saturable or whether they follow a binding isotherm. The MD simulations show contacts with W135, but also with F115, F124, and F138. The claim that cariporide "associates with the central region of MBII" is supported, but the specificity for W135 over other aromatic residues is not clearly demonstrated. The manuscript does not report control experiments with a non-aromatic, non-cationic small molecule to show that the observed effects are specific to cariporide's chemical features.
+  - **Why it matters** The manuscript proposes that cariporide's combination of aromatic and cationic features is important for MBII recognition. Without a negative control compound, it is unclear whether the observed weak interaction is a general property of small molecules interacting with a hydrophobic patch, or whether the specific chemical features of cariporide are relevant. This has implications for the proposed structure-based design of more selective ligands.
+  - **Resolution test** Perform NMR titrations or MD simulations with a control compound lacking either the aromatic ring or the guanidinium group. Alternatively, test a compound with similar hydrophobicity but different geometry. If the CSP pattern and contact profile change significantly, this would support the specificity claim. If not, the claim should be moderated.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** MD convergence and statistical rigor
+  - **Claim pointer** "MD simulations further indicate that MBII forms localized interactions with chemical probes containing aromatic moieties and positively charged groups"
+  - **Evidence pointer** Figures 3, 5, S2; location not provided
+  - **Concern** The manuscript reports triplicate 5 µs simulations for each system. However, no convergence metrics are provided (e.g., RMSD vs. time plots, block averaging, or replica similarity). For a disordered peptide, 5 µs may not be sufficient to sample the conformational ensemble, and the triplicates may not be independent if started from similar conformations. The contact scores are presented as accumulated over concatenated trajectories, but no error bars or replica-to-replica variability are shown. The manuscript states that "complete convergence of the sampled conformational ensemble was not achieved" in the Discussion, which is honest, but this limitation is not reflected in the strength of the claims made in the Results.
+  - **Why it matters** The MD results are used to support the identification of W135 as a hotspot and to propose a mechanism for cariporide binding. If the simulations are not converged, the contact preferences may be artifacts of insufficient sampling. This is particularly relevant for a disordered peptide where the energy landscape is flat and many conformations are accessible.
+  - **Resolution test** Provide convergence metrics (e.g., time evolution of contact scores, RMSD distributions per replica, or cluster analysis). Show that the contact preferences are consistent across individual replicas, not just in the concatenated trajectory. If possible, extend one or more simulations or use enhanced sampling methods to demonstrate that the observed contacts are robust.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Quantitative interpretation of NMR CSPs
+  - **Claim pointer** "EGCG alters the secondary structure content of coreMYC. The effect is driven primarily by an increase in α-helix propensity between residues 121 and 127, from a maximum of 30% to 50%"
+  - **Evidence pointer** Figure 2d; location not provided
+  - **Concern** The manuscript reports a change in helix propensity from 30% to 50% based on cheSPI analysis of chemical shifts. However, cheSPI provides a statistical estimate of secondary structure propensity, and the uncertainty in these estimates is not reported. The manuscript does not state whether the difference between 30% and 50% is statistically significant given the inherent error of the method. Additionally, the CSPs used for this analysis are small, and the manuscript does not report whether the chemical shift changes are in the fast-exchange regime on the NMR timescale, which would be required for a simple population-weighted interpretation.
+  - **Why it matters** The claim that EGCG stabilizes helical elements is a key part of the proposed mechanism. If the 30% to 50% change is within the noise of the cheSPI method, this claim is not supported. A more rigorous analysis would include error estimates or a comparison with a control peptide.
+  - **Resolution test** Report the cheSPI uncertainty for each residue, or perform a bootstrap analysis. Alternatively, validate the helical propensity change using a complementary method such as CD spectroscopy or 13Cα secondary shift analysis with established error thresholds. If the change is not statistically significant, the claim should be softened.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity of nMS data presentation
+  - **Affected element** Figure 4b, 5c
+  - **Evidence pointer** location not provided
+  - **Issue** The nMS spectra are described but not shown in the main text. The manuscript states that adduct peaks were observed, but the charge state distribution, the relative abundance of the adduct, and the mass resolution are not reported. This makes it difficult to assess the quality of the data.
+  - **Required correction** Include representative nMS spectra in the main text or supplementary information, with clear labeling of the apo and adduct peaks. Report the charge states and the relative abundance of the complex.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Consistency of residue numbering
+  - **Affected element** Text and figures
+  - **Evidence pointer** location not provided
+  - **Issue** The manuscript uses residue numbering based on Uniprot ID P01106-1, but it is not always clear whether the numbering refers to the full-length c-MYC or to the coreMYC construct (residues 101-150). For example, W135 is described as being in the "central region of MBII," but the reader must infer the construct-based numbering.
+  - **Required correction** Add a statement clarifying that all residue numbers refer to the full-length c-MYC sequence, and specify the corresponding residue numbers within the coreMYC construct where relevant.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Statistical reporting for MD contact scores
+  - **Affected element** Figures 3, 5
+  - **Evidence pointer** location not provided
+  - **Issue** The contact scores are presented as single values per residue, with no indication of variability across the three replicas. This makes it impossible to assess the robustness of the contact preferences.
+  - **Required correction** Add error bars or shaded regions representing the standard deviation across replicas, or show the per-replica contact profiles in the supplementary information.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Discussion of cariporide as a lead compound
+  - **Affected element** Discussion section
+  - **Evidence pointer** location not provided
+  - **Issue** The manuscript states that cariporide "is not a lead compound" but does not clearly explain why it was chosen for this study beyond its chemical features. A brief rationale for its selection, and its known biological activity, would help contextualize the work.
+  - **Required correction** Add one or two sentences in the Introduction or Results explaining the rationale for selecting cariporide, including its known activity as a Na+/H+ exchanger inhibitor and any prior evidence of MYC-related effects.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Supplementary figure accessibility
+  - **Affected element** All supplementary figures
+  - **Evidence pointer** location not provided
+  - **Issue** The manuscript references Figures S1-S10, but these are not included in the provided material. This limits the ability to fully evaluate the data, particularly the sequence alignment, the full CSP plots, and the additional MD analyses.
+  - **Required correction** Ensure that all supplementary figures are available to reviewers and readers. If any figure is essential to a claim, consider moving it to the main text.
+
+## Risk / unsupported claims
+- The claim that W135A "abolishes" cariporide binding is not fully supported by the nMS data as presented, since no detection limit or quantitative affinity is reported.
+- The claim that EGCG increases α-helix propensity from 30% to 50% lacks statistical uncertainty estimates, making the significance of this change unclear.
+- The specificity of cariporide for W135 over other aromatic residues (F115, F124, F138) is not established, as no control compounds were tested.
+- The MD simulations are stated to be non-converged, yet the contact profiles are presented as robust findings without replica-level statistics.
+- The functional relevance of the observed weak interactions (e.g., whether cariporide or EGCG can modulate MYC transcriptional activity in cells) is not addressed, and the manuscript does not claim such activity, but the translational implications in the Discussion should be tempered accordingly.
+
+## Assessment against Nature-style criteria
+- **Originality** The work is original in its specific focus on MBII within the c-MYC TAD and its use of probe-based MD to identify a hotspot in a disordered region. The finding that W135 is a key interaction site is novel. However, the general concept of targeting disordered transcription factors with small molecules is well established, and the use of MD, NMR, and nMS in combination is not unprecedented.
+- **Scientific importance** The work is of moderate importance. It provides a structural rationale for targeting MBII, which is a functionally critical motif in c-MYC. However, the weak binding affinities and the lack of cellular validation limit the immediate translational impact. The study is more of a biophysical characterization than a demonstration of a viable therapeutic strategy.
+- **Interdisciplinary readership** The work is likely to appeal to a specialized audience of IDP biophysicists, structural biologists, and MYC researchers. The methods are described in sufficient detail for experts, but the broader significance for cancer biology or drug discovery is not fully developed. The paper would be of interest to readers of a structural biology or biophysics journal, but its appeal to a general Nature readership is limited.
+- **Technical soundness** The experimental design is generally sound, with appropriate methods for the questions asked. However, the lack of quantitative binding data, the absence of convergence metrics for MD, and the missing statistical analysis for the chemostat shift-based helicity estimates are technical weaknesses that need to be addressed.
+- **Readability for nonspecialists** The manuscript is clearly written and the logic is easy to follow. The figures are described well, but the absence of the actual figures in the provided material makes it difficult to fully assess clarity. The abstract is accessible, but the Results section assumes familiarity with NMR and MD terminology.
+
+## Recommendation posture
+Supportive if technical concerns are resolved. The central finding that W135 is a hotspot for ligand interaction in MBII is plausible and potentially valuable. However, the strength of the claims currently exceeds what the presented evidence supports. The authors should provide quantitative binding data, demonstrate the specificity of the W135 effect, and address the statistical rigor of the MD and NMR analyses. If these concerns are adequately addressed, the work would be a solid contribution to the field of IDP targeting.

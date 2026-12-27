@@ -1,0 +1,83 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Computational claims and prioritization framework as presented in the abstract
+- **Shared manuscript claim summary** The authors computationally evaluated four oxidoreductases for gliotoxin reduction, five fungal GtmA S-methyltransferases for dithiogliotoxin methylation, ADMET profiles of three metabolites, and linker versus direct-fusion chimeras for cascade detoxification, concluding that a P5PR-T. virens GtmA merged chimera is the most balanced candidate for experimental validation.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or supplementary materials provided
+- **Missing materials affecting confidence** Full methods, simulation parameters, force fields, scoring functions, structural templates, sequence alignments, ADMET tool versions, statistical analyses, and all numerical results
+
+## Reviewer
+- **Overall assessment** The abstract presents a systematic computational pipeline for selecting enzymatic targets and designing chimeric biocatalysts for gliotoxin detoxification. The logic is coherent and the workflow is potentially useful for prioritizing experimental efforts. However, the evidence base is entirely computational and the abstract lacks quantitative details, validation metrics, and comparative benchmarks. The central claims regarding binding stability, binding energetics, and chimera performance cannot be independently assessed from the supplied material. The work is of interest to the biocatalysis and mycotoxin detoxification communities, but the case for the specific prioritization is not yet established from the abstract alone.
+- **Who would be interested in the results, and why** Researchers in enzymatic detoxification, mycotoxin mitigation, food safety, and biocatalyst engineering would be interested. The computational prioritization framework could guide experimental screening of gliotoxin-degrading enzymes, which is relevant for agricultural and clinical applications. The chimera design strategy may also appeal to those working on bifunctional enzyme engineering.
+- **Major strengths** The abstract addresses a relevant problem with practical implications. The multi-level screening approach, from individual enzymes to chimeras and ADMET profiling, is comprehensive. The inclusion of multiple GtmA homologs and the comparison of fusion strategies adds depth. The conclusion is appropriately framed as a prioritization framework rather than a definitive experimental outcome.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Across 100 ns molecular dynamics simulations, PDCE2 and P5PR stably retained gliotoxin within the binding pocket, whereas PDI and COAC showed premature ligand dissociation."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The claim of stable retention versus premature dissociation is presented without any quantitative metrics such as RMSD, binding free energy estimates, or dissociation timescales. The 100 ns simulation length is short for assessing ligand binding stability, and no convergence or replicate information is provided.
+  - **Why it matters** The distinction between stable and unstable binding is a core conclusion that drives the downstream prioritization. Without quantitative support and evidence of simulation convergence, the claim is not verifiable and may reflect artifacts of initial placement or force field choice.
+  - **Resolution test** Provide RMSD and RMSF profiles, ligand contact maps, binding free energy estimates (e.g., MM-PBSA or similar), and at least three independent replicates with error bars. Show that the classification is robust to simulation length and force field.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Among GtmA homologs, T. virens GtmA showed the most favorable predicted binding energetics with adaptive plasticity, while A. fumigatus GtmA exhibited higher structural rigidity."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The predicted binding energetics and structural plasticity are stated without numerical values, statistical comparisons, or the method used for prediction. The terms "adaptive plasticity" and "structural rigidity" are qualitative and not defined operationally.
+  - **Why it matters** The ranking of GtmA homologs is a key output of the study and directly informs the chimera design. Without quantitative energetics and defined metrics for plasticity, the ranking cannot be reproduced or evaluated.
+  - **Resolution test** Report binding free energies with standard errors, per-residue decomposition, and define plasticity metrics such as per-residue RMSF or principal component analysis. Provide statistical tests for differences between homologs.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "Among the chimeras, the P5PR-T. virens GtmA merged model was the most balanced candidate for experimental cascade catalysis, whereas PDCE2-T. virens GtmA merged showed superior in silico folding and dynamic behavior but lower predicted solubility."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** The comparison of chimeras is based on unspecified criteria for "balanced," "superior folding," and "lower solubility." No scoring function, validation metric, or comparative data are provided. The trade-off between folding quality and solubility is asserted but not quantified.
+  - **Why it matters** The final recommendation of a specific chimera is the main actionable output. Without transparent scoring criteria and quantitative comparisons, the prioritization is not reproducible and may not generalize to experimental outcomes.
+  - **Resolution test** Define the scoring rubric for chimera evaluation, provide scores for all chimeras across all metrics, and include uncertainty estimates. Validate the in silico folding predictions against known experimental structures or folding prediction benchmarks.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods description
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The abstract does not specify the software, force fields, or scoring functions used for molecular dynamics, docking, or ADMET prediction.
+  - **Required correction** List all software versions, force fields, and parameter settings in the full manuscript.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** ADMET claims
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The ADMET claim for bismethylthiogliotoxin is presented as a single outcome without comparison of all three metabolites across all ADMET endpoints.
+  - **Required correction** Provide a full ADMET profile table for gliotoxin, dithiogliotoxin, and bismethylthiogliotoxin with all endpoints assessed.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** The term "merged model" is used without definition, and the distinction between linker and direct-fusion chimeras is not explained.
+  - **Required correction** Define "merged" and describe the linker and direct-fusion constructs in the methods.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Context
+  - **Affected element** Benchmarking
+  - **Evidence pointer** Abstract only; location not provided
+  - **Issue** No comparison to existing gliotoxin-degrading enzymes or known detoxification rates is provided.
+  - **Required correction** Include a benchmark against previously characterized gliotoxin-degrading enzymes to contextualize the predicted performance.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The core computational claims lack quantitative support, statistical rigor, and defined metrics. Without these, the prioritization framework cannot be evaluated.
+- **Assessment against Nature-style criteria** 
+  - Originality: Moderate. The combination of target screening, homolog comparison, and chimera design for gliotoxin is somewhat novel, but the individual methods are standard.
+  - Scientific importance: Moderate. Gliotoxin detoxification is relevant, but the impact is limited by the absence of experimental validation.
+  - Interdisciplinary readership: Limited. The work is primarily of interest to computational enzymologists and mycotoxin researchers, with limited appeal beyond these fields.
+  - Technical soundness: Not established from the abstract. Quantitative metrics and validation are missing.
+  - Readability for nonspecialists: The abstract is readable but relies on domain-specific terms without sufficient context.
+- **Recommendation posture** Currently not established from the provided evidence. The computational claims require substantial additional detail and validation before the prioritization framework can be considered credible. Supportive if the technical concerns are resolved with quantitative data and rigorous analysis.
+
+## Risk / unsupported claims
+- The claim that PDCE2 and P5PR "stably retained" gliotoxin is unsupported without quantitative binding metrics.
+- The ranking of GtmA homologs by "favorable binding energetics" is unsupported without numerical values.
+- The chimera prioritization is unsupported without a defined scoring rubric.
+- The ADMET claim of "lower predicted acute toxicity" for bismethylthiogliotoxin is unverifiable without full endpoint data.
+- The overall conclusion that the framework is "prioritized" for experimental validation is not supported by comparative benchmarks or validation metrics.

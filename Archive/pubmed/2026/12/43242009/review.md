@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as stated in the abstract, without access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report that acetylation at K280 within the PHF6* motif of Tau acts as a molecular switch that enhances Tau phase separation and accelerates condensate maturation toward amyloid-like states. They propose a long-range allosteric mechanism whereby K280 acetylation destabilizes a protective beta-hairpin (residues 295-311), exposing the DNIKHV and PHF6 motifs, which then become dominant intermolecular interaction hotspots. The work integrates multiscale molecular dynamics simulations with biochemical assays.
+- **Visible evidence base** Abstract text only; no figures, tables, methods, or numerical results provided
+- **Missing materials affecting confidence** Full manuscript, simulation details and validation, experimental protocols, quantitative data, statistical analyses, control experiments, and any supporting figures or tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting mechanistic hypothesis linking a single post-translational modification to long-range conformational changes and altered phase behavior of Tau. However, the evidence base available for review is limited to the abstract, which precludes verification of the central claims. The proposed allosteric mechanism is ambitious and would require robust simulation and experimental support to be convincing. The abstract is well written and the hypothesis is clearly articulated, but the strength of the conclusions cannot be assessed from the supplied material.
+- **Who would be interested in the results, and why** Researchers studying biomolecular condensates, intrinsically disordered proteins, Tau biology and neurodegeneration, post-translational modification regulation of phase separation, and those interested in the molecular mechanisms linking single-site modifications to large-scale conformational and interaction-network changes. The work could also appeal to computational biologists developing multiscale simulation approaches for IDP systems.
+- **Major strengths** The abstract identifies a specific and previously unrecognized molecular switch (K280 acetylation) with a clear mechanistic proposal. The integration of multiscale simulations with biochemical assays is appropriate for the question. The proposed long-range allosteric mechanism is conceptually novel and could have broader implications for understanding PTM-driven regulation of IDP condensation.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The claim that K280 acetylation enhances Tau phase separation and accelerates condensate maturation toward less dynamic, amyloid-like states.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states that K280 acetylation enhances phase separation and accelerates maturation, but no quantitative data, experimental conditions, or statistical measures are provided. It is unclear how phase separation was assessed, what concentrations and buffer conditions were used, and how maturation was defined and measured.
+  - **Why it matters** These are the central functional claims of the study. Without access to the experimental data, the reader cannot evaluate whether the observed effects are robust, specific to K280 acetylation, or within the range of biological relevance.
+  - **Resolution test** Provide the full experimental data showing phase separation assays (e.g., turbidity, microscopy, FRAP) and maturation measurements (e.g., Thioflavin T binding, sedimentation, or similar) with appropriate controls and statistics.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Mechanistic support
+  - **Claim pointer** The claim that K280 acetylation allosterically destabilizes a protective beta-hairpin spanning residues 295-311, thereby exposing the DNIKHV and PHF6 motifs.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The proposed long-range allosteric mechanism is a key novelty of the study, but the abstract provides no details on how this was established. It is unclear which simulation methods were used, how the beta-hairpin stability was quantified, and whether the allosteric pathway was validated experimentally (e.g., by mutagenesis or by acetylation mimics at other sites).
+  - **Why it matters** The allosteric mechanism is the central explanatory framework of the paper. If the evidence is only correlative from simulations, the claim would be substantially weaker. Experimental validation of the proposed conformational changes would be essential to support the mechanism.
+  - **Resolution test** Provide simulation details (force fields, sampling methods, convergence criteria) and experimental validation of the beta-hairpin destabilization and motif exposure, such as mutagenesis studies or conformation-sensitive probes.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability and specificity
+  - **Claim pointer** The claim that K280 acetylation is a previously unrecognized molecular switch that reprograms Tau condensation.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not address whether the effect is specific to K280 or whether other acetylation sites in Tau have similar or different effects. Without comparative data, the claim of a "switch" at K280 is not fully established.
+  - **Why it matters** The specificity of the proposed switch is important for the biological relevance of the finding. If multiple acetylation sites have similar effects, the claim of a single switch would be overstated.
+  - **Resolution test** Provide comparative data on other acetylation sites in Tau, or at least a discussion of why K280 is unique based on the presented evidence.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "condensation-driving motifs" is used but not defined. It is unclear whether these are previously characterized motifs or newly identified in this study.
+  - **Required correction** Define the motifs and clarify whether they are known or newly identified.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Methods description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract mentions "multiscale molecular dynamics simulations" but does not specify the scales or methods used.
+  - **Required correction** Provide a brief description of the simulation methods in the abstract or ensure the full text clearly describes the multiscale approach.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Mechanistic language
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "charge neutralization and hydrophobicity enhancement at PHF6* remodel intramolecular motif-motif interactions" implies a direct causal chain, but the abstract does not show how these effects were disentangled.
+  - **Required correction** Clarify whether the effects of charge neutralization and hydrophobicity were tested separately or are inferred from the combined acetylation effect.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The central functional and mechanistic claims cannot be evaluated from the abstract alone. The full data and methods are required to assess whether the proposed mechanism is supported.
+- **Assessment against Nature-style criteria** 
+  - Originality: The proposed single-site acetylation switch with a long-range allosteric mechanism is conceptually novel and could be of high interest. However, originality cannot be fully assessed without seeing how it relates to prior work on Tau acetylation and phase separation.
+  - Scientific importance: If the claims are substantiated, the work would be important for understanding PTM-driven regulation of IDP condensation and Tau pathology. The potential to redirect condensate fate via a single modification is significant.
+  - Interdisciplinary readership: The topic bridges biophysics, computational biology, and neurobiology, and would likely appeal to a broad readership if the evidence is compelling.
+  - Technical soundness: Cannot be assessed from the abstract. The integration of simulations and experiments is appropriate, but the quality of each component is unknown.
+  - Readability for nonspecialists: The abstract is clearly written and accessible, with technical terms used appropriately. The mechanistic narrative is easy to follow.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting hypothesis, but the central claims require full access to the data and methods. A supportive recommendation would be contingent on the experimental and simulation evidence being robust and the allosteric mechanism being convincingly demonstrated.
+
+## Risk / unsupported claims
+- The claim that K280 acetylation enhances Tau phase separation and accelerates maturation is unsupported without quantitative data.
+- The proposed allosteric mechanism (beta-hairpin destabilization and motif exposure) is unsupported without simulation details and experimental validation.
+- The claim that K280 acetylation is a "previously unrecognized molecular switch" is not verifiable from the abstract alone.
+- The statement that the identified motifs "emerge as dominant intermolecular interaction hotspots" is unsupported without interaction analysis data.
+- The general claim that a single-site PTM can "redirect the condensate fate of an IDP" is a broad conclusion that requires strong evidence to be convincing.

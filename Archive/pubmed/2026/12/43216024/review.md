@@ -1,0 +1,77 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to methods, figures, tables, or supplementary information
+- **Shared manuscript claim summary** The authors assess AlphaFold3 (AF3) multimer mode for predicting supramolecular self-assembly of designed amphiphilic peptides, reporting qualitative agreement with biophysical principles and experimental trends, while identifying limitations including helical propensity bias, terminal charge sensitivity, and a predisposition to single-assembly prediction.
+- **Visible evidence base** Abstract text only; no quantitative data, figures, tables, or methodological details provided
+- **Missing materials affecting confidence** Full methods, sequence design details, all quantitative results, comparison datasets, AF3 confidence metrics, PyRosetta calculation parameters, and any experimental validation data
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially useful evaluation of AlphaFold3 for peptide self-assembly prediction, with a reasonable hypothesis and a design space spanning sequence length, hydrophobicity, and copy number. However, the evidence base is entirely qualitative at the level of the abstract, and several claims regarding predictive accuracy and limitations cannot be assessed without quantitative data and methodological detail. The work may be of interest to the peptide design and computational biophysics communities, but the current abstract does not establish the case with sufficient rigor.
+- **Who would be interested in the results, and why** Researchers in peptide-based nanomaterials, computational protein design, and machine learning applications in biophysics would be interested. The work addresses a practical need for rapid screening tools in peptide self-assembly, and the identified limitations of AF3 are relevant to those considering its use in design pipelines.
+- **Major strengths** The study addresses a timely and practical question regarding the applicability of a widely used deep learning model to a challenging problem. The design space is systematic, varying both sequence length and residue order. The authors acknowledge limitations and position AF3 as a first-pass screening tool rather than a definitive predictor, which is a measured and appropriate framing.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that AF3 predicts morphologies consistent with hydrophobic driving forces and steric constraints, and that increased hydrophobicity correlates with smaller radii of gyration.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract provides no quantitative data, statistical measures, or representative examples to support these correlations. No values for radii of gyration, packing scores, or aspect ratios are given, and no comparison to a null model or experimental reference is shown.
+  - **Why it matters** Without quantitative evidence, the reader cannot evaluate the strength or significance of the reported trends. Correlations could be weak, non-monotonic, or driven by a small number of outliers, and the abstract does not allow such assessment.
+  - **Resolution test** Provide quantitative data with error bars, statistical significance tests, and representative structural examples in the full manuscript. The abstract should include at least one quantitative trend with a measure of variability.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The authors state that AF3's multimer mode was used to model assemblies of 10-1000 identical peptides, and that morphologies including micelles and nanotubes were generated.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** No details are provided on how morphologies were classified, how copy number was selected, how convergence was assessed, or how AF3 confidence metrics were used. The claim that "diverse morphologies" were generated is not substantiated with any classification criteria or validation.
+  - **Why it matters** Morphology classification is central to the claims. Without a defined and reproducible classification scheme, the results cannot be independently verified or compared across studies.
+  - **Resolution test** Describe the morphology classification protocol, including any automated or manual criteria, and report inter-rater reliability or validation against known structures. Specify how copy number was optimized and how AF3 confidence was incorporated.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim substantiation
+  - **Claim pointer** The authors claim that comparisons to literature reveal discrepancies driven by charge effects and secondary structure bias, including overemphasis on helical propensity and sensitivity to terminal charge repulsion.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The abstract does not specify which literature comparisons were made, which sequences were affected, or how the discrepancies were quantified. The claim of "overemphasis on helical propensity" is presented without supporting data or a defined benchmark.
+  - **Why it matters** These limitations are central to the paper's contribution, as they define the boundaries of AF3's utility. Without a clear benchmark and quantitative comparison, the claims are anecdotal rather than evidence-based.
+  - **Resolution test** Provide a systematic comparison to experimental or computational literature data, with defined metrics for discrepancy, and show specific examples where AF3 fails due to charge or secondary structure effects.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract text
+  - **Issue** The term "systemic trends" is used, which may be a typographical error for "systematic trends." The intended meaning is unclear.
+  - **Required correction** Clarify the intended term, likely "systematic trends," and ensure consistent terminology throughout.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Sequence design
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract states that peptides were designed with alternating hydrophobic and hydrophilic residues, but no sequence examples or design rationale are provided.
+  - **Required correction** Include representative sequence examples and a description of the design logic in the full manuscript, and mention this in the abstract if space permits.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scope
+  - **Affected element** Generalizability
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract focuses on a single peptide family with glutamic acid as the hydrophilic residue. The generalizability of the findings to other peptide chemistries is not discussed.
+  - **Required correction** Add a sentence in the abstract or discussion acknowledging the limited chemical space and the need for broader validation.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract lacks quantitative evidence, methodological transparency, and a defined benchmark for literature comparison, all of which are necessary to establish the claims.
+- **Assessment against Nature-style criteria** 
+  - Originality: Moderate. The application of AF3 to peptide self-assembly is a natural extension of existing work, and the systematic design space adds some novelty, but the approach is not conceptually new.
+  - Scientific importance: Moderate. The work addresses a practical need, but the impact depends on the strength of the validation and the generalizability of the findings.
+  - Interdisciplinary readership: Moderate. The topic bridges machine learning, biophysics, and materials science, but the abstract is written in a way that may not fully engage nonspecialists.
+  - Technical soundness: Not assessable from the abstract. The lack of quantitative data and methodological detail prevents evaluation.
+  - Readability for nonspecialists: Adequate. The abstract is generally clear, but some terms such as "packing scores" and "aspect ratios" are used without definition.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible and potentially useful study, but the absence of quantitative data, methodological detail, and a defined benchmark means the claims cannot be evaluated. The authors should be encouraged to resubmit with a more complete abstract or the full manuscript for review.
+
+## Risk / unsupported claims
+- The claim that AF3 predicts morphologies consistent with hydrophobic driving forces and steric constraints is unsupported without quantitative data.
+- The correlation between increased hydrophobicity and smaller radii of gyration is unsupported without numerical values and statistical measures.
+- The claim that longer hydrophobic segments lead to disordered structures and longer hydrophilic segments promote organization is unsupported without structural evidence.
+- The claim of discrepancies driven by charge effects and secondary structure bias is unsupported without a defined literature benchmark.
+- The claim that AF3 is predisposed to predict a single assembled entity is unsupported without systematic testing across copy numbers.
+- The overall utility of AF3 as a first-pass screening tool is not established from the abstract alone.

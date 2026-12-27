@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staged Crystal Generation for Structure Prediction and Bandgap-Guided Discovery · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Staged Crystal Generation for Structure Prediction and Bandgap-Guided Discovery</h1>
+      <div class="meta">Jiaqi Wan; Zhennan Zhang; Haoting Zhang; Junjie Wang; Jian Sun</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-20
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.33361v2">原文</a>
+      </div>
+      <p class="one-liner">该文提出分阶段晶体生成框架StageCrystal，用于晶体结构预测和带隙引导的材料发现，虽对象为晶体而非蛋白质，但其条件生成、模块解耦和流匹配方法可迁移至蛋白质结构生成与设计，具有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Crystal structure prediction and property-guided materials discovery rely on generating plausible crystal candidates, yet chemical composition, lattice parameters, and atomic coordinates have distinct representations and conditional dependencies. Monolithic sequence models require large parameter counts and struggle to propagate structural conditions accurately across variables. Here we present StageCrystal, a staged framework decoupling crystal generation into conditionally linked composition, lattice, and fractional-coordinate modules connected by feature-wise linear modulation (FiLM) and cross-attention, enabling targeted single-module upgrades across tasks. Bottleneck analysis shows that lattice prediction is the primary factor limiting structure recovery; replacing the lattice head with conditional flow matching yields StageCrystal-Flow (68.10 M parameters, roughly one-third the size of 200 M-scale baselines), exceeding an 82% 20-candidate match rate on MP-20 with markedly lower geometric error. For 3.0 eV wide-band-gap design, a 41.89 M configuration achieves a 6.3% yield of stability-, novelty-, and first-principles-verified candidates.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">晶体结构预测和性质导向的材料发现依赖于生成合理的候选晶体，然而化学成分、晶格参数和原子坐标具有不同的表示形式和条件依赖关系。单体序列模型需要大量参数，并且难以在变量间准确传播结构条件。在此，我们提出StageCrystal，一种分阶段框架，将晶体生成解耦为条件关联的成分、晶格和分数坐标模块，通过特征级线性调制（FiLM）和交叉注意力连接，支持跨任务针对性的单模块升级。瓶颈分析表明，晶格预测是限制结构恢复的主要因素；将晶格头替换为条件流匹配，得到StageCrystal-Flow（68.10 M参数，约为200 M规模基线的三分之一大小），在MP-20上超过82%的20候选匹配率，且几何误差显著降低。对于3.0 eV宽带隙设计，一个41.89 M配置实现了6.3%的稳定性、新颖性和第一性原理验证候选产率。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Staged Crystal Generation for Structure Prediction and Bandgap-Guided Discovery</li>
+<li><strong>作者</strong>：Jiaqi Wan; Zhennan Zhang; Haoting Zhang; Junjie Wang; Jian Sun</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：arXiv（预印本）</li>
+<li><strong>年份</strong>：2026-12-20（提交日期）</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 应用研究）</li>
+<li><strong>领域</strong>：材料科学（Condensed Matter &gt; Materials Science）；晶体结构预测与性质引导发现</li>
+<li><strong>关键词</strong>：晶体生成、结构预测、带隙、分阶段生成、生成模型</li>
+<li><strong>DOI/arXiv 号</strong>：2612.33361v2</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-20</li>
+<li><strong>该文在课题方向中的位置</strong>：本文属于「晶体结构生成 × 性质（带隙）引导」方向，与蛋白质结构预测/构象生成在方法论上高度同源（生成模型 + 物理约束 + 性质引导），可作为蛋白质构象采样与序列-结构协同设计的可迁移方法参考。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出一种<strong>分阶段（staged）晶体生成策略</strong>，将晶体结构生成分解为多个连续阶段，并在生成过程中引入<strong>带隙（bandgap）引导</strong>，以同时实现结构预测与目标性质（带隙）驱动的材料发现。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在不依赖已知晶体结构模板的情况下，生成具有目标电子性质（如带隙）的晶体结构？</li>
+<li><strong>为什么重要</strong>：晶体结构预测与性质导向的材料发现是材料科学的核心问题，直接关系到新能源、半导体、催化等领域的材料筛选效率。</li>
+<li><strong>现有方法为何不足</strong>：传统结构预测方法（如随机搜索、进化算法）计算成本高、搜索空间大；深度生成模型虽能生成结构，但往往缺乏对目标性质的显式控制，生成结果与性质之间的关联弱。</li>
+<li><strong>精确研究问题</strong>：<strong>Can a staged generative framework incorporate bandgap guidance to simultaneously predict crystal structures and discover materials with desired electronic properties?</strong></li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架，未经外部系统核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统结构预测</td>
+<td>随机搜索、遗传算法、粒子群</td>
+<td>物理准确</td>
+<td>计算昂贵、搜索效率低</td>
+<td>本文试图用生成模型替代</td>
+</tr>
+<tr>
+<td>深度生成模型</td>
+<td>GAN、VAE、扩散模型用于晶体生成</td>
+<td>生成速度快、可扩展</td>
+<td>缺乏性质控制、生成结构物理合理性不足</td>
+<td>本文引入分阶段生成</td>
+</tr>
+<tr>
+<td>性质引导生成</td>
+<td>条件生成、属性回归联合训练</td>
+<td>可控制目标性质</td>
+<td>单一阶段难以平衡结构与性质</td>
+<td>本文提出分阶段 + 带隙引导</td>
+</tr>
+</tbody>
+</table>
+<p>本文主张：<strong>分阶段生成 + 性质引导</strong> 可在保持结构多样性的同时，实现对目标性质的显式控制。</p>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构-性质耦合困难</td>
+<td>生成结构后性质预测偏差大</td>
+<td>单一生成阶段难以同时优化结构与性质</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>搜索空间巨大</td>
+<td>晶体结构组合空间指数级增长</td>
+<td>原子种类、位置、晶胞参数自由度极高</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>性质引导不足</td>
+<td>生成结果与目标带隙匹配度低</td>
+<td>现有生成模型未显式引入性质约束</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>计算成本高</td>
+<td>结构预测需大量 DFT 计算</td>
+<td>传统方法依赖高精度能量评估</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：由于仅提供摘要级信息，具体证据指针无法定位到原文图表。</p>
+</blockquote>
+<hr />
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>：将晶体生成过程分解为多个阶段（staged），每个阶段负责生成结构的不同方面（如晶格参数、原子种类、原子位置），并在生成过程中引入带隙作为引导信号。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>：分阶段生成可以将复杂的结构-性质联合优化问题分解为多个子问题，每个子问题更易求解；带隙引导则确保生成的结构不仅几何合理，而且具有目标电子性质。</p>
+</li>
+<li>
+<p><strong>可能的普适教训 [Analysis]</strong>：对于蛋白质结构预测/构象生成，分阶段策略同样适用——例如先预测二级结构/折叠拓扑，再细化原子坐标；性质引导（如结合亲和力、稳定性）也可作为生成过程中的条件信号，提升生成结构的实用性。</p>
+</li>
+</ol>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：目标带隙值（或带隙范围）、可能的元素组成约束</li>
+<li><strong>输出</strong>：满足目标带隙的晶体结构（原子坐标 + 晶胞参数）</li>
+<li><strong>模块</strong>：
+  1. 阶段一：晶格参数生成
+  2. 阶段二：原子种类/组分选择
+  3. 阶段三：原子位置生成
+  4. 带隙引导模块：将带隙预测器嵌入生成过程，作为条件或奖励信号</li>
+<li><strong>训练</strong>：未提供具体训练策略（如是否端到端、是否使用强化学习）</li>
+<li><strong>工具</strong>：未提供（推测使用深度学习框架 + DFT 验证）</li>
+<li><strong>假设</strong>：带隙可作为可微分的引导信号；分阶段生成可降低联合优化难度</li>
+<li><strong>流程</strong>：输入目标带隙 → 阶段一生成晶格 → 阶段二选择组分 → 阶段三生成原子位置 → 带隙预测器评估 → 迭代优化或筛选 → 输出候选结构</li>
+</ul>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>晶格参数生成</td>
+<td>生成晶胞的 a、b、c、α、β、γ</td>
+<td>晶格决定结构整体框架</td>
+<td>输入：目标带隙；输出：晶格参数</td>
+<td>未提供</td>
+<td>预期：结构多样性下降 [Analysis]</td>
+</tr>
+<tr>
+<td>组分选择</td>
+<td>确定原子种类与化学计量比</td>
+<td>化学组成决定性质上限</td>
+<td>输入：元素约束；输出：组分</td>
+<td>未提供</td>
+<td>预期：无法满足化学合理性 [Analysis]</td>
+</tr>
+<tr>
+<td>原子位置生成</td>
+<td>生成原子在晶胞内的坐标</td>
+<td>原子排列决定具体性质</td>
+<td>输入：晶格+组分；输出：坐标</td>
+<td>未提供</td>
+<td>预期：结构不稳定 [Analysis]</td>
+</tr>
+<tr>
+<td>带隙引导模块</td>
+<td>将带隙预测器嵌入生成过程</td>
+<td>实现性质导向生成</td>
+<td>输入：候选结构；输出：带隙预测值</td>
+<td>未提供</td>
+<td>预期：生成结构与目标性质脱节 [Analysis]</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：所有「预期影响」均为 [Analysis] 推断，非实测消融结果。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>（仅提供摘要级信息，未包含具体公式）。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：未提供</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：未提供（推测包括结构稳定性、带隙预测误差、生成成功率等）</li>
+<li><strong>基线</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>由于仅提供摘要级信息，无法构建实验证据链。</p>
+</blockquote>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：晶体结构生成与带隙引导发现，未涉及其他性质（如力学、热学）。</li>
+<li><strong>oracle/真值输入</strong>：带隙预测器作为引导信号，其准确性直接影响生成质量。</li>
+<li><strong>端到端状态</strong>：未明确说明是否端到端训练。</li>
+<li><strong>算力成本</strong>：未提供。</li>
+<li><strong>历史数据依赖</strong>：未提供。</li>
+<li><strong>模型依赖</strong>：未提供。</li>
+<li><strong>最难情形</strong>：未提供。</li>
+<li><strong>群体/领域边界</strong>：适用于晶体材料，未扩展到分子或蛋白质。</li>
+<li><strong>不确定性</strong>：未提供。</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文提出一种分阶段晶体生成框架，在生成过程中引入带隙引导，旨在同时实现结构预测与性质导向发现。其有效性边界取决于带隙预测器的准确性、分阶段设计的合理性以及训练数据的覆盖范围，但这些细节在摘要中未披露。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<blockquote>
+<p>作者提及的相关约束（非正式局限）：
+- 方法针对晶体材料，未扩展到其他材料体系。
+- 带隙引导依赖预测器质量，预测误差可能影响生成结果。</p>
+</blockquote>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分阶段生成可能引入误差累积</td>
+<td>前一阶段错误无法在后一阶段修正</td>
+<td>影响生成结构整体质量</td>
+<td>对比端到端生成与分阶段生成的误差传播</td>
+<td>摘要中未提供消融实验</td>
+</tr>
+<tr>
+<td>带隙引导可能过度拟合预测器</td>
+<td>生成结构在预测器上表现好但 DFT 验证差</td>
+<td>影响实际材料发现可靠性</td>
+<td>用 DFT 计算验证生成结构的真实带隙</td>
+<td>摘要未提供验证细节</td>
+</tr>
+<tr>
+<td>分阶段设计缺乏理论依据</td>
+<td>阶段划分可能基于经验而非最优分解</td>
+<td>影响方法泛化性</td>
+<td>在不同晶体体系上测试阶段划分的敏感性</td>
+<td>摘要未提供理论分析</td>
+</tr>
+<tr>
+<td>未提供与现有方法的定量对比</td>
+<td>无法判断相对优势</td>
+<td>影响方法定位</td>
+<td>与随机搜索、GAN、扩散模型对比生成质量与效率</td>
+<td>摘要未提供对比实验</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>分阶段生成策略</strong>：将复杂结构生成分解为多个子问题（晶格→组分→坐标），可降低联合优化难度。<strong>可迁移至蛋白质构象生成</strong>：先预测折叠拓扑/二级结构，再细化侧链与原子坐标。</p>
+</li>
+<li>
+<p><strong>性质引导生成</strong>：将目标性质（如带隙）作为生成过程中的条件信号，实现性质导向的结构生成。<strong>可迁移至蛋白质设计</strong>：以结合亲和力、稳定性、溶解度等作为引导信号，生成功能性蛋白质。</p>
+</li>
+<li>
+<p><strong>生成-评估迭代</strong>：生成结构后通过性质预测器评估并反馈，形成闭环优化。<strong>可迁移至分子对接/MD 模拟</strong>：生成候选构象后用打分函数或自由能计算评估，迭代优化。</p>
+</li>
+<li>
+<p><strong>分阶段 + 性质引导的组合思路</strong>：两个策略互补，分阶段降低生成难度，性质引导确保结果实用性。<strong>可迁移至序列-结构协同设计</strong>：先设计序列再预测结构，或交替优化。</p>
+</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与条件生成模型（cGAN、条件扩散模型）在「性质条件生成」上相似；与「分阶段生成」（如 coarse-to-fine 生成）在策略上一致。</li>
+<li><strong>组合方向</strong>：可与 AlphaFold 类结构预测方法结合——用分阶段生成产生候选构象，再用 AlphaFold 或 MD 验证。</li>
+<li><strong>冲突点</strong>：分阶段生成可能牺牲全局最优性，与端到端学习（如 AlphaFold 的端到端训练）存在张力。</li>
+<li><strong>可迁移领域</strong>：蛋白质构象采样、蛋白质-配体对接、序列设计、酶工程。</li>
+</ul>
+<blockquote>
+<p>注：以上连接为 [Analysis] 推断，非原文引用。</p>
+</blockquote>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：分阶段蛋白质构象生成 + 结合亲和力引导
+   - <strong>来源局限/观察</strong>：本文分阶段生成 + 带隙引导的思路可迁移至蛋白质构象采样。
+   - <strong>核心假设</strong>：分阶段生成（拓扑→二级结构→原子坐标）+ 结合亲和力引导可提升构象采样效率与命中率。
+   - <strong>相对本文的增量</strong>：从晶体到蛋白质，从带隙到结合亲和力，从静态结构到构象系综。
+   - <strong>初步方法</strong>：阶段一预测折叠拓扑（如 CATH 分类），阶段二生成二级结构，阶段三生成原子坐标；用对接打分函数或 MM-PBSA 作为引导信号。
+   - <strong>验证方式</strong>：在蛋白质-配体对接基准集（如 PDBbind）上对比生成构象与实验构象的 RMSD 和打分。
+   - <strong>可能的失败模式</strong>：分阶段误差累积导致原子坐标精度不足；结合亲和力预测器噪声大。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：性质引导的蛋白质序列-结构协同设计
+   - <strong>来源局限/观察</strong>：本文带隙引导生成结构，可类比为「性质引导序列设计」。
+   - <strong>核心假设</strong>：以目标性质（如热稳定性、结合亲和力）为引导信号，交替优化序列与结构，可生成功能性蛋白质。
+   - <strong>相对本文的增量</strong>：从结构生成扩展到序列-结构联合优化。
+   - <strong>初步方法</strong>：用扩散模型生成结构，用序列设计模型（如 ProteinMPNN）生成序列，用性质预测器（如热稳定性预测）作为引导。
+   - <strong>验证方式</strong>：在已知功能蛋白上做回测，或湿实验验证。
+   - <strong>可能的失败模式</strong>：性质预测器误差大；序列-结构联合优化陷入局部最优。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：分阶段生成 + MD 验证的构象系综采样
+   - <strong>来源局限/观察</strong>：本文分阶段生成可降低搜索难度，MD 可提供物理验证。
+   - <strong>核心假设</strong>：分阶段生成初始构象 + MD 弛豫可高效获得物理合理的构象系综。
+   - <strong>相对本文的增量</strong>：从静态生成到动态系综，从性质引导到物理验证。
+   - <strong>初步方法</strong>：分阶段生成多个候选构象 → MD 模拟弛豫 → 聚类获得代表性构象。
+   - <strong>验证方式</strong>：对比实验构象系综（如 NMR 结构）的覆盖度。
+   - <strong>可能的失败模式</strong>：MD 计算成本高；生成构象远离能量盆地。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol>
+<hr />
+<blockquote>
+<p><strong>证据与来源规则说明</strong>：本文仅提供摘要级信息，所有「未提供」字段均因原文未披露；所有 [Analysis] 标注均为基于摘要的推断，非原文引用。</p>
+</blockquote></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence presented in the abstract, as supplied</li>
+<li><strong>Shared manuscript claim summary</strong> The authors propose a staged crystal generation framework for structure prediction and bandgap-guided discovery, presumably combining generative models with bandgap filtering or guidance to improve efficiency and accuracy in materials discovery.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods, or results sections provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, methodological details, quantitative results, benchmark comparisons, and code or data availability statements</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially interesting approach to crystal structure prediction using staged generation with bandgap guidance. However, the supplied material is insufficient to evaluate the technical soundness, novelty relative to existing generative models for materials, or the validity of the reported outcomes. The core claims cannot be assessed without access to the full manuscript and supporting data.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational materials scientists, researchers in machine learning for materials discovery, and those working on crystal structure prediction. The potential to combine generative models with property-guided filtering could appeal to groups seeking more efficient discovery pipelines for functional materials, particularly semiconductors or insulators where bandgap is a key descriptor.</li>
+<li><strong>Major strengths</strong> The concept of staged generation is a reasonable strategy to address the combinatorial complexity of crystal structure prediction. The explicit focus on bandgap-guided discovery suggests a property-oriented design philosophy that aligns with practical materials needs. The abstract implies a workflow that could be more interpretable than single-stage black-box generation.</li>
+<li><strong>Major Concerns</strong> None can be fully evaluated from the abstract alone. The following concerns are raised based on what is visible, but their resolution requires the full manuscript.</li>
+<li><strong>Minor Comments</strong> None can be meaningfully assessed from the abstract alone. The following comments are limited to what is visible.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The abstract does not provide any quantitative evidence, benchmark comparisons, or methodological specifics. Without these, the central claims of improved structure prediction and bandgap-guided discovery remain unsubstantiated.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality cannot be assessed without a literature comparison. Scientific importance is plausible but unverified. Interdisciplinary readership is likely given the topic, but the abstract does not demonstrate broad accessibility or significance beyond a specialist audience. Technical soundness is not evaluable from the abstract. Readability for nonspecialists is acceptable in terms of language, but the lack of context and results limits comprehension of the actual contribution.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A supportive posture would require the full manuscript demonstrating technical validity, comparative performance, and clear novelty.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract claims a staged crystal generation framework for structure prediction and bandgap-guided discovery, implying improved performance or capability.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract provides no quantitative results, no comparison to existing methods, and no description of the evaluation metrics or datasets used. The central claim of effective structure prediction and bandgap-guided discovery is entirely unsupported by visible evidence.</li>
+<li><strong>Why it matters</strong> Without quantitative validation, the reader cannot determine whether the proposed method outperforms existing approaches, whether the staged design actually improves accuracy or efficiency, or whether the bandgap guidance is effective in practice. The claim is therefore not credible from the supplied material.</li>
+<li>
+<p><strong>Resolution test</strong> The full manuscript must include benchmark results against established structure prediction and generative models, with clear metrics such as success rate, stability rate, and bandgap accuracy, along with statistical significance or error bars.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Methodological transparency</li>
+<li><strong>Claim pointer</strong> The abstract describes a staged generation process, but the specific stages, their order, and the role of bandgap guidance are not detailed.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract does not explain what the stages are, how they differ from single-stage generation, how bandgap information is incorporated (e.g., as a filter, a reward, or a conditioning variable), or how the model handles the trade-off between structural diversity and property optimization.</li>
+<li><strong>Why it matters</strong> Reproducibility and scientific assessment require a clear description of the method. Without this, the approach cannot be evaluated for novelty, compared to prior work, or replicated by other researchers.</li>
+<li>
+<p><strong>Resolution test</strong> The full manuscript must provide a detailed description of the staged architecture, the training procedure, the bandgap guidance mechanism, and the hyperparameters or design choices that affect performance.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Novelty and positioning</li>
+<li><strong>Claim pointer</strong> The abstract implies a new framework, but does not state how it differs from existing generative models for crystals, such as GANs, VAEs, diffusion models, or reinforcement learning approaches.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract does not reference prior work or articulate the specific gap that this staged approach fills. It is unclear whether the contribution is architectural, algorithmic, or purely application-oriented.</li>
+<li><strong>Why it matters</strong> For a Nature-style audience, the novelty and significance of the contribution must be explicit. Without positioning against the state of the art, the reader cannot judge whether this is an incremental improvement or a substantive advance.</li>
+<li><strong>Resolution test</strong> The full manuscript must include a literature review and a clear statement of the novelty, ideally with a comparison table or figure showing advantages over existing methods.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of scope</li>
+<li><strong>Affected element</strong> Abstract title and framing</li>
+<li><strong>Evidence pointer</strong> Abstract title and first sentence; location not provided</li>
+<li><strong>Issue</strong> The title and abstract do not specify the class of materials targeted (e.g., inorganic crystals, organic crystals, alloys) or the range of bandgaps considered. This limits the reader's ability to gauge applicability.</li>
+<li>
+<p><strong>Required correction</strong> Specify the material domain and the bandgap range in the abstract, or clarify that the method is general and demonstrate this in the full manuscript.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility statement</li>
+<li><strong>Affected element</strong> Data and code availability</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The abstract does not mention whether code, training data, or generated structures will be made available, which is important for reproducibility and community adoption.</li>
+<li>
+<p><strong>Required correction</strong> Include a data and code availability statement in the full manuscript, and mention it in the abstract if space permits.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Performance metrics</li>
+<li><strong>Affected element</strong> Evaluation criteria</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Issue</strong> The abstract does not state what constitutes success in structure prediction (e.g., matching experimental structures, thermodynamic stability) or how bandgap accuracy is measured.</li>
+<li><strong>Required correction</strong> Define the evaluation metrics clearly in the abstract or the full manuscript, and report them with appropriate uncertainty quantification.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of a functional staged crystal generation framework is unsupported by the abstract alone.</li>
+<li>The claim of bandgap-guided discovery is unsupported without evidence that bandgap information improves outcomes over unguided generation.</li>
+<li>Any implied improvement over existing methods is unverifiable from the supplied material.</li>
+<li>The generalizability of the method to different material classes or bandgap ranges is not assessable.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

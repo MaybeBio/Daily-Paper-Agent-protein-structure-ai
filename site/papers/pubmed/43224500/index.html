@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMIA: an automated workflow for analysing the structural and dynamic effects of protein variants. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>AMIA: an automated workflow for analysing the structural and dynamic effects of protein variants.</h1>
+      <div class="meta">Brown, Keaghan; Cloete, Ruben</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of cheminformatics</span>
+        · 2026-12-22
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43224500/">原文</a>
+      </div>
+      <p class="one-liner">该文介绍了一个自动化工作流AMIA，整合突变引入、能量分析、MD模拟和对接等工具，用于分析蛋白质变体的结构与动态效应，属于蛋白质结构计算领域的工程化应用，方法创新性一般但实用性强。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">The effective prioritization of protein variants affecting protein folding and interactions is critical for accurately identifying significant mutations and guiding targeted experimental validation. However, current approaches involve time-consuming manual analyses, with inconsistencies in reproducibility and limited integration of various structural datasets. This highlights the need for an automated, scalable workflow capable of efficiently analysing mutations/variants and their potential effects on protein structure and interactions. To address this, a modular bioinformatics workflow, called Automated Mutation Introduction and Analysis (AMIA), is introduced, integrating various structural analysis tools into a simplified workflow. The pipeline is organized into discrete stages as follows: mutation introduction into protein structures, polar interaction changes, protein fold energy analyses, as well as downstream molecular dynamics simulation analysis, reducing the need for constant user input and output management. In addition, allosteric site determination and small-molecule docking are also optionally available but not part of the standard workflow. Furthermore, performance bottlenecks in large protein datasets are addressed by automating data transformations and parallelizing computations, while workflow consistency and reproducibility are maintained through standardized input/output formats and automated logging. This open-source pipeline automates the visualization of mutation effects on protein structure and dynamic states, aiding in prioritizing variants for experimental validation. It allows researchers to efficiently prioritize specific mutations of mutated systems for experimental validation, reducing the need for manual input and thereby delivering reproducible and scalable insights into the impact of mutations on biological systems. AMIA framework and scripts are freely available at: https://github.com/kbrown3687524/amia for download and installation on Linux and Windows operating system.Scientific contributionThe pipeline scientifically contributes to research by integrating static and dynamic structural analyses and provides a comprehensive assessment of mutation effects. It also addresses limitations in manual and fragmented workflows, delivering a reproducible and scalable framework for analysing the structural and dynamic effects of protein variants, with downstream applications in areas such as drug resistance.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">有效优先排序影响蛋白质折叠和相互作用的蛋白质变体，对于准确识别重要突变和指导靶向实验验证至关重要。然而，当前方法涉及耗时的手动分析，存在可重复性不一致的问题，并且对各种结构数据集的整合有限。这凸显了对自动化、可扩展工作流程的需求，该流程能够高效分析突变/变体及其对蛋白质结构和相互作用的潜在影响。为解决此问题，引入了一种模块化生物信息学工作流程，称为自动突变引入与分析（Automated Mutation Introduction and Analysis, AMIA），将多种结构分析工具整合到简化的工作流程中。该流程分为以下不同阶段：将突变引入蛋白质结构、极性相互作用变化、蛋白质折叠能量分析，以及下游的分子动力学模拟分析，从而减少了对持续用户输入和输出管理的需求。此外，变构位点确定和小分子对接也可选提供，但不属于标准工作流程的一部分。进一步地，通过自动化数据转换和并行计算解决了大型蛋白质数据集中的性能瓶颈，同时通过标准化输入/输出格式和自动日志记录保持了工作流程的一致性和可重复性。这一开源流程自动化了突变对蛋白质结构和动态状态影响的可视化，有助于优先选择用于实验验证的变体。它使研究人员能够高效优先选择突变系统中特定突变进行实验验证，减少手动输入需求，从而提供可重复且可扩展的关于突变对生物系统影响的见解。AMIA框架和脚本可在以下网址免费获取：https://github.com/kbrown3687524/amia，支持在Linux和Windows操作系统上下载和安装。科学贡献：该流程通过整合静态和动态结构分析，为研究提供了科学贡献，并提供了对突变效应的全面评估。它还解决了手动和碎片化工作流程中的局限性，提供了一个可重复且可扩展的框架，用于分析蛋白质变体的结构和动态效应，并在药物耐药性等领域具有下游应用。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: AMIA: an automated workflow for analysing the structural and dynamic effects of protein variants</li>
+<li><strong>作者与单位</strong>: Brown, Keaghan; Cloete, Ruben（South African National Bioinformatics Institute, University of the Western Cape, South Africa）</li>
+<li><strong>期刊/预印本平台</strong>: Journal of Cheminformatics</li>
+<li><strong>年份</strong>: 2026</li>
+<li><strong>论文类型</strong>: 方法学/工具类论文（软件工作流描述）</li>
+<li><strong>领域</strong>: 蛋白质结构生物信息学、变异效应预测、分子动力学模拟分析</li>
+<li><strong>关键词</strong>: 蛋白质变异、自动化工作流、结构分析、分子动力学、变异优先级排序</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1186/s13321-026-01320-4</li>
+<li><strong>代码</strong>: https://github.com/kbrown3687524/amia</li>
+<li><strong>数据</strong>: 未提供（文中提及测试数据集随仓库分发）</li>
+<li><strong>阅读日期</strong>: 2026-07-01（基于DOI日期推断，实际以用户阅读时间为准）</li>
+<li><strong>在课题方向中的位置</strong>: 本文属于「蛋白质结构相关计算研究 × 物理模拟（MD）」交叉方向中的<strong>变异效应自动化分析工具</strong>。它不提出新的AI模型或新的物理采样方法，而是将已有的结构预测、稳定性预测（MAESTRO/DDMUT）、对接（AutoDock Vina）、MD轨迹分析（MDAnalysis）等工具整合为端到端流水线，解决变异优先级排序中的<strong>可重复性</strong>和<strong>规模化</strong>问题。其核心价值在于工作流工程化，而非算法创新。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出一个名为AMIA的开源模块化工作流，将变异引入、极性接触变化分析、折叠自由能变化预测（MAESTRO/DDMUT）、变构位点预测（PASSer）、小分子对接（AutoDock Vina）和MD轨迹统计分析（RMSD/RMSF/Rg/PCA/氢键/离子键）整合为自动化流水线，以可重复、可扩展的方式对蛋白质变异进行结构-动力学效应的综合优先级排序。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 如何自动化、可重复地分析蛋白质变异对结构（接触、稳定性）和动力学（MD轨迹）的影响，从而对变异进行优先级排序以指导实验验证？</li>
+<li><strong>为什么重要</strong>: 基因组测序产生大量错义变异，实验验证成本高、通量低。需要计算工具将变异列表缩减为可管理的候选集。现有工具要么只做静态分析（如mCSM、SDM），要么需要大量手动操作（如单独运行PyMOL、GROMACS、MAESTRO），导致耗时、易错、不可重复。</li>
+<li><strong>现有方法为何不足</strong>: </li>
+<li>现有工具（I-mutant、MAESTRO、mCSM等）只覆盖单一分析维度（如稳定性），缺乏对接触变化、变构位点、对接和MD动力学的整合。</li>
+<li>手动执行多工具流程需要跨多个软件平台管理输入输出，耗时且易出错。</li>
+<li>3DVizSNP局限于VCF文件输入，SWISS-PO局限于人工精选基因列表。</li>
+<li><strong>精确的「Can ... ?」研究问题</strong>: Can an automated, modular workflow integrate static structural analysis (mutation introduction, contact changes, ΔΔG) with downstream MD trajectory statistics to enable reproducible, scalable prioritization of protein variants for experimental validation?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」——基于文中引用及领域常识，但具体阶段划分和代表性方法选择为本文框架）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列/进化保守性预测</td>
+<td>SIFT, PolyPhen-2</td>
+<td>快速、全基因组可扩展</td>
+<td>缺乏结构/动力学信息，无法解释机制</td>
+<td>本文不替代，但可互补</td>
+</tr>
+<tr>
+<td>静态结构稳定性预测</td>
+<td>SDM, mCSM, MAESTRO, DDMUT</td>
+<td>基于结构特征预测ΔΔG，计算快</td>
+<td>仅静态快照，忽略构象动态；不同工具间结果可能不一致</td>
+<td>本文整合MAESTRO/DDMUT作为模块之一</td>
+</tr>
+<tr>
+<td>手动多工具流水线</td>
+<td>PyMOL + GROMACS + MAESTRO 手动串联</td>
+<td>灵活、可定制</td>
+<td>耗时（数天）、易错、不可重复、需多领域专业知识</td>
+<td>本文自动化此流程</td>
+</tr>
+<tr>
+<td>自动化变异分析工作流</td>
+<td>AMIA（本文）</td>
+<td>端到端自动化、模块化、可扩展、含MD分析</td>
+<td>依赖外部工具（MAESTRO需下载、PASSer/DDMUT需网络）；MD模拟本身仍需外部执行</td>
+<td>本文位置</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本文主张的位置</strong>: 在「静态结构分析」和「MD动力学分析」之间架起自动化桥梁，填补现有工具在<strong>全流程整合</strong>和<strong>可重复性</strong>上的空白。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手动分析耗时</td>
+<td>变异引入需160-180分钟，接触分析需360-420分钟，轨迹分析需数天</td>
+<td>每个步骤需人工管理输入输出、等待软件交互</td>
+<td>Results 表3</td>
+</tr>
+<tr>
+<td>可重复性差</td>
+<td>手动操作易出错，不同操作者结果可能不同</td>
+<td>缺乏标准化输入输出格式和自动化日志</td>
+<td>Introduction（"inconsistencies in reproducibility"）</td>
+</tr>
+<tr>
+<td>工具碎片化</td>
+<td>稳定性、接触、动力学分析分散在不同软件中</td>
+<td>现有工具各自独立，缺乏整合</td>
+<td>Introduction（"limited integration of various structural datasets"）</td>
+</tr>
+<tr>
+<td>规模化受限</td>
+<td>大量变异无法逐一手动分析</td>
+<td>手动流程无法并行处理多系统</td>
+<td>Discussion（"parallelizing computations"）</td>
+</tr>
+<tr>
+<td>静态分析局限</td>
+<td>仅看静态结构无法捕捉构象变化</td>
+<td>静态结构分析忽略时间维度</td>
+<td>Introduction（"dynamic effects"）</td>
+</tr>
+<tr>
+<td>外部依赖</td>
+<td>MAESTRO需下载二进制，DDMUT/PASSer需网络连接</td>
+<td>工具本身为外部服务</td>
+<td>Methods（"requires network connection"）</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li>
+<p><strong>表面方法</strong>: 构建一个Python工作流，将变异引入（PyMOL）、接触变化分析（PyMOL脚本）、稳定性预测（MAESTRO或DDMUT）、变构位点预测（PASSer）、小分子对接（AutoDock Vina）和MD轨迹分析（MDAnalysis）串联为两个阶段（Phase 1: 静态分析；Phase 2: 动力学分析），通过配置文件控制可选模块。</p>
+</li>
+<li>
+<p><strong>核心洞察</strong>: 
+   - <strong>模块化而非单体化</strong>: 不重新发明算法，而是将已验证的独立工具通过标准化接口整合，降低使用门槛。
+   - <strong>静态-动态两级筛选</strong>: 先用静态分析（接触、ΔΔG）快速筛选候选变异，再对高优先级变异进行MD模拟和轨迹分析，避免对所有变异都做昂贵的MD。
+   - <strong>自动化日志和检查点</strong>: 通过检查点系统避免重复计算，通过标准化输出（CSV+图）保证可重复性。</p>
+</li>
+<li>
+<p><strong>可能的普适教训</strong> [Analysis]: 
+   - 在蛋白质结构计算领域，<strong>工作流工程化</strong>与算法创新同等重要。许多实验室已有独立工具，但缺乏整合导致效率低下。
+   - <strong>两级筛选策略</strong>（先静态后动态）是处理大规模变异列表的实用范式，可迁移到其他需要多尺度分析的任务（如先对接后MD的虚拟筛选）。
+   - 对依赖外部Web服务的模块，提供本地替代方案（如MAESTRO vs DDMUT）是增强鲁棒性的好设计。</p>
+</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: (1) 野生型蛋白结构（PDB格式）；(2) 变异列表（CSV，含标准命名如C31S）；(3) 配置文件（YAML，控制可选模块开关）</li>
+<li><strong>输出</strong>: (1) 变异后结构文件（PDB）；(2) 接触变化表（HTML+CSV）；(3) 稳定性变化表（ΔΔG值）；(4) 变构位点预测结果；(5) 对接打分及top 10构象；(6) MD轨迹统计图（RMSD/RMSF/Rg/PCA/氢键/离子键）</li>
+<li><strong>模块</strong>:
+  1. <strong>mutintro.py</strong>: 变异引入（PyMOL Mutagenesis Wizard + MMFF94优化）
+  2. <strong>contacts.py</strong>: 极性接触变化（3.5Å截断，氢键/离子键）
+  3. <strong>maestroxana.py / ddmutana.py</strong>: 稳定性预测（MAESTRO本地或DDMUT Web API）
+  4. <strong>autoallo.py</strong>: 变构位点预测（PASSer API）
+  5. <strong>autodock.py</strong>: 小分子对接（AutoDock Vina + Open Babel格式转换）
+  6. <strong>trajstat.py</strong>: MD轨迹分析（MDAnalysis: RMSD/RMSF/Rg/PCA/氢键/离子键）</li>
+<li><strong>流程</strong>: 配置文件 → Phase 1（变异引入→接触→稳定性→变构→对接）→ 外部MD模拟（GROMACS）→ Phase 2（轨迹分析）</li>
+<li><strong>训练</strong>: 不涉及（非机器学习方法）</li>
+<li><strong>工具</strong>: Python 3.12.9, PyMOL 3.1.4.1, Biopython 1.80, MDAnalysis 2.4.0, AutoDock Vina 1.1.2, Open Babel 3.1.1, MAESTRO 1.2.35, Pandas, NumPy, SciPy, Matplotlib, Plotly</li>
+<li><strong>假设</strong>: (1) 用户提供高质量PDB结构；(2) MD模拟由外部工具执行（GROMACS）；(3) 变异命名遵循标准氨基酸单字母/三字母代码</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mutintro.py</td>
+<td>变异引入+结构优化</td>
+<td>生成变异结构是后续所有分析的基础</td>
+<td>输入: PDB+变异列表；输出: 变异PDB</td>
+<td>Results 表3（5分钟 vs 手动160-180分钟）</td>
+<td>无法生成变异结构，整个流程中断</td>
+</tr>
+<tr>
+<td>contacts.py</td>
+<td>极性接触变化分析</td>
+<td>识别变异导致的氢键/离子键得失</td>
+<td>输入: WT/变异PDB；输出: 接触变化表</td>
+<td>Results 表3（1分钟 vs 手动360-420分钟）</td>
+<td>失去局部相互作用变化的定量信息</td>
+</tr>
+<tr>
+<td>maestroxana.py / ddmutana.py</td>
+<td>稳定性预测（ΔΔG）</td>
+<td>评估变异对蛋白折叠自由能的影响</td>
+<td>输入: WT/变异PDB；输出: ΔΔG值</td>
+<td>Methods（MAESTRO v1.2.35, DDMUT API）</td>
+<td>失去热力学稳定性维度；两者可互为替代</td>
+</tr>
+<tr>
+<td>autoallo.py</td>
+<td>变构位点预测</td>
+<td>识别潜在变构口袋，辅助药物设计</td>
+<td>输入: PDB；输出: 候选变构位点</td>
+<td>Methods（PASSer API）</td>
+<td>失去变构调控信息；可选模块</td>
+</tr>
+<tr>
+<td>autodock.py</td>
+<td>小分子对接</td>
+<td>评估变异对配体结合的影响</td>
+<td>输入: PDB+SMILES；输出: 对接打分+构象</td>
+<td>Methods（AutoDock Vina 1.1.2）</td>
+<td>失去配体结合维度；可选模块</td>
+</tr>
+<tr>
+<td>trajstat.py</td>
+<td>MD轨迹统计分析</td>
+<td>从动力学角度评估变异效应</td>
+<td>输入: 轨迹+拓扑；输出: RMSD/RMSF/Rg/PCA/氢键/离子键图</td>
+<td>Results 图2（应用于HIV-1 Tat-TAR案例）</td>
+<td>失去动力学维度，退化为纯静态分析</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<ul>
+<li><strong>ΔΔG = ΔG_WT − ΔG_Mutant</strong>（稳定性变化）</li>
+<li>ΔG_WT: 野生型蛋白折叠自由能</li>
+<li>ΔG_Mutant: 变异体蛋白折叠自由能</li>
+<li>用途: 判断变异对蛋白稳定性的影响（正值表示去稳定化，负值表示稳定化）</li>
+<li>直觉: 变异导致的自由能变化，正值越大越可能破坏折叠</li>
+<li>来源: Methods（"stability values (ΔG) are then tabulated along the changes in Gibbs free energy (ΔΔG) between WT and variant structures calculated using ΔΔG = ΔG_WT − ΔG_Mutant"）</li>
+<li><strong>RMSD（Root Mean Square Deviation）</strong></li>
+<li>用途: 衡量蛋白构象相对于参考结构的偏差</li>
+<li>直觉: 值越大表示构象偏离越远</li>
+<li>来源: Methods（"RMSD analysis is executed to visualize the deviation of atoms over the course of the simulation"）</li>
+<li><strong>RMSF（Root Mean Square Fluctuation）</strong></li>
+<li>用途: 衡量每个残基在模拟中的平均波动</li>
+<li>直觉: 高RMSF区域表示柔性区域</li>
+<li>来源: Methods（"RMSF analysis measures the average fluctuation of particular atoms or residues"）</li>
+<li><strong>Rg（Radius of Gyration）</strong></li>
+<li>用途: 衡量蛋白结构的紧凑性</li>
+<li>直觉: 值增大表示结构展开，值减小表示结构更紧凑</li>
+<li>来源: Methods（"radius of gyration (Rgyr) is an indicator of structure compactness"）</li>
+<li><strong>PCA（Principal Component Analysis）</strong></li>
+<li>用途: 降维提取蛋白运动的主要模式</li>
+<li>直觉: 前几个主成分捕获最大方差的集体运动</li>
+<li>来源: Methods（"PCA maps a trajectory's atomic coordinates into a low-dimensional space"）</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>: HIV-1 Tat蛋白变异体（C31S, R57S, Q63E, TatMulti三突变体），结合TAR RNA元件；PDB结构来自先前研究（Gotora et al. 2024）</li>
+<li><strong>规模</strong>: 4个变异系统 + 1个野生型对照；MD模拟500 ns × 2次重复</li>
+<li><strong>指标</strong>: RMSD, RMSF, Rg, PCA协方差, 氢键数, 离子相互作用数, ΔΔG</li>
+<li><strong>基线</strong>: 手动执行相同分析流程（使用秒表计时）</li>
+<li><strong>骨干/仪器</strong>: Dell Inspiron 15 3520（Intel i7-1255U, 10核12线程, 16GB RAM）</li>
+<li><strong>oracle输入</strong>: 无（使用实验/文献已知的Tat-TAR相互作用作为验证背景）</li>
+<li><strong>评测协议</strong>: 对比AMIA自动化流程与手动流程的耗时；通过HIV-1 Tat-TAR案例展示生物学可解释性</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行时基准测试</td>
+<td>AMIA显著减少分析时间</td>
+<td>AMIA vs 手动（7个系统，1-6个变异/系统）</td>
+<td>变异引入: 5min vs 160-180min（32-36×加速）；接触分析: 1min vs 360-420min（360-420×加速）；轨迹分析: 7-12h vs 数天</td>
+<td>AMIA大幅提升效率</td>
+<td>未报告不同硬件条件下的加速比</td>
+<td>Results 表3</td>
+</tr>
+<tr>
+<td>HIV-1 Tat-TAR案例</td>
+<td>AMIA能产生生物学有意义的变异效应分析</td>
+<td>4个Tat变异 vs 野生型</td>
+<td>变异体显示RMSD增加、RMSF变化、氢键/离子相互作用改变；Q63E变化最显著</td>
+<td>AMIA能区分不同变异的影响程度</td>
+<td>未与实验结合亲和力数据直接对比</td>
+<td>Results 图2</td>
+</tr>
+<tr>
+<td>模块可选性</td>
+<td>用户可按需启用/禁用模块</td>
+<td>配置文件控制</td>
+<td>变构预测和对接为可选模块</td>
+<td>工作流灵活</td>
+<td>未测试所有模块组合</td>
+<td>Methods（"optional modules"）</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文只验证了AMIA在<strong>HIV-1 Tat-TAR系统</strong>上的应用，未在多种蛋白系统上系统验证泛化性。</li>
+<li><strong>oracle/真值输入</strong>: 变异结构由PyMOL引入，未与实验解析的变异体结构对比验证准确性。</li>
+<li><strong>端到端状态</strong>: 工作流<strong>不是完全端到端</strong>——MD模拟本身（GROMACS）需外部执行，AMIA只负责模拟前的结构准备和模拟后的轨迹分析。</li>
+<li><strong>算力成本</strong>: 报告了单台笔记本上的运行时间，但未报告MD模拟本身的算力需求（因MD在外部执行）。</li>
+<li><strong>历史数据依赖</strong>: 不依赖历史数据（非机器学习方法），但依赖用户提供的PDB结构质量。</li>
+<li><strong>模型依赖</strong>: 依赖PyMOL的MMFF94力场（局部优化）和MAESTRO/DDMUT的预测精度。</li>
+<li><strong>最难情形</strong>: 膜蛋白、纤维蛋白、无已知结构的蛋白（需先预测结构）不在当前版本支持范围内。</li>
+<li><strong>群体/领域边界</strong>: 仅适用于<strong>球状蛋白</strong>的<strong>点突变</strong>分析；不适用于插入/缺失、融合蛋白等。</li>
+<li><strong>不确定性</strong>: 作者明确承认ΔΔG预测为"indicative estimates rather than exact thermodynamic measurements"。</li>
+</ul>
+<p><strong>有边界的复述</strong>: AMIA是一个自动化工作流，能在约12小时内完成从变异引入到MD轨迹统计分析的流程（不含MD模拟本身），在HIV-1 Tat-TAR案例中成功区分了不同变异的结构-动力学效应差异，但其预测精度受限于底层工具（MAESTRO/DDMUT/PyMOL），且当前仅支持球状蛋白的点突变分析。</p>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅支持球状蛋白</td>
+<td>无法分析膜蛋白和纤维蛋白</td>
+<td>引入膜环境分析（膜密度、双层厚度、侧向扩散）</td>
+<td>Discussion（"currently only capable of analysing globular structures"）</td>
+</tr>
+<tr>
+<td>ΔΔG预测为经验性估计</td>
+<td>非精确热力学测量</td>
+<td>改进预测精度</td>
+<td>Discussion（"empirical nature of structure-based tools"）</td>
+</tr>
+<tr>
+<td>PyMOL局部优化限制</td>
+<td>MMFF94仅解决侧链冲突，无法捕捉主链重排</td>
+<td>开发更精确的结构优化方法</td>
+<td>Discussion（"without capturing large-scale backbone rearrangements"）</td>
+</tr>
+<tr>
+<td>外部Web服务依赖</td>
+<td>ddmutana.py和autoallo.py需网络连接</td>
+<td>提供本地替代方案</td>
+<td>Methods（"will require a network connection"）</td>
+</tr>
+<tr>
+<td>配体/离子预置入</td>
+<td>配体、离子、DNA需在分析前手动叠加到结构上</td>
+<td>自动化配体放置</td>
+<td>Discussion（"superimposed into the model systems prior to...calculations"）</td>
+</tr>
+<tr>
+<td>MD模拟未自动化</td>
+<td>系统准备和MD执行需外部工具</td>
+<td>集成MD准备模块</td>
+<td>Discussion（"does not automate MD system preparation or production runs"）</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行时基准测试仅报告单次测量</td>
+<td>未报告标准差或多次重复，可能受系统负载影响</td>
+<td>加速比的可信度取决于测量稳定性</td>
+<td>多次重复基准测试并报告变异系数</td>
+<td>Results 表3（未注明重复次数）</td>
+</tr>
+<tr>
+<td>案例研究仅展示4个变异体</td>
+<td>样本量小，无法评估工作流在不同蛋白系统上的泛化性</td>
+<td>工具价值需在多样本上验证</td>
+<td>在多个蛋白-配体系统上测试</td>
+<td>Results 图2（仅Tat-TAR）</td>
+</tr>
+<tr>
+<td>未与实验数据直接对比</td>
+<td>变异效应（如RMSF变化）未与实验结合亲和力或功能数据关联</td>
+<td>计算预测的生物学有效性需实验验证</td>
+<td>与已知实验数据（如结合亲和力）对比</td>
+<td>全文未提及实验验证</td>
+</tr>
+<tr>
+<td>模块间数据传递依赖文件命名约定</td>
+<td>文件名解析变异信息，可能因命名不规范出错</td>
+<td>鲁棒性影响实际使用</td>
+<td>测试非标准命名输入</td>
+<td>Methods（"mutations present within the variant file are extrapolated from the file name"）</td>
+</tr>
+<tr>
+<td>未讨论与AI预测工具（如AlphaFold）的集成</td>
+<td>变异结构由PyMOL引入，未利用AI结构预测</td>
+<td>现代变异分析常结合AI预测</td>
+<td>测试与AlphaFold预测结构作为输入的兼容性</td>
+<td>全文未提及AI工具集成</td>
+</tr>
+<tr>
+<td>并行化仅限单机多核</td>
+<td>未支持集群/云分布式计算</td>
+<td>大规模变异筛选的扩展性受限</td>
+<td>测试在HPC集群上的性能</td>
+<td>Discussion（"multiprocessing"而非MPI）</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:</p>
+<ol>
+<li>
+<p><strong>可迁移概念——两级筛选策略</strong>: 先做低成本静态分析（接触、ΔΔG）筛选候选，再对高优先级变异做昂贵MD分析。此策略可迁移到任何需要多尺度计算的任务（如先对接后MD的虚拟筛选、先序列预测后结构验证的变异分析）。</p>
+</li>
+<li>
+<p><strong>可迁移方法——模块化工作流设计</strong>: 不重新发明算法，而是将已验证工具通过标准化接口整合。在蛋白质结构计算研究中，可借鉴此思路将AlphaFold、MD模拟、对接等工具整合为自动化pipeline。</p>
+</li>
+<li>
+<p><strong>可迁移实验设计——运行时基准测试</strong>: 用「自动化 vs 手动」的耗时对比作为工具价值证据。此设计可迁移到任何工具类论文，但需注意报告多次重复和标准差。</p>
+</li>
+<li>
+<p><strong>可迁移思路——检查点系统</strong>: 通过检查点避免重复计算，对长流程（如MD分析）特别有用。可迁移到需要多步骤计算的任何工作流。</p>
+</li>
+<li>
+<p><strong>可迁移概念——静态-动态互补</strong>: 静态结构分析（ΔΔG、接触）和动态分析（MD轨迹）提供互补信息，整合两者比单一方法更全面。此思路可迁移到变异致病性预测、药物耐药性分析等。</p>
+</li>
+<li>
+<p><strong>可迁移工具——MDAnalysis轨迹分析模块</strong>: 文中展示的RMSD/RMSF/Rg/PCA/氢键/离子键分析流程，可直接复用于其他MD模拟项目的轨迹分析。</p>
+</li>
+<li>
+<p><strong>可迁移设计——可选模块配置</strong>: 通过配置文件控制可选模块（变构预测、对接），使用户按需启用。此设计可迁移到任何多功能的计算工具。</p>
+</li>
+<li>
+<p><strong>可迁移思路——Web API集成</strong>: 对依赖外部服务的模块（PASSer、DDMUT），提供本地替代方案（MAESTRO）以增强鲁棒性。此思路可迁移到需要集成外部服务的工具开发。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工具</strong>: </li>
+<li>mCSM (Pires et al., 2014): 预测突变对蛋白稳定性和相互作用的影响，但仅静态分析，无MD整合。</li>
+<li>SDM (Worth et al., 2011): 基于环境特异性氨基酸替换概率预测稳定性变化，无动力学分析。</li>
+<li>PolyPhen-2 (Adzhubei et al., 2010): 序列/结构特征预测错义突变致病性，无MD。</li>
+<li>3DVizSNP: 可视化VCF文件中的突变，但局限于VCF输入和单一结构视图。</li>
+<li>SWISS-PO: 基于精选基因列表，不适用于任意蛋白。</li>
+<li>
+<p><strong>AMIA的差异化</strong>: 唯一整合静态分析+MD轨迹分析+变构预测+对接的自动化工作流。</p>
+</li>
+<li>
+<p><strong>可组合工具</strong>:</p>
+</li>
+<li>AlphaFold2 (Jumper et al., 2021): 可预测无实验结构的蛋白，作为AMIA的输入来源。</li>
+<li>GROMACS/CHARMM: MD模拟执行工具，AMIA依赖其输出轨迹。</li>
+<li>MAESTRO/DDMUT: 稳定性预测器，AMIA整合为模块。</li>
+<li>
+<p>PyMOL: 变异引入和可视化，AMIA的核心依赖。</p>
+</li>
+<li>
+<p><strong>理论框架</strong>:</p>
+</li>
+<li>蛋白折叠自由能变化（ΔΔG）与致病性的关联（文献[29]）</li>
+<li>变构调控理论（文献[33]）</li>
+<li>
+<p>MD模拟采样理论（文献[14]）</p>
+</li>
+<li>
+<p><strong>可迁移领域</strong>:</p>
+</li>
+<li>药物耐药性突变预测（文中明确提及为下游应用）</li>
+<li>蛋白质工程（稳定性改造）</li>
+<li>精准医学中的变异解读</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: AMIA-ALPHA: 将AlphaFold2结构预测整合进AMIA工作流
+   - <strong>来源局限/观察</strong>: AMIA依赖实验PDB结构，但许多蛋白无实验结构；AlphaFold2可提供高质量预测结构。
+   - <strong>核心假设</strong>: AlphaFold2预测结构作为AMIA输入，能产生与实验结构相似的变异效应分析结果。
+   - <strong>初步方法</strong>: 对同一蛋白分别用实验结构和AlphaFold2预测结构运行AMIA，比较ΔΔG、接触变化和MD轨迹统计的差异。
+   - <strong>验证方式</strong>: 在多个已知变异效应的蛋白系统上测试，与实验数据对比。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: AMIA-ENSEMBLE: 多重复MD轨迹的统计稳健性分析
+   - <strong>来源局限/观察</strong>: 文中提到误差线代表两次独立模拟的变异性，但未系统分析需要多少重复才能获得稳健的统计结论。
+   - <strong>核心假设</strong>: 3-5次独立MD重复足以稳定估计RMSD/RMSF等指标的均值与方差。
+   - <strong>初步方法</strong>: 对同一系统运行2/3/5/10次独立MD，计算各指标的收敛性。
+   - <strong>验证方式</strong>: 用bootstrap或方差分析确定重复次数对结论稳定性的影响。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: AMIA-DDG-BENCH: 系统评估MAESTRO vs DDMUT在AMIA工作流中的预测一致性
+   - <strong>来源局限/观察</strong>: AMIA提供MAESTRO和DDMUT两个选项，但未系统比较两者在相同变异集上的预测差异。
+   - <strong>核心假设</strong>: MAESTRO和DDMUT在ΔΔG预测上存在系统偏差，影响变异优先级排序。
+   - <strong>初步方法</strong>: 在大型变异数据集（如ClinVar）上运行两个模块，比较预测ΔΔG的相关性和排序一致性。
+   - <strong>验证方式</strong>: 与实验ΔΔG数据（如ProTherm数据库）对比。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: AMIA-MEMBRANE: 扩展AMIA支持膜蛋白分析
+   - <strong>来源局限/观察</strong>: 作者明确承认当前仅支持球状蛋白，膜蛋白是重要扩展方向。
+   - <strong>核心假设</strong>: 引入膜环境参数（双层厚度、疏水匹配）能改善膜蛋白变异效应预测。
+   - <strong>初步方法</strong>: 在AMIA中集成MARTINI粗粒化力场或PPM服务器预测膜嵌入。
+   - <strong>验证方式</strong>: 在已知膜蛋白变异（如CFTR）上测试。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: AMIA-ML-RANK: 基于AMIA多维度输出训练变异致病性排序模型
+   - <strong>来源局限/观察</strong>: AMIA产生多维度特征（ΔΔG、接触变化、RMSF变化等），但未整合为单一排序分数。
+   - <strong>核心假设</strong>: 将AMIA的多维输出作为特征，训练机器学习模型可提高变异致病性预测精度。
+   - <strong>初步方法</strong>: 在ClinVar/gnomAD数据上提取AMIA特征，训练梯度提升或随机森林分类器。
+   - <strong>验证方式</strong>: 与现有工具（REVEL, PrimateAI）对比AUC。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: AMIA-LIGAND: 整合分子对接与MD的配体结合自由能变化分析
+   - <strong>来源局限/观察</strong>: AMIA的对接模块仅输出打分，未与MD模拟结合评估配体结合稳定性。
+   - <strong>核心假设</strong>: 结合对接打分和MD轨迹中的配体RMSD/结合自由能（MM-PBSA）可更好预测耐药突变。
+   - <strong>初步方法</strong>: 对变异系统运行对接后，对最优构象进行短MD，计算MM-PBSA结合自由能。
+   - <strong>验证方式</strong>: 在已知耐药突变（如HIV蛋白酶抑制剂耐药）上测试。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text (abstract, introduction, methods, results, discussion, conclusion, availability)</li>
+<li><strong>Assessment boundary</strong> Technical soundness, scientific contribution, reproducibility, and suitability of the described workflow; no independent testing of the software was performed</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present AMIA, an automated modular workflow integrating existing structural bioinformatics tools (PyMOL, MAESTRO/DDMut, PASSer, AutoDock Vina, MDAnalysis) to introduce protein mutations into 3D structures, analyse static structural changes (contacts, stability), and process molecular dynamics trajectories, with the goal of prioritizing protein variants for experimental validation.</li>
+<li><strong>Visible evidence base</strong> Abstract, implementation details, one application case study (HIV-1 Tat-TAR, referencing a prior publication), software comparison tables, runtime benchmarking table, limitations discussion</li>
+<li><strong>Missing materials affecting confidence</strong> No direct output examples (figures, tables, or logs) from the workflow are shown; no validation metrics (e.g., accuracy against experimental data) are provided; the HIV-1 Tat-TAR results are referenced to a separate publication and not reproduced here; no code review or test dataset results are included</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript describes a useful and timely bioinformatics workflow that addresses a real need for automating variant analysis. The modular design and integration of established tools are sensible. However, the evidence supporting the workflow's effectiveness is largely indirect, relying on a prior publication and qualitative descriptions. The lack of direct validation, benchmark metrics, or representative outputs weakens the case for the workflow's reliability and generalizability. The runtime comparison is a positive element but is presented without sufficient methodological detail to be fully assessed.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in structural bioinformatics, computational biology, and precision medicine who routinely analyse protein variants and need to prioritize mutations for experimental studies. The workflow's automation and integration of static and dynamic analyses would appeal to groups lacking extensive bioinformatics expertise or those dealing with large variant datasets.</li>
+<li><strong>Major strengths</strong>
+  1. Addresses a clear bottleneck in variant prioritization by automating a multi-step, multi-tool process.
+  2. Modular architecture with optional components (allostery, docking) provides flexibility for different research needs.
+  3. Emphasis on reproducibility through standardized I/O, logging, and Conda environment management is commendable.
+  4. The workflow is designed to be accessible on both local machines and HPC, broadening its potential user base.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Validation and evidence</li>
+<li><strong>Claim pointer</strong> The workflow "delivers reproducible and scalable insights into the impact of mutations on biological systems" and is effective for "prioritizing variants for experimental validation."</li>
+<li><strong>Evidence pointer</strong> Results section, Fig. 2, Discussion (case study)</li>
+<li><strong>Concern</strong> The central claim of effectiveness is not directly supported by data presented in this manuscript. The HIV-1 Tat-TAR case study is referenced to a separate publication, and no outputs from the AMIA workflow (e.g., contact maps, ΔΔG tables, trajectory plots) are shown. There are no validation metrics comparing AMIA predictions to experimental results or to other established tools beyond a feature comparison table.</li>
+<li><strong>Why it matters</strong> Without direct evidence that the workflow produces correct or useful results, readers cannot assess its reliability. A workflow that automates incorrect analyses would be counterproductive. The scientific contribution hinges on demonstrating that the integrated pipeline yields biologically meaningful and accurate outputs.</li>
+<li><strong>Resolution test</strong> Provide representative outputs from the workflow (e.g., for the Tat-TAR case or a test system), including contact difference tables, ΔΔG values, and trajectory analysis plots. Include a validation section comparing AMIA results to experimental data or to results from manual execution of the same tools, with quantitative agreement metrics.</li>
+<li><strong>Concern ID</strong> R1-M2</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness and benchmarking methodology</li>
+<li><strong>Claim pointer</strong> Table 3 reports substantial speedups (e.g., 360–420x for contact analysis) of AMIA over manual execution.</li>
+<li><strong>Evidence pointer</strong> Table 3, Discussion (runtime comparison)</li>
+<li><strong>Concern</strong> The benchmarking methodology is inadequately described. It is unclear what exactly was measured, how many systems were used, what the system sizes were, and whether the manual times represent expert-level performance. The "manual run execution times" appear to be estimates or single measurements without variance. The claim of a 360–420x speedup for contact analysis seems implausibly high and requires scrutiny.</li>
+<li><strong>Why it matters</strong> Runtime claims are a key selling point for the workflow. If the benchmarking is flawed or not reproducible, the practical advantage of AMIA is overstated. The scientific community needs reliable performance data to decide whether to adopt the tool.</li>
+<li><strong>Resolution test</strong> Provide a detailed benchmarking protocol: number of systems, protein sizes, mutation counts, hardware specifications, and how manual times were recorded (e.g., number of replicates, inter-operator variability). Report mean and standard deviation for both AMIA and manual times. Clarify whether the times are per-system or per-mutation.</li>
+<li><strong>Concern ID</strong> R1-M3</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scope and generalizability</li>
+<li><strong>Claim pointer</strong> The workflow is applicable to "protein variants affecting protein folding and protein-macromolecular interactions" broadly.</li>
+<li><strong>Evidence pointer</strong> Introduction, Discussion (limitations)</li>
+<li><strong>Concern</strong> The workflow is demonstrated only on a globular protein (Tat) interacting with RNA. The authors acknowledge limitations for membrane and fibrous proteins, but the broader claim of general applicability is not supported by evidence. It is unclear how the workflow handles proteins with multiple chains, large conformational changes, or non-standard residues.</li>
+<li><strong>Why it matters</strong> Users may apply AMIA to systems beyond the demonstrated scope. If the workflow has hidden constraints or failure modes, this could lead to incorrect conclusions. The manuscript should clearly delineate the validated scope and provide guidance on potential pitfalls.</li>
+<li><strong>Resolution test</strong> Test the workflow on additional systems with different characteristics (e.g., a membrane protein, a protein with multiple domains, a large complex) and report successes and failures. Alternatively, temper the claims of general applicability and provide explicit warnings about unsupported cases.</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity and documentation</li>
+<li><strong>Affected element</strong> Implementation section, Fig. 1</li>
+<li><strong>Evidence pointer</strong> Fig. 1, Implementation</li>
+<li><strong>Issue</strong> The description of the workflow's data flow is somewhat abstract. It is not clear how the user interacts with the configuration file, what the exact input/output formats are, and how errors are handled.</li>
+<li><strong>Required correction</strong> Provide a more detailed user guide or a step-by-step example, including sample configuration files and expected outputs. Clarify the role of each script in the pipeline.</li>
+<li><strong>Concern ID</strong> R1-m2</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Reproducibility</li>
+<li><strong>Affected element</strong> Reproducibility section</li>
+<li><strong>Evidence pointer</strong> Reproducibility, Availability</li>
+<li><strong>Issue</strong> While a Conda environment file is provided, it is not stated whether the workflow has been tested on a clean installation or whether there are known version conflicts.</li>
+<li><strong>Required correction</strong> Include a statement on the testing environment and any known issues. Consider providing a Docker container for easier deployment.</li>
+<li><strong>Concern ID</strong> R1-m3</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interpretation of results</li>
+<li><strong>Affected element</strong> Fig. 2, Discussion</li>
+<li><strong>Evidence pointer</strong> Fig. 2</li>
+<li><strong>Issue</strong> The interpretation of the Tat-TAR results is brief and somewhat superficial. For example, the statement that "the presence of these variants stabilizes the interactions with the RNA element" based on lower TAR RMSD is not fully explained.</li>
+<li><strong>Required correction</strong> Expand the discussion of the case study results, explaining the biological implications of the observed differences and how they inform variant prioritization.</li>
+<li><strong>Concern ID</strong> R1-m4</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Comparison with existing tools</li>
+<li><strong>Affected element</strong> Table 2</li>
+<li><strong>Evidence pointer</strong> Table 2</li>
+<li><strong>Issue</strong> The feature comparison table is useful but some entries are vague (e.g., "Likely" for SDM and mCSM on inter-residue contacts). This weakens the comparative analysis.</li>
+<li><strong>Required correction</strong> Replace uncertain entries with definitive answers based on the tools' documentation, or remove the feature from the comparison if it cannot be confirmed.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong></li>
+<li>R1-M1 (lack of direct validation) and R1-M2 (inadequate benchmarking methodology) are the primary technical failings. The manuscript currently does not provide sufficient evidence to establish that AMIA is a reliable and efficient tool for variant prioritization.</li>
+<li><strong>Assessment against Nature-style criteria</strong></li>
+<li><strong>Originality</strong> Moderate. The workflow combines existing tools in a novel way, but the individual components are well-established. The originality lies in the integration and automation, not in new algorithms or methods.</li>
+<li><strong>Scientific importance</strong> Potentially high. Automating variant analysis could accelerate research in many areas, including drug resistance and precision medicine. However, the importance is not fully realized in this manuscript due to the lack of demonstrated impact.</li>
+<li><strong>Interdisciplinary readership</strong> Moderate. The workflow would interest structural biologists, bioinformaticians, and clinical researchers. The writing is generally accessible, but some sections assume familiarity with specific tools and concepts.</li>
+<li><strong>Technical soundness</strong> Currently insufficient. The workflow's design is reasonable, but the lack of validation and incomplete benchmarking undermine confidence in its technical reliability.</li>
+<li><strong>Readability for nonspecialists</strong> Adequate. The abstract and introduction are clear, but the implementation and results sections may be challenging for readers without a bioinformatics background. The figures and tables help, but more explanatory text would improve accessibility.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript describes a promising workflow, but the lack of direct validation and rigorous benchmarking prevents a positive recommendation. Major revisions are required to demonstrate the workflow's effectiveness and reliability.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that AMIA "delivers reproducible and scalable insights" is unsupported by direct evidence in this manuscript.</li>
+<li>The claim of substantial speedups (Table 3) is not adequately substantiated due to unclear benchmarking methodology.</li>
+<li>The general applicability of the workflow to diverse protein types is overstated given the limited demonstration.</li>
+<li>The statement that the workflow "can rapidly flag mutations likely to diminish drug efficacy" is speculative and not supported by data presented here.</li>
+<li>The assertion that AMIA "reduces the need for constant user input" is plausible but not quantified or demonstrated with user studies.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

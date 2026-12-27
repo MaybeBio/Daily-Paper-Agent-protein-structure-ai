@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43229819",
+  "title": "PACK*: Probably Approximately Correct Partition Function Estimation for Ensemble-Based Protein Design.",
+  "authors": "Zhu, Liyang; Jou, Jonathan D; McBride, Allen C; Donald, Bruce R",
+  "journal": "ArXiv",
+  "published_date": "2026-12-23",
+  "window": {
+    "start": "2026-12-20",
+    "end": "2026-12-26"
+  },
+  "score": 9,
+  "one_liner_zh": "该文提出PACK*算法，通过统计估计和重要性采样高效计算基于系综的蛋白质设计中的配分函数，显著加速构象系综计算，并应用于酶-抑制剂复合物的突变效应分析，核心聚焦蛋白质结构计算与设计。",
+  "abstract": "Ensemble-based protein design algorithms rank sequences by binding scores computed from partition functions of the bound complex, receptor, and ligand. Each residue conformation (RC) specifies an amino acid type and bounds on its side-chain dihedral angles. The partition functions sum Boltzmann weights over an RC assignment space that grows exponentially with the number of flexible residue positions. Furthermore, evaluating each assignment's energy requires expensive constrained local minimization to model the continuous side-chain flexibility for quantitative accuracy. We introduce PACK*, a randomized algorithm that formulates partition function evaluation as a statistical estimation problem to drastically reduce the number of expensive local minimizations. To estimate partition functions via importance sampling, we construct a cheaper distribution called the L-distribution, over RC assignments. Dynamic programming on the branch decomposition exactly computes its normalization constant and enables independent sampling for importance reweighting. PACK* learns the L-distribution and yields finite-sample confidence intervals for the partition functions. The probability of reporting a confidence interval that meets the user-specified accuracy epsilon but fails to contain the true partition function is at most delta . We compared PACK* with MARK*, the previous state-of-the-art algorithm for provable partition function approximation in ensemble-based protein design. Across 873 sequence evaluations for 36 protein-ligand complexes, Spearman correlations between PACK* and MARK* binding scores had a median of 0.996. In a comprehensive scaling benchmark of 136 protein design problems derived from 38 protein-ligand complexes, with increasing numbers of mutable and flexible residue positions, PACK* achieved speedups of up to three orders of magnitude over MARK*. Using PACK*, we generated and analyzed importance-weighted conformational ensembles of the complex between SHV-1 beta -lactamase-an enzyme that hydrolyzes beta -lactam antibiotics-and beta -lactamase inhibitor protein (BLIP). PACK* revealed mutation-induced reorganization of the side-chain dihedral-angle distributions of SHV-1 D104 following the BLIP E73M substitution. The population of conformations satisfying a geometric proxy for the salt bridge increased from nearly zero in wild type to approximately 52% in E73M, providing an ensemble-based prediction consistent with the experimentally observed interactions.",
+  "abstract_zh": "基于集合的蛋白质设计算法通过结合复合物、受体和配体的配分函数计算结合分数来对序列进行排序。每个残基构象（RC）指定一个氨基酸类型及其侧链二面角的界限。配分函数在RC分配空间上对玻尔兹曼权重求和，该空间随柔性残基位置数量呈指数增长。此外，评估每个分配的能态需要昂贵的约束局部最小化，以模拟连续侧链灵活性，实现定量准确性。我们引入PACK*，一种随机算法，将配分函数评估表述为统计估计问题，从而大幅减少昂贵的局部最小化次数。为了通过重要性采样估计配分函数，我们构建了一个更廉价的分布，称为L分布，覆盖RC分配。在分支分解上的动态规划精确计算其归一化常数，并支持独立采样以进行重要性重加权。PACK*学习L分布，并为配分函数提供有限样本置信区间。报告一个满足用户指定精度ε但未能包含真实配分函数的置信区间的概率至多为δ。我们将PACK*与MARK*（先前在基于集合的蛋白质设计中用于可证明配分函数近似的最先进算法）进行比较。在36个蛋白质-配体复合物的873次序列评估中，PACK*与MARK*结合分数的Spearman相关性中位数为0.996。在由38个蛋白质-配体复合物衍生的136个蛋白质设计问题的综合扩展基准测试中，随着可突变和柔性残基位置数量的增加，PACK*相对于MARK*实现了高达三个数量级的加速。使用PACK*，我们生成并分析了SHV-1 β-内酰胺酶（一种水解β-内酰胺抗生素的酶）与β-内酰胺酶抑制剂蛋白（BLIP）复合物的重要性加权构象集合。PACK*揭示了在BLIP E73M替换后，SHV-1 D104侧链二面角分布中突变诱导的重组。满足盐桥几何代理的构象群体从野生型中的几乎为零增加到E73M中的约52%，提供了与实验观察到的相互作用一致的基于集合的预测。",
+  "has_fulltext": true,
+  "fulltext_source": "pmc",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43229819/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43229819/",
+  "paper_page_path": "papers/pubmed/43229819/index.html"
+}

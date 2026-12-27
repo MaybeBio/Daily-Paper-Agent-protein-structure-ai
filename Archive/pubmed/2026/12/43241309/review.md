@@ -1,0 +1,64 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full methods, figures, tables, or supplementary data
+- **Shared manuscript claim summary** The authors report that CRISPR/Cas9-mediated saturation mutagenesis at site 591 of Vps34 in Saccharomyces cerevisiae CEN.PK2-1C yields two point mutants, vps34-D591V and vps34-D591W, that improve biomass and ethanol yield under high-temperature (42 °C) fermentation. They further claim that these mutations increase intracellular PI3P content and that AlphaFold3-based structural simulation suggests conformational changes, with overexpression of the optimal allele further enhancing ethanol yield.
+- **Visible evidence base** Abstract text only; no numerical data beyond percentages, no statistical details, no strain construction details, no fermentation protocols, no structural simulation outputs, no PI3P assay validation
+- **Missing materials affecting confidence** Full methods, all figures and tables, statistical analysis details, strain genotypes, replication numbers, raw fermentation time courses, PI3P assay calibration, AlphaFold3 confidence metrics, and any comparison with wild-type or control strains beyond the starting strain
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting application of saturation mutagenesis to identify thermotolerance-conferring Vps34 mutations in yeast. However, the evidence base is too limited to evaluate the robustness of the claims. Key quantitative results are reported without statistical context, the mechanistic interpretation relies on preliminary simulation and a single biochemical measurement, and the generalizability to industrial strains is explicitly acknowledged as unverified. The work may be of interest to the yeast biotechnology and metabolic engineering community, but the current abstract does not establish the case with sufficient rigor.
+- **Who would be interested in the results, and why** Researchers in yeast strain engineering, industrial biotechnology, and high-temperature fermentation processes would be interested because the identified mutations offer candidate targets for improving thermotolerance. Those studying autophagy and PI3P signaling in stress responses may also find the mechanistic angle relevant, though the evidence is preliminary.
+- **Major strengths** The use of saturation mutagenesis at a specific residue is a systematic approach to explore sequence-function relationships. The identification of two distinct beneficial mutations with consistent improvements in both biomass and ethanol yield is encouraging. The combination of phenotypic screening with PI3P quantification and structural simulation represents a reasonable initial attempt to link genotype to mechanism.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Statistical robustness
+  - **Claim pointer** The abstract claims that biomass increased by 36.18% and 27.76% and ethanol yields increased by 26.62% and 18.36% for vps34-D591V and vps34-D591W, respectively, compared with the starting strain.
+  - **Evidence pointer** Abstract results section; location not provided
+  - **Concern** The percentage improvements are presented without any indication of replication number, variance, or statistical significance. It is unclear whether these differences are reproducible across biological replicates or whether they fall within experimental noise.
+  - **Why it matters** Without statistical validation, the core phenotypic claims cannot be distinguished from random variation, which is essential for establishing that the mutations genuinely confer thermotolerance.
+  - **Resolution test** Provide mean values with standard deviations or confidence intervals, number of independent biological replicates, and appropriate statistical tests (e.g., t-test or ANOVA) for all reported comparisons.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Mechanistic evidence
+  - **Claim pointer** The abstract states that AlphaFold simulation suggested altered spatial conformation of Vps34 and that intracellular PI3P content increased by 29.33% and 15.76% for the two mutants.
+  - **Evidence pointer** Abstract results section; location not provided
+  - **Concern** The mechanistic interpretation relies on two pieces of evidence: AlphaFold3 structural prediction and PI3P quantification. AlphaFold3 predictions are computational and require experimental validation, which the authors acknowledge. The PI3P measurements are reported as single percentage changes without assay details, controls, or replication. The link between PI3P changes and thermotolerance is asserted but not mechanistically demonstrated.
+  - **Why it matters** The claim that these mutations affect thermotolerance through altered Vps34 function and PI3P signaling is central to the study's significance. Weak mechanistic evidence undermines the explanatory power of the work.
+  - **Resolution test** Provide experimental validation of protein conformation (e.g., limited proteolysis, cross-linking, or cryo-EM), full PI3P assay details with standard curves and replicate data, and a direct test of whether PI3P level changes are causally related to thermotolerance (e.g., through PI3P supplementation or pathway mutants).
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Generalizability
+  - **Claim pointer** The abstract claims that the identified mutations provide candidate targets for engineering thermotolerant yeast strains, but also states that application in industrial strains requires further verification.
+  - **Evidence pointer** Abstract conclusion; location not provided
+  - **Concern** The study is conducted entirely in the laboratory strain CEN.PK2-1C. The relevance to industrial strains, which have complex genetic backgrounds and different stress tolerances, is unknown. The authors acknowledge this limitation, but the claim of providing "candidate targets" is weakened by the lack of any demonstration in a more applied context.
+  - **Why it matters** The practical value of the findings depends on transferability to industrial settings. Without any evidence in non-laboratory strains, the broader applicability remains speculative.
+  - **Resolution test** Test the mutations in at least one industrial or polyploid strain background, or provide a clear rationale for why CEN.PK2-1C is representative.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Terminology
+  - **Evidence pointer** Abstract methods; location not provided
+  - **Issue** The term "mutantation" appears in the abstract and is not standard scientific terminology.
+  - **Required correction** Replace with "mutation" or "mutant allele" throughout.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Overexpression strain description
+  - **Evidence pointer** Abstract results; location not provided
+  - **Issue** The abstract states that the strong promoter ptdh3 was used to integrate the optimal mutant allele into the ho site, but it does not specify which allele was chosen for overexpression or whether the overexpression strain was compared with a proper control (e.g., overexpression of wild-type Vps34).
+  - **Required correction** Specify the allele used and include a control strain with wild-type Vps34 overexpression to isolate the effect of the mutation.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Fermentation conditions
+  - **Evidence pointer** Abstract methods; location not provided
+  - **Issue** The abstract mentions high-temperature conditions at 42 °C but does not provide details on fermentation duration, medium composition, or whether these were batch or fed-batch conditions.
+  - **Required correction** Include key fermentation parameters in the methods or refer to a detailed protocol in the full text.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the core phenotypic and mechanistic claims are not statistically or experimentally substantiated from the provided material. R1-M3 is non-blocking but relevant to the study's impact.
+- **Assessment against Nature-style criteria** Originality: The use of saturation mutagenesis at a specific Vps34 residue for thermotolerance is a targeted approach, but the concept of mutagenesis for stress tolerance is not novel. Scientific importance: The findings could be useful for yeast engineering, but the mechanistic insight is preliminary and the practical relevance is unproven. Interdisciplinary readership: The work is primarily relevant to yeast biologists and biotechnologists; the mechanistic claims are not developed enough to attract a broader biochemistry or cell biology audience. Technical soundness: The abstract does not provide sufficient detail to assess technical rigor, particularly regarding statistics and assay validation. Readability for nonspecialists: The abstract is generally clear but uses some nonstandard terminology and assumes familiarity with yeast engineering concepts.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents promising results, but the lack of statistical detail, experimental validation of the mechanism, and demonstration of broader applicability prevent a supportive recommendation. The authors should address the blocking concerns with additional data and clarification.

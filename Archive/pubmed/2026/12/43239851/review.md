@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to methods, figures, tables, or supplementary material
+- **Shared manuscript claim summary** The authors present MAAMUT, a 3D convolutional neural network that uses local structural microenvironments around amino acid positions to predict whether mutations at those positions destabilize proteins. The model was trained on enzyme structures and tested on G protein-coupled receptors and nuclear receptors. Validation was performed against FireProtDB, ThermoMutDB, and deep mutational scanning data on KRAS. The authors claim performance comparable to FoldX and ThermoMPNN at low computational cost.
+- **Visible evidence base** Abstract text only; no quantitative results, benchmark tables, or methodological details are provided
+- **Missing materials affecting confidence** Full methods, training and test set compositions, performance metrics, benchmark protocols, computational cost measurements, and all figures and tables
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially useful application of structure-based deep learning to a relevant problem in protein engineering and drug discovery. The conceptual approach, using local microenvironments to predict mutation effects on stability, is reasonable and aligns with current trends in structural bioinformatics. However, the abstract provides no quantitative evidence to support the central claims of comparable performance or low computational cost. The training and evaluation strategy, particularly the transfer from enzymes to GPCRs and nuclear receptors, raises questions about domain shift and generalizability that cannot be assessed from the supplied material. The manuscript may have merit, but the case is not established from the abstract alone.
+- **Who would be interested in the results, and why** Computational biologists and bioinformaticians working on protein stability prediction, structural biologists studying mutation effects in membrane proteins, and drug discovery researchers who need fast stability screens for target proteins such as GPCRs and nuclear receptors. The low computational cost claim, if substantiated, would appeal to practitioners who need to screen many mutations across many structures.
+- **Major strengths** The problem is relevant and timely. The use of local structural microenvironments is a sensible feature representation for a 3D-CNN. The choice of test domains, GPCRs and nuclear receptors, addresses a practical gap since many stability predictors are trained on globular soluble proteins. The inclusion of multiple validation sources, including deep mutational scanning data, is a good practice if the analyses are rigorous.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The authors claim that MAAMUT's performance on identifying amino acid destabilizing positions was comparable to FoldX and ThermoMPNN at low computational cost.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** No quantitative performance metrics are reported. The abstract does not state which metrics were used, what the numerical values were, or how the comparison to FoldX and ThermoMPNN was conducted. The claim of low computational cost is also unsupported by any measured runtime or resource usage data.
+  - **Why it matters** The central value proposition of the model, that it achieves comparable accuracy to established methods at lower cost, cannot be evaluated without numbers. A reader cannot judge whether the performance difference is meaningful, whether the benchmark was fair, or whether the computational advantage is real.
+  - **Resolution test** Provide a benchmark table with metrics such as AUC, accuracy, or Matthews correlation coefficient for MAAMUT, FoldX, and ThermoMPNN on the same test sets, along with measured inference times or computational cost estimates.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Generalizability
+  - **Claim pointer** The model was trained on enzyme structures and tested on GPCRs and nuclear receptors, and the authors imply that the model generalizes across these protein families.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract does not describe how the model handles the structural differences between enzymes and membrane proteins such as GPCRs. Membrane proteins have different lipid-facing environments, and the local microenvironment features may not transfer directly. The abstract also does not state how many structures were used for training and testing, or whether the test sets were sufficiently diverse.
+  - **Why it matters** If the model only works on a narrow set of enzyme-like environments, the claim of general applicability to GPCRs and nuclear receptors is overstated. The transferability of structure-based features across protein families is a known challenge, and the abstract provides no evidence that this issue was addressed.
+  - **Resolution test** Describe the training and test set compositions, report performance separately for each protein family, and discuss how the model accounts for family-specific structural features such as membrane embedding.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Validation rigor
+  - **Claim pointer** The model was validated against FireProtDB, ThermoMutDB, and deep mutational scanning experiments on KRAS.
+  - **Evidence pointer** Abstract, location not provided
+  - **Concern** The abstract does not specify how the validation was performed. It is unclear whether the databases were used as independent test sets, whether overlapping mutations were removed, whether the same mutation types were represented, or how the KRAS deep mutational scanning data were processed. The direction of the validation, whether the model predicts destabilizing positions or destabilizing mutations, is also ambiguous.
+  - **Why it matters** Validation against external databases is only meaningful if the protocol avoids data leakage and if the comparison is apples to apples. Without these details, the validation results cannot be interpreted.
+  - **Resolution test** Describe the validation protocol, including data filtering, overlap removal, and the exact prediction task for each validation source.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Model description
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract states that the model identifies residues likely leading to protein destabilization upon mutation, but it is not clear whether the model predicts the effect of a specific amino acid substitution or the general propensity of a position to destabilize when mutated.
+  - **Required correction** Clarify the exact prediction task, whether it is position-level or mutation-level, and define the output of the model.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** Model name and acronym
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The acronym MAAMUT is introduced but the full expansion is not given in the abstract. The title provides the expansion, but the abstract should be self-contained.
+  - **Required correction** Expand the acronym at first use in the abstract.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Benchmark description
+  - **Evidence pointer** Abstract, location not provided
+  - **Issue** The abstract mentions benchmarking against FoldX and ThermoMPNN but does not state the dataset or the evaluation metric used for the comparison.
+  - **Required correction** Specify the benchmark dataset and the evaluation metric in the abstract or indicate that full details are in the main text.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking. The absence of quantitative results and the lack of evidence for cross-family generalizability mean that the core claims are not supported by the supplied material.
+- **Assessment against Nature-style criteria** Originality: the approach is not clearly novel, as 3D-CNNs on structural environments have been used for related prediction tasks, but the specific application to GPCRs and nuclear receptors may offer a new angle. Scientific importance: the problem is important for drug discovery, but the abstract does not demonstrate a sufficient advance over existing methods. Interdisciplinary readership: the work could appeal to structural biology and computational chemistry audiences, but the abstract is too thin to engage a broad readership. Technical soundness: cannot be assessed from the abstract; no methodological or validation details are provided. Readability for nonspecialists: the abstract is understandable but lacks context on why the method is needed and how it improves on the state of the art.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a plausible approach, but the absence of quantitative results and the unresolved generalizability question prevent a supportive recommendation. The manuscript may become publishable if the full text provides the missing evidence and addresses the blocking concerns.
+
+## Risk / unsupported claims
+- The claim of comparable performance to FoldX and ThermoMPNN is unsupported because no metrics are reported.
+- The claim of low computational cost is unsupported because no runtime or resource measurements are provided.
+- The implied generalizability from enzymes to GPCRs and nuclear receptors is unsupported because no cross-family performance data are shown.
+- The validation against FireProtDB, ThermoMutDB, and KRAS deep mutational scanning data is unverifiable because the protocol is not described.

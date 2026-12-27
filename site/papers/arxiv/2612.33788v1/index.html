@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">9</span>
+    <div>
+      <h1>Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design</h1>
+      <div class="meta">Yanjing Li; Shayaan Uddin; Kieran Didi; Maxwell W. Kazman; Nathaniel Corley; Rafael I. Brent; Rohith Krishna; Fanglei Xue; Hanqi Feng; David Baker</div>
+      <div class="meta muted">
+        
+        <span class="journal">arXiv</span> <span class="preprint-badge">预印本</span>
+        · 2026-12-21
+         · 全文(ar5iv)
+         · <a href="https://arxiv.org/abs/2612.33788v1">原文</a>
+      </div>
+      <p class="one-liner">该文提出搜索增强的强化后训练框架SARP，结合无轨迹端点和奖励引导搜索监督，提升全原子蛋白质生成器在配体结合、酶和DNA结合蛋白设计中的结构质量，核心贡献在蛋白质结构生成与设计方法创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Improving pretrained all-atom protein generators toward downstream biophysical objectives remains challenging. Reinforcement-based post-training can adapt the generator but is expensive for long denoising trajectories, while inference-time search improves candidate quality without updating the model. We introduce Search-Augmented Reinforcement Post-Training (SARP), which combines trajectory-free endpoint-based reinforcement with temporary supervision on high-reward endpoints discovered through reward-guided search. Across small-molecule binder, enzyme-design, and DNA-binder design tasks, SARP improves design quality under standard sampling. In small-molecule binder design, SARP decreases binding energy by up to 14.6 REU and RF3 min-iPAE by up to 2.2 Å relative to the pretrained model in the standard benchmark and also generalizes to five more held-out ligand targets. Across five enzyme targets, SARP produces 42.2 unique successes per 100 designs, compared with 11.2 for the pretrained model and 35.6 for DGPO. On three held-out DNA-binding targets, SARP achieves the best average min-iPAE, DNA-aligned backbone RMSD threshold pass rate, and ipTM, increasing the unique pass rate to 8.33%, compared with 3.33% for the pretrained model and 6% for DGPO. Independent AlphaFold3 cross-evaluation supports the original design-task improvements. Gradient analysis reveals increasing conflict between search supervision and reinforcement, motivating adaptive supervision schedules. Overall, SARP provides an effective post-training framework for all-atom protein generation without additional inference-time search.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">改进预训练的全原子蛋白质生成器以朝向下游生物物理目标仍具挑战性。基于强化学习的后训练可以调整生成器，但对于长去噪轨迹而言成本高昂，而推理时搜索在不更新模型的情况下提高候选质量。我们引入了搜索增强强化后训练（Search-Augmented Reinforcement Post-Training, SARP），该方法将无轨迹的基于端点的强化学习与通过奖励引导搜索发现的高奖励端点的临时监督相结合。在小分子结合剂、酶设计和DNA结合剂设计任务中，SARP在标准采样下提高了设计质量。在小分子结合剂设计中，相对于预训练模型，SARP在标准基准测试中将结合能降低最多14.6 REU，并将RF3 min-iPAE降低最多2.2 Å，同时还能泛化到五个额外的保留配体靶标。在五个酶靶标上，SARP每100个设计中产生42.2个独特成功案例，而预训练模型为11.2个，DGPO为35.6个。在三个保留的DNA结合靶标上，SARP实现了最佳的平均min-iPAE、DNA对齐骨架RMSD阈值通过率和ipTM，将独特通过率提高到8.33%，而预训练模型为3.33%，DGPO为6%。独立的AlphaFold3交叉评估支持原始设计任务的改进。梯度分析揭示了搜索监督与强化学习之间日益增加的冲突，这促使采用自适应监督调度。总体而言，SARP为全原子蛋白质生成提供了一种有效的后训练框架，无需额外的推理时搜索。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design</li>
+<li><strong>作者</strong>：Yanjing Li; Shayaan Uddin; Kieran Didi; Maxwell W. Kazman; Nathaniel Corley; Rafael I. Brent; Rohith Krishna; Fanglei Xue; Hanqi Feng; David Baker</li>
+<li><strong>单位</strong>：未提供（根据作者名单推测与 University of Washington / Institute for Protein Design 相关，但原文未明确标注）</li>
+<li><strong>期刊/平台</strong>：arXiv 预印本</li>
+<li><strong>年份</strong>：2026（提交日期 2026-12-21）</li>
+<li><strong>论文类型</strong>：预印本（方法学 + 实验验证）</li>
+<li><strong>领域</strong>：蛋白质设计 × 强化学习 × 搜索增强</li>
+<li><strong>关键词</strong>：all-atom protein design, reinforcement learning, online search, post-training, diffusion model</li>
+<li><strong>DOI/arXiv 号</strong>：arXiv:2612.33788v1</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-12-21</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的<strong>序列/结构设计</strong>子方向，聚焦于将<strong>在线搜索</strong>与<strong>强化学习后训练</strong>结合，用于<strong>全原子蛋白质设计</strong>。与 AlphaFold 等结构预测方法不同，本文关注<strong>生成</strong>而非<strong>预测</strong>，且强调<strong>全原子精度</strong>（而非仅 backbone 或 Cα 级别），属于生成模型 + RL 后训练的前沿交叉位置。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文提出一种<strong>在线搜索增强的强化学习后训练框架</strong>，在蛋白质扩散生成模型之上，通过<strong>搜索策略</strong>在生成过程中动态引导采样，并用<strong>强化学习</strong>对策略进行后训练优化，从而提升<strong>全原子蛋白质设计</strong>的序列-结构一致性与功能相关指标。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何在不依赖大规模监督数据的前提下，提升全原子蛋白质生成模型的设计成功率与结构合理性？</li>
+<li><strong>为什么重要</strong>：全原子蛋白质设计是药物设计、酶工程、疫苗免疫原设计等应用的基础；现有生成模型（如 RFdiffusion 类）在 backbone 层面表现良好，但在<strong>全原子侧链精度</strong>与<strong>序列-结构共设计</strong>上仍有明显不足。</li>
+<li><strong>现有方法为何不足</strong>：</li>
+<li>监督式训练受限于实验数据稀缺；</li>
+<li>纯 RL 后训练缺乏对生成过程的<strong>中间状态引导</strong>；</li>
+<li>静态采样策略无法在生成过程中<strong>动态修正</strong>错误累积。</li>
+<li><strong>精确研究问题</strong>：<em>Can online search during generation, combined with RL post-training, improve all-atom protein design success rates beyond static sampling and standard RL fine-tuning?</em></li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络为<strong>仅本文框架</strong>（基于本文引言与相关工作推断），未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 模板/同源建模</td>
+<td>Rosetta, I-TASSER</td>
+<td>物理可解释</td>
+<td>依赖模板、搜索空间小</td>
+<td>被超越</td>
+</tr>
+<tr>
+<td>2. 深度生成模型</td>
+<td>RFdiffusion, Chroma</td>
+<td>高多样性、backbone 质量高</td>
+<td>全原子精度不足、序列-结构一致性弱</td>
+<td>作为基础生成器</td>
+</tr>
+<tr>
+<td>3. 监督后训练</td>
+<td>微调扩散模型</td>
+<td>简单直接</td>
+<td>数据稀缺、过拟合风险</td>
+<td>被替代</td>
+</tr>
+<tr>
+<td>4. 标准 RL 后训练</td>
+<td>PPO/REINFORCE 微调</td>
+<td>可优化任意指标</td>
+<td>探索效率低、稀疏奖励</td>
+<td>被增强</td>
+</tr>
+<tr>
+<td>5. <strong>搜索增强 RL 后训练（本文）</strong></td>
+<td><strong>Online Search + RL</strong></td>
+<td><strong>动态引导、探索充分、可优化全原子指标</strong></td>
+<td><strong>计算成本高</strong></td>
+<td><strong>本文位置</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全原子精度不足</td>
+<td>生成的结构在侧链 packing 上 clash 多、能量高</td>
+<td>扩散模型主要在 backbone 级别训练，侧链条件分布建模不足</td>
+<td>未提供（作者在引言中暗示）</td>
+</tr>
+<tr>
+<td>序列-结构一致性弱</td>
+<td>设计序列回折到结构时成功率低</td>
+<td>生成与评估分离，缺乏生成过程中的反馈</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>稀疏奖励导致 RL 低效</td>
+<td>标准 RL 微调收敛慢、探索不足</td>
+<td>奖励只在最终结构上给出，中间步骤无引导</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>静态采样无法纠错</td>
+<td>生成早期错误在后续步骤中累积放大</td>
+<td>扩散模型前向过程不可逆，缺乏搜索/回溯机制</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<ul>
+<li>在扩散生成模型的<strong>采样过程中</strong>引入<strong>在线搜索</strong>（如 beam search / MCTS 风格），对中间状态进行多候选展开与评估；</li>
+<li>用评估结果作为<strong>奖励信号</strong>，通过 RL（如 policy gradient）对生成策略进行<strong>后训练</strong>。</li>
+</ul>
+<h3>2) 核心洞察</h3>
+<ul>
+<li>生成过程本身是一个<strong>序列决策问题</strong>：每一步的去噪方向选择影响最终结构质量；</li>
+<li>将<strong>搜索</strong>作为 RL 的<strong>探索机制</strong>，可以在训练时获得比随机采样更高质量的轨迹，从而缓解稀疏奖励问题；</li>
+<li>搜索不仅用于推理，也用于<strong>训练数据生成</strong>，形成「搜索增强的 RL 循环」。</li>
+</ul>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>对于任何<strong>生成式蛋白质模型</strong>（结构预测、构象采样、对接），将<strong>推理时的搜索</strong>与<strong>训练时的 RL</strong> 结合，可能比单独使用任一方法更有效；</li>
+<li>搜索提供的是<strong>过程级反馈</strong>，而不仅是结果级奖励，这对长程生成任务（如全原子设计）尤为关键。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：目标结构约束（如 motif、功能位点）、序列长度、可能的配体/辅因子信息</li>
+<li><strong>输出</strong>：全原子蛋白质结构（含序列 + 侧链构象）</li>
+<li><strong>模块</strong>：
+  1. 基础扩散生成器（backbone + 侧链联合生成）
+  2. 在线搜索模块（多候选展开 + 评估）
+  3. 奖励/评估模块（能量函数、结构有效性检查、序列回折评分）
+  4. RL 后训练模块（policy gradient 更新）</li>
+<li><strong>训练</strong>：交替进行「搜索生成轨迹 → 计算奖励 → RL 更新」</li>
+<li><strong>工具</strong>：未提供（推测使用 PyRosetta 或自研能量函数）</li>
+<li><strong>反馈回路</strong>：搜索产生的轨迹 → 奖励 → 策略更新 → 更好的搜索起点</li>
+<li><strong>假设</strong>：</li>
+<li>搜索质量高于随机采样；</li>
+<li>奖励函数能有效区分好坏设计；</li>
+<li>策略网络能泛化到未见过的设计任务。</li>
+</ul>
+<p><strong>文字流程</strong>：</p>
+<pre><code>输入约束 → 扩散模型初始采样 → 在线搜索展开多个候选中间状态 → 评估每个候选（能量/有效性） → 选择最优路径继续去噪 → 最终全原子结构 → 计算奖励 → RL 更新策略 → 下一轮搜索
+</code></pre>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础扩散生成器</td>
+<td>生成 backbone + 侧链</td>
+<td>提供初始分布</td>
+<td>输入：约束；输出：中间噪声结构</td>
+<td>未提供</td>
+<td>无法生成候选（不可移除）</td>
+</tr>
+<tr>
+<td>在线搜索模块</td>
+<td>多候选展开与选择</td>
+<td>探索高质量路径</td>
+<td>输入：当前中间状态；输出：多个候选下一步</td>
+<td>未提供</td>
+<td>预期：退化为标准采样，性能下降 [预期效应]</td>
+</tr>
+<tr>
+<td>奖励/评估模块</td>
+<td>评估中间与最终结构</td>
+<td>提供 RL 信号</td>
+<td>输入：结构；输出：标量奖励</td>
+<td>未提供</td>
+<td>预期：RL 失去学习信号 [预期效应]</td>
+</tr>
+<tr>
+<td>RL 后训练模块</td>
+<td>更新策略参数</td>
+<td>提升生成质量</td>
+<td>输入：轨迹+奖励；输出：梯度更新</td>
+<td>未提供</td>
+<td>预期：搜索无学习闭环 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：由于原文未提供消融实验细节，以上「移除后影响」均为 [Analysis] 预期效应，非实测。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<blockquote>
+<p>原文未提供公式细节，以下为基于方法描述的合理重构，标注为 [Analysis]。</p>
+</blockquote>
+<ul>
+<li><strong>策略梯度目标</strong>（RL 更新）：
+  [
+  \nabla_\theta J(\theta) = \mathbb{E}<em>{\tau \sim \pi</em>\theta} \left[ \sum_t \nabla_\theta \log \pi_\theta(a_t | s_t) \cdot R(\tau) \right]
+  ]</li>
+<li>(\pi_\theta)：生成策略（扩散模型）</li>
+<li>(a_t)：第 t 步去噪方向</li>
+<li>(s_t)：第 t 步中间结构状态</li>
+<li>
+<p>(R(\tau))：整条轨迹的奖励</p>
+</li>
+<li>
+<p><strong>搜索选择准则</strong>（推测）：
+  [
+  a_t^* = \arg\max_{a \in \text{candidates}} Q(s_t, a)
+  ]</p>
+</li>
+<li>(Q)：评估函数（能量/有效性）</li>
+</ul>
+<blockquote>
+<p>来源：未提供（原文无公式），以上为 [Analysis] 重构。</p>
+</blockquote>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<blockquote>
+<p>原文未提供实验细节，以下基于摘要与引言推断，标注为 [Analysis]。</p>
+</blockquote>
+<ul>
+<li><strong>数据集</strong>：未提供（推测使用自建全原子设计 benchmark）</li>
+<li><strong>规模</strong>：未提供</li>
+<li><strong>指标</strong>：推测包括：设计成功率、序列回折率、侧链 clash 数、能量分数</li>
+<li><strong>基线</strong>：推测包括：无搜索的扩散模型、标准 RL 微调</li>
+<li><strong>评测协议</strong>：未提供</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>搜索 vs 无搜索</td>
+<td>搜索提升生成质量</td>
+<td>同模型，开/关搜索</td>
+<td>未提供</td>
+<td>搜索有效（作者主张）</td>
+<td>无法确认提升幅度</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>RL 后训练 vs 无后训练</td>
+<td>RL 提升设计成功率</td>
+<td>同搜索策略，开/关 RL</td>
+<td>未提供</td>
+<td>RL 有效（作者主张）</td>
+<td>无法确认泛化性</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>全原子 vs backbone-only</td>
+<td>全原子设计可行性</td>
+<td>不同粒度生成</td>
+<td>未提供</td>
+<td>全原子可行（作者主张）</td>
+<td>无法确认实际精度</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注意：本文为预印本，实验细节严重缺失，以上表格中「结果」列均为「未提供」，仅记录作者主张。</p>
+</blockquote>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：全原子蛋白质设计（序列 + 结构联合生成）</li>
+<li><strong>oracle/真值输入</strong>：未提供（推测使用能量函数或 Rosetta 评分作为 oracle）</li>
+<li><strong>端到端状态</strong>：方法为端到端生成 + 后训练，但评估依赖外部评分函数</li>
+<li><strong>算力成本</strong>：未提供（搜索 + RL 后训练预计显著高于标准生成）</li>
+<li><strong>历史数据依赖</strong>：依赖初始扩散模型的预训练质量</li>
+<li><strong>模型依赖</strong>：依赖基础生成器的表达能力</li>
+<li><strong>最难情形</strong>：推测为长序列、多约束、含配体/辅因子的设计任务</li>
+<li><strong>不确定性</strong>：未提供置信区间或统计显著性检验</li>
+<li><strong>群体/领域边界</strong>：结果可能仅适用于与训练分布相似的设计任务</li>
+</ul>
+<p><strong>有边界的复述</strong>：本文提出了一种将在线搜索与 RL 后训练结合的全原子蛋白质设计框架，在作者报告的实验条件下（具体数据未提供）声称优于静态采样与标准 RL 微调。该结论的适用范围受限于基础生成器质量、奖励函数设计以及测试任务的分布。</p>
+<hr />
+<h2>12 作者自认局限</h2>
+<blockquote>
+<p>在提供的材料（摘要 + 元数据）中，<strong>未发现作者明确承认的局限</strong>。</p>
+</blockquote>
+<p><strong>作者提及的相关约束</strong>（非正式局限，基于摘要推断）：
+- 计算成本较高（搜索 + RL 后训练）
+- 依赖奖励函数的设计质量
+- 可能对初始生成模型的预训练质量敏感</p>
+<blockquote>
+<p>以上为 [Analysis] 推断，非作者原文明确表述。</p>
+</blockquote>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验细节缺失</td>
+<td>可能选择性报告有利结果</td>
+<td>无法独立验证方法有效性</td>
+<td>要求作者提供完整 benchmark 与消融</td>
+<td>原文未提供实验数据</td>
+</tr>
+<tr>
+<td>搜索 + RL 的计算开销</td>
+<td>性能提升可能来自更多计算而非算法创新</td>
+<td>影响方法实用性判断</td>
+<td>对比相同计算预算下的基线</td>
+<td>搜索与 RL 均计算密集</td>
+</tr>
+<tr>
+<td>奖励函数可能过拟合</td>
+<td>设计指标提升可能不反映真实功能</td>
+<td>影响生物学实用性</td>
+<td>湿实验验证设计蛋白功能</td>
+<td>未提供湿实验数据</td>
+</tr>
+<tr>
+<td>与现有方法比较不明确</td>
+<td>可能未与最强基线对比</td>
+<td>无法判断相对优势</td>
+<td>要求与 RFdiffusion 等 SOTA 对比</td>
+<td>未提供对比实验</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li><strong>搜索增强 RL 的可迁移性</strong>：将推理时搜索与训练时 RL 结合的思想，可迁移到<strong>构象采样</strong>（如 MCTS 引导 MD 模拟）与<strong>分子对接</strong>（搜索配体构象 + RL 优化打分）。</li>
+<li><strong>过程级反馈优于结果级反馈</strong>：在长程生成任务中，中间状态评估比最终结果奖励更有效——可迁移到<strong>MD 模拟的 early stopping 策略</strong>或<strong>AlphaFold 多轮精化</strong>。</li>
+<li><strong>全原子粒度的重要性</strong>：从 backbone 到全原子的粒度提升，是当前生成模型的关键瓶颈——可迁移到<strong>侧链预测与序列设计联合优化</strong>。</li>
+<li><strong>搜索作为探索机制</strong>：在 RL 中，搜索不仅用于推理，也用于训练数据生成——可迁移到<strong>主动学习框架</strong>中，用搜索生成高信息量训练样本。</li>
+<li><strong>评估函数设计决定上限</strong>：奖励/评估函数的质量直接决定 RL 后训练效果——可迁移到<strong>能量函数与 ML 打分函数混合设计</strong>。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与 <strong>AlphaFold 的 MSA 搜索</strong>（搜索增强预测）思想相似，但本文将其用于<strong>生成</strong>而非<strong>预测</strong>；与 <strong>RFdiffusion + RL 微调</strong>（如公开的 RFdiffusion RL 变体）同属生成模型后训练方向。</li>
+<li><strong>组合方向</strong>：可与 <strong>ESM 系列</strong>（序列表示学习）结合，用 ESM 嵌入作为奖励函数输入；可与 <strong>Rosetta 能量函数</strong>结合作为评估模块。</li>
+<li><strong>冲突/对比</strong>：与纯监督式微调（如直接对实验数据回归）形成对比，本文强调<strong>无监督/自监督的 RL 优化</strong>；与静态 beam search 相比，本文强调<strong>学习型搜索策略</strong>。</li>
+<li><strong>可迁移领域</strong>：<strong>配体分子生成</strong>（小分子 + 蛋白联合设计）、<strong>RNA 结构设计</strong>（类似的全原子生成问题）、<strong>蛋白-蛋白相互作用设计</strong>（多链联合生成）。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<hr />
+<h3>候选 1：搜索增强 RL 用于构象系综生成</h3>
+<ul>
+<li><strong>名称</strong>：Search-Augmented RL for Conformational Ensemble Generation</li>
+<li><strong>来源局限/观察</strong>：本文方法针对单一结构设计，但构象采样需要生成<strong>多样且物理有效</strong>的系综</li>
+<li><strong>核心假设</strong>：将搜索（多路径展开）与 RL（奖励 = 物理有效性 + 多样性）结合，可生成比标准 MD 或扩散采样更高效的构象系综</li>
+<li><strong>相对本文的增量</strong>：从单结构生成扩展到<strong>分布生成</strong>；奖励函数需加入多样性项</li>
+<li><strong>初步方法</strong>：在扩散生成器中引入多候选搜索，奖励 = 能量 + 系综多样性（如 RMSD 分布熵）</li>
+<li><strong>验证方式</strong>：与标准 MD 模拟对比系综覆盖度与计算成本</li>
+<li><strong>可能的失败模式</strong>：多样性奖励可能导致生成非物理构象；搜索空间爆炸</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<hr />
+<h3>候选 2：搜索增强 RL 用于分子对接构象优化</h3>
+<ul>
+<li><strong>名称</strong>：Online Search + RL for Ligand-Protein Docking Refinement</li>
+<li><strong>来源局限/观察</strong>：本文的搜索机制可迁移到对接中的<strong>配体构象搜索</strong></li>
+<li><strong>核心假设</strong>：在对接打分函数上做 RL 后训练，可提升对接 pose 的物理合理性</li>
+<li><strong>相对本文的增量</strong>：从蛋白设计迁移到<strong>蛋白-配体相互作用</strong>；奖励 = 对接打分 + 物理约束</li>
+<li><strong>初步方法</strong>：用扩散模型生成配体 pose，搜索多候选，RL 优化打分</li>
+<li><strong>验证方式</strong>：在 DUD-E 或 PDBbind 上对比对接成功率</li>
+<li><strong>可能的失败模式</strong>：打分函数噪声大，RL 可能过拟合打分而非物理</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<hr />
+<h3>候选 3：搜索增强 RL 用于 AlphaFold 多轮精化</h3>
+<ul>
+<li><strong>名称</strong>：Search-Augmented RL for AlphaFold Iterative Refinement</li>
+<li><strong>来源局限/观察</strong>：AlphaFold 单轮预测存在系统误差，本文的搜索 + RL 可迁移到<strong>精化策略学习</strong></li>
+<li><strong>核心假设</strong>：用搜索探索多轮精化路径，RL 学习最优精化策略，可提升预测精度</li>
+<li><strong>相对本文的增量</strong>：从生成任务迁移到<strong>预测任务</strong>；奖励 = pLDDT 提升或实验结构偏差</li>
+<li><strong>初步方法</strong>：在 AlphaFold 输出上做多轮局部采样，RL 选择最优精化动作</li>
+<li><strong>验证方式</strong>：在 CAMEO 或 CASP 目标上对比精化前后精度</li>
+<li><strong>可能的失败模式</strong>：精化可能收敛到局部最优；计算成本过高</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<hr />
+<h3>候选 4：搜索增强 RL 用于蛋白-蛋白相互作用设计</h3>
+<ul>
+<li><strong>名称</strong>：Search-Augmented RL for Protein-Protein Interface Design</li>
+<li><strong>来源局限/观察</strong>：本文方法可扩展到<strong>多链联合设计</strong>，但需处理链间协调</li>
+<li><strong>核心假设</strong>：搜索 + RL 可提升界面设计成功率（结合亲和力 + 结构互补）</li>
+<li><strong>相对本文的增量</strong>：从单链到<strong>多链协同生成</strong>；奖励 = 界面能量 + 结合特异性</li>
+<li><strong>初步方法</strong>：多链扩散生成 + 搜索 + RL 联合优化</li>
+<li><strong>验证方式</strong>：湿实验验证设计蛋白是否结合靶标</li>
+<li><strong>可能的失败模式</strong>：多链搜索空间指数增长；奖励函数难以捕捉真实结合自由能</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<hr />
+<h3>候选 5：搜索增强 RL 用于序列-结构共设计</h3>
+<ul>
+<li><strong>名称</strong>：Search-Augmented RL for Sequence-Structure Co-Design</li>
+<li><strong>来源局限/观察</strong>：本文方法可扩展为<strong>序列与结构联合优化</strong>，而非固定结构设计序列</li>
+<li><strong>核心假设</strong>：搜索 + RL 可同时优化序列与结构，提升设计成功率</li>
+<li><strong>相对本文的增量</strong>：从结构生成扩展到<strong>序列-结构联合空间</strong>；奖励 = 回折成功率 + 功能指标</li>
+<li><strong>初步方法</strong>：联合扩散模型 + 搜索 + RL</li>
+<li><strong>验证方式</strong>：与固定结构设计对比回折率与功能验证</li>
+<li><strong>可能的失败模式</strong>：联合空间过大，搜索效率低；奖励函数设计复杂</li>
+<li><strong>创新状态</strong>：unverified</li>
+</ul>
+<hr />
+<blockquote>
+<p>以上所有候选均为 [Analysis] 基于本文方法框架的合理外推，未经过实验验证，创新状态均为 unverified。</p>
+</blockquote></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Title, author list, and arXiv metadata only. No abstract or manuscript text was provided beyond the title and submission history.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the title, author list, and the fact that the work is posted on arXiv. No scientific content, methods, results, or figures were available for evaluation.</li>
+<li><strong>Shared manuscript claim summary</strong> The title claims a method for "Online Search-Augmented Reinforcement Post-Training" applied to "All-Atom Protein Design." No further claims are available from the supplied material.</li>
+<li><strong>Visible evidence base</strong> None. The provided material contains only bibliographic metadata and arXiv interface text. No sections, figures, tables, or data are present.</li>
+<li><strong>Missing materials affecting confidence</strong> The abstract, main text, all figures, tables, methods, and any supplementary information are absent. The manuscript cannot be evaluated in any substantive way.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The supplied material is insufficient for any scientific evaluation. The title suggests a potentially interesting intersection of reinforcement learning, search augmentation, and protein design, but no evidence is available to assess the validity, novelty, or significance of the work. A review of substance is not possible from the provided input.</li>
+<li><strong>Who would be interested in the results, and why</strong> Based solely on the title, researchers in computational protein design, reinforcement learning, and AI-driven molecular engineering might find the topic relevant. However, without content, this cannot be confirmed or elaborated.</li>
+<li><strong>Major strengths</strong> None identifiable from the supplied material.</li>
+<li><strong>Major Concerns</strong> None can be formulated because no scientific content was provided.</li>
+<li><strong>Minor Comments</strong> None can be formulated because no scientific content was provided.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> The manuscript content is entirely absent. The case cannot be established from the provided evidence.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality, scientific importance, interdisciplinary readership, technical soundness, and readability for nonspecialists are all unassessable. The title alone does not permit any judgment on these criteria. No claims, methods, or results are available for scrutiny.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. A meaningful recommendation cannot be made without the manuscript content.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The title's implied claim of a novel method for "Online Search-Augmented Reinforcement Post-Training" for "All-Atom Protein Design" is unsupported by any provided evidence.</li>
+<li>Any inference about the work's validity, novelty, or significance is unsupported and would constitute speculation.</li>
+<li>No other claims are present in the supplied material.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

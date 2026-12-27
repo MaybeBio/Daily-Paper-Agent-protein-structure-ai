@@ -1,0 +1,110 @@
+## Review setup
+- **Input scope** Full manuscript text (Background, Methodology, Results, Introduction, Materials and methodology, Discussions, Conclusion) with figures and tables described in text
+- **Assessment boundary** Scientific soundness, methodological rigor, validity of claims, and alignment with Nature-style criteria based solely on the provided manuscript content
+- **Shared manuscript claim summary** The authors report an in silico analysis of zebu cattle (Bos indicus) alpha-lactalbumin (α-LA) milk protein, including physicochemical characterization, secondary structure prediction, intrinsic disorder analysis, homology modeling, and model validation. They claim the predicted 3D model is species-specific, structurally valid, and constitutes a novel contribution despite 99.19% sequence identity to the Bos taurus template.
+- **Visible evidence base** UniProt accession A0A6P5BEJ8; Expasy-ProtParam outputs; secondary structure predictions from six tools (PHD, Consensus, SOPMA, DSC, DPM, Predator, SIMPA96); PONDR disorder predictions (VL-XT and VSL2); Swiss-Model homology modeling with seven templates (Table 1); MSA and phylogenetic tree (Clustal Omega); model validation metrics (Ramachandran plot, MolProbity score, clash score, QMEAN Z-score)
+- **Missing materials affecting confidence** No sequence alignment figures are shown in full; no coordinates or PDB file for the modeled structure; no raw data files; no statistical analysis; no experimental validation; figure images are described but not directly assessable; no accession numbers for comparative sequences used in MSA; no bootstrap values for phylogenetic tree
+
+## Reviewer
+- **Overall assessment** This manuscript presents a straightforward computational analysis of a milk protein sequence from zebu cattle. The work is technically competent in its use of standard bioinformatics tools but is largely descriptive and confirmatory. The central claim of novelty, that a species-specific 3D model of Bos indicus α-LA constitutes a meaningful contribution, is weakly supported given the 99.19% sequence identity to the Bos taurus template. The manuscript lacks functional validation, evolutionary analysis depth, and any connection to phenotypic traits such as milk yield or composition. The writing contains several inconsistencies and methodological ambiguities that need clarification. The work may be of interest to a narrow audience of dairy genomics researchers but does not meet the bar for broad interdisciplinary significance.
+- **Who would be interested in the results, and why** Researchers in dairy cattle genomics and milk protein biochemistry may find the species-specific structural model of zebu α-LA of marginal interest. Those studying calcium-binding proteins or lactose synthase complexes might reference the structural predictions. However, the audience is narrow, and the findings are unlikely to attract attention beyond specialists in livestock molecular biology.
+- **Major strengths** The manuscript uses a reasonable array of standard bioinformatics tools for sequence analysis and structure prediction. The model validation metrics (Ramachandran plot, MolProbity score, clash score, QMEAN Z-score) are reported and mostly within acceptable ranges. The identification of calcium-binding residues and disordered regions provides some functional context. The work is reproducible in principle given the clear description of tools and parameters.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance / novelty
+  - **Claim pointer** The authors claim that "the homology model provides a species-specific three-dimensional model of the Bos indicus α-LA protein" and that "this constitutes the primary novelty of the present work."
+  - **Evidence pointer** Results, Structural modeling; Discussion; Conclusion
+  - **Concern** The claimed novelty rests on a model built from a template with 99.19% sequence identity. At this level of identity, the modeled structure is essentially identical to the template, and any "species-specific" differences are trivial. The authors do not demonstrate that the few differing residues (if any) have functional or structural consequences. The claim of novelty is therefore overstated and not supported by the evidence presented.
+  - **Why it matters** The central contribution of the paper is undermined if the model does not reveal meaningful species-specific features. Without functional analysis, evolutionary comparison, or phenotypic correlation, the work is a routine homology modeling exercise with no broader scientific impact.
+  - **Resolution test** The authors must either (a) demonstrate that the sequence differences between Bos indicus and Bos taurus α-LA map to structurally or functionally relevant regions, or (b) reframe the contribution as a confirmatory structural analysis and temper the novelty claim accordingly.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors state that "the predicted structure contained a Ca2+ with 5 residues within 4 Å (chain A: K.98, D.101, D.103, D.106, and D.107), with intra-protein interactions, and metal complexes were shown."
+  - **Evidence pointer** Results, Structural modeling; Fig. 6
+  - **Concern** The calcium ion is present in the template structure (1f6s), and its presence in the model is inherited from the template, not a novel finding. The authors do not clarify whether the calcium ion was included during modeling or added post hoc. Additionally, the residue numbering (K.98, D.101, etc.) is not reconciled with the UniProt sequence numbering, and the figure legend does not specify which structure is shown. The claim of "intra-protein interactions" is vague and not quantified.
+  - **Why it matters** The calcium-binding site is a functionally critical feature of α-LA. If the authors claim to have identified it in their model, they must demonstrate that it is a genuine feature of the modeled structure and not an artifact of template transfer. Ambiguity in residue numbering and figure content undermines reproducibility.
+  - **Resolution test** Clarify the modeling protocol regarding the calcium ion, provide residue numbering consistent with the UniProt entry, and show a clear figure with labeled residues and distances. If the calcium site is inherited from the template, state this explicitly.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors report secondary structure predictions from six tools and state that "the results for the secondary structure of α-LA varied among different prediction tools, with different values for α-helix, random coil, and β-sheet."
+  - **Evidence pointer** Results, Secondary structure prediction; Table 3
+  - **Concern** The authors present divergent predictions from multiple tools but do not reconcile these differences or provide a consensus prediction. The table shows substantial variation (e.g., alpha-helix ranging from 23.24% to 51.41%), yet the authors do not discuss which prediction is most reliable or how this variation affects the structural interpretation. The lack of a consensus approach weakens the secondary structure analysis.
+  - **Why it matters** Secondary structure prediction is a preliminary step, and divergent results without interpretation leave the reader uncertain about the actual secondary structure content. This undermines the confidence in downstream structural modeling.
+  - **Resolution test** Provide a consensus secondary structure prediction (e.g., from a meta-server) or justify the choice of one tool over others. Discuss the implications of the variation for the final model.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The authors state that "understanding the structural attributes of α-LA protein in Zebu cattle provides a clue in improving milk production through selective breeding or biotechnological application studies."
+  - **Evidence pointer** Background; Discussion
+  - **Concern** The manuscript does not connect the structural findings to any phenotypic or production-related outcome. No association analysis, expression data, or functional assay links the α-LA structure to milk yield or composition in zebu cattle. The stated motivation is therefore not addressed by the results.
+  - **Why it matters** The paper's stated purpose is to inform milk production improvement, but the analysis is purely descriptive and does not provide actionable insights. This disconnect between motivation and results limits the paper's relevance.
+  - **Resolution test** Either add a section discussing how the structural features could be tested in relation to milk traits, or reframe the paper's scope as a foundational structural characterization without claiming direct production relevance.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Methodology, Retrieval of sequence
+  - **Evidence pointer** Materials and methodology, Retrieval of sequence
+  - **Issue** The text states "Expasy-ProtParam v.01 (web.expasy.org/PortParm)" but the correct URL is "web.expasy.org/protparam/". The typo in the URL could hinder reproducibility.
+  - **Required correction** Correct the URL to "web.expasy.org/protparam/".
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Results, Intrinsic disorder regions
+  - **Evidence pointer** Results, Intrinsic disorder regions; Fig. 1
+  - **Issue** The text states that disordered segments are at positions 1 to 3, 82 to 89, and 139 to 142, but the figure legend for Fig. 1 describes VSL2 showing disorder near residues 0 to 10, 80 to 95, and 130 to 140, while VL-XT shows disorder only near 0 to 10 and a peak around 55 to 65. The text and figure description are inconsistent, particularly regarding the 55 to 65 region.
+  - **Required correction** Reconcile the text description with the figure content, or clarify which tool's predictions are being reported in the text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Results, Structural modeling
+  - **Evidence pointer** Results, Structural modeling; Fig. 5
+  - **Issue** The text states "QMEANDisCo (Qualitative model energy analysis distance constraints) (Fig. 5) ranges from residues 20 to 142 and scored a value of 86 ± 0.08." The value 86 ± 0.08 appears to be a percentage or a score, but the units are not specified. Additionally, the figure legend for Fig. 5 describes predicted similarity values, which is a different metric than QMEANDisCo.
+  - **Required correction** Clarify the units and meaning of the QMEANDisCo score, and ensure the figure legend matches the metric described in the text.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Results, Sequence comparison
+  - **Evidence pointer** Results, Sequence comparison and structural modeling; Fig. 3
+  - **Issue** The text mentions a conserved region starting at position 31 marked by "MMSFVSLLLVGILFHATQAEQLTKCEVF" and later a sequence "KDLKGYGGVSLPEWVCTTFHTSGYDTQAIVQNNDSTEYGLFQINNKIWCKDDQNPHSSNI", but it is unclear whether these are from the Bos indicus sequence or the template. The figure legend for Fig. 3 does not specify which sequences are aligned or provide accession numbers.
+  - **Required correction** Provide accession numbers for all sequences in the MSA and clarify which sequence the quoted regions belong to.
+  - **Concern ID** R1-m5
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Results, Model validation
+  - **Evidence pointer** Results, Model validation; Fig. 7
+  - **Issue** The text states "93.33% of residues were in favored regions. exceeding the acceptable threshold of > 90%." The period before "exceeding" is a grammatical error.
+  - **Required correction** Correct the punctuation to "regions, exceeding".
+  - **Concern ID** R1-m6
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Materials and methodology, Homology modeling
+  - **Evidence pointer** Materials and methodology, Homology modeling; Table 1
+  - **Issue** Table 1 lists seven templates, but the text does not explain why template 1 (1f6s.6.A) was selected over the others. The selection criteria are listed but not applied explicitly to justify the final choice.
+  - **Required correction** Add a sentence explaining the rationale for selecting model 1 over the other six templates.
+  - **Concern ID** R1-m7
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Results, Physicochemical characteristics
+  - **Evidence pointer** Results, Physicochemical characteristics; Table 2
+  - **Issue** Table 2 lists amino acid composition, but the percentages for some amino acids appear inconsistent with the counts (e.g., Ala 5 residues at 4% and Leu 17 residues at 12% do not sum to 100% when all amino acids are considered). The table format is also difficult to read as presented in text.
+  - **Required correction** Verify the amino acid counts and percentages sum correctly, and reformat the table for clarity.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (novelty claim unsupported), R1-M2 (calcium ion handling unclear), R1-M3 (secondary structure predictions not reconciled). These must be resolved before the manuscript's central claims can be evaluated.
+- **Assessment against Nature-style criteria** Originality: Low. The work is a routine application of standard bioinformatics tools to a sequence that is 99.19% identical to a well-characterized bovine homolog. No novel methodology, new biological insight, or unexpected finding is presented. Scientific importance: Low to moderate. The findings are descriptive and do not advance understanding of α-LA function, milk production, or evolutionary biology in a meaningful way. The connection to milk production traits is asserted but not demonstrated. Interdisciplinary readership: Low. The work is unlikely to attract readers beyond livestock genomics and structural biology specialists. Technical soundness: Moderate. The tools used are appropriate, and the model validation metrics are mostly acceptable, but the lack of consensus in secondary structure predictions and the unclear handling of the calcium ion are weaknesses. Readability for nonspecialists: Moderate. The manuscript is generally readable but contains some jargon and inconsistencies that could confuse nonspecialists. Overall, the manuscript does not meet the threshold for Nature-style publication in terms of originality, importance, or breadth of appeal.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript requires substantial revision to address the novelty overstatement, clarify methodological details, and either demonstrate functional relevance or reframe the contribution as a confirmatory structural analysis. Even with these revisions, the work is unlikely to meet the bar for a high-impact general journal and may be better suited to a specialized livestock genomics or structural biology venue.
+
+## Risk / unsupported claims
+- The claim that the homology model constitutes "the primary novelty of the present work" is unsupported given the 99.19% sequence identity to the template.
+- The claim that the predicted structure "contained a Ca2+" is ambiguous; it is unclear whether the ion was modeled or inherited from the template.
+- The statement that "intra-protein interactions, and metal complexes were shown" is vague and not quantified or clearly demonstrated in the figures.
+- The assertion that understanding α-LA structure "provides a clue in improving milk production" is not supported by any data linking structure to phenotype.
+- The phylogenetic tree (Fig. 4) is described but no bootstrap values or statistical support are reported, making the evolutionary claims unverifiable.
+- The secondary structure prediction results are presented without reconciliation or consensus, making the reported values difficult to interpret.
+- The text mentions "seven templates" in Table 1 but does not justify the final template selection, leaving the modeling rationale incomplete.

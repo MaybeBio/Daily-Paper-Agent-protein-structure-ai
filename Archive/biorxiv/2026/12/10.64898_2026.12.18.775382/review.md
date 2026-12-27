@@ -1,0 +1,90 @@
+## Review setup
+
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors propose an interlocking clamp model for the arabinose-free (repressing) state of the E. coli transcriptional regulator AraC, based on AlphaFold 3 structure prediction and all-atom molecular dynamics simulations. The model posits that each DNA-binding domain (DBD) engages both the N-terminal arm and the arabinose-binding pocket region of the partner dimerization domain (DD), forming a structurally coupled four-domain assembly. The authors report maintenance of this architecture across 20 simulations totaling 7 μs, interaction enthalpies approaching those of the dimerization interface, four shared interaction modules, stronger orientational coupling of DBDs to partner DDs than to covalently linked DDs, and consistency with existing genetic, physiological, and biophysical data.
+- **Visible evidence base** Abstract text only; no simulation details, structural coordinates, force field parameters, convergence metrics, or experimental comparisons are visible
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, simulation protocols, force field specifications, system preparation details, convergence and equilibration data, network analysis methodology, and any quantitative comparisons to experimental data
+
+## Reviewer
+
+- **Overall assessment** The abstract presents a plausible and potentially interesting structural model for AraC rigidity in its repressing state, supported by a substantial simulation effort (7 μs total). The proposed interlocking clamp architecture is conceptually novel and could offer a mechanistic explanation for previously observed mutational sensitivities. However, the abstract alone provides insufficient detail to evaluate the technical soundness of the simulations, the robustness of the network analysis, or the strength of the claimed consistency with experimental evidence. The central claims are qualitatively stated without quantitative metrics, and the relationship between the computational model and the extensive experimental literature cited is asserted rather than demonstrated. The work is potentially significant for the AraC/XylS family and for understanding allosteric regulation in transcription factors, but the case is not fully established from the supplied material.
+- **Who would be interested in the results, and why** Researchers studying bacterial transcription regulation, particularly the AraC/XylS family of transcriptional regulators, would be the primary audience. Structural biologists and computational biochemists interested in intrinsically disordered regions, allosteric regulation, and protein-protein interaction networks in multidomain proteins would also find the work relevant. Investigators working on DNA looping and its role in gene regulation, as well as those studying the general principles of conformational switching in transcriptional activators, may find the proposed model useful as a framework for interpreting mutational and biophysical data.
+- **Major strengths** The proposed model offers a concrete and testable structural hypothesis for a long-standing question in AraC biology, namely the molecular basis of the repressing state's rigidity. The simulation effort is substantial, with 20 independent trajectories totaling 7 μs, which suggests attention to sampling. The claim that both DBDs couple more strongly to partner DDs than to covalently linked DDs provides a specific, falsifiable prediction. The stated consistency with extensive experimental evidence, if properly demonstrated in the full manuscript, would anchor the computational model in biological reality.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that AlphaFold 3 structure prediction combined with all-atom molecular dynamics simulations supports an interlocking clamp model of AraC in its repressing state.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract provides no information about the simulation protocol, including the force field used, water model, ionic conditions, temperature and pressure coupling schemes, equilibration procedure, or the initial structures derived from AlphaFold 3. Without these details, the technical quality of the simulations cannot be assessed. Additionally, no convergence metrics are reported, so it is unclear whether 7 μs of aggregate simulation time is sufficient to draw conclusions about the stability of the proposed architecture.
+  - **Why it matters** Molecular dynamics simulations are highly sensitive to force field parameters, system preparation, and sampling adequacy. If the simulations are underconverged or the force field is inappropriate for the system, the central claim of a stable interlocking clamp architecture would be unsupported. The absence of these details prevents any independent evaluation of the technical foundation of the model.
+  - **Resolution test** Provide full simulation details in the manuscript, including force field version, water model, ion concentration, temperature and pressure control, equilibration protocol, and the specific AlphaFold 3 outputs used as starting structures. Report convergence metrics such as root-mean-square deviation (RMSD) stabilization, block averaging of key observables, or replica convergence. Show that the interlocking architecture is maintained across independent trajectories with quantitative measures of structural stability.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence strength
+  - **Claim pointer** The authors claim that the interaction enthalpies of the two DBD-DD interfaces approach that of the established dimerization interface.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract states that interaction enthalpies of the DBD-DD interfaces "approach" the dimerization interface enthalpy, but no numerical values, error estimates, or statistical comparisons are provided. The term "approach" is ambiguous and could mean anything from 50% to 95% of the reference value. Without quantitative data, this claim cannot be evaluated, and its significance for the proposed model is unclear.
+  - **Why it matters** The strength of the DBD-DD interfaces relative to the dimerization interface is central to the interlocking clamp model. If the interfaces are substantially weaker than the dimerization interface, the model's biological relevance would be questionable. Conversely, if they are comparable, this would be a strong quantitative argument for the model. The current presentation does not allow this distinction.
+  - **Resolution test** Report the actual enthalpy values with standard errors for both DBD-DD interfaces and the dimerization interface. Provide a statistical comparison, such as a bootstrap or block-averaged confidence interval, to demonstrate whether the differences are significant. If possible, decompose the enthalpies into electrostatic and van der Waals contributions to provide mechanistic insight.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence strength
+  - **Claim pointer** The authors claim that the predicted interaction network is consistent with extensive genetic, physiological, and biophysical evidence and offers a molecular explanation for the differential mutational sensitivity of the N-terminal arm and DBD.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract asserts consistency with experimental data but provides no specific examples, citations, or comparisons. The claim of explaining differential mutational sensitivity is presented without showing which mutations were compared, how the model predicts their effects, or how these predictions match experimental observations. This is a strong claim that requires explicit demonstration.
+  - **Why it matters** The biological relevance of any computational model depends on its ability to explain or predict experimental observations. If the consistency with experimental data is not demonstrated in detail, the model remains a purely computational construct with uncertain biological significance. The differential mutational sensitivity claim is particularly important because it provides a direct test of the model's predictive power.
+  - **Resolution test** In the full manuscript, provide a dedicated section comparing model predictions to specific experimental results. For example, show how mutations in the N-terminal arm that disrupt repression map onto the predicted interfaces and how the model explains their effects. Quantitatively compare predicted interaction energies or contact patterns with experimentally determined mutational effects. Cite and discuss the relevant experimental literature explicitly.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that network analysis identified four interaction modules shared between the two DBD-DD interfaces, comprising two structured core-anchoring modules and two modules involving the flexible N-terminal arm and C-terminal tail.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The network analysis methodology is not described. It is unclear what constitutes a "module," how the network was constructed (e.g., residue-residue contacts, correlation matrices, community detection algorithms), and how the four modules were identified and validated. The distinction between "structured core-anchoring" and "flexible" modules is not operationally defined.
+  - **Why it matters** The modular decomposition of the interaction network is presented as a key finding, but without methodological details, the reader cannot assess whether the modules are robust or an artifact of the chosen analysis parameters. The biological interpretation of the modules depends on their definition and statistical significance.
+  - **Resolution test** Describe the network construction and module detection methods in detail, including any parameters and thresholds. Provide a statistical validation of the modules, such as comparison to randomized networks or bootstrap resampling. Show that the four modules are consistently identified across independent trajectories and are robust to reasonable parameter variations.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "structurally coupled assembly" is vague and could be interpreted in multiple ways. It is unclear whether this refers to a rigid body, a dynamic ensemble, or something intermediate.
+  - **Required correction** Define what is meant by "structurally coupled" in operational terms, such as specific distance or angle criteria between domains, or refer to the quantitative measures used in the full manuscript.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not mention how the model relates to the arabinose-bound state. The final sentence refers to an "arabinose-dependent regulatory switch," but no comparison to the ligand-bound state is described.
+  - **Required correction** Add a sentence in the abstract or indicate in the full manuscript how the interlocking clamp model differs from or transitions to the arabinose-bound state, even if this is speculative.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Simulation description
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract states "20 independent simulations totaling 7 μs" but does not specify the length of individual trajectories. If some trajectories are very short, they may not contribute meaningfully to the conclusions.
+  - **Required correction** Report the length of each trajectory or the range and distribution of trajectory lengths in the full manuscript.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Issue** The term "dynamically plastic" in the final sentence is not defined and could be interpreted as either a strength or a weakness of the model.
+  - **Required correction** Clarify what is meant by "dynamically plastic" in terms of specific structural or energetic fluctuations, or replace with more precise language.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (simulation protocol and convergence details absent), R1-M2 (quantitative enthalpy comparison missing), R1-M3 (experimental consistency asserted but not demonstrated), R1-M4 (network analysis methodology not described)
+- **Assessment against Nature-style criteria** Originality: The interlocking clamp model appears conceptually novel for AraC and potentially for the broader AraC/XylS family, but the abstract does not clearly distinguish it from prior structural models of AraC regulation. Scientific importance: If validated, the model could resolve a long-standing question about AraC's repressing state rigidity and provide a framework for understanding allosteric switching, which would be of interest to the transcription regulation community. Interdisciplinary readership: The work bridges computational structural biology and bacterial gene regulation, which could attract readers from both fields, but the abstract is written in a way that assumes familiarity with AraC biology and may not be accessible to a broad readership. Technical soundness: Cannot be assessed from the abstract alone; the absence of simulation details, convergence metrics, and quantitative comparisons is a significant limitation. Readability for nonspecialists: The abstract is reasonably clear but uses field-specific terminology without sufficient context; the biological significance of the model is stated but not made concrete for readers outside the AraC field.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual model is interesting and the simulation effort is substantial, but the abstract alone does not provide sufficient technical detail to evaluate the validity of the central claims. The manuscript could become publishable if the full text addresses the major concerns, particularly the simulation protocol, quantitative enthalpy comparisons, and explicit demonstration of consistency with experimental data.
+
+## Risk / unsupported claims
+
+- The claim that the interlocking architecture was maintained across 20 simulations is unsupported without convergence metrics and trajectory length information.
+- The claim that interaction enthalpies of the DBD-DB interfaces approach the dimerization interface enthalpy is unsupported without numerical values and statistical comparisons.
+- The claim that the predicted interaction network is consistent with extensive genetic, physiological, and biophysical evidence is unverifiable from the abstract alone; specific comparisons are required.
+- The claim that the model offers a molecular explanation for differential mutational sensitivity of the N-terminal arm and DBD is asserted but not demonstrated.
+- The claim that the model provides a structural framework for understanding the arabinose-dependent regulatory switch is speculative without comparison to the ligand-bound state.
+- The identification of four interaction modules is not assessable without network analysis methodology details.

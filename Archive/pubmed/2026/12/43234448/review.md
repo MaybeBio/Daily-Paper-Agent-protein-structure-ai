@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors report multiple independent molecular dynamics simulations of human protein L-isoaspartyl/D-aspartyl O-methyltransferase (hPIMT) in ligand-free form and in complex with peptides containing L-isoAsp (S1) or D-Asp (S2). They claim that S1 and S2 bind similarly, forming 9 and 8 constant hydrogen bonds, respectively; that the active-site cleft closes upon substrate capture with reduced flexibility of the beta-a/beta-b region in the hPIMT-S1 complex but not in the hPIMT-S2 complex; and that van der Waals contacts and substrate peptide distortion determine the affinity difference between S1 and S2.
+- **Visible evidence base** Abstract text only; no methodological details, simulation parameters, convergence criteria, statistical analyses, or structural data are available
+- **Missing materials affecting confidence** Full manuscript, methods section, simulation setup and force field parameters, trajectory analyses, error estimates, figures, tables, and any supplementary information
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible computational study addressing a biologically relevant question about substrate discrimination by hPIMT. However, the evidence provided is insufficient to evaluate the technical soundness of the simulations or the robustness of the claimed conclusions. The key mechanistic claims, particularly regarding the role of van der Waals contacts and substrate distortion, are stated without quantitative support. The abstract alone does not establish the case.
+- **Who would be interested in the results, and why** Researchers in protein repair mechanisms, enzymology, and molecular dynamics simulation of enzyme-substrate interactions would be interested. The findings could inform understanding of age-related protein damage and potential therapeutic targeting of PIMT, though the current abstract provides limited depth for such applications.
+- **Major strengths** The study addresses a specific and mechanistically important question about substrate selectivity in a repair enzyme. The use of multiple independent simulations is a positive methodological choice for sampling. The comparison between two substrate types within the same enzyme system is a clear and focused design.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that S1 and S2 bind to the hPIMT active site in a similar manner and form 9 and 8 constant hydrogen bonds, respectively.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract provides no details on how "constant" hydrogen bonds were defined, what simulation length or number of replicates were used, or how statistical significance was assessed. Without these details, the reported hydrogen bond counts cannot be evaluated for reliability.
+  - **Why it matters** Hydrogen bond counts are a central quantitative claim supporting the similarity of binding modes. If the definition of "constant" is arbitrary or the sampling is insufficient, the claim may be misleading.
+  - **Resolution test** Provide the criteria for constant hydrogen bonds, simulation lengths, number of replicates, and error estimates or standard deviations for the counts.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that the active-site cleft closed to capture the substrate peptide and that the flexibility of the beta-a/beta-b region was low in the hPIMT-S1 complex, whereas no such behavior was observed in the hPIMT-S2 complex.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract does not specify how "closure" and "flexibility" were quantified, nor what reference state was used for comparison. No numerical values, such as root-mean-square fluctuation or distance changes, are provided. The claim of a qualitative difference between complexes is not supported by any data.
+  - **Why it matters** The differential flexibility and cleft closure are the core mechanistic observations. Without quantitative measures and appropriate controls, the conclusion that S1 induces a distinct conformational response is not established.
+  - **Resolution test** Report quantitative measures of cleft distance and flexibility (e.g., RMSF) with standard errors, and compare across ligand-free, S1-bound, and S2-bound states.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Claim support
+  - **Claim pointer** The authors conclude that the factors determining the differences in affinities of S1 and S2 are van der Waals contacts and distortion of the substrate peptides in the active site.
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** This is the central mechanistic conclusion, but the abstract provides no data on van der Waals interaction energies, contact areas, or measures of substrate distortion. No correlation with experimentally known affinity differences is shown.
+  - **Why it matters** The conclusion is presented as a definitive finding, but it is unsupported by any visible evidence. The abstract does not demonstrate that these factors are the determinants rather than merely correlated or incidental.
+  - **Resolution test** Provide quantitative interaction energy decompositions, contact analyses, and distortion metrics, with statistical comparisons between S1 and S2 complexes.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "betaa-betab region" is used without definition or context, which is unclear to nonspecialist readers.
+  - **Required correction** Define the region with a brief structural description or a reference to a figure.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not state the simulation time scale or the force field used, which are essential for reproducibility.
+  - **Required correction** Include simulation length, number of replicates, and force field in the abstract or methods summary.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The phrase "the factors determining the differences in the affinities" is presented as a conclusion, but the abstract does not report any computed or experimental affinity values.
+  - **Required correction** Clarify whether affinities were computed or taken from prior experimental work, and state the relevant values or references.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, and R1-M3 are blocking because the abstract provides no quantitative or methodological support for the central claims. The absence of simulation parameters, statistical measures, and interaction energy analyses means the case is not established from the supplied material.
+- **Assessment against Nature-style criteria** Originality: The question of substrate discrimination in hPIMT is of interest, but the abstract does not demonstrate a novel methodological or conceptual advance beyond prior computational studies. Scientific importance: The topic is relevant to protein damage and aging, but the abstract does not connect the findings to broader biological or therapeutic implications with sufficient depth. Interdisciplinary readership: The abstract is likely accessible to computational biologists and enzymologists, but the undefined structural terms and lack of context limit broader appeal. Technical soundness: Not assessable from the abstract alone; the absence of methodological details and quantitative results is a critical gap. Readability for nonspecialists: The abstract is generally clear but contains undefined jargon and lacks sufficient context for the mechanistic claims.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a plausible study, but the lack of quantitative data and methodological transparency prevents a supportive recommendation. A revised manuscript with full methods, statistical analyses, and explicit support for each mechanistic claim would be required for a positive assessment.
+
+## Risk / unsupported claims
+- The claim that S1 and S2 form 9 and 8 constant hydrogen bonds is unsupported without a definition of "constant" and statistical measures.
+- The claim of differential cleft closure and flexibility between S1 and S2 complexes is unsupported without quantitative metrics.
+- The conclusion that van der Waals contacts and substrate distortion determine affinity differences is unsupported without interaction energy or distortion data.
+- The statement that the dynamic structural information "provides insights" and "contributes to further understanding" is a general assertion not backed by specific findings in the abstract.

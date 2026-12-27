@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysis of structural errors in the AlphaFold DB v4 and v6﻿. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Analysis of structural errors in the AlphaFold DB v4 and v6﻿.</h1>
+      <div class="meta">Bohus, Lukas; Svoboda, Tomas; Schindler, Ondrej</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of cheminformatics</span>
+        · 2026-12-22
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43224529/">原文</a>
+      </div>
+      <p class="one-liner">该文分析AlphaFold DB v4和v6预测蛋白结构中的结构错误（冲突和断键），并评估PDB2PQR修复效果，属于蛋白质结构预测结果的质量评估与后处理，方法上使用RDKit和PDB2PQR等计算工具，但缺乏AI或物理模拟方法创新。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">3D protein structures predicted using machine-learning techniques have become routinely used in research. One of the major sources of the predicted structures is the AlphaFold DB, providing predictions for over 240 million proteins. For a proper interpretation of predicted protein structures, it is crucial to consider the prediction confidence. Regions with the highest confidence in predicted structures are expected to be modelled with high accuracy and should be suitable for any application that benefits from high accuracy (e.g. characterizing binding sites). Recently (October 2025), a new version of predictions in the AlphaFold DB was released (v6). In this paper, we analyse the number of structural errors in the newest version of predictions (v6) for Swiss-Prot sequences and compare the results with the last major prediction version (v4). In the analysis, we understand structural error as any inconsistency between the set of expected bonds according to the Chemical Component Dictionary (CCD) and the set of bonds actually estimated by the RDKit tool. Thus, we checked both for clashes (cases where atoms which should not be bonded are too close and so a bond between them is estimated) and for broken bonds (cases where atoms which should be bonded are too distant and so no bond between them is estimated). The results show a notable decrease in the number of structural errors, especially in the highest-confidence regions. Within v4, we detected 17﻿ 498 structural errors, including 6﻿ 385 in the highest-confidence regions. Meanwhile, we found 3﻿ 932 in v6, of which 259 were in the regions with the highest confidence. However, the decrease in the number of structural errors in v6 originates in the complete absence of two specific error patterns affecting histidine. In fact, this pair of patterns constituted the majority of structural errors in v4 predictions. At the same time, the number of other structural errors remains essentially the same. Despite the remarkable decline in the number of structural errors, the highest-confidence regions still contain some. Thus, before conducting accuracy-sensitive research, an inspection for structural errors is necessary. In addition, we show that most of the structural errors affecting residue side chains in both prediction versions can be corrected by removing the erroneous atoms and applying the missing-atom reconstruction technique implemented in PDB2PQR, commonly used in the post-processing of experimentally determined protein structures. The best success rates in correcting side-chain structural errors were attained in the highest-confidence regions, amounting to 99.64% for v4 and 87.29% for v6. The overall success rate across all confidence regions for v4 and v6 was 94.90% and 69.01%, respectively.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">利用机器学习技术预测的三维蛋白质结构已成为研究中的常规工具。预测结构的主要来源之一是AlphaFold DB，该数据库提供了超过2.4亿个蛋白质的预测结果。为了正确解读预测的蛋白质结构，考虑预测置信度至关重要。预测结构中置信度最高的区域预计会被高精度建模，应适用于任何受益于高精度的应用（例如，表征结合位点）。最近（2025年10月），AlphaFold DB发布了一个新版本的预测结果（v6）。在本文中，我们分析了最新版本预测（v6）中Swiss-Prot序列的结构错误数量，并将结果与上一主要预测版本（v4）进行了比较。在分析中，我们将结构错误理解为根据化学组件字典（Chemical Component Dictionary, CCD）预期的键集合与RDKit工具实际估计的键集合之间的任何不一致。因此，我们同时检查了冲突（即本不应成键的原子过于接近，导致估计出它们之间的键）和断裂键（即本应成键的原子距离过远，导致未估计出它们之间的键）。结果显示，结构错误数量显著减少，尤其是在最高置信度区域。在v4中，我们检测到17,498个结构错误，其中6,385个位于最高置信度区域。而在v6中，我们发现了3,932个错误，其中259个位于最高置信度区域。然而，v6中结构错误数量的减少源于影响组氨酸的两种特定错误模式的完全缺失。事实上，这两种模式构成了v4预测中结构错误的主体。与此同时，其他结构错误的数量基本保持不变。尽管结构错误数量显著下降，最高置信度区域仍包含一些错误。因此，在进行对精度敏感的研究之前，必须检查结构错误。此外，我们表明，在两个预测版本中，影响残基侧链的大部分结构错误可以通过移除错误原子并应用PDB2PQR中实现的缺失原子重建技术来纠正，该技术常用于实验确定的蛋白质结构的后处理。在纠正侧链结构错误方面，最高成功率出现在最高置信度区域，v4为99.64%，v6为87.29%。在所有置信度区域中，v4和v6的总体成功率分别为94.90%和69.01%。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Analysis of structural errors in the AlphaFold DB v4 and v6</li>
+<li><strong>作者</strong>: Bohus, Lukas; Svoboda, Tomas; Schindler, Ondrej</li>
+<li><strong>单位</strong>: 未提供（致谢提及 CEITEC Masaryk University, ELIXIR CZ）</li>
+<li><strong>期刊/平台</strong>: Journal of Cheminformatics</li>
+<li><strong>年份</strong>: 2026-12-22</li>
+<li><strong>论文类型</strong>: 数据库错误分析 + 方法学（错误检测与修复工作流）</li>
+<li><strong>领域</strong>: 蛋白质结构预测后处理、结构错误检测与修复、AlphaFold DB 质量评估</li>
+<li><strong>关键词</strong>: AlphaFold DB, structural errors, PDB2PQR, side-chain reconstruction, cheminformatics</li>
+<li><strong>DOI/arXiv</strong>: 10.1186/s13321-026-01285-4</li>
+<li><strong>代码</strong>: https://github.com/sb-ncbr/proptimus_prime</li>
+<li><strong>数据</strong>: 补充材料（Supplementary Material 1，含错误残基列表）</li>
+<li><strong>阅读日期</strong>: 2026-12-22（按论文日期）</li>
+<li><strong>在课题方向中的位置</strong>: 本文聚焦 AlphaFold2 预测结构的化学有效性（chemical validity）验证与修复，属于「结构预测后处理 × 化学拓扑校验」交叉点。对蛋白质结构计算研究的意义在于：系统量化了 AlphaFold DB v4→v6 的结构错误演变，提出基于 PDB2PQR 的侧链错误修复流程，并揭示 pLDDT 高置信区间仍存在非化学结构这一关键问题。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过 RDKit 化学键检测，系统比较了 AlphaFold DB v4 与 v6 中 Swiss-Prot 蛋白预测结构的拓扑错误，发现 v6 中组氨酸特异性错误完全消失但总错误仍存，并提出基于 PDB2PQR 的侧链原子删除-重建修复流程，在 v4 中成功修复 94.90%、v6 中 69.01% 的侧链错误。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: AlphaFold DB v4 与 v6 两个版本中，预测结构存在哪些类型的化学拓扑错误？错误数量是否随版本更新而减少？高置信度（pLDDT &gt; 90）区域是否仍存在错误？侧链错误能否通过原子删除-重建技术修复？</li>
+<li><strong>重要性</strong>: AlphaFold DB 被广泛用于结构生物学研究，其预测结构的化学有效性直接影响下游应用（如药物设计、分子对接、MD 模拟初始结构）。若高置信区域存在拓扑错误，将误导依赖这些结构的计算流程。</li>
+<li><strong>现有方法不足</strong>: AlphaFold2 的置信度评估（pLDDT）主要基于 Cα 位置一致性，未考虑化学键拓扑正确性；原始论文虽提及结构错误，但未系统分类、量化或提供修复方案。</li>
+<li><strong>精确研究问题</strong>: Can a cheminformatics-based bond-detection pipeline (RDKit) systematically identify and classify topological errors in AlphaFold DB predictions, and can PDB2PQR-based atom reconstruction effectively repair side-chain errors without altering backbone geometry?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」——基于 AlphaFold2 原始论文及领域共识）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验结构测定（X-ray, cryo-EM）</td>
+<td>实验解析</td>
+<td>高精度</td>
+<td>成本高、耗时、部分蛋白无法结晶</td>
+</tr>
+<tr>
+<td>同源建模（SWISS-MODEL 等）</td>
+<td>模板比对</td>
+<td>快速</td>
+<td>依赖模板、低同源性时精度差</td>
+</tr>
+<tr>
+<td>AlphaFold2 (2021)</td>
+<td>端到端深度学习</td>
+<td>CASP14 冠军、接近实验精度</td>
+<td>化学有效性未纳入训练目标；pLDDT 不反映拓扑错误</td>
+</tr>
+<tr>
+<td>AlphaFold DB 大规模发布</td>
+<td>240M+ 预测结构</td>
+<td>覆盖广、易获取</td>
+<td>错误类型与分布未系统评估</td>
+</tr>
+<tr>
+<td><strong>本文（2026）</strong></td>
+<td><strong>RDKit 拓扑检测 + PDB2PQR 修复</strong></td>
+<td><strong>首次系统量化 v4→v6 错误演变，提供可操作修复流程</strong></td>
+<td><strong>仅覆盖 Swiss-Prot 子集；修复不处理 backbone 错误</strong></td>
+</tr>
+</tbody>
+</table>
+<p>本文主张的位置：在 AlphaFold2 预测与下游应用之间，增加一道「化学拓扑质检与修复」环节，弥补 pLDDT 无法反映的化学有效性缺口。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高置信区域存在结构错误</td>
+<td>v4 中 36.49% 错误位于 pLDDT &gt; 90 区域；v6 中仍有 236 个侧链错误和部分 backbone 错误位于该区间</td>
+<td>pLDDT 仅基于 Cα 位置一致性，不评估化学键拓扑；AlphaFold2 训练目标未包含化学有效性约束</td>
+<td>Results 图 2；Table 3</td>
+</tr>
+<tr>
+<td>组氨酸特异性错误</td>
+<td>v4 中 HIS type 1（7,764 个）和 HIS type 2（5,664 个）占全部错误的 76.74%</td>
+<td>作者未明确解释成因，但暗示为 AlphaFold2 特定残基的预测偏差</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>版本更新未消除所有错误</td>
+<td>v6 中 backbone 错误反而增加（1,049→1,218）</td>
+<td>新版本模型可能引入新的结构偏差；backbone 错误与侧链错误成因不同</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>侧链错误修复困难</td>
+<td>v6 中 inter-residue 错误修复成功率仅 55.90%（其他 inter-residue）</td>
+<td>空间位阻：clashing 残基周围空间不足，删除-重建后仍会碰撞</td>
+<td>Table 2；图 3</td>
+</tr>
+<tr>
+<td>错误非旧版本遗留</td>
+<td>v6 中 99.14% 错误为新引入</td>
+<td>模型更新改变了结构预测偏好，而非简单修复旧错误</td>
+<td>Results 节</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：
+- 使用 RDKit 对 AlphaFold DB v4/v6 的 Swiss-Prot 预测结构进行化学键检测，与 CCD（Chemical Component Dictionary）定义的规范键比对，识别 false positive（多余键）和 false negative（缺失键）。
+- 将错误分为侧链错误（intra-residue / inter-residue）和 backbone 错误。
+- 对侧链错误，标记错误原子 → 删除 → 用 PDB2PQR 重建。</p>
+<p><strong>2) 核心洞察</strong>：
+- <strong>pLDDT 与化学有效性正交</strong>：高 pLDDT 仅表示 Cα 位置预测自信，不保证侧链化学键正确。这解释了为何高置信区域仍存在拓扑错误。
+- <strong>错误类型具有版本特异性</strong>：v4 的组氨酸错误在 v6 中完全消失，说明模型更新针对特定残基模式有改进；但 backbone 错误增加，提示新模型在 backbone 几何上有新的偏差来源。
+- <strong>删除-重建策略的有效性边界</strong>：对 intra-residue 错误（&gt;95% 成功率）有效，但对 inter-residue 错误（空间位阻）效果有限，且无法处理 backbone 错误。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：
+- 对蛋白质结构预测模型，应引入化学有效性（如键长、键角、原子碰撞）作为训练或后处理校验指标，而非仅依赖 Cα 位置损失。
+- 对结构预测后处理流程，pLDDT 分层处理策略（高置信区直接使用、低置信区需额外校验）可迁移至其他预测工具（如 ESMFold、RoseTTAFold）的质量评估。
+- 删除-重建策略可推广至 MD 模拟初始结构的准备：对 PDB 结构中缺失或错误侧链，可用类似 PDB2PQR 的工具修复后再进行模拟。</p>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: AlphaFold DB v4/v6 中 Swiss-Prot 蛋白预测结构（PDB 格式）</li>
+<li><strong>输出</strong>: (1) 错误类型、数量、位置及 pLDDT 分布统计；(2) 修复后的侧链结构</li>
+<li><strong>模块</strong>:
+  1. <strong>错误检测模块</strong>: RDKit 键检测 → 与 CCD 规范键比对 → 分类（intra-residue / inter-residue / backbone）
+  2. <strong>错误分类模块</strong>: 定义 HIS type 1、HIS type 2、ring-through clash 等特定模式
+  3. <strong>修复模块</strong>: 错误原子识别 → 删除 → PDB2PQR 重建 → 碰撞检查</li>
+<li><strong>工具</strong>: RDKit 2025.3.5（键检测）、Biopython 1.85（结构解析）、scikit-learn 1.7.1（可能用于统计分析）、PDB2PQR 3.6.1（原子重建）</li>
+<li><strong>流程</strong>:
+  1. 从 AlphaFold DB 下载 v4/v6 Swiss-Prot 预测结构
+  2. 对每个结构运行 RDKit 键检测，生成估计键集合
+  3. 与 CCD 规范键比对，标记 false positive / false negative
+  4. 按类型分类错误，记录残基位置和 pLDDT
+  5. 对侧链错误：标记错误原子 → 删除 → PDB2PQR 重建 → 验证修复
+  6. 统计错误分布、修复成功率，比较 v4/v6</li>
+<li><strong>假设</strong>: RDKit 的键检测标准（共价半径 + 0.45 Å 容差）能准确反映化学键存在性；PDB2PQR 重建的侧链构象在化学上合理。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RDKit 键检测</td>
+<td>从原子坐标估计化学键</td>
+<td>识别拓扑错误的基础</td>
+<td>输入: PDB 结构；输出: 估计键集合</td>
+<td>方法学节描述；检测到 17,498 (v4) / 3,932 (v6) 个错误</td>
+<td>无此模块则无法系统识别错误</td>
+</tr>
+<tr>
+<td>CCD 比对</td>
+<td>将估计键与规范键比对</td>
+<td>区分 false positive / false negative</td>
+<td>输入: 估计键 + CCD 定义；输出: 错误列表</td>
+<td>Table 1 错误分类</td>
+<td>无此模块则无法定义「错误」</td>
+</tr>
+<tr>
+<td>HIS type 分类</td>
+<td>识别组氨酸特异性错误模式</td>
+<td>v4 中 76.74% 错误为组氨酸模式，需单独分类</td>
+<td>输入: 错误残基；输出: HIS type 1/2 标记</td>
+<td>Table 1；图 1a,b</td>
+<td>无此分类则无法追踪版本间组氨酸错误消失</td>
+</tr>
+<tr>
+<td>错误原子标记</td>
+<td>确定需删除的原子集合</td>
+<td>为修复做准备</td>
+<td>输入: 错误残基；输出: 原子列表</td>
+<td>Methods 节步骤 1</td>
+<td>无此模块则无法精准删除</td>
+</tr>
+<tr>
+<td>PDB2PQR 重建</td>
+<td>重建删除的侧链原子</td>
+<td>修复错误的核心步骤</td>
+<td>输入: 删除后的结构；输出: 重建结构</td>
+<td>Table 2/3 修复成功率</td>
+<td>无此模块则错误无法修复</td>
+</tr>
+<tr>
+<td>pLDDT 分层统计</td>
+<td>按置信度区间统计错误分布</td>
+<td>评估 pLDDT 与错误的关系</td>
+<td>输入: 错误列表 + pLDDT 值；输出: 分层统计</td>
+<td>图 2；Table 3</td>
+<td>无此模块则无法揭示高置信区错误问题</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>（本文为错误检测与修复方法学，无核心数学公式；键检测标准为 RDKit 内置规则：键存在条件为原子间距 ≤ 共价半径之和 + 0.45 Å，且 &gt; 0.4 Å，此为规则而非公式）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>: AlphaFold DB v4 与 v6 中 Swiss-Prot 蛋白预测结构。v4 含 542,378 个 Swiss-Prot 条目，v6 含 550,122 个；分析仅用两者共有的 542,218 个条目。</li>
+<li><strong>规模</strong>: v4 中检测到 17,498 个错误（影响 10,340 个结构，1.91%）；v6 中 3,932 个错误（影响 1,201 个结构，0.22%）。</li>
+<li><strong>指标</strong>: 错误数量、错误类型分布、修复成功率（%）。</li>
+<li><strong>基线</strong>: 无显式基线（本文为描述性分析 + 方法验证）。</li>
+<li><strong>评测协议</strong>: 修复成功定义为重建后结构无 RDKit 检测到的拓扑错误。</li>
+<li><strong>计算资源</strong>: Intel Core i7-8750H CPU，6 核；v4 处理 5h31min，v6 处理 4h22min。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v4 vs v6 错误总数比较</td>
+<td>v6 错误少于 v4</td>
+<td>同一 542,218 条目集合</td>
+<td>17,498 → 3,932（减少 77.5%）</td>
+<td>v6 在化学拓扑上显著改进</td>
+<td>不能归因于模型改进 vs 数据更新；未覆盖非 Swiss-Prot 条目</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>组氨酸错误消失</td>
+<td>HIS type 1/2 在 v6 中消失</td>
+<td>v4 中 13,428 个 → v6 中 0 个</td>
+<td>组氨酸特异性错误完全修复</td>
+<td>AlphaFold2 更新版本修复了特定残基模式</td>
+<td>未解释修复机制</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>backbone 错误增加</td>
+<td>v6 backbone 错误多于 v4</td>
+<td>1,049 → 1,218</td>
+<td>backbone 错误增加 16.1%</td>
+<td>新模型引入新的 backbone 偏差</td>
+<td>未分析 backbone 错误的具体模式</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>高置信区错误存在</td>
+<td>pLDDT &gt; 90 区域仍有错误</td>
+<td>v4: 6,362 个侧链错误；v6: 236 个</td>
+<td>高置信区错误占比 v4 36.49%，v6 8.70%</td>
+<td>pLDDT 不能保证化学有效性</td>
+<td>未评估这些错误对下游应用的实际影响</td>
+<td>图 2；Table 3</td>
+</tr>
+<tr>
+<td>修复成功率</td>
+<td>PDB2PQR 可修复侧链错误</td>
+<td>按错误类型和 pLDDT 分层</td>
+<td>v4 总成功率 94.90%，v6 69.01%；intra-residue &gt;95%，inter-residue 55.90-84.64%</td>
+<td>删除-重建策略对侧链错误有效</td>
+<td>对 backbone 错误无效；v6 中 inter-residue 修复率低</td>
+<td>Table 2, 3</td>
+</tr>
+<tr>
+<td>错误新引入性</td>
+<td>v6 错误非 v4 遗留</td>
+<td>3,898/3,932 (99.14%) 为新错误</td>
+<td>v6 错误几乎全部为新引入</td>
+<td>模型更新产生新的错误模式</td>
+<td>未追踪具体残基或结构域</td>
+<td>Results 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 仅覆盖 Swiss-Prot 蛋白（~54 万条），占 AlphaFold DB 总量（2.41 亿）的 0.22-0.25%。结论不能外推至 TrEMBL 或其他来源的预测结构。</li>
+<li><strong>错误定义</strong>: 基于 RDKit 键检测标准（共价半径 + 0.45 Å 容差），不同检测工具或容差设置可能得到不同结果。</li>
+<li><strong>端到端状态</strong>: 检测和修复流程已实现并开源，但未与下游应用（如对接、MD）集成验证。</li>
+<li><strong>算力成本</strong>: 单机 6 核 CPU 处理 54 万结构需 4-5.5 小时，对全库（2.41 亿）需显著扩展。</li>
+<li><strong>历史数据依赖</strong>: 分析基于 2025-09-15 发布的 v6 版本，未来版本可能进一步变化。</li>
+<li><strong>模型依赖</strong>: 结论针对 AlphaFold2 特定版本，不适用于其他预测工具。</li>
+<li><strong>最难情形</strong>: inter-residue 错误（空间位阻）和 backbone 错误（需整体能量最小化）是当前流程无法有效处理的。</li>
+<li><strong>群体边界</strong>: 错误分布存在物种差异（真核生物错误率高于原核生物），但未深入分析原因。</li>
+<li><strong>不确定性</strong>: 作者未提供错误检测的假阳性/假阴性率估计；修复成功率的长期稳定性（重建结构是否在 MD 中稳定）未验证。</li>
+<li><strong>有边界的复述</strong>: 在 Swiss-Prot 子集内，AlphaFold DB v6 相比 v4 减少了约 77.5% 的化学拓扑错误，组氨酸特异性错误完全消失，但 backbone 错误增加；高置信（pLDDT &gt; 90）区域仍存在少量侧链错误（v6 中 236 个）；基于 PDB2PQR 的删除-重建流程可修复 v6 中约 69% 的侧链错误，但对 backbone 错误和空间位阻型 inter-residue 错误无效。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不处理 backbone 错误</td>
+<td>修复流程仅针对侧链错误；backbone 错误仅记录不修复</td>
+<td>建议使用局部能量最小化（如 ChimeraX、Nemesis）处理 backbone 错误</td>
+<td>Side-chain error correction 节；Conclusion 节</td>
+</tr>
+<tr>
+<td>修复成功率有限</td>
+<td>v6 中 inter-residue 错误修复成功率仅 55.90-84.64%，总体 69.01%</td>
+<td>未提供具体改进方向</td>
+<td>Table 2</td>
+</tr>
+<tr>
+<td>错误成因未完全阐明</td>
+<td>组氨酸错误消失的机制、backbone 错误增加的来源未解释</td>
+<td>未提供</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>分析范围有限</td>
+<td>仅 Swiss-Prot 子集，未覆盖全库</td>
+<td>未提供</td>
+<td>Dataset 节</td>
+</tr>
+<tr>
+<td>计算资源需求</td>
+<td>单机处理 54 万结构需数小时</td>
+<td>未提供</td>
+<td>Implementation details 节</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>错误检测依赖 RDKit 单一工具</td>
+<td>RDKit 的键检测标准（0.45 Å 容差）可能过于严格或宽松；不同工具（如 OpenBabel、PyBEL）可能给出不同结果</td>
+<td>错误数量估计可能受工具选择影响，影响结论稳健性</td>
+<td>使用多种键检测工具对同一结构集进行交叉验证</td>
+<td>Methods 节</td>
+</tr>
+<tr>
+<td>修复成功率定义模糊</td>
+<td>「成功」仅定义为重建后无 RDKit 检测到的错误，未验证重建结构的能量合理性或与实验结构的一致性</td>
+<td>修复后的结构可能仍有物理化学不合理之处</td>
+<td>对修复后结构进行能量最小化或 MD 模拟验证稳定性</td>
+<td>Table 2/3 无额外验证</td>
+</tr>
+<tr>
+<td>组氨酸错误消失的归因</td>
+<td>作者未分析 v6 模型架构或训练数据变化，无法确定是模型改进还是数据更新导致</td>
+<td>对 AlphaFold 后续版本改进方向有指导意义</td>
+<td>对比 v4/v6 模型参数、训练集差异</td>
+<td>Results 节未提供</td>
+</tr>
+<tr>
+<td>backbone 错误增加未深入分析</td>
+<td>仅报告数量增加，未分类 backbone 错误的具体模式（如过度拉伸、断裂位置）</td>
+<td>无法指导 backbone 修复策略</td>
+<td>对 backbone 错误进行结构模式聚类分析</td>
+<td>Table 1</td>
+</tr>
+<tr>
+<td>无下游应用验证</td>
+<td>未测试修复后结构在分子对接、MD 模拟中的表现是否优于原始结构</td>
+<td>修复的实际价值未证明</td>
+<td>选取若干错误结构，对比修复前后在对接/MD 中的表现</td>
+<td>全文未涉及</td>
+</tr>
+<tr>
+<td>物种差异未解释</td>
+<td>真核生物错误率更高，但未分析是否与蛋白长度、结构域组成、或预测难度相关</td>
+<td>可能反映 AlphaFold2 在不同进化谱系上的系统性偏差</td>
+<td>控制蛋白长度和结构复杂度后重新统计</td>
+<td>Results 节提及但未展开</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>化学拓扑校验可作为结构预测后处理的独立质检层</strong>：pLPDDT 与化学有效性正交，任何使用 AlphaFold 预测结构的计算流程（对接、MD、虚拟筛选）都应先运行类似 RDKit 的键检测，排除拓扑错误结构。</p>
+</li>
+<li>
+<p><strong>删除-重建策略的适用边界</strong>：对 intra-residue 错误（单残基内键断裂/多余键），删除-重建（PDB2PQR）高效且成功率高（&gt;95%）；对 inter-residue 错误（空间位阻），需先解决 backbone 冲突，否则重建后仍碰撞。可迁移至 MD 模拟初始结构准备：对 PDB 中缺失原子或错误侧链，先检测再修复。</p>
+</li>
+<li>
+<p><strong>版本间错误追踪方法</strong>：通过同一残基集合的跨版本比较（v4 vs v6），可精确定位模型更新修复了哪些错误模式（如组氨酸）和引入了哪些新错误（如 backbone）。此方法可推广至其他预测工具（ESMFold、RoseTTAFold）的版本评估。</p>
+</li>
+<li>
+<p><strong>错误分类学</strong>：将结构错误细分为 intra-residue / inter-residue / backbone 三类，并识别特定模式（HIS type 1/2、ring-through clash），有助于针对性设计修复策略。对结构预测研究，可据此设计更精细的损失函数或后处理规则。</p>
+</li>
+<li>
+<p><strong>高置信区间的盲区</strong>：pLDDT &gt; 90 区域仍存在错误（v6 中 236 个侧链错误），提示「高置信度」不应等同于「可直接使用」。对依赖 AlphaFold 高置信区进行功能注释或药物设计的研究，需额外化学校验。</p>
+</li>
+<li>
+<p><strong>修复流程的计算效率</strong>：单机 CPU 处理 54 万结构仅需数小时，说明化学校验和修复可作为大规模结构库（如 AlphaFold DB 全库）的可行预处理步骤，无需 GPU 资源。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2 原始论文</strong> (Jumper et al., Nature 2021)：本文直接评估其预测结构的化学有效性，补充了原始论文未覆盖的拓扑错误维度。AlphaFold2 的 pLDDT 定义（基于 Cα 距离误差）与本文发现的「高置信区错误」形成对照。</li>
+<li><strong>AlphaFold DB 资源</strong> (Varadi et al., NAR 2022)：本文针对 DB v4/v6 的具体版本进行分析，为 DB 用户提供错误分布参考。</li>
+<li><strong>PDB2PQR</strong> (Dolinsky et al., NAR 2004)：本文将其从「补全缺失原子」的传统用途扩展到「修复错误侧链」，展示了该工具的新应用场景。</li>
+<li><strong>RDKit</strong> (Landrum)：作为化学信息学标准库，本文展示了其在蛋白质结构质量评估中的新用途，而非传统的小分子处理。</li>
+<li><strong>蛋白质结构验证工具</strong>（如 MolProbity, WHAT_CHECK）：本文的 RDKit 键检测方法可视为对这些基于几何/能量的验证工具的补充，聚焦于化学拓扑而非立体化学质量。</li>
+<li><strong>候选方向 [Analysis]</strong>：本文的错误检测方法可迁移至 MD 模拟轨迹的拓扑完整性检查；修复流程可集成至结构准备管线（如 MD 模拟前的 pdb2gmx 步骤）；错误分类学可启发 AlphaFold 后续版本在训练损失中引入化学有效性约束。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>: AlphaFold 预测结构的化学有效性感知微调
+   - <strong>来源局限/观察</strong>: 本文发现 pLDDT &gt; 90 区域仍存在拓扑错误，说明 AlphaFold 训练目标未包含化学有效性。
+   - <strong>核心假设</strong>: 在 AlphaFold 微调阶段引入化学拓扑损失（如键长/键角偏差、原子碰撞惩罚），可减少高置信区错误。
+   - <strong>初步方法</strong>: 在 AlphaFold 结构模块输出后添加拓扑校验层，计算 RDKit 可微近似（如键长损失），与 pLDDT 损失联合优化。
+   - <strong>验证方式</strong>: 在 Swiss-Prot 子集上对比微调前后错误率；测试下游对接性能。
+   - <strong>可能的失败模式</strong>: 化学损失可能干扰 Cα 位置精度；可微近似与 RDKit 硬判定不一致。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 基于图神经网络的拓扑错误预测器
+   - <strong>来源局限/观察</strong>: 本文的 RDKit 检测是事后校验，无法在预测时预警；错误与序列/结构特征的关系未建模。
+   - <strong>核心假设</strong>: 图神经网络（GNN）可从局部原子环境预测拓扑错误概率，无需完整键检测。
+   - <strong>初步方法</strong>: 以 AlphaFold 预测结构为输入，构建原子级图，训练 GNN 分类器（错误/正常），以 RDKit 检测结果为标签。
+   - <strong>验证方式</strong>: 在 v6 错误结构上测试 AUC；与 pLDDT 阈值法对比。
+   - <strong>可能的失败模式</strong>: 错误样本稀少（0.22%），类别不平衡；GNN 可能学习到 pLDDT 的代理特征而非化学特征。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 结构错误感知的 MD 模拟初始结构选择
+   - <strong>来源局限/观察</strong>: 本文指出 backbone 错误无法通过侧链重建修复，且 inter-residue 错误在空间位阻下修复失败；这些错误结构若直接用于 MD 模拟可能导致不稳定。
+   - <strong>核心假设</strong>: 在 MD 模拟前运行本文的检测流程，排除或修复错误结构，可提高模拟稳定性。
+   - <strong>初步方法</strong>: 对 AlphaFold 预测结构运行 RDKit 检测，将错误结构分为可修复（侧链）和不可修复（backbone）；对可修复结构用 PDB2PQR 重建，对不可修复结构标记并排除。
+   - <strong>验证方式</strong>: 对若干蛋白，对比修复前后 MD 模拟的 RMSD 稳定性、能量漂移。
+   - <strong>可能的失败模式</strong>: 修复后的侧链构象可能与天然构象差异大，影响模拟结果；排除结构可能减少样本量。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 跨版本错误追踪驱动的预测模型改进
+   - <strong>来源局限/观察</strong>: 本文发现 v4→v6 组氨酸错误消失但 backbone 错误增加，说明模型更新有针对性但非全面。
+   - <strong>核心假设</strong>: 通过系统追踪版本间错误模式变化，可定位模型改进的具体模块（如 Evoformer vs 结构模块）。
+   - <strong>初步方法</strong>: 对 v4/v6 共有结构，按错误类型和残基位置聚类，分析错误变化与序列特征（如残基类型、保守性）的关联。
+   - <strong>验证方式</strong>: 统计错误变化与蛋白功能域、二级结构的关联；与 AlphaFold 版本发布说明对照。
+   - <strong>可能的失败模式</strong>: 错误变化可能由训练数据更新而非架构变化导致，难以归因。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>: 化学有效性作为结构预测评估的补充指标
+   - <strong>来源局限/观察</strong>: 本文显示 pLDDT 与化学有效性正交，现有 CASP 评估指标（GDT-TS, lDDT）未覆盖拓扑错误。
+   - <strong>核心假设</strong>: 将拓扑错误率纳入结构预测评估体系，可更全面反映模型实用性。
+   - <strong>初步方法</strong>: 提出「化学有效性分数」（Chemical Validity Score, CVS），定义为无拓扑错误残基比例，与 pLDDT 联合使用。
+   - <strong>验证方式</strong>: 在 CASP 数据集上计算 CVS，与现有指标相关性分析；测试 CVS 对下游任务性能的预测力。
+   - <strong>可能的失败模式</strong>: CVS 可能与其他指标高度相关，增量信息有限；RDKit 检测标准可能不适用于非常规残基。
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text, including abstract, introduction, methodology, results, discussion, conclusion, and figure/table captions. No supplementary files were provided.</li>
+<li><strong>Assessment boundary</strong> Assessment is limited to the claims and evidence presented in the supplied manuscript text. The GitHub repository, supplementary materials, and underlying datasets were not accessible for verification.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present a computational analysis of structural errors in AlphaFold DB v4 and v6 predictions for Swiss-Prot proteins. They report a substantial decrease in total structural errors from v4 to v6, driven primarily by the complete disappearance of two histidine-specific error patterns. They further propose a PDB2PQR-based workflow for correcting side-chain errors and report success rates stratified by error type and pLDDT confidence interval.</li>
+<li><strong>Visible evidence base</strong> Main text, Tables 1-3, Figures 1-3, and methodological descriptions. No supplementary data, code, or raw output files were available for inspection.</li>
+<li><strong>Missing materials affecting confidence</strong> Supplementary files (detailed error lists, per-category correction rates, MSA depth and organism type analyses), the GitHub repository, and the full dataset of error annotations. These are referenced but not provided, limiting independent verification of several central claims.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The manuscript addresses a timely and practically relevant topic, namely the persistence of structural errors in successive releases of the AlphaFold Protein Structure Database. The observed reduction in histidine-specific errors between v4 and v6 is a clear and potentially valuable finding. However, the manuscript as presented has several weaknesses that prevent full confidence in the conclusions. The definition of "structural error" is operationalized through a specific bond-detection threshold, and the sensitivity of the results to this choice is not explored. The claim that v6 errors are "almost all new" is striking but the evidence is only stated, not shown. The correction workflow is pragmatic, but the success criteria are not fully defined, and the comparison between v4 and v6 correction rates is confounded by the different error-type distributions. The manuscript would benefit from a more rigorous treatment of uncertainty, a clearer presentation of the error-introduction analysis, and a more careful discussion of the limitations of the bond-detection approach.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers using AlphaFold predictions for structure-based drug design, protein engineering, or biophysical analysis would be directly interested, as the work quantifies the reliability of predicted structures and offers a practical correction strategy. Developers of structure-prediction pipelines and cheminformatics tools would also find the error taxonomy and the PDB2PQR-based repair workflow relevant. The finding that high-pLDDT regions can still contain errors is of general importance to the structural biology community.</li>
+<li><strong>Major Strengths</strong> The manuscript addresses a clear and important question with direct practical implications. The comparison between two major database releases is well motivated. The error classification is systematic and the distinction between side-chain and backbone errors is useful. The proposed correction workflow is simple, computationally efficient, and potentially widely applicable. The observation that histidine-specific errors disappeared in v6 is a concrete and verifiable finding. The authors are transparent about the limitations of their correction approach for backbone errors.</li>
+<li>
+<p><strong>Major Concerns</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M1</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors state that "almost all (3,898, 99.14%) [v6 errors] are new errors introduced specifically in v6."</li>
+<li><strong>Evidence pointer</strong> Section "Structural errors detection", location not provided</li>
+<li><strong>Concern</strong> This is a central and surprising claim, but the evidence is not presented in the manuscript. The authors do not describe how they determined whether a v6 error corresponds to a v4 error at the same residue position. Without a clear definition of "same error" (e.g., same residue, same error type, same structural context), the 99.14% figure is not interpretable. It is also unclear whether the comparison accounts for sequence differences between v4 and v6 entries, or whether the same protein can have different residue numbering in the two versions.</li>
+<li><strong>Why it matters</strong> The claim that v6 errors are almost entirely new, rather than persistent from v4, is a key part of the manuscript's message. If this claim is not rigorously supported, the interpretation of the v4-to-v6 comparison changes substantially. It would also affect the practical guidance given to users of the database.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should provide a detailed description of the error-matching procedure, including how corresponding residues are identified between v4 and v6, how error types are compared, and what constitutes a "new" versus a "persistent" error. Ideally, a confusion matrix or a Venn diagram showing the overlap of error-affected residues between versions should be provided.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors define a structural error as a "topological discrepancy between the expected chemical connectivity and the connectivity inferred from the atomic coordinates," with bond estimation performed by RDKit using a distance threshold of the sum of covalent radii plus 0.45 Å.</li>
+<li><strong>Evidence pointer</strong> Section "Error detection", location not provided</li>
+<li><strong>Concern</strong> The manuscript does not report the sensitivity of the results to the bond-detection threshold. The 0.45 Å tolerance is a critical parameter, and different values would likely change the number and type of detected errors. The authors also do not report how many errors are detected at the boundary of the threshold, or whether the v4-to-v6 reduction is robust to reasonable variations in this parameter. Furthermore, the use of a single bond-detection method (RDKit) without cross-validation against another tool or a reference set of experimentally determined structures limits confidence in the error calls.</li>
+<li><strong>Why it matters</strong> The entire quantitative analysis depends on the reliability of the bond-detection step. If the threshold is too permissive, false positives will inflate error counts; if too strict, false negatives will miss real errors. Without a sensitivity analysis, the reader cannot assess the robustness of the reported numbers.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should perform a sensitivity analysis by varying the bond-detection tolerance (e.g., 0.35, 0.40, 0.45, 0.50, 0.55 Å) and reporting how the total error counts and the v4-v6 comparison change. They should also validate their error calls against a small set of experimentally determined structures where the correct topology is known.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Claim pointer</strong> The authors state that "structural errors were significantly more prevalent in eukaryotes than in prokaryotes" and that "no link between MSA depth and error frequency" was found.</li>
+<li><strong>Evidence pointer</strong> Section "Structural errors detection", location not provided</li>
+<li><strong>Concern</strong> These analyses are mentioned in a single sentence and relegated to the supplementary files. Given that understanding the root causes of structural errors is a major motivation for the work, the lack of any quantitative detail in the main text is a significant omission. The reader cannot evaluate the strength of the claimed eukaryotic enrichment, nor the adequacy of the MSA depth analysis. It is also unclear how "organism type" was assigned and whether the analysis controlled for protein length, sequence composition, or other confounding factors.</li>
+<li><strong>Why it matters</strong> The manuscript's contribution would be substantially strengthened if it could identify factors that predispose certain proteins or residues to structural errors. As presented, the claims are too vague to be useful or to guide future work.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should present the key results of these analyses in the main text, including effect sizes, confidence intervals, and the statistical tests used. They should also describe the assignment of organism type and the definition of MSA depth, and discuss potential confounders.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Claim pointer</strong> The authors report that the PDB2PQR-based workflow successfully corrected 94.90% of side-chain errors in v4 and 69.01% in v6.</li>
+<li><strong>Evidence pointer</strong> Section "Side-chain errors correction", Tables 2 and 3</li>
+<li><strong>Concern</strong> The definition of "successful correction" is not fully specified. The authors state that errors are repaired by deleting erroneous atoms and rebuilding them with PDB2PQR, but it is not clear what criteria are used to determine that a correction is successful. Is it sufficient that the rebuilt structure no longer contains the specific error that was detected? Or is a more global validation performed, such as checking for new clashes or comparing the rebuilt structure to the original prediction? The manuscript also does not report the computational cost of the correction workflow in detail, beyond stating that it "solves side-chain errors in a matter of seconds."</li>
+<li><strong>Why it matters</strong> The practical value of the proposed workflow depends on its reliability. If "success" is defined narrowly, the reported rates may overstate the usefulness of the method. A more rigorous evaluation would include checks for new errors introduced by the rebuilding process and a comparison of the corrected structure to the original prediction in terms of overall quality.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should provide a precise definition of correction success, including the validation steps performed after rebuilding. They should also report the rate at which the correction workflow introduces new errors, and ideally compare the corrected structures to the original predictions using a global quality metric.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M5</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> No</li>
+<li><strong>Axis</strong> Interdisciplinary readership</li>
+<li><strong>Claim pointer</strong> The authors state that "regions with pLDDT &gt; 90 are implied to be suitable for any application requiring high accuracy according to the guidelines provided on the AlphaFold DB FAQ webpage."</li>
+<li><strong>Evidence pointer</strong> Section "Structural errors detection", location not provided</li>
+<li><strong>Concern</strong> The manuscript does not provide a citation or direct quote from the AlphaFold DB FAQ to support this characterization. The interpretation of pLDDT thresholds is a matter of ongoing discussion in the field, and the authors' framing may oversimplify the guidance. The finding that errors persist in high-pLDDT regions is important, but the framing would be more credible if the authors engaged with the broader literature on pLDDT interpretation.</li>
+<li><strong>Why it matters</strong> The manuscript's message to users of AlphaFold predictions depends on the accuracy of this characterization. If the authors misrepresent the official guidance, their finding may be seen as more or less surprising than it actually is.</li>
+<li>
+<p><strong>Resolution test</strong> The authors should provide a direct citation to the AlphaFold DB FAQ or other official documentation, and ideally quote the relevant passage. They should also briefly discuss the ongoing debate about pLDDT thresholds and how their findings relate to it.</p>
+</li>
+<li>
+<p><strong>Minor Comments</strong></p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m1</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Introduction, Figure 1</li>
+<li><strong>Evidence pointer</strong> Figure 1 caption</li>
+<li><strong>Issue</strong> The figure caption is dense and uses technical language that may be difficult for nonspecialists to follow. The description of the histidine distortion patterns and the broken bond examples assumes familiarity with protein structure nomenclature.</li>
+<li>
+<p><strong>Required correction</strong> Consider simplifying the caption and adding a brief explanation of the structural features being shown. A schematic diagram of a protein backbone and side chain could help orient readers.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Methodology, Section "Error detection"</li>
+<li><strong>Evidence pointer</strong> Section "Error detection", location not provided</li>
+<li><strong>Issue</strong> The manuscript states that bond estimation is performed by RDKit, but does not specify the exact version of RDKit or the precise implementation details. The use of "2025.3.5" in the implementation section is helpful, but the bond-detection algorithm itself is not described in sufficient detail for reproduction.</li>
+<li>
+<p><strong>Required correction</strong> Provide a more detailed description of the bond-detection procedure, including the exact formula used for the distance threshold and any additional criteria (e.g., angle constraints) applied.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scientific importance</li>
+<li><strong>Affected element</strong> Results, Section "Structural errors detection"</li>
+<li><strong>Evidence pointer</strong> Table 1</li>
+<li><strong>Concern</strong> The table reports proportions of error types within each version, but the total number of proteins analyzed is not stated in the main text. The reader cannot assess the overall prevalence of errors without this context.</li>
+<li>
+<p><strong>Required correction</strong> Add the total number of proteins analyzed and the number of proteins affected by at least one error to the main text or table.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m4</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability for nonspecialists</li>
+<li><strong>Affected element</strong> Results, Section "Side-chain errors correction"</li>
+<li><strong>Evidence pointer</strong> Tables 2 and 3</li>
+<li><strong>Issue</strong> The tables are clear, but the text does not explain why the correction success rate is lower for v6 than for v4 in a way that is accessible to nonspecialists. The explanation about the disappearance of histidine errors and the different error-type distribution is present but could be expanded.</li>
+<li>
+<p><strong>Required correction</strong> Add a brief explanatory paragraph that walks the reader through the key numbers in the tables and their implications.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m5</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Technical soundness</li>
+<li><strong>Affected element</strong> Methodology, Section "Side-chain error correction"</li>
+<li><strong>Evidence pointer</strong> Section "Side-chain error correction", location not provided</li>
+<li><strong>Issue</strong> The manuscript states that PDB2PQR is used for rebuilding, but does not describe the specific parameters or settings used. The success of the rebuilding may depend on these choices.</li>
+<li>
+<p><strong>Required correction</strong> Provide the specific PDB2PQR settings used, or state that default parameters were employed.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m6</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Interdisciplinary readership</li>
+<li><strong>Affected element</strong> Conclusion</li>
+<li><strong>Evidence pointer</strong> Conclusion</li>
+<li><strong>Issue</strong> The conclusion is concise but does not explicitly state the broader implications of the work for the field. The authors could briefly discuss how their findings might inform future development of structure-prediction tools or database curation practices.</li>
+<li>
+<p><strong>Required correction</strong> Add one or two sentences on the broader significance of the findings.</p>
+</li>
+<li>
+<p><strong>Technical failings that need to be addressed before the case is established</strong> The central claim that v6 errors are almost entirely new (99.14%) is not supported by presented evidence. The sensitivity of the error-detection method to the bond-distance threshold is not assessed. The definition of correction success is not fully specified. The statistical basis for the eukaryotic enrichment claim is not presented in the main text.</p>
+</li>
+<li>
+<p><strong>Assessment against Nature-style criteria</strong> Originality: The work is original in its specific focus on comparing structural errors across AlphaFold DB versions and in proposing a practical correction workflow. However, the concept of evaluating AlphaFold predictions for structural errors is not new, and the manuscript does not clearly position itself relative to prior work in this area. Scientific importance: The findings are of practical importance to the large community of AlphaFold users, and the observed reduction in histidine errors is a concrete and useful result. However, the lack of a robust error-matching analysis weakens the central comparative claim. Interdisciplinary readership: The topic is relevant to structural biology, cheminformatics, and bioinformatics, and the manuscript is generally accessible. However, some technical sections may be challenging for nonspecialists. Technical soundness: The methodology is clearly described at a high level, but key details are missing, particularly regarding the error-matching procedure and the sensitivity of the detection threshold. The correction workflow is pragmatic but its evaluation is incomplete. Readability for nonspecialists: The manuscript is generally well written, but the figure captions and some methodological sections are dense. Overall, the manuscript has the potential to be a useful contribution, but the technical concerns must be addressed before the central claims can be considered established.</p>
+</li>
+<li>
+<p><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The manuscript addresses a relevant and timely question, and the core observation of a substantial reduction in histidine-specific errors between v4 and v6 is likely to be of interest. However, the central comparative claim regarding new versus persistent errors is not currently supported by the presented evidence, and the sensitivity of the detection method is not assessed. These issues must be resolved before the manuscript can be recommended for publication.</p>
+</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that 99.14% of v6 errors are new is unsupported without a detailed description of the error-matching methodology.</li>
+<li>The claim that structural errors are significantly more prevalent in eukaryotes is unsupported in the main text, as no statistical details are provided.</li>
+<li>The claim that no link exists between MSA depth and error frequency is unsupported in the main text.</li>
+<li>The overall prevalence of structural errors in the analyzed dataset cannot be assessed without the total number of proteins and residues analyzed.</li>
+<li>The generalizability of the correction success rates to the full AlphaFold DB is not established, as the analysis is limited to Swiss-Prot entries.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

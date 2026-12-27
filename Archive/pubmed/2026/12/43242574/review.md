@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The study reports the first crystal structure of the essential *E. coli* protein YdcD at 2.0 Å resolution, identifies a beta-sandwich double-wing fold, benchmarks five AI-based prediction tools against the experimental structure, evaluates their utility in molecular replacement, and concludes that YdcD lacks the basic surface typical of nucleic-acid-binding double-wing proteins.
+- **Visible evidence base** Abstract text only; no structural coordinates, crystallographic statistics, model confidence metrics, or methodological details are provided
+- **Missing materials affecting confidence** Full manuscript, crystallographic data and refinement statistics, model prediction details, molecular-replacement calculation parameters, trimming protocols, structural comparison figures, and any validation of the MotA comparison
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable contribution: a new experimental structure of an essential but uncharacterized protein, combined with a practical assessment of AI-based prediction tools in crystallographic workflows. The findings are plausible and of interest to structural biologists and the protein-prediction community. However, the abstract alone provides insufficient detail to verify the key claims, particularly regarding the molecular-replacement outcomes, the trimming thresholds, and the structural comparison with MotA. The scientific case is promising but not fully established from the supplied material.
+- **Who would be interested in the results, and why** Structural biologists using AI-based models for molecular replacement; developers and users of protein structure prediction tools; researchers studying enterobacterial essential proteins of unknown function; and computational biologists interested in benchmarking prediction methods against experimental structures.
+- **Major strengths** The study addresses a timely and practical question about the utility of AI-based prediction models in crystallography. The use of an experimentally determined structure as a benchmark is methodologically sound. The inclusion of multiple prediction tools and the assessment of confidence-based trimming add practical value. The negative result regarding the nucleic-acid-binding surface is a useful functional insight.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that AlphaFold3 showed the closest agreement with the experimental structure, as indicated by high confidence scores and smaller per-residue C-alpha deviations.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The claim of AlphaFold3 superiority is based on unspecified metrics. No numerical values for confidence scores or C-alpha deviations are given, and no statistical significance is reported. The abstract does not state how many residues were compared, whether the comparison was global or region-specific, or how the confidence scores were aggregated.
+  - **Why it matters** The central benchmarking claim rests on this comparison. Without quantitative data and a clear definition of the metrics, the reader cannot assess whether the difference between AlphaFold3 and other predictors is meaningful or within noise.
+  - **Resolution test** Provide a table or figure with per-model global and per-residue C-alpha deviations, confidence score distributions, and a statistical test (e.g., paired comparison) demonstrating that AlphaFold3 is significantly better.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that in molecular-replacement calculations using untrimmed models, AlphaFold2 and AlphaFold3 yielded correct rank-1 solutions, whereas no correct placement was identified for ESMFold, OmegaFold, or RoseTTAFold2, and that confidence-based trimming recovered correct rank-1 placements for selected variants of the latter three.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The molecular-replacement results are presented without any crystallographic metrics (e.g., translation-function Z-score, log-likelihood gain, R-factor after rigid-body refinement). The criteria for a "correct" solution are not defined. The trimming thresholds are stated to differ among predictors, but no specific values or selection criteria are given.
+  - **Why it matters** Molecular-replacement success is highly dependent on search-model quality and scoring thresholds. Without these details, the claims about which models work and why cannot be independently evaluated or reproduced.
+  - **Resolution test** Provide a table listing for each predictor and each trimming condition: the search-model preparation, the trimming threshold, the top-ranked solution score, and whether the solution was correct. Define the correctness criterion explicitly.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Claim support
+  - **Claim pointer** The abstract claims that structural comparison with the DNA-binding protein MotA indicates that YdcD does not display the extended basic surface typical of nucleic-acid-binding double-wing proteins.
+  - **Evidence pointer** Abstract text; location not provided
+  - **Concern** The basis for this comparison is not described. No details are given on how the structural alignment was performed, what metric was used to assess surface charge, or how the "typical" basic surface of nucleic-acid-binding double-wing proteins was defined.
+  - **Why it matters** This is a functional inference that could be misleading if the comparison is superficial or if the reference set is not representative. The claim is presented as a conclusion but lacks supporting detail.
+  - **Resolution test** Provide a figure showing the electrostatic surface of YdcD and MotA, describe the alignment method, and state the quantitative criterion used to define the absence of a basic surface.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The phrase "high confidence scores" for AlphaFold3 is vague. Confidence scores are model-specific and not directly comparable across different predictors.
+  - **Required correction** Specify which confidence metric is used for each model (e.g., pLDDT for AlphaFold2/3, pLDDT for ESMFold, pLDDT for OmegaFold, PAE for RoseTTAFold2) and state whether scores were normalized for comparison.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Completeness
+  - **Affected element** Abstract scope
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The abstract does not mention the resolution of the structure in the context of data quality, nor does it state the space group or the number of molecules per asymmetric unit.
+  - **Required correction** Add a sentence with basic crystallographic parameters (resolution, space group, R-factor/R-free) to support the quality of the experimental structure.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interpretation
+  - **Affected element** Conclusion
+  - **Evidence pointer** Abstract text; location not provided
+  - **Issue** The statement that "molecular-replacement performance depends not only on overall structural similarity but also on local model accuracy and search-model preparation" is a reasonable interpretation but is presented as a definitive conclusion. The abstract does not provide a systematic analysis that isolates these factors.
+  - **Required correction** Soften the wording to indicate that the results "suggest" or "are consistent with" this interpretation, or provide a controlled analysis that varies one factor at a time.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are blocking because the central benchmarking and molecular-replacement claims cannot be verified without quantitative data and methodological detail. R1-M3 is not blocking but requires additional evidence to support the functional inference.
+- **Assessment against Nature-style criteria** Originality: The study is original in providing the first experimental structure of YdcD and in benchmarking multiple AI-based predictors in a crystallographic context. Scientific importance: Moderate to high for the structural biology and protein-prediction communities, but the biological significance of YdcD remains unclear, limiting broader impact. Interdisciplinary readership: The topic bridges structural biology, computational biology, and crystallography, but the abstract is likely to appeal mainly to specialists. Technical soundness: Cannot be fully assessed from the abstract; the lack of quantitative metrics and methodological details prevents verification. Readability for nonspecialists: The abstract is generally clear but uses field-specific terms (e.g., "molecular replacement," "C-alpha deviations") without explanation, which may limit accessibility.
+- **Recommendation posture** Supportive if technical concerns are resolved. The study addresses a relevant and timely question, and the preliminary results are plausible. However, the current abstract does not provide sufficient evidence to establish the key claims, particularly regarding the benchmarking and molecular-replacement outcomes. Full manuscript review is necessary to assess the technical quality.
+
+## Risk / unsupported claims
+- The claim that AlphaFold3 showed the closest agreement with the experimental structure is unsupported without quantitative metrics and statistical testing.
+- The claim that confidence-based trimming recovered correct rank-1 placements for selected ESMFold, OmegaFold, and RoseTTAFold2 variants is unsupported without specific trimming thresholds and molecular-replacement scores.
+- The claim that YdcD does not display the extended basic surface typical of nucleic-acid-binding double-wing proteins is unsupported without details of the structural comparison and surface analysis.
+- The general conclusion that molecular-replacement performance depends on local model accuracy and search-model preparation is an interpretation that is not directly tested in the abstract.

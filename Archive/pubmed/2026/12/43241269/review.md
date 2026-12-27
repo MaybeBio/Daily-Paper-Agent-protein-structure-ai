@@ -1,0 +1,69 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** The abstract of the manuscript as provided, without access to the full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors argue that molecular docking is undergoing a paradigm shift from classical conformational search and approximate scoring toward data-driven modeling of biomolecular recognition, driven by AI advances. They review geometric deep learning, machine learning scoring, diffusion-based docking, flexible complex prediction, multimolecular modeling, ultra-large virtual screening, predicted and dynamic protein structures, and proteome-scale drug-target prediction. They conclude that docking will evolve into interaction modeling across conformational states, targets, and assemblies, with AI accelerating sampling and hypothesis generation while physics-based methods provide energetic grounding. They advocate hybrid workflows with calibrated uncertainty, transparent benchmarks, and explicit applicability domains, and emphasize prospective validation over retrospective accuracy.
+- **Visible evidence base** Abstract text only. No figures, tables, methods, or reference list are available for inspection.
+- **Missing materials affecting confidence** Full manuscript text, figures, tables, references, search methodology details, benchmark descriptions, and any quantitative results. The literature survey window (January 2022 through September 2026) is stated but the search strategy, inclusion criteria, and number of sources are not described.
+
+## Reviewer
+- **Overall assessment** This abstract presents a timely and well-structured perspective on the evolving role of AI in molecular docking and drug discovery. The authors identify key trends and articulate a balanced view on the complementary roles of AI and physics-based methods. However, the abstract is largely programmatic and lacks specific evidence, critical evaluation of existing methods, or concrete examples of successes and failures. The claims are plausible but not substantiated within the provided material. The review's value will depend heavily on the depth and rigor of the full manuscript, which cannot be assessed here.
+- **Who would be interested in the results, and why** Computational chemists, structural biologists, medicinal chemists, and researchers in drug discovery informatics would find this review relevant. Those developing or applying docking and virtual screening tools, particularly with machine learning components, would benefit from a synthesis of recent advances and an expert perspective on future directions. The emphasis on hybrid workflows and prospective validation is of practical interest to both method developers and users in academic and industrial settings.
+- **Major strengths** The abstract identifies a genuine and important transition in the field. The framing of AI as an accelerator of sampling and hypothesis generation, with physics-based methods providing energetic grounding, is a nuanced and defensible position. The call for calibrated uncertainty, transparent benchmarks, and explicit applicability domains addresses well-known weaknesses in current practice. The emphasis on prospective validation over retrospective accuracy is scientifically sound and aligns with broader concerns about reproducibility and generalization in machine learning applications.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The abstract claims that AI-driven advances are expanding conventional docking methods and that docking will evolve into interaction modeling across conformational states, targets, and assemblies.  
+  - **Evidence pointer** Abstract text, "AREAS COVERED" and "EXPERT OPINION" sections; location not provided  
+  - **Concern** The abstract asserts a paradigm shift and lists numerous topics but provides no specific examples, comparative data, or critical assessment of any method. It is unclear whether the full review substantiates these claims with concrete evidence or merely surveys the literature descriptively.  
+  - **Why it matters** A review that claims a field is transforming must demonstrate, with specific cases, how methods have changed outcomes, where they have failed, and what evidence supports the stated limitations in benchmarking, physical realism, generalization, and validation. Without such evidence, the claims remain assertions.  
+  - **Resolution test** The full manuscript should include specific examples of methods that have improved docking accuracy or speed, quantitative comparisons against classical approaches, and documented cases of prospective validation or failure. If the review is purely descriptive, the claims should be softened accordingly.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Methodological transparency  
+  - **Claim pointer** The literature survey emphasizes publications from January 2022 through September 2026 using PubMed and Google Scholar.  
+  - **Evidence pointer** Abstract text, "AREAS COVERED" section; location not provided  
+  - **Concern** The search strategy is described only in the most minimal terms. No search terms, inclusion or exclusion criteria, quality filters, or handling of preprint versus peer-reviewed literature are stated. The date range extends into the future relative to typical review cycles, which raises questions about the completeness and verifiability of the survey.  
+  - **Why it matters** A review's conclusions are only as reliable as its literature coverage. Without a transparent and reproducible search methodology, readers cannot assess whether the survey is comprehensive, biased, or current.  
+  - **Resolution test** The full manuscript should provide a detailed methods section for the literature search, including search strings, databases, date of search, screening criteria, and a flow diagram or equivalent. The stated end date of September 2026 should be reconciled with the actual submission date.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** No  
+  - **Axis** Conceptual clarity  
+  - **Claim pointer** The abstract states that "retrospective accuracy alone is insufficient" and that meaningful advances must "generalize to unfamiliar targets and chemotypes and lead to prospectively validated binding, activity, and structural outcomes."  
+  - **Evidence pointer** Abstract text, "EXPERT OPINION" section; location not provided  
+  - **Concern** The distinction between retrospective and prospective validation is well taken, but the abstract does not define what constitutes "prospective" in this context. Does it mean prospective experimental testing, or prospective application to new targets in silico? The criteria for "meaningful advances" are not operationalized.  
+  - **Why it matters** Without clear definitions, the recommendation is difficult to implement or evaluate. Different readers may interpret "prospective validation" differently, leading to confusion about what the authors are actually advocating.  
+  - **Resolution test** The full manuscript should define prospective validation explicitly, provide examples of studies that meet this standard, and discuss how such validation can be practically achieved in drug discovery pipelines.
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Readability  
+  - **Affected element** Abstract structure  
+  - **Evidence pointer** Abstract text, "AREAS COVERED" section; location not provided  
+  - **Issue** The list of topics in "AREAS COVERED" is dense and reads as a catalog rather than a coherent narrative. Terms such as "geometric deep learning," "diffusion-based docking," and "multimolecular modeling" are introduced without brief definitions or context.  
+  - **Required correction** Consider grouping related topics and providing one-sentence explanations for each major approach to make the abstract accessible to nonspecialist readers.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Precision  
+  - **Affected element** Terminology  
+  - **Evidence pointer** Abstract text, "INTRODUCTION" section; location not provided  
+  - **Issue** The phrase "data-driven modeling of biomolecular recognition" is broad and could encompass many approaches beyond docking. The abstract does not clarify how this differs from classical docking or what specific data types are envisioned.  
+  - **Required correction** Define the scope of "data-driven modeling" in the context of docking, for example by specifying the types of data (structural, sequence, interaction) and the modeling tasks (pose prediction, affinity estimation, binding site detection).  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Limitations discussion  
+  - **Evidence pointer** Abstract text, "AREAS COVERED" section; location not provided  
+  - **Issue** The abstract mentions "limitations in benchmarking, physical realism, generalization, and validation" but does not indicate what these limitations are or how they manifest in practice.  
+  - **Required correction** Provide at least one concrete example of each limitation in the full manuscript, and consider summarizing the most critical one in the abstract to give readers a sense of the review's critical depth.
+- **Technical failings that need to be addressed before the case is established** R1-M1 and R1-M2 are the primary technical concerns. The abstract does not provide sufficient evidence to establish the claimed paradigm shift, and the literature survey methodology is not transparent. These must be addressed in the full manuscript for the review's conclusions to be credible.
+
+## Risk / unsupported claims
+- The claim that docking is "transitioning" toward data-driven modeling is plausible but unsupported by specific evidence in the abstract.
+- The claim that AI will "contribute most" by accelerating sampling, hypothesis generation, and prioritization is an opinion that is not substantiated with comparative analysis.
+- The claim that "retrospective accuracy alone is insufficient" is presented as a consensus but is not attributed to any specific studies or data.
+- The stated literature survey window (January 2022 through September 2026) is not verifiable from the abstract and may be inaccurate relative to the manuscript's actual preparation date.
+- The assertion that "the most meaningful advances will be those that generalize to unfamiliar targets and chemotypes" is a reasonable hypothesis but is not supported by evidence presented in the abstract.

@@ -1,0 +1,92 @@
+## Review setup
+- **Input scope** Full manuscript text (abstract, introduction, results, discussion, materials and methods) for the article by da Silva et al., submitted to eLife (DOI: 10.7554/eLife.108823).
+- **Assessment boundary** Scientific content, methodological soundness, interpretation of results, and alignment with claims. Editorial and stylistic issues are noted only where they affect scientific clarity.
+- **Shared manuscript claim summary** The authors investigate the thermal and mechanical unfolding of the double-knotted protein TrmD-Tm1570 and its single-knotted subunits, TrmD and Tm1570, from Calditerrivibrio nitroreducens. They combine coarse-grained molecular dynamics simulations (SBM-Cα and UNRES) with single-molecule optical tweezers experiments. They report that native contacts alone are insufficient to fold the double-knotted protein, identify four unfolding/untying pathways, observe reversible mechanical unfolding with knots retained in the stretched state, and find higher thermal and mechanical stability in Tm1570 compared to TrmD, attributed partly to knot core position.
+- **Visible evidence base** Abstract, full introduction, results section (including descriptions of Figures 1–6 and Tables 1–2), discussion, materials and methods (protein expression, DSF, optical tweezers, simulations, SOM analysis), data availability statements. Figures and tables are described but not directly viewable.
+- **Missing materials affecting confidence** Actual figures and tables (only referenced by number), supplementary figures (Figure S2, S3, S5, S7), detailed simulation parameters for UNRES, raw force-extension traces, DSF melting curves, and statistical analysis details. The manuscript text is complete but the absence of visual data limits full verification of quantitative claims.
+
+## Reviewer
+- **Overall assessment** This manuscript addresses a timely and challenging question in protein biophysics: how double-knotted proteins fold and unfold. The combination of experimental single-molecule force spectroscopy with coarse-grained simulations is appropriate and potentially powerful. The observation that native-contact-based models cannot fold the double-knotted protein, while they can fold single-knotted counterparts, is intriguing and could have implications for understanding folding mechanisms of complex topologies. However, several technical concerns must be resolved before the central claims are fully established. The experimental data are presented descriptively without quantitative force or kinetics analysis, and the link between simulation pathways and experimental observations is qualitative. The claim that knots persist in the stretched state requires more rigorous verification. The manuscript would benefit from clearer presentation of statistical reproducibility and error analysis.
+- **Who would be interested in the results, and why** Researchers in protein folding, biophysics, and single-molecule techniques would be the primary audience. The work is also relevant to those studying protein topology, knot formation, and the limits of coarse-grained models. The finding that double-knotted proteins may require chaperones for folding has broader cell biology implications. The methodological comparison between simulation and experiment will interest computational biophysicists.
+- **Major strengths** 1) The study tackles a novel and underexplored system: a naturally occurring double-knotted protein. 2) The combination of multiple techniques (simulations, optical tweezers, DSF) provides complementary perspectives. 3) The identification of distinct unfolding pathways via simulation is a valuable contribution. 4) The comparison between single- and double-knotted proteins within the same family offers internal controls. 5) The work highlights limitations of current coarse-grained models, which is an important cautionary message for the field.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors claim that "native contacts alone are not sufficient to fold double-knotted proteins" based on SBM-Cα and UNRES simulations.
+  - **Evidence pointer** Results section, subsection "Double-knot protein cannot be knotted in a known structure-based Cα model"; Materials and methods, "Thermal unfolding simulations"
+  - **Concern** The claim is based on negative results from specific coarse-grained models. The authors state they tested "several different versions" of SBM-Cα and UNRES, but details of these variants, the number of simulations, simulation lengths, and temperature ranges are not fully provided. A failure to fold in a CG model does not establish that native contacts are insufficient in reality; it may reflect model limitations. The authors acknowledge this possibility but do not provide sufficient evidence to distinguish between model inadequacy and genuine topological barriers. The statement in the abstract is stronger than the evidence supports.
+  - **Why it matters** This is a central claim of the paper. If the conclusion is overstated, it could mislead the field about the folding requirements of double-knotted proteins. The distinction between "model cannot fold" and "protein cannot self-fold" is critical.
+  - **Resolution test** Provide a more systematic exploration of model parameters, including longer simulations, multiple starting conditions, and a clear statement of the number of independent trials. If possible, include a positive control showing that the same models can fold other knotted proteins under identical conditions. Alternatively, soften the claim to state that "the tested CG models do not support self-folding of the double-knotted protein."
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors state that "Optical tweezers experiments show that this process is also reversible, although the stretched state remains knotted."
+  - **Evidence pointer** Results section, "Mechanical unfolding in optical tweezers experiments"; Figure 4; Tables 1 and 2
+  - **Concern** The experimental evidence for reversibility and for knots remaining in the stretched state is not presented in sufficient detail. The manuscript describes contour length changes but does not show representative force-extension traces with clear assignment of unfolding events to specific structural features. The claim that knots remain in the stretched state is inferred from incomplete unfolding (contour length changes less than expected for full unfolding), but alternative explanations such as misfolding or partial unfolding without knot retention are not excluded. No statistical analysis of the distribution of unfolding pathways is provided.
+  - **Why it matters** The experimental data are the primary evidence for the biological relevance of the simulation findings. Without rigorous analysis, the claim that knots persist under mechanical load is not established. This is critical for the interpretation that knots provide mechanical stability.
+  - **Resolution test** Show representative force-extension curves with fits, provide histograms of contour length changes and unfolding forces, and perform a statistical comparison of observed versus expected contour length changes. If possible, use a dual-trap assay with careful calibration to verify knot retention, or compare with simulations of the same pulling geometry.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance
+  - **Claim pointer** The authors state that "our results suggest that double-knotted protein from the SPOUT family can only partially self-fold and that full knotting may require the assistance of a chaperone."
+  - **Evidence pointer** Discussion section; Results section, "Double-knot protein cannot be knotted in a known structure-based Cα model"
+  - **Concern** The chaperone hypothesis is speculative and not directly tested in this manuscript. The authors mention that "we will perform the folding of TrmD-Tm1570 in vitro in the presence and absence of molecular chaperones" in the Discussion, indicating this is future work. Presenting this as a suggestion from the current data is acceptable, but the framing in the abstract ("may require") is appropriately cautious. However, the Discussion does not adequately consider alternative explanations, such as the possibility that the double-knotted protein folds co-translationally on the ribosome, which has been shown for other knotted proteins.
+  - **Why it matters** The chaperone hypothesis is a significant claim that could influence future research directions. If not properly contextualized, it may be overinterpreted by readers.
+  - **Resolution test** Either provide preliminary experimental data on chaperone effects or clearly frame the chaperone hypothesis as one of several possible explanations, citing relevant literature on co-translational folding of knotted proteins.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Technical soundness
+  - **Claim pointer** The authors state that "the most commonly observed pathway exhibited three main unfolding events" for Tm1570 and describe four pathways for TrmD-Tm1570 based on simulations.
+  - **Evidence pointer** Results section, "Mechanical unfolding in optical tweezers experiments" and "Detailed Insight into untying process"; Figures 3 and 5
+  - **Concern** The assignment of experimental unfolding events to specific structural elements relies on comparison with simulations, but the manuscript does not describe how this assignment was made. The simulations use a CG model with implicit solvent, and the pulling speeds in simulation (1.6–4.7 m/s) are orders of magnitude faster than in experiments (20–500 nm/s). The authors acknowledge this but do not discuss how this timescale mismatch might affect the comparison of unfolding pathways. The use of SOM clustering is described but the criteria for selecting the "most typical" pathway are not fully specified.
+  - **Why it matters** The correspondence between simulation and experiment is central to the interpretation of the experimental data. Without a clear methodology for this comparison, the conclusions about pathway conservation are not fully supported.
+  - **Resolution test** Provide a detailed description of how experimental unfolding events were assigned to structural features, including any docking or alignment procedures. Discuss the potential effects of pulling speed on pathway selection and provide evidence that the observed pathways are robust to changes in pulling speed.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract and Introduction
+  - **Evidence pointer** Abstract; Introduction, first paragraph
+  - **Issue** The abstract uses the term "double-knotted" without a brief explanation of what this means for a general reader. The Introduction assumes familiarity with knot theory terminology (e.g., "31", "31#31") without defining these symbols.
+  - **Required correction** Add a brief definition of a protein knot and the notation used (e.g., "31 denotes a trefoil knot") in the Introduction, and consider a parenthetical explanation in the abstract.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Materials and methods, "Mechanical unfolding simulations"
+  - **Evidence pointer** Materials and methods, "Mechanical unfolding simulations"
+  - **Issue** The pulling speeds are given in Å/τ, but the conversion to real units is only stated in the text (1.6–4.7 m/s). It would be helpful to also state the conversion factor explicitly in the methods.
+  - **Required correction** Add a sentence stating that τ = 3.2 ps for the model, and show the conversion calculation.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Results, "Mechanical unfolding in optical tweezers experiments"
+  - **Evidence pointer** Results section, "Mechanical unfolding in optical tweezers experiments"; Tables 1 and 2
+  - **Issue** The tables are referenced but not described in the text. It is unclear what specific data are presented in each table and how they support the claims in the text.
+  - **Required Correction** Add a sentence in the text describing the content of each table and how the data were analyzed.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Discussion
+  - **Evidence pointer** Discussion, final paragraph
+  - **Issue** The Discussion mentions "more than 1200 proteins are predicted to contain double knots" but does not provide a citation or context for this prediction. This is a striking statistic that should be supported.
+  - **Required Correction** Add a citation to the source of this prediction, or clarify that it is from the authors' own analysis.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (insufficient evidence for the claim that native contacts are insufficient for folding), R1-M2 (inadequate experimental verification of knot retention in stretched state), R1-M4 (lack of detailed methodology for simulation-experiment comparison).
+- **Assessment against Nature-style criteria** 
+  - Originality: High. The study of a double-knotted protein is novel, and the combination of techniques is fresh. The finding that CG models fail to fold the double-knotted protein is original.
+  - Scientific importance: Moderate to high. The work addresses fundamental questions about protein folding and topology. The implications for chaperone-assisted folding are significant, but the current evidence is preliminary.
+  - Interdisciplinary readership: Moderate. The topic will appeal to biophysicists, structural biologists, and computational biologists. The writing is generally accessible but assumes some familiarity with knot theory and single-molecule techniques.
+  - Technical soundness: The simulation methodology is standard, but the experimental analysis lacks quantitative rigor. The comparison between simulation and experiment is not fully validated. The manuscript does not provide sufficient statistical analysis of the experimental data.
+  - Readability for nonspecialists: The abstract and introduction are somewhat technical. The results section is dense and would benefit from clearer signposting of key findings. The figures are described but not shown, making it difficult to assess clarity.
+- **Recommendation posture** Supportive if technical concerns are resolved. The manuscript addresses an important question and presents a valuable dataset, but the central claims require stronger evidence. Specifically, the authors must (1) provide more rigorous evidence for the insufficiency of native contacts in folding, (2) present a more detailed and quantitative analysis of the optical tweezers data, and (3) clarify the methodology for comparing simulation and experimental pathways. If these concerns are addressed, the manuscript would be a strong contribution to the field.
+
+## Risk / unsupported claims
+- The claim that "native contacts alone are not sufficient to fold double-knotted proteins" is not fully supported by the presented simulation data, as the negative result may reflect model limitations rather than biological reality.
+- The claim that "the stretched state remains knotted" in optical tweezers experiments is inferred from incomplete unfolding but is not directly verified.
+- The suggestion that "full knotting may require the assistance of a chaperone" is speculative and not tested in this study.
+- The statement that "more than 1200 proteins are predicted to contain double knots" is not supported by a citation or methodology description.
+- The quantitative agreement between simulation and experiment for contour length changes is stated but not rigorously demonstrated with statistical analysis.

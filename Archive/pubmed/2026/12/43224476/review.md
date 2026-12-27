@@ -1,0 +1,90 @@
+## Review setup
+- **Input scope** Full manuscript text (Background, Methods, Results, Discussion, Conclusion, Limitations) as provided. Figures and tables are referenced but not fully visible in the provided material. Supplementary materials are mentioned but not provided.
+- **Assessment boundary** This review assesses the scientific content, methodological rigor, and evidentiary support of the manuscript as presented. It does not assess editorial fit or journal-specific policy compliance beyond general Nature-style criteria.
+- **Shared manuscript claim summary** The authors report seven pediatric cases of Leigh syndrome from an Indian cohort, characterized by clinical, biochemical, genetic, and neuroimaging data. They identify a predominance of mitochondrial Complex III and IV deficiencies, describe a novel TTC19 nonsense variant, and use molecular dynamics (MD) simulations to assess the structural impact of four missense variants.
+- **Visible evidence base** Clinical descriptions for seven patients; respiratory chain enzyme activity data summarized in Table 1 (values for Complex I-IV); genetic variant descriptions with in-silico pathogenicity scores in Tables 2a and 2b; MRI findings for three patients (S24, S47, S50) with representative images referenced as Figure 1; Sanger sequencing chromatograms and LR-PCR results referenced in Figures 2-4; MD simulation results (RMSD, RMSF, Rg, SASA) described in text and referenced in Figures 2 and 4.
+- **Missing materials affecting confidence** Full figures and tables with complete data are not visible. Supplementary Tables 1 and 2, supplementary methods for MD simulation, and Supplementary Material files are not provided. Raw MD simulation trajectories and quantitative output values are not available. Detailed clinical data for all seven patients are not fully presented in the main text.
+
+## Reviewer
+- **Overall assessment** This manuscript addresses a clinically relevant and understudied population, namely Indian pediatric patients with Leigh syndrome. The integration of clinical, biochemical, genetic, and computational approaches is commendable and aligns with current trends in mitochondrial disease characterization. However, the study has significant methodological limitations that reduce the strength of its conclusions. The small sample size, the use of buccal swabs for enzyme assays without muscle biopsy validation, the lack of functional validation for the identified variants, and the descriptive nature of the MD simulations limit the ability to draw definitive genotype-phenotype correlations. The manuscript is well-written and the clinical data are presented in reasonable detail, but the scientific case for the central claims is not fully established from the provided evidence.
+- **Who would be interested in the results, and why** Clinicians and researchers in the fields of pediatric neurology, mitochondrial medicine, and clinical genetics would find this manuscript of interest. The data on the genetic spectrum of Leigh syndrome in an Indian population, including a novel TTC19 variant, contribute to the growing catalog of population-specific mutations. The use of buccal swabs as a non-invasive diagnostic tool is a practical point of interest for resource-limited settings. The MD simulation approach, while not definitive, may be of interest to computational biologists studying the structural effects of disease-associated variants.
+- **Major strengths**
+  - Addresses a clinically important and geographically under-represented population for Leigh syndrome genetic studies.
+  - Integrates multiple diagnostic modalities (clinical, biochemical, imaging, genetic) in a cohesive manner.
+  - Identifies a novel TTC19 nonsense variant, expanding the known mutational spectrum.
+  - Uses a non-invasive sampling method (buccal swabs) for respiratory chain enzyme analysis, which has practical clinical utility.
+  - The authors are transparent about the limitations of their study, particularly regarding sample size and the lack of muscle biopsy validation.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness and validity of biochemical data
+  - **Claim pointer** The manuscript claims that respiratory chain enzyme analysis on buccal swabs demonstrated a predominance of Complex III and IV deficiencies, and uses this as a central finding to characterize the cohort.
+  - **Evidence pointer** Table 1, Results section "Respiratory chain enzyme assays in buccal swab samples"
+  - **Concern** The use of buccal swabs for respiratory chain enzyme activity assays is not a validated or widely accepted method for diagnosing mitochondrial disorders. The authors reference their own prior work (Saha et al., 2024) but do not provide validation data for this method against the gold standard of muscle biopsy or cultured fibroblasts. The manuscript itself acknowledges that buccal swabs have lower mitochondrial content, and the discordant findings in patients S13 and S50 (genetic variants in Complex I genes with Complex IV deficiency) raise questions about the specificity and sensitivity of the assay. The reference ranges are based on a small control group (n=37), and the threshold for deficiency (<40%) is stated without clear justification. Without independent validation, the biochemical phenotype data must be considered preliminary and potentially unreliable.
+  - **Why it matters** The biochemical data form a cornerstone of the manuscript's characterization of the cohort. If the assay is not reliable, the reported predominance of Complex III and IV deficiencies could be an artifact of the method, leading to incorrect conclusions about the biochemical spectrum of Leigh syndrome in this population. This directly impacts the validity of the central claims.
+  - **Resolution test** The authors must provide evidence validating the buccal swab assay against a gold-standard method (e.g., muscle biopsy or patient-derived fibroblasts) for at least a subset of patients. They should also provide detailed assay validation data, including inter-assay and intra-assay variability, and a clear rationale for the deficiency threshold. If validation is not possible, the biochemical data should be presented as exploratory and the conclusions tempered accordingly.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance and strength of genetic conclusions
+  - **Claim pointer** The manuscript identifies a novel TTC19 variant and several other variants, and uses MD simulations to suggest structural impacts. The conclusion implies these variants are likely pathogenic contributors to the disease.
+  - **Evidence pointer** Results section "Genetic analysis", Tables 2a and 2b, Figures 2-4
+  - **Concern** The pathogenicity of the identified variants is not robustly established. For the novel TTC19 nonsense variant, the manuscript does not provide functional validation (e.g., protein expression levels, assembly assays, complementation studies). For the missense variants, the in-silico predictions are mixed (e.g., TPK1 variant is "benign" by PolyPhen-2), and the MD simulations are descriptive. The MD simulation methodology is not fully described in the main text (referenced to supplementary), and the interpretation of RMSD, RMSF, Rg, and SASA changes as evidence of "pathogenic potential" is speculative without functional correlation. The manuscript does not discuss the allele frequencies of these variants in large population databases (e.g., gnomAD) in sufficient detail to rule out benign polymorphisms, and segregation data within families is only mentioned for one case (TPK1).
+  - **Why it matters** The genetic findings are a key part of the manuscript's contribution. Over-interpreting the significance of variants without functional or strong genetic evidence can lead to misdiagnosis and misdirection in clinical practice. The claim of a "novel variant" and its implied role in disease needs to be supported by more than in-silico prediction and descriptive simulations.
+  - **Resolution test** The authors should provide functional data for the novel TTC19 variant (e.g., Western blot for protein truncation, assembly assays for Complex III). For all missense variants, they should provide a more rigorous assessment of pathogenicity, including population frequency data, segregation analysis in families, and ideally, functional assays (e.g., enzymatic activity in patient cells). The MD simulation results should be presented as hypothesis-generating, not as proof of pathogenicity, and the methodology should be detailed in the main text or a clearly accessible supplement.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Scientific importance and generalizability
+  - **Claim pointer** The manuscript suggests that the findings provide "preliminary insights into the biochemical heterogeneity of LS" and highlight the value of an integrated diagnostic approach.
+  - **Evidence pointer** Discussion and Conclusion sections
+  - **Concern** The study is a case series of seven patients, which is a very small sample size. The authors acknowledge this, but the conclusions drawn, particularly regarding the "predominance" of Complex III deficiency, are not statistically robust. The lack of a control group for genetic comparisons and the potential for selection bias in a single-center study limit the generalizability of the findings. The claim that the study "highlights the value of integrating genotype, phenotype, and MRI findings" is a reasonable statement, but it is not a novel concept and is not strongly supported by the data, given the discordant biochemical and genetic results in some cases.
+  - **Why it matters** The scientific importance of the study is limited by its size and design. While case series are valuable for generating hypotheses, they cannot establish prevalence or definitive genotype-phenotype correlations. The conclusions must be framed as preliminary and hypothesis-generating, which the authors do to some extent, but the language in the abstract and results could be more cautious.
+  - **Resolution test** The authors should temper the language in the abstract and conclusion to more strongly emphasize the preliminary and hypothesis-generating nature of the findings. They should explicitly state that the observed biochemical patterns need to be confirmed in larger, multi-center cohorts with validated assays.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Introduction and Discussion
+  - **Evidence pointer** Introduction, Discussion
+  - **Issue** The manuscript assumes a high level of familiarity with mitochondrial genetics and biochemistry. Terms like "heteroplasmy," "OXPHOS," and specific complex names are used without clear definitions for a general reader. The clinical descriptions are detailed but could benefit from a brief summary table of key features for each patient in the main text, as the supplementary table is not provided.
+  - **Required correction** Provide brief definitions of key terms on first use. Consider adding a concise summary table of patient demographics, key clinical features, genetic findings, and biochemical results in the main text to improve accessibility.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Methods section (MD simulation)
+  - **Evidence pointer** Methods section "Protein modelling and Molecular Dynamics (MD) simulation"
+  - **Issue** The description of the MD simulation methodology is insufficient for reproducibility. The main text states it was performed using GROMACS 2023.2 but refers to a supplementary method for details. Key parameters such as the force field, water model, temperature/pressure coupling, and simulation time are not mentioned in the main text. The choice of I-TASSER for modeling is justified for some proteins, but the quality of the models is not assessed (e.g., Ramachandran plot, QMEAN score).
+  - **Required correction** Include a more detailed description of the MD simulation parameters in the main text or ensure the supplementary methods are complete and accessible. Add an assessment of the quality of the homology models used.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Discussion
+  - **Evidence pointer** Discussion
+  - **Issue** The discussion of the TPK1 variant is brief. The patient showed clinical improvement with thiamine supplementation, which is a notable finding. The manuscript does not discuss the potential mechanism of action or compare this case to other reported TPK1-deficient patients in detail.
+  - **Required correction** Expand the discussion on the TPK1 case, including a comparison with previously reported cases and a more detailed discussion of the therapeutic response to thiamine.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Results section "Genetic analysis"
+  - **Evidence pointer** Results section "Genetic analysis", Tables 2a and 2b
+  - **Issue** The manuscript states that "pathogenic and benign variants" were identified, but the criteria for these classifications are not fully detailed. The in-silico tools used are mentioned (PolyPhen-2, APOGEE-2, CADD), but the specific thresholds for classification and the interpretation of conflicting results are not clear. The MAF data is presented but not discussed in the context of pathogenicity.
+  - **Required correction** Clarify the variant classification criteria, including the specific thresholds used for each in-silico tool and how conflicting predictions were resolved. Discuss the MAF data in the context of the likelihood of pathogenicity.
+- **Technical failings that need to be addressed before the case is established**
+  - R1-M1: Lack of validation for the buccal swab enzyme assay.
+  - R1-M2: Insufficient evidence for the pathogenicity of the identified genetic variants.
+- **Assessment against Nature-style criteria**
+  - **Originality** The manuscript is not highly original. It applies known concepts and methods to a new, small patient cohort. The identification of a novel TTC19 variant is a minor original contribution, but the overall approach is standard for the field.
+  - **Scientific importance** The scientific importance is low to moderate. The findings are preliminary and based on a very small sample size. They do not fundamentally change the understanding of Leigh syndrome, but they do add to the body of knowledge regarding the genetic and biochemical spectrum in a specific population.
+  - **Interdisciplinary readership** The manuscript is primarily of interest to specialists in mitochondrial disease, pediatric neurology, and clinical genetics. It is unlikely to appeal to a broad interdisciplinary audience due to its highly specialized nature and the preliminary nature of the findings.
+  - **Technical soundness** The technical soundness is a major concern. The central biochemical assay is not validated, and the genetic variant interpretation relies heavily on in-silico predictions and descriptive MD simulations without functional confirmation. The statistical analysis is minimal and appropriate for a case series, but the lack of validation is a significant flaw.
+  - **Readability for nonspecialists** The manuscript is written in clear, professional English, but the content is highly technical. A nonspecialist would struggle to understand the significance of the findings without a strong background in mitochondrial biology and genetics. The abstract is reasonably accessible, but the full text is not.
+- **Recommendation posture** Currently not established from the provided evidence. The manuscript has potential clinical relevance, but the central biochemical and genetic claims are not sufficiently supported. Major revisions, including validation of the enzyme assay and functional or stronger genetic evidence for variant pathogenicity, are required before the case is established. The manuscript would be more suitable for a specialized clinical genetics or mitochondrial medicine journal than for a high-impact general journal.
+
+## Risk / unsupported claims
+- The claim that buccal swab-based enzyme assays can reliably identify Complex III and IV deficiencies is unsupported without validation against a gold-standard method.
+- The assertion that the identified variants, particularly the novel TTC19 variant, are pathogenic is not fully supported by the evidence presented. In-silico predictions and MD simulations are not sufficient to establish pathogenicity.
+- The claim that the study demonstrates a "predominance" of Complex III deficiency in this cohort is statistically unsupported due to the very small sample size (n=7).
+- The statement that MD simulation results indicate "structural instability" or "pathogenic potential" for the missense variants is an over-interpretation of the data, as the simulations are descriptive and lack functional correlation.
+- The clinical significance of the MT-ATP6 and MT-ND6 variants is unclear, and the manuscript itself notes the discordance between genetic and biochemical findings, making any claim about their role in the observed phenotype unsupported.

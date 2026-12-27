@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to methods, figures, or supplementary data
+- **Shared manuscript claim summary** The authors report a cryo-EM structure of activated PAR4 in complex with heterotrimeric G proteins and an agonist peptide mimicking the tethered ligand. They describe the peptide binding site and an activation mechanism involving TM6 rotation and displacement. They further use molecular dynamics simulations to propose that the A120T polymorphism enhances cholesterol interaction and stabilizes the active state, linking this to increased thrombotic risk.
+- **Visible evidence base** Abstract text only; no structural coordinates, MD simulation parameters, functional assays, or statistical analyses are provided
+- **Missing materials affecting confidence** Full methods, cryo-EM maps and models, MD simulation protocols and convergence criteria, functional validation data, statistical details, and any comparison with PAR1 structures
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially valuable structural study of PAR4, a clinically relevant GPCR target. The proposed activation mechanism and the polymorphism-related hypothesis are interesting. However, the abstract alone does not provide sufficient evidence to evaluate the technical rigor of the cryo-EM analysis, the validity of the MD simulations, or the strength of the functional claims. The link between the A120T polymorphism, cholesterol interaction, and thrombotic risk is presented as a conclusion but appears to be supported only by simulation data, which is a significant gap.
+- **Who would be interested in the results, and why** Structural biologists studying GPCR activation mechanisms, pharmacologists interested in antiplatelet drug development, and clinicians or researchers focused on thrombosis and population-specific cardiovascular risk. The PAR4 structure and the polymorphism analysis could inform drug design and personalized medicine approaches.
+- **Major strengths** The study addresses an important and under-characterized GPCR target. The use of cryo-EM to capture an activated state with a peptide agonist and G proteins is technically ambitious. The inclusion of a clinically relevant polymorphism adds translational significance. The proposed partial conservation of activation mechanism across PARs is a useful conceptual contribution.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The abstract states that the cryo-EM structure of activated PAR4 was determined, implying a high-resolution model.
+  - **Evidence pointer** Abstract; no methods or figures provided
+  - **Concern** No information is provided on the resolution of the cryo-EM map, the quality of the model, or the validation statistics. Without these, the structural claims cannot be assessed.
+  - **Why it matters** The central claim of the paper rests on the reliability of the structural model. If the map is of insufficient resolution or the model is poorly validated, all downstream interpretations are compromised.
+  - **Resolution test** Provide the cryo-EM resolution, map-to-model FSC curves, and model validation metrics (e.g., MolProbity score, Ramachandran outliers) in the full manuscript.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The abstract states that molecular dynamics simulations suggest A120T enhances cholesterol interaction and stabilizes the active conformation.
+  - **Evidence pointer** Abstract; no MD methods or results provided
+  - **Concern** The MD simulation setup, force field, simulation length, number of replicates, and convergence criteria are not described. The claim that A120T stabilizes the active state via cholesterol is presented as a mechanistic conclusion, but it is unclear whether this is supported by robust sampling or is a single-trajectory observation.
+  - **Why it matters** The polymorphism-related hypothesis is a key translational aspect of the study. If the simulation evidence is not statistically robust, the claim linking A120T to increased receptor activity via cholesterol is not established.
+  - **Resolution test** Provide full MD methods, including simulation length, replicates, and free energy or interaction analysis. Show that the cholesterol interaction is statistically significant and reproducible across independent simulations.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** The abstract states that the A120T polymorphism is linked to increased receptor activity and high thrombotic risk in individuals of African descent.
+  - **Evidence pointer** Abstract; no functional or clinical data provided
+  - **Concern** The abstract implies a causal or mechanistic link between A120T, cholesterol interaction, and thrombotic risk, but no functional assays (e.g., calcium mobilization, platelet activation) or clinical association data are presented. The link is inferred from simulations alone.
+  - **Why it matters** This claim extends beyond structural biology into clinical relevance. Without experimental validation, the statement is speculative and could be misleading if interpreted as a confirmed mechanism.
+  - **Resolution test** Include functional assays comparing PAR4 WT and A120T in relevant cellular systems, and cite or present clinical association data. If such data are not available, the claim should be softened to a hypothesis.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract
+  - **Issue** The phrase "global rotation and downward displacement of transmembrane helix 6" is technically precise but may be unclear to readers unfamiliar with GPCR structural terminology.
+  - **Required correction** Add a brief explanatory phrase, such as "relative to the membrane plane," or provide a schematic in the main text.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract claim
+  - **Evidence pointer** Abstract
+  - **Issue** The statement that the activation mode "resembles that of PAR1" is made without quantitative comparison or reference to specific structural features.
+  - **Required correction** Specify which structural parameters were compared (e.g., TM6 tilt angle, displacement distance) and provide the comparison in the main text.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract claim
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract does not state how the agonist peptide was designed or whether it fully mimics the endogenous tethered ligand.
+  - **Required correction** Clarify the peptide sequence and its relationship to the native tethered ligand in the methods or results.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (cryo-EM validation), R1-M2 (MD simulation rigor), R1-M3 (functional and clinical validation of the polymorphism claim)
+- **Assessment against Nature-style criteria** Originality is moderate to high, as PAR4 structures are scarce and the polymorphism angle is novel. Scientific importance is high given the clinical relevance of PAR4 in thrombosis. Interdisciplinary readership is plausible, spanning structural biology, pharmacology, and cardiovascular medicine. Technical soundness cannot be evaluated from the abstract alone and is the primary concern. Readability for nonspecialists is acceptable but could be improved with minor clarifications.
+- **Recommendation posture** Currently not established from the provided evidence. The structural and simulation claims require full methods and validation data. The polymorphism-related conclusion needs experimental support or should be reframed as a hypothesis. If the full manuscript addresses these gaps, the study could be considered supportive.
+
+## Risk / unsupported claims
+- The claim that A120T enhances cholesterol interaction and stabilizes the active conformation is unsupported without MD methods and statistical analysis.
+- The claim that A120T is linked to high thrombotic risk is presented as a fact but is not backed by functional or clinical data in the abstract.
+- The statement that the activation mechanism is "partially conserved" across PARs is not quantitatively supported in the abstract.
+- The overall structural model and its interpretation are unassessable without cryo-EM validation metrics.

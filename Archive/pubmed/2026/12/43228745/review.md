@@ -1,0 +1,76 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no methods, figures, tables, or supplementary material were provided
+- **Shared manuscript claim summary** The authors present three edge-aware graph attention network (GAT) variants for predicting molecular dynamics (MD) trajectories and interpreting residue communication networks. They claim accurate trajectory prediction, complementary mechanistic insights across the three architectures, and application to Chignolin and HIV-1 protease for studying folding, allostery, and mutation-induced remodeling.
+- **Visible evidence base** Abstract text only; no quantitative results, model details, or validation data
+- **Missing materials affecting confidence** Full manuscript, methods section, all figures and tables, training and validation details, baseline comparisons, and code or data availability statements
+
+## Reviewer
+- **Overall assessment** The abstract describes a potentially valuable contribution to interpretable deep learning for biomolecular dynamics. The central idea of comparing three edge-aware GAT variants for complementary mechanistic interpretation is conceptually interesting and likely to appeal to the computational biophysics and AI-for-science communities. However, the abstract provides no quantitative evidence for the central claims of predictive accuracy, mechanistic complementarity, or biological insight. The case is not established from the supplied material alone.
+- **Who would be interested in the results, and why** Computational biophysicists and chemists using MD simulations, machine learning researchers developing interpretable graph neural networks for physical systems, and structural biologists interested in allostery and protein engineering. The promise of architecture-dependent mechanistic interpretation could inform tool selection for specific biological questions.
+- **Major strengths** The conceptual framing of edge-aware attention as a route to mechanistic interpretation is timely and relevant. The explicit comparison of three architectural variants for complementary insights is a thoughtful design. The application to two well-studied systems with distinct biophysical questions (folding and allostery) is appropriate for demonstrating generalizability.
+- **Major Concerns** 
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "Our edge-aware GAT models enable accurate prediction of MD trajectories"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract claims accurate trajectory prediction but provides no quantitative metrics, no comparison to baselines or existing methods, and no error analysis. No loss values, correlation coefficients, or other accuracy measures are reported.
+  - **Why it matters** Predictive accuracy is the foundational claim on which the interpretability analysis rests. Without evidence of accuracy, the derived communication networks cannot be trusted as meaningful representations of the underlying dynamics.
+  - **Resolution test** Provide quantitative prediction accuracy metrics (e.g., RMSE, MAE, or correlation) for all three models on both test systems, with comparison to at least one standard baseline (e.g., a non-edge-aware GAT or a classical force-field-based prediction).
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "Analysis of the communication networks using graph-based descriptors of communication throughput, intensity, and relay revealed that the edge-conditioned model preferentially emphasizes communication hubs... the edge-injected model preferentially highlights high-intensity communication... and the edge-gated model most clearly resolves long-range communication relay"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The central claim of architectural complementarity is stated qualitatively with no supporting data. No statistical tests, effect sizes, or visualizations are provided to substantiate the claimed differences among the three models.
+  - **Why it matters** The complementarity claim is the primary novel contribution and the basis for the suggested architecture-selection guidance. Without quantitative evidence, the claim is unfalsifiable from the abstract.
+  - **Resolution test** Provide quantitative comparisons of the three models on the same descriptors (throughput, intensity, relay) for both systems, including statistical significance testing and representative network visualizations.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validation of biological interpretation
+  - **Claim pointer** "Application to Chignolin and HIV-1 protease demonstrates their ability to characterize communication networks underlying protein folding, allostery, and mutation-induced functional remodeling"
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract claims biological insight into folding, allostery, and mutation effects but provides no validation against known experimental or computational results for these systems. No comparison to established allosteric networks, mutational data, or experimental folding studies is mentioned.
+  - **Why it matters** For the interpretation to be credible, the predicted communication networks must be benchmarked against known biology. Without such validation, the networks could be artifacts of the model architecture rather than meaningful biophysical features.
+  - **Resolution test** Compare identified communication hubs and pathways to published experimental or computational data for Chignolin and HIV-1 protease, including known allosteric sites and mutation effects.
+- **Minor Comments** 
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** Model nomenclature
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The three model names (edge-conditioned, edge-injected, edge-gated) are introduced without definitions of how they differ in message passing.
+  - **Required correction** Provide one-sentence definitions of each architectural variant in the abstract or refer to a methods figure.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Data and code availability
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** No mention of data availability, code release, or MD simulation details.
+  - **Required correction** State in the abstract or methods whether code and trained models will be made available.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Scope
+  - **Affected element** Generalizability claim
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract implies general applicability ("molecular machines") based on only two test systems.
+  - **Required correction** Soften the generalizability claim or add a third system with a different biophysical question.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The abstract lacks quantitative evidence for predictive accuracy, for the complementarity of the three architectures, and for biological validity of the derived networks. These are foundational to the manuscript's claims.
+- **Assessment against Nature-style criteria** 
+  - Originality: The idea of comparing edge-aware GAT variants for complementary mechanistic interpretation is moderately original, though graph neural networks for MD are not new. The specific framing of architecture-dependent interpretability is a fresh angle.
+  - Scientific importance: Potentially high for the computational biophysics community, but the importance is not demonstrated without validation against known biology.
+  - Interdisciplinary readership: The work bridges machine learning and biophysics, which could attract a broad audience, but the abstract is written in a way that assumes familiarity with both fields.
+  - Technical soundness: Cannot be assessed from the abstract. No methodological details or validation metrics are provided.
+  - Readability for nonspecialists: The abstract is dense and uses field-specific jargon (e.g., "edge-conditioned," "communication throughput") without sufficient context for a general scientific audience.
+- **Recommendation posture** Currently not established from the provided evidence. The conceptual framework is promising, and the manuscript could become a strong contribution if the quantitative evidence supports the claims. A revised version with full methods, validation metrics, and biological benchmarking would be needed for a supportive assessment.
+
+## Risk / unsupported claims
+- "Accurate prediction of MD trajectories" is unsupported; no accuracy metrics are provided.
+- "Complementary aspects of residue communication" across the three models is unsupported; no comparative data are shown.
+- "Characterize communication networks underlying protein folding, allostery, and mutation-induced functional remodeling" is unsupported; no validation against known biology is described.
+- "This complementarity can guide the selection of edge-aware architectures" is an unsupported prescriptive claim without quantitative evidence.
+- "Supporting AI-guided modulation of biomolecular function and rational protein engineering" is speculative and not evidenced in the abstract.

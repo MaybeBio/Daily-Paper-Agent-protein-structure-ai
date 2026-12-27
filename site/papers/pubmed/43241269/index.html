@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drug discovery in the age of interactomics: innovative molecular docking and scoring strategies. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Drug discovery in the age of interactomics: innovative molecular docking and scoring strategies.</h1>
+      <div class="meta">Ozdemir, E Sila; Jang, Hyunbum; Gursoy, Attila; Keskin, Ozlem; Nussinov, Ruth</div>
+      <div class="meta muted">
+        
+        <span class="journal">Expert opinion on drug discovery</span>
+        · 2026-12-25
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43241269/">原文</a>
+      </div>
+      <p class="one-liner">该综述聚焦AI驱动的分子对接与打分策略在蛋白质相互作用组学时代的进展，涵盖几何深度学习、扩散模型及柔性复合物预测等，虽为综述且对象涉及小分子-蛋白相互作用，但方法框架对蛋白质结构计算建模有直接借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">INTRODUCTION: Molecular docking is transitioning from classical conformational search and approximate scoring toward data-driven modeling of biomolecular recognition. This shift is reshaping drug discovery by enabling exploration of larger chemical spaces, alternative protein conformations, and complex molecular interactions. AREAS COVERED: This review focuses on how recent AI-driven advances are expanding conventional docking methods. It examines geometric deep learning, machine learning scoring, diffusion-based docking, flexible complex prediction, and multimolecular modeling. It also considers applications in ultra-large virtual screening, the use of predicted and dynamic protein structures, and proteome-scale drug-target prediction. These are extended by multicomponent interactions, limitations in benchmarking, physical realism, generalization, and validation. The literature survey emphasizes publications from January 2022 through September 2026 using PubMed and Google Scholar. EXPERT OPINION: Docking will increasingly evolve into interaction modeling across conformational states, targets, and biomolecular assemblies. Artificial intelligence will contribute most by accelerating sampling, hypothesis generation, and prioritization, while physics-based methods will provide energetic grounding and mechanistic interpretation. Progress should therefore prioritize hybrid workflows with calibrated uncertainty, transparent benchmarks, and explicit domains of applicability. Retrospective accuracy alone is insufficient; the most meaningful advances will be those that generalize to unfamiliar targets and chemotypes and lead to prospectively validated binding, activity, and structural outcomes.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">引言：分子对接正从经典的构象搜索和近似打分转向基于数据驱动的生物分子识别建模。这一转变正在重塑药物发现，通过实现对更大化学空间、替代蛋白质构象和复杂分子相互作用的探索。涵盖领域：本综述聚焦于近期人工智能驱动的进展如何扩展传统对接方法。它考察了几何深度学习、机器学习打分、基于扩散的对接、柔性复合物预测以及多分子建模。还考虑了超大规模虚拟筛选中的应用、预测和动态蛋白质结构的使用，以及蛋白质组规模的药物-靶点预测。这些内容通过多组分相互作用、基准测试中的局限性、物理真实性、泛化能力和验证得到进一步扩展。文献调查重点覆盖2022年1月至2026年9月期间，使用PubMed和Google Scholar检索的出版物。专家意见：对接将日益演变为跨构象状态、靶点和生物分子组装体的相互作用建模。人工智能的最大贡献将在于加速采样、假设生成和优先级排序，而基于物理的方法将提供能量基础和机制解释。因此，进展应优先考虑具有校准不确定性、透明基准和明确适用范围的混合工作流程。仅凭回顾性准确性是不够的；最有意义的进展将是那些能泛化到陌生靶点和化学类型，并导致前瞻性验证的结合、活性和结构结果的进展。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Drug discovery in the age of interactomics: innovative molecular docking and scoring strategies</li>
+<li><strong>作者</strong>：Ozdemir, E Sila; Jang, Hyunbum; Gursoy, Attila; Keskin, Ozlem; Nussinov, Ruth</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测涉及美国国立卫生研究院（NIH）/NCI及土耳其Koc大学等，但原文未明确标注，故写「未提供」）</li>
+<li><strong>期刊/平台</strong>：Expert Opinion on Drug Discovery</li>
+<li><strong>年份</strong>：2026（在线日期2026-12-25）</li>
+<li><strong>论文类型</strong>：综述（Review）</li>
+<li><strong>领域</strong>：药物发现、分子对接、AI驱动计算结构生物学</li>
+<li><strong>关键词</strong>：interactomics; molecular docking; scoring; AI; deep learning; virtual screening; protein conformations（根据内容提炼，原文未提供关键词列表）</li>
+<li><strong>DOI/arXiv 号</strong>：10.1080/17460441.2026.2783441</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供（文献调研基于PubMed和Google Scholar，2022年1月至2026年9月）</li>
+<li><strong>阅读日期</strong>：2026年12月25日（以在线日期为准）</li>
+<li><strong>在课题方向中的位置</strong>：本文是面向「蛋白质结构相关计算研究 × AI/物理模拟」方向的综述，系统梳理了AI方法（几何深度学习、机器学习打分、扩散模型）如何扩展经典分子对接的构象搜索与打分范式，并讨论了预测结构、动态构象、多分子组装、超大规模虚拟筛选及蛋白质组尺度药物-靶点预测等前沿应用。其核心主张——AI加速采样与假设生成、物理方法提供能量基础与机制解释、二者混合工作流为最优路径——直接呼应本课题中「AI × 物理模拟」融合的核心关切。</li>
+</ul>
+<hr />
+<h2>02 一句话总结</h2>
+<p>本文通过系统综述2022–2026年文献，论证分子对接正从经典构象搜索与近似打分转向数据驱动的生物分子识别建模，并主张AI在加速采样、假设生成与优先级排序上贡献最大，而物理方法提供能量基础与机制解释，因此最优路径是构建具有校准不确定性、透明基准和明确适用域的混合工作流。</p>
+<hr />
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：在「interactomics」时代（即关注蛋白质-蛋白质、蛋白质-配体等多分子相互作用的组学尺度），分子对接与打分策略如何被AI驱动的方法所重塑？这些方法在药物发现中的能力边界、局限与最佳实践是什么？</li>
+<li><strong>为什么重要</strong>：经典对接受限于构象搜索效率与打分函数精度，难以覆盖大化学空间、替代蛋白构象和复杂多分子相互作用。AI方法有望突破这些瓶颈，但同时也引入泛化性、物理真实性与验证不足等新问题。该问题直接关系到药物发现中虚拟筛选的可靠性与前瞻性预测能力。</li>
+<li><strong>现有方法为何不足</strong>：经典对接的构象搜索依赖启发式算法，打分函数多为经验或半经验近似，精度有限；且通常只处理单一蛋白-配体二元复合物，难以扩展到多分子组装、动态构象和蛋白质组尺度。AI方法虽在回顾性基准上表现优异，但泛化到陌生靶点与新型化学类型的能力未经充分验证。</li>
+<li><strong>精确研究问题（Can ... ?）</strong>：Can AI-driven docking and scoring methods, when integrated with physics-based approaches in hybrid workflows, generalize to unfamiliar targets and chemotypes and yield prospectively validated binding, activity, and structural outcomes beyond retrospective accuracy?</li>
+</ul>
+<hr />
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架整理，标注为「仅本文框架」，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文主张的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典对接</td>
+<td>构象搜索（如遗传算法、分子动力学模拟）+ 经验/半经验打分函数</td>
+<td>计算可负担、可解释、有物理基础</td>
+<td>搜索空间有限、打分精度不足、难以处理柔性/多分子</td>
+<td>作为基线，仍提供能量基础与机制解释</td>
+</tr>
+<tr>
+<td>机器学习打分</td>
+<td>基于描述符或图表示的ML打分函数（如RF、DNN）</td>
+<td>比经典打分精度高、可学习复杂特征</td>
+<td>依赖训练数据分布、泛化性差、缺乏物理一致性</td>
+<td>作为AI扩展的第一波，提升打分精度但需注意适用域</td>
+</tr>
+<tr>
+<td>几何深度学习</td>
+<td>等变神经网络（如GNN、SE(3)-equivariant models）直接作用于3D结构</td>
+<td>可端到端学习分子识别、处理3D几何</td>
+<td>数据需求大、可解释性弱、训练分布外泛化未知</td>
+<td>作为核心AI工具，加速采样与假设生成</td>
+</tr>
+<tr>
+<td>扩散模型对接</td>
+<td>基于扩散过程的生成式对接（如DiffDock类方法）</td>
+<td>可生成多样构象、覆盖大化学空间</td>
+<td>物理真实性存疑、采样质量依赖训练数据</td>
+<td>作为生成式对接前沿，需与物理方法结合</td>
+</tr>
+<tr>
+<td>柔性复合物预测与多分子建模</td>
+<td>蛋白-蛋白-配体、多聚体复合物预测（如AlphaFold3类扩展）</td>
+<td>处理多分子相互作用、接近真实细胞环境</td>
+<td>计算成本高、基准不完善、动态构象覆盖有限</td>
+<td>作为interactomics方向的核心扩展</td>
+</tr>
+<tr>
+<td>蛋白质组尺度预测</td>
+<td>大规模药物-靶点相互作用预测</td>
+<td>覆盖全蛋白质组、加速靶点发现</td>
+<td>假阳性率高、缺乏实验验证</td>
+<td>作为应用前沿，需前瞻性验证</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打分函数精度不足</td>
+<td>经典打分函数在结合亲和力预测上误差大，排序能力有限</td>
+<td>经验/半经验近似无法充分捕捉溶剂化、熵效应等物理因素</td>
+<td>文中多处提及经典打分「approximate scoring」，但未提供具体数值证据（未提供）</td>
+</tr>
+<tr>
+<td>构象搜索空间受限</td>
+<td>对接难以覆盖蛋白的替代构象与动态构象</td>
+<td>经典搜索算法效率低，计算成本高</td>
+<td>文中指出AI方法「enabling exploration of larger chemical spaces, alternative protein conformations」（Introduction节）</td>
+</tr>
+<tr>
+<td>泛化性差</td>
+<td>AI打分/对接模型在陌生靶点与新型化学类型上性能下降</td>
+<td>训练数据分布与测试分布不一致，模型学习的是数据偏置而非物理规律</td>
+<td>文中强调「generalization to unfamiliar targets and chemotypes」是核心挑战（Expert Opinion节）</td>
+</tr>
+<tr>
+<td>物理真实性缺失</td>
+<td>扩散模型等生成式方法产生不合理的构象或能量</td>
+<td>生成过程不显式约束物理定律，仅依赖数据分布</td>
+<td>文中指出「physical realism」是限制之一（Areas Covered节）</td>
+</tr>
+<tr>
+<td>基准不完善</td>
+<td>现有基准多为回顾性测试，缺乏前瞻性验证</td>
+<td>基准数据集存在偏差，且未覆盖真实药物发现场景</td>
+<td>文中强调「Retrospective accuracy alone is insufficient」（Expert Opinion节）</td>
+</tr>
+<tr>
+<td>多分子相互作用建模不足</td>
+<td>经典对接仅处理二元复合物，难以扩展到多聚体</td>
+<td>计算复杂度高，缺乏多分子数据集</td>
+<td>文中将「multimolecular modeling」列为扩展方向（Areas Covered节）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>06 核心思想</h2>
+<h3>1) 表面方法</h3>
+<p>本文是一篇综述，系统梳理了AI驱动的分子对接与打分策略，涵盖几何深度学习、机器学习打分、扩散模型对接、柔性复合物预测、多分子建模、超大规模虚拟筛选、预测/动态结构使用及蛋白质组尺度药物-靶点预测。文献调研覆盖2022年1月至2026年9月。</p>
+<h3>2) 核心洞察</h3>
+<p>作者主张的核心洞察是：<strong>AI与物理方法不是替代关系，而是互补关系</strong>。AI在加速采样、假设生成和优先级排序上贡献最大，而物理方法（如分子动力学、经典力场）提供能量基础与机制解释。最优路径是构建<strong>混合工作流（hybrid workflows）</strong>，其中AI负责探索大化学空间与构象空间，物理方法负责精炼与验证。此外，作者强调<strong>校准的不确定性（calibrated uncertainty）</strong>、<strong>透明基准（transparent benchmarks）</strong>和<strong>明确适用域（explicit domains of applicability）</strong>是AI方法可信落地的必要条件。</p>
+<h3>3) 可能的普适教训 [Analysis]</h3>
+<ul>
+<li>在计算结构生物学中，纯数据驱动方法（如扩散模型）虽能生成多样构象，但缺乏物理约束会导致不可靠的绝对能量估计；纯物理方法则受限于采样效率。二者的融合不是简单的「先AI后精炼」，而是需要在架构层面设计可微分的物理约束（如能量项作为损失函数的一部分）。</li>
+<li>「回顾性精度不足以保证前瞻性成功」这一判断适用于所有AI辅助药物发现任务——包括本课题中的结构预测、构象采样与分子对接。任何新方法都应设计前瞻性验证协议（如时间分割的基准、陌生靶点测试）。</li>
+<li>「适用域（applicability domain）」概念值得在本课题中推广：每个模型都应明确声明其训练数据覆盖的化学空间与构象空间边界，避免在域外场景中过度自信。</li>
+</ul>
+<hr />
+<h2>07 方法总览</h2>
+<blockquote>
+<p>本文为综述，无单一方法实现。以下基于文中描述的各类方法框架进行归纳。</p>
+</blockquote>
+<ul>
+<li><strong>输入</strong>：蛋白序列/结构、配体SMILES/3D结构、蛋白-蛋白复合物、多分子组装信息、预测结构（如AlphaFold输出）、动态构象集合（如MD模拟轨迹）</li>
+<li><strong>输出</strong>：对接构象、结合亲和力打分、复合物结构、药物-靶点相互作用预测、虚拟筛选排序列表</li>
+<li><strong>模块</strong>：
+  1. 构象搜索模块（经典搜索算法、扩散模型生成、MD采样）
+  2. 打分模块（经典打分函数、ML打分、几何深度学习打分）
+  3. 结构输入模块（实验结构、预测结构、动态构象集合）
+  4. 多分子建模模块（蛋白-蛋白-配体、多聚体）
+  5. 虚拟筛选模块（超大规模库筛选、蛋白质组尺度预测）</li>
+<li><strong>训练</strong>：监督学习（基于实验结构/亲和力数据）、自监督预训练（如蛋白质语言模型）、扩散模型训练（去噪目标）</li>
+<li><strong>工具</strong>：文中未列出具体软件，但提及几何深度学习、扩散模型、等变神经网络等框架（未提供具体工具名）</li>
+<li><strong>反馈回路</strong>：AI生成候选 → 物理方法（MD/MM-PBSA等）精炼与打分 → 实验验证 → 数据回馈训练集</li>
+<li><strong>假设</strong>：</li>
+<li>数据分布能代表真实药物发现场景（作者对此持保留态度）</li>
+<li>物理方法提供的能量估计可作为AI输出的校准基准</li>
+<li>预测结构（如AlphaFold）的精度足以支撑对接任务（作者讨论了其适用性但未给出明确结论）</li>
+</ul>
+<p><strong>文字流程</strong>：输入蛋白与配体信息 → 选择结构来源（实验/预测/动态） → 构象搜索（经典或AI生成） → 打分（经典或ML） → 多分子扩展（如适用） → 虚拟筛选排序 → 物理精炼与验证 → 前瞻性实验确认。</p>
+<hr />
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>几何深度学习</td>
+<td>端到端学习3D分子识别，处理等变特征</td>
+<td>经典打分无法捕捉复杂几何特征</td>
+<td>输入：蛋白-配体3D结构；输出：结合构象/打分</td>
+<td>文中列为「geometric deep learning」核心方向（Areas Covered节），但未提供具体性能数据</td>
+<td>[预期] 移除后丧失对复杂几何特征的自动学习能力，打分精度下降</td>
+</tr>
+<tr>
+<td>机器学习打分</td>
+<td>基于描述符/图表示预测结合亲和力</td>
+<td>比经典打分精度高</td>
+<td>输入：复合物特征；输出：亲和力分数</td>
+<td>文中提及「machine learning scoring」为扩展方向（Areas Covered节）</td>
+<td>[预期] 移除后打分精度回落至经典水平，但可解释性可能提升</td>
+</tr>
+<tr>
+<td>扩散模型对接</td>
+<td>生成式构象采样，覆盖大化学空间</td>
+<td>经典搜索效率低，难以探索大空间</td>
+<td>输入：配体图+蛋白口袋；输出：生成构象</td>
+<td>文中列为「diffusion-based docking」方向（Areas Covered节）</td>
+<td>[预期] 移除后构象多样性下降，大化学空间探索受限</td>
+</tr>
+<tr>
+<td>柔性复合物预测</td>
+<td>预测蛋白-蛋白-配体等多分子组装</td>
+<td>真实生物过程涉及多分子相互作用</td>
+<td>输入：多链序列/结构；输出：复合物结构</td>
+<td>文中列为「flexible complex prediction, multimolecular modeling」（Areas Covered节）</td>
+<td>[预期] 移除后无法处理多分子协同结合场景</td>
+</tr>
+<tr>
+<td>预测/动态结构使用</td>
+<td>利用AlphaFold预测结构或MD构象集合作为对接输入</td>
+<td>实验结构缺失或需考虑构象动态</td>
+<td>输入：序列或MD轨迹；输出：对接用结构集合</td>
+<td>文中提及「predicted and dynamic protein structures」（Areas Covered节）</td>
+<td>[预期] 移除后仅依赖实验结构，覆盖范围受限</td>
+</tr>
+<tr>
+<td>蛋白质组尺度预测</td>
+<td>全蛋白质组药物-靶点相互作用预测</td>
+<td>加速靶点发现与脱靶评估</td>
+<td>输入：蛋白质组序列+化合物库；输出：相互作用排序</td>
+<td>文中提及「proteome-scale drug-target prediction」（Areas Covered节）</td>
+<td>[预期] 移除后丧失全局视角，难以发现非常规靶点</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：本文为综述，未提供消融实验数据。所有「移除后影响」均为基于作者论述的[预期]推断，非实测消融效应。</p>
+</blockquote>
+<hr />
+<h2>09 关键公式符号</h2>
+<p><strong>不适用</strong>。本文为综述，未提供具体数学公式或算法细节。作者仅以文字描述各类方法（如扩散模型、几何深度学习）的框架，未给出损失函数、采样方程或打分函数的具体形式。</p>
+<hr />
+<h2>10 实验设计与证据链</h2>
+<blockquote>
+<p>本文为综述，无原始实验。以下基于文中描述的文献调研方法。</p>
+</blockquote>
+<ul>
+<li><strong>数据集/群体</strong>：PubMed和Google Scholar收录的2022年1月至2026年9月文献</li>
+<li><strong>规模</strong>：未提供具体文献数量</li>
+<li><strong>指标</strong>：未提供（综述未系统比较各方法的量化指标）</li>
+<li><strong>基线</strong>：经典对接方法（作为讨论基线）</li>
+<li><strong>预算</strong>：未提供</li>
+<li><strong>骨干/仪器</strong>：未提供</li>
+<li><strong>Oracle输入</strong>：未提供</li>
+<li><strong>评测协议</strong>：未提供（作者未描述系统评价方法）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文献调研（2022–2026）</td>
+<td>AI方法正在扩展经典对接</td>
+<td>对比经典与AI方法的能力描述</td>
+<td>作者总结AI在采样、打分、多分子建模上有显著进展</td>
+<td>AI驱动方法正在重塑对接领域</td>
+<td>未提供量化证据，无法判断进展幅度</td>
+<td>Methods/Areas Covered节</td>
+</tr>
+<tr>
+<td>讨论混合工作流</td>
+<td>AI+物理方法互补</td>
+<td>对比纯AI与纯物理路径</td>
+<td>作者主张混合路径最优</td>
+<td>混合工作流是合理方向</td>
+<td>未提供实证比较，属观点性主张</td>
+<td>Expert Opinion节</td>
+</tr>
+<tr>
+<td>讨论泛化性挑战</td>
+<td>回顾性精度不足</td>
+<td>对比回顾性与前瞻性验证</td>
+<td>作者强调需前瞻性验证</td>
+<td>泛化性是核心挑战</td>
+<td>未提供具体失败案例</td>
+<td>Expert Opinion节</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文是综述，结论为领域趋势判断而非具体方法性能声明。作者主张「AI加速采样与假设生成、物理方法提供能量基础、混合工作流最优」是方向性判断，非实证结论。</li>
+<li><strong>Oracle/真值输入</strong>：不适用（无实验）。</li>
+<li><strong>端到端状态</strong>：作者明确指出当前AI对接方法尚未达到端到端可靠的前瞻性预测，需结合物理精炼与实验验证。</li>
+<li><strong>算力成本</strong>：作者未讨论具体算力需求，但暗示大规模虚拟筛选与蛋白质组尺度预测需要高算力支持（未提供具体数据）。</li>
+<li><strong>历史数据依赖</strong>：作者隐含承认AI方法依赖训练数据分布，但未展开讨论数据偏差的具体影响。</li>
+<li><strong>模型依赖</strong>：作者强调「适用域」概念，暗示模型性能高度依赖训练数据覆盖范围。</li>
+<li><strong>最难情形</strong>：作者指出陌生靶点与新型化学类型是AI方法最难泛化的场景。</li>
+<li><strong>不确定性</strong>：作者主张需「校准的不确定性」但未提供具体实现方案。</li>
+<li><strong>群体/领域边界</strong>：结论主要面向药物发现中的小分子-蛋白相互作用，对蛋白-蛋白相互作用、核酸-蛋白相互作用等场景的适用性未明确讨论。</li>
+<li><strong>有边界的复述</strong>：本文主张，在2022–2026年文献所覆盖的范围内，AI驱动的对接与打分方法在采样效率与打分精度上展现出超越经典方法的潜力，但其泛化性尚未经前瞻性验证；因此，将AI的采样与假设生成能力与物理方法的能量评估相结合，并辅以透明基准与适用域声明，是当前最可信的推进路径。</li>
+</ul>
+<hr />
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。作者未在摘要或正文中列出「Limitations」章节或明确的自认局限声明。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 作者强调「Retrospective accuracy alone is insufficient」，暗示当前AI方法的回顾性评估不足以证明其前瞻性价值（Expert Opinion节）。
+- 作者指出「physical realism, generalization, and validation」是当前方法的限制因素（Areas Covered节），但未展开为具体局限声明。
+- 作者主张需「explicit domains of applicability」，暗示当前方法缺乏明确的适用域界定（Expert Opinion节）。</p>
+<hr />
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>综述未提供量化比较</td>
+<td>作者描述AI方法「进展显著」但无具体性能数据（如对接成功率、打分相关性）</td>
+<td>无法判断AI方法相对经典方法的实际提升幅度</td>
+<td>检索原文引用的具体研究，提取其量化指标进行元分析</td>
+<td>摘要及Areas Covered节未提供数值</td>
+</tr>
+<tr>
+<td>「混合工作流最优」是观点而非实证</td>
+<td>作者主张AI+物理互补，但未引用直接比较混合vs纯AI/纯物理的对照研究</td>
+<td>该主张是本文核心建议，若无实证支撑则仅为专家意见</td>
+<td>查找是否存在系统比较混合工作流与单一方法的文献</td>
+<td>Expert Opinion节为观点性论述</td>
+</tr>
+<tr>
+<td>泛化性挑战缺乏具体案例</td>
+<td>作者称AI方法在陌生靶点上泛化差，但未给出具体失败案例或数据</td>
+<td>无法评估泛化问题的严重程度与普遍性</td>
+<td>检索AI对接方法在时间分割或陌生靶点基准上的失败报告</td>
+<td>Expert Opinion节仅作一般性陈述</td>
+</tr>
+<tr>
+<td>未讨论数据偏差的具体影响</td>
+<td>作者隐含承认数据依赖，但未分析训练数据偏差（如PDB偏好、化学空间覆盖不均）如何影响模型</td>
+<td>数据偏差是AI方法系统误差的根源，直接影响适用域界定</td>
+<td>分析主流训练集（如PDBbind、ZINC）的化学空间与构象覆盖偏差</td>
+<td>文中提及「domains of applicability」但未展开</td>
+</tr>
+<tr>
+<td>未讨论计算成本与可扩展性</td>
+<td>大规模虚拟筛选与蛋白质组尺度预测的算力需求未被量化</td>
+<td>实际药物发现中算力是硬约束，影响方法可行性</td>
+<td>检索相关方法的基准测试（如GPU小时/百万分子）</td>
+<td>文中提及「ultra-large virtual screening」但无成本讨论</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong></p>
+<ol>
+<li><strong>混合工作流设计原则</strong>：AI负责采样与假设生成（如扩散模型生成对接构象），物理方法（MD、MM-PBSA、FEP）负责能量精炼与机制验证。可迁移至本课题的结构预测与构象采样任务——例如用生成式模型快速探索构象空间，再用MD或QM/MM精炼候选构象。</li>
+<li><strong>适用域（applicability domain）声明</strong>：每个AI模型应明确其训练数据覆盖的化学空间与构象空间边界。可迁移至本课题的分子对接与打分模型开发——在模型发布时附带适用域描述，避免域外滥用。</li>
+<li><strong>校准的不确定性（calibrated uncertainty）</strong>：AI模型应输出不确定性估计而非单一预测值。可迁移至本课题的结构预测与打分任务——例如用集成模型或贝叶斯方法估计预测置信度，辅助决策。</li>
+<li><strong>前瞻性验证协议</strong>：回顾性精度不足以证明模型价值，需设计时间分割基准、陌生靶点测试或前瞻性实验验证。可迁移至本课题的任何新方法评估——建立「训练-测试时间分割」或「新靶点外推」的验证标准。</li>
+<li><strong>多分子建模视角</strong>：从二元复合物扩展到蛋白-蛋白-配体、多聚体等interactomics场景。可迁移至本课题的分子对接——考虑蛋白-蛋白相互作用界面对配体结合的影响，或设计多组分协同对接流程。</li>
+<li><strong>预测结构的合理使用</strong>：AlphaFold等预测结构可作为对接输入，但需评估其构象精度对对接结果的影响。可迁移至本课题——建立预测结构质量评估流程（如pLDDT阈值筛选），再决定是否用于对接。</li>
+<li><strong>扩散模型作为构象生成器</strong>：扩散模型不仅能生成配体构象，还可用于蛋白构象采样。可迁移至本课题的构象生成任务——探索将扩散模型应用于蛋白主链/侧链构象生成，再结合物理精炼。</li>
+</ol>
+<hr />
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似工作</strong>：与AlphaFold系列（Jumper et al., Nature 2021; Abramson et al., Nature 2024）在「预测结构用于下游对接」方向一致；与DiffDock（Corso et al., ICLR 2023）在「扩散模型用于分子对接」方向直接相关。</li>
+<li><strong>组合方向</strong>：本文主张的「AI采样+物理精炼」混合工作流，与增强采样MD方法（如GaMD、REMD）结合机器学习势函数（如ANI、MACE）的思路互补——AI生成初始构象，增强采样MD探索自由能面，机器学习势函数提供精度与速度平衡。</li>
+<li><strong>冲突观点</strong>：部分研究主张纯端到端AI模型（如AlphaFold3类方法）可替代经典对接流程，而本文主张物理方法仍不可替代（提供能量基础与机制解释）。这一张力与本课题中「AI是否可完全替代物理模拟」的争论一致。</li>
+<li><strong>可迁移领域</strong>：本文的「适用域」与「不确定性校准」概念可迁移至蛋白质结构预测的置信度评估（如AlphaFold的pLDDT与PAE）；「interactomics」视角可迁移至蛋白-蛋白相互作用预测与多亚基复合物结构建模。</li>
+<li><strong>候选方向（未验证）</strong>：将扩散模型与MD模拟结合，构建「生成-精炼-再生成」的闭环构象采样框架，可能提升构象多样性同时保持物理合理性——该方向在本文中未被明确讨论，属[Analysis]推断。</li>
+</ul>
+<hr />
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong></p>
+<ol>
+<li>
+<p><strong>名称</strong>：不确定性校准的混合对接打分框架
+   - <strong>来源局限/观察</strong>：本文指出AI打分模型缺乏校准的不确定性，且回顾性精度不足以证明前瞻性价值。
+   - <strong>核心假设</strong>：在AI打分模型输出中显式建模预测不确定性（如通过集成或贝叶斯神经网络），可提升虚拟筛选的前瞻性富集率。
+   - <strong>初步方法</strong>：在现有ML打分函数（如基于GNN的打分器）上添加不确定性头，用时间分割的基准（如2018年后发布的活性数据）评估不确定性校准质量与筛选性能的关系。
+   - <strong>验证方式</strong>：在DUD-E、LIT-PCBA等基准上比较有无不确定性校准的虚拟筛选AUC与富集因子。
+   - <strong>可能的失败模式</strong>：不确定性估计可能仅反映数据密度而非预测误差，导致校准改善但筛选性能无提升。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：扩散模型与增强采样MD的闭环构象采样
+   - <strong>来源局限/观察</strong>：本文强调AI加速采样与物理方法提供能量基础，但未讨论二者的闭环集成。
+   - <strong>核心假设</strong>：将扩散模型生成的蛋白-配体构象作为增强采样MD（如GaMD）的起始点，再用MD轨迹训练改进的扩散模型，可迭代提升构象采样的多样性与物理合理性。
+   - <strong>初步方法</strong>：构建「扩散生成 → GaMD采样 → 轨迹数据增强扩散模型训练 → 再生成」的闭环流程，在具有已知多个结合构象的体系（如激酶铰链区）上测试。
+   - <strong>验证方式</strong>：比较闭环流程与单轮扩散生成、单轮MD采样的构象多样性（RMSD聚类数）与能量分布。
+   - <strong>可能的失败模式</strong>：闭环迭代可能收敛到单一能量盆地，丧失构象多样性；计算成本可能过高。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：interactomics尺度的多组分协同对接流程
+   - <strong>来源局限/观察</strong>：本文指出多分子建模是未来方向，但未提供具体实现路径。
+   - <strong>核心假设</strong>：在蛋白-蛋白-配体三元复合物中，配体结合位点受蛋白-蛋白界面构象影响，联合建模可提升配体结合模式预测精度。
+   - <strong>初步方法</strong>：扩展AlphaFold3类架构以同时预测蛋白-蛋白-配体三元复合物，或在现有对接流程中先预测蛋白-蛋白复合物，再在界面口袋进行配体对接。
+   - <strong>验证方式</strong>：在具有已知三元复合物结构的体系（如PROTAC介导的E3连接酶-靶蛋白-配体复合物）上测试。
+   - <strong>可能的失败模式</strong>：三元复合物训练数据稀缺，模型可能过拟合；计算复杂度高。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：预测结构质量感知的对接适用域分类器
+   - <strong>来源局限/观察</strong>：本文讨论预测结构的使用但未解决其质量对对接结果的影响。
+   - <strong>核心假设</strong>：基于AlphaFold的pLDDT/PAE特征训练分类器，可预测对接任务是否在模型适用域内，从而避免低质量预测结构导致的虚假对接结果。
+   - <strong>初步方法</strong>：收集大量蛋白-配体对接案例，提取预测结构质量特征与对接成功率标签，训练适用域分类器。
+   - <strong>验证方式</strong>：在独立测试集上评估分类器对对接成功率的预测精度，并比较「适用域过滤前后」的虚拟筛选性能。
+   - <strong>可能的失败模式</strong>：质量特征与对接成功率的相关性可能弱于预期，分类器精度有限。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：时间分割的AI对接方法前瞻性基准
+   - <strong>来源局限/观察</strong>：本文强调「回顾性精度不足」，但未提出具体的前瞻性评估协议。
+   - <strong>核心假设</strong>：以时间分割（如训练数据截止日期后发布的活性数据）为测试集，可更真实地评估AI对接方法的泛化能力。
+   - <strong>初步方法</strong>：构建时间分割基准（如以2024年为界，训练数据≤2023年，测试数据2024–2026年），系统比较主流AI对接与打分方法。
+   - <strong>验证方式</strong>：报告各方法在时间分割测试集上的富集因子、AUC与结合模式预测精度，并与随机分割结果对比。
+   - <strong>可能的失败模式</strong>：时间分割测试集可能因数据稀疏而统计功效不足；新发布的活性数据可能仍与训练集化学空间重叠。
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> The abstract of the manuscript as provided, without access to the full text, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors argue that molecular docking is undergoing a paradigm shift from classical conformational search and approximate scoring toward data-driven modeling of biomolecular recognition, driven by AI advances. They review geometric deep learning, machine learning scoring, diffusion-based docking, flexible complex prediction, multimolecular modeling, ultra-large virtual screening, predicted and dynamic protein structures, and proteome-scale drug-target prediction. They conclude that docking will evolve into interaction modeling across conformational states, targets, and assemblies, with AI accelerating sampling and hypothesis generation while physics-based methods provide energetic grounding. They advocate hybrid workflows with calibrated uncertainty, transparent benchmarks, and explicit applicability domains, and emphasize prospective validation over retrospective accuracy.</li>
+<li><strong>Visible evidence base</strong> Abstract text only. No figures, tables, methods, or reference list are available for inspection.</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript text, figures, tables, references, search methodology details, benchmark descriptions, and any quantitative results. The literature survey window (January 2022 through September 2026) is stated but the search strategy, inclusion criteria, and number of sources are not described.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This abstract presents a timely and well-structured perspective on the evolving role of AI in molecular docking and drug discovery. The authors identify key trends and articulate a balanced view on the complementary roles of AI and physics-based methods. However, the abstract is largely programmatic and lacks specific evidence, critical evaluation of existing methods, or concrete examples of successes and failures. The claims are plausible but not substantiated within the provided material. The review's value will depend heavily on the depth and rigor of the full manuscript, which cannot be assessed here.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational chemists, structural biologists, medicinal chemists, and researchers in drug discovery informatics would find this review relevant. Those developing or applying docking and virtual screening tools, particularly with machine learning components, would benefit from a synthesis of recent advances and an expert perspective on future directions. The emphasis on hybrid workflows and prospective validation is of practical interest to both method developers and users in academic and industrial settings.</li>
+<li><strong>Major strengths</strong> The abstract identifies a genuine and important transition in the field. The framing of AI as an accelerator of sampling and hypothesis generation, with physics-based methods providing energetic grounding, is a nuanced and defensible position. The call for calibrated uncertainty, transparent benchmarks, and explicit applicability domains addresses well-known weaknesses in current practice. The emphasis on prospective validation over retrospective accuracy is scientifically sound and aligns with broader concerns about reproducibility and generalization in machine learning applications.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Evidence sufficiency  </li>
+<li><strong>Claim pointer</strong> The abstract claims that AI-driven advances are expanding conventional docking methods and that docking will evolve into interaction modeling across conformational states, targets, and assemblies.  </li>
+<li><strong>Evidence pointer</strong> Abstract text, "AREAS COVERED" and "EXPERT OPINION" sections; location not provided  </li>
+<li><strong>Concern</strong> The abstract asserts a paradigm shift and lists numerous topics but provides no specific examples, comparative data, or critical assessment of any method. It is unclear whether the full review substantiates these claims with concrete evidence or merely surveys the literature descriptively.  </li>
+<li><strong>Why it matters</strong> A review that claims a field is transforming must demonstrate, with specific cases, how methods have changed outcomes, where they have failed, and what evidence supports the stated limitations in benchmarking, physical realism, generalization, and validation. Without such evidence, the claims remain assertions.  </li>
+<li><strong>Resolution test</strong> The full manuscript should include specific examples of methods that have improved docking accuracy or speed, quantitative comparisons against classical approaches, and documented cases of prospective validation or failure. If the review is purely descriptive, the claims should be softened accordingly.  </li>
+<li><strong>Concern ID</strong> R1-M2  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Methodological transparency  </li>
+<li><strong>Claim pointer</strong> The literature survey emphasizes publications from January 2022 through September 2026 using PubMed and Google Scholar.  </li>
+<li><strong>Evidence pointer</strong> Abstract text, "AREAS COVERED" section; location not provided  </li>
+<li><strong>Concern</strong> The search strategy is described only in the most minimal terms. No search terms, inclusion or exclusion criteria, quality filters, or handling of preprint versus peer-reviewed literature are stated. The date range extends into the future relative to typical review cycles, which raises questions about the completeness and verifiability of the survey.  </li>
+<li><strong>Why it matters</strong> A review's conclusions are only as reliable as its literature coverage. Without a transparent and reproducible search methodology, readers cannot assess whether the survey is comprehensive, biased, or current.  </li>
+<li><strong>Resolution test</strong> The full manuscript should provide a detailed methods section for the literature search, including search strings, databases, date of search, screening criteria, and a flow diagram or equivalent. The stated end date of September 2026 should be reconciled with the actual submission date.  </li>
+<li><strong>Concern ID</strong> R1-M3  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Conceptual clarity  </li>
+<li><strong>Claim pointer</strong> The abstract states that "retrospective accuracy alone is insufficient" and that meaningful advances must "generalize to unfamiliar targets and chemotypes and lead to prospectively validated binding, activity, and structural outcomes."  </li>
+<li><strong>Evidence pointer</strong> Abstract text, "EXPERT OPINION" section; location not provided  </li>
+<li><strong>Concern</strong> The distinction between retrospective and prospective validation is well taken, but the abstract does not define what constitutes "prospective" in this context. Does it mean prospective experimental testing, or prospective application to new targets in silico? The criteria for "meaningful advances" are not operationalized.  </li>
+<li><strong>Why it matters</strong> Without clear definitions, the recommendation is difficult to implement or evaluate. Different readers may interpret "prospective validation" differently, leading to confusion about what the authors are actually advocating.  </li>
+<li><strong>Resolution test</strong> The full manuscript should define prospective validation explicitly, provide examples of studies that meet this standard, and discuss how such validation can be practically achieved in drug discovery pipelines.</li>
+<li><strong>Minor Comments</strong>  </li>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Readability  </li>
+<li><strong>Affected element</strong> Abstract structure  </li>
+<li><strong>Evidence pointer</strong> Abstract text, "AREAS COVERED" section; location not provided  </li>
+<li><strong>Issue</strong> The list of topics in "AREAS COVERED" is dense and reads as a catalog rather than a coherent narrative. Terms such as "geometric deep learning," "diffusion-based docking," and "multimolecular modeling" are introduced without brief definitions or context.  </li>
+<li><strong>Required correction</strong> Consider grouping related topics and providing one-sentence explanations for each major approach to make the abstract accessible to nonspecialist readers.  </li>
+<li><strong>Concern ID</strong> R1-m2  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Precision  </li>
+<li><strong>Affected element</strong> Terminology  </li>
+<li><strong>Evidence pointer</strong> Abstract text, "INTRODUCTION" section; location not provided  </li>
+<li><strong>Issue</strong> The phrase "data-driven modeling of biomolecular recognition" is broad and could encompass many approaches beyond docking. The abstract does not clarify how this differs from classical docking or what specific data types are envisioned.  </li>
+<li><strong>Required correction</strong> Define the scope of "data-driven modeling" in the context of docking, for example by specifying the types of data (structural, sequence, interaction) and the modeling tasks (pose prediction, affinity estimation, binding site detection).  </li>
+<li><strong>Concern ID</strong> R1-m3  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Completeness  </li>
+<li><strong>Affected element</strong> Limitations discussion  </li>
+<li><strong>Evidence pointer</strong> Abstract text, "AREAS COVERED" section; location not provided  </li>
+<li><strong>Issue</strong> The abstract mentions "limitations in benchmarking, physical realism, generalization, and validation" but does not indicate what these limitations are or how they manifest in practice.  </li>
+<li><strong>Required correction</strong> Provide at least one concrete example of each limitation in the full manuscript, and consider summarizing the most critical one in the abstract to give readers a sense of the review's critical depth.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 and R1-M2 are the primary technical concerns. The abstract does not provide sufficient evidence to establish the claimed paradigm shift, and the literature survey methodology is not transparent. These must be addressed in the full manuscript for the review's conclusions to be credible.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that docking is "transitioning" toward data-driven modeling is plausible but unsupported by specific evidence in the abstract.</li>
+<li>The claim that AI will "contribute most" by accelerating sampling, hypothesis generation, and prioritization is an opinion that is not substantiated with comparative analysis.</li>
+<li>The claim that "retrospective accuracy alone is insufficient" is presented as a consensus but is not attributed to any specific studies or data.</li>
+<li>The stated literature survey window (January 2022 through September 2026) is not verifiable from the abstract and may be inaccurate relative to the manuscript's actual preparation date.</li>
+<li>The assertion that "the most meaningful advances will be those that generalize to unfamiliar targets and chemotypes" is a reasonable hypothesis but is not supported by evidence presented in the abstract.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

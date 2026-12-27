@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond the training distribution: domain shift in protein machine learning. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>Beyond the training distribution: domain shift in protein machine learning.</h1>
+      <div class="meta">Jamal, Mohd Hafifi; Jailani, Nashriq; Md Illias, Rosli</div>
+      <div class="meta muted">
+        
+        <span class="journal">Nature communications</span>
+        · 2026-12-24
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43234828/">原文</a>
+      </div>
+      <p class="one-liner">该综述系统梳理蛋白质机器学习中因训练数据偏差导致的域偏移问题，提出五轴分类并讨论缓解策略，虽不提出新方法，但聚焦蛋白质结构相关计算建模的泛化挑战，对本课题有参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein machine learning is trained on a narrow slice of biology. Structural and sequence databases favor a few model organisms and proteins that crystallize cleanly, so models falter precisely where biologists need them most: orphan proteins, membrane proteins, disordered regions and understudied lineages. This review traces the origins of that mismatch, proposes a five-axis taxonomy of protein-specific shifts, documents the data leakage that inflates current benchmarks, and surveys mitigation strategies. A final argument runs the other way: some failures mark the boundary where learned rules stop applying, and are better read as biological signal than as error.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质机器学习是在生物学的一个狭窄切片上训练的。结构和序列数据库偏向于少数模式生物和易于结晶的蛋白质，因此模型在生物学家最需要它们的地方恰恰失效：孤儿蛋白质、膜蛋白质、无序区域和未充分研究的谱系。本综述追溯了这一不匹配的起源，提出了蛋白质特异性偏移的五轴分类法，记录了夸大当前基准的数据泄漏，并调查了缓解策略。最后的论证则反向进行：某些失败标志着学习规则停止适用的边界，与其将其视为错误，不如将其解读为生物学信号。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Beyond the training distribution: domain shift in protein machine learning</li>
+<li><strong>作者与单位</strong>: Jamal, Mohd Hafifi; Jailani, Nashriq; Md Illias, Rosli（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: Nature Communications</li>
+<li><strong>年份</strong>: 2026-12-24</li>
+<li><strong>论文类型</strong>: 综述（Review）</li>
+<li><strong>领域</strong>: 蛋白质机器学习中的域偏移（domain shift）</li>
+<li><strong>关键词</strong>: domain shift, protein machine learning, data leakage, generalization, understudied proteins</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1038/s41467-026-80810-3</li>
+<li><strong>代码</strong>: 未提供</li>
+<li><strong>数据</strong>: 未提供</li>
+<li><strong>阅读日期</strong>: 未提供</li>
+<li><strong>在课题方向中的位置</strong>: 本文是蛋白质结构相关计算研究（结构预测、序列设计、MD 模拟等）中关于模型泛化失败的系统性综述，直接针对 AI 方法在真实生物学场景（孤儿蛋白、膜蛋白、无序区域、未充分研究谱系）中的域偏移问题，为结构预测与设计模型的评估、数据构建和迁移学习提供框架性指导。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文系统梳理蛋白质机器学习中训练数据偏差导致的域偏移问题，提出五轴分类法，揭示基准测试中的数据泄漏，并论证部分预测失败可解读为生物学信号而非单纯错误。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: 蛋白质机器学习模型在训练分布之外（如孤儿蛋白、膜蛋白、无序区域、未充分研究谱系）性能显著下降，其成因、分类与应对策略是什么？</li>
+<li><strong>为什么重要</strong>: 生物学家的实际需求恰恰集中在这些"分布外"蛋白质上，模型在这些场景的失败直接限制了 AI 方法在真实研究中的可用性。</li>
+<li><strong>现有方法为何不足</strong>: 现有基准测试多基于易结晶、充分研究的模式生物蛋白，存在数据泄漏，导致性能被高估，且缺乏对域偏移的系统性分类与量化。</li>
+<li><strong>精确研究问题</strong>: Can we systematically characterize and mitigate protein-specific domain shifts to make protein ML models reliable beyond their training distribution?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<ul>
+<li><strong>阶段一</strong>: 早期蛋白质 ML 依赖手工特征（如序列组成、理化性质），模型简单，泛化问题不突出。</li>
+<li><strong>阶段二</strong>: 深度学习方法（CNN、Transformer）在序列与结构预测上取得突破，但训练数据集中于 PDB 中易结晶蛋白和少数模式生物。</li>
+<li><strong>阶段三</strong>: AlphaFold 等结构预测工具在基准上表现优异，但在孤儿蛋白、膜蛋白等场景出现系统性失败，引发对域偏移的关注。</li>
+<li><strong>阶段四</strong>: 本文提出五轴分类法，系统化域偏移问题，并指出数据泄漏对基准可信度的影响。</li>
+<li><strong>本文主张的位置</strong>: 作为综述，本文整合已有证据，提出统一框架，并反转视角——将部分失败视为生物学信号。</li>
+<li><strong>脉络核验状态</strong>: 仅本文框架（基于综述内容，未进行外部独立核验）。</li>
+</ul>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练数据偏差</td>
+<td>模型在孤儿蛋白、膜蛋白上性能下降</td>
+<td>数据库偏向易结晶、模式生物蛋白</td>
+<td>摘要明确提及</td>
+</tr>
+<tr>
+<td>数据泄漏</td>
+<td>基准测试性能被高估</td>
+<td>训练与测试集存在序列或结构相似性</td>
+<td>摘要明确提及</td>
+</tr>
+<tr>
+<td>无序区域失败</td>
+<td>模型对 intrinsically disordered regions 预测不可靠</td>
+<td>训练数据中此类区域代表性不足</td>
+<td>摘要明确提及</td>
+</tr>
+<tr>
+<td>谱系偏差</td>
+<td>未充分研究谱系（lineages）上泛化差</td>
+<td>数据库覆盖不均</td>
+<td>摘要明确提及</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>: 提出五轴分类法（five-axis taxonomy）来系统化蛋白质特异性域偏移，并综述缓解策略。</li>
+<li><strong>核心洞察</strong>: 训练数据是"生物学的一小片切片"（a narrow slice of biology），模型失败并非随机，而是可预测的、结构化的；部分失败反映的是学习规则失效的边界，可视为生物学信号。</li>
+<li><strong>普适教训 [Analysis]</strong>: 对蛋白质结构计算研究而言，任何模型的评估必须明确其训练分布边界，并区分"模型错误"与"生物学新发现"——这一区分本身可能成为发现新生物学机制的入口。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>: 蛋白质序列与结构数据库（如 PDB、UniProt）的分布特征。</li>
+<li><strong>输出</strong>: 域偏移的五轴分类、数据泄漏的证据、缓解策略综述。</li>
+<li><strong>模块</strong>: (1) 域偏移起源分析；(2) 五轴分类法；(3) 数据泄漏文档化；(4) 缓解策略调查；(5) 失败作为生物学信号的论证。</li>
+<li><strong>训练</strong>: 不适用（综述论文）。</li>
+<li><strong>工具</strong>: 未提供。</li>
+<li><strong>反馈回路</strong>: 不适用。</li>
+<li><strong>假设</strong>: 训练数据分布与真实生物学需求之间存在系统性偏差。</li>
+<li><strong>文字流程</strong>: 从数据库偏差出发 → 分类域偏移类型 → 揭示基准泄漏 → 综述缓解方法 → 重新解读失败。</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五轴分类法</td>
+<td>系统化域偏移类型</td>
+<td>为问题提供统一框架</td>
+<td>输入：域偏移现象；输出：五轴分类</td>
+<td>摘要提及</td>
+<td>预期影响：失去系统性分析框架 [Analysis]</td>
+</tr>
+<tr>
+<td>数据泄漏文档化</td>
+<td>揭示基准高估</td>
+<td>纠正性能评估</td>
+<td>输入：基准测试；输出：泄漏证据</td>
+<td>摘要明确提及</td>
+<td>预期影响：基准可信度无法评估 [Analysis]</td>
+</tr>
+<tr>
+<td>缓解策略综述</td>
+<td>提供应对方案</td>
+<td>指导实践</td>
+<td>输入：现有方法；输出：策略清单</td>
+<td>摘要提及</td>
+<td>预期影响：缺乏实践指导 [Analysis]</td>
+</tr>
+<tr>
+<td>失败重解读</td>
+<td>将失败转为信号</td>
+<td>拓展生物学发现</td>
+<td>输入：预测失败案例；输出：生物学假设</td>
+<td>摘要明确提及</td>
+<td>预期影响：丧失新发现视角 [Analysis]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（综述论文，未提供公式）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>: 未提供具体数据集（综述基于文献证据）。</li>
+<li><strong>规模</strong>: 未提供。</li>
+<li><strong>指标</strong>: 未提供。</li>
+<li><strong>基线</strong>: 未提供。</li>
+<li><strong>评测协议</strong>: 未提供。</li>
+<li><strong>实验表格</strong>:
+| 实验 | 检验的claim | 对比与条件 | 结果 | 支持的结论 | 不支持更强的结论 | 来源 |
+|------|-------------|------------|------|------------|------------------|------|
+| 未提供 | 未提供 | 未提供 | 未提供 | 未提供 | 未提供 | 未提供 |</li>
+</ul>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>: 本文为综述，结论限于对域偏移问题的分类、证据整合与视角转换，不涉及新实验验证。</li>
+<li><strong>oracle/真值输入</strong>: 不适用。</li>
+<li><strong>端到端状态</strong>: 不适用。</li>
+<li><strong>算力成本</strong>: 不适用。</li>
+<li><strong>历史数据依赖</strong>: 结论依赖现有数据库与基准测试的公开证据。</li>
+<li><strong>模型依赖</strong>: 不适用。</li>
+<li><strong>最难情形</strong>: 未提供具体量化。</li>
+<li><strong>群体/领域边界</strong>: 结论适用于蛋白质 ML 领域，但未提供跨领域验证。</li>
+<li><strong>不确定性</strong>: 五轴分类法的完备性未经验证；数据泄漏的具体程度未量化。</li>
+<li><strong>有边界复述</strong>: 本文基于现有文献证据，提出蛋白质 ML 域偏移的五轴分类，并论证部分失败可视为生物学信号；该框架的适用性与完备性需进一步实证检验。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。
+- <strong>作者提及的相关约束</strong>: 摘要未提供局限性讨论，但综述性质暗示其结论受限于现有文献覆盖范围 [Analysis]。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五轴分类法可能不完备</td>
+<td>域偏移可能包含未覆盖的维度</td>
+<td>分类法影响后续研究框架</td>
+<td>对更多蛋白质类型进行实证测试</td>
+<td>摘要未提供分类法细节</td>
+</tr>
+<tr>
+<td>数据泄漏证据可能依赖特定基准</td>
+<td>不同基准的泄漏程度可能差异大</td>
+<td>影响结论的普适性</td>
+<td>跨多个基准系统评估</td>
+<td>摘要未提供具体数据</td>
+</tr>
+<tr>
+<td>"失败作为生物学信号"可能过度解读</td>
+<td>部分失败可能纯粹是模型缺陷</td>
+<td>影响研究方向的判断</td>
+<td>对失败案例进行实验验证</td>
+<td>摘要未提供案例细节</td>
+</tr>
+<tr>
+<td>缓解策略综述可能不全面</td>
+<td>可能遗漏新兴方法</td>
+<td>影响实践指导价值</td>
+<td>对比最新文献</td>
+<td>摘要未提供策略清单</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:
+1. <strong>域偏移分类框架</strong>: 五轴分类法可直接迁移至蛋白质结构预测与设计模型的评估，帮助识别模型失效的系统性模式。
+2. <strong>数据泄漏检测</strong>: 在构建结构预测或 MD 模拟训练集时，需显式检查序列/结构相似性，避免基准高估。
+3. <strong>失败重解读策略</strong>: 在结构预测或构象生成中，对分布外蛋白的失败可视为探索新构象或新折叠的线索，而非单纯错误。
+4. <strong>训练分布边界意识</strong>: 任何 AI 蛋白质模型（如 AlphaFold、扩散模型）的部署需明确其训练分布边界，并针对目标蛋白类型进行域适配。
+5. <strong>缓解策略迁移</strong>: 综述中提到的域适应、数据增强等方法可迁移至结构预测模型的微调与泛化改进。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似</strong>: 与深度学习中 domain generalization 和 out-of-distribution detection 文献一致（如 Ben-David et al. 的 domain adaptation 理论）。</li>
+<li><strong>组合</strong>: 与 AlphaFold 在孤儿蛋白上的失败案例（如 CASP 中未充分代表家族）可结合，验证本文分类法。</li>
+<li><strong>冲突</strong>: 与"更大数据即更好泛化"的朴素观点形成张力，本文强调数据分布结构而非单纯规模。</li>
+<li><strong>可迁移领域</strong>: 结构预测（AlphaFold 类）、序列设计（生成模型）、MD 模拟的力场参数化（训练分布偏差）均可借鉴本文框架。</li>
+<li><strong>候选方向</strong>: 将五轴分类法应用于蛋白质语言模型（如 ESM）的评估，或用于设计域偏移鲁棒的结构预测训练策略。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:
+1. <strong>名称</strong>: 域偏移感知的结构预测评估基准
+   - <strong>来源局限/观察</strong>: 现有基准未系统覆盖孤儿蛋白、膜蛋白等分布外类型
+   - <strong>核心假设</strong>: 基于五轴分类法构建的基准能更真实反映模型泛化能力
+   - <strong>相对本文的增量</strong>: 将分类法操作化为可量化基准
+   - <strong>初步方法</strong>: 从 PDB/UniProt 构建分层采样集，按五轴标注，评估 AlphaFold 等模型
+   - <strong>验证方式</strong>: 对比现有基准的模型排名变化
+   - <strong>创新状态</strong>: unverified</p>
+<ol start="2">
+<li>
+<p><strong>名称</strong>: 数据泄漏检测工具包
+   - <strong>来源局限/观察</strong>: 数据泄漏普遍但缺乏系统检测工具
+   - <strong>核心假设</strong>: 序列/结构相似性阈值可自动识别泄漏
+   - <strong>相对本文的增量</strong>: 提供可复现的检测流程
+   - <strong>初步方法</strong>: 基于 MMseqs2 或 Foldseek 的相似性搜索，自动生成泄漏报告
+   - <strong>验证方式</strong>: 在公开基准上复现本文泄漏证据
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 失败作为生物学信号的挖掘框架
+   - <strong>来源局限/观察</strong>: 模型失败可能对应新生物学机制
+   - <strong>核心假设</strong>: 分布外失败案例中富集未表征蛋白功能
+   - <strong>相对本文的增量</strong>: 将视角转化为可操作流程
+   - <strong>初步方法</strong>: 对结构预测失败案例进行聚类，结合功能注释数据库分析
+   - <strong>验证方式</strong>: 实验验证预测的新功能或新折叠
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 域适应增强的结构预测训练
+   - <strong>来源局限/观察</strong>: 训练数据偏差导致分布外性能下降
+   - <strong>核心假设</strong>: 域适应技术可提升孤儿蛋白预测精度
+   - <strong>相对本文的增量</strong>: 将综述策略落地为具体训练方法
+   - <strong>初步方法</strong>: 在 AlphaFold 训练中引入域对抗训练或重加权采样
+   - <strong>验证方式</strong>: 在膜蛋白/孤儿蛋白测试集上对比精度
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and arguments presented in the abstract; no methods, figures, tables, or main text provided</li>
+<li><strong>Shared manuscript claim summary</strong> The abstract argues that protein machine learning models are trained on a narrow biological slice, leading to performance failures on orphan proteins, membrane proteins, disordered regions, and understudied lineages. It proposes a five-axis taxonomy of protein-specific domain shifts, documents data leakage inflating current benchmarks, surveys mitigation strategies, and argues that some model failures should be interpreted as biological signal rather than error.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no supporting data, figures, tables, or methodological details</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript, all figures and tables, methodological descriptions, benchmark definitions, taxonomy details, and any quantitative evidence supporting claims of data leakage or performance degradation</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a potentially valuable conceptual framework for understanding domain shift in protein machine learning, a topic of growing importance. However, the claims are broad and largely unsupported by the visible evidence. The five-axis taxonomy is mentioned but not defined, the data leakage claim is asserted without quantification, and the final interpretive argument about biological signal is provocative but requires substantial justification. The manuscript may have merit, but the current evidence base is insufficient to evaluate its core contributions.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists, machine learning researchers working on biological sequence models, and experimental biologists who rely on protein structure and function predictions. The review addresses practical limitations of widely used tools, which would interest practitioners applying these models to non-model organisms or challenging protein classes.</li>
+<li><strong>Major strengths</strong> The topic is timely and relevant. The abstract identifies a real and recognized problem in the field. The proposed framing of a taxonomy for protein-specific shifts is a useful organizing concept. The final argument about failures as biological signal is intellectually interesting and could stimulate productive discussion.</li>
+<li><strong>Major Concerns</strong> </li>
+<li>R1-M1</li>
+<li>R1-M2</li>
+<li>R1-M3</li>
+<li>R1-M4</li>
+<li><strong>Minor Comments</strong> </li>
+<li>R1-m1</li>
+<li>R1-m2</li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3, R1-M4</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: the framing appears novel but cannot be fully assessed without the taxonomy details. Scientific importance: high, given the widespread use of protein ML models. Interdisciplinary readership: potentially broad, spanning ML and biology. Technical soundness: not assessable from the abstract alone. Readability for nonspecialists: the abstract is clear and accessible, though the term "domain shift" may need definition for a general audience.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract promises a substantial review, but the visible material does not allow verification of the central claims. A full manuscript with detailed evidence would be required for a supportive recommendation.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The abstract claims that "data leakage inflates current benchmarks" as a documented finding.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The claim of data leakage inflating benchmarks is presented as a documented fact, but no quantitative evidence, specific examples, or methodological details are provided in the visible material.</li>
+<li><strong>Why it matters</strong> This is a strong and consequential claim that could affect how the community interprets existing benchmark results. Without supporting evidence, the claim is unverifiable and could be misleading if overstated.</li>
+<li>
+<p><strong>Resolution test</strong> Provide specific examples of leakage with quantitative impact on benchmark scores, or clearly frame this as a general observation with cited prior work.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Conceptual clarity</li>
+<li><strong>Claim pointer</strong> The abstract proposes a "five-axis taxonomy of protein-specific shifts" as a central contribution.</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The five axes are named but not defined. The reader cannot evaluate whether the taxonomy is comprehensive, mutually exclusive, or practically useful.</li>
+<li><strong>Why it matters</strong> The taxonomy appears to be a core contribution of the review. Without definitions, the framework cannot be assessed for validity or utility.</li>
+<li>
+<p><strong>Resolution test</strong> Define each axis with concrete examples and explain how they differ from generic domain shift categories in machine learning.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Support for interpretive claim</li>
+<li><strong>Claim pointer</strong> The abstract argues that "some failures mark the boundary where learned rules stop applying, and are better read as biological signal than as error."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> This is a strong interpretive claim that requires careful argumentation and case studies. The abstract provides no examples or reasoning to support it.</li>
+<li><strong>Why it matters</strong> This argument could be a distinctive contribution, but if not well supported, it risks being seen as speculative or unfalsifiable.</li>
+<li>
+<p><strong>Resolution test</strong> Provide at least one concrete case study where a model failure was shown to correspond to a genuine biological phenomenon, with evidence distinguishing signal from error.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Scope and coverage</li>
+<li><strong>Claim pointer</strong> The abstract states the review "traces the origins of that mismatch" and "surveys mitigation strategies."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract does not indicate the depth or breadth of the survey, the criteria for including studies, or whether the coverage is systematic or selective.</li>
+<li><strong>Why it matters</strong> For a review article, the methodology of literature selection and synthesis is critical for establishing reliability and completeness.</li>
+<li><strong>Resolution test</strong> Describe the search strategy, inclusion criteria, and any systematic review methods in the full manuscript.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Terminology</li>
+<li><strong>Affected element</strong> "Domain shift"</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The term "domain shift" is used without definition, which may be unclear to nonspecialist readers.</li>
+<li>
+<p><strong>Required correction</strong> Define the term at first use, or provide a brief explanation of its meaning in the protein ML context.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Precision</li>
+<li><strong>Affected element</strong> "Narrow slice of biology"</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> This phrase is vivid but imprecise. The abstract does not specify the extent of the bias or its quantitative impact.</li>
+<li>
+<p><strong>Required correction</strong> Provide specific statistics or examples of database bias, such as the proportion of sequences from model organisms.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity of framing</li>
+<li><strong>Affected element</strong> "A final argument runs the other way"</li>
+<li><strong>Evidence pointer</strong> Abstract</li>
+<li><strong>Issue</strong> The transition to the final argument is abrupt and the relationship to the preceding content is not explicit.</li>
+<li><strong>Required correction</strong> Clarify how the interpretive argument connects to the taxonomy and the data leakage discussion.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that data leakage inflates current benchmarks is unsupported by quantitative evidence in the visible material.</li>
+<li>The five-axis taxonomy is unassessable without definitions.</li>
+<li>The argument that model failures can be read as biological signal is unsupported by examples or case studies.</li>
+<li>The claim that models "falter precisely where biologists need them most" is plausible but not quantified or referenced in the abstract.</li>
+<li>The overall scope and methodology of the review are not described, making coverage and completeness unassessable.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

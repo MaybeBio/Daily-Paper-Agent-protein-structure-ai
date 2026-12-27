@@ -1,0 +1,24 @@
+{
+  "source": "arxiv",
+  "id": "2612.39367v1",
+  "title": "Cluster Structure Predicts and Improves Transfer Across Graphs",
+  "authors": "Ayan Chatterjee",
+  "journal": "",
+  "published_date": "2026-12-23",
+  "window": {
+    "start": "2026-12-20",
+    "end": "2026-12-26"
+  },
+  "score": 2,
+  "one_liner_zh": "该文研究图基础模型中的簇结构用于跨图节点分类，虽涉及图结构但非蛋白质结构计算，且无AI/物理模拟方法贡献，与本课题无关。",
+  "abstract": "Graph foundation models (GFMs) must classify the nodes of graphs they were not trained on, from a few labels per class. We show that cluster structure helps them in two places, at test time and in pretraining, and that in both what counts is whether the clusters follow the new graph's classes. At test time, we treat the clusters of the target graph, found without labels, as domains under label shift. We prove that re-weighting a model's posterior by the class prior of its cluster is then at least as accurate as both the model and the purity of the clusters, with a gain bounded by how much the clusters depend on the classes. Cluster-prior inference (CPI), a training-free step built on this result, runs after any model that outputs class scores. With every confirmatory test registered before it was run, CPI raised the few-shot accuracy of GraphAny, a published GFM, by 1.9 points over 16 graphs with up to 2.4 million nodes (95% CI 0.8 to 3.1, better on 13; 7.5 points on ogbn-arxiv) and that of four simpler models by 1.7 to 3.7 points. The gain grew with the class dependence of the clusters, as the bound predicts. In pretraining, raising the weight of a prototype loss shared across source graphs raised accuracy on 12 held-out graphs by 4.5 points on average, but the change on each graph followed the change in agreement between its clusters and its classes (Spearman 0.82), not the change in how tight the clusters were (0.09). Shuffled clusters lowered every model's accuracy under CPI, and frozen encoders like ours still trail their own input features on average.",
+  "abstract_zh": "图基础模型（GFMs）必须对它们未训练过的图中的节点进行分类，依据每个类别仅有的少量标签。我们表明，簇结构在测试时和预训练中两个环节均有助于此任务，且关键在于簇是否遵循新图的类别划分。在测试时，我们将目标图的簇（无需标签即可发现）视为标签偏移下的域。我们证明，通过簇的类别先验对模型后验进行重新加权，其准确度至少不低于模型本身及簇的纯度，且增益受簇对类别依赖程度的限制。基于此结果的免训练步骤——簇先验推断（CPI），可在任何输出类别分数的模型之后运行。在每项确认性测试预先注册后，CPI将已发表的GFM模型GraphAny的少样本准确率在16个图上平均提升了1.9个百分点，这些图最多包含240万个节点（95%置信区间0.8至3.1，在13个图上表现更优；在ogbn-arxiv上提升7.5个百分点），并将四个更简单模型的准确率提升了1.7至3.7个百分点。增益随簇的类别依赖程度增加而增大，正如界限所预测。在预训练中，提高跨源图共享的原型损失的权重，使12个保留图的平均准确率提升了4.5个百分点，但每个图上的变化与其簇和类别之间一致性变化相关（Spearman 0.82），而非簇紧密度的变化（0.09）。打乱簇降低了CPI下所有模型的准确率，而像我们这样的冻结编码器平均仍落后于其自身输入特征。",
+  "has_fulltext": true,
+  "fulltext_source": "ar5iv",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "",
+  "review_path": "",
+  "url": "https://arxiv.org/abs/2612.39367v1",
+  "source_url": "https://arxiv.org/abs/2612.39367v1",
+  "paper_page_path": "papers/arxiv/2612.39367v1/index.html"
+}

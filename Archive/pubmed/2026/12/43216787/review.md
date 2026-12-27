@@ -1,0 +1,71 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence as presented in the abstract; no access to full text, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report a multiscale investigation of myofibrillar protein gels (Swatow fish balls) heated at 95 °C for 0–60 min, integrating texture, water dynamics, spectroscopy, and molecular dynamics simulations. They claim that protein conformation and water dynamics evolve non-monotonically, with a transient structural adjustment around 20 min that links water redistribution to gel texture.
+- **Visible evidence base** Abstract text only; no numerical data, statistical analyses, or methodological details are provided
+- **Missing materials affecting confidence** Full methods, all figures and tables, statistical outputs, simulation parameters and validation, sample preparation details, and any control experiments
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible and potentially interesting multiscale study of thermal protein gel reorganization. However, the evidence base is too limited to evaluate the central claim of non-monotonic behavior. The reported "small fluctuations" and "transient reversal" are not quantified, and the link between spectroscopic, water dynamics, and textural observations is asserted rather than demonstrated. The work may be of interest to food scientists and biophysicists, but the case for a robust non-monotonic transition is not established from the supplied material.
+- **Who would be interested in the results, and why** Food scientists studying gelation and texture in protein-based foods, particularly those working on surimi or fish products; biophysicists interested in protein-water interactions under thermal stress; and researchers using multiscale approaches combining experimental and computational methods.
+- **Major strengths** The integration of multiple experimental techniques (texture, LF-NMR, MRI radiomics, FT-IR, Raman) with molecular dynamics simulations is a comprehensive approach. The focus on transient, non-monotonic states is a worthwhile departure from typical monotonic degradation studies. The use of MRI-derived radiomics is a modern and potentially powerful addition.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** "Mean textural values generally declined during heating, with small departures from this trend at approximately 20 min that coincided with changes in water distribution and hydrogen-bond-sensitive spectral features."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The central claim of non-monotonic behavior rests on "small fluctuations" and "small departures" at 20 min, but no effect sizes, confidence intervals, or statistical significance are reported. It is impossible to determine whether these departures are real biological phenomena or noise.
+  - **Why it matters** The entire novelty of the paper hinges on the non-monotonic transition. Without quantitative evidence, the claim is unsupported and could be an artifact of measurement variability.
+  - **Resolution test** Provide statistical analysis (e.g., ANOVA with post-hoc tests, or regression with confidence bands) demonstrating that the 20-min departure is significant relative to within-group variance, and report effect sizes for all key variables.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Causal linkage
+  - **Claim pointer** "This concurrence points to an intermediate stage of structural adjustment in the preformed myofibrillar protein network and provides a basis for understanding thermal changes in macromolecular organization related to water redistribution and gel texture."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The abstract asserts a causal or mechanistic link between concurrent changes in texture, water distribution, and spectral features, but no correlation analysis, temporal alignment, or mechanistic model is presented. Concurrence in time does not establish a causal relationship.
+  - **Why it matters** The proposed "intermediate stage" is a mechanistic interpretation that requires evidence of a structural basis, not just temporal coincidence. Without this, the conclusion overreaches the data.
+  - **Resolution test** Show quantitative correlations (e.g., Pearson or Spearman) between textural, water-state, and spectral parameters across time points, and provide a structural rationale (e.g., from MD or spectroscopy) for the proposed intermediate state.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Computational validation
+  - **Claim pointer** "MD results showed that elevated temperature enhanced myosin flexibility, solvent accessibility, and intermolecular hydrogen bonding, while actin remained relatively stable."
+  - **Evidence pointer** Abstract; location not provided
+  - **Concern** The MD simulation results are presented without any details on force field, simulation length, system size, equilibration, or validation against experimental data. The claim that actin is "relatively stable" is vague and lacks quantitative metrics.
+  - **Why it matters** MD results are only meaningful if the simulation is well-constructed and validated. Without these details, the computational findings cannot be assessed for reliability or relevance to the experimental system.
+  - **Resolution test** Provide simulation parameters, convergence checks, and comparison of simulated properties (e.g., RMSF, hydrogen bond counts) with experimental observables where possible.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity
+  - **Affected element** "transient reversal in spatial organization"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** This phrase is ambiguous. It is unclear what "spatial organization" refers to (e.g., water distribution, protein network architecture) and what "reversal" means in quantitative terms.
+  - **Required correction** Define the specific metric (e.g., MRI radiomics feature, water population fraction) and describe the direction and magnitude of the reversal.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Reproducibility
+  - **Affected element** Sample preparation and heating protocol
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The abstract does not specify the number of replicates, sample size, or whether heating was continuous or interrupted for measurements.
+  - **Required correction** State the number of independent replicates and the exact heating protocol (e.g., continuous heating with subsampling at time points).
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Terminology
+  - **Affected element** "non-monotonic thermal reorganization"
+  - **Evidence pointer** Abstract; location not provided
+  - **Issue** The term "non-monotonic" is used to describe both the overall evolution and the specific 20-min departure. Clarify whether the claim is that the entire trajectory is non-monotonic or that there is a single transient deviation from an otherwise monotonic trend.
+  - **Required correction** Use precise language to distinguish between a global non-monotonic trend and a local fluctuation.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (statistical support for non-monotonicity), R1-M2 (causal linkage), R1-M3 (MD validation)
+- **Assessment against Nature-style criteria** Originality: The focus on transient non-monotonic states is a fresh angle, but the concept is not entirely new in food protein research. Scientific importance: Potentially relevant to food texture control, but the significance is not yet demonstrated. Interdisciplinary readership: The multiscale approach could appeal to food science, biophysics, and computational chemistry audiences, but the abstract is too specialized. Technical soundness: Cannot be assessed from the abstract; the lack of quantitative data is a major concern. Readability for nonspecialists: The abstract is reasonably clear but uses jargon (e.g., "MRI-derived radiomics") without explanation.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract suggests a potentially interesting study, but the central claims require substantial additional quantitative and methodological detail. I would be supportive if the full manuscript provides robust statistical evidence, clear causal analysis, and validated simulations.
+
+## Risk / unsupported claims
+- The claim of non-monotonic evolution of protein conformation and water dynamics is unsupported without statistical quantification.
+- The proposed "intermediate stage of structural adjustment" is an interpretation without direct structural evidence.
+- The MD simulation results are unverifiable without methodological details.
+- The "transient reversal in spatial organization" is undefined and cannot be evaluated.
+- The concurrence of textural, water, and spectral changes is asserted but not demonstrated quantitatively.

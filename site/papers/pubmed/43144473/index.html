@@ -209,8 +209,8 @@
 <h2>09 关键公式符号</h2>
 <p><em>（注：摘要未提供具体公式，以下为基于方法描述的合理重构，标注为 [Analysis]）</em>
 - <strong>分类损失</strong>：( \mathcal{L}<em>{cls} = -\frac{1}{N} \sum</em>{i=1}^{N} [y_i \log \hat{y}<em>i + (1-y_i) \log(1-\hat{y}<em>i)] )，其中 ( y_i ) 为标签，( \hat{y}<em>i ) 为预测概率。用途：监督分类。直觉：标准二元交叉熵。
-- <strong>标签级对比损失</strong>：( \mathcal{L}</em>{cont} = -\log \frac{\exp(\text{sim}(z_i, z_j^+) / \tau)}{\sum_{k \neq i} \exp(\text{sim}(z_i, z_k) / \tau)} )，其中 ( z ) 为嵌入，( \tau ) 为温度，正样本为同类样本。用途：类内紧凑、类间分离。直觉：InfoNCE 的标签感知变体。
-- </em><strong>对齐损失</strong>：( \mathcal{L}</em>{align} = | z_{seq} - z_{struct} |<em>2^2 ) 或对比形式。用途：序列与结构嵌入一致。直觉：迫使两种模态共享语义。
+- <strong>标签级对比损失</strong>：( \mathcal{L}</em>{cont} = -\log \frac{\exp(\text{sim}(z_i, z_j^+) / \tau)}{\sum</em>{k \neq i} \exp(\text{sim}(z_i, z_k) / \tau)} )，其中 ( z ) 为嵌入，( \tau ) 为温度，正样本为同类样本。用途：类内紧凑、类间分离。直觉：InfoNCE 的标签感知变体。
+- <strong>对齐损失</strong>：( \mathcal{L}</em>{align} = | z_{seq} - z_{struct} |<em>2^2 ) 或对比形式。用途：序列与结构嵌入一致。直觉：迫使两种模态共享语义。
 - <strong>总损失</strong>：( \mathcal{L} = \mathcal{L}</em>{cls} + \lambda_1 \mathcal{L}<em>{cont} + \lambda_2 \mathcal{L}</em>{align} )，( \lambda ) 为权重。用途：联合训练。
 - <strong>MCC</strong>：( \text{MCC} = \frac{TP \cdot TN - FP \cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}} )。用途：评估分类性能。
 - <strong>来源指针</strong>：以上公式为 [Analysis] 重构，原文未提供具体数学形式。</p>

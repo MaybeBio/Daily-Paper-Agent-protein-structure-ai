@@ -1,0 +1,82 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no methods, figures, tables, or supplementary material were available for evaluation
+- **Shared manuscript claim summary** The authors report a computational study combining molecular docking, molecular dynamics (MD) simulations, and quantum chemical methods to characterize the interactions of catechol-O-methyltransferase (COMT) with endogenous catecholamine substrates (dopamine, adrenaline, noradrenaline) and selected therapeutic molecules (L-DOPA, epinine, tolcapone). They claim that the results elucidate critical interaction patterns and energetic profiles for substrate recognition and inhibitor binding, and that the work enhances molecular-level insight into COMT selectivity and lays groundwork for rational design of more effective and selective COMT inhibitors.
+- **Visible evidence base** Abstract text only; no quantitative results, methodological details, or validation data are provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, computational methods section, force field parameters, simulation protocols, validation metrics, and any statistical analyses
+
+## Reviewer
+- **Overall assessment** The abstract describes a plausible and potentially useful computational study of COMT interactions with catecholamine substrates and inhibitors. However, as presented, the abstract contains no quantitative findings, no methodological specifics, and no validation of the computational predictions. The scientific case for the stated conclusions cannot be assessed from the supplied material. The work may be of interest to the computational chemistry and drug design community, but the current abstract does not establish the novelty or significance of the findings.
+- **Who would be interested in the results, and why** Computational chemists and biophysicists studying enzyme-ligand interactions, medicinal chemists working on COMT inhibitors for Parkinson's disease and related neurological disorders, and structural biologists interested in catecholamine metabolism. The potential value lies in providing a multiscale computational framework for understanding COMT selectivity, which could inform inhibitor design.
+- **Major strengths** The study addresses a biologically and clinically relevant target with a well-established role in neurological disorders. The combination of docking, MD simulations, and quantum chemical methods represents a reasonable multiscale approach for studying enzyme-ligand interactions. The choice of ligands covers both endogenous substrates and clinically relevant compounds, which is appropriate for comparative analysis.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Evidence sufficiency
+  - **Claim pointer** The abstract claims that the results "elucidate critical interaction patterns and energetic profiles for substrate recognition and inhibitor binding of COMT."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No quantitative results are presented in the abstract. There are no binding affinities, interaction energies, MD stability metrics (e.g., RMSD, RMSF), or quantum chemical energy values. The claim of elucidation of interaction patterns and energetic profiles is therefore unsupported by any visible data.
+  - **Why it matters** The central scientific contribution of a computational study lies in its specific quantitative findings. Without any numerical results, the reader cannot evaluate the validity, magnitude, or significance of the claimed insights. The abstract does not distinguish this work from numerous prior computational studies of COMT.
+  - **Resolution test** The full manuscript must provide specific quantitative results, including docking scores, MD simulation stability measures, and quantum chemical interaction energies, with appropriate comparisons across the studied ligands.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Methodological transparency
+  - **Claim pointer** The abstract states that "an integrated computational approach combining molecular docking, molecular dynamics (MD) simulations, and quantum chemical methods are employed."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No methodological details are provided. The specific docking software, scoring function, force field, MD simulation length, ensemble, water model, quantum chemical level of theory, and basis set are all unspecified. The phrase "quantum chemical methods" is particularly vague and could refer to anything from semi-empirical to post-Hartree-Fock approaches.
+  - **Why it matters** Computational results are highly sensitive to methodological choices. Without this information, the reproducibility and reliability of the findings cannot be assessed. The absence of methodological detail also prevents evaluation of whether the chosen methods are appropriate for the questions asked.
+  - **Resolution test** The full manuscript must provide complete methodological details for each computational technique, including software versions, parameters, and validation of the chosen protocols.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Validation and benchmarking
+  - **Claim pointer** The abstract implies that the computational predictions are reliable enough to "lay the groundwork for the rational design of more effective and selective COMT inhibitors."
+  - **Evidence pointer** Abstract only; location not provided
+  - **Concern** No validation of the computational predictions against experimental data is mentioned. There is no reference to known experimental binding affinities, crystal structures, or mutagenesis data that could benchmark the computational results. The claim that the work can guide inhibitor design requires demonstrated predictive accuracy.
+  - **Why it matters** Computational predictions without experimental validation or benchmarking against known data have limited credibility for guiding drug design. The claim of laying groundwork for rational inhibitor design is premature without evidence that the computational methods can reproduce known COMT-ligand interactions.
+  - **Resolution test** The full manuscript must include validation against experimental data, such as comparison with known crystal structures, experimental binding affinities, or retrospective prediction of known COMT inhibitors.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Clarity and precision
+  - **Affected element** Abstract wording
+  - **Evidence pointer** Abstract, first sentence
+  - **Issue** The phrase "plays a significant role" is vague and does not convey the specific catalytic function or its quantitative importance in catecholamine metabolism.
+  - **Required correction** Provide a more specific description of COMT's role, such as its kinetic parameters or its position in the metabolic pathway relative to other enzymes.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Grammar and style
+  - **Affected element** Abstract, methods sentence
+  - **Evidence pointer** Abstract, sentence describing the computational approach
+  - **Issue** The sentence "an integrated computational approach combining molecular docking, molecular dynamics (MD) simulations, and quantum chemical methods are employed" contains a subject-verb agreement error. The subject "approach" is singular but the verb "are" is plural.
+  - **Required correction** Change "are employed" to "is employed" for grammatical correctness.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Completeness of ligand selection rationale
+  - **Affected element** Abstract, ligand list
+  - **Evidence pointer** Abstract, sentence listing ligands
+  - **Issue** The abstract lists L-DOPA, epinine, and tolcapone as "selected drug molecules" but does not explain why these particular compounds were chosen. L-DOPA is a prodrug and substrate, epinine is a metabolite, and tolcapone is an inhibitor, so their roles differ substantially.
+  - **Required correction** Briefly state the rationale for selecting these compounds, such as their clinical relevance, distinct mechanisms, or value as comparative cases.
+  - **Concern ID** R1-m4
+  - **Severity** Minor
+  - **Axis** Scope of conclusions
+  - **Affected element** Abstract, final sentence
+  - **Evidence pointer** Abstract, concluding sentence
+  - **Issue** The claim that the study "lays the groundwork for the rational design of more effective and selective COMT inhibitors" is broad and may overstate what a purely computational study without experimental validation can achieve.
+  - **Required correction** Soften the claim to reflect the computational nature of the work, such as "provides a computational framework that may inform future inhibitor design efforts."
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. The absence of quantitative results, methodological details, and validation means the core claims of the study cannot be evaluated from the supplied material.
+- **Assessment against Nature-style criteria** 
+  - Originality: Not assessable from the abstract. The combination of methods is not inherently novel, and no comparison to prior computational studies of COMT is provided.
+  - Scientific importance: Potentially relevant to COMT inhibitor design, but the significance cannot be evaluated without knowing the specific findings and whether they advance beyond existing knowledge.
+  - Interdisciplinary readership: The topic bridges computational chemistry, enzymology, and medicinal chemistry, which could appeal to a broad audience, but the abstract does not articulate the cross-disciplinary implications clearly.
+  - Technical soundness: Not assessable. No methodological details or validation data are provided.
+  - Readability for nonspecialists: The abstract is generally readable but uses technical terms without sufficient context, and the lack of specific findings makes it difficult for a nonspecialist to grasp the study's contribution.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract describes a reasonable study design but provides no quantitative findings, methodological transparency, or validation. The case for the stated conclusions requires the full manuscript with detailed results and methods.
+
+## Risk / unsupported claims
+- The claim that the results "elucidate critical interaction patterns and energetic profiles" is unsupported by any quantitative data in the abstract.
+- The claim that the study "enhances the molecular level insight into COMT selectivity" is not substantiated without comparison to prior knowledge or specific new findings.
+- The claim that the work "lays the groundwork for the rational design of more effective and selective COMT inhibitors" is unsupported without validation of predictive accuracy.
+- The overall conclusion that the integrated computational approach successfully characterizes COMT-ligand interactions is not assessable from the abstract alone.

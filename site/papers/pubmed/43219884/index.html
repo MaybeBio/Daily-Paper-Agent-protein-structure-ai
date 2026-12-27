@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exploration of De Novo Protein Properties and Identification of Similar Natural Proteins. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Exploration of De Novo Protein Properties and Identification of Similar Natural Proteins.</h1>
+      <div class="meta">Klier, Johannes; Rieger, Dominic; Ertelt, Moritz; Fiedler, Erik; Haupts, Ulrich; Meiler, Jens; Schoeder, Clara T</div>
+      <div class="meta muted">
+        
+        <span class="journal">Chembiochem : a European journal of chemical biology</span>
+        · 2026-12-21
+         · 全文(pmc)
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43219884/">原文</a>
+      </div>
+      <p class="one-liner">该研究训练分类器区分de novo设计与天然蛋白结构域，并利用AlphaFold数据库搜索具有de novo特征的天然蛋白，结合实验验证，探讨蛋白质结构空间与设计局限性，属于蛋白质结构计算分析的应用研究。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">De novo proteins designed by computational algorithms and artificial intelligence often exhibit high expression yields and thermal resistance while displaying structurally rigid and idealized folds. While these designed structures indeed often fold accurately, we hypothesize that these idealized properties limit specialized function, as this requires both structure and dynamics. In this study, a classifier was trained on structure-derived features to differentiate de novo and natural protein domains. Utilizing this model to search the AlphaFold database, we identified natural proteins that mirror the &#34;idealized&#34; characteristics of de novo designs. Interestingly, we observed that especially archaea that are not just phylogenetically very distant to humans but also thrive in many different extremes that require higher overall robustness, possess enriched number of those proteins. Furthermore, experimental characterization of eight structurally de novo classified natural proteins from different species revealed that these proteins also possess similar properties. This finding supports the idea that de novo proteins represent only a small proportion of protein space and protein design yet has to uncover more complex topologies and functions.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">通过计算算法和人工智能设计的从头蛋白质通常表现出高表达产量和热稳定性，同时呈现结构刚性和理想化的折叠。尽管这些设计结构确实常常准确折叠，我们假设这些理想化特性限制了专门功能，因为这需要结构和动态性两者兼备。在本研究中，训练了一个基于结构衍生特征的分类器，以区分从头蛋白质和天然蛋白质结构域。利用该模型搜索AlphaFold数据库，我们识别出那些镜像了从头设计“理想化”特征的天然蛋白质。有趣的是，我们观察到，尤其是那些不仅在系统发育上与人类相距甚远，而且在多种极端环境中生存、需要更高整体稳健性的古菌，富含这些蛋白质的数量更多。此外，对来自不同物种的八个结构上被分类为从头设计的天然蛋白质进行实验表征，揭示这些蛋白质也具备相似特性。这一发现支持了以下观点：从头蛋白质仅代表蛋白质空间的一小部分，而蛋白质设计仍需揭示更复杂的拓扑结构和功能。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>: Exploration of De Novo Protein Properties and Identification of Similar Natural Proteins</li>
+<li><strong>作者与单位</strong>: Klier, Johannes; Rieger, Dominic; Ertelt, Moritz; Fiedler, Erik; Haupts, Ulrich; Meiler, Jens; Schoeder, Clara T.（单位未提供）</li>
+<li><strong>期刊/预印本平台</strong>: Chembiochem : a European journal of chemical biology</li>
+<li><strong>年份</strong>: 2026-12-21（在线日期）</li>
+<li><strong>论文类型</strong>: 研究论文</li>
+<li><strong>领域</strong>: 蛋白质设计、结构生物信息学、机器学习分类</li>
+<li><strong>关键词</strong>: de novo protein design; protein classification; AlphaFold database; thermostability; archaea; protein dynamics</li>
+<li><strong>DOI/arXiv 号</strong>: 10.1002/cbic.70628</li>
+<li><strong>代码</strong>: https://github.com/schoederlab/denovolikeness/</li>
+<li><strong>数据</strong>: https://doi.org/10.5281/zenodo.18714723</li>
+<li><strong>阅读日期</strong>: 未提供</li>
+<li><strong>在课题方向中的位置</strong>: 本文聚焦于区分 de novo 设计与天然蛋白质的结构特征，训练分类器并用于搜索 AlphaFold 数据库，属于「蛋白质结构预测/设计 × 机器学习分类」交叉方向，为理解 de novo 蛋白在天然蛋白空间中的位置提供了计算框架。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>利用结构衍生特征（trRosetta 置信度、接触比例、接触序）训练二分类神经网络，区分 de novo 与天然蛋白结构域，并用于搜索 AlphaFold 数据库，发现远缘古菌中富含 de novo 样天然蛋白，且实验表征证实这些蛋白具有类似 de novo 设计的高稳定性和理想化折叠特征。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>: de novo 设计的蛋白质与天然蛋白质在结构特征上是否存在可量化的系统性差异？这些差异能否用于在天然蛋白质组中识别具有 de novo 样特征的蛋白？</li>
+<li><strong>为什么重要</strong>: 理解 de novo 蛋白与天然蛋白的结构差异有助于改进蛋白质设计方法，揭示设计空间与进化空间的边界，并为功能化设计提供天然模板。</li>
+<li><strong>现有方法不足</strong>: 已有研究多聚焦于 de novo 蛋白的折叠准确性验证，缺乏系统性的结构特征对比；且 de novo 蛋白定义不统一，缺乏可量化的判别标准。</li>
+<li><strong>精确研究问题</strong>: Can structure-derived features from trRosetta predictions and contact topology reliably distinguish de novo designed proteins from natural proteins, and can this classifier identify de novo-like natural proteins across phylogenetically diverse proteomes?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络部分基于本文框架，部分经外部核验）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>早期计算设计</td>
+<td>Rosetta 能量最小化</td>
+<td>物理可解释</td>
+<td>计算昂贵、成功率低</td>
+<td>背景</td>
+</tr>
+<tr>
+<td>深度学习结构预测</td>
+<td>AlphaFold2, trRosetta, RoseTTAFold</td>
+<td>高精度结构预测</td>
+<td>预测置信度与设计质量关联未充分挖掘</td>
+<td>特征来源</td>
+</tr>
+<tr>
+<td>生成式设计</td>
+<td>RFdiffusion, Chroma, ProteinMPNN</td>
+<td>高成功率、快速采样</td>
+<td>倾向于生成理想化、简化拓扑</td>
+<td>研究对象</td>
+</tr>
+<tr>
+<td>设计蛋白数据库</td>
+<td>Protein Design Archive (PDA)</td>
+<td>系统收集 de novo 设计</td>
+<td>定义不统一、标注主观</td>
+<td>验证基准</td>
+</tr>
+<tr>
+<td>本文方法</td>
+<td>结构特征 + 神经网络分类器</td>
+<td>可量化、可迁移</td>
+<td>依赖 trRosetta 预测质量</td>
+<td>本文贡献</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>de novo 蛋白定义不统一</td>
+<td>PDA 中标注标准各异，部分条目并非严格 de novo</td>
+<td>各研究组对 de novo 的判定标准不同，缺乏共识</td>
+<td>Results 节 "A key limitation of the PDA was that it labeled all de novo-associated entries extracted from the PDB without adhering to a standardized definition"</td>
+</tr>
+<tr>
+<td>数据集高度不平衡</td>
+<td>天然蛋白 7346 vs de novo 蛋白 232</td>
+<td>实验验证的 de novo 结构数量有限</td>
+<td>Results 节 "The dataset was highly imbalanced (7346 vs. 232)"</td>
+</tr>
+<tr>
+<td>传统指标区分度不足</td>
+<td>单一指标（如 Cβ 距离）无法稳定区分两类蛋白</td>
+<td>需要多特征组合才能捕捉 de novo 蛋白的理想化特征</td>
+<td>Results 节 "Cβ distances alone exhibited significant differences, but... was superseded by the dist_acc score"</td>
+</tr>
+<tr>
+<td>分类器在外部数据集上性能下降</td>
+<td>PDA 过滤后仅 61% 正确分类</td>
+<td>过滤标准严格导致数据量减少，且 PDA 标注异质性高</td>
+<td>Results 节 "the classifier correctly identified approximately 61% of the filtered dataset as de novo"</td>
+</tr>
+<tr>
+<td>实验验证中蛋白聚集</td>
+<td>部分蛋白在 SEC 中出现低聚</td>
+<td>选择时未考虑寡聚化倾向</td>
+<td>Results 节 "For some of the expressed proteins, lower oligomerization occurred and was not further analyzed"</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>:
+- 收集实验验证的 de novo 蛋白（232个）和天然蛋白（7346个）结构域
+- 计算 6 个结构衍生特征：trRosetta 的 -logP(structure|sequence)、-logP(contacts|sequence)、dist_acc、接触比例、非接触比例、绝对接触序（CO）
+- 训练二分类神经网络（含 SMOTE 过采样），输出 de novo 概率分数
+- 用该分类器扫描 AlphaFold 数据库中多个物种的蛋白质组
+- 对 8 个高 de novo 分数天然蛋白进行实验表征（表达、纯化、CD、晶体结构）</p>
+<p><strong>2) 核心洞察</strong>:
+- de novo 蛋白与天然蛋白在结构特征上仍可被显著区分，尽管现代设计方法已能生成高置信度结构
+- de novo 样特征在远缘古菌（如 DPANN、Asgardarchaeota）中富集，提示这些生物在极端环境中可能进化出更"理想化"的蛋白
+- 分类器识别出的天然蛋白确实表现出 de novo 样实验特征（高表达、高稳定性），验证了结构特征与生物物理性质的相关性</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>:
+- 结构预测置信度指标（如 trRosetta 分数）不仅是验证工具，还可作为设计空间的"指纹"来刻画蛋白性质
+- 分类器输出的连续分数比二元分类更有价值，可用于排序和筛选
+- 将计算分类与实验验证闭环结合，是建立可靠生物标志物的有效范式</p>
+<h2>07 方法总览</h2>
+<p><strong>输入</strong>: 蛋白质序列（40-250 aa）及对应结构（实验或 AlphaFold 预测）</p>
+<p><strong>输出</strong>: de novo 概率分数（0-1），用于分类和排序</p>
+<p><strong>模块</strong>:
+1. 数据集构建：de novo 蛋白（PDB + Koepnick et al. 2022）、天然蛋白（PDB 子集，CD-HIT 70% 去冗余）
+2. 特征计算：trRosetta 预测 → -logP(structure|sequence)、-logP(contacts|sequence)、dist_acc；结构分析 → 接触比例、非接触比例、绝对接触序
+3. 分类器训练：两层神经网络 + SMOTE 过采样 + 五折交叉验证
+4. 蛋白质组扫描：AlphaFold DB 结构 → 特征计算 → de novo 分数预测
+5. 实验验证：基因合成、E. coli 表达、Ni-NTA 纯化、SEC、CD 热变性、晶体结构解析</p>
+<p><strong>工具</strong>: TensorFlow/Keras（分类器）、trRosetta（特征）、CD-HIT（聚类）、PyRosetta（接触序）、AlphaFold DB（结构来源）</p>
+<p><strong>假设</strong>:
+- trRosetta 预测置信度能反映蛋白折叠的理想化程度
+- 结构特征在 40-250 aa 单结构域蛋白范围内可迁移
+- AlphaFold 预测结构足够准确以计算可靠的结构特征</p>
+<p><strong>文字流程</strong>:
+收集 de novo 和天然蛋白结构域 → 计算 6 个结构特征 → 训练二分类神经网络 → 用分类器扫描多个物种的 AlphaFold 蛋白质组 → 按 de novo 分数排序 → 选择 8 个代表性蛋白进行克隆表达 → 纯化后测 CD 热稳定性 → 对高表达蛋白进行晶体结构解析 → 比较实验结构与 AlphaFold 预测</p>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据集构建</td>
+<td>建立 de novo 与天然蛋白的训练集</td>
+<td>分类器需要标注数据</td>
+<td>输入：PDB + 文献；输出：232 de novo + 7346 天然</td>
+<td>Results 节 "we collected 232 de novo proteins and 7346 natural proteins"</td>
+<td>数据集质量直接决定分类器上限</td>
+</tr>
+<tr>
+<td>特征计算</td>
+<td>将结构转化为可量化指标</td>
+<td>捕捉 de novo 蛋白的理想化特征</td>
+<td>输入：结构 + 序列；输出：6 维特征向量</td>
+<td>Results 节 图 1 显示各特征显著差异</td>
+<td>特征选择不当将导致分类性能下降</td>
+</tr>
+<tr>
+<td>神经网络分类器</td>
+<td>学习特征到类别的映射</td>
+<td>多特征非线性组合优于单一阈值</td>
+<td>输入：6 维特征；输出：de novo 概率</td>
+<td>Results 节 图 2B AUC &gt; 0.9</td>
+<td>无法量化 de novo 相似度</td>
+</tr>
+<tr>
+<td>SMOTE 过采样</td>
+<td>缓解类别不平衡</td>
+<td>天然蛋白数量远多于 de novo</td>
+<td>输入：原始训练集；输出：平衡训练集</td>
+<td>Methods 节 "SMOTE using the imbalanced-learn library"</td>
+<td>模型可能偏向多数类</td>
+</tr>
+<tr>
+<td>AlphaFold DB 扫描</td>
+<td>大规模预测天然蛋白的 de novo 分数</td>
+<td>识别天然蛋白组中的 de novo 样蛋白</td>
+<td>输入：物种蛋白质组结构；输出：de novo 分数分布</td>
+<td>Results 节 图 3B 显示物种间差异</td>
+<td>无法发现天然 de novo 样蛋白</td>
+</tr>
+<tr>
+<td>实验验证</td>
+<td>检验分类器预测的生物学相关性</td>
+<td>计算预测需实验确认</td>
+<td>输入：8 个候选蛋白；输出：表达、稳定性、结构数据</td>
+<td>Results 节 表 1、图 4-5</td>
+<td>分类器预测停留在计算层面</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p><strong>1) 接触数定义</strong>:
+$$\delta_k = \sum_{i=1}^{L} \sum_{j=1}^{L} (d_{ij}^k)$$</p>
+<ul>
+<li>$\delta_k$: 距离为 k Å 的 Cβ-Cβ 配对总数</li>
+<li>$d_{ij}^k$: 残基 i 和 j 之间 Cβ 距离为 k Å 的指示函数</li>
+<li>$L$: 序列长度</li>
+</ul>
+<p><strong>2) 接触比例</strong>:
+$$\text{Percentage_in_contact} = \frac{\sum_{i=2}^{8} \delta_i}{\sum_{j=2}^{20} \delta_j}$$</p>
+<ul>
+<li>分子: Cβ 距离 ≤ 8 Å 的残基对总数</li>
+<li>分母: Cβ 距离在 2-20 Å 之间的残基对总数</li>
+</ul>
+<p><strong>3) 非接触比例</strong>:
+$$\text{Percentage_not_in_contact} = \frac{\delta_0}{\sum_j \delta_j}$$</p>
+<ul>
+<li>$\delta_0$: Cβ 距离 &gt; 20 Å 的残基对数量</li>
+<li>分母: 所有残基对数量</li>
+</ul>
+<p><strong>4) 分类器输出</strong>:
+$$P(\text{de novo}|\mathbf{x}) = \sigma(W_2 \cdot \text{ReLU}(W_1 \cdot \mathbf{x} + b_1) + b_2)$$</p>
+<ul>
+<li>$\mathbf{x}$: 6 维特征向量</li>
+<li>$W_1, W_2$: 权重矩阵</li>
+<li>$\sigma$: sigmoid 激活函数</li>
+</ul>
+<h2>10 实验设计与证据链</h2>
+<p><strong>数据集/群体</strong>:
+- 训练集：232 de novo 蛋白（PDB + Koepnick et al.）+ 7346 天然蛋白（PDB 子集）
+- 验证集：PDA 数据库（过滤后 186 个条目）
+- 蛋白质组扫描：DPANN (Nanoarchaeota)、Asgardarchaeota (Thorarchaeota)、Cyanobacteria (Moorena sp.)、Streptomyces (S. noursei)、E. coli、A. thaliana、C. elegans、S. cerevisiae、M. musculus、H. sapiens</p>
+<p><strong>指标</strong>:
+- 分类性能：AUC、Fβ (β=2)、混淆矩阵
+- 实验表征：表达量、SEC 洗脱体积、CD 熔融温度 (TM)、晶体结构 RMSD</p>
+<p><strong>基线</strong>:
+- 随机森林 (Fβ=0.57)、SVM (Fβ=0.65)、线性回归 (Fβ=0.54)、神经网络 (Fβ=0.62)
+- PLM (Fβ=0.82) 作为对比但未采用</p>
+<p><strong>评测协议</strong>:
+- 五折交叉验证
+- PDA 外部验证
+- 实验验证 8 个候选蛋白</p>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>特征分布比较</td>
+<td>de novo 与天然蛋白结构特征有差异</td>
+<td>Mann-Whitney U 检验，6 个特征</td>
+<td>5 个特征显著差异 (p&lt;0.005)</td>
+<td>de novo 蛋白结构可区分</td>
+<td>单一特征不足以完全分离</td>
+<td>Results 图 1</td>
+</tr>
+<tr>
+<td>分类器训练</td>
+<td>神经网络可学习 de novo 特征</td>
+<td>5 折交叉验证，SMOTE 过采样</td>
+<td>AUC &gt; 0.9 所有折</td>
+<td>分类器有效</td>
+<td>未报告精确度/召回率</td>
+<td>Results 图 2B</td>
+</tr>
+<tr>
+<td>PDA 外部验证</td>
+<td>分类器可泛化到外部 de novo 数据集</td>
+<td>186 个过滤后 PDA 条目</td>
+<td>61% 正确分类</td>
+<td>分类器有一定泛化能力</td>
+<td>性能显著低于训练集</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>蛋白质组扫描</td>
+<td>de novo 样蛋白在远缘物种中富集</td>
+<td>10 个物种，de novo 分数 &gt;0.5 比例</td>
+<td>古菌最高 (5.40% DPANN, 3.95% Asgard)</td>
+<td>进化距离与 de novo 样特征相关</td>
+<td>样本量有限，物种选择有偏</td>
+<td>Results 图 3B</td>
+</tr>
+<tr>
+<td>实验表征</td>
+<td>分类器识别的天然蛋白具有 de novo 样性质</td>
+<td>8 个蛋白，E. coli 表达</td>
+<td>7/8 可溶表达，TM 45-95°C</td>
+<td>计算预测与实验性质一致</td>
+<td>未测功能；2 个蛋白低聚</td>
+<td>Results 表 1、图 4-5</td>
+</tr>
+<tr>
+<td>晶体结构验证</td>
+<td>AlphaFold 预测准确</td>
+<td>2 个蛋白结构解析</td>
+<td>RMSD 0.302-0.461 Å</td>
+<td>预测结构可靠</td>
+<td>仅 2 个结构</td>
+<td>Results 图 5</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>: 仅针对 40-250 aa 的单结构域蛋白；de novo 蛋白定义基于序列相似性 &lt;30% + 实验验证；分类器输入为结构特征而非序列。</p>
+<p><strong>oracle/真值输入</strong>: 训练标签为"是否 de novo 设计"，基于文献标注和 BLAST 序列相似性；实验验证中使用了 AlphaFold 预测结构作为特征计算输入。</p>
+<p><strong>端到端状态</strong>: 分类器 + 数据库扫描 + 实验验证已闭环，但未实现从序列直接预测 de novo 样性质（需先预测结构）。</p>
+<p><strong>算力成本</strong>: 未提供具体训练时间/资源；trRosetta 特征计算和 AlphaFold 数据库扫描为计算密集型步骤。</p>
+<p><strong>历史数据依赖</strong>: 训练集依赖 PDB 中已实验验证的 de novo 结构，数量有限（232个）；PDA 数据库标注标准不统一。</p>
+<p><strong>模型依赖</strong>: 分类器依赖 trRosetta 预测质量；AlphaFold 预测结构用于特征计算，预测误差可能影响分类结果。</p>
+<p><strong>最难情形</strong>: 高接触序（复杂拓扑）的天然蛋白可能被误分类为 de novo；低置信度 AlphaFold 预测区域的特征计算不可靠。</p>
+<p><strong>群体/领域边界</strong>: 结论仅适用于单结构域、球状蛋白；多结构域蛋白、膜蛋白、 intrinsically disordered proteins 未覆盖。</p>
+<p><strong>有边界的复述</strong>: 在 40-250 aa 单结构域蛋白范围内，基于 trRosetta 置信度和接触拓扑的特征可区分 de novo 设计与天然蛋白（AUC&gt;0.9）；该分类器在 PDA 外部数据集上正确率约 61%；远缘古菌蛋白质组中 de novo 样蛋白比例最高（~5%）；实验验证的 8 个蛋白中 7 个可溶表达且具有中等到高稳定性（TM 45-95°C），2 个晶体结构与预测高度一致（RMSD &lt; 0.5 Å）。</p>
+<h2>11 结论正确解读</h2>
+<p><strong>任务范围</strong>: 仅针对 40-250 aa 的单结构域蛋白；de novo 蛋白定义基于序列相似性 &lt;30% + 实验验证；分类器输入为结构特征而非序列。</p>
+<p><strong>oracle/真值输入</strong>: 训练标签为"是否 de novo 设计"，基于文献标注和 BLAST 序列相似性；实验验证中使用了 AlphaFold 预测结构作为特征计算输入。</p>
+<p><strong>端到端状态</strong>: 分类器 + 数据库扫描 + 实验验证已闭环，但未实现从序列直接预测 de novo 样性质（需先预测结构）。</p>
+<p><strong>算力成本</strong>: 未提供具体训练时间/资源；trRosetta 特征计算和 AlphaFold 数据库扫描为计算密集型步骤。</p>
+<p><strong>历史数据依赖</strong>: 训练集依赖 PDB 中已实验验证的 de novo 结构，数量有限（232个）；PDA 数据库标注标准不统一。</p>
+<p><strong>模型依赖</strong>: 分类器依赖 trRosetta 预测质量；AlphaFold 预测结构用于特征计算，预测误差可能影响分类结果。</p>
+<p><strong>最难情形</strong>: 高接触序（复杂拓扑）的天然蛋白可能被误分类为 de novo；低置信度 AlphaFold 预测区域的特征计算不可靠。</p>
+<p><strong>群体/领域边界</strong>: 结论仅适用于单结构域、球状蛋白；多结构域蛋白、膜蛋白、intrinsically disordered proteins 未覆盖。</p>
+<p><strong>有边界的复述</strong>: 在 40-250 aa 单结构域蛋白范围内，基于 trRosetta 置信度和接触拓扑的特征可区分 de novo 设计与天然蛋白（AUC&gt;0.9）；该分类器在 PDA 外部数据集上正确率约 61%；远缘古菌蛋白质组中 de novo 样蛋白比例最高（~5%）；实验验证的 8 个蛋白中 7 个可溶表达且具有中等到高稳定性（TM 45-95°C），2 个晶体结构与预测高度一致（RMSD &lt; 0.5 Å）。</p>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>de novo 蛋白定义不统一</td>
+<td>PDA 标注标准各异，需额外过滤</td>
+<td>建立标准化 de novo 蛋白定义</td>
+<td>Discussion 节 "The definition of de novo proteins remains a bottleneck in this work"</td>
+</tr>
+<tr>
+<td>数据集过滤导致样本量减少</td>
+<td>PDA 从 537 降至 186 个条目</td>
+<td>扩大实验验证的 de novo 蛋白数据集</td>
+<td>Results 节 "the dataset remained notably heterogeneous"</td>
+</tr>
+<tr>
+<td>Fβ 指标对 β 值敏感</td>
+<td>β 值选择影响模型评估</td>
+<td>探索更稳健的评估指标</td>
+<td>Discussion 节 "the metric is highly sensitive to the chosen β value"</td>
+</tr>
+<tr>
+<td>未表征蛋白功能</td>
+<td>8 个蛋白仅测了稳定性，未测功能</td>
+<td>功能表征作为后续工作</td>
+<td>Discussion 节 "The actual function of all eight proteins was not characterized in this study"</td>
+</tr>
+<tr>
+<td>部分蛋白寡聚化</td>
+<td>2 个蛋白在 SEC 中出现低聚</td>
+<td>选择时考虑寡聚化倾向</td>
+<td>Results 节 "lower oligomerization occurred and was not further analyzed"</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练集 de novo 蛋白数量极少（232个）</td>
+<td>分类器可能过拟合特定设计方法（如 Rosetta）</td>
+<td>影响泛化到新设计方法（如 RFdiffusion）的能力</td>
+<td>用不同设计方法生成的蛋白分别测试分类器</td>
+<td>Results 节 "232 de novo proteins"</td>
+</tr>
+<tr>
+<td>特征全部依赖 trRosetta 预测</td>
+<td>预测误差可能系统性偏向 de novo 蛋白（设计更"可预测"）</td>
+<td>可能高估 de novo 与天然蛋白的差异</td>
+<td>使用实验结构计算特征对比</td>
+<td>Methods 节 "trRosetta"</td>
+</tr>
+<tr>
+<td>蛋白质组扫描仅 10 个物种</td>
+<td>物种选择可能引入偏差（如古菌代表性不足）</td>
+<td>影响"系统发育距离与 de novo 样特征相关"结论的普适性</td>
+<td>扩大物种采样，特别是真核微生物</td>
+<td>Results 节 图 3B</td>
+</tr>
+<tr>
+<td>实验验证仅 8 个蛋白</td>
+<td>样本量小，且选择偏向高表达候选</td>
+<td>可能高估 de novo 样天然蛋白的实验成功率</td>
+<td>随机选择更多候选进行盲测</td>
+<td>Results 节 "Eight sequences were selected"</td>
+</tr>
+<tr>
+<td>分类器阈值 0.5 未优化</td>
+<td>不同应用场景可能需要不同阈值</td>
+<td>影响实际使用效果</td>
+<td>绘制 PR 曲线，提供阈值选择指南</td>
+<td>Methods 节 "threshold of 0.5"</td>
+</tr>
+<tr>
+<td>未与序列-based 方法对比</td>
+<td>结构特征可能不如序列特征（如 ESM embedding）有效</td>
+<td>无法判断方法优越性</td>
+<td>与 ESM、ProtBERT 等序列 embedding 分类对比</td>
+<td>Discussion 节 未提及</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>:</p>
+<ol>
+<li>
+<p><strong>结构特征指纹化</strong>: trRosetta 的 -logP(structure|sequence) 和 dist_acc 可作为蛋白"设计理想度"的量化指标，可迁移到其他设计评估任务（如筛选生成模型输出）。</p>
+</li>
+<li>
+<p><strong>分类器作为搜索工具</strong>: 训练好的二分类器可输出连续分数，用于在大型数据库（如 AlphaFold DB）中筛选具有特定结构特征的蛋白，这种"分类器即搜索引擎"的范式可迁移到其他蛋白功能预测任务。</p>
+</li>
+<li>
+<p><strong>SMOTE 处理不平衡数据</strong>: 在 de novo 蛋白稀缺的情况下，SMOTE 过采样有效提升了分类性能，这一策略可迁移到其他稀有类别蛋白分类问题。</p>
+</li>
+<li>
+<p><strong>实验验证闭环</strong>: 计算分类 → 数据库扫描 → 实验表征的完整流程，为计算预测提供了可靠的生物学验证，这种闭环设计值得在计算生物学研究中推广。</p>
+</li>
+<li>
+<p><strong>系统发育距离与结构特征关联</strong>: 远缘古菌中 de novo 样蛋白富集的现象提示，结构"理想化"程度可能与进化压力相关，这一观察可启发蛋白设计中的进化引导策略。</p>
+</li>
+<li>
+<p><strong>特征选择原则</strong>: 优先选择有物理意义、可解释的结构特征（如接触序、接触比例），而非纯黑盒特征，便于结果解释和方法迁移。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold2 (Jumper et al., 2021)</strong>: 本文使用 AlphaFold DB 预测结构作为特征计算输入，与 AF2 的 pLDDT 置信度指标互补，pLDDT 低区域对应本文未解析的柔性区域。</li>
+<li><strong>trRosetta (Yang et al., 2020)</strong>: 本文直接使用 trRosetta 的预测分布计算 -logP 特征，与 Norn et al. (2021) 的 hallucination 方法同源。</li>
+<li><strong>Protein Design Archive (PDA)</strong>: 与 PDA 数据库 (2024) 直接相关，本文指出了其标注不一致的问题，并提出了过滤策略。</li>
+<li><strong>RFdiffusion (Watson et al., 2023)</strong>: 本文讨论的 de novo 蛋白特征（低接触序、高置信度）与 RFdiffusion 生成蛋白的已知特征一致，可交叉验证。</li>
+<li><strong>ESM (Lin et al., 2023)</strong>: 本文对比了 PLM 分类性能（Fβ=0.82），但选择保留结构特征的可解释性，与纯序列 embedding 方法形成互补。</li>
+<li><strong>蛋白质稳定性与进化 (Wolfenden, 2014)</strong>: 本文关于古菌 de novo 样蛋白富集的发现，与超嗜热蛋白高稳定性的已知规律一致。</li>
+<li><strong>候选方向 [Analysis]</strong>: 本文方法可扩展到 (1) 多结构域蛋白的 de novo 样特征分析；(2) 与 MD 模拟结合，研究 de novo 样蛋白的动力学差异；(3) 用于评估生成式设计模型的输出多样性。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>:</p>
+<ol>
+<li>
+<p><strong>名称</strong>: De novo 样特征与蛋白动力学柔性的关联研究
+   - <strong>来源局限/观察</strong>: 本文仅用静态结构特征分类，未考虑动力学；de novo 蛋白可能缺乏功能所需构象变化
+   - <strong>核心假设</strong>: de novo 样蛋白（高置信度、低接触序）具有更低的构象熵和更少的动力学功能位点
+   - <strong>初步方法</strong>: 对本文 8 个实验蛋白及 de novo 对照进行 MD 模拟（如 1 μs），计算 B-factor、PCA 柔性谱、构象聚类数
+   - <strong>验证方式</strong>: 比较 de novo 样天然蛋白与典型 de novo 设计的动力学指标分布；检查功能位点（如活性位点）的柔性是否被保留
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 基于 de novo 样分数的蛋白功能预测器
+   - <strong>来源局限/观察</strong>: 本文发现 de novo 样蛋白多为简单功能（如转录因子），提示结构理想化程度与功能复杂度相关
+   - <strong>核心假设</strong>: de novo 样分数可作为蛋白功能复杂度的代理指标，辅助功能注释
+   - <strong>初步方法</strong>: 用本文分类器对 Swiss-Prot 注释蛋白打分，关联 GO 功能类别与 de novo 样分数；训练多任务模型预测功能类别
+   - <strong>验证方式</strong>: 在独立测试集上比较与 BLAST/InterPro 的功能预测准确率
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 生成式设计输出与天然 de novo 样蛋白的混合筛选策略
+   - <strong>来源局限/观察</strong>: 本文识别出天然 de novo 样蛋白，但未探索其作为设计模板的潜力
+   - <strong>核心假设</strong>: 天然 de novo 样蛋白可作为生成式设计的"天然模板"，提高设计成功率
+   - <strong>初步方法</strong>: 从本文高分蛋白中选取模板，用 RFdiffusion 进行 motif 移植或骨架重建；比较以天然 de novo 样蛋白 vs 普通天然蛋白为模板的设计成功率
+   - <strong>验证方式</strong>: 实验表达 + 结构验证（CD、SEC、晶体）
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 结构特征 vs 序列 embedding 的 de novo 分类对比
+   - <strong>来源局限/观察</strong>: 本文 PLM 表现优于结构特征（Fβ=0.82 vs 0.62），但作者选择结构特征
+   - <strong>核心假设</strong>: 结构特征与序列 embedding 捕捉 de novo 蛋白的不同方面，融合可提升性能
+   - <strong>初步方法</strong>: 将本文 6 维特征与 ESM-2 embedding 拼接，训练融合分类器；消融实验分析各自贡献
+   - <strong>验证方式</strong>: 在 PDA 和独立测试集上比较 AUC、Fβ
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>: 古菌 de novo 样蛋白组的系统发育与功能分析
+   - <strong>来源局限/观察</strong>: 本文发现古菌中 de novo 样蛋白富集，但未深入分析其功能类别和进化起源
+   - <strong>核心假设</strong>: 古菌 de novo 样蛋白与热适应性相关，且可能通过水平基因转移在古菌间传播
+   - <strong>初步方法</strong>: 对 DPANN 和 Asgard 的 de novo 样蛋白进行系统发育树构建、GO 富集分析、共保守性分析
+   - <strong>验证方式</strong>: 比较不同温度适应古菌的 de novo 样蛋白比例；检查 de novo 样蛋白的物种分布是否与生态位相关
+   - <strong>创新状态</strong>: unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Full manuscript text including abstract, introduction, results, discussion, conclusion, computational methods, experimental section, and supplementary figure references.</li>
+<li><strong>Assessment boundary</strong> Scientific validity, methodological rigor, claims versus evidence, technical soundness, and alignment with Nature-style criteria. Editorial and formatting issues are noted only where they affect scientific clarity.</li>
+<li><strong>Shared manuscript claim summary</strong> The authors hypothesize that de novo designed proteins possess idealized structural properties (high stability, rigidity, simplified topologies) that limit specialized function. They train a classifier on structure-derived features to distinguish de novo from natural protein domains, apply it to AlphaFold-predicted proteomes, and report that archaea (particularly extremophilic and phylogenetically distant lineages) are enriched in de novo-like natural proteins. Experimental characterization of eight such proteins reportedly confirms de novo-like biophysical properties.</li>
+<li><strong>Visible evidence base</strong> Abstract, full introduction, results narrative, discussion, conclusion, computational methods, experimental protocols, author contributions, funding, and data availability statements. Figure and table references are present but the actual figures, tables, and supplementary materials were not provided.</li>
+<li><strong>Missing materials affecting confidence</strong> All figures (Figures 1–5, S1–S16), all tables (Table 1, Table S1), the GitHub repository contents, the Zenodo dataset, and the full supplementary information. Without these, quantitative claims, statistical analyses, and experimental data cannot be independently verified.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> This manuscript addresses a timely and conceptually interesting question: whether the structural properties of de novo designed proteins are truly unique or whether they also occur in natural proteomes, particularly in organisms adapted to extreme environments. The idea that de novo-like proteins may be enriched in archaea is intriguing and could have implications for understanding protein evolution and for protein engineering. However, the manuscript as presented has several critical weaknesses. The central classifier is trained on a small, imbalanced dataset with a non-standard evaluation metric, and its performance on the PDA benchmark is modest (61% accuracy). The proteome-level analysis relies on AlphaFold-predicted structures without clear validation of the classifier's behavior on predicted versus experimental structures. The experimental characterization of eight proteins is presented without key quantitative data (yields, purity, oligomeric state, melting curves) in the visible text. Most importantly, the manuscript's central claim that de novo-like proteins are enriched in archaea is based on a correlation with phylogenetic distance, but the analysis appears to conflate phylogenetic distance with environmental adaptation (extremophily), and the causal or mechanistic link is not established. The writing is generally clear, but the manuscript would benefit from a more critical discussion of alternative interpretations and limitations.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in computational protein design, protein evolution, structural biology, and biotechnology. The classifier could be a useful tool for screening natural proteomes for proteins with design-like properties. The finding that archaea are enriched in de novo-like proteins could inform discussions about the origins of protein stability and the relationship between environmental adaptation and protein structural properties. The experimental characterization of natural proteins with de novo-like features may interest those seeking robust scaffolds for engineering.</li>
+<li><strong>Major strengths</strong> The manuscript addresses a novel and important question that bridges computational design and evolutionary biology. The use of a classifier trained on interpretable structural features is a reasonable approach. The authors are transparent about the challenges of defining de novo proteins and the limitations of their dataset. The experimental validation, while limited in visible detail, is a valuable step beyond purely computational analysis. The data and code are made openly available, which is commendable.</li>
+<li><strong>Major Concerns</strong></li>
+<li><strong>R1-M1</strong> (Severity: Major, Blocking: Yes, Axis: Technical soundness / Statistical rigor) The classifier's performance is inadequately validated. The Fβ score with β=2 is an unusual choice, and the reported Fβ=0.62 for the neural network is not contextualized against a baseline or a random classifier. The AUC &gt;0.9 is reported for cross-validation folds, but the training set is small (232 de novo proteins) and imbalanced. The PDA benchmark shows only 61% accuracy, which is barely above chance for a binary classification and suggests the classifier may not generalize well. The authors do not report precision, recall, or a confusion matrix for the PDA test set, which is critical for understanding the nature of the errors.</li>
+<li><strong>R1-M2</strong> (Severity: Major, Blocking: Yes, Axis: Claim support / Evidence) The central claim that archaea are enriched in de novo-like proteins is not convincingly supported. The analysis shows a correlation between phylogenetic distance and the fraction of de novo-like proteins, but the authors do not control for confounding variables such as genome size, proteome composition, or the quality of AlphaFold predictions across different organisms. The selection of representative organisms is not justified, and the analysis appears to rely on a single representative per lineage (e.g., one Nanoarchaeota, one Thorarchaeota). The link between "phylogenetic distance" and "extremophily" is conflated in the discussion, and the authors do not provide a mechanistic hypothesis for why archaea should have more de novo-like proteins.</li>
+<li><strong>R1-M3</strong> (Severity: Major, Blocking: Yes, Axis: Technical soundness / Data quality) The use of AlphaFold-predicted structures for the proteome-wide analysis is a significant concern. The classifier was trained on experimentally determined structures (PDB), and its behavior on predicted structures may differ systematically. The authors filter by pLDDT &gt;70, but this does not guarantee that the structural features used by the classifier (e.g., contact order, packing) are accurately predicted. A calibration or validation of the classifier on a set of natural proteins with both experimental and predicted structures is missing.</li>
+<li><strong>R1-M4</strong> (Severity: Major, Blocking: No, Axis: Experimental validation) The experimental characterization of eight proteins is presented without sufficient quantitative detail in the visible text. Key data such as expression yields, purity, oligomeric state (SEC-MALS results), and melting temperatures are referenced to Table 1 and figures but not summarized in the text. The claim that these proteins "possess similar properties" to de novo designs is therefore not fully assessable. The selection criteria for these eight proteins are described, but the rationale for choosing specific proteins over others is not clear.</li>
+<li><strong>R1-M5</strong> (Severity: Major, Blocking: No, Axis: Scientific importance / Interpretation) The discussion overinterprets the findings. The statement that "de novo proteins represent only a small proportion of protein space" is a strong claim that is not directly supported by the data, which only show that a classifier can identify some natural proteins with de novo-like features. The evolutionary interpretation (that simpler organisms have more de novo-like proteins) is speculative and not backed by a clear model. The authors acknowledge some limitations but do not address the possibility that the classifier is simply identifying proteins with high stability and low complexity, which may be more common in archaea for reasons unrelated to "de novo-ness."</li>
+<li><strong>Minor Comments</strong></li>
+<li><strong>R1-m1</strong> (Severity: Minor, Axis: Clarity / Reproducibility) The definition of "de novo protein" is operationalized via sequence identity (&lt;30% to known proteins), but this is not discussed in the context of the ongoing debate about what constitutes a de novo protein. A brief discussion of this definition and its limitations would strengthen the manuscript.</li>
+<li><strong>R1-m2</strong> (Severity: Minor, Axis: Technical soundness) The authors mention that a protein language model (PLM) outperformed the structural classifier (Fβ=0.82) but excluded it to preserve interpretability. This is a reasonable choice, but the PLM result should be presented more prominently, as it suggests that sequence-based features may be more informative than the structural features used.</li>
+<li><strong>R1-m3</strong> (Severity: Minor, Axis: Readability) The manuscript uses several acronyms (e.g., PDA, PLM, SMOTE, SEC-MALS) without defining them at first use in the main text. A glossary or expanded definitions would improve readability for nonspecialists.</li>
+<li><strong>R1-m4</strong> (Severity: Minor, Axis: Data presentation) The text refers to "Figure S16" for UniProt-to-UniParc mapping, but the relevance of this figure to the main narrative is not explained. The authors should clarify why this information is important.</li>
+<li><strong>R1-m5</strong> (Severity: Minor, Axis: Reproducibility) The hyperparameter optimization for the neural network is mentioned but not described in detail. The authors should provide the range of hyperparameters tested and the selection criteria.</li>
+<li><strong>R1-m6</strong> (Severity: Minor, Axis: Interpretation) The authors note that "pseudo_rossmann" was reclassified as a bacterial contaminant. This is a good example of the importance of sequence verification, but it also raises questions about the quality of the UniProt annotations used for the proteome-wide analysis. The authors should discuss the potential impact of misannotations on their results.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1 (classifier validation), R1-M2 (confounding variables in proteome analysis), R1-M3 (AlphaFold structure reliability), R1-M4 (experimental data presentation).</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The question is original and timely, bridging computational design and evolutionary biology. Scientific importance: Potentially high, but the current evidence does not fully support the broad claims. Interdisciplinary readership: The topic is of interest to structural biologists, computational biologists, and protein engineers, but the manuscript is written in a way that is accessible to these groups. Technical soundness: The computational methods are described in detail, but the validation is insufficient, and the reliance on predicted structures is a major concern. Readability for nonspecialists: The abstract and introduction are clear, but the results and discussion assume familiarity with protein design and structural biology concepts. Overall, the manuscript has the potential to be of interest to a broad readership, but the technical and interpretive issues must be resolved.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The manuscript addresses an interesting question, but the central claims are not sufficiently supported by the data as presented. Major revisions are required to address the concerns above, particularly the classifier validation, the proteome-wide analysis, and the experimental data presentation. If these issues are resolved, the manuscript could be suitable for publication in a specialized journal, though it may not reach the broad impact expected of a Nature-style publication.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "de novo proteins represent only a small proportion of protein space" is not directly supported by the data.</li>
+<li>The claim that the classifier can reliably identify de novo-like proteins in natural proteomes is not established given the modest performance on the PDA benchmark and the lack of validation on predicted structures.</li>
+<li>The claim that archaea are enriched in de novo-like proteins due to phylogenetic distance or environmental adaptation is correlational and does not establish causation.</li>
+<li>The experimental characterization of eight proteins is referenced but not presented in sufficient detail to verify the claim that they possess de novo-like properties.</li>
+<li>The statement that "protein design yet has to uncover more complex topologies and functions" is speculative and not a direct conclusion of the study.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

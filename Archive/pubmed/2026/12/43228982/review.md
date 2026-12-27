@@ -1,0 +1,79 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no access to methods, figures, tables, or supplementary materials
+- **Shared manuscript claim summary** The authors report a computational structural analysis of Schistosoma mansoni integrins, identifying Smbeta1 as a conserved beta-integrin orthologue and four divergent alpha subunits. Using AlphaFold3, RoseTTAFold, and trRosetta predictions, they propose Smalpha1/Smbeta1 as the leading heterodimer candidate based on an integrated benchmarking framework. Ligand-challenge modelling and molecular dynamics simulations suggest that Smalpha1/Smbeta1 can engage RGD-containing peptides in a manner resembling human alpha5beta1, with MM/GBSA energetics favouring RGD over RGE. An exploratory STRING analysis places Smbeta1 in a predicted adhesome-like network.
+- **Visible evidence base** Abstract text only; no figures, tables, methods details, or supplementary data provided
+- **Missing materials affecting confidence** Full methods, structural prediction confidence metrics, benchmarking scores, MD simulation parameters and convergence criteria, MM/GBSA error estimates, STRING network details, and all figures/tables
+
+## Reviewer
+- **Overall assessment** The abstract presents a plausible computational pipeline for evaluating integrin heterodimer candidates in S. mansoni and for testing RGD compatibility. The logic is coherent and the conclusions are appropriately hedged as providing testable hypotheses. However, the abstract alone does not permit verification of the structural modelling quality, the benchmarking framework, or the statistical robustness of the MD and MM/GBSA results. The central claim that Smalpha1/Smbeta1 is the leading candidate rests on criteria that are described only at a high level, and the evidence for RGD-specific engagement is presented without quantitative detail. The work is potentially of interest to the parasitology and integrin biology communities, but the case is not fully established from the supplied material.
+- **Who would be interested in the results, and why** Researchers studying schistosome biology and vaccine or drug development would be interested in the identification of a candidate integrin heterodimer that may mediate host-parasite interactions. The integrin signalling and structural biology community would be interested in the application of AlphaFold3 and related tools to a non-model organism and in the proposed benchmarking framework for heterodimer selection. Computational biologists developing or applying protein-protein interaction prediction and validation pipelines may also find the integrated approach relevant.
+- **Major strengths** The study addresses a genuine gap in understanding schistosome integrin structure and ligand compatibility. The use of multiple structure prediction tools and an integrated benchmarking framework is a reasonable strategy to mitigate individual model uncertainties. The inclusion of MD simulations and MM/GBSA free energy estimates adds a dynamic dimension beyond static structural analysis. The authors appropriately frame the conclusions as hypotheses for experimental testing rather than definitive biological findings.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that Smalpha1/Smbeta1 is the leading heterodimer candidate based on an integrated structural benchmarking framework.
+  - **Evidence pointer** Abstract, Results section; specific benchmarking criteria mentioned but no quantitative results provided
+  - **Concern** The abstract states that a framework incorporating fold conservation, stereochemical and backbone quality, VoroMQA/Voronoi packing, interface architecture, buried surface area, and interface-context analyses prioritized Smalpha1/Smbeta1, but no scores, thresholds, or comparative values are given. It is impossible to assess whether the prioritization is robust or whether the differences between candidates are within model uncertainty.
+  - **Why it matters** The central conclusion of the paper depends on the reliability and discriminative power of this benchmarking. Without quantitative evidence, the prioritization could reflect arbitrary weighting or small numerical differences that are not biologically meaningful.
+  - **Resolution test** Provide a table or figure showing the benchmarking scores for all candidate heterodimers across each criterion, with confidence intervals or error estimates where applicable, and a clear statement of the decision rule used to rank candidates.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that Smalpha1/Smbeta1 more readily reproduced the coupled RGD Arg-anchor and MIDAS-centred acidic-residue coordination observed in human alpha5beta1 than Smalpha3/Smbeta1.
+  - **Evidence pointer** Abstract, Results section; ligand-challenge modelling described but no quantitative comparison provided
+  - **Concern** The abstract reports a qualitative difference between Smalpha1/Smbeta1 and Smalpha3/Smbeta1 in reproducing RGD interaction geometry, but no metrics are given. It is unclear how "more readily" was measured, whether this was a single model or multiple replicates, and whether the difference is statistically distinguishable.
+  - **Why it matters** The distinction between the two candidate heterodimers is a key result that supports the prioritization. If the difference is marginal or based on a single model, the conclusion is fragile.
+  - **Resolution test** Provide quantitative interaction geometry measures such as Arg-anchor distances, MIDAS coordination angles, or interaction energies for both heterodimers across multiple models, with statistical comparison.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** The claim that MD trajectories show canonical RGD remaining in a restricted conformational regime while RGE undergoes greater displacement and mobility, and that MM/GBSA supports more favourable energetics for RGD.
+  - **Evidence pointer** Abstract, Results section; 100- and 200-ns trajectories and MM/GBSA analysis mentioned without quantitative outcomes
+  - **Concern** No numerical results from the MD simulations or MM/GBSA calculations are reported. There is no information on force field parameters, solvent model, temperature/pressure coupling, equilibration protocol, or convergence assessment. MM/GBSA results are known to be sensitive to the choice of internal dielectric constant and entropy treatment, and no error estimates are given.
+  - **Why it matters** The dynamic and energetic evidence is a major pillar of the RGD compatibility claim. Without quantitative data and methodological detail, the results cannot be evaluated or reproduced.
+  - **Resolution test** Report RMSD and RMSF values for RGD and RGE over the trajectories, ligand displacement time series, MM/GBSA energy components with standard deviations across frames, and a description of the simulation and analysis protocols.
+  - **Concern ID** R1-M4
+  - **Severity** Major
+  - **Blocking** No
+  - **Axis** Originality and scientific importance
+  - **Claim pointer** The claim that the combined analyses support Smalpha1/Smbeta1 as a structurally plausible S. mansoni integrin candidate compatible with RGD engagement.
+  - **Evidence pointer** Abstract, Conclusion section
+  - **Concern** The abstract does not discuss how these findings relate to existing experimental or computational studies of schistosome integrins or to the broader integrin literature. The novelty is implied but not contextualized. It is unclear whether the proposed candidate has been previously suggested or whether the RGD compatibility is a new finding.
+  - **Why it matters** For a broad readership, the significance of the work depends on what is new relative to prior knowledge. Without this context, the importance of the claim is difficult to gauge.
+  - **Resolution test** Add a brief comparison with prior studies on schistosome integrins and a statement of what specific new insight this work provides.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract, Background and Results sections
+  - **Evidence pointer** Abstract text
+  - **Issue** Terms such as MIDAS, ADMIDAS, SyMBS, VoroMQA, and MM/GBSA are used without definition or brief explanation. A reader outside the integrin structural biology field may struggle to follow the logic.
+  - **Required correction** Provide brief parenthetical explanations for these terms at first use, or add a short glossary in the main text.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract, Results section
+  - **Evidence pointer** Abstract text
+  - **Issue** The abstract states that AlphaFold3, RoseTTAFold, and trRosetta were used, but does not indicate whether the models agreed or whether discrepancies were resolved. Model disagreement could affect the reliability of the structural conclusions.
+  - **Required correction** Add a sentence summarizing model agreement or the approach used to reconcile differences.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Interdisciplinary readership
+  - **Affected element** Abstract, Results section
+  - **Evidence pointer** Abstract text
+  - **Issue** The STRING analysis is described as exploratory, but its relevance to the main structural claims is not explained. The connection between the predicted network and the RGD compatibility findings is unclear.
+  - **Required correction** Clarify how the STRING network supports or extends the structural conclusions, or state that it is a preliminary observation independent of the main claims.
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3. These concerns relate to the absence of quantitative evidence and methodological detail for the benchmarking, ligand modelling, and MD/MM/GBSA analyses, which are the core pillars of the paper's conclusions.
+- **Assessment against Nature-style criteria** Originality: The application of advanced structure prediction to schistosome integrins is a reasonable extension of existing methods, but the abstract does not demonstrate a conceptually novel approach or a surprising finding. Scientific importance: The identification of a candidate integrin heterodimer in a major human parasite has potential translational relevance, but the significance is not yet established without experimental validation or clear differentiation from prior work. Interdisciplinary readership: The topic bridges parasitology, structural biology, and computational biology, but the abstract is written in a way that may be dense for nonspecialists. Technical soundness: The use of multiple prediction tools and MD simulations is methodologically sound in principle, but the absence of quantitative results and protocol details prevents verification. Readability for nonspecialists: The abstract is generally clear in structure but uses field-specific jargon without explanation.
+
+## Risk / unsupported claims
+- The prioritization of Smalpha1/Smbeta1 as the leading heterodimer candidate is unsupported without quantitative benchmarking scores.
+- The claim that Smalpha1/Smbeta1 reproduces RGD coordination more readily than Smalpha3/Smbeta1 is unsupported without quantitative comparison.
+- The MD and MM/GBSA results supporting RGD over RGE are unsupported without numerical data and methodological detail.
+- The STRING-based predicted network is presented as exploratory and is not assessable from the abstract.
+- The overall conclusion that Smalpha1/Smbeta1 is a structurally plausible RGD-compatible receptor is not fully established from the provided evidence, though it is a reasonable hypothesis.

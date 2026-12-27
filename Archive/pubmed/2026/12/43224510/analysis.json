@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43224510",
+  "title": "InSiteDTA: complex-free drug-target affinity prediction with internal binding site detection.",
+  "authors": "Lee, Hawon; Jeon, Minji",
+  "journal": "Journal of cheminformatics",
+  "published_date": "2026-12-22",
+  "window": {
+    "start": "2026-12-20",
+    "end": "2026-12-26"
+  },
+  "score": 7,
+  "one_liner_zh": "该文提出一种基于Swin UNETR的无复合物药物-靶标亲和力预测模型，内部预测结合位点，虽以配体-蛋白亲和力为核心，但涉及蛋白结构建模与AI方法，对蛋白结构计算有借鉴意义。",
+  "abstract": "Accurate prediction of protein-ligand binding affinity is essential for drug discovery, yet existing structure-based methods face key limitations under realistic conditions. Complex-based approaches require molecular docking to generate protein-ligand complex structures, making their performance sensitive to docking accuracy. Complex-free methods avoid docking by taking the binding site and ligand as separate inputs. However, binding sites are unknown for novel protein-ligand pairs in practice, and inaccurate predictions from external pocket detection tools degrade affinity prediction performance. We present InSiteDTA, a Swin UNETR-based binding affinity prediction model that addresses these limitations through two complementary features. First, InSiteDTA is complex-free, taking 3D voxelized protein structures and ligand molecular graphs as separate inputs, thereby eliminating the need for docking. Second, the model internally predicts ligand-specific binding sites, removing dependence on external pocket detection methods. Training on the leakage-controlled PDBbind CleanSplit, we evaluated InSiteDTA against six baselines across four scenarios ranging from idealized crystal structures to fully predicted structural inputs. While most baselines degraded progressively as structural uncertainty increased, InSiteDTA sustained a Pearson correlation of 0.780 across the crystal, redocked, and predicted-pocket scenarios and 0.731 under fully predicted structures, where the best crystal-scenario baseline fell from 0.820 to 0.50. InSiteDTA also outperformed existing binding site detection methods, and interpretability analyses suggest that the model captures ligand-dependent spatial interaction signals, including at an allosteric site. These results establish InSiteDTA as a robust and practical framework for binding affinity prediction under real-world structural uncertainties. The source code and data are available at https://github.com/KU-MedAI/InSiteDTA .",
+  "abstract_zh": "蛋白质-配体结合亲和力的准确预测对药物发现至关重要，然而现有基于结构的方法在现实条件下面临关键局限性。基于复合物的方法需要分子对接来生成蛋白质-配体复合物结构，使其性能对对接精度敏感。无复合物方法通过将结合位点和配体作为独立输入来避免对接。然而，在实践中，新型蛋白质-配体对的结合位点未知，外部口袋检测工具的不准确预测会降低亲和力预测性能。我们提出InSiteDTA，一种基于Swin UNETR的结合亲和力预测模型，通过两个互补特征解决这些局限性。首先，InSiteDTA是无复合物的，将3D体素化蛋白质结构和配体分子图作为独立输入，从而消除对接需求。其次，模型内部预测配体特异性结合位点，去除对外部口袋检测方法的依赖。在泄漏控制的PDBbind CleanSplit上训练，我们在四种场景下（从理想化晶体结构到完全预测的结构输入）将InSiteDTA与六个基线进行比较。随着结构不确定性增加，大多数基线性能逐渐下降，而InSiteDTA在晶体、重新对接和预测口袋场景中维持了0.780的Pearson相关系数，在完全预测结构下为0.731，而最佳晶体场景基线从0.820降至0.50。InSiteDTA还优于现有结合位点检测方法，可解释性分析表明模型捕获了配体依赖性空间相互作用信号，包括在变构位点处。这些结果确立了InSiteDTA作为在现实世界结构不确定性下进行结合亲和力预测的稳健且实用框架。源代码和数据可在https://github.com/KU-MedAI/InSiteDTA获取。",
+  "has_fulltext": true,
+  "fulltext_source": "pmc",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43224510/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43224510/",
+  "paper_page_path": "papers/pubmed/43224510/index.html"
+}

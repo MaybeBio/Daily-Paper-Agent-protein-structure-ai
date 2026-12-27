@@ -1,0 +1,24 @@
+{
+  "source": "pubmed",
+  "id": "43224529",
+  "title": "Analysis of structural errors in the AlphaFold DB v4 and v6﻿.",
+  "authors": "Bohus, Lukas; Svoboda, Tomas; Schindler, Ondrej",
+  "journal": "Journal of cheminformatics",
+  "published_date": "2026-12-22",
+  "window": {
+    "start": "2026-12-20",
+    "end": "2026-12-26"
+  },
+  "score": 7,
+  "one_liner_zh": "该文分析AlphaFold DB v4和v6预测蛋白结构中的结构错误（冲突和断键），并评估PDB2PQR修复效果，属于蛋白质结构预测结果的质量评估与后处理，方法上使用RDKit和PDB2PQR等计算工具，但缺乏AI或物理模拟方法创新。",
+  "abstract": "3D protein structures predicted using machine-learning techniques have become routinely used in research. One of the major sources of the predicted structures is the AlphaFold DB, providing predictions for over 240 million proteins. For a proper interpretation of predicted protein structures, it is crucial to consider the prediction confidence. Regions with the highest confidence in predicted structures are expected to be modelled with high accuracy and should be suitable for any application that benefits from high accuracy (e.g. characterizing binding sites). Recently (October 2025), a new version of predictions in the AlphaFold DB was released (v6). In this paper, we analyse the number of structural errors in the newest version of predictions (v6) for Swiss-Prot sequences and compare the results with the last major prediction version (v4). In the analysis, we understand structural error as any inconsistency between the set of expected bonds according to the Chemical Component Dictionary (CCD) and the set of bonds actually estimated by the RDKit tool. Thus, we checked both for clashes (cases where atoms which should not be bonded are too close and so a bond between them is estimated) and for broken bonds (cases where atoms which should be bonded are too distant and so no bond between them is estimated). The results show a notable decrease in the number of structural errors, especially in the highest-confidence regions. Within v4, we detected 17﻿ 498 structural errors, including 6﻿ 385 in the highest-confidence regions. Meanwhile, we found 3﻿ 932 in v6, of which 259 were in the regions with the highest confidence. However, the decrease in the number of structural errors in v6 originates in the complete absence of two specific error patterns affecting histidine. In fact, this pair of patterns constituted the majority of structural errors in v4 predictions. At the same time, the number of other structural errors remains essentially the same. Despite the remarkable decline in the number of structural errors, the highest-confidence regions still contain some. Thus, before conducting accuracy-sensitive research, an inspection for structural errors is necessary. In addition, we show that most of the structural errors affecting residue side chains in both prediction versions can be corrected by removing the erroneous atoms and applying the missing-atom reconstruction technique implemented in PDB2PQR, commonly used in the post-processing of experimentally determined protein structures. The best success rates in correcting side-chain structural errors were attained in the highest-confidence regions, amounting to 99.64% for v4 and 87.29% for v6. The overall success rate across all confidence regions for v4 and v6 was 94.90% and 69.01%, respectively.",
+  "abstract_zh": "利用机器学习技术预测的三维蛋白质结构已成为研究中的常规工具。预测结构的主要来源之一是AlphaFold DB，该数据库提供了超过2.4亿个蛋白质的预测结果。为了正确解读预测的蛋白质结构，考虑预测置信度至关重要。预测结构中置信度最高的区域预计会被高精度建模，应适用于任何受益于高精度的应用（例如，表征结合位点）。最近（2025年10月），AlphaFold DB发布了一个新版本的预测结果（v6）。在本文中，我们分析了最新版本预测（v6）中Swiss-Prot序列的结构错误数量，并将结果与上一主要预测版本（v4）进行了比较。在分析中，我们将结构错误理解为根据化学组件字典（Chemical Component Dictionary, CCD）预期的键集合与RDKit工具实际估计的键集合之间的任何不一致。因此，我们同时检查了冲突（即本不应成键的原子过于接近，导致估计出它们之间的键）和断裂键（即本应成键的原子距离过远，导致未估计出它们之间的键）。结果显示，结构错误数量显著减少，尤其是在最高置信度区域。在v4中，我们检测到17,498个结构错误，其中6,385个位于最高置信度区域。而在v6中，我们发现了3,932个错误，其中259个位于最高置信度区域。然而，v6中结构错误数量的减少源于影响组氨酸的两种特定错误模式的完全缺失。事实上，这两种模式构成了v4预测中结构错误的主体。与此同时，其他结构错误的数量基本保持不变。尽管结构错误数量显著下降，最高置信度区域仍包含一些错误。因此，在进行对精度敏感的研究之前，必须检查结构错误。此外，我们表明，在两个预测版本中，影响残基侧链的大部分结构错误可以通过移除错误原子并应用PDB2PQR中实现的缺失原子重建技术来纠正，该技术常用于实验确定的蛋白质结构的后处理。在纠正侧链结构错误方面，最高成功率出现在最高置信度区域，v4为99.64%，v6为87.29%。在所有置信度区域中，v4和v6的总体成功率分别为94.90%和69.01%。",
+  "has_fulltext": true,
+  "fulltext_source": "pmc",
+  "fulltext_path": "fulltext.md",
+  "paper_card_path": "paper-card.md",
+  "review_path": "review.md",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43224529/",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/43224529/",
+  "paper_page_path": "papers/pubmed/43224529/index.html"
+}

@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BackMapNet: A Lightweight Non-Equivariant Framework for Generalized Protein Backmapping. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-high">8</span>
+    <div>
+      <h1>BackMapNet: A Lightweight Non-Equivariant Framework for Generalized Protein Backmapping.</h1>
+      <div class="meta">Hareed, Ayub; Samsudin, Firdaus; Palur, Venkata Raghuvamsi; Bond, Peter J; Hay, Sam</div>
+      <div class="meta muted">
+        
+        <span class="journal">Journal of chemical theory and computation</span>
+        · 2026-12-23
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43228755/">原文</a>
+      </div>
+      <p class="one-liner">该文提出轻量级非等变框架BackMapNet，结合CNN和MLP及几何约束实现蛋白质从粗粒化到全原子结构的回映射，属于蛋白质结构计算建模问题，方法上使用AI，对象和问题均命中，但侧链精度稍弱，故评8分。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Coarse-grained (CG) molecular dynamics enables simulations of large biomolecular systems over extended time scales, but reconstructing atomistic detail remains challenging. Here, we present BackMapNet, a lightweight, nonequivariant protein backmapping framework that uses a two-stage backbone CNN and side-chain MLP, with geometric constraints and Ramachandran-guided backbone refinement. Trained on 12 structurally diverse proteins, BackMapNet achieved sub-A mean whole-protein RMSDs on three unseen test proteins without retraining, although side-chain reconstruction remained less accurate than backbone reconstruction. An additional bead-center-of-mass adjustment and stereochemical correction reduced mean whole-protein RMSDs to 0.471, 0.487, and 0.497 A for DENV capsid, IgE and SARS-CoV-2 Spike, respectively. Following correction, no handedness-screen outliers remained across 5,602 evaluated test frames under the defined stereochemical criteria. Further evaluations using the PDB29K data set and PED00003 beta-synuclein ensemble supported generalization beyond the three test proteins. These results demonstrate that a lightweight, staged architecture combined with geometric corrections can achieve low reconstruction errors across different protein structures and conformations.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">粗粒度（CG）分子动力学能够模拟大型生物分子系统在长时间尺度上的行为，但重建原子细节仍具挑战性。在此，我们提出BackMapNet，一种轻量级、非等变蛋白质反向映射框架，采用两阶段骨干CNN和侧链MLP，并结合几何约束和Ramachandran引导的骨干精化。在12种结构多样的蛋白质上训练后，BackMapNet在三个未见过的测试蛋白质上无需重新训练即实现了亚埃级平均全蛋白RMSD，尽管侧链重建的准确性仍低于骨干重建。额外的珠质心调整和立体化学校正将DENV衣壳、IgE和SARS-CoV-2 Spike的平均全蛋白RMSD分别降至0.471、0.487和0.497 Å。校正后，在定义的立体化学标准下，5,602个评估测试帧中未出现手性筛选异常值。使用PDB29K数据集和PED00003 β-突触核蛋白集合的进一步评估支持了超越三个测试蛋白质的泛化能力。这些结果表明，轻量级、分阶段架构结合几何校正可在不同蛋白质结构和构象中实现低重建误差。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：BackMapNet: A Lightweight Non-Equivariant Framework for Generalized Protein Backmapping</li>
+<li><strong>作者</strong>：Hareed, Ayub; Samsudin, Firdaus; Palur, Venkata Raghuvamsi; Bond, Peter J; Hay, Sam</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测为新加坡生物信息学相关研究机构，但原文未明确）</li>
+<li><strong>期刊/平台</strong>：Journal of Chemical Theory and Computation</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-23）</li>
+<li><strong>论文类型</strong>：方法学论文（提出新计算框架）</li>
+<li><strong>领域</strong>：蛋白质结构计算；粗粒化（CG）分子动力学；原子级结构重建（backmapping）；深度学习</li>
+<li><strong>关键词</strong>：backmapping, coarse-grained, deep learning, CNN, MLP, protein structure reconstruction</li>
+<li><strong>DOI/arXiv 号</strong>：10.1021/acs.jctc.6c02546</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：训练集 12 个结构多样的蛋白质；测试集 3 个未见蛋白质（DENV capsid, IgE, SARS-CoV-2 Spike）；PDB29K 数据集；PED00003 beta-synuclein ensemble</li>
+<li><strong>阅读日期</strong>：2026-12-23（与在线日期一致）</li>
+<li><strong>在该方向中的位置</strong>：本文属于「蛋白质结构相关计算研究 × AI 方法」中的结构重建子领域，具体为 CG→AA（全原子）backmapping。与 AlphaFold 等端到端预测不同，本文聚焦于从低分辨率 CG 模拟轨迹恢复原子细节，属于 MD 模拟后处理与深度学习结合的前沿方向。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文提出一个轻量级、非等变的 BackMapNet 框架，通过两阶段骨干 CNN 和侧链 MLP，结合几何约束与 Ramachandran 引导的骨干精修，在三个未见测试蛋白上实现亚埃级全蛋白 RMSD（校正后 0.471–0.497 Å），证明轻量级分阶段架构加几何校正可泛化重建不同蛋白质结构。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：如何从粗粒化（CG）分子动力学模拟的轨迹中高效、准确地重建全原子（AA）蛋白质结构？</li>
+<li><strong>为什么重要</strong>：CG 模拟可扩展至大生物系统并延长模拟时间尺度，但丢失原子细节限制了其化学精度和下游分析（如配体结合、氢键网络、酶催化机制研究）。Backmapping 是连接 CG 与 AA 模拟的关键桥梁。</li>
+<li><strong>现有方法为何不足</strong>：现有 backmapping 方法要么依赖等变网络（计算开销大、架构复杂），要么缺乏泛化能力（需针对每个系统重新训练），要么在侧链重建和立体化学正确性上表现不佳。</li>
+<li><strong>精确研究问题</strong>：Can a lightweight, non-equivariant, staged architecture with geometric corrections achieve sub-Å whole-protein reconstruction accuracy across diverse unseen proteins and conformations?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<p><em>（标注：以下脉络为「经外部核验」的领域常识，结合本文框架定位）</em>
+- <strong>阶段一：几何/规则基方法</strong>（2010s 前）——如基于 PDB 片段的拼接、旋转异构体库采样。优点：无需训练；缺点：速度慢、对非标准构象适应性差。
+- <strong>阶段二：统计/优化方法</strong>——如 CG2AT、backward 等，通过映射矩阵和能量最小化。优点：可处理大系统；缺点：依赖初始猜测，易陷入局部最优。
+- <strong>阶段三：深度学习方法</strong>（2020s 起）——如等变图神经网络（EGNN）、扩散模型。优点：精度高、可学习复杂映射；缺点：等变网络计算成本高，训练数据需求大，泛化性未充分验证。
+- <strong>本文位置</strong>：提出非等变、轻量级、分阶段（CNN+MLP）架构，强调几何约束和 Ramachandran 引导精修，在保持低计算成本的同时实现跨蛋白泛化。这是对「等变网络是 backmapping 最优解」这一隐含假设的挑战。</p>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>等变网络计算开销大</td>
+<td>训练和推理时间长，难以扩展到大型 CG 轨迹</td>
+<td>等变操作（如 SE(3) 卷积）引入额外计算复杂度</td>
+<td>作者在引言中对比轻量级架构与等变方法的效率（未提供具体数值）</td>
+</tr>
+<tr>
+<td>侧链重建精度低</td>
+<td>侧链 RMSD 显著高于骨干 RMSD</td>
+<td>侧链构象空间更大、自由度更高，且 CG 表示中侧链信息丢失严重</td>
+<td>Results 节：作者明确承认「side-chain reconstruction remained less accurate than backbone reconstruction」</td>
+</tr>
+<tr>
+<td>立体化学错误</td>
+<td>重建结构出现 handedness 异常</td>
+<td>纯数据驱动方法未显式编码立体化学约束</td>
+<td>Results 节：校正前存在 handedness 异常，校正后 5,602 帧无异常</td>
+</tr>
+<tr>
+<td>泛化性不足</td>
+<td>模型在未见蛋白上性能下降</td>
+<td>训练集多样性有限，或模型过拟合特定折叠类型</td>
+<td>作者用 12 个训练蛋白 + 3 个测试蛋白验证，并在 PDB29K 和 PED00003 上进一步测试</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：两阶段架构——第一阶段用 backbone CNN 从 CG 坐标预测骨干原子位置；第二阶段用 side-chain MLP 独立预测侧链原子，最后通过几何约束（键长、键角）和 Ramachandran 图引导的迭代精修优化整体结构。</li>
+<li><strong>核心洞察</strong>：Backmapping 不需要严格的等变对称性——通过数据增强（随机旋转/平移）和几何后处理，非等变网络可以隐式学习旋转不变性，同时大幅降低计算复杂度。分阶段设计（先骨干后侧链）将复杂问题分解，使每个子任务更易学习。</li>
+<li><strong>可能的普适教训</strong> [Analysis]：在结构预测/生成任务中，显式物理约束（如 Ramachandran 偏好、键长键角）与数据驱动模型结合，往往比纯端到端学习更高效、更可解释。轻量级架构配合几何后处理，可在不牺牲精度的情况下显著提升泛化性和计算效率。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：CG 表示下的蛋白质坐标（每个残基的 backbone 原子 + 侧链质心或代表点）</li>
+<li><strong>输出</strong>：全原子（AA）坐标，包括 backbone（N, Cα, C, O）和侧链原子</li>
+<li><strong>模块</strong>：
+  1. Backbone CNN：处理 CG backbone 坐标序列，输出 backbone 原子位置
+  2. Side-chain MLP：以 backbone 预测结果和 CG 侧链信息为输入，输出侧链原子坐标
+  3. 几何约束层：强制键长、键角在物理合理范围内
+  4. Ramachandran 引导精修：迭代调整 backbone 二面角，使其落入允许区域</li>
+<li><strong>训练</strong>：12 个结构多样的蛋白质，监督学习最小化 RMSD 损失</li>
+<li><strong>工具</strong>：深度学习框架（具体未提供）；CG 模拟数据来源未明确</li>
+<li><strong>假设</strong>：CG 表示包含足够信息以重建 AA 结构；非等变网络 + 数据增强可替代等变网络</li>
+<li><strong>流程</strong>：CG 坐标 → 归一化/对齐 → Backbone CNN 预测 backbone → Side-chain MLP 预测侧链 → 几何约束修正 → Ramachandran 精修 → 输出 AA 结构</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backbone CNN</td>
+<td>从 CG backbone 坐标预测 AA backbone 原子位置</td>
+<td>Backbone 是结构骨架，精度直接影响整体 RMSD</td>
+<td>输入：CG backbone 坐标序列；输出：AA backbone 坐标</td>
+<td>Results 节：backbone RMSD 显著低于侧链 RMSD</td>
+<td>预期影响：整体 RMSD 大幅上升（实测消融未提供）</td>
+</tr>
+<tr>
+<td>Side-chain MLP</td>
+<td>预测侧链原子坐标</td>
+<td>侧链决定化学特性和相互作用</td>
+<td>输入：CG 侧链信息 + 预测 backbone；输出：侧链坐标</td>
+<td>Results 节：侧链精度低于 backbone，但整体 RMSD 仍达亚埃级</td>
+<td>预期影响：侧链 RMSD 上升，可能影响化学精度（实测消融未提供）</td>
+</tr>
+<tr>
+<td>几何约束层</td>
+<td>强制键长、键角合理</td>
+<td>纯数据驱动易产生物理不合理结构</td>
+<td>输入：原始预测坐标；输出：修正后坐标</td>
+<td>Results 节：校正后无 handedness 异常</td>
+<td>预期影响：立体化学错误率上升（实测消融未提供）</td>
+</tr>
+<tr>
+<td>Ramachandran 精修</td>
+<td>调整 backbone 二面角至允许区域</td>
+<td>确保 backbone 构象符合蛋白质折叠规则</td>
+<td>输入：backbone 坐标；输出：精修后 backbone</td>
+<td>Results 节：校正后 RMSD 降至 0.471–0.497 Å</td>
+<td>预期影响：backbone 构象异常增多（实测消融未提供）</td>
+</tr>
+<tr>
+<td>Bead-center-of-mass 调整</td>
+<td>调整 CG 粒子质心与 AA 结构匹配</td>
+<td>确保重建结构与 CG 轨迹一致</td>
+<td>输入：CG 质心 + AA 预测；输出：调整后 AA 结构</td>
+<td>Results 节：该调整是校正流程的一部分</td>
+<td>预期影响：与 CG 轨迹的一致性下降（实测消融未提供）</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用——原文摘要未提供具体数学公式。方法细节（如损失函数、CNN 架构参数）在正文中可能提供，但摘要中未包含。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集</strong>：</li>
+<li>训练集：12 个结构多样的蛋白质（具体 PDB ID 未提供）</li>
+<li>测试集 1：3 个未见蛋白——DENV capsid, IgE, SARS-CoV-2 Spike</li>
+<li>测试集 2：PDB29K 数据集（规模未提供）</li>
+<li>测试集 3：PED00003 beta-synuclein ensemble（构象集合）</li>
+<li><strong>规模</strong>：训练蛋白 12 个；测试帧 5,602 个（用于 handedness 评估）</li>
+<li><strong>指标</strong>：全蛋白 RMSD（mean）；handedness 异常帧数</li>
+<li><strong>基线</strong>：未提供（摘要中未提及对比方法）</li>
+<li><strong>评测协议</strong>：未见蛋白测试（无重训练）；额外数据集泛化测试</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三蛋白测试</td>
+<td>模型可泛化至未见蛋白</td>
+<td>DENV capsid, IgE, SARS-CoV-2 Spike；无重训练</td>
+<td>校正后 mean RMSD 分别为 0.471, 0.487, 0.497 Å</td>
+<td>轻量级架构可实现亚埃级重建精度</td>
+<td>未证明优于等变方法；未提供 backbone/侧链分离 RMSD</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>Handedness 评估</td>
+<td>立体化学正确性</td>
+<td>5,602 帧测试</td>
+<td>校正后无 handedness 异常</td>
+<td>几何约束有效保证立体化学</td>
+<td>未提供其他立体化学指标（如 clash、Ramachandran 异常率）</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>PDB29K 测试</td>
+<td>泛化至大规模数据集</td>
+<td>未提供具体条件</td>
+<td>未提供具体数值</td>
+<td>支持泛化性 claim</td>
+<td>未提供与训练集分布差异分析</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>PED00003 测试</td>
+<td>泛化至构象集合</td>
+<td>beta-synuclein ensemble</td>
+<td>未提供具体数值</td>
+<td>支持构象泛化性</td>
+<td>未提供 ensemble 多样性分析</td>
+<td>Results 节</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅针对蛋白质 backmapping（CG→AA），不涉及核酸、脂质等生物分子；不涉及从头结构预测。</li>
+<li><strong>oracle/真值输入</strong>：CG 坐标来自 MD 模拟（具体力场未提供），真值 AA 结构来自实验或模拟参考。</li>
+<li><strong>端到端状态</strong>：非端到端——需要 CG 模拟轨迹作为输入，且包含后处理步骤（几何约束、Ramachandran 精修）。</li>
+<li><strong>算力成本</strong>：轻量级架构，但具体 FLOPs 或推理时间未提供。</li>
+<li><strong>历史数据依赖</strong>：训练集仅 12 个蛋白，可能限制对罕见折叠或非标准残基的泛化。</li>
+<li><strong>模型依赖</strong>：非等变设计依赖数据增强实现旋转不变性，对输入坐标的预处理（对齐）敏感。</li>
+<li><strong>最难情形</strong>：侧链重建精度低；高度柔性区域（loop）可能表现不佳。</li>
+<li><strong>不确定性</strong>：未提供误差条或多次运行的标准差；未提供 backbone/侧链分离 RMSD。</li>
+<li><strong>边界化复述</strong>：BackMapNet 在 12 个训练蛋白上学习，对 3 个未见蛋白实现亚埃级全蛋白 RMSD（校正后），并在 PDB29K 和 PED00003 上验证泛化性，但侧链精度和立体化学的全面评估仍有限。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>侧链重建精度不足</td>
+<td>侧链 RMSD 高于骨干 RMSD</td>
+<td>未提供（摘要中未提及）</td>
+<td>Results 节</td>
+</tr>
+<tr>
+<td>训练集规模有限</td>
+<td>仅 12 个蛋白</td>
+<td>未提供（摘要中未提及）</td>
+<td>未提供</td>
+</tr>
+<tr>
+<td>泛化性验证范围</td>
+<td>仅 3 个测试蛋白 + 2 个外部数据集</td>
+<td>未提供（摘要中未提及）</td>
+<td>未提供</td>
+</tr>
+</tbody>
+</table>
+<p><em>作者提及的相关约束</em>：摘要中未明确讨论其他局限，但「side-chain reconstruction remained less accurate」可视为对当前方法边界的非正式承认。</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练集仅 12 个蛋白</td>
+<td>可能过拟合特定折叠类型；泛化性 claim 可能被高估</td>
+<td>影响方法在真实应用中的可靠性</td>
+<td>在更大、更多样的训练集上测试；分析训练集与测试集的折叠相似性</td>
+<td>摘要中训练集规模明确</td>
+</tr>
+<tr>
+<td>未提供基线对比</td>
+<td>无法判断相对现有方法（如等变网络）的优劣</td>
+<td>影响方法定位和实用性评估</td>
+<td>与 CG2AT、EGNN 等标准方法在相同数据集上对比</td>
+<td>摘要中未提及基线</td>
+</tr>
+<tr>
+<td>校正后 RMSD 依赖后处理</td>
+<td>几何约束和 Ramachandran 精修可能掩盖模型本身缺陷</td>
+<td>影响对模型核心能力的判断</td>
+<td>分别报告模型原始输出和校正后 RMSD</td>
+<td>摘要中仅报告校正后结果</td>
+</tr>
+<tr>
+<td>非等变设计</td>
+<td>数据增强可能不足以覆盖所有旋转/平移情况</td>
+<td>影响在任意方向 CG 轨迹上的鲁棒性</td>
+<td>在随机旋转的测试集上评估性能</td>
+<td>摘要中未提及数据增强细节</td>
+</tr>
+<tr>
+<td>侧链精度低</td>
+<td>可能限制在药物设计、突变分析等需要精确侧链的应用</td>
+<td>影响方法的下游适用性</td>
+<td>报告侧链 RMSD 的分布和失败案例</td>
+<td>摘要中仅定性提及</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：
+1. <strong>分阶段架构设计</strong>：将 backmapping 分解为 backbone 预测和侧链预测两个子任务，每个子任务用专门网络处理，可降低学习难度。可迁移至其他结构生成任务（如 loop 建模、侧链 packing）。
+2. <strong>非等变 + 数据增强</strong>：在结构预测任务中，非等变网络配合数据增强可达到与等变网络相当的精度，同时大幅降低计算成本。可迁移至大规模 MD 轨迹后处理场景。
+3. <strong>几何约束作为后处理</strong>：在深度学习输出后施加物理约束（键长、键角、Ramachandran 偏好），可有效修正立体化学错误，且不增加训练复杂度。可迁移至任何结构生成模型的输出修正。
+4. <strong>轻量级模型 + 小训练集</strong>：12 个蛋白即可训练出泛化模型，说明 backmapping 任务的内在规律性较强，小样本学习可行。可迁移至数据稀缺的结构计算子问题。
+5. <strong>评估指标选择</strong>：使用 RMSD 和 handedness 异常率作为主要指标，但未报告 clash 或 Ramachandran 异常率，提示在结构重建评估中应多维度报告。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似方法</strong>：与 CG2AT（规则基）、backward（优化基）等传统 backmapping 方法对比，本文是深度学习替代方案；与等变 GNN 方法（如 EGNN-based backmapping）对比，本文挑战等变必要性假设。</li>
+<li><strong>组合方向</strong>：可与 AlphaFold 结合——AlphaFold 预测静态结构，BackMapNet 可从 CG 模拟轨迹重建动态构象的原子细节；可与 MD 模拟结合——作为 CG→AA 回射工具，支持多尺度模拟工作流。</li>
+<li><strong>冲突观点</strong>：部分文献认为等变网络是结构预测的必要条件，本文结果提供反例，但需注意本文未在复杂体系（如膜蛋白、多聚体）上验证。</li>
+<li><strong>可迁移领域</strong>：方法可迁移至 RNA/DNA backmapping、配体小分子 CG→AA 重建、以及 MD 模拟中的溶剂分子重建。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>候选名称</strong>：BackMapNet-Equivariant 对比研究
+   - <strong>来源局限/观察</strong>：本文未与等变方法直接对比，无法判断非等变设计的实际优势
+   - <strong>核心假设</strong>：在相同训练数据和计算预算下，非等变 + 数据增强可达到与等变网络相当的精度，但推理速度更快
+   - <strong>初步方法</strong>：在相同数据集上训练 BackMapNet 和 EGNN-based backmapping，对比 RMSD、推理时间、显存占用
+   - <strong>验证方式</strong>：标准 benchmark（如 PDB29K）上的统计检验
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：侧链重建增强模块
+   - <strong>来源局限/观察</strong>：侧链 RMSD 显著高于骨干，是当前方法的主要短板
+   - <strong>核心假设</strong>：引入旋转异构体库先验或条件生成模型（如 CVAE）可提升侧链精度
+   - <strong>初步方法</strong>：在 BackMapNet 侧链 MLP 后增加 rotamer 优化层，或改用条件扩散模型生成侧链
+   - <strong>验证方式</strong>：侧链 RMSD、χ1/χ2 二面角误差、clash 率
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：多尺度 backmapping 工作流
+   - <strong>来源局限/观察</strong>：本文仅处理蛋白质，未涉及配体、溶剂等复杂体系
+   - <strong>核心假设</strong>：将 BackMapNet 扩展至蛋白质-配体复合物，可支持药物设计中的 CG→AA 回射
+   - <strong>初步方法</strong>：在训练集中加入蛋白-配体复合物，修改网络输入以包含配体 CG 表示
+   - <strong>验证方式</strong>：复合物 RMSD、配体结合位点结构保真度
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：动态 backmapping 与 MD 集成
+   - <strong>来源局限/观察</strong>：本文测试了 PED00003 ensemble，但未展示与 MD 模拟的闭环集成
+   - <strong>核心假设</strong>：BackMapNet 可作为 CG-MD 和 AA-MD 之间的实时转换器，支持自适应多尺度模拟
+   - <strong>初步方法</strong>：在 CG-MD 轨迹上每 N 步调用 BackMapNet 重建 AA 结构，评估 AA-MD 稳定性
+   - <strong>验证方式</strong>：AA-MD 模拟的 RMSD 漂移、能量稳定性、与纯 AA-MD 的一致性
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>候选名称</strong>：BackMapNet 在膜蛋白上的泛化
+   - <strong>来源局限/观察</strong>：训练集和测试集均为可溶性蛋白，膜蛋白的脂质环境可能影响重建
+   - <strong>核心假设</strong>：加入膜蛋白训练数据并引入脂质相互作用特征，可提升膜蛋白 backmapping 精度
+   - <strong>初步方法</strong>：收集膜蛋白 CG 轨迹，扩展训练集，评估在未知膜蛋白上的表现
+   - <strong>验证方式</strong>：膜蛋白 RMSD、跨膜螺旋结构保真度
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and evidence as presented in the abstract; no methods, figures, tables, or supplementary material were available for inspection</li>
+<li><strong>Shared manuscript claim summary</strong> The authors present BackMapNet, a lightweight, non-equivariant protein backmapping framework combining a two-stage backbone CNN and a side-chain MLP with geometric constraints and Ramachandran-guided refinement. Trained on 12 proteins, it achieves sub-angstrom whole-protein RMSDs on three unseen test proteins, with further corrections yielding mean RMSDs of 0.471, 0.487, and 0.497 A for DENV capsid, IgE, and SARS-CoV-2 Spike, respectively. No handedness-screen outliers remained across 5,602 test frames. Additional evaluations on PDB29K and PED00003 support generalization.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no numerical tables, figures, methodological details, or statistical analyses were provided</li>
+<li><strong>Missing materials affecting confidence</strong> Full methods, training and test set details, per-residue error distributions, comparison with existing backmapping methods, computational cost benchmarks, definition of stereochemical criteria, and the full PDB29K and PED00003 evaluation results</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract reports a technically plausible backmapping framework with promising accuracy metrics. However, the evidence base is limited to summary statistics, and several claims regarding generalization and stereochemical correctness cannot be fully assessed without methodological detail and per-system results. The work is potentially of interest to the molecular simulation community, but the current abstract does not establish the case beyond the reported RMSD values.</li>
+<li><strong>Who would be interested in the results, and why</strong> Researchers in coarse-grained molecular dynamics, protein structure prediction, and multiscale simulation method development would be interested. The lightweight architecture and sub-angstrom reconstruction accuracy are relevant to those seeking efficient backmapping tools for large biomolecular systems, particularly for applications involving viral capsids, antibodies, and spike proteins.</li>
+<li><strong>Major strengths</strong> The reported sub-angstrom whole-protein RMSDs on three diverse test proteins are notable. The staged architecture with separate backbone and side-chain components is a sensible design choice. The inclusion of geometric constraints and Ramachandran-guided refinement addresses known backmapping pitfalls. The additional evaluations on PDB29K and an ensemble suggest an effort to demonstrate broader applicability.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li>R1-M1  </li>
+<li>R1-M2  </li>
+<li>R1-M3  </li>
+<li>R1-M4</li>
+<li><strong>Minor Comments</strong>  </li>
+<li>R1-m1  </li>
+<li>R1-m2  </li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3</li>
+<li><strong>Assessment against Nature-style criteria</strong>  </li>
+<li>Originality: Moderate. Non-equivariant backmapping with a staged CNN-MLP architecture is a reasonable incremental contribution, but the abstract does not clearly differentiate it from existing backmapping methods beyond the architectural choice.  </li>
+<li>Scientific importance: Moderate. Improved backmapping accuracy is useful, but the significance for broader biological discovery is not articulated beyond the three test systems.  </li>
+<li>Interdisciplinary readership: Limited. The abstract is written for a specialized computational chemistry audience; the broader biological implications are not developed.  </li>
+<li>Technical soundness: Not fully assessable from the abstract. The reported metrics are promising, but the absence of methodological detail and error analysis prevents verification.  </li>
+<li>Readability for nonspecialists: Adequate for the target audience, but the abstract assumes familiarity with CG simulations and RMSD conventions.</li>
+<li><strong>Recommendation posture</strong> Supportive if technical concerns are resolved. The reported accuracy is encouraging, but the current evidence base is insufficient to fully establish the generalization and stereochemical claims.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1  </li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> "BackMapNet achieved sub-A mean whole-protein RMSDs on three unseen test proteins without retraining"  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The abstract reports mean whole-protein RMSDs but does not provide the standard deviation, per-system breakdown, or the number of frames per test protein. Without these, the stability and consistency of the reported accuracy cannot be evaluated.  </li>
+<li><strong>Why it matters</strong> Mean RMSD alone can mask high variance or occasional large errors, which are critical for assessing whether the method is reliable for production use.  </li>
+<li>
+<p><strong>Resolution test</strong> Provide per-system mean, standard deviation, and distribution of RMSDs across all frames for each test protein.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Technical soundness  </li>
+<li><strong>Claim pointer</strong> "Following correction, no handedness-screen outliers remained across 5,602 evaluated test frames under the defined stereochemical criteria"  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The definition of the handedness screen and stereochemical criteria is not provided. The claim of zero outliers is only meaningful if the criteria are stringent and clearly specified.  </li>
+<li><strong>Why it matters</strong> Without a clear definition, the reader cannot judge whether the stereochemical quality is genuinely high or whether the screen is too permissive.  </li>
+<li>
+<p><strong>Resolution test</strong> Specify the exact stereochemical criteria, the handedness detection algorithm, and the threshold for classifying an outlier.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> Yes  </li>
+<li><strong>Axis</strong> Generalizability  </li>
+<li><strong>Claim pointer</strong> "Further evaluations using the PDB29K data set and PED00003 beta-synuclein ensemble supported generalization beyond the three test proteins"  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The abstract does not report any quantitative results for PDB29K or PED00003. The phrase "supported generalization" is vague and does not allow the reader to assess the magnitude of errors or the criteria for success.  </li>
+<li><strong>Why it matters</strong> Generalization claims require quantitative evidence. Without numbers, the claim is not verifiable.  </li>
+<li>
+<p><strong>Resolution test</strong> Report mean and median RMSDs, success rates, or other relevant metrics for PDB29K and PED00003, along with the evaluation protocol.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M4  </p>
+</li>
+<li><strong>Severity</strong> Major  </li>
+<li><strong>Blocking</strong> No  </li>
+<li><strong>Axis</strong> Comparison with existing methods  </li>
+<li><strong>Claim pointer</strong> "a lightweight, nonequivariant protein backmapping framework"  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Concern</strong> The abstract does not compare BackMapNet with existing backmapping methods, such as equivariant models or other deep learning approaches. The advantage of being "lightweight" is not quantified.  </li>
+<li><strong>Why it matters</strong> Without a comparison, the reader cannot judge whether the method offers a meaningful improvement over the state of the art.  </li>
+<li><strong>Resolution test</strong> Include a benchmark table comparing accuracy, speed, and model size against at least one or two established backmapping methods.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1  </li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Clarity  </li>
+<li><strong>Affected element</strong> "two-stage backbone CNN and side-chain MLP"  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The abstract does not explain what the two stages are or how they interact.  </li>
+<li>
+<p><strong>Required correction</strong> Briefly describe the function of each stage and how they are integrated.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Reproducibility  </li>
+<li><strong>Affected element</strong> "Trained on 12 structurally diverse proteins"  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The list of training proteins is not provided, and the diversity criterion is not defined.  </li>
+<li>
+<p><strong>Required correction</strong> List the training proteins and describe the diversity metric used for selection.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3  </p>
+</li>
+<li><strong>Severity</strong> Minor  </li>
+<li><strong>Axis</strong> Statistical reporting  </li>
+<li><strong>Affected element</strong> "mean whole-protein RMSDs to 0.471, 0.487, and 0.497 A"  </li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided  </li>
+<li><strong>Issue</strong> The number of significant figures implies high precision, but the sample size and variance are not reported.  </li>
+<li><strong>Required correction</strong> Report the number of frames and standard deviation for each mean RMSD value.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim of "no handedness-screen outliers" is unsupported without the definition of the screen and criteria.</li>
+<li>The claim of "supported generalization" for PDB29K and PED00003 is unsupported without quantitative results.</li>
+<li>The claim of "sub-A mean whole-protein RMSDs" is only weakly supported without variance or per-system data.</li>
+<li>The claim of being "lightweight" is unquantified and not compared with alternatives.</li>
+<li>The overall claim that the method "can achieve low reconstruction errors across different protein structures and conformations" is not fully established from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

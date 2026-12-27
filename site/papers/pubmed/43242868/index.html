@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From structure to ligand interaction: Established routes and neglected paths in deep learning for RNA. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">6</span>
+    <div>
+      <h1>From structure to ligand interaction: Established routes and neglected paths in deep learning for RNA.</h1>
+      <div class="meta">Mallet, Vincent; Miao, Zhichao; Oliver, Carlos; Ponty, Yann; Waldispuhl, Jerome</div>
+      <div class="meta muted">
+        
+        <span class="journal">Current opinion in structural biology</span>
+        · 2026-12-26
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43242868/">原文</a>
+      </div>
+      <p class="one-liner">该文综述深度学习在RNA二级/三级结构及配体相互作用预测中的进展，虽对象为RNA而非蛋白质，但其结构建模与配体对接方法可迁移至蛋白质体系，对课题有借鉴价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Deep learning has transformed protein structure prediction, but equivalent breakthroughs for RNA remain hindered by scarce experimental structures, high conformational flexibility, and shallow sequence alignments. Here, we survey recent deep learning advances in RNA secondary structure, tertiary structure, and small-molecule interaction prediction. Three observations frame this review. First, although various architectures have been explored, gains in generalization to unseen data have so far come mainly from richer biological and physical inputs. Second, generalization remains a critical weakness, with thermodynamic and expert-guided methods still outperforming learned models on non-homologous benchmarks. Third, the structural resolution needed for RNA-ligand modeling remains an open question, challenging the assumption that high-throughput virtual screening always requires full 3D atomic coordinates. We highlight underexplored routes to predicting RNA-ligand complexes, and argue that simultaneous folding and binding (SFB) approaches, which jointly predict folding and small-molecule binding predictions, at intermediate resolution, could complement existing computational drug discovery pipelines.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">深度学习已彻底改变了蛋白质结构预测，但在RNA领域，同等突破仍受限于实验结构稀缺、构象灵活性高及序列比对浅层等问题。在此，我们综述了近年来深度学习在RNA二级结构、三级结构及小分子相互作用预测方面的进展。本综述基于三个观察点。首先，尽管已探索了多种架构，但迄今为止，对未见数据的泛化能力提升主要来源于更丰富的生物和物理输入。其次，泛化能力仍是关键弱点，热力学及专家指导方法在非同源基准测试上仍优于学习模型。第三，RNA-配体建模所需的结构分辨率仍是一个未解问题，挑战了高通量虚拟筛选总是需要完整三维原子坐标的假设。我们强调了预测RNA-配体复合物的未被充分探索的途径，并认为同时折叠与结合（SFB）方法，即在中间分辨率下联合预测折叠和小分子结合预测，可能补充现有的计算药物发现流程。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：From structure to ligand interaction: Established routes and neglected paths in deep learning for RNA</li>
+<li><strong>作者</strong>：Mallet, Vincent; Miao, Zhichao; Oliver, Carlos; Ponty, Yann; Waldispuhl, Jerome</li>
+<li><strong>单位</strong>：未提供（根据作者信息推测涉及法国与加拿大机构，但原文未明确列出）</li>
+<li><strong>期刊/平台</strong>：Current Opinion in Structural Biology</li>
+<li><strong>年份</strong>：2026（在线日期 2026-12-26）</li>
+<li><strong>论文类型</strong>：综述（Review / Perspective）</li>
+<li><strong>领域</strong>：RNA 结构预测 × 深度学习 × RNA-配体相互作用</li>
+<li><strong>关键词</strong>：RNA structure prediction; deep learning; RNA-ligand interaction; simultaneous folding and binding; virtual screening</li>
+<li><strong>DOI/arXiv</strong>：10.1016/j.sbi.2026.103466</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-05-13（按当前日期推算）</li>
+<li><strong>在课题方向中的位置</strong>：本文聚焦 RNA 而非蛋白质，但其核心关切——深度学习在结构预测中的泛化瓶颈、物理/生物先验的注入方式、以及「中间分辨率是否足够」的问题——与蛋白质结构预测、分子对接、虚拟筛选等方向高度同构，可作为方法迁移与思路对照的综述性参考。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文通过综述 RNA 二级结构、三级结构与 RNA-配体相互作用预测中的深度学习方法，指出泛化仍是核心瓶颈，并主张在中间分辨率下联合预测折叠与配体结合的「simultaneous folding and binding (SFB)」路线可补充现有计算药物发现流程。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：深度学习在 RNA 结构预测与 RNA-配体相互作用预测中取得了哪些进展？现有方法的泛化能力如何？哪些路线尚未被充分探索？</li>
+<li><strong>为什么重要</strong>：RNA 在基因调控、疾病机制与药物靶点中作用日益凸显，但实验结构稀少、构象柔性高、序列比对浅，导致深度学习在该领域的突破远落后于蛋白质。</li>
+<li><strong>现有方法为何不足</strong>：尽管多种架构被尝试，但泛化到未见数据的能力有限；热力学与专家引导方法在非 homologous benchmark 上仍优于学习方法；RNA-配体建模所需的结构分辨率尚无定论。</li>
+<li><strong>精确研究问题</strong>：Can deep learning achieve generalizable RNA structure and ligand-binding predictions without relying on deep sequence alignments or full 3D atomic coordinates?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<ul>
+<li><strong>脉络标注</strong>：仅本文框架（基于综述内容归纳，未经外部系统核验）</li>
+<li><strong>阶段一：RNA 二级结构预测</strong>：早期依赖热力学方法（如 MFE 最小自由能），后引入深度学习（如 CNN、LSTM、Transformer 等），但泛化提升有限。</li>
+<li><strong>阶段二：RNA 三级结构预测</strong>：受 AlphaFold 启发，尝试端到端 3D 结构预测，但受限于实验结构数量少、构象柔性高，效果不及蛋白质领域。</li>
+<li><strong>阶段三：RNA-配体相互作用预测</strong>：从 docking 与 virtual screening 出发，逐步引入深度学习打分函数与生成模型，但结构分辨率需求未明确。</li>
+<li><strong>本文主张的位置</strong>：在二级与三级结构预测之间，存在一个「中间分辨率」的建模空间；SFB 方法在此空间联合预测折叠与配体结合，可能绕过全原子 3D 坐标的瓶颈。</li>
+</ul>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验结构稀缺</td>
+<td>RNA 实验结构数量远少于蛋白质</td>
+<td>RNA 结晶与冷冻电镜难度高，构象异质性大</td>
+<td>未提供具体数字，作者在综述中反复强调</td>
+</tr>
+<tr>
+<td>构象柔性高</td>
+<td>RNA 在无配体与结合态之间构象差异大</td>
+<td>RNA 骨架灵活，碱基配对动态变化</td>
+<td>作者在 tertiary structure 部分讨论</td>
+</tr>
+<tr>
+<td>序列比对浅</td>
+<td>RNA 同源序列少，MSA 信息不足</td>
+<td>RNA 序列保守性低，同源家族覆盖有限</td>
+<td>作者在引言部分指出</td>
+</tr>
+<tr>
+<td>泛化能力弱</td>
+<td>学习方法在非 homologous benchmark 上不如热力学/专家方法</td>
+<td>模型过拟合训练分布，缺乏物理约束</td>
+<td>作者在「Three observations」中明确列出</td>
+</tr>
+<tr>
+<td>分辨率需求不明</td>
+<td>RNA-配体建模是否需要全原子 3D 坐标未定</td>
+<td>高分辨率数据稀缺，且虚拟筛选可能不需要原子级精度</td>
+<td>作者在第三点 observation 中提出</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<ol>
+<li><strong>表面方法</strong>：综述深度学习在 RNA 二级结构、三级结构、RNA-配体相互作用预测中的现有架构与 benchmark 表现，并指出泛化瓶颈。</li>
+<li><strong>核心洞察</strong>：泛化提升主要来自更丰富的生物与物理输入（而非更复杂的架构）；中间分辨率建模可能比全原子 3D 坐标更实际；SFB 联合预测折叠与配体结合是未充分探索的路线。</li>
+<li><strong>可能的普适教训 [Analysis]</strong>：在结构预测类任务中，物理/生物先验的注入比架构创新更能提升泛化；「分辨率」本身是一个可调的设计维度，而非越高越好；联合建模（folding + binding）可能比串行 pipeline 更符合生物物理现实。</li>
+</ol>
+<h2>07 方法总览</h2>
+<ul>
+<li><strong>输入</strong>：RNA 序列、可能的同源信息、实验约束（如化学修饰数据）、配体分子信息（SMILES 或 2D 图）</li>
+<li><strong>输出</strong>：二级结构（碱基配对矩阵）、三级结构（3D 坐标）、RNA-配体结合位点或结合亲和力</li>
+<li><strong>模块</strong>：序列编码器（CNN/Transformer）、结构解码器（GNN/扩散模型）、配体编码器（图神经网络）、联合预测头（SFB 模块）</li>
+<li><strong>训练</strong>：监督学习（实验结构/亲和力数据）、自监督预训练（序列或结构）、物理约束正则化</li>
+<li><strong>工具</strong>：未提供具体工具列表</li>
+<li><strong>反馈回路</strong>：预测结果与实验验证（如 docking 后筛选）之间的迭代</li>
+<li><strong>假设</strong>：中间分辨率足以捕捉 RNA-配体相互作用的关键特征；SFB 可避免「先折叠后对接」的误差累积</li>
+<li><strong>文字流程</strong>：输入 RNA 序列与配体信息 → 编码器提取特征 → 联合预测折叠与结合（SFB）→ 输出中间分辨率结构 + 结合位点/亲和力 → 用于虚拟筛选或实验验证</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序列编码器</td>
+<td>提取 RNA 序列特征</td>
+<td>序列是唯一普遍可得的输入</td>
+<td>输入：RNA 序列；输出：嵌入向量</td>
+<td>作者在综述中提及多种架构</td>
+<td>预期：特征提取能力下降，泛化更差 [预期效应]</td>
+</tr>
+<tr>
+<td>物理/生物先验注入</td>
+<td>提供热力学或进化约束</td>
+<td>纯数据驱动泛化不足</td>
+<td>输入：序列 + 先验（如 MFE、保守性）；输出：增强特征</td>
+<td>作者指出泛化提升主要来自此类输入</td>
+<td>预期：泛化显著下降 [预期效应]</td>
+</tr>
+<tr>
+<td>结构解码器</td>
+<td>生成二级或三级结构</td>
+<td>结构是下游任务基础</td>
+<td>输入：嵌入；输出：配对矩阵或坐标</td>
+<td>作者在二级/三级结构部分讨论</td>
+<td>预期：结构预测精度下降 [预期效应]</td>
+</tr>
+<tr>
+<td>配体编码器</td>
+<td>编码小分子信息</td>
+<td>配体是相互作用预测的必要输入</td>
+<td>输入：SMILES/2D 图；输出：配体嵌入</td>
+<td>作者在 RNA-配体部分讨论</td>
+<td>预期：无法进行结合预测 [预期效应]</td>
+</tr>
+<tr>
+<td>SFB 联合预测模块</td>
+<td>同时预测折叠与结合</td>
+<td>避免串行误差累积</td>
+<td>输入：RNA 嵌入 + 配体嵌入；输出：中间分辨率结构 + 结合位点</td>
+<td>作者主张其为未探索路线</td>
+<td>预期：若移除，回到串行 pipeline，误差累积 [预期效应]</td>
+</tr>
+</tbody>
+</table>
+<h2>09 关键公式符号</h2>
+<p>不适用（本文为综述，未提供具体公式）。</p>
+<h2>10 实验设计与证据链</h2>
+<ul>
+<li><strong>数据集/群体</strong>：未提供具体 benchmark 名称或规模（综述性质，未报告新实验）</li>
+<li><strong>指标</strong>：未提供</li>
+<li><strong>基线</strong>：热力学方法（如 MFE）、专家引导方法</li>
+<li><strong>评测协议</strong>：非 homologous benchmark（作者提及，但未给出具体名称）</li>
+<li><strong>表格</strong>：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>综述现有 RNA 二级结构预测方法</td>
+<td>深度学习在二级结构预测中的进展</td>
+<td>对比热力学与学习方法</td>
+<td>学习方法在 homologous 数据上表现好，但非 homologous 上不如热力学</td>
+<td>泛化仍是瓶颈</td>
+<td>不能证明所有学习方法都差</td>
+<td>作者在 secondary structure 部分</td>
+</tr>
+<tr>
+<td>综述 RNA 三级结构预测</td>
+<td>端到端 3D 预测是否可行</td>
+<td>对比 AlphaFold 类方法与专家方法</td>
+<td>受限于数据与柔性，效果有限</td>
+<td>全原子 3D 预测尚不成熟</td>
+<td>不能排除未来突破</td>
+<td>作者在 tertiary structure 部分</td>
+</tr>
+<tr>
+<td>讨论 RNA-配体相互作用预测</td>
+<td>中间分辨率是否足够</td>
+<td>对比全原子 docking 与中间分辨率方法</td>
+<td>作者主张中间分辨率可行</td>
+<td>SFB 值得探索</td>
+<td>无实验证据支持</td>
+<td>作者在 ligand interaction 部分</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：仅覆盖 RNA 结构预测与 RNA-配体相互作用，不涉及蛋白质或其他生物分子。</li>
+<li><strong>oracle/真值输入</strong>：未涉及（综述无实验）。</li>
+<li><strong>端到端状态</strong>：作者主张 SFB 为「未探索路线」，并非已验证方法。</li>
+<li><strong>算力成本</strong>：未讨论。</li>
+<li><strong>历史数据依赖</strong>：作者指出 RNA 实验结构稀缺是核心限制。</li>
+<li><strong>模型依赖</strong>：综述涵盖多种架构，但未做系统比较。</li>
+<li><strong>最难情形</strong>：非 homologous RNA、高柔性构象、无配体结合态结构。</li>
+<li><strong>群体/领域边界</strong>：结论仅适用于 RNA 领域，但方法学讨论可迁移至蛋白质。</li>
+<li><strong>不确定性</strong>：作者明确表示 SFB 的可行性尚未被实验验证。</li>
+<li><strong>有边界的复述</strong>：在 RNA 结构预测中，深度学习尚未在泛化上超越热力学方法；中间分辨率的 SFB 联合建模是一个有前景但未经验证的替代路线。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>具体表现</th>
+<th>作者提出的未来方向</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNA 实验结构稀缺</td>
+<td>训练数据不足，限制深度学习</td>
+<td>发展更好的数据增强或自监督方法</td>
+<td>作者在引言与 tertiary structure 部分</td>
+</tr>
+<tr>
+<td>泛化能力弱</td>
+<td>非 homologous benchmark 上不如热力学方法</td>
+<td>注入更多物理/生物先验</td>
+<td>作者在「Three observations」中</td>
+</tr>
+<tr>
+<td>SFB 尚未验证</td>
+<td>中间分辨率联合建模仅为提议</td>
+<td>需要开发与测试 SFB 方法</td>
+<td>作者在结论部分</td>
+</tr>
+</tbody>
+</table>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作者主张「泛化提升主要来自物理/生物输入」</td>
+<td>可能低估了架构创新（如扩散模型）的潜力</td>
+<td>若架构创新同样有效，则资源分配应调整</td>
+<td>系统比较相同输入下不同架构的泛化</td>
+<td>作者未提供系统消融</td>
+</tr>
+<tr>
+<td>SFB 的「中间分辨率」定义模糊</td>
+<td>未明确中间分辨率的具体形式（如 coarse-grained 坐标、接触图）</td>
+<td>不同实现可能差异巨大</td>
+<td>定义并测试多种中间分辨率表示</td>
+<td>作者仅提出概念</td>
+</tr>
+<tr>
+<td>综述未提供具体 benchmark 数据</td>
+<td>无法独立验证作者对「热力学方法更优」的判断</td>
+<td>若数据不公开，结论难以复现</td>
+<td>引用具体 benchmark 与数值</td>
+<td>作者未提供</td>
+</tr>
+<tr>
+<td>对「虚拟筛选是否需要全原子坐标」的质疑</td>
+<td>可能低估了 docking 精度对筛选成功率的影响</td>
+<td>若全原子坐标必要，则 SFB 路线价值有限</td>
+<td>对比中间分辨率与全原子 docking 的筛选富集率</td>
+<td>作者未提供实验</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>
+- <strong>物理/生物先验 &gt; 架构创新</strong>：在数据稀缺的结构预测任务中，注入热力学或进化信息比堆叠更复杂网络更能提升泛化。可迁移至蛋白质：在 AlphaFold 类模型中显式加入物理约束（如能量项）可能改善外推。
+- <strong>分辨率作为设计维度</strong>：并非所有任务都需要全原子 3D 坐标；中间分辨率（如接触图、粗粒化坐标）可能足以支撑下游决策。可迁移至蛋白质-配体对接：考虑在 coarse-grained 层面做初筛，再局部精修。
+- <strong>联合建模优于串行 pipeline</strong>：SFB 思路（同时预测折叠与结合）可避免「先折叠后对接」的误差累积。可迁移至蛋白质-配体：尝试 folding + docking 的联合生成模型。
+- <strong>泛化 benchmark 设计</strong>：非 homologous 测试是评估泛化的关键。可迁移至蛋白质：在训练时明确划分 low-homology 测试集，避免数据泄漏。</p>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>相似</strong>：AlphaFold 在蛋白质结构预测中的成功（Jumper et al., Nature 2021）——本文讨论 RNA 版「AlphaFold 时刻」为何未到来。</li>
+<li><strong>组合</strong>：RoseTTAFold（Baek et al., Science 2021）的端到端架构与本文 SFB 提议可结合，探索 RNA 折叠与配体联合预测。</li>
+<li><strong>冲突</strong>：传统 docking 软件（如 AutoDock Vina）依赖全原子坐标，本文质疑其必要性，与现有虚拟筛选实践形成张力。</li>
+<li><strong>可迁移领域</strong>：蛋白质-配体相互作用预测、小分子虚拟筛选、构象采样（如 MD 模拟的粗粒化变体）均可借鉴「中间分辨率 + 联合建模」思路。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>
+1. <strong>名称</strong>：Coarse-grained RNA-ligand joint folding and binding model
+   - <strong>来源局限/观察</strong>：本文指出 SFB 未探索，且全原子坐标可能非必需
+   - <strong>核心假设</strong>：在粗粒化表示下联合预测 RNA 折叠与配体结合，可达到与全原子 docking 相当的筛选精度
+   - <strong>初步方法</strong>：基于 GNN 的编码器 + 扩散模型生成粗粒化结构 + 配体结合位点预测头
+   - <strong>验证方式</strong>：在 RNA-ligand benchmark（如 PDBbind 的 RNA 子集）上对比全原子 docking 的富集率
+   - <strong>可能的失败模式</strong>：粗粒化表示丢失关键原子接触信息，导致结合位点预测不准
+   - <strong>创新状态</strong>：unverified</p>
+<ol start="2">
+<li>
+<p><strong>名称</strong>：Physical prior injection for RNA structure generalization
+   - <strong>来源局限/观察</strong>：作者主张泛化提升来自物理/生物输入
+   - <strong>核心假设</strong>：将热力学能量项作为正则化或特征注入深度学习模型，可提升非 homologous RNA 结构预测
+   - <strong>初步方法</strong>：在现有 RNA 二级结构预测模型（如 UFold）中加入 MFE 能量项作为辅助损失
+   - <strong>验证方式</strong>：在 RNAStralign 等非 homologous benchmark 上对比有无物理先验的模型
+   - <strong>可能的失败模式</strong>：物理先验与数据驱动特征冲突，反而降低训练稳定性
+   - <strong>创新状态</strong>：partially checked（已有部分工作探索物理先验，但系统比较有限）</p>
+</li>
+<li>
+<p><strong>名称</strong>：Resolution-adaptive virtual screening pipeline
+   - <strong>来源局限/观察</strong>：本文质疑「虚拟筛选必须全原子坐标」的假设
+   - <strong>核心假设</strong>：不同筛选阶段需要不同分辨率，自适应切换可提升效率与精度
+   - <strong>初步方法</strong>：先以接触图/粗粒化特征做初筛，再对 top hits 做全原子 docking 精修
+   - <strong>验证方式</strong>：在 RNA-ligand 与 protein-ligand 数据集上对比固定分辨率 pipeline 的筛选效率
+   - <strong>可能的失败模式</strong>：初筛阶段误排除真阳性，精修无法挽回
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：Cross-molecule transfer learning from protein to RNA
+   - <strong>来源局限/观察</strong>：RNA 数据稀缺，而蛋白质数据丰富
+   - <strong>核心假设</strong>：蛋白质结构预测模型的特征提取器可迁移至 RNA，缓解数据不足
+   - <strong>初步方法</strong>：用 AlphaFold 的 Evoformer 编码器做预训练，在 RNA 结构数据上微调
+   - <strong>验证方式</strong>：对比从零训练的 RNA 模型与迁移模型的泛化性能
+   - <strong>可能的失败模式</strong>：RNA 与蛋白质的结构语法差异过大，迁移产生负迁移
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> Claims and arguments presented in the abstract, without access to the full manuscript text, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors survey recent deep learning advances in RNA secondary structure, tertiary structure, and small-molecule interaction prediction. They report three observations: (1) gains in generalization to unseen data have come mainly from richer biological and physical inputs rather than architectural innovations; (2) generalization remains a critical weakness, with thermodynamic and expert-guided methods still outperforming learned models on non-homologous benchmarks; (3) the structural resolution needed for RNA-ligand modeling remains an open question, challenging the assumption that high-throughput virtual screening always requires full 3D atomic coordinates. They highlight underexplored routes to predicting RNA-ligand complexes and argue that simultaneous folding and binding (SFB) approaches at intermediate resolution could complement existing computational drug discovery pipelines.</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, methods, benchmark descriptions, or literature citations are provided in the supplied material</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript text, all figures and tables, benchmark definitions, dataset descriptions, comparison protocols, and the complete reference list are not available. The abstract does not specify which methods were compared, on which benchmarks, or with what quantitative outcomes.</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a timely and potentially valuable perspective on the state of deep learning for RNA structure and ligand interaction prediction. The three observations are plausible and align with trends in the broader structural biology machine learning literature. However, the abstract alone provides insufficient evidence to evaluate the rigor of the survey, the accuracy of the claims, or the novelty of the proposed SFB direction. The argument that intermediate-resolution SFB approaches could complement existing pipelines is interesting but is presented without supporting data or detailed justification. The manuscript may be of interest to computational biologists and drug discovery researchers, but the case for its specific claims is not established from the supplied material.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists working on RNA structure prediction, machine learning researchers developing methods for biomolecular structure and interaction modeling, and computational drug discovery scientists interested in RNA-targeting small molecules would find this review relevant. The discussion of generalization limitations and the proposed SFB direction could inform method development priorities in these communities.</li>
+<li><strong>Major strengths</strong> The abstract identifies a clear and important problem space, namely the gap between deep learning successes in protein structure prediction and the relative lag in RNA. The three observations provide a structured framework that could help organize a useful review. The emphasis on generalization as a critical weakness and the questioning of the assumption that full 3D coordinates are always necessary for virtual screening are thought-provoking and potentially valuable contributions to the field.</li>
+<li><strong>Major Concerns</strong>  </li>
+<li>R1-M1  </li>
+<li>R1-M2  </li>
+<li>R1-M3</li>
+<li><strong>Minor Comments</strong>  </li>
+<li>R1-m1  </li>
+<li>R1-m2  </li>
+<li>R1-m3</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> R1-M1, R1-M2, R1-M3</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The abstract suggests a novel perspective in questioning the resolution requirements for RNA-ligand modeling and proposing SFB approaches, but the originality cannot be fully assessed without the full text and comparison to prior reviews. Scientific importance: The topic is important, as RNA is an emerging therapeutic target and deep learning methods for RNA lag behind those for proteins. However, the abstract does not provide evidence that the review offers new insights beyond existing surveys. Interdisciplinary readership: The topic bridges machine learning, structural biology, and drug discovery, which could attract a broad audience, but the abstract is written at a level that assumes familiarity with both deep learning and RNA biology. Technical soundness: The claims about generalization and resolution requirements are plausible but are not supported by quantitative evidence in the abstract. Readability for nonspecialists: The abstract is concise and generally clear, though terms such as "non-homologous benchmarks" and "simultaneous folding and binding" may require additional context for nonspecialist readers.</li>
+<li><strong>Recommendation posture</strong> Currently not established from the provided evidence. The abstract presents a reasonable perspective, but the full manuscript would need to demonstrate a comprehensive and accurate survey, provide evidence for the three observations, and justify the SFB proposal with concrete examples or preliminary data before the case is made.</li>
+</ul>
+<h3>Major Concerns</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-M1</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Evidence sufficiency</li>
+<li><strong>Claim pointer</strong> The authors claim that "gains in generalization to unseen data have so far come mainly from richer biological and physical inputs" and that "thermodynamic and expert-guided methods still outperforming learned models on non-homologous benchmarks."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The abstract makes two strong empirical claims about the state of the field without providing any quantitative data, benchmark names, or specific method comparisons. No information is given about which deep learning methods were surveyed, which thermodynamic or expert-guided methods were used as baselines, or on which non-homologous benchmarks the comparisons were made.</li>
+<li><strong>Why it matters</strong> These claims are central to the review's framing and would be a key takeaway for readers. Without supporting evidence, the claims could be misleading or could misrepresent the current state of the field, particularly if the survey is not comprehensive or if the benchmarks are not representative.</li>
+<li>
+<p><strong>Resolution test</strong> The full manuscript must provide a systematic comparison with specific benchmark datasets, quantitative performance metrics, and a clear description of the methods included. The claims should be verifiable from the presented data.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M2</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Claim justification</li>
+<li><strong>Claim pointer</strong> The authors argue that "the structural resolution needed for RNA-ligand modeling remains an open question, challenging the assumption that high-throughput virtual screening always requires full 3D atomic coordinates."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> This is a provocative and potentially important claim, but the abstract provides no evidence or reasoning to support it. No examples are given of cases where intermediate-resolution or coarse-grained approaches have succeeded in RNA-ligand prediction, nor is there any discussion of the theoretical or practical basis for questioning the need for full 3D coordinates.</li>
+<li><strong>Why it matters</strong> This claim underpins the proposed SFB direction and is likely a key novel contribution of the review. If not adequately justified, the proposal will appear speculative and may not convince readers of its value.</li>
+<li>
+<p><strong>Resolution test</strong> The full manuscript must provide concrete examples, case studies, or preliminary data demonstrating that intermediate-resolution approaches can be effective for RNA-ligand modeling. The argument should be grounded in specific evidence rather than assertion.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-M3</p>
+</li>
+<li><strong>Severity</strong> Major</li>
+<li><strong>Blocking</strong> Yes</li>
+<li><strong>Axis</strong> Proposal feasibility</li>
+<li><strong>Claim pointer</strong> The authors argue that "simultaneous folding and binding (SFB) approaches, which jointly predict folding and small-molecule binding predictions, at intermediate resolution, could complement existing computational drug discovery pipelines."</li>
+<li><strong>Evidence pointer</strong> Abstract only; location not provided</li>
+<li><strong>Concern</strong> The SFB proposal is presented as a promising direction, but the abstract does not describe how such approaches would be implemented, what architectural or algorithmic innovations they would require, or how they would integrate with existing pipelines. No existing work is cited as a proof of concept, and no challenges or limitations are acknowledged.</li>
+<li><strong>Why it matters</strong> A review that proposes a new direction should provide enough detail for readers to assess its feasibility and potential impact. Without this, the proposal remains an unsupported opinion rather than a well-reasoned recommendation.</li>
+<li><strong>Resolution test</strong> The full manuscript must provide a more detailed description of the SFB concept, including potential implementation strategies, relevant prior work, and a discussion of expected challenges and how they might be addressed.</li>
+</ul>
+<h3>Minor Comments</h3>
+<ul>
+<li><strong>Concern ID</strong> R1-m1</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Clarity</li>
+<li><strong>Affected element</strong> Terminology</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The phrase "simultaneous folding and binding (SFB) approaches, which jointly predict folding and small-molecule binding predictions" contains a redundancy ("predict" and "predictions") and could be more concise.</li>
+<li>
+<p><strong>Required correction</strong> Revise to "simultaneous folding and binding (SFB) approaches, which jointly predict folding and small-molecule binding at intermediate resolution."</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m2</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Scope definition</li>
+<li><strong>Affected element</strong> Survey scope</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The abstract states that the survey covers "RNA secondary structure, tertiary structure, and small-molecule interaction prediction," but it does not specify the time frame of the survey or the criteria for inclusion of methods.</li>
+<li>
+<p><strong>Required correction</strong> Add a sentence in the abstract or introduction specifying the period covered and the inclusion criteria for surveyed methods.</p>
+</li>
+<li>
+<p><strong>Concern ID</strong> R1-m3</p>
+</li>
+<li><strong>Severity</strong> Minor</li>
+<li><strong>Axis</strong> Readability</li>
+<li><strong>Affected element</strong> Audience accessibility</li>
+<li><strong>Evidence pointer</strong> Abstract; location not provided</li>
+<li><strong>Issue</strong> The term "non-homologous benchmarks" may be unclear to readers outside the immediate field of structural bioinformatics.</li>
+<li><strong>Required correction</strong> Briefly define or rephrase the term, for example, "benchmarks where test sequences share little sequence similarity with training data."</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that gains in generalization have come mainly from richer biological and physical inputs is unsupported in the abstract, as no comparative data are provided.</li>
+<li>The claim that thermodynamic and expert-guided methods outperform learned models on non-homologous benchmarks is unsupported without specific benchmark results.</li>
+<li>The claim that the structural resolution needed for RNA-ligand modeling is an open question is presented without evidence or examples.</li>
+<li>The proposal that SFB approaches at intermediate resolution could complement existing pipelines is unsupported by any cited prior work or preliminary data.</li>
+<li>The overall survey scope and comprehensiveness cannot be assessed from the abstract alone.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

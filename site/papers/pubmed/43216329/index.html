@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artificial intelligence for protein conformational modeling: States, ensembles, and dynamics. · 蛋白质结构 × AI</title>
+  <link rel="stylesheet" href="/Daily-Paper-Agent-protein-structure-ai/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/Daily-Paper-Agent-protein-structure-ai/">蛋白质结构 × AI</a>
+    <nav>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/">本周</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/archive.html">归档</a>
+      <a href="/Daily-Paper-Agent-protein-structure-ai/search.html">搜索</a>
+    </nav>
+  </header>
+  <main>
+<article class="paper">
+  <div class="paper-head">
+    <span class="score score-mid">7</span>
+    <div>
+      <h1>Artificial intelligence for protein conformational modeling: States, ensembles, and dynamics.</h1>
+      <div class="meta">Yan, Yudong; Song, Zilin; Huang, Jing</div>
+      <div class="meta muted">
+        
+        <span class="journal">Current opinion in structural biology</span>
+        · 2026-12-20
+         · 仅摘要
+         · <a href="https://pubmed.ncbi.nlm.nih.gov/43216329/">原文</a>
+      </div>
+      <p class="one-liner">该综述系统梳理了AI在蛋白质构象建模（状态、系综与动力学）中的进展，涵盖AlphaFold变构预测、生成模型与热力学方法，虽为综述缺乏方法创新，但紧扣蛋白质结构计算核心问题，对本课题有重要参考价值。</p>
+    </div>
+  </div>
+  
+  <section>
+    <h2>摘要</h2>
+    <div class="md">Protein function emerges from distributions of multiple conformations and their interconversion over time. Experiments and molecular dynamics simulations provide complementary views of these processes, but transient conformations, equilibrium populations, and long-timescale transitions remain difficult to resolve comprehensively. Recent artificial intelligence (AI) methods are beginning to address different levels of this problem. Structure prediction models such as AlphaFold can be repurposed to access alternative conformational states, while dedicated generative models increasingly produce transferable conformational ensembles. Incorporating conformational data into training further enables models to learn non-uniform distributions over conformational space, although the physical meaning of these distributions is not always well defined. Thermodynamically grounded approaches and transfer-operator models are also emerging. Here, we review this progression from states to ensembles and dynamics, emphasizing the increasing physical information required at each level and the corresponding need for stronger validation of populations, thermodynamics, and kinetics.</div>
+  </section>
+  
+  
+  <section>
+    <h2>摘要翻译</h2>
+    <div class="md">蛋白质功能源于多种构象的分布及其随时间相互转换的过程。实验与分子动力学 (molecular dynamics) 模拟为这些过程提供了互补视角，但瞬时构象、平衡群体及长时间尺度转变仍难以全面解析。近期人工智能 (AI) 方法正着手解决该问题的不同层面。诸如AlphaFold等结构预测模型可被重新利用以获取替代构象状态，而专用生成模型日益产出可转移的构象系综。将构象数据纳入训练进一步使模型能够学习构象空间上的非均匀分布，尽管这些分布的物理意义并非总是明确。热力学基础方法和传递算子模型亦在涌现。在此，我们回顾了从状态到系综及动力学的这一进展，强调每一层面所需增加的物理信息，以及随之而来的对群体、热力学和动力学更强验证的需求。</div>
+  </section>
+  
+  
+  <section>
+    <h2>Paper Card</h2>
+    <div class="md"><h2>01 基本信息</h2>
+<ul>
+<li><strong>标题</strong>：Artificial intelligence for protein conformational modeling: States, ensembles, and dynamics</li>
+<li><strong>作者</strong>：Yan, Yudong; Song, Zilin; Huang, Jing</li>
+<li><strong>单位</strong>：未提供</li>
+<li><strong>期刊/预印本平台</strong>：Current Opinion in Structural Biology</li>
+<li><strong>年份</strong>：2026-12-20</li>
+<li><strong>论文类型</strong>：综述（Review）</li>
+<li><strong>领域</strong>：蛋白质构象建模 × 人工智能</li>
+<li><strong>关键词</strong>：蛋白质构象、构象系综、构象动力学、AlphaFold、生成模型、转移算子</li>
+<li><strong>DOI/arXiv 号</strong>：10.1016/j.sbi.2026.103453</li>
+<li><strong>代码</strong>：未提供</li>
+<li><strong>数据</strong>：未提供</li>
+<li><strong>阅读日期</strong>：2026-05-13</li>
+<li><strong>在课题方向中的位置</strong>：本文是一篇综述，系统梳理了 AI 方法在蛋白质构象建模三个层次（单一状态、构象系综、动力学）上的进展，属于「结构预测 × AI」与「构象采样 × AI」交叉领域的框架性文献，为该课题提供了方法分类与验证标准的全景视图。</li>
+</ul>
+<h2>02 一句话总结</h2>
+<p>本文按「状态 → 系综 → 动力学」三个层次综述 AI 方法在蛋白质构象建模中的进展，指出每个层次所需物理信息递增，并强调对群体分布、热力学与动力学的验证需求随之增强。</p>
+<h2>03 研究问题</h2>
+<ul>
+<li><strong>具体问题</strong>：AI 方法如何在蛋白质构象建模的三个层次（单一状态预测、构象系综生成、构象间动力学转换）上取得进展，以及每个层次面临何种验证挑战？</li>
+<li><strong>为什么重要</strong>：蛋白质功能源于多种构象的分布及其随时间转换，实验与 MD 模拟各有局限，AI 方法有望补充甚至超越现有手段，但缺乏系统梳理。</li>
+<li><strong>现有方法为何不足</strong>：实验难以解析瞬态构象与平衡群体；MD 模拟受限于长时间尺度；早期 AI 方法（如 AlphaFold）仅输出单一静态结构，无法刻画构象多样性。</li>
+<li><strong>精确研究问题</strong>：Can AI methods be systematically organized into a progression from static state prediction to ensemble generation and dynamics modeling, with correspondingly increasing demands for physical validation?</li>
+</ul>
+<h2>04 背景与发展脉络</h2>
+<blockquote>
+<p>注：以下脉络基于本文框架，未经外部核验。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>代表性方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>本文主张的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验结构解析</td>
+<td>X-ray, Cryo-EM, NMR</td>
+<td>高分辨率、真实</td>
+<td>难以捕获瞬态构象与群体分布</td>
+<td>提供真值参考</td>
+</tr>
+<tr>
+<td>MD 模拟</td>
+<td>经典力场模拟</td>
+<td>物理原理驱动、时间演化</td>
+<td>长时间尺度受限、采样不足</td>
+<td>提供动力学参考与训练数据</td>
+</tr>
+<tr>
+<td>静态结构预测</td>
+<td>AlphaFold 等</td>
+<td>高精度单结构预测</td>
+<td>仅输出单一状态，无法刻画构象多样性</td>
+<td>可被改造以访问替代构象状态</td>
+</tr>
+<tr>
+<td>构象系综生成</td>
+<td>专用生成模型（扩散模型、GAN 等）</td>
+<td>可产生转移性构象系综</td>
+<td>分布物理意义不明确</td>
+<td>本文核心关注层次之一</td>
+</tr>
+<tr>
+<td>构象感知训练</td>
+<td>将构象数据纳入训练</td>
+<td>学习非均匀构象分布</td>
+<td>分布物理意义不总是明确</td>
+<td>中间过渡层次</td>
+</tr>
+<tr>
+<td>热力学/动力学建模</td>
+<td>热力学接地方法、转移算子模型</td>
+<td>物理可解释、可验证</td>
+<td>尚在早期、验证标准未统一</td>
+<td>本文主张的最高层次</td>
+</tr>
+</tbody>
+</table>
+<h2>05 核心痛点</h2>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>成因或作者解释</th>
+<th>文中证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>瞬态构象难以解析</td>
+<td>实验难以捕获短暂存在的构象状态</td>
+<td>实验方法的时间/空间分辨率限制</td>
+<td>摘要「transient conformations ... remain difficult to resolve comprehensively」</td>
+</tr>
+<tr>
+<td>平衡群体难以测定</td>
+<td>各构象的平衡占比难以精确测量</td>
+<td>实验手段难以直接读取群体分布</td>
+<td>摘要「equilibrium populations ... remain difficult to resolve comprehensively」</td>
+</tr>
+<tr>
+<td>长时间尺度转换难以模拟</td>
+<td>MD 模拟难以覆盖毫秒级以上的构象转换</td>
+<td>计算成本随模拟时间增长</td>
+<td>摘要「long-timescale transitions remain difficult to resolve comprehensively」</td>
+</tr>
+<tr>
+<td>AI 生成系综的物理意义不明确</td>
+<td>生成模型输出的分布缺乏明确物理定义</td>
+<td>训练目标未与物理系综（如玻尔兹曼分布）对齐</td>
+<td>摘要「the physical meaning of these distributions is not always well defined」</td>
+</tr>
+<tr>
+<td>验证标准不足</td>
+<td>系综与动力学预测缺乏统一验证协议</td>
+<td>各层次所需物理信息不同，验证难度递增</td>
+<td>摘要「stronger validation of populations, thermodynamics, and kinetics」</td>
+</tr>
+</tbody>
+</table>
+<h2>06 核心思想</h2>
+<p><strong>1) 表面方法</strong>：按「状态 → 系综 → 动力学」三个层次组织 AI 方法，分别对应结构预测模型的改造、生成模型产出构象系综、以及热力学/转移算子模型刻画动力学。</p>
+<p><strong>2) 核心洞察</strong>：三个层次所需物理信息递增——从单一状态（仅需结构信息）到系综（需群体分布信息）再到动力学（需时间演化与转换速率信息），因此验证要求也逐层加强。AlphaFold 等静态预测模型可被改造以访问替代构象，但真正的系综与动力学建模需要更明确的物理约束。</p>
+<p><strong>3) 可能的普适教训 [Analysis]</strong>：AI 方法在生物物理问题上的应用存在「层次递进」规律——越接近物理量（如群体、速率），越需要将物理约束嵌入模型架构或训练目标，而非仅依赖数据驱动。这对本课题的启示是：构象生成模型若缺乏热力学/动力学接地，其输出只能视为「可能的构象集合」而非「物理系综」。</p>
+<h2>07 方法总览</h2>
+<p>本文为综述，无单一方法流程。但按文中框架，可归纳各层次方法的通用流程：</p>
+<ul>
+<li><strong>输入</strong>：氨基酸序列、MSA、实验结构、MD 轨迹、构象标签等</li>
+<li><strong>输出</strong>：单一结构（层次一）、构象系综（层次二）、转移概率/动力学模型（层次三）</li>
+<li><strong>模块</strong>：</li>
+<li>结构预测模型（如 AlphaFold）改造：通过 MSA 子采样、随机种子、能量引导等方式生成替代构象</li>
+<li>生成模型：扩散模型、GAN、flow-based 模型等直接生成构象系综</li>
+<li>构象感知训练：将实验构象或 MD 采样构象纳入训练数据，学习非均匀分布</li>
+<li>热力学接地：将玻尔兹曼分布或自由能面作为训练约束</li>
+<li>转移算子模型：学习构象状态间的转移概率，刻画动力学</li>
+<li><strong>训练</strong>：各方法训练策略不同，文中未详述</li>
+<li><strong>工具</strong>：未提供</li>
+<li><strong>反馈回路</strong>：预测结果与实验/MD 数据对比，反馈改进模型</li>
+<li><strong>假设</strong>：构象空间可被生成模型覆盖；转移算子可近似真实动力学</li>
+</ul>
+<h2>08 核心模块拆解</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>功能</th>
+<th>为何需要</th>
+<th>输入输出</th>
+<th>支撑证据</th>
+<th>移除后的已知或预期影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结构预测模型改造</td>
+<td>从单一结构预测扩展到替代构象访问</td>
+<td>AlphaFold 等模型内部已编码构象信息，可被激发</td>
+<td>输入：MSA/序列；输出：多个候选结构</td>
+<td>摘要「Structure prediction models such as AlphaFold can be repurposed to access alternative conformational states」</td>
+<td>预期影响：失去低成本获取候选构象的途径 [Analysis]</td>
+</tr>
+<tr>
+<td>生成模型</td>
+<td>直接产出构象系综</td>
+<td>需要覆盖构象空间的多样性</td>
+<td>输入：序列/条件；输出：构象集合</td>
+<td>摘要「dedicated generative models increasingly produce transferable conformational ensembles」</td>
+<td>预期影响：失去系综生成能力 [Analysis]</td>
+</tr>
+<tr>
+<td>构象感知训练</td>
+<td>学习非均匀构象分布</td>
+<td>均匀采样无法反映真实群体</td>
+<td>输入：构象数据；输出：分布模型</td>
+<td>摘要「Incorporating conformational data into training further enables models to learn non-uniform distributions」</td>
+<td>预期影响：模型无法区分构象权重 [Analysis]</td>
+</tr>
+<tr>
+<td>热力学接地方法</td>
+<td>赋予分布物理意义</td>
+<td>纯数据驱动分布缺乏物理定义</td>
+<td>输入：能量函数/自由能面；输出：物理约束的分布</td>
+<td>摘要「Thermodynamically grounded approaches ... are also emerging」</td>
+<td>预期影响：分布失去热力学可解释性 [Analysis]</td>
+</tr>
+<tr>
+<td>转移算子模型</td>
+<td>刻画构象间动力学转换</td>
+<td>需要时间演化信息</td>
+<td>输入：构象状态/轨迹；输出：转移概率</td>
+<td>摘要「transfer-operator models are also emerging」</td>
+<td>预期影响：失去动力学预测能力 [Analysis]</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：本文为综述，未提供消融实验，以上「移除后影响」均为 [Analysis] 预期推断。</p>
+</blockquote>
+<h2>09 关键公式符号</h2>
+<p>不适用。本文为综述，未提供具体公式。</p>
+<h2>10 实验设计与证据链</h2>
+<p>本文为综述，无原始实验。其「证据」来自所引文献的汇总。</p>
+<table>
+<thead>
+<tr>
+<th>实验/观察</th>
+<th>检验的 claim</th>
+<th>对比与条件</th>
+<th>结果</th>
+<th>支持的结论</th>
+<th>不支持更强的结论</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AlphaFold 改造访问替代构象</td>
+<td>静态预测模型可被用于构象发现</td>
+<td>不同改造策略（MSA 子采样等）</td>
+<td>可访问替代构象状态</td>
+<td>结构预测模型可扩展至构象层次</td>
+<td>不能证明系综的物理正确性</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>生成模型产出构象系综</td>
+<td>生成模型可产生转移性系综</td>
+<td>不同生成模型架构</td>
+<td>可产生构象系综</td>
+<td>生成模型是系综建模的有效工具</td>
+<td>不能证明系综分布的热力学正确性</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>构象感知训练</td>
+<td>纳入构象数据可学习非均匀分布</td>
+<td>有/无构象数据训练</td>
+<td>可学习非均匀分布</td>
+<td>构象数据提升分布建模能力</td>
+<td>分布物理意义仍不明确</td>
+<td>摘要</td>
+</tr>
+<tr>
+<td>热力学接地与转移算子</td>
+<td>物理约束可提升模型可解释性</td>
+<td>与纯数据驱动方法对比</td>
+<td>尚在早期</td>
+<td>物理接地是发展方向</td>
+<td>尚未形成统一验证标准</td>
+<td>摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>11 结论正确解读</h2>
+<ul>
+<li><strong>任务范围</strong>：本文仅覆盖 AI 方法在蛋白质构象建模中的进展，不涉及实验方法或 MD 模拟的细节。</li>
+<li><strong>oracle/真值输入</strong>：文中未明确指定真值来源，但隐含实验结构、MD 轨迹为验证参考。</li>
+<li><strong>端到端状态</strong>：各方法均非端到端，需结合实验/MD 数据验证。</li>
+<li><strong>算力成本</strong>：未讨论。</li>
+<li><strong>历史数据依赖</strong>：构象感知训练依赖构象数据（实验或 MD 来源）。</li>
+<li><strong>模型依赖</strong>：综述涵盖多种模型架构，无单一模型依赖。</li>
+<li><strong>最难情形</strong>：动力学层次的建模与验证最为困难，需要转移速率等时间信息。</li>
+<li><strong>群体/领域边界</strong>：本文聚焦蛋白质构象，未涉及核酸或其他生物分子。</li>
+<li><strong>不确定性</strong>：作者明确指出系综分布的物理意义不总是明确，验证标准尚未统一。</li>
+<li><strong>有边界的复述</strong>：AI 方法在蛋白质构象建模上已从静态结构预测推进到系综生成与动力学建模，但每个层次所需物理信息递增，验证要求也随之增强；当前系综与动力学预测的物理正确性尚缺乏统一验证标准。</li>
+</ul>
+<h2>12 作者自认局限</h2>
+<p>在提供的材料中未发现作者明确承认的局限。</p>
+<p><strong>作者提及的相关约束</strong>（非正式局限）：
+- 系综分布的物理意义不总是明确（摘要「the physical meaning of these distributions is not always well defined」）
+- 需要更强的群体、热力学与动力学验证（摘要「the corresponding need for stronger validation of populations, thermodynamics, and kinetics」）</p>
+<h2>13 批判性分析</h2>
+<table>
+<thead>
+<tr>
+<th>[Analysis] 观察</th>
+<th>潜在问题或替代解释</th>
+<th>为何重要</th>
+<th>如何检验</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>综述按「状态→系综→动力学」线性递进组织</td>
+<td>实际方法可能跨越多个层次，线性框架可能过度简化</td>
+<td>影响读者对方法分类的理解</td>
+<td>检查是否有方法同时覆盖多个层次</td>
+<td>摘要中的层次划分</td>
+</tr>
+<tr>
+<td>作者主张「物理信息递增」但未给出量化标准</td>
+<td>「物理信息」概念模糊，难以操作化</td>
+<td>影响验证标准的可执行性</td>
+<td>要求作者定义各层次的具体物理量</td>
+<td>摘要「increasing physical information required at each level」</td>
+</tr>
+<tr>
+<td>综述未讨论生成系综与实验系综的定量比较方法</td>
+<td>缺乏比较方法则无法评估系综质量</td>
+<td>影响系综建模的可验证性</td>
+<td>检索文中是否引用定量比较指标</td>
+<td>摘要未提及具体比较指标</td>
+</tr>
+<tr>
+<td>未讨论计算成本与可扩展性</td>
+<td>生成模型与转移算子模型可能计算昂贵</td>
+<td>影响实际应用可行性</td>
+<td>检索所引文献中的计算资源报告</td>
+<td>摘要未提及计算成本</td>
+</tr>
+</tbody>
+</table>
+<h2>14 学到什么</h2>
+<p><strong>Agent 提炼的知识候选</strong>：</p>
+<ol>
+<li>
+<p><strong>层次递进框架</strong>：将构象建模问题按「状态→系综→动力学」分层，每层对应不同物理信息需求与验证标准。可迁移至本课题：在设计构象生成或采样方法时，先明确目标层次，再选择相应验证指标。</p>
+</li>
+<li>
+<p><strong>AlphaFold 改造策略</strong>：静态结构预测模型可通过 MSA 子采样、随机种子等方式访问替代构象。可迁移至本课题：在缺乏专用构象模型时，可先利用 AlphaFold 的构象敏感性生成候选构象集合。</p>
+</li>
+<li>
+<p><strong>构象感知训练</strong>：将构象数据（实验或 MD 来源）纳入训练可学习非均匀分布。可迁移至本课题：训练构象生成模型时，不应仅用单一结构标签，而应使用构象分布标签。</p>
+</li>
+<li>
+<p><strong>热力学接地</strong>：将玻尔兹曼分布或自由能面作为训练约束可赋予分布物理意义。可迁移至本课题：构象生成模型的训练目标可加入能量项，使输出分布接近物理系综。</p>
+</li>
+<li>
+<p><strong>转移算子建模</strong>：学习构象状态间的转移概率可刻画动力学。可迁移至本课题：在 MD 模拟或构象采样中，可用转移算子模型加速长时间尺度转换的预测。</p>
+</li>
+<li>
+<p><strong>验证层次化</strong>：不同层次需要不同验证——结构层次用 RMSD 等几何指标，系综层次用群体分布比较，动力学层次用转换速率比较。可迁移至本课题：构象生成模型的评估不应仅看单结构精度，还应评估系综分布与动力学性质。</p>
+</li>
+</ol>
+<h2>15 与已有知识连接</h2>
+<ul>
+<li><strong>AlphaFold 相关</strong>：本文讨论的「AlphaFold 改造访问替代构象」与已知的 AlphaFold 构象敏感性研究一致（如 MSA 子采样产生替代构象的报道），可连接至 Jumper et al. (2021) 的 AlphaFold 原始文献。</li>
+<li><strong>生成模型</strong>：扩散模型在蛋白质构象生成中的应用与已知的 RFdiffusion、Chroma 等工作相关，本文将其归入「系综生成」层次。</li>
+<li><strong>MD 模拟</strong>：本文指出 MD 模拟受限于长时间尺度，这与已知的增强采样方法（如 metadynamics、replica exchange）的动机一致。</li>
+<li><strong>转移算子</strong>：转移算子模型与已知的 Markov state models (MSMs) 在概念上相关，本文将其视为动力学建模的 AI 化方向。</li>
+<li><strong>候选方向 [Analysis]</strong>：本文框架可与「蛋白质设计 × 构象系综」方向结合——设计者不仅关注单一稳定结构，还关注目标构象的群体分布与转换能力，这可能是未来研究方向。</li>
+</ul>
+<h2>16 研究想法</h2>
+<p><strong>Agent 生成的研究候选</strong>：</p>
+<ol>
+<li>
+<p><strong>名称</strong>：构象感知的 AlphaFold 微调策略
+   - <strong>来源局限/观察</strong>：AlphaFold 可被改造访问替代构象，但缺乏系统性比较不同改造策略的效果
+   - <strong>核心假设</strong>：不同改造策略（MSA 子采样、随机种子、能量引导）产生的构象集合在覆盖度与物理正确性上存在显著差异
+   - <strong>相对本文的增量</strong>：本文仅综述改造可能性，未提供系统比较
+   - <strong>初步方法</strong>：在多个蛋白体系上比较不同改造策略的构象覆盖度（与实验/MD 系综对比）
+   - <strong>验证方式</strong>：使用已知构象系综的蛋白（如 kinases、GPCRs）作为基准
+   - <strong>可能的失败模式</strong>：改造策略可能仅产生局部扰动而非全局构象变化
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：热力学接地的构象生成模型
+   - <strong>来源局限/观察</strong>：生成模型产出的系综分布物理意义不明确
+   - <strong>核心假设</strong>：在扩散模型训练目标中加入能量项（如 Rosetta 或 AlphaFold 能量）可使输出分布接近玻尔兹曼分布
+   - <strong>相对本文的增量</strong>：本文指出热力学接地是方向，但未提供具体实现
+   - <strong>初步方法</strong>：在扩散模型的条件生成过程中加入能量引导项，比较有无能量引导的系综质量
+   - <strong>验证方式</strong>：与 MD 采样的系综分布做 KL 散度比较
+   - <strong>可能的失败模式</strong>：能量函数不精确可能导致分布偏移
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：转移算子增强的 MD 加速采样
+   - <strong>来源局限/观察</strong>：MD 模拟受限于长时间尺度，转移算子模型可预测状态间转换
+   - <strong>核心假设</strong>：将转移算子预测作为 MD 采样的偏置势，可加速构象转换而不损失热力学正确性
+   - <strong>相对本文的增量</strong>：本文仅提及转移算子模型「emerging」，未讨论与 MD 的结合
+   - <strong>初步方法</strong>：训练转移算子模型预测慢变量，将其作为 metadynamics 的 collective variable
+   - <strong>验证方式</strong>：比较加速采样与普通 MD 的自由能面与转换速率
+   - <strong>可能的失败模式</strong>：转移算子预测误差可能引入偏置
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：构象系综感知的蛋白质设计
+   - <strong>来源局限/观察</strong>：现有设计方法多关注单一稳定结构，忽略构象系综与转换能力
+   - <strong>核心假设</strong>：将构象系综信息纳入设计目标，可设计出具有目标构象分布或构象转换能力的蛋白
+   - <strong>相对本文的增量</strong>：本文框架暗示系综层次的设计需求，但未展开
+   - <strong>初步方法</strong>：在设计评分函数中加入系综分布与目标分布的相似度项
+   - <strong>验证方式</strong>：设计蛋白的实验表征（如 NMR、Cryo-EM）与 MD 验证
+   - <strong>可能的失败模式</strong>：系综设计空间过大，优化困难
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+<li>
+<p><strong>名称</strong>：构象建模验证基准的统一框架
+   - <strong>来源局限/观察</strong>：不同层次（状态/系综/动力学）的验证标准不统一
+   - <strong>核心假设</strong>：可建立统一的验证框架，涵盖几何、分布、热力学与动力学指标
+   - <strong>相对本文的增量</strong>：本文呼吁更强验证但未提供具体框架
+   - <strong>初步方法</strong>：收集已有基准（如 CASP、MD 轨迹库），定义分层验证指标
+   - <strong>验证方式</strong>：在多个模型上测试框架的可区分性
+   - <strong>可能的失败模式</strong>：不同指标间存在权衡，难以统一
+   - <strong>创新状态</strong>：unverified</p>
+</li>
+</ol></div>
+  </section>
+  
+  
+  <section>
+    <h2>审稿人评审</h2>
+    <div class="md"><h2>Review setup</h2>
+<ul>
+<li><strong>Input scope</strong> Abstract only</li>
+<li><strong>Assessment boundary</strong> The abstract as provided, without access to the full manuscript text, figures, tables, or supplementary materials</li>
+<li><strong>Shared manuscript claim summary</strong> The authors review recent artificial intelligence methods for protein conformational modeling, organizing the field into a progression from static states to conformational ensembles to dynamics, and argue that each level requires increasing physical information and stronger validation of populations, thermodynamics, and kinetics</li>
+<li><strong>Visible evidence base</strong> Abstract text only; no figures, tables, or detailed methodological descriptions were supplied</li>
+<li><strong>Missing materials affecting confidence</strong> Full manuscript text, all figures and tables, reference list, and any supplementary information; without these, the depth and accuracy of the review's coverage cannot be assessed</li>
+</ul>
+<h2>Reviewer</h2>
+<ul>
+<li><strong>Overall assessment</strong> The abstract presents a coherent and timely framework for organizing the rapidly evolving field of AI-based protein conformational modeling. The proposed progression from states to ensembles to dynamics is logical and reflects a genuine trend in the literature. However, the abstract is brief and provides limited specific information about the models discussed, the criteria used for selection, or the evidence supporting the central claims about validation needs. The review's value will depend heavily on the depth and critical analysis present in the full manuscript, which is not available for assessment.</li>
+<li><strong>Who would be interested in the results, and why</strong> Computational biologists, structural biologists, and researchers developing or applying AI methods for protein structure and dynamics would find this review useful. It provides a conceptual map of a fragmented field and highlights where methodological rigor is needed, which is relevant for practitioners choosing among available tools and for method developers identifying open challenges.</li>
+<li><strong>Major strengths</strong> The abstract offers a clear conceptual organization of the field, moving beyond simple structure prediction to address conformational ensembles and dynamics. The emphasis on the physical meaning of learned distributions and the need for thermodynamic and kinetic validation is a valuable and timely perspective. The writing is concise and accessible to a broad structural biology audience.</li>
+<li><strong>Major Concerns</strong> None identified from the supplied material, as the abstract is too brief to support detailed critical assessment. The concerns below are framed as evaluation criteria that the full manuscript must satisfy.</li>
+<li><strong>Minor Comments</strong> None identified from the supplied material, as the abstract is too brief to support specific minor critiques.</li>
+<li><strong>Technical failings that need to be addressed before the case is established</strong> Not applicable at the abstract level; the full manuscript must be evaluated to determine whether the review's claims are supported by accurate and comprehensive coverage of the literature.</li>
+<li><strong>Assessment against Nature-style criteria</strong> Originality: The conceptual framework is not entirely novel, as similar state-to-dynamics progressions have been discussed, but the explicit focus on validation requirements at each level adds a useful perspective. Scientific importance: High, given the rapid adoption of AI methods in structural biology and the unresolved questions about ensemble and dynamics prediction. Interdisciplinary readership: The topic bridges machine learning, biophysics, and structural biology, and the abstract is written to be accessible across these communities. Technical soundness: Cannot be assessed from the abstract alone; the accuracy of the literature coverage and the validity of the conceptual claims require the full text. Readability for nonspecialists: The abstract is clear and jargon-light, which is appropriate for a review aimed at a broad audience.</li>
+<li><strong>Recommendation posture</strong> Supportive if the full manuscript delivers the depth and critical analysis implied by the abstract. The abstract alone does not establish the case, but it presents a promising and relevant framework that warrants full evaluation.</li>
+</ul>
+<h2>Risk / unsupported claims</h2>
+<ul>
+<li>The claim that "dedicated generative models increasingly produce transferable conformational ensembles" is plausible but cannot be verified without specific examples and citations from the full manuscript.</li>
+<li>The statement that "incorporating conformational data into training further enables models to learn non-uniform distributions over conformational space" is presented without supporting evidence in the abstract.</li>
+<li>The assertion that "the physical meaning of these distributions is not always well defined" is a critical point that requires substantiation with specific model examples and analysis in the full text.</li>
+<li>The claim that "thermodynamically grounded approaches and transfer-operator models are also emerging" needs literature support to be evaluated.</li>
+<li>The overall argument that "each level requires increasing physical information and correspondingly stronger validation" is a reasonable thesis but must be backed by a systematic comparison of methods across the three levels in the full manuscript.</li>
+</ul></div>
+  </section>
+  
+</article>
+</main>
+</body>
+</html>

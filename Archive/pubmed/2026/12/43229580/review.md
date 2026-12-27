@@ -1,0 +1,95 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and conclusions as presented in the abstract; no access to methods, figures, tables, or supplementary material
+- **Shared manuscript claim summary** The authors propose that the EphA2 intracellular fragment (ICR), comprising the juxtamembrane region, kinase domain, and SAM domain, exists as a dynamic ensemble of transient intramolecular contacts that inhibit intermolecular interactions and tyrosine cross-phosphorylation. They report that phosphorylation weakens these intramolecular interactions, that coarse-grained simulations identify two discrete kinase-SAM contact regions, that NMR shows non-canonical intramolecular SAM contacts preserving the canonical interface, and that SHIP2 SAM binding reveals additional kinase-SHIP2 SAM interactions. They conclude that the ICR is a phosphorylation-responsive signaling module with distinct characteristics in disease contexts.
+- **Visible evidence base** Abstract text only; no experimental details, numerical data, statistical analyses, or methodological descriptions provided
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, experimental protocols, simulation parameters, NMR assignments, statistical analyses, and any supplementary information
+
+## Reviewer
+- **Overall assessment** The abstract presents a potentially interesting hypothesis regarding the conformational behavior of the EphA2 intracellular fragment, with a multi-technique approach combining biochemistry, biophysics, simulations, and NMR. However, the abstract alone provides insufficient detail to evaluate the rigor of the experimental design, the quality of the data, or the strength of the conclusions. Several claims are stated without quantitative support, and the relationship between the simulation results and the experimental observations is not made clear. The work may be of interest to the Eph receptor and RTK signaling communities, but the evidence base as presented is too limited to establish the central claims.
+- **Who would be interested in the results, and why** Researchers studying Eph receptor signaling, receptor tyrosine kinase regulation, intramolecular domain dynamics, and the role of proteolytic fragments in neurodegeneration and cancer. The combination of experimental and computational approaches may also appeal to those interested in integrative structural biology and the application of coarse-grained simulations to multidomain signaling proteins.
+- **Major strengths** The study addresses a poorly understood aspect of Eph receptor biology, namely the structural and functional properties of the proteolytically released intracellular fragment. The use of multiple complementary techniques, including phosphorylation assays, microscale thermophoresis, coarse-grained simulations, and NMR, is commendable. The finding that phosphorylation remodels intramolecular interactions is potentially significant and could have implications for understanding how the ICR functions in disease contexts.
+- **Major Concerns**  
+  - **Concern ID** R1-M1  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The authors claim that the ICR comprises a configurational ensemble of domain contacts and orientations which inhibit intermolecular interactions and tyrosine cross-phosphorylation.  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract states that the ICR exists as a configurational ensemble that inhibits intermolecular interactions and cross-phosphorylation, but no quantitative data are presented to support this claim. It is unclear what experiments were performed to demonstrate inhibition, what the magnitude of the effect was, or how the ensemble was characterized experimentally.  
+  - **Why it matters** This is the central mechanistic claim of the study. Without quantitative evidence, such as comparative phosphorylation rates, binding affinities, or population distributions, the claim that intramolecular interactions inhibit intermolecular processes cannot be evaluated.  
+  - **Resolution test** Provide quantitative data showing reduced phosphorylation or binding in the intact ICR compared to a control lacking the SAM domain or with disrupted intramolecular contacts, along with statistical analysis.  
+  - **Concern ID** R1-M2  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The authors claim that AlphaFold2-Multimer and AlphaFold3 predictions as well as available crystal structures provide only limited insight into these configurational states.  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract dismisses the utility of AlphaFold predictions and crystal structures without providing any comparative analysis. It is not stated what predictions were made, how they were assessed, or in what specific ways they failed to capture the configurational states observed in the simulations or experiments.  
+  - **Why it matters** This claim is used to justify the need for the coarse-grained simulations. Without a clear demonstration of the limitations of the existing structural data, the rationale for the computational approach is weakened.  
+  - **Resolution test** Include a figure or table comparing AlphaFold predictions and crystal structures with the simulation-derived ensemble, highlighting specific discrepancies in domain orientations or contact interfaces.  
+  - **Concern ID** R1-M3  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The authors claim that NMR spectroscopy suggests non-canonical intramolecular contacts that preserve the canonical SAM interaction interface.  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract states that NMR suggests non-canonical intramolecular contacts, but no details are given regarding the NMR experiments performed, the assignments, the observed chemical shift perturbations, or how the conclusion of preserved canonical interface was derived.  
+  - **Why it matters** NMR-based conclusions about intramolecular contacts and interface preservation require careful experimental design and interpretation. Without details on the NMR data and analysis, this claim cannot be assessed.  
+  - **Resolution test** Provide NMR spectra or chemical shift perturbation data showing the specific residues involved in intramolecular contacts and demonstrating that the canonical interface remains accessible for partner binding.  
+  - **Concern ID** R1-M4  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Evidence sufficiency  
+  - **Claim pointer** The authors claim that addition of the SHIP2 SAM domain promotes formation of the canonical EphA2-SHIP2 SAM complex while also revealing previously unrecognized interactions of the kinase domain on the SHIP2 SAM domain.  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract reports new interactions between the EphA2 kinase domain and the SHIP2 SAM domain, but no experimental evidence is described. It is unclear what method was used to detect these interactions, what the affinity or stoichiometry was, or how the authors distinguished canonical SAM-SAM interactions from the newly proposed kinase-SAM interactions.  
+  - **Why it matters** This is a novel finding that extends beyond the current understanding of EphA2-SHIP2 interactions. Without supporting data, the claim is unsupported.  
+  - **Resolution test** Provide binding data, such as ITC, MST, or NMR titration results, showing the interaction between the kinase domain and SHIP2 SAM, and demonstrate specificity through mutagenesis or competition experiments.  
+  - **Concern ID** R1-M5  
+  - **Severity** Major  
+  - **Blocking** Yes  
+  - **Axis** Technical soundness  
+  - **Claim pointer** The authors claim that coarse-grained molecular dynamics simulations using the Martini 3 force field reveal highly dynamic and predominantly transient interactions between the kinase and SAM domains that cluster at two discrete regions on the kinase surface.  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Concern** The abstract reports simulation results but provides no information on simulation length, number of replicas, force field validation, or how the clustering of interactions was defined. The reliability of Martini 3 for capturing transient domain interactions in this system is not discussed.  
+  - **Why it matters** Coarse-grained simulations can be sensitive to force field parameters and sampling protocols. Without details on the simulation setup and analysis, the robustness of the identified interaction regions cannot be evaluated.  
+  - **Resolution test** Provide simulation parameters, convergence analysis, and a description of how the two discrete interaction regions were identified, including error estimates or replicate variability.  
+- **Minor Comments**  
+  - **Concern ID** R1-m1  
+  - **Severity** Minor  
+  - **Axis** Clarity  
+  - **Affected element** Abstract wording  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The phrase "configurational ensemble of domain contacts and orientations" is vague and could be interpreted in multiple ways.  
+  - **Required correction** Define what is meant by configurational ensemble in terms of specific structural states or populations.  
+  - **Concern ID** R1-m2  
+  - **Severity** Minor  
+  - **Axis** Context  
+  - **Affected element** Disease relevance statement  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The final sentence states that the ICR is likely to have distinct characteristics in cancer and neurodegenerative disease, but no direct evidence linking the observed properties to disease mechanisms is presented.  
+  - **Required correction** Either provide supporting data or temper the statement to reflect that this is a speculative implication.  
+  - **Concern ID** R1-m3  
+  - **Severity** Minor  
+  - **Axis** Completeness  
+  - **Affected element** Phosphorylation sites  
+  - **Evidence pointer** Abstract; location not provided  
+  - **Issue** The abstract mentions autophosphorylation at multiple tyrosine residues previously identified in eukaryotic systems, but does not specify which residues or how they were identified.  
+  - **Required correction** List the specific tyrosine residues and the method used for their identification.  
+- **Technical failings that need to be addressed before the case is established** R1-M1, R1-M2, R1-M3, R1-M4, R1-M5. The abstract does not provide sufficient quantitative or methodological detail to support the central claims regarding the inhibitory role of intramolecular interactions, the limitations of AlphaFold and crystal structures, the NMR-based conclusions, the novel kinase-SHIP2 SAM interactions, or the simulation results.
+- **Assessment against Nature-style criteria**  
+  - **Originality** The concept of a phosphorylation-responsive conformational ensemble in a proteolytic fragment of EphA2 is somewhat novel, but the abstract does not clearly differentiate this from prior studies on Eph receptor regulation.  
+  - **Scientific importance** The topic is relevant to Eph receptor biology and disease, but the abstract does not establish the broader significance of the findings beyond a general statement about disease relevance.  
+  - **Interdisciplinary readership** The combination of biochemistry, biophysics, simulations, and NMR could appeal to a broad audience, but the abstract is too technical and lacks context for nonspecialists.  
+  - **Technical soundness** Cannot be assessed from the abstract alone. The lack of methodological detail prevents evaluation of the experimental and computational approaches.  
+  - **Readability for nonspecialists** The abstract is dense and assumes familiarity with Eph receptor biology, SAM domains, and multiple biophysical techniques. It would benefit from clearer explanations of the key concepts and findings.  
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents an interesting hypothesis and a multi-technique approach, but the lack of quantitative data and methodological detail prevents evaluation of the central claims. A full manuscript with detailed methods, results, and statistical analyses would be required to assess whether the conclusions are supported.
+
+## Risk / unsupported claims
+- The claim that intramolecular interactions inhibit intermolecular interactions and cross-phosphorylation is unsupported without quantitative data.
+- The claim that AlphaFold2-Multimer and AlphaFold3 predictions provide only limited insight is unsupported without a comparative analysis.
+- The claim that NMR suggests non-canonical intramolecular contacts preserving the canonical interface is unsupported without NMR data.
+- The claim that the kinase domain interacts with the SHIP2 SAM domain is unsupported without binding data.
+- The claim that the ICR has distinct characteristics in cancer and neurodegenerative disease is speculative and not supported by the abstract.
+- The overall conclusion that the ICR is a dynamic, phosphorylation-responsive signaling module is not established from the abstract alone.

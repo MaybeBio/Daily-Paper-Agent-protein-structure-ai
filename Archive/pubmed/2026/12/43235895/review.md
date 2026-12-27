@@ -1,0 +1,70 @@
+## Review setup
+- **Input scope** Abstract only
+- **Assessment boundary** Claims and evidence presented in the abstract; no full text, figures, tables, or supplementary materials were provided
+- **Shared manuscript claim summary** The authors use AlphaFold3 to predict tertiary structures of successive N-terminal intermediates for three protein domains (hPin1 WW domain, lambda repressor NTD, and knotted protein MJ0366) and reconstruct co-translational folding trajectories. They claim that predictions reproduce experimental observations (helix-to-strand transition in hPin1), reveal non-native molten-globule-like arrangements in lambda repressor NTD, and provide first evidence of co-translational knot formation in MJ0366 at residue 78. The overall claim is that AlphaFold can resolve transient intermediates and complement experimental methods for studying co-translational folding.
+- **Visible evidence base** Abstract text only; no structural alignments, contact maps, hydrogen bond analyses, or experimental comparisons are shown
+- **Missing materials affecting confidence** Full manuscript, all figures and tables, methods description, experimental data used for comparison, AlphaFold3 prediction parameters and confidence metrics, and any statistical or quantitative validation
+
+## Reviewer
+- **Overall assessment** The abstract presents an interesting and potentially valuable application of AlphaFold3 to co-translational folding, with three domain systems that span different structural classes. However, the evidence base is limited to the abstract, and several claims require substantial validation that cannot be assessed from the supplied material. The claim of "first evidence of co-translational knot formation" is particularly strong and would require careful comparison with existing experimental and computational literature. The overall case is plausible but not established from the provided evidence.
+- **Who would be interested in the results, and why** Researchers in protein folding, co-translational processes, and computational structural biology would be interested. The work could also appeal to those studying knotted proteins and to developers and users of AlphaFold-based prediction methods, as it tests the limits of the tool for capturing transient, non-native states.
+- **Major strengths** The choice of three structurally diverse domains (beta-sheet, alpha-helical, and knotted) provides a broad test of the method. The focus on co-translational folding is timely and relevant. The abstract claims to bridge predictions with experimental evidence, which is a valuable approach if properly executed.
+- **Major Concerns**
+  - **Concern ID** R1-M1
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "AlphaFold3 was used to predict the tertiary structures of successive N-terminal intermediates"
+  - **Evidence pointer** Abstract; methods not provided
+  - **Concern** AlphaFold3 is trained on native, full-length protein structures. Its ability to predict structures of truncated N-terminal fragments, which may adopt non-native or partially folded states, is not established. The abstract provides no information on how the predictions were validated, whether confidence scores (e.g., pLDDT, PAE) were used to filter unreliable regions, or whether the predicted intermediates are stable across multiple runs or seeds.
+  - **Why it matters** If AlphaFold3 predictions for truncated fragments are not reliable or reproducible, the reconstructed trajectories may be artifacts of the model rather than genuine folding intermediates. This would invalidate the core conclusions.
+  - **Resolution test** Provide evidence of prediction confidence for each intermediate, reproducibility across independent runs, and comparison with any available experimental structures or biophysical data for the fragments. Show that the predicted intermediates are not simply low-confidence extrapolations.
+  - **Concern ID** R1-M2
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Scientific importance
+  - **Claim pointer** "the analysis provides the first evidence of co-translational knot formation, identifying residue 78 of 92 as the point at which the trefoil topology emerges"
+  - **Evidence pointer** Abstract; no supporting data shown
+  - **Concern** The claim of "first evidence" is a strong priority claim. The abstract does not describe how knot topology was detected, whether the prediction is robust to the choice of fragment lengths, or how it compares with existing computational studies of MJ0366 folding. Without a thorough literature comparison and a clear topological analysis, this claim cannot be evaluated.
+  - **Why it matters** If the knot formation point is an artifact of the prediction method or if prior work has already suggested similar behavior, the novelty and importance of the finding are substantially reduced.
+  - **Resolution test** Provide a detailed description of the knot detection method, show that the trefoil topology is consistently predicted across multiple fragment boundaries, and explicitly compare with prior experimental and computational studies on MJ0366 folding.
+  - **Concern ID** R1-M3
+  - **Severity** Major
+  - **Blocking** Yes
+  - **Axis** Technical soundness
+  - **Claim pointer** "For hPin1, predictions reproduce the experimentally observed helix-to-strand transition and resolve intermediate structures residue-by-residue, revealing key elongation steps and hydrogen bonds driving formation of the first beta-hairpin"
+  - **Evidence pointer** Abstract; no experimental data or hydrogen bond analysis shown
+  - **Concern** The abstract claims reproduction of experimental observations and identification of specific hydrogen bonds, but no experimental data are presented for comparison, and the hydrogen bond analysis is not described. It is unclear how the "helix-to-strand transition" was defined, how the comparison with experiment was performed, and whether the hydrogen bonds are stable across the trajectory.
+  - **Why it matters** The claim of reproducing experimental results is central to the paper's value proposition. Without a clear description of the experimental reference and the comparison method, the claim is unverifiable.
+  - **Resolution test** Show the experimental data used for comparison, describe the alignment and scoring method, and provide a detailed hydrogen bond analysis with criteria for identifying "key" interactions.
+- **Minor Comments**
+  - **Concern ID** R1-m1
+  - **Severity** Minor
+  - **Axis** Readability for nonspecialists
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract uses terms such as "molten-globule-like arrangement" and "trefoil topology" without brief definitions, which may hinder readers outside the protein folding field.
+  - **Required correction** Add brief parenthetical explanations for these terms or rephrase to be more accessible.
+  - **Concern ID** R1-m2
+  - **Severity** Minor
+  - **Axis** Scientific importance
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract does not state how the three chosen domains are representative or why they were selected beyond their structural classes. This limits the generalizability claim.
+  - **Required correction** Briefly justify the choice of these three domains and discuss potential limitations in generalizing to other protein families.
+  - **Concern ID** R1-m3
+  - **Severity** Minor
+  - **Axis** Technical soundness
+  - **Affected element** Abstract text
+  - **Evidence pointer** Abstract
+  - **Issue** The abstract does not mention any limitations of the AlphaFold3 approach for this application, such as potential biases toward native-like states or inability to capture kinetic effects.
+  - **Required correction** Add a sentence acknowledging known limitations of static structure prediction for dynamic folding processes.
+- **Technical failings that need to be addressed before the case is established** R1-M1 (prediction reliability for truncated fragments), R1-M2 (knot formation claim validation), R1-M3 (experimental comparison and hydrogen bond analysis)
+- **Assessment against Nature-style criteria** Originality: The application of AlphaFold3 to co-translational folding intermediates is novel, though the underlying concept of using prediction tools for folding trajectories is not entirely new. Scientific importance: Potentially high if the claims are validated, particularly for knotted proteins, but the current evidence is insufficient to establish importance. Interdisciplinary readership: The topic bridges computational biology, biophysics, and molecular biology, which could attract a broad audience. Technical soundness: Not assessable from the abstract; major concerns about prediction reliability and validation remain. Readability for nonspecialists: The abstract is generally clear but includes some jargon that could be better explained.
+- **Recommendation posture** Currently not established from the provided evidence. The abstract presents a promising approach, but the major concerns regarding prediction reliability, validation of the knot formation claim, and experimental comparison must be resolved before the case is convincing. I would be supportive if the full manuscript addresses these issues with rigorous analysis.
+
+## Risk / unsupported claims
+- The claim that AlphaFold3 can "resolve transient intermediates" is unsupported without evidence of prediction confidence and validation against experimental data.
+- The claim of "first evidence of co-translational knot formation" is unsupported without a literature comparison and detailed topological analysis.
+- The claim that predictions "reproduce" experimental observations for hPin1 is unverifiable without showing the experimental reference data.
+- The general claim that AlphaFold can "bridge gaps in experimentally determined folding trajectories" is not established from the abstract alone.
